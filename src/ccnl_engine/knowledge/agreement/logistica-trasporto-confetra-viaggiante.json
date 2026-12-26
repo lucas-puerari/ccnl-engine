@@ -92,7 +92,7 @@
       },
       {
         "kind": "info",
-        "text": "WORKING TIME: drivers work 39 hours a week (art. 11 c. 1) over up to 6 days, averaged over 4 weeks; the discontinuous drivers of art. 11 bis (qualifiche 3 A-C and 2 D-F, after the verification procedure) work 47 hours ordinary. The regime moves only the threshold beyond which an hour is overtime: the monthly pay is the same and the hourly pay divides it by 168 under every regime (art. 13 c. 8), so the request declares the overtime hours beyond the worker's own regime."
+        "text": "WORKING TIME: drivers work 39 hours a week (art. 11 c. 1) over up to 6 days, averaged over 4 weeks; the discontinuous drivers of art. 11 bis (qualifiche 3 A-C and 2 D-F, after the verification procedure) work 47 hours ordinary. For the pay the regime moves only the threshold beyond which an hour is overtime (it has weekly maximums of its own too, which the engine does not check): the monthly pay is the same and the hourly pay divides it by 168 under every regime (art. 13 c. 8), so the request declares the overtime hours beyond the worker's own regime."
       },
       {
         "kind": "info",
@@ -104,7 +104,7 @@
       },
       {
         "kind": "info",
-        "text": "CONGLOBATED MINIMUMS: base_salary values are the conglobated monthly minimum pay (minimum pay table + contingenza per Art. 61 note + EPA). Primary check: Art. 61 of the consolidated text September 2025 — 'From 1.1.2001 the indennità di contingenza has been conglobated into the minimum pay tables together with the EDR of EUR 10.33 per month'. fixed_allowances is empty for all levels."
+        "text": "CONGLOBATED MINIMUMS: base_salary values are the conglobated monthly minimum pay (minimum pay table + contingenza per Art. 61 note). Primary check: Art. 61 of the consolidated text September 2025 — 'From 1.1.2001 the indennità di contingenza has been conglobated into the minimum pay tables together with the EDR of EUR 10.33 per month'. The EPA is apart: a fixed allowance of each level."
       },
       {
         "kind": "info",
@@ -116,7 +116,7 @@
       },
       {
         "kind": "info",
-        "text": "ICE: the Indennità di Copertura Economica (ICE) was a provisional element in force until 31.12.2024. It ceases from 1.1.2025 with the renewal taking effect. base_salary values do not include ICE (ceased element). The consolidated text cites net increases of EUR 230 at 3S compared to the previous pay including ICE — the difference from the algebraic sum of the tranches (EUR 290 from base without ICE) corresponds to the pre-existing ICE value for that level."
+        "text": "ICE: the Indennità di Copertura Economica (ICE) was a provisional element in force until 31.12.2024. It ceases from 1.1.2025 with the renewal taking effect. base_salary values do not include ICE (ceased element). The renewal raises level 3S by EUR 230: 140 of minimo and 90 of EPA."
       },
       {
         "kind": "info",
@@ -142,7 +142,7 @@
       },
       {
         "kind": "info",
-        "text": "INPS: meta.inps_sectors lists industria (contribution/2026/industria.json), terziario (contribution/2026/terziario.json) and artigianato (contribution/2026/artigianato.json, the artisan firms of Sezione quarta); EmployerProfile.inps_sector chooses, and without it the run reads the industria with a missing_fact inps_sector blocker (see the INPS SECTOR OF THE EMPLOYER note) (review of 2026-10-30)"
+        "text": "INPS: meta.inps_sectors lists industria (contribution/2026/industria.json), terziario (contribution/2026/terziario.json) and artigianato (contribution/2026/artigianato.json, the artisan firms of Sezione quarta); EmployerProfile.inps_sector chooses, and without it the run reads the industria with a missing_fact inps_sector blocker (see the INPS SECTOR OF THE EMPLOYER note)."
       },
       {
         "kind": "source",
@@ -154,7 +154,7 @@
       },
       {
         "kind": "info",
-        "text": "TERZO ELEMENTO (art. 61, p. 86 of the consolidated text of 25 September 2025, sha256 99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24): a further element (EUR 17.52 at the 3rd level) is due only to workers with seniority up to 30 September 1981. A rare historical case, not modelled on the levels: the caller states it as an individual element (general criterion: rare cases through existing inputs)."
+        "text": "TERZO ELEMENTO (art. 61, p. 86 of the consolidated text of 25 September 2025): a further element (EUR 17.52 at level 3, 17.84 at 3 Super) is due only to workers with seniority up to 30 September 1981. A rare historical case, not modelled on the levels: the caller states it as an individual element (general criterion: rare cases through existing inputs)."
       },
       {
         "kind": "info",
@@ -10882,7 +10882,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "d3944ed2a46354dc2c86c1c6277942082640f4826e612bc50e09f9eed0571953",
+    "source_hash": "83def5539bee06d9c874ed06b1c51a9833bd673a937fabf8a466db2ad0988ca2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14511,7 +14511,8 @@
         "scope": "Cached Confetra consolidated text pp. 92-95, arts. 71(5) and 77(8,11): travelling injury and holiday top-up.",
         "checked": [
           "work_rules.insured_absence.injury",
-          "coverage.notes.holiday_during_injury"
+          "coverage.notes.0.text",
+          "coverage.notes.19.text"
         ],
         "outcome": "confirmed",
         "sources": [
@@ -14521,7 +14522,8 @@
           }
         ],
         "findings": [
-          "Art. 77(8) integrates work injury to full actual net pay until clinical recovery; art. 71(5) tops up a reduced-pay holiday to full actual pay only for eligible section-two employers. The distinct coincident-holiday payment remains open."
+          "Art. 77(8) integrates work injury to full actual net pay until clinical recovery; art. 71(5) tops up a reduced-pay holiday to full actual pay only for eligible section-two employers. The distinct coincident-holiday payment remains open.",
+          "Names of 26 December 2026, the file no longer has the old ones: 'coverage.notes.holiday_during_injury' is coverage.notes.0.text and coverage.notes.19.text."
         ]
       },
       {
@@ -14532,8 +14534,7 @@
         "independence": "same_process",
         "scope": "Art. 60(1)(b), (2-4) coincident national holiday quota, cached consolidated text pp. 84-85.",
         "checked": [
-          "work_rules.sunday_holidays",
-          "coverage.notes.coincident_holiday_payment"
+          "work_rules.sunday_holidays"
         ],
         "outcome": "confirmed",
         "sources": [
@@ -14543,7 +14544,8 @@
           }
         ],
         "findings": [
-          "The national letter (b) holiday quota is 1/22 of monthly global pay on Saturday, Sunday or another holiday; local patron holidays are not calendared."
+          "The national letter (b) holiday quota is 1/22 of monthly global pay on Saturday, Sunday or another holiday; local patron holidays are not calendared.",
+          "Names of 26 December 2026, the file no longer has the old ones: 'coverage.notes.coincident_holiday_payment' is left out. The note is no longer in the file; its rule is work_rules.sunday_holidays, listed here."
         ]
       },
       {
@@ -14729,7 +14731,8 @@
         ],
         "findings": [
           "R1 — MATCH: global pay/168, individual increases, 50% Sunday/holiday and 0% ordinary night. R2 — MATCH: apprentice increments at level amounts, biennial up to five (historical eight-increment exception outside apprentice scope). R3 — MATCH: conditional section-two reduced-paid-sickness holiday top-up. R4 — MATCH: legacy-section eligibility and conditional sickness holiday. R5 — MISMATCH: unconditional 100%-net injury to recovery incorrectly applies section-two art. 77 to section-one travelling staff; art. 63 gives 3/5 months full then 5/7 months half. R6 — MATCH for section-one art. 60; MISMATCH if unconditional rule is applied to section-two employers (Saturday/1⁄22 not in art. 71). R7 — MATCH: 2021 EDR level amounts and 13-month non-incidence on contractual institutes.",
-          "Corrected: the work injury of the travelling staff of section one is the total treatment of art. 63 A 12 (100% then 50% of the gross retribuzione globale, 3+5 or 5+7 months), not the 100% net of art. 77 of section two, which stays for an employer of the legacy section (legacy_section_injury). Kept: the Saturday coincidence and 1/22 of art. 60 (section one) for every employer; section two's art. 71, a day on a Sunday only, is not modelled apart."
+          "Corrected: the work injury of the travelling staff of section one is the total treatment of art. 63 A 12 (100% then 50% of the gross retribuzione globale, 3+5 or 5+7 months), not the 100% net of art. 77 of section two, which stays for an employer of the legacy section (legacy_section_injury). Kept: the Saturday coincidence and 1/22 of art. 60 (section one) for every employer; section two's art. 71, a day on a Sunday only, is not modelled apart.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 11 to 8, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes, coverage.notes.holiday_during_injury, coverage.notes.coincident_holiday_payment). With them go 4 of the 7 ids of rechecks, whose list the entry no longer covers: 2026-11-09-ai-legacy-holiday, 2026-11-10-ai-travelling-injury-holiday, 2026-11-10-ai-coincident-holiday-travelling, 2026-11-15-ai-logistica-trasporto-confetra-viaggiante-edr-2021."
         ],
         "independence": "separate_model",
         "checked": [
@@ -14738,21 +14741,14 @@
           "work_rules.time_supplements.supplement_bands",
           "parameters.seniority_increments",
           "work_rules.sickness_rules.holiday",
-          "coverage.notes",
           "work_rules.insured_absence.injury",
-          "coverage.notes.holiday_during_injury",
           "work_rules.sunday_holidays",
-          "coverage.notes.coincident_holiday_payment",
           "levels.fixed_allowances.EDR_2021"
         ],
         "rechecks": [
           "2026-11-01-ai-hourly-base",
           "2026-11-06-ai-logistica-trasporto-confetra-viaggiante-apprentice-seniority",
-          "2026-11-08-ai-logistica-confetra-viaggiante-holiday",
-          "2026-11-09-ai-legacy-holiday",
-          "2026-11-10-ai-travelling-injury-holiday",
-          "2026-11-10-ai-coincident-holiday-travelling",
-          "2026-11-15-ai-logistica-trasporto-confetra-viaggiante-edr-2021"
+          "2026-11-08-ai-logistica-confetra-viaggiante-holiday"
         ]
       },
       {
@@ -15966,7 +15962,6 @@
           "levels[*].fixed_allowances[EDR_2011_SEZIONE_SECONDA]",
           "levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]",
           "levels[*].fixed_allowances[INDENNITA_TRASPORTI_SPECIALI]",
-          "meta.inps_sectors",
           "parameters.employer_funds",
           "parameters.employer_options.equalisation_element",
           "parameters.employer_options.patron_permits",
@@ -15977,16 +15972,12 @@
           "parameters.solidarity_funds",
           "work_rules.insured_absence.gender_violence",
           "work_rules.insured_absence.injury",
-          "work_rules.insured_absence.injury.holiday.provenance",
-          "work_rules.insured_absence.legacy_section_injury.holiday.provenance",
           "work_rules.insured_absence.marriage_leave",
           "work_rules.leave_rules.period_hours",
           "work_rules.leave_rules.permits",
           "work_rules.leave_rules.termination",
-          "work_rules.leave_rules.termination.provenance",
           "work_rules.legacy_section_absence_rules",
           "work_rules.sickness_rules.cumulation.fixed_term_whole",
-          "work_rules.sickness_rules.holiday.provenance",
           "work_rules.study_permits",
           "work_rules.subsector_rules.artigianato.notice",
           "work_rules.subsector_rules.artigianato.other_entry_pay",
@@ -16000,9 +15991,6 @@
           "2026-12-23-ai-logistica-viaggiante-section-elements",
           "2026-12-23-ai-logistica-viaggiante-section-holidays",
           "2026-12-23-ai-logistica-viaggiante-section-leave-options",
-          "2026-12-23-ai-logistica-viaggiante-fsba",
-          "2026-12-23-ai-logistica-viaggiante-section-day",
-          "2026-12-23-ai-logistica-viaggiante-holiday-law",
           "2026-12-23-ai-logistica-viaggiante-common-part",
           "2026-12-23-ai-logistica-viaggiante-special-transport",
           "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-month-without-pay",
@@ -16027,7 +16015,8 @@
           "Now seen, and in agreement: art. 55 c. 11 (20% to the tenth day, 40% to the twentieth, no rate after it), art. 32 B c. 1 (a fine of at most three hours to INPS, suspensions of 1 to 5 and of 6 to 10 days), art. 48 cc. 1-4 (no sum and no paid time), art. 56 c. 22 (22 days of a year half at 40 and half at 20 hours are worth 16.5 whole days at both ends).",
           "Wrong answers, settled on the page image: a holiday of art. 60 c. 2 is worth 1/22 and not 1/26, and art. 71 names the Sunday alone, as two other answers of the model on the same pages say; art. 5 of the craft section is for the workers over 29, 'più di 29 anni', as its last answer says, where two earlier ones had them under it; the incentives of art. 4 bis bring the whole ROL and ex festività from the third year, 'avverranno dal terzo anno dall’assunzione', and not from their start; the E.A.R. of the craft section is out of the TFR, 'escluso il TFR', as another answer says.",
           "Open on the pages, with our reading declared in the data: the base and the period of the 1.5% of art. 38; the payments a year and the TFR of the 9.80% of art. 45; the EDR of 2021 in a month without pay; the days of ferie of an earlier year; the days before the first paid one in the second, third and fourth sickness of a cooperative member; the scale of art. 55 c. 15; the split of the further 0.40% of the FSBA above 15 employees.",
-          "Art. 20 c. 8 pays the fifteen days of the marriage leave and does not say what INPS owes: that is national data with a source of its own. The two months of the leave for gender violence on the employer are the five of art. 48 c. 5 less the three of the law."
+          "Art. 20 c. 8 pays the fifteen days of the marriage leave and does not say what INPS owes: that is national data with a source of its own. The two months of the leave for gender violence on the employer are the five of art. 48 c. 5 less the three of the law.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 35 to 30, out go what the packets of this file read in part or not at all and what is no value of a source (meta.inps_sectors, work_rules.insured_absence.injury.holiday.provenance, work_rules.insured_absence.legacy_section_injury.holiday.provenance, work_rules.leave_rules.termination.provenance, work_rules.sickness_rules.holiday.provenance). With them go 3 of the 13 ids of rechecks, whose list the entry no longer covers: 2026-12-23-ai-logistica-viaggiante-fsba, 2026-12-23-ai-logistica-viaggiante-section-day, 2026-12-23-ai-logistica-viaggiante-holiday-law."
         ]
       },
       {
@@ -16670,6 +16659,210 @@
           "Confirmed, arts. 1 and 61: 30.00 a month and once in the 13th; in the hour of overtime, read on the level 3 of the other staff, by the same arts. 13 and 61; 15.00 at half time and 22.50 for an apprentice at 75%.",
           "OPEN, art. 2 (p. 107): the clause of SAN.ARTI. does not repeat 'incide su tutti gli istituti' nor 'escluso il TFR'. The reader finds the element better grounded in the pay, by art. 61 ('eventuali altri aumenti comunque denominati'), and in the TFR too, up to 350.00 a year in its base; the engine keeps it out of the TFR, as the E.A.R. of art. 1 point 4. It is silent on the part time and on the apprentices: 25.00 whole for the reader, in proportion for the engine by D.Lgs. 81/2015 art. 7 c. 2.",
           "OPEN: the agreement of 17 December 2021 (p. 106) gives the 30.00 'con le modalità previste dagli accordi interconfederali in essere' and does not repeat the effects of point 4; and a 14th measured on the retribuzione globale could hold the 30.00 (22.50 for nine twelfths). The reader keeps the 13 payments, as the file does."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-logistica-trasporto-confetra-viaggiante-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: logistica-recheck (10 packets, 112 questions; blind); logistica corrections, injury months, maternity, members, suspension (7 packets, 31 questions; blind); logistica single questions (2 packets, 10 questions; blind). Blind: the pages and the questions, without our values. Five answers of older packets had our values in view. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.2.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.22.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "entry_pay",
+          "levels.fixed_allowances.EDR_2021",
+          "levels[*].base_salary",
+          "levels[*].fixed_allowances",
+          "levels[*].fixed_allowances EDR_2021",
+          "levels[*].fixed_allowances[EDR_2011]",
+          "levels[*].fixed_allowances[EDR_2011_SEZIONE_SECONDA]",
+          "levels[*].fixed_allowances[ELEMENTO_PEREQUATIVO]",
+          "levels[*].fixed_allowances[INDENNITA_MENSA_SEZIONE_SECONDA]",
+          "levels[*].fixed_allowances[INDENNITA_TRASPORTI_SPECIALI]",
+          "levels[*].fixed_allowances[MANEGGIO_DENARO]",
+          "levels[*].fixed_allowances[MANEGGIO_DENARO_SEZIONE_SECONDA]",
+          "levels[I110].transition_to",
+          "levels[L110].transition_to",
+          "levels[L116].transition_to",
+          "levels[].fixed_allowances[EDR_2021].indemnity_relevant",
+          "meta.inps_sectors",
+          "parameters.employer_funds",
+          "parameters.employer_options.equalisation_element",
+          "parameters.employer_options.patron_permits",
+          "parameters.fourteenth_accrual",
+          "parameters.fourteenth_payment_day",
+          "parameters.health_funds",
+          "parameters.health_funds.ebna",
+          "parameters.health_funds[ebilog]",
+          "parameters.health_funds[sanilog]",
+          "parameters.hourly_divisor",
+          "parameters.renewals",
+          "parameters.seniority_increments",
+          "parameters.seniority_increments.counted_after",
+          "parameters.seniority_increments.frozen_cohort",
+          "parameters.seniority_increments.in_service_cohort",
+          "parameters.solidarity_funds",
+          "parameters.thirteenth_payment_day",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.hours",
+          "work_rules.damage_charge",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.injury.holiday.provenance",
+          "work_rules.insured_absence.legacy_section_injury.holiday.provenance",
+          "work_rules.insured_absence.marriage_leave",
+          "work_rules.insured_absence.maternity",
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.leave_rules.period_hours",
+          "work_rules.leave_rules.permits",
+          "work_rules.leave_rules.termination",
+          "work_rules.leave_rules.termination.provenance",
+          "work_rules.legacy_section_absence_rules",
+          "work_rules.legacy_section_absence_rules.hours",
+          "work_rules.notice",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.cumulation.fixed_term_whole",
+          "work_rules.sickness_rules.holiday",
+          "work_rules.sickness_rules.holiday.provenance",
+          "work_rules.study_permits",
+          "work_rules.subsector_rules.artigianato.monthly_extra_months",
+          "work_rules.subsector_rules.artigianato.notice",
+          "work_rules.subsector_rules.artigianato.other_entry_pay",
+          "work_rules.subsector_rules.cooperazione_soci.accrual_by_hour",
+          "work_rules.subsector_rules.cooperazione_soci.injury_rules",
+          "work_rules.subsector_rules.cooperazione_soci.sickness_rules",
+          "work_rules.sunday_holidays",
+          "work_rules.sunday_holidays.excluded",
+          "work_rules.sunday_holidays.legacy_section",
+          "work_rules.sunday_holidays.legacy_section.excluded",
+          "work_rules.supplement_tfr",
+          "work_rules.supplement_tfr.second_level_bonus",
+          "work_rules.thermal_cure",
+          "work_rules.time_supplements.hourly_base_excluded",
+          "work_rules.time_supplements.hourly_base_method",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.normal_week",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bands[OT_ELASTICA_AUMENTO]",
+          "work_rules.time_supplements.overtime_bands[OT_ELASTICA_COLLOCAZIONE]",
+          "work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE]",
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.supplementary_excess",
+          "work_rules.travel_allowance",
+          "work_rules.travel_allowance.relocation_share",
+          "work_rules.travel_allowance.trip_agreement"
+        ],
+        "rechecks": [
+          "2026-11-01-ai-hourly-base",
+          "2026-11-06-ai-logistica-trasporto-confetra-viaggiante-apprentice-seniority",
+          "2026-11-08-ai-logistica-confetra-viaggiante-holiday",
+          "2026-11-09-ai-legacy-holiday",
+          "2026-11-10-ai-travelling-injury-holiday",
+          "2026-11-10-ai-coincident-holiday-travelling",
+          "2026-11-15-ai-logistica-trasporto-confetra-viaggiante-edr-2021",
+          "2026-12-16-ai-logistica-viaggiante-notice",
+          "2026-12-16-ai-logistica-viaggiante-extra-month-days",
+          "2026-12-18-ai-logistica-sanilog-apprentices",
+          "2026-12-18-ai-logistica-part-time",
+          "2026-12-18-ai-logistica-travelling-maternity",
+          "2026-12-19-ai-logistica-rider-steps",
+          "2026-12-19-ai-logistica-epa-apprentices",
+          "2026-12-22-ai-logistica-trasporto-confetra-viaggiante-priamo-fund",
+          "2026-12-22-ai-logistica-viaggiante-edr-2021-indemnities",
+          "2026-12-22-ai-logistica-viaggiante-indemnity-share",
+          "2026-12-23-ai-logistica-viaggiante-injury-indemnity",
+          "2026-12-23-ai-logistica-viaggiante-section-elements",
+          "2026-12-23-ai-logistica-viaggiante-section-holidays",
+          "2026-12-23-ai-logistica-viaggiante-cash-handling",
+          "2026-12-23-ai-logistica-viaggiante-section-leave-options",
+          "2026-12-23-ai-logistica-viaggiante-fsba",
+          "2026-12-23-ai-logistica-viaggiante-section-day",
+          "2026-12-23-ai-logistica-viaggiante-holiday-law",
+          "2026-12-23-ai-logistica-viaggiante-common-part",
+          "2026-12-23-ai-logistica-viaggiante-relocation",
+          "2026-12-23-ai-logistica-viaggiante-special-transport",
+          "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-supplement-tfr",
+          "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-month-without-pay",
+          "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-hours-of-absence",
+          "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-riders-travel",
+          "2026-12-23-ai-logistica-trasporto-confetra-viaggiante-overtime-rates",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-contract-week",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-minor-clauses",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-counted-amounts",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-blind-comparison",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-craft-notice-marriage",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-cooperative-members",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-plan-hires-and-calls",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-damages",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-bank-and-cures",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-bonus-tfr",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-trips",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-ratei",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-training-hours",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-hours-of-the-period",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-equalisation-base",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-renewal-increments",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-maternity-months",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-injury-months",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-corrections",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-members-inail-months",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-personal-leave",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-part-time-day",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-permits-unpaid-absence",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-fourteenth-accrual",
+          "2026-12-24-ai-logistica-trasporto-confetra-viaggiante-absence-hour",
+          "2026-12-25-ai-logistica-trasporto-confetra-viaggiante-element-in-pay"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
+            "sha256": "99d743d0924958c9cea8e80ec97377763090ad2b3b84d1a4bb8aa5900f0d6e24"
+          },
+          {
+            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20152%20del%2018-08-2015.pdf",
+            "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
+          }
+        ],
+        "findings": [
+          "levels[*].base_salary and parameters.renewals: read again blind on 26 December, thirteen parameters and four dates, all the same. The totals printed for F2 are 0.06 above the sum of their two parts at every date; the file has the parts.",
+          "levels[*].fixed_allowances: the rates were read (1.5% of the equalisation element, the share of the special transports); the monthly amounts are derived from them.",
+          "The second model contradicts these notes; read again on the page, the file is right: note 2: the levels named by the reader are of the non-travelling staff, another file; note 12: the 1/26 of six days is of the non-travelling staff, another file.",
+          "Words corrected on 26 December 2026, no value changed: note 10: note wrong: the file keeps the EPA apart from base_salary and fixed_allowances are not empty; note 13: note wrong: 230 is 140 of minimo and 90 of EPA; 290 is on no page.",
+          "Names of earlier entries that the file no longer has, listed here under the current one: work_rules.travel_allowance (was work_rules.travel).",
+          "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it.",
+          "4 October in a reduced sickness, section two: the list of the agreement does not have it. That the law does not add it is open: the second model finds that a pay paid by the month is not by that alone a pay 'in misura fissa'.",
+          "work_rules.leave_rules.termination: art. 73 c. 5 prints 1/26 for an employer of section two and the file pays each of the 22 days of ferie 1/22, declared, in favour of the worker; the second model calls it a possible reading that is not printed. That the permits left are due at once at the end is our reading too.",
+          "Names of notes and values that earlier entries use and the file no longer has, with what they stand for today, all listed here: coverage.notes.holiday_during_injury is note 0 (and 19); coverage.notes.coincident_holiday_payment has no note today, its rule is work_rules.sunday_holidays."
         ]
       }
     ],

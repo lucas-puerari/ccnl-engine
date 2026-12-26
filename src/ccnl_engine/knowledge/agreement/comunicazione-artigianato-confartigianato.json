@@ -99,7 +99,7 @@
       },
       {
         "kind": "info",
-        "text": "INPS SECTOR OF THE EMPLOYER: the CCNL has a Parte I for the artisan firms and a Parte II for the PMI and the micro-imprese that are not artisan. An artisan firm is classified artigianato; the others by the activity they carry out (art. 49 L. 88/1989), industria (printing) or terziario (agencies, web, photography). The employer states EmployerProfile.inps_sector; until it does the run is computed on the rates of the artigianato and has a missing_fact blocker. The FSBA is of the artisan firms alone (solidarity_funds.sectors).",
+        "text": "INPS SECTOR OF THE EMPLOYER: the CCNL has a Parte I for the artisan firms and a Parte II for the PMI and the micro-imprese that are not artisan. An artisan firm is classified artigianato; the others by the activity they carry out (art. 49 L. 88/1989), industria (printing) or terziario (agencies, web, photography). The employer states EmployerProfile.inps_sector; until it does the run is computed on the rates of the artigianato and has a missing_fact blocker. The FSBA is charged to the artisan firms (solidarity_funds.sectors); its regulation can bind bodies and firms tied to them too, which the file does not tell apart.",
         "capability": "inps_employer"
       },
       {
@@ -109,7 +109,7 @@
       },
       {
         "kind": "simplification",
-        "text": "APPRENTICESHIP COHORT: 'Le nuove percentuali retributive previste nell'art. 36 [...] trovano applicazione solo per i lavoratori assunti a far data dalla sottoscrizione dell'Accordo di rinnovo del 16 maggio 2022. Per tutti gli altri lavoratori continuano a trovare applicazione le previgenti percentuali retributive' (dichiarazione a verbale, renewal of 18 November 2024, p. 12). The file models the current percentages only; an apprentice hired before 16 May 2022 is paid on them, not on the previous tables. The tables before 16 May 2022 (art. 36 par. 7 of the CCNL 27 febbraio 2018, PDF p. 35) are the tracks named *_previgente_2018: the caller selects them with Apprentice.track for an apprentice hired before that day.",
+        "text": "APPRENTICESHIP COHORT: 'Le nuove percentuali retributive previste nell'art. 36 [...] trovano applicazione solo per i lavoratori assunti a far data dalla sottoscrizione dell'Accordo di rinnovo del 16 maggio 2022. Per tutti gli altri lavoratori continuano a trovare applicazione le previgenti percentuali retributive' (dichiarazione a verbale, renewal of 18 November 2024, p. 12). The tables before 16 May 2022 (art. 36 par. 7 of the CCNL 27 febbraio 2018, PDF p. 35) are the tracks named *_previgente_2018: the caller selects them with Apprentice.track for an apprentice hired before that day.",
         "capability": "base_salary",
         "monetary_impact": "unknown",
         "limitation": {
@@ -127,7 +127,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP (art. 36 Parte I, art. 3 Parte II, renewal 18 November 2024): each row of the table is a track (artigiane groups 1-3 with their 'figure a 2/3 anni', impiegati amministrativi, PMI); the caller picks the track with Apprentice.track where a level has several. The training ends after the months of the track, and the worker kept on has the pay of the level from the next day. Art. 6-bis (renewal p. 8) prolongs it by the suspensions of at least 30 days in all, and a school title may shorten it by a year (pp. 7-8): the caller then states Apprentice.training_ends_on. Level 6 is not apprenticeable."
+        "text": "APPRENTICESHIP (art. 36 Parte I, art. 3 Parte II, renewal 18 November 2024): each row of the table is a track (artigiane groups 1-3 with their 'figure a 2/3 anni', impiegati amministrativi, PMI); the caller picks the track with Apprentice.track where a level has several. The training ends after the months of the track, and the worker kept on has the pay of the level from the next day. Art. 6-bis (renewal p. 8) prolongs it by a suspension with the right to the job, or for a crisis, of at least 30 calendar days, reached also by adding up suspensions of more than 15 days each, and a school title 'attinente' shortens it by a year for the levels the clause names (pp. 7-8): the caller then states Apprentice.training_ends_on. Level 6 is not apprenticeable."
       },
       {
         "kind": "info",
@@ -150,7 +150,7 @@
       },
       {
         "kind": "source",
-        "text": "INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json)."
+        "text": "INPS RATES: the employer and worker rates of the artigianato come from the INPS tables of 2007 (circ. 136/2007, allegato 2) and 2014 (circ. 194/2014, allegato 1, Tabella 4.1), with the Fondo di garanzia TFR at the 0.20% of circ. 70/2023. No INPS table of the sector later than 2014 was found: that the same rates hold in 2026 is a maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). The contributions of every run rest on them."
       },
       {
         "kind": "info",
@@ -172,11 +172,7 @@
       },
       {
         "kind": "info",
-        "text": "TEXT IN FORCE: the CCNL signed on 18 November 2024 was published whole, with the renewal inside, by CNA (sha256 68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700). The clauses cited here on the signed text of 27 February 2018 are printed there with the same measures: art. 32 p. 30, arts. 25-28 pp. 27-28, art. 39 pp. 45-46, arts. 41-46 pp. 53-57, arts. 53-55 pp. 58-61, arts. 58-64 pp. 62-66, arts. 65-71 pp. 66-71. It is in force until 31 December 2026 (art. 2, p. 7), and after it until the next renewal."
-      },
-      {
-        "kind": "info",
-        "text": "REVIEWED READINGS: the clauses on which the independent reader leans the other way, or that it finds open, are listed with the amounts in the findings of the review 2026-12-25-gpt-comunicazione-artigianato-whole-recheck."
+        "text": "TEXT IN FORCE: the CCNL signed on 18 November 2024 was published whole, with the renewal inside, by CNA (sha256 68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700). The clauses cited here on the signed text of 27 February 2018 are printed there with the same measures, but for the 90 days more of comporto of a certified disability in art. 62: art. 32 p. 30, arts. 25-28 pp. 27-28, art. 39 pp. 45-46, arts. 41-46 pp. 53-57, arts. 53-55 pp. 58-61, arts. 58-64 pp. 62-66, arts. 65-71 pp. 66-71. It is in force until 31 December 2026 (art. 2, p. 7), and after it until the next renewal."
       }
     ]
   },
@@ -5451,7 +5447,7 @@
     "effective_until": null,
     "source": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
     "verification_status": "unverified",
-    "source_hash": "8cc9c42f4bdfaf91dace14e90cf7c23647443fa7b731cedf30213e0eec73be15",
+    "source_hash": "4d43922de2e60af94f94037c941e4e5dfd82c5d10b5c51f473511ed04e88f3ae",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9309,32 +9305,24 @@
         "rechecks": [
           "2026-11-08-ai-comunicazione-artigianato-confartigianato-fsba",
           "2026-11-08-ai-comunicazione-artigianato-apprenticeship",
-          "2026-11-14-ai-apprenticeship-percentages",
           "2026-11-14-ai-function-allowance",
-          "2026-11-14-ai-artigianato-apprentice-inps",
           "2026-11-15-ai-comunicazione-artigianato-confartigianato-comporto-window",
           "2026-11-15-ai-comunicazione-artigianato-confartigianato-previgente-apprenticeship",
           "2026-11-29-ai-comunicazione-artigianato-sunday-holidays",
           "2026-12-16-ai-comunicazione-notice",
           "2026-12-23-ai-overtime-rates",
-          "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift",
           "2026-12-25-ai-comunicazione-artigianato-absence-part-time",
-          "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other",
           "2026-12-25-ai-comunicazione-artigianato-entry-term-last-rows",
-          "2026-12-25-ai-comunicazione-artigianato-home-work-shifts-violence",
-          "2026-12-25-ai-comunicazione-artigianato-after-recheck"
+          "2026-12-25-ai-comunicazione-artigianato-home-work-shifts-violence"
         ],
         "checked": [
           "apprenticeship",
-          "coverage.notes",
           "fixed_term_entry_pay",
           "levels",
           "levels.1A.fixed_allowances",
           "parameters.apprentice_net_cap",
-          "parameters.employer_funds",
           "parameters.health_funds",
           "parameters.home_work",
-          "parameters.renewals",
           "parameters.seniority_increments",
           "parameters.solidarity_funds",
           "work_rules.absence_rules",
@@ -9349,15 +9337,13 @@
           "work_rules.sickness_rules",
           "work_rules.sickness_rules.comporto_windows",
           "work_rules.sickness_rules_by_category",
-          "work_rules.study_permits",
           "work_rules.subsector_rules",
           "work_rules.subsector_rules.ict.notice",
           "work_rules.sunday_holidays",
           "work_rules.time_supplements",
           "work_rules.time_supplements.individual_elements",
           "work_rules.time_supplements.overtime_bands",
-          "work_rules.time_supplements.week_divisors",
-          "work_rules.union_dues"
+          "work_rules.time_supplements.week_divisors"
         ],
         "outcome": "flagged",
         "sources": [
@@ -9406,7 +9392,137 @@
           "FOUND and not modelled: the impiegati in service on 1 January 1979 reach twelve increments (art. 67). The INPS rates of the qualified workers and the agreement of 17 December 2021 were not asked.",
           "The payslip of March 2026 at level 4 was computed by another payroll program from its own table: base salary, gross and TFR are the same to the cent, the other differences are in the validation packet.",
           "FSBA: the same amounts, 8.14 and 2.71 on 1,808.56 up to fifteen employees, 13.56 and 4.52 above. Over fifteen the CCNL (p. 16) still writes 0.45% and 0.15%, 8.14 and 2.71: the reader finds the regulation of the fund (art. 3) better grounded, as the file does. It leaves open whether 'il semestre precedente' of the headcount is the calendar one.",
-          "OPEN, injury at work in the trial period: art. 21 (p. 19) binds the firm to 'l'integrazione economica' for operai and impiegati, with no amount and no duration. The reader finds the figures of art. 69 less grounded there, since they are of the impiegato 'non in prova'. The file takes them as the reading more favourable to the worker: 561.17 for 2 to 31 March 2026 against 125.21 of the law alone."
+          "OPEN, injury at work in the trial period: art. 21 (p. 19) binds the firm to 'l'integrazione economica' for operai and impiegati, with no amount and no duration. The reader finds the figures of art. 69 less grounded there, since they are of the impiegato 'non in prova'. The file takes them as the reading more favourable to the worker: 561.17 for 2 to 31 March 2026 against 125.21 of the law alone.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 33 to 28, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes, parameters.employer_funds, parameters.renewals, work_rules.study_permits, work_rules.union_dues). With them go 5 of the 16 ids of rechecks, whose list the entry no longer covers: 2026-11-14-ai-apprenticeship-percentages, 2026-11-14-ai-artigianato-apprentice-inps, 2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift, 2026-12-25-ai-comunicazione-artigianato-funds-seniority-other, 2026-12-25-ai-comunicazione-artigianato-after-recheck."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-comunicazione-artigianato-confartigianato-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: comunicazione blind packets (11 packets, 104 questions; blind); comunicazione rest (2 packets, 8 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries. Added at 11:46: a blind reading of the points that were left out (packet leftovers-9, one question each).",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "coverage.notes",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.2.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.22.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "fixed_term_entry_pay",
+          "levels",
+          "levels.1A.fixed_allowances",
+          "parameters.apprentice_net_cap",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "parameters.home_work",
+          "parameters.renewals",
+          "parameters.seniority_increments",
+          "parameters.solidarity_funds",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules_by_category",
+          "work_rules.fine_caps",
+          "work_rules.injury_rules_by_category",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.leave_rules",
+          "work_rules.notice",
+          "work_rules.regular_shift_premiums",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.study_permits",
+          "work_rules.subsector_rules",
+          "work_rules.subsector_rules.ict.notice",
+          "work_rules.sunday_holidays",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.week_divisors",
+          "work_rules.union_dues"
+        ],
+        "rechecks": [
+          "2026-11-08-ai-comunicazione-artigianato-confartigianato-fsba",
+          "2026-11-08-ai-comunicazione-artigianato-apprenticeship",
+          "2026-11-14-ai-apprenticeship-percentages",
+          "2026-11-14-ai-function-allowance",
+          "2026-11-14-ai-artigianato-apprentice-inps",
+          "2026-11-15-ai-comunicazione-artigianato-confartigianato-previgente-apprenticeship",
+          "2026-11-29-ai-comunicazione-artigianato-sunday-holidays",
+          "2026-12-16-ai-comunicazione-notice",
+          "2026-12-23-ai-overtime-rates",
+          "2026-12-25-ai-comunicazione-artigianato-leave-sickness-shift",
+          "2026-12-25-ai-comunicazione-artigianato-absence-part-time",
+          "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other",
+          "2026-12-25-ai-comunicazione-artigianato-entry-term-last-rows",
+          "2026-12-25-ai-comunicazione-artigianato-home-work-shifts-violence",
+          "2026-12-25-ai-comunicazione-artigianato-after-recheck"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          },
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2021/02/20140513_CCNL-COMUNICAZIONE.pdf",
+            "sha256": "7a639e8af0f9daa994bba2378bce7270710781af3be3f331e37c0d3b744927ce"
+          },
+          {
+            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585",
+            "sha256": "d1c98be93c3e6a4041b1e09d6a7d7222edc6aebbcb3be0d5d2b1b9dd8f8622ca"
+          },
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2024/11/20241118-Accordo-di-rinnovo-CCNL-Area-Comunicazione-FIRMATO.pdf",
+            "sha256": "f048b41ae48a31980ac336c5c0a910983ce1f41499308c286b500f618cd20146"
+          },
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
+            "sha256": "68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700"
+          },
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2026/09/Verbale-integrativo-del-CCNL-Area-Comunicazione-Norme-particolari-per-i-quadri-15-luglio-2026.pdf",
+            "sha256": "b446156243c13ea1a6e738004e846a9d1aeb546cebbcdf1da6ebea726b0954de"
+          },
+          {
+            "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2018%2F%2F18664.pdf",
+            "sha256": "440fbbd1d70618844562748f4bdc95f41384214b6dbe2db98a33111d59b0f4b0"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151664",
+            "sha256": "4f38d81be256b2df27633602bf277408950d8282fca764e5108c5ad3fe850ab2"
+          }
+        ],
+        "findings": [
+          "work_rules.union_dues: 1% on 173 hours was read; the text says monthly and gives no number of months (the file: 12).",
+          "The second model contradicts these notes; read again on the page, the file is right: note 15: the nota a verbale of 15 July 2026 excludes arrears.",
+          "Names of earlier entries that the file no longer has, listed here under the current one: work_rules.sickness_rules (was work_rules.sickness_rules.comporto_windows).",
+          "Note 19: 12 months as 365 days is a reading. Note 6: the months of an apprenticeship before 2025 are left out of the increments alone; for the other rights art. 36 n. 16 counts them.",
+          "INPS RATES, read blind: the tables of 2007 (circ. 136/2007, p. 14) and of 2014 (circ. 194/2014, Tabella 4.1) give the same figures: worker 9.19, employer 26.93 for an operaio and 24.71 for an impiegato; Fondo di garanzia 0.20 (circ. 70/2023). The second model finds no table of the sector after 2014: the continuity to 2026 is our decision, not on a page. The words of the note were corrected, no value changed.",
+          "Note 22, read blind on the texts of 2018 and of 2024: in force until 31 December 2026 and after it until the renewal; the later pages are as cited. One measure differs, art. 62: 90 days more of comporto for a certified disability, which the note did not say and now says. Not compared by the second model, for gaps in the copy of 2018 or in the machine reading: arts. 32 and 71 beyond their first part, the levels of the table of art. 63."
         ]
       }
     ]

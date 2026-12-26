@@ -97,7 +97,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "CONSOLIDATED MINIMUMS: the values in base_salary are the 'consolidated table minimums' of the CCNL Federmeccanica-Assistal, which incorporate base pay, contingenza, and EDR into a single figure (Federmeccanica practice since 2001). For this reason fixed_allowances is empty for all levels."
+        "text": "CONSOLIDATED MINIMUMS: the values in base_salary are the 'consolidated table minimums' of the CCNL Federmeccanica-Assistal, which incorporate base pay, contingenza, and EDR into a single figure. For this reason fixed_allowances is empty for all levels."
       },
       {
         "kind": "info",
@@ -105,27 +105,27 @@
       },
       {
         "kind": "info",
-        "text": "JUNE 2024 AND JUNE 2026 TRANCHES: June 2024 read in the signed minutes of 11 June 2024; June 2026 in the renewal of 22 November 2025 (ratified by the referendum of 18-20 February 2026), whose June 2026 tranche absorbs the IPCA share set by the minutes of 16 June 2026."
+        "text": "JUNE 2024 AND JUNE 2026 TRANCHES: June 2024 read in the signed minutes of 11 June 2024; June 2026 in the renewal of 22 November 2025, whose June 2026 tranche absorbs the IPCA share set by the minutes of 16 June 2026."
       },
       {
         "kind": "info",
-        "text": "SENIORITY INCREMENTS: the proposal to replace monthly increments with a one-off 'early settlement' was rejected in the 2025-2028 negotiations (renewal of 22 November 2025). Increments remain recurring monthly additions under Art. 6, Sez. Quarta Tit. IV, of the CCNL of 5 February 2021 (physical pp. 175-176), where the amounts by level are read."
+        "text": "SENIORITY INCREMENTS: recurring monthly additions under Art. 6, Sez. Quarta Tit. IV, of the CCNL of 5 February 2021 (physical pp. 175-176), where the amounts by level are read."
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP: professionalizzante (accordo integrativo 20/04/2021). Eligible levels: D2, C1, C2, C3, B1, B2, B3 (D1 and A1 excluded). Pay: 85% (first third), 90% (second third), 95% (third third), then classified at destination. Three duration tracks: 36m (standard), 30m (diploma EQF 4-7 consistent with profession), 24m (D2 serial repetitive production only). Source: accordo 20/04/2021 Federmeccanica art. 'Apprendistato professionalizzante', reproduced in MySolution circolare Marini 13/05/2021."
+        "text": "APPRENTICESHIP: professionalizzante (annex of the CCNL of 5 February 2021, printed pp. 263-267, hires from 1 June 2021). Eligible levels: D2, C1, C2, C3, B1, B2, B3 (D1 and A1 excluded). Pay: 85% (first third), 90% (second third), 95% (third third), then classified at destination. Three duration tracks: 36m (standard), 30m (diploma EQF 4-7 consistent with profession), 24m (D2 serial repetitive production only)."
       },
       {
         "kind": "info",
-        "text": "HOURLY DIVISOR: 173 hours/month (40 h/week × 52/12 = 173.33 rounded to 173, Federmeccanica standard)."
+        "text": "HOURLY DIVISOR: 173 hours/month (Section four, Title IV, art. 3)."
       },
       {
         "kind": "info",
-        "text": "MONTHLY PAYMENTS: 13 (thirteenth month). The fourteenth month is not provided for in the Federmeccanica CCNL. The performance bonus/variable company element is not modelled (layer 3)."
+        "text": "MONTHLY PAYMENTS: 13 (thirteenth month). The CCNL has no clause on a fourteenth month. The performance bonus/variable company element is not modelled (layer 3)."
       },
       {
         "kind": "info",
-        "text": "INPS: the employer rates of contribution/2026/industria.json for an impiegato are IVS 23.81% plus 4.65% up to 15 employees (28.46%), plus 5.25% from 16 to 50 (29.06%) and plus 5.55% from 51 (29.36%); the cost table of the Ministry of Labour of June 2026 (DD 82 of 5 October 2026) applies 29.36%. INAIL (4.417% in that table) is not computed by the engine (review of 2026-10-30)"
+        "text": "INPS: the employer rates of contribution/2026/industria.json for an impiegato are IVS 23.81% plus 4.65% up to 15 employees (28.46%), plus 5.25% from 16 to 50 (29.06%) and plus 5.55% from 51 (29.36%); the cost table of the Ministry of Labour of June 2026 (DD 82 of 5 October 2026) applies 29.36%. INAIL (4.417% in that table) is not computed by the engine."
       },
       {
         "kind": "info",
@@ -133,7 +133,7 @@
       },
       {
         "kind": "info",
-        "text": "OVERTIME/NIGHT/HOLIDAY: Art. 7 Sez. Quarta Titolo III of the CCNL of 5 February 2021 (physical pp. 160-161): for work not in shifts, overtime 25% for the first two hours and 30% after, night overtime 50%, holiday overtime 55%, night holiday overtime 75%, as the overtime bands model. The renewal of 22 November 2025 leaves the percentages of art. 7 (\"Omissis\", p. 35 of the signed scan) and adds only the 8% of the quote esenti (note below)."
+        "text": "OVERTIME/NIGHT/HOLIDAY: Art. 7 Sez. Quarta Titolo III of the CCNL of 5 February 2021 (physical pp. 160-161): for work not in shifts, overtime 25% for the first two hours and 30% after, night overtime 50%, holiday overtime 55%, night holiday overtime 75%, as the overtime bands model. The renewal of 22 November 2025 leaves the percentages of art. 7 (\"Omissis\", p. 35 of the ipotesi; pp. 120-121 of the definitive text) and adds only the 8% of the quote esenti (note below)."
       },
       {
         "kind": "info",
@@ -155,7 +155,7 @@
       },
       {
         "kind": "info",
-        "text": "TRAVEL AND ON-CALL ALLOWANCES (Art. 7 Trasferta p. 61, Art. 6 Reperibilità p. 158 of the CCNL 2021; adjusted each June by IPCA per the renewal of 22 November 2025, p. 2): event-driven. From 1 June 2026 (minutes of 16 June 2026): trasferta intera 51.29, pasto 13.13, pernottamento 25.03; reperibilità by level group D1-D2-C1 / C2-C3 / B1+ per 16h worked day, 24h rest day, 24h holiday and per week. A StandbyEvent is paid at the rates of work_rules.standby_rules (from 1 June 2025; the earlier rates are not extracted) plus 5.00 for each call; a TravelAllowanceEvent pays the daily_amount the caller states, since the file holds no trasferta amounts (review of 2026-10-30)"
+        "text": "TRAVEL AND ON-CALL ALLOWANCES (Art. 7 Trasferta p. 61, Art. 6 Reperibilità p. 158 of the CCNL 2021; adjusted each June by IPCA per the renewal of 22 November 2025, p. 2): event-driven. From 1 June 2026 (minutes of 16 June 2026): trasferta intera 51.29, pasto 13.13, pernottamento 25.03; reperibilità by level group D1-D2-C1 / C2-C3 / B1+ per 16h worked day, 24h rest day, 24h holiday and per week. A StandbyEvent is paid at the rates of work_rules.standby_rules (from 1 June 2025; the earlier rates are not extracted) plus 5.00 for each call; a TravelAllowanceEvent with no daily_amount pays the quotas of work_rules.travel_allowance (from 1 June 2021), by the meals and the overnight stay the caller states."
       },
       {
         "kind": "info",
@@ -244,7 +244,7 @@
       {
         "kind": "info",
         "capability": "sickness",
-        "text": "PIECEWORK IN THE ABSENCES (definitive text signed on 29 July 2026, Section four, Title VI): the sickness (art. 2, p. 160) is topped up to the 'normale trattamento economico complessivo netto che avrebbe percepito se avesse lavorato', the injury (art. 1, p. 156) to what the worker 'avrebbe percepito se avesse lavorato', the maternity (art. 4, p. 162) has 'l'intera retribuzione globale': the piecework profit is part of both. The clauses do not say how the profit is measured. It is an hourly quantity and the text asks for what the worker 'avrebbe percepito se avesse lavorato', so each hour he would have worked in the days away holds the hourly average: 60.00 for five days, Monday to Friday, at 1.50 euro an hour. The other reading takes the days over 26 as the fixed pay does, 259.50 x 5 / 26 = 49.90. A month is of 173 hours whatever its working days, and the hours away are never over it. The average is that of the quarter before, the window of the ferie (Title III art. 10, p. 124: 'l'utile medio di cottimo realizzato nei periodi di paga del trimestre immediatamente precedente la corresponsione delle ferie'); the text of the sickness names none. The holiday of a weekday counts for the hours of the day: art. 9 (p. 124) brings a holiday of points b) and c) in a sickness, an injury or a maternity to 'l'intera retribuzione globale', and L. 260/1949 art. 5 pays it to who is paid by piecework on the 'media oraria'. In a reduced band the average has the rate of the band. The run pays it when PeriodFacts.piecework_hourly_average is stated and gives a notice when a pieceworker is away without it. The compulsory paternity leave and the 90 days of gender-violence leave INPS pays have it in the TFR base alone: the law pays them on another base ('voci fisse e continuative', D.Lgs. 80/2015 art. 24 c. 4); the months the CCNL adds to the second, 'retribuiti' with no base named, have it as pay. TFR PAST THE COMPORTO: the injury (p. 157) and the sickness (p. 161) are useful for the TFR 'nei limiti dei periodi fissati per la conservazione del posto'. The run keeps the pay in the TFR base past the comporto too, while the employment goes on, as art. 2120 c. 3 c.c. sets no end, and the average follows it. The strict reading takes both out: for a C3 with its scatti, hired in January 2020, 2,247.18 a month in March 2026, 166.46 of TFR a month, 19.22 more with the average at 1.50 euro an hour. The marriage leave (Title VI art. 3, p. 161) has the same words, and so do some permits: the run adds no average to them by itself, and the hours are stated as a PieceworkEvent with the guarantee average, as those of the ferie."
+        "text": "PIECEWORK IN THE ABSENCES (definitive text of the CCNL of 22 November 2025, signed on 29 July 2026, p. 236; Section four, Title VI): the sickness (art. 2, p. 160) is topped up to the 'normale trattamento economico complessivo netto che avrebbe percepito se avesse lavorato', the injury (art. 1, p. 156) to what the worker 'avrebbe percepito se avesse lavorato', the maternity (art. 4, p. 162) has 'l'intera retribuzione globale': the piecework profit is part of both. The clauses do not say how the profit is measured. It is an hourly quantity and the text asks for what the worker 'avrebbe percepito se avesse lavorato', so each hour he would have worked in the days away holds the hourly average: 60.00 for five days, Monday to Friday, at 1.50 euro an hour. The other reading takes the days over 26 as the fixed pay does, 259.50 x 5 / 26 = 49.90. A month is of 173 hours whatever its working days, and the hours away are never over it. The average is that of the quarter before, the window of the ferie (Title III art. 10, p. 124: 'l'utile medio di cottimo realizzato nei periodi di paga del trimestre immediatamente precedente la corresponsione delle ferie'); the text of the sickness names none. The holiday of a weekday counts for the hours of the day: art. 9 (p. 124) brings a holiday of points b) and c) in a sickness, an injury or a maternity to 'l'intera retribuzione globale', and L. 260/1949 art. 5 pays it to who is paid by piecework on the 'media oraria'. In a reduced band the average has the rate of the band. The run pays it when PeriodFacts.piecework_hourly_average is stated and gives a notice when a pieceworker is away without it. The compulsory paternity leave and the 90 days of gender-violence leave INPS pays have it in the TFR base alone: the law pays them on another base ('voci fisse e continuative', D.Lgs. 80/2015 art. 24 c. 4); the months the CCNL adds to the second, 'retribuiti' with no base named, have it as pay. TFR PAST THE COMPORTO: the injury (p. 157) and the sickness (p. 161) are useful for the TFR 'nei limiti dei periodi fissati per la conservazione del posto'. The run keeps the pay in the TFR base past the comporto too, while the employment goes on, as art. 2120 c. 3 c.c. sets no end, and the average follows it. The strict reading takes both out: for a C3 with its scatti, hired in January 2020, 2,247.18 a month in March 2026, 166.46 of TFR a month, 19.22 more with the average at 1.50 euro an hour. The marriage leave (Title VI art. 3, p. 161) has the same words, and so do some permits: the run adds no average to them by itself, and the hours are stated as a PieceworkEvent with the guarantee average, as those of the ferie."
       }
     ]
   },
@@ -4563,7 +4563,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "1cdecac032866dc9b3323c38b791f8deea721eaafe68173ae9e7406e9c874084",
+    "source_hash": "ce908670da7ee886fe2c719c4ae62bb7bf12efd1889bbce4b129e9fdd0b481f2",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },
@@ -10762,34 +10762,26 @@
           "2026-12-23-ai-metalmeccanico-federmeccanica-holiday-overtime-rest",
           "2026-12-23-ai-metalmeccanico-federmeccanica-fixed-term-sickness",
           "2026-12-23-ai-metalmeccanico-federmeccanica-yearly-quotas",
-          "2026-12-23-ai-metalmeccanico-federmeccanica-disability-violence-bank",
           "2026-12-23-ai-metalmeccanico-federmeccanica-dual-apprentices",
           "2026-12-23-ai-metalmeccanico-federmeccanica-child-sickness",
-          "2026-12-23-ai-metalmeccanico-federmeccanica-military-recall",
           "2026-12-23-ai-metalmeccanico-federmeccanica-first-level-permits",
           "2026-12-23-ai-metalmeccanico-federmeccanica-union-dues",
           "2026-12-23-ai-metalmeccanico-federmeccanica-standby-calls",
           "2026-12-23-ai-metalmeccanico-federmeccanica-yearly-element",
           "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling",
-          "2026-12-23-ai-metalmeccanico-federmeccanica-insured-permits",
           "2026-12-23-ai-metalmeccanico-federmeccanica-travel",
-          "2026-12-23-ai-metalmeccanico-federmeccanica-piecework",
-          "2026-12-23-ai-metalmeccanico-federmeccanica-level-passages"
+          "2026-12-23-ai-metalmeccanico-federmeccanica-piecework"
         ],
         "checked": [
           "dual_apprenticeship[*]",
-          "levels",
           "levels[*].fixed_allowances[MANEGGIO_DENARO]",
           "parameters.health_funds",
           "parameters.holiday_bonus",
           "work_rules.absence_rules.reasons",
           "work_rules.fine_caps",
-          "work_rules.insured_absence.gender_violence",
           "work_rules.insured_absence.injury",
           "work_rules.insured_absence.marriage_leave",
           "work_rules.insured_absence.maternity.holiday",
-          "work_rules.insured_absence.medical_permit",
-          "work_rules.insured_absence.military_recall",
           "work_rules.leave_rules.banked_overtime",
           "work_rules.leave_rules.entitlement_tiers",
           "work_rules.leave_rules.permits",
@@ -10828,7 +10820,8 @@
           "Flagged, gender violence (p. 183): the text says three months and not 90 days at the cost of the employer. 90 days kept and declared.",
           "Flagged, permits for a sick child (pp. 163-164): the reader takes three days for each parent. The file keeps three for each child and declares the other reading: 206.88 for a second child.",
           "Flagged, managers in the standby (pp. 64-67, 118): the reader leaves B2, B3 and A1 out. The file pays who does not state the role and asks for it: 59.27 for a whole week.",
-          "The comparison did not settle on the pages given: whether a top-up to a holiday is gross or net, the start dates before 2025, and the premiums of the regular hours in the TFR, for which the reader of the law points to art. 2120 c.c. The file declares its reading of each."
+          "The comparison did not settle on the pages given: whether a top-up to a holiday is gross or net, the start dates before 2025, and the premiums of the regular hours in the TFR, for which the reader of the law points to art. 2120 c.c. The file declares its reading of each.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 34 to 30, out go what the packets of this file read in part or not at all and what is no value of a source (levels, work_rules.insured_absence.gender_violence, work_rules.insured_absence.medical_permit, work_rules.insured_absence.military_recall). With them go 4 of the 25 ids of rechecks, whose list the entry no longer covers: 2026-12-23-ai-metalmeccanico-federmeccanica-disability-violence-bank, 2026-12-23-ai-metalmeccanico-federmeccanica-military-recall, 2026-12-23-ai-metalmeccanico-federmeccanica-insured-permits, 2026-12-23-ai-metalmeccanico-federmeccanica-level-passages."
         ]
       },
       {
@@ -11057,6 +11050,161 @@
           "Same result: hired in April, whole; a fixed term with less than three months in the year, 0, the months of the year before not counted; leave without indemnity all year, 0; parental leave with the INPS indemnity, whole; part time, whole.",
           "OPEN: the words do not say when the probation must be over, nor whether a leave of a part of the period takes the right away, nor whether the months of a fixed term must be worked before the amount is given. The file declares the three readings with the other result.",
           "Leaving on 31 March 2026 keeps it, leaving on 30 April 2027 does not."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-metalmeccanico-federmeccanica-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: metalmeccanico-recheck and its rounds 2 and 3 (19 packets, 188 questions; questions first); federmeccanica clauses (1 packet, 15 questions; blind); federmeccanica June 2025 (2 packets, 6 questions; blind). Blind: the pages and the questions, without our values. Questions first: the answers were written before the values of the file were opened. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.2.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.22.text",
+          "coverage.notes.23.text",
+          "coverage.notes.24.text",
+          "coverage.notes.25.text",
+          "coverage.notes.26.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "dual_apprenticeship[*]",
+          "levels",
+          "levels[*].fixed_allowances[MANEGGIO_DENARO]",
+          "parameters.employer_funds",
+          "parameters.equalisation_element",
+          "parameters.health_funds",
+          "parameters.health_funds[flexible_benefits]",
+          "parameters.holiday_bonus",
+          "parameters.renewals[*].allowances",
+          "parameters.seniority_increments",
+          "work_rules.absence_rules.hours",
+          "work_rules.absence_rules.reasons",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.marriage_leave",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.maternity.holiday",
+          "work_rules.insured_absence.medical_permit",
+          "work_rules.insured_absence.military_recall",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.leave_rules.entitlement_tiers",
+          "work_rules.leave_rules.permits",
+          "work_rules.notice",
+          "work_rules.parental_hourly",
+          "work_rules.piecework",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.cumulation.disability",
+          "work_rules.sickness_rules.cumulation.fixed_term_proportion",
+          "work_rules.standby_rules.managers",
+          "work_rules.standby_rules.travel_share",
+          "work_rules.subsector_rules.steel.crew_cover",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.hourly_divisor_weekly_hours",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bands[OT_DIURNO_EXTRA]",
+          "work_rules.time_supplements.overtime_bands[OT_NOTTURNO_TURNI_EXTRA]",
+          "work_rules.time_supplements.overtime_bands[OT_SABATO]",
+          "work_rules.time_supplements.overtime_bands[OT_SABATO_OLTRE_2_ORE]",
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.week_divisors",
+          "work_rules.travel_allowance",
+          "work_rules.union_dues"
+        ],
+        "rechecks": [
+          "2026-12-22-ai-metalmeccanico-federmeccanica-cometa-enrolment-fee",
+          "2026-12-22-ai-metalmeccanico-federmeccanica-daily-overtime",
+          "2026-12-23-ai-patron-saint-holiday",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-injury-sickness-notice",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-discontinuous-weeks",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-saint-francis-sunday",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-sunday-rest",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-seniority-permits",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-supplement-tfr",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-equalising-element-weeks",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-apprentice-injury-probation",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-fine-cap",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-maternity-length",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-holiday-overtime-rest",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-fixed-term-sickness",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-yearly-quotas",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-disability-violence-bank",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-dual-apprentices",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-child-sickness",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-military-recall",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-union-dues",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-standby-calls",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-yearly-element",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-cash-handling",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-insured-permits",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-travel",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-piecework",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-level-passages",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-permits-by-days",
+          "2026-12-23-ai-metalmeccanico-federmeccanica-whole-contract",
+          "2026-12-24-ai-metalmeccanico-federmeccanica-renewal-allowances",
+          "2026-12-24-ai-metalmeccanico-federmeccanica-absence-hour",
+          "2026-12-25-ai-metalmeccanico-federmeccanica-welfare-conditions"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fiom-cgil.it/images/CCNL/INDUSTRIA/2021_02_05-CCNL-federmeccanica.pdf",
+            "sha256": "ff182dd8aeb42b15b236c48775030a12720b9affabba460d38e426ec7be5c151"
+          },
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf",
+            "sha256": "4feefd5872effa1335bcc60799a3a99279c7194a079c1482472fb4a5dd47bf6d"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/06/20250612-CCNL-Federmeccanica-Assistal-IPCA-NEI-VERBALE-MINIMI-giugno-2025-trasferta-e-reperibilita-1.pdf",
+            "sha256": "e60921cadc971b86632a284ae357f6e55804c9737b7d41be831112ff56349360"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
+            "sha256": "37152685c30627ee755fa5593faee689db76fa42a70b87f30661e9561f40f4ec"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260616-CCNL-Federmeccanica-Assistal-IPCA-Minimi-giugno-2026-trasferta.pdf",
+            "sha256": "67faca45b8d363b7d9c11e309daea103f05ccc1d4793321846c8ed0b0e4b0195"
+          },
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2022/11/CCNL-140x206-DEF-Fim-Fiom-Uilm-1.pdf",
+            "sha256": "620e18590c0ebe3a4cdc36c367a4005b9775eae60b359914e8b6f286a2479147"
+          }
+        ],
+        "findings": [
+          "work_rules.insured_absence.gender_violence, not settled: the months were read, three of them by law; who pays is not on the pages.",
+          "work_rules.travel_allowance: the report calls the travel inside the working hours a mismatch, as the clause pays the normal pay and the file has 0. The month already holds that pay: no money moves.",
+          "parameters.employer_funds, MetApprendo: the reader places it in Title VI, the file said Title V. A label.",
+          "Names of earlier entries that the file no longer has, listed here under the current one: work_rules.leave_rules.permits (was work_rules.leave_rules.permits[rol].first_level_hours).",
+          "Notes with a part that no page given to the second model confirms, not listed: 7 (INPS).",
+          "Note 7: the Ministry prints 29.36% whole; the parts of the INPS rate (23.81% and the 4.65, 5.25 and 5.55%) are on no page the second model had.",
+          "Note 12 said that the file has no amounts of the trasferta: it has them from June 2021. The rates of the on-call duty from June 2022 to May 2025, missing in the file, are printed in the minutes of 2022, 2023 and 2024.",
+          "Note 26: the quarter as the window of the piecework average in a sickness and the TFR past the comporto are readings, open; the second model finds them possible and not settled by the words."
         ]
       }
     ],

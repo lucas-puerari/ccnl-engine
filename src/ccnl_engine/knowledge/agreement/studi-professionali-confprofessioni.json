@@ -56,7 +56,7 @@
       },
       {
         "kind": "info",
-        "text": "TRANCHES: four tranches, 01/03/2024, 01/10/2024, 01/10/2025, 01/12/2026 (Art. 140 CCNL 16/02/2024, tables pp. 71-73 of the integrale; the April 2026 testo ufficiale reproduces them). The CCNL runs to 15/02/2027."
+        "text": "TRANCHES: four tranches, 01/03/2024, 01/10/2024, 01/10/2025, 01/12/2026 (Art. 140 CCNL 16/02/2024, tables pp. 71-73 of the integrale; the April 2026 testo ufficiale reproduces them). The CCNL runs from 16/02/2024 to 15/02/2027 (text of April 2026, PDF p. 19)."
       },
       {
         "kind": "info",
@@ -76,15 +76,15 @@
       },
       {
         "kind": "info",
-        "text": "SOLIDARITY FUND: the studi professionali pay the Fondo di solidarietà bilaterale per le attività professionali (D.I. 21 May 2024 art. 6) in place of the FIS and owe no CIGS (D.Lgs. 148/2015 art. 20 c. 3-bis): parameters.solidarity_fund replaces the FIS and CIGS shares of the terziario rates with the thirds of 0.50%, 0.80% and 1% by headcount. Up to 15 employees the rates coincide; above 15 the employer pays 0.46 points and the worker 0.24 points less than the terziario rates."
+        "text": "SOLIDARITY FUND: the studi professionali pay the Fondo di solidarietà bilaterale per le attività professionali (D.I. 21 May 2024 art. 6) in place of the FIS and owe no CIGS (D.Lgs. 148/2015 art. 20 c. 3-bis): parameters.solidarity_fund replaces the FIS and CIGS shares of the terziario rates with the thirds of 0.50%, 0.80% and 1% by headcount. Up to 15 employees the ordinary rates coincide; above 15 the employer pays about 0.46 points and the worker about 0.24 points less than the terziario rates."
       },
       {
         "kind": "info",
-        "text": "CNEL code H442: confirmed from the CNEL archive 'Studi Professionali — Confprofessioni'. Workers covered: 317,554 (UNIEMENS 2022)."
+        "text": "CNEL code H442: archive of the CNEL, deposit 195625 (text of 16 February 2024)."
       },
       {
         "kind": "info",
-        "text": "BILATERAL CONTRIBUTION: EBIPRO and CADIPROF are paid with a unified contribution of EUR 29 a month for 12 months, EUR 2 of it by the worker (Art. 13), modelled as the contractual funds cadiprof (20 EUR, health fund) and ebipro (7 + 2 EUR); an employer outside the bilateral system owes the worker 43 EUR for 14 months instead. The CADIPROF enrolment of EUR 24 (Art. 16) is posted once, in the month of the hiring of a worker no earlier studio enrolled."
+        "text": "BILATERAL CONTRIBUTION: EBIPRO and CADIPROF are paid with a unified contribution of EUR 29 a month for 12 months, EUR 2 of it by the worker (Art. 13), modelled as the contractual funds cadiprof (20 EUR, health fund) and ebipro (7 + 2 EUR); an employer outside the bilateral system owes the worker 43 EUR for 14 months, in the TFR too, and 'oltre al suddetto importo' refunds the cost of the benefits the worker would have had, which the caller states. The CADIPROF enrolment of EUR 24 (Art. 16) is 'una tantum' for each beneficiary: posted once, in the month of the hiring, for a worker no earlier studio enrolled, a reading."
       },
       {
         "kind": "info",
@@ -110,7 +110,7 @@
       },
       {
         "kind": "info",
-        "text": "FLEXIBILITY PERMITS (Art. 92, pp. 47-48): in a yearly programme of flexibility (EmployerProfile.flexibility_programme_month) a week over 40 hours earns 30 minutes of permit up to 44 hours and 60 minutes up to 48 (FlexibilityWeekEvent: the hours worked), not absorbed by other reductions; the hours not taken are paid with the 15% overtime premium of Art. 95 (OT_DIURNO) on the pay of the sixth month after the last month of the programme year, and at the end of the employment. A week over 48 hours is outside the regime and earns nothing. The unused ROL and ex festività are paid at the deadline of Art. 91 c. 5 and the holidays on a Sunday by Art. 97 C.",
+        "text": "FLEXIBILITY PERMITS (Art. 92, pp. 47-48): in a yearly programme of flexibility (EmployerProfile.flexibility_programme_month) a week over 40 hours earns 30 minutes of permit up to 44 hours and 60 minutes up to 48 (FlexibilityWeekEvent: the hours worked), not absorbed by other reductions; the hours not taken are paid with the overtime premium of Art. 95 (the engine takes the daytime 15%, OT_DIURNO) 'entro e non oltre il sesto mese successivo' to the programme year: the engine pays them in the sixth month, or at the end of the employment. The clause gives no permit for a week over 48 hours, and the engine adds none. The unused ROL and ex festività are paid at the deadline of Art. 91 c. 5 and the holidays on a Sunday by Art. 97 C.",
         "capability": "leave"
       },
       {
@@ -119,7 +119,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 58: the indennità di disponibilità of the lavoro intermittente, 30%.",
+        "text": "Art. 58: the indennità di disponibilità of the lavoro intermittente, owed only to who guarantees the availability: at least 30% of the normal pay with the ratei of the extra months. The engine pays the 30%.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -159,7 +159,7 @@
       },
       {
         "kind": "info",
-        "text": "Art. 110(8): compulsory maternity and paternity holiday top-ups are modelled for leave days."
+        "text": "Art. 110 c. 8: the holidays that fall in the compulsory maternity or paternity leave are topped up to 100% of the daily pay."
       },
       {
         "kind": "simplification",
@@ -189,7 +189,7 @@
       },
       {
         "kind": "info",
-        "text": "INTERMITTENT WORK (art. 58, text of April 2026, PDF pp. 80-81): state the role lavoro_intermittente and PeriodFacts.ordinary_hours_worked. A call revoked less than two hours before is paid as agreed, for a working day at least: the hours of that day, never less than 8, are stated among the hours worked. The run does not know of the revocation."
+        "text": "INTERMITTENT WORK (art. 58, text of April 2026, PDF pp. 80-81): state the role lavoro_intermittente and PeriodFacts.ordinary_hours_worked. A call revoked less than two hours before is paid as agreed, 'per almeno una giornata lavorativa': the caller states the hours of that day among the hours worked, 8 for a full-time day, a reading: the clause gives no number of hours. The run does not know of the revocation."
       },
       {
         "kind": "info",
@@ -2744,7 +2744,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "b4673ea811b8f6e8119dda419a14587de07b7328e40ff4e2058d17feb992c7f2",
+    "source_hash": "10eeb40fcdb2627d8d4c3a1618e1c3e6eac0883b4c505893e55aec95e16c8efa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4963,13 +4963,14 @@
           }
         ],
         "findings": [
-          "Art. 137 - Frazionamento della retribuzione (p. 70; same text in the 2026 testo ufficiale, p. 122): the indemnity for the ferie not taken is the monthly pay divided by 26: work_rules.leave_rules.termination. The ex festività left have a daily basis (Art. 98), not an hourly one: permits_hourly false."
+          "Art. 137 - Frazionamento della retribuzione (p. 70; same text in the 2026 testo ufficiale, p. 122): the indemnity for the ferie not taken is the monthly pay divided by 26: work_rules.leave_rules.termination. The ex festività left have a daily basis (Art. 98), not an hourly one: permits_hourly false.",
+          "Names of 26 December 2026, the file no longer has the old ones: 'work_rules.leave_rules.termination.permits_hourly false' is work_rules.leave_rules.termination; 'coverage.notes[LEAVE AT TERMINATION]' is coverage.notes.18.text. The value itself changed since: the entry of the same day on the accrual set permits_hourly to true."
         ],
         "independence": "same_process",
         "checked": [
           "work_rules.leave_rules.termination.ferie_divisor 26",
-          "work_rules.leave_rules.termination.permits_hourly false",
-          "coverage.notes[LEAVE AT TERMINATION]"
+          "work_rules.leave_rules.termination",
+          "coverage.notes.18.text"
         ]
       },
       {
@@ -4988,15 +4989,14 @@
         "findings": [
           "Art. 91 c.2 lett. A, cc.3, 6 (p. 47): 40 hours of ROL a year for the week of five days, by whole months, reduced for the hires within the term of the contract: work_rules.leave_rules.permits[rol].",
           "Art. 98 (p. 51): the ex festività not used are paid at the retribuzione normale giornaliera, one day for each festività of 8 hours: permits[ex_festivita].day_hours.",
-          "Art. 91 c.5 (p. 47) and Art. 137 (p. 70): the ROL left are paid at the monthly pay / 170: termination.permits_hourly true."
+          "Art. 91 c.5 (p. 47) and Art. 137 (p. 70): the ROL left are paid at the monthly pay / 170: termination.permits_hourly true.",
+          "Names of 26 December 2026, the file no longer has the old ones: 'work_rules.leave_rules.permits[rol] 40' is work_rules.leave_rules.permits; 'work_rules.leave_rules.permits[rol].ramp' is work_rules.leave_rules.permits; 'work_rules.leave_rules.permits[ex_festivita].day_hours 8' is work_rules.leave_rules.permits; 'coverage.notes[LEAVE AT TERMINATION]' is coverage.notes.18.text."
         ],
         "independence": "same_process",
         "checked": [
-          "work_rules.leave_rules.permits[rol] 40",
-          "work_rules.leave_rules.permits[rol].ramp",
-          "work_rules.leave_rules.permits[ex_festivita].day_hours 8",
+          "work_rules.leave_rules.permits",
           "work_rules.leave_rules.termination.permits_hourly true",
-          "coverage.notes[LEAVE AT TERMINATION]"
+          "coverage.notes.18.text"
         ]
       },
       {
@@ -5491,13 +5491,12 @@
         ],
         "findings": [
           "- R1 — **MISMATCH**: checked `permits_hourly=false` versus current JSON `true`; daily ex-festività and ferie /26 otherwise supported. - R2 — **MATCH**: 40h five-day ROL, ramp, 32h/4 days ex-festività, hourly ROL; month boundaries inferred. - R3 — **MATCH**: both notice tables, calendar starts, TFR exclusion. - R4 — **MATCH**: six-day 66h ROL and 26-day ferie. - R5 — **MATCH**: 100% sickness-holiday target. - R6 — **MATCH**: compulsory maternity/paternity holiday 100%; Sunday/patron inferred. - R7 — **MATCH**: injury-holiday 100% net of INAIL/ordinary integration; Sunday detail uncertain. - R8 — **MATCH**: ordinary/serious sickness bands and exclusions; conditional INPS entitlement matters. - R9 — **MATCH**: patron day is a covered holiday for sickness and injury. - R10 — **MATCH**: €15/€30 brackets and single 10% reduction. - R11 — **MATCH**: historical extra-month offset and merit exemption. - R12 — **MATCH** for patron top-ups; **UNVERIFIABLE** for separate Sunday maternity stacking. - R13 — **MATCH**: exact rolling 365-day lookback. - R14 — **MATCH**: ROL/ex-festività deadline 31 July following year. - R15 — **MATCH** against contract holiday clauses; full 2026 statutory calendar not established by CCNL. - R16 — **MATCH**: 44/48-hour bands, six-month deadline, 15% premium. - R17 — **UNVERIFIABLE** for rest-day 30% (no percentage in Art. 97(F)); festive 30% matches.",
-          "Corrected: STUDI_RIPOSO is a derived reading (art. 97 F gives no rate; read as the 30% of art. 95), no longer verified. permits_hourly is true in the data, as the hourly ROL needs; the label of the earlier entry was stale."
+          "Corrected: STUDI_RIPOSO is a derived reading (art. 97 F gives no rate; read as the 30% of art. 95), no longer verified. permits_hourly is true in the data, as the hourly ROL needs; the label of the earlier entry was stale.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 22 to 19, out go what the packets of this file read in part or not at all and what is no value of a source (work_rules.leave_rules.termination.permits_hourly false, coverage.notes[LEAVE AT TERMINATION], coverage.notes). With them go 3 of the 17 ids of rechecks, whose list the entry no longer covers: 2026-10-31-ai-leave-termination, 2026-10-31-ai-leave-accrual, 2026-11-10-ai-studi-comporto-365-days."
         ],
         "independence": "separate_model",
         "checked": [
           "work_rules.leave_rules.termination.ferie_divisor 26",
-          "work_rules.leave_rules.termination.permits_hourly false",
-          "coverage.notes[LEAVE AT TERMINATION]",
           "work_rules.leave_rules.permits[rol] 40",
           "work_rules.leave_rules.permits[rol].ramp",
           "work_rules.leave_rules.permits[ex_festivita].day_hours 8",
@@ -5512,15 +5511,12 @@
           "work_rules.travel_allowance",
           "parameters.fourteenth_prior_extra_offset",
           "work_rules.sickness_rules.comporto_windows",
-          "coverage.notes",
           "work_rules.leave_rules.permit_deadline",
           "work_rules.sunday_holidays",
           "work_rules.leave_rules.flexibility",
           "work_rules.time_supplements.supplement_bands"
         ],
         "rechecks": [
-          "2026-10-31-ai-leave-termination",
-          "2026-10-31-ai-leave-accrual",
           "2026-11-01-ai-notice",
           "2026-11-05-ai-six-day-rol",
           "2026-11-08-ai-studi-professionali-confprofessioni-holiday-in-sickness",
@@ -5531,7 +5527,6 @@
           "2026-11-08-ai-studi-travel",
           "2026-11-08-ai-fourteenth-offset",
           "2026-11-09-ai-studios-local-absence",
-          "2026-11-10-ai-studi-comporto-365-days",
           "2026-11-14-ai-ex-festivita-deadline",
           "2026-11-14-ai-sunday-holidays",
           "2026-11-14-ai-flexibility",
@@ -5806,7 +5801,6 @@
           "parameters.health_funds",
           "levels[4,4S].passages",
           "work_rules.insured_absence.maternity",
-          "parameters.intermittent_pay",
           "work_rules.parental_hourly"
         ],
         "outcome": "corrected",
@@ -5815,8 +5809,7 @@
           "2026-12-23-ai-month-of-leave",
           "2026-12-24-ai-studi-injury-average",
           "2026-12-24-ai-studi-testo-ufficiale-second-reading",
-          "2026-12-24-ai-studi-maternity-ninety",
-          "2026-12-24-ai-studi-pay-by-the-hour"
+          "2026-12-24-ai-studi-maternity-ninety"
         ],
         "sources": [
           {
@@ -5833,7 +5826,8 @@
           "The study hours of a part-time worker: it proportions them by arts. 36 and 43. Art. 48 keeps the permits of Titolo XIX whole, art. 109 among them: the file stays at 40 hours and now cites the clause.",
           "Silent or ambiguous for it, and declared readings of the file: the premium of the work on the weekly rest day (30%, art. 97 F), the ratei inside the INPS indemnity of maternity (art. 113), the payslips that withhold the union dues (art. 10), the scatti in the hour of the intermittent worker (art. 58), a month of permits served in part (arts. 91 and 130), the day the ramp of the permits moves (art. 91).",
           "It finds no allowance for who handles cash: the CCNL has none.",
-          "The printed totals for the staff of Confedertecnica are above the sum of their parts by 0.06 at level 2 and 0.10 at level 3S from March 2024 to November 2026, and equal to it from December 2026: the file pays the parts."
+          "The printed totals for the staff of Confedertecnica are above the sum of their parts by 0.06 at level 2 and 0.10 at level 3S from March 2024 to November 2026, and equal to it from December 2026: the file pays the parts.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 24 to 23, out go what the packets of this file read in part or not at all and what is no value of a source (parameters.intermittent_pay). With them go 1 of the 6 ids of rechecks, whose list the entry no longer covers: 2026-12-24-ai-studi-pay-by-the-hour."
         ]
       },
       {
@@ -6080,6 +6074,139 @@
           "Confirmed, arts. 13, 95, 121, 135 and 137: the 43.00 are in the hour and in the 15%, 121.32 for ten hours; in the first three days of sickness, 206.93; in the 13th, the 14th, the notice, the ferie and the TFR; whole for a part-timer.",
           "OPEN, art. 13 (pp. 30-31): a firm that pays one body and not the other. The reader finds the 43.00 whole better grounded, as the file does: the contribution is 'unificato'.",
           "OPEN: art. 13 is silent on the apprentices. 43.00 whole for the reader and for the engine, 32.25 at 75% on the other reading."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-studi-professionali-confprofessioni-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: studi-blind (absence, pay, time, work) (4 packets; blind); studi second round (2 packets, 28 questions; blind); cash role (1 packet, 3 questions; blind). Blind: the pages and the questions, without our values. Three answers had our values in view. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "coverage.notes",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.2.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.22.text",
+          "coverage.notes.23.text",
+          "coverage.notes.24.text",
+          "coverage.notes.25.text",
+          "coverage.notes.26.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "levels[4,4S].passages",
+          "parameters.accrual_rule",
+          "parameters.employer_funds",
+          "parameters.fourteenth_accrual",
+          "parameters.fourteenth_payment_day",
+          "parameters.fourteenth_prior_extra_offset",
+          "parameters.health_funds",
+          "parameters.intermittent_pay",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.hours",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.injury.holiday",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.maternity.holiday",
+          "work_rules.insured_absence.maternity.paternity_holiday",
+          "work_rules.late_tfr_interest",
+          "work_rules.leave_rules.ferie_accrual.month_credit",
+          "work_rules.leave_rules.flexibility",
+          "work_rules.leave_rules.period_hours",
+          "work_rules.leave_rules.permit_deadline",
+          "work_rules.leave_rules.permits",
+          "work_rules.leave_rules.termination",
+          "work_rules.leave_rules.termination.ferie_divisor 26",
+          "work_rules.leave_rules.termination.permits_hourly true",
+          "work_rules.leave_rules.week_days_annual_days",
+          "work_rules.notice",
+          "work_rules.parental_hourly",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.comporto_windows",
+          "work_rules.sickness_rules.holiday",
+          "work_rules.study_permits",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.travel_allowance",
+          "work_rules.union_dues"
+        ],
+        "rechecks": [
+          "2026-10-31-ai-leave-termination",
+          "2026-10-31-ai-leave-accrual",
+          "2026-11-01-ai-notice",
+          "2026-11-05-ai-six-day-rol",
+          "2026-11-08-ai-studi-professionali-confprofessioni-holiday-in-sickness",
+          "2026-11-08-ai-studi-professionali-confprofessioni-maternity-holiday",
+          "2026-11-08-ai-studi-professionali-confprofessioni-injury-holiday",
+          "2026-11-08-ai-studi-serious-illness",
+          "2026-11-08-ai-studi-professionali-confprofessioni-patron-holiday",
+          "2026-11-08-ai-studi-travel",
+          "2026-11-08-ai-fourteenth-offset",
+          "2026-11-09-ai-studios-local-absence",
+          "2026-11-10-ai-studi-comporto-365-days",
+          "2026-11-14-ai-ex-festivita-deadline",
+          "2026-11-14-ai-sunday-holidays",
+          "2026-11-14-ai-flexibility",
+          "2026-11-14-ai-rest-day",
+          "2026-12-22-ai-studi-professionali-confprofessioni-fonte-enrolment-fee",
+          "2026-12-24-ai-studi-injury-average",
+          "2026-12-24-ai-studi-testo-ufficiale-second-reading",
+          "2026-12-24-ai-studi-maternity-ninety",
+          "2026-12-24-ai-studi-pay-by-the-hour",
+          "2026-12-24-ai-studi-professionali-confprofessioni-leave-hours-of-accrual",
+          "2026-12-24-ai-studi-professionali-confprofessioni-permits-unpaid-absence",
+          "2026-12-24-ai-studi-professionali-confprofessioni-unpaid-periods",
+          "2026-12-24-ai-studi-professionali-confprofessioni-fourteenth-accrual",
+          "2026-12-24-ai-studi-professionali-confprofessioni-absence-hour",
+          "2026-12-25-ai-studi-professionali-confprofessioni-element-in-pay"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
+            "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544"
+          },
+          {
+            "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+            "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+          },
+          {
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          }
+        ],
+        "findings": [
+          "work_rules.notice: the 13th and 14th are in the indemnity, by the words of art. 147. The intermittent worker, not settled: the text gives no measure of his month. The file takes the whole one, 1,990.77 at level 3, in favour of the worker; in proportion to 80 hours of 170 it is 936.83; the reader names a third, the average of what he earned.",
+          "work_rules.travel_allowance: the reader is silent on the missions abroad; the file pays 15.00 and 30.00 a day there as in Italy.",
+          "parameters.intermittent_pay, not settled: the divisor of 170 and the items were read; whether the increments are in the hour is open. The file counts them, in favour of the worker.",
+          "The offset of the fourteenth and the holiday in an injury and in a sickness were read with our values in view.",
+          "The second model contradicts these notes; read again on the page, the file is right: note 0: only fixed allowance of the level tables; increments and bilateral amount are elsewhere in the file; note 6: open-ended is the band, not the contract; note 21: the note means that no maternity or sickness top-up is added; out of context it reads as a denial of the Sunday holiday: worth a clearer sentence.",
+          "Names of earlier entries that the file no longer has, listed here under the current one: work_rules.leave_rules.permits (was work_rules.leave_rules.permits.ex_festivita.month_credit, work_rules.leave_rules.permits.rol.month_credit, work_rules.leave_rules.permits[ex_festivita].day_hours 8, work_rules.leave_rules.permits[rol] 40, work_rules.leave_rules.permits[rol].ramp).",
+          "Not listed, read in part or not at all or a name that says nothing of the file today: work_rules.leave_rules.termination.permits_hourly false.",
+          "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it.",
+          "Names of notes and values that earlier entries use and the file no longer has, with what they stand for today, all listed here: coverage.notes[LEAVE AT TERMINATION] is note 18; the parts of work_rules.leave_rules.permits are under that path."
         ]
       }
     ],
