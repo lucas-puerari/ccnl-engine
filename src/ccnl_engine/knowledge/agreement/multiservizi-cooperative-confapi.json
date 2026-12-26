@@ -9181,7 +9181,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234754",
     "verification_status": "unverified",
-    "source_hash": "4a253cb09898a00a11a68f9ca5ffe5fe4a2e5eca536347ef662e9e1553c7c5f3",
+    "source_hash": "cfb2f6c9dd8eb6bcc2cdd0eaf04622de783a4ea8cca67141e6811a4bf30a553a",
     "published_at": "2026-12-23",
     "source_type": "official_primary"
   },
@@ -12080,6 +12080,123 @@
           "Same categories, 811.56 and 882.13 in June 2025, 22 and 26 days and 173 hours, half the average day for the parental leave by the hour. It too finds the text silent on the contingenza of the two parameters, on the seniority of the apprentices and on the pay of the permits left at the end, and prefers the readings of the file on the first two; on the permits it gives 173 as the divisor and does not find in the pages that they are owed, page 15 included.",
           "Art. 42 gives no rule for the 40 hours in a month worked in part: by the ferie rule of the same article, by the days worked and by any part of a month are all open. The file takes the ferie rule, a declared reading.",
           "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 8 to 7, out go what the packets of this file read in part or not at all and what is no value of a source (levels[*].provenance). With them go 1 of the 1 ids of rechecks, whose list the entry no longer covers: 2026-12-25-ai-multiservizi-cooperative-confapi-derived-records."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-multiservizi-cooperative-confapi-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: mc-blind (absence, apprentices, ends and funds, holidays, law, pay, rest, time) (9 packets, 82 questions; blind); multiservizi anip, bank and comporto, events (3 packets, 27 questions; blind); multiservizi enrolment fees (1 packet, 2 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "apprenticeship[destinazione_2par115]",
+          "coverage.notes.11.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.23.text",
+          "coverage.notes.24.text",
+          "coverage.notes.25.text",
+          "coverage.notes.27.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "levels[*].base_salary",
+          "levels[*].provenance",
+          "levels[2par115].base_salary 2025-06-01",
+          "levels[2par115].fixed_allowances[CONTINGENZA]",
+          "levels[4par125].base_salary 2025-06-01",
+          "levels[4par125].fixed_allowances[CONTINGENZA]",
+          "parameters.employer_funds[*].enrolment_fee",
+          "parameters.fourteenth_accrual",
+          "parameters.health_funds[asim]",
+          "parameters.seniority_increments.apprentice_amount",
+          "parameters.seniority_increments.on_promotion",
+          "work_rules.absence_rules.hours",
+          "work_rules.absence_rules.reasons",
+          "work_rules.fine_caps",
+          "work_rules.injury_rules_by_category",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.military_recall",
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.leave_rules.permits",
+          "work_rules.leave_rules.termination",
+          "work_rules.paid_training",
+          "work_rules.parental_hourly",
+          "work_rules.probation_exit",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.comporto_windows",
+          "work_rules.sickness_rules.owed",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.study_permits",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.week_divisors",
+          "work_rules.travel_allowance.relocation_months"
+        ],
+        "rechecks": [
+          "2026-12-23-ai-multiservizi-cooperative-confapi-impiegati-injury-maternity",
+          "2026-12-24-ai-multiservizi-cooperative-confapi-whole-text",
+          "2026-12-24-ai-multiservizi-cooperative-confapi-leaves",
+          "2026-12-24-ai-multiservizi-cooperative-confapi-fourteenth-accrual",
+          "2026-12-25-ai-multiservizi-cooperative-confapi-bank-comporto",
+          "2026-12-25-ai-multiservizi-cooperative-confapi-whole-perimeter",
+          "2026-12-25-ai-multiservizi-cooperative-confapi-absence-hour",
+          "2026-12-25-ai-multiservizi-cooperative-confapi-derived-records"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105782",
+            "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7"
+          },
+          {
+            "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=7bef7b20933046cdac04bba6babe5cc5&s=0",
+            "sha256": "ca01d1213d006e18f2955501a333393f548b4398fac85ff37837510ae664593f"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
+            "sha256": "4a87d6d51d2c4ccf7d28a9e2708cd45ee122fdebea7d8f8420cdb38e448f6167"
+          },
+          {
+            "url": "https://www.fondapi.it/wp-content/uploads/2026/03/Circolare-operativa_2026_DEF.pdf",
+            "sha256": "be1b00a81058b8fd8335c309a7b79a18d6dec37cd2ec551830f2c005d6842837"
+          },
+          {
+            "url": "https://www.previdenzacooperativa.it/wp-content/uploads/2026/09/Circolare-n.-2-Regole-operative-con-allegato.pdf",
+            "sha256": "adb4978f16e33179f6a4376c98054df74504a4242134fc13067b989190d245e6"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234752",
+            "sha256": "8f40d0cf7097274493e8baba4949ccc3aa6e4aff1756caf6eb84fa5a3d1c4e61"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234754",
+            "sha256": "c48ac1d26759f53553270b626d7acddcb35621707554d8a7e7306f48bf29976d"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20152%20del%2018-08-2015.pdf",
+            "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
+          }
+        ],
+        "findings": [
+          "work_rules.insured_absence.military_recall: art. 43 gives no pay; the page of INPS says that the employer advances the indemnity, but for three classes of workers this file does not concern.",
+          "levels[2par115].base_salary: the reader sums the printed increases and has 0.01 more from July 2025 (864.32 against 864.31); the file has the table of the integrativo.",
+          "parameters.employer_funds[*].enrolment_fee: 5.68 and 5.68, and 10.00, were read; the pages do not say whether they are due on an automatic enrolment.",
+          "Names of earlier entries that the file no longer has, listed here under the current one: levels[*].base_salary (was base_salary); parameters.employer_funds (was employer_funds); work_rules.insured_absence (was insured_absence); work_rules.leave_rules (was leave_rules); work_rules.notice (was notice); work_rules.time_supplements.overtime_bands (was overtime_bands); parameters.renewals (was renewals); parameters.seniority_increments (was seniority_increments); work_rules.sickness_rules (was sickness_rules); work_rules.union_dues (was union_dues); work_rules.absence_rules.hours (was work_rules.absence_rules.hours_at_hourly_quota).",
+          "Notes with a part that no page given to the second model confirms, not listed: 0 (SCOPE), 1 (TEXTS), 2 (SALARY), 6 (5% TAX ON THE INCREASES), 7 (INPS), 10 (PART-TIME MINIMUM), 12 (LEAVES), 13 (BANK OF THE HOURS), 22 (TERMINATION NOTICE), 26 (AFTER 2028)."
         ]
       }
     ],

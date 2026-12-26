@@ -5647,7 +5647,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "21afeabef416bd39c9a94eef98fe769fd97ba75a3dae5bd3d32b80ed9f5b192a",
+    "source_hash": "9363a138d7c9f95c476b8f05c49f99fffd601cd188b8309197c4b7207694fc1d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9013,6 +9013,140 @@
           "MATCH: the clause names the twelve months, 1 July to 30 June.",
           "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.",
           "Not settled by the page it was shown: the day of the pay the quattordicesima is computed on."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-edilizia-ance-impiegati-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: ance (22 packets, 69 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "levels.base_salary",
+          "levels.fixed_allowances",
+          "levels[*].fixed_allowances[CASH_HANDLING]",
+          "levels[7].fixed_allowances[CASSONE_0_10]",
+          "levels[7].fixed_allowances[CASSONE_10_16]",
+          "levels[7].fixed_allowances[CASSONE_16_22]",
+          "levels[7].fixed_allowances[CASSONE_OLTRE_22]",
+          "parameters.accrual_rule",
+          "parameters.contractual_fund_contribution",
+          "parameters.fourteenth_accrual",
+          "parameters.renewals[*].allowances",
+          "parameters.seniority_increments",
+          "work_rules.absence_rules",
+          "work_rules.call_back",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.maternity",
+          "work_rules.leave_rules",
+          "work_rules.notice",
+          "work_rules.paid_training",
+          "work_rules.probation_exit",
+          "work_rules.sickness_rules",
+          "work_rules.study_permits",
+          "work_rules.sunday_holidays",
+          "work_rules.time_supplements",
+          "work_rules.travel_allowance",
+          "work_rules.union_dues"
+        ],
+        "rechecks": [
+          "2026-12-22-ai-edilizia-ance-impiegati-seniority-threshold",
+          "2026-12-22-ai-ance-impiegati-notice",
+          "2026-12-22-ai-ance-impiegati-apprentice-end",
+          "2026-12-23-ai-patron-saint-holiday",
+          "2026-12-23-ai-edilizia-ance-impiegati-injury-top-up",
+          "2026-12-23-ai-edilizia-ance-impiegati-maternity",
+          "2026-12-23-ai-edilizia-ance-impiegati-cash-role",
+          "2026-12-24-ai-edilizia-ance-impiegati-leave",
+          "2026-12-24-ai-edilizia-ance-impiegati-prevedi",
+          "2026-12-24-ai-edilizia-ance-impiegati-hours",
+          "2026-12-24-ai-edilizia-ance-impiegati-tfr-elements",
+          "2026-12-24-ai-edilizia-ance-impiegati-probation-roles",
+          "2026-12-24-ai-edilizia-ance-impiegati-transfer",
+          "2026-12-24-ai-edilizia-ance-impiegati-sick-pay-base",
+          "2026-12-24-ai-edilizia-ance-impiegati-quadri-allowance",
+          "2026-12-24-ai-edilizia-ance-impiegati-absence-base",
+          "2026-12-24-ai-edilizia-ance-impiegati-fourteenth-accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          {
+            "url": "https://www.prevedi.it/wp-content/uploads/2026/09/3722_Nota_Informativa_-_Informazioni_chiave_per_laderente_-_Scheda_I_destinatari_e_i_contributi.pdf",
+            "sha256": "195f6e83abef137bc3ad9ad832af61b633e1c923f202623d6bc16fdef2900de6"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/GIORGI/Dipartimento_Edilizia/Verbale_Accordo_18.07.2018.pdf",
+            "sha256": "ca9d30d725ee684ee35c906a5fb6a00b8a9daed618a431f16b6aeea3c93645df"
+          },
+          {
+            "url": "https://www.cassaedilebari.it/wp-content/uploads/documenti/Verbale%20di%20Accordo%20del%2010.01.2024%20-%20Rinnovo%20Contratto%20Collettivo%20Provinciale%20di%20Lavoro%20Bari%20e%20Bat.pdf",
+            "sha256": "fe231ea8d5dc10eb7ca7b478c5de3f2e7a11d9268abd21c96d8380d90a41f9eb"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/20250221_Verbale_accordo_rinnovo_CCNL_firmato.pdf",
+            "sha256": "0b7cb19806ab34c07589282ce8b01a41905d2a79b885203ebf3dc04a47228554"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Verbale_di_Accordo_CCNL_Edilizia_industria_2022_firmato.pdf",
+            "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
+            "sha256": "d01c1635bf8f5185043f6c5509f0c829fb58bdb1d9ef2943f554d825f60d1710"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/Tabella_retribuzioni_Edili_SS_-_OT_-_Decorrenza_1_febbraio_2025.pdf",
+            "sha256": "b681a3f867cd31d4cef09e5234d85a2b6f183a72c66054ed6ff8bd326d88f715"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/archive/37937-Art%20%2092%20Apprendistato-Nota%20a%20verbale.pdf",
+            "sha256": "2c1dd751b7a557e1d9bd1cea08af236bf2d24c51bc8089c698ca27d79e084c29"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025-.pdf",
+            "sha256": "0d94693b313ed1723fd1f1701b16f980edf7c8920d825d0953983a083db38e7d"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20152%20del%2018-08-2015.pdf",
+            "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
+          }
+        ],
+        "findings": [
+          "parameters.contractual_fund_contribution, Prevedi: one report gave 11.20 a month at level 4 and another 14.00, which is in the file. Read again: 14.00 is the monthly sum and 11.20 the one due at the end of a job of up to three months.",
+          "Names of earlier entries that the file no longer has, listed here under the current one: parameters.renewals (was renewals).",
+          "Notes with a part that no page given to the second model confirms, not listed: 2 (RENEWAL).",
+          "Note 20: art. 36 ties the operai to the Cassa Edile; that no sum is ever paid to it for an impiegato is a reading. Note 7: art. 92 puts the premio di produzione and the EVR in the base of the percentages; the note said that the article is silent, and is corrected. The run already scaled both: no money moves."
         ]
       }
     ],

@@ -7388,7 +7388,7 @@
     "effective_until": null,
     "source": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
     "verification_status": "unverified",
-    "source_hash": "d50823d74710e9c529debbce0a5b8150028064622b897a1ccd9b7b51de58e906",
+    "source_hash": "6b50b2782d0d3a511e712f41206056da70659a4baab7cc568cb8940c961d2ed5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9930,6 +9930,99 @@
           "MATCH: the hour is the monthly pay over 165 (art. 75, p. 106): on 1,720.00 it finds 10.42 for one hour, 31.27 for three and 83.39 for eight at the hourly quota.",
           "MATCH: art. 41 (p. 74) takes off the pay 'corrispondente alla non effettuazione delle ore lavorabili'; it does not print the 1/165, which art. 75 gives 'per i vari istituti contrattuali'.",
           "DIFFERS, declared: it lists as possible the 1/26 of art. 59 for a whole day, 66.15, printed for a holiday on the rest day. A day stated in working days takes it, hours do not."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-cooperative-sociali-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: coopsoc (5 packets, 55 questions; blind); cash role (1 packet, 3 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.10.text",
+          "coverage.notes.2.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "levels[*].base_salary",
+          "levels[*].fixed_allowances",
+          "levels[*].fixed_allowances[IND_CASSA]",
+          "levels[E2,F1,F2].fixed_allowances[IND_FUN]",
+          "levels[E2Q,F1Q,F2Q].fixed_allowances",
+          "levels[].fixed_allowances",
+          "parameters.accrual_rule",
+          "parameters.additional_months",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "parameters.hourly_divisor",
+          "parameters.renewals",
+          "parameters.seniority_increments",
+          "work_rules.absence_fine_cap",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.hours",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.military_recall",
+          "work_rules.leave_rules",
+          "work_rules.notice",
+          "work_rules.sickness_rules",
+          "work_rules.standby_rules",
+          "work_rules.study_permits",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.hourly_base_method",
+          "work_rules.time_supplements.normal_week",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.union_dues"
+        ],
+        "rechecks": [
+          "2026-11-06-ai-coop-sociali-art87",
+          "2026-11-08-ai-coop-sociali-allowances",
+          "2026-11-08-ai-fixed-elements-audit",
+          "2026-12-23-ai-cooperative-sociali-maternity-length",
+          "2026-12-23-ai-cooperative-sociali-injury-last-day",
+          "2026-12-23-ai-cooperative-sociali-cash-role",
+          "2026-12-24-ai-cooperative-sociali-contract-week",
+          "2026-12-24-ai-cooperative-sociali-pay-clauses",
+          "2026-12-24-ai-cooperative-sociali-fine-dues-study-recall",
+          "2026-12-24-ai-cooperative-sociali-signed-deposits",
+          "2026-12-24-ai-cooperative-sociali-part-time-day",
+          "2026-12-24-ai-cooperative-sociali-absence-hour"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
+            "sha256": "3ed1d09098959f8b7fb50da86d4f6f1bf3a22023bf1d8852614899ed88919440"
+          },
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/179967",
+            "sha256": "581327dcc248cfdf74045244a3512e643ec7022f098cceb078d9338cbf3348dd"
+          },
+          {
+            "url": "https://www.legacoopsociali.it/wp-content/uploads/LibroCCNL_2017-2019.pdf",
+            "sha256": "b2bd187016dda40e8dc7b1afbeb238da1f140bee18ad509fa63cfe1e7576c561"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20152%20del%2018-08-2015.pdf",
+            "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
+          }
+        ],
+        "findings": [
+          "Readings that the second model contradicts and the file keeps, declared; open: note 5: 20.63 printed in art. 80, 20.66 paid; declared.",
+          "The second model contradicts these notes; read again on the page, the file is right: note 1: the note says itself that the qualification is not automatic; note 9: the note says on which hours the 2% runs, days or month; the reader stopped at its first words.",
+          "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it."
         ]
       }
     ],

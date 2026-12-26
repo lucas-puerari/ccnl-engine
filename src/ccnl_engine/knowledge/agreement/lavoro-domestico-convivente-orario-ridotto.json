@@ -1198,7 +1198,7 @@
     "effective_until": null,
     "source": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
     "verification_status": "unverified",
-    "source_hash": "c04ca389057a2e1094b62c601700b0d6ac0c18c3f4b06a6ddf82912870e1756d",
+    "source_hash": "d47fd3e7967e74255783e7359497d4c43d023000cafb2dbcbd1c11387b2cf4b2",
     "published_at": "2026-10-08",
     "source_type": "commercial_secondary"
   },
@@ -3099,6 +3099,118 @@
           "MATCH: 30 weekly hours are 130 a month. For who agrees 20 of them the text does not settle the divisor: on 825.89 it finds 6.35 at the 130 and 9.53 at the 86.67, and says that the 130 takes less. Both are declared in the file.",
           "DIFFERS, declared: it lists as possible the hour as an eighth of the 26th, 8.27 on 1,720.00, and says that no page prints it.",
           "MATCH: no clause it read prices an unpaid absence of some hours, and none stops the hours of a date at the day or says which of the two amounts applies: both are declared in the file as our reading."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-lavoro-domestico-convivente-orario-ridotto-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: domestic-recheck (12 packets, 95 questions; blind); the 180 days of the INPS (1 packet, 6 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.2.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.22.text",
+          "coverage.notes.23.text",
+          "coverage.notes.24.text",
+          "coverage.notes.25.text",
+          "coverage.notes.26.text",
+          "coverage.notes.27.text",
+          "coverage.notes.28.text",
+          "coverage.notes.29.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "levels[B].base_salary",
+          "levels[].fixed_allowances",
+          "parameters.employer_funds",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.hours",
+          "work_rules.capability_basis",
+          "work_rules.insured_absence",
+          "work_rules.leave_rules",
+          "work_rules.notice",
+          "work_rules.sickness_rules",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.tfr_advance",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.travel_allowance"
+        ],
+        "rechecks": [
+          "2026-11-01-ai-leave-accrual",
+          "2026-11-08-ai-lavoro-domestico-convivente-orario-ridotto-art34-allowances",
+          "2026-11-08-ai-babysitter-limitation-review",
+          "2026-11-09-ai-domestic-arrangement",
+          "2026-11-09-ai-domestic-role-audit",
+          "2026-11-09-ai-domestic-band-audit",
+          "2026-11-15-ai-lavoro-domestico-supplements",
+          "2026-12-16-ai-domestic-notice",
+          "2026-12-22-ai-domestic-rest-injury-leave",
+          "2026-12-22-ai-domestic-direct-benefits",
+          "2026-12-23-ai-domestic-night-tables",
+          "2026-12-23-ai-domestic-recheck",
+          "2026-12-23-ai-domestic-tfr-tax",
+          "2026-12-23-ai-domestic-tfr-advance",
+          "2026-12-23-ai-domestic-supplement-tfr",
+          "2026-12-23-ai-domestic-open-rows",
+          "2026-12-23-ai-domestic-recheck-fixes",
+          "2026-12-23-ai-domestic-maternity-thirteenth",
+          "2026-12-24-ai-lavoro-domestico-convivente-orario-ridotto-absence-hour"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/02/Circolare_15154/Allegati/16551_Circolare-numero-9-del-03-02-2026.pdf",
+            "sha256": "69025160fd599ca2c5ebde1c6c5643923157102a0c83c045ebf9d00ed5ccbfb3"
+          },
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          {
+            "url": "https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_02ParteI_InfoChiaveAderente_SchedaCosti.pdf",
+            "sha256": "7d1db1f68c0d6ca97988cd260a71c3dddd5ff473df76d2cc498286cc15ad99d9"
+          },
+          {
+            "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/tabella-lavoro-domestico-2026",
+            "sha256": "c986d5942940883dec0858242d501eba7192ea6a3fe0abf103757d436170ae91"
+          },
+          {
+            "url": "https://www.cassacolf.it/wp-content/uploads/2026/09/CCNL-sulla-disciplina-del-rapporto-di-lavoro-domestico-28ott25.pdf",
+            "sha256": "1c5868b1d9f78acb5e89c9a1c8757ff0dbda7af92dae02fd99036ec02ab11837"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20152%20del%2018-08-2015.pdf",
+            "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
+          }
+        ],
+        "findings": [
+          "levels and parameters.seniority_increments: the hourly rates and the 4% were read; the monthly amounts are derived from them.",
+          "Readings that the second model contradicts and the file keeps, declared; open: note 0: above the agreed hours the text pays the excess; the program rejects a contract over 30 hours. The statement mixes the two; note 12: 365 days 'decorrenti dall'evento'; the file ends them on the sick day; declared in the rule; note 24: reading decided by the maintainer; declared.",
+          "The second model contradicts these notes; read again on the page, the file is right: note 3: students of other levels are declared as not modelled, by a decision of the maintainer; note 8: the counterexamples are of non-live-in staff, outside this file.",
+          "Words corrected on 26 December 2026, no value changed: note 10: first sentence reversed: the value is owed for the days it is not taken (arts. 17, 18, 27, 29). The rest of the note and the pay are right; note 17: omits the +30.00 from 1 January 2027 (BS, in proportion for the others), printed on p. 47. A run of 2027 is not payable, so no amount goes out.",
+          "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it."
         ]
       }
     ],

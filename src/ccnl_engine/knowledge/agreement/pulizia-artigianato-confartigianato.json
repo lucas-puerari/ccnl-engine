@@ -1047,6 +1047,115 @@
           "MATCH: art. 56 (p. 31) lets the employer leave short leave unpaid and gives no amount; no clause it read stops the hours of a date at the day or says which of the two amounts applies: both are declared in the file as our reading.",
           "DIFFERS: for a part-timer on half the hours it lists two amounts for a whole day, 39.09, the 1/22 of his pay, and 19.88, his halved pay over the undivided 173 for each of four hours. The second one halves the pay twice; the engine takes the 1/22 of his pay and says that it reads his part-time as horizontal."
         ]
+      },
+      {
+        "id": "2026-12-26-gpt-pulizia-artigianato-confartigianato-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: pulizia artigianato (4 packets, 57 questions; blind); pulizia pay tables and EBNA (1 packet, 3 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.10.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.2.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "levels",
+          "levels.base_salary",
+          "levels.fixed_allowances",
+          "levels.fixed_allowances.IND_FUN",
+          "levels[*].base_salary",
+          "levels[*].category",
+          "levels[*].fixed_allowances[CASH_HANDLING]",
+          "levels[*].fixed_allowances[COLLECTION]",
+          "levels[*].fixed_allowances[IND_SPECIALE]",
+          "levels[1].fixed_allowances[IND_FUN]",
+          "levels[6].passages",
+          "parameters.additional_months",
+          "parameters.apprentice_net_cap",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "parameters.seniority_increments",
+          "parameters.solidarity_fund",
+          "parameters.una_tantum",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.hours",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules.permit_deadline",
+          "work_rules.notice",
+          "work_rules.parental_hourly",
+          "work_rules.probation_exit",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.integration_year_days",
+          "work_rules.study_permits",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "rechecks": [
+          "2026-10-31-ai-sickness-comporto",
+          "2026-11-06-ai-permit-deadline",
+          "2026-11-08-ai-pulizia-artigianato-confartigianato-fsba",
+          "2026-11-14-ai-pulizia-level-2-scatto",
+          "2026-12-11-ai-pulizia-ind-speciale-provenance",
+          "2026-12-16-ai-pulizia-artigianato-notice",
+          "2026-12-23-ai-pulizia-una-tantum",
+          "2026-12-23-ai-pulizia-artigianato-confartigianato-cash-role",
+          "2026-12-24-ai-pulizia-artigianato-confartigianato-signed-tables",
+          "2026-12-24-ai-pulizia-artigianato-confartigianato-missing-pay-rules",
+          "2026-12-24-ai-pulizia-artigianato-confartigianato-other-clauses",
+          "2026-12-25-ai-pulizia-artigianato-confartigianato-element-in-pay",
+          "2026-12-25-ai-pulizia-artigianato-confartigianato-absence-hour"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf",
+            "sha256": "38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691"
+          },
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf",
+            "sha256": "4bef34edad3ebf73772735fb48819b75fdfaf991eb9c53640e492c4f48ca0416"
+          },
+          {
+            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          },
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
+            "sha256": "037e5a830b9027e280d0a84285afe7c69190550e5704b236270ba6ebd62f6424"
+          },
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2014/09/CCNL-Pulizie-18-sette-2014_Firmato-84b.pdf",
+            "sha256": "3b9549505ed29bae42278201160fadfb7427d07ec4113228eeb09aefb33b212e"
+          }
+        ],
+        "findings": [
+          "parameters.health_funds, EBNA: the first report gave 10.42 a month from the text of 2014 and the entry called it a match. Read again on the agreement of 17 December 2021: 11.65 for twelve months, as in the file. The difference, 1.23 a month, was of the firm.",
+          "The entry of 24 December says that the seven levels match in March 2026: its report has six. The table was read again whole: 77 steps of 77 are the same.",
+          "Names of earlier entries that the file no longer has, listed here under the current one: parameters.renewals (was renewals); work_rules.sickness_rules (was work_rules.sickness_rules.tiers).",
+          "Notes with a part that no page given to the second model confirms, not listed: 11 (INPS RATES).",
+          "Note 7: the second model reads the 5 and the 10 euro as one after the other; they are both on the amount of 2014, as its own quotation of the table shows (1,126.55 and 1,131.55). Note 19: art. 49 for an operaio of level 1 or 2 is not in the words; the file gives it, in favour of the worker, and declares it."
+        ]
       }
     ],
     "owner": "maintainer",
@@ -6427,7 +6536,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "5f076321ac3775906076b708e33948555bc34b7f96e6744839c1610e0f51accb",
+    "source_hash": "5b8e73f0325b421889b659f7a41fb93fc1f58f4de1501fe556866ddca1ea5f02",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
