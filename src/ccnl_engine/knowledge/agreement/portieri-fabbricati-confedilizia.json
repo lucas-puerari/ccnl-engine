@@ -218,6 +218,15 @@
         "kind": "info",
         "capability": "base_salary",
         "text": "OUT OF THE PAYSLIP: who lived for at least six months with a porter who died, and leaves the lodging within four months, is owed EUR 1,600.00 gross by the employer, in equal parts (art. 142 c. 3, PDF p. 83); the Cassa refunds the employer in order with its contributions (art. 106 c. 8). It is not pay of the worker: no run posts it."
+      },
+      {
+        "kind": "info",
+        "capability": "base_salary",
+        "text": "RENEWAL TAX (L. 199/2025 art. 1 c. 7): the 5% is on the difference between the salario conglobato and the table of 24 January 2022, in force up to December 2025 (art. 147 c. 4, PDF p. 85). NOT UNDER IT, taxed as ordinary income: the allowance for the keys of the let flats (EUR 15.00 a flat), which the renewal created, and what it added to the one for the mail and the parcels (0.10 a unit), because the engine compares the minimums alone. For five flats and for 24 units the worker's net is lower by about EUR 13.50 and 0.43 a month: the caller sees them as ordinary pay."
+      },
+      {
+        "kind": "info",
+        "text": "DISCIPLINE (art. 144, PDF p. 84): the fine stops at four hours of the salario conglobato over the divisor of the profile, without the scatti, the reading that takes less from the worker; the employer owes it to the Croce Rossa Italiana, which is out of the run. A suspension is an unpaid absence; the five days at most are not checked."
       }
     ]
   },
@@ -2981,7 +2990,62 @@
           "effective_from": "2025-11-01"
         }
       }
-    }
+    },
+    "renewals": [
+      {
+        "signed_on": "2025-10-30",
+        "tables_from": "2026-01-01",
+        "source": {
+          "source_document": {
+            "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+            "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          },
+          "page": "2",
+          "section": "Tabella A, Salario conglobato (art. 114); art. 147 cc. 2 and 3, PDF p. 85",
+          "quote": "Salario conglobato (art. 114) 1359,32 1386,50 1414,23"
+        },
+        "minimum_before": {
+          "A1": "1099.64",
+          "A2": "1099.64",
+          "A3": "1205.04",
+          "A4": "1205.04",
+          "A5": "1099.64",
+          "A6": "1152.27",
+          "A7": "1152.27",
+          "A8": "1206.96",
+          "A9": "1206.96",
+          "B1": "1346.69",
+          "B2": "1280.32",
+          "B3": "1278.12",
+          "B4": "1189.98",
+          "B5": "1120.99",
+          "C1": "1982.30",
+          "C2": "1817.83",
+          "C3": "1592.10",
+          "C4": "1340.93",
+          "C4_PRIMO_IMPIEGO": "1144.05",
+          "D1": "1276.47",
+          "D2": "1275.30",
+          "D3": "1275.30",
+          "D4": "1275.30"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "portieri-tabella-2022-cnel-147902",
+            "title": "CCNL per i dipendenti da proprietari di fabbricati, aggiornamento retribuzioni anno 2022, accordo 24 gennaio 2022 (CNEL 147902)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/147902",
+            "sha256": "c442be75dd67f56a5722888f439781bfd97a8a793ca87a7207774d0a102e5651"
+          },
+          "page": "2",
+          "section": "Tabella salario conglobato (dall'1.1.2022 al 31.12.2022), still paid up to 31 December 2025: the expired CCNL 'ha prodotto i suoi effetti' in the 'periodo di vacanza contrattuale' (art. 147 c. 4 of the renewal, PDF p. 85)",
+          "quote": "Portiere con profili professionali A3) e A4) 1.205,04"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -8114,7 +8178,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "82881fd927c5f680bbd28ce96c7addc974fe6c74cd748a9304973603ded0c269",
+    "source_hash": "df0c9113c525329e236ab777acc795bddac3a7fe40877577f44be7c082b35363",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12182,9 +12246,71 @@
           "effective_from": "2025-11-01"
         }
       }
-    }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8",
+          "A9",
+          "B5",
+          "C4_PRIMO_IMPIEGO",
+          "B4",
+          "D4",
+          "D3",
+          "D2",
+          "D1",
+          "B3",
+          "B2",
+          "C4",
+          "B1",
+          "C3",
+          "C2",
+          "C1"
+        ],
+        "hours": "4",
+        "of_minimum": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+              "title": "portieri-fabbricati-confedilizia: accordo-2025.pdf",
+              "kind": "associazione",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "84",
+            "section": "Art. 144 c. 3 - Provvedimenti disciplinari",
+            "quote": "La multa non può eccedere l'ammontare di 4 ore di salario e deve essere versata dal datore di lavoro alla Croce Rossa Italiana."
+          },
+          "transformation": "Four hours of the salario conglobato (art. 114) over the divisor of the profile, without the scatti: 'salario' is the name of that element alone in arts. 119, 120, 122 and 124.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T03:30:00Z",
+            "effective_from": "2025-11-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T03:30:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-renewal-and-fine"
+          }
+        }
+      }
+    ]
   },
   "verification": {
+    "confidence": "verified",
+    "readiness": "production",
+    "verified_cases": 0,
+    "owner": "maintainer",
+    "review_due": "2027-01-31",
     "reviews": [
       {
         "id": "2026-11-05-ai-apprentice-seniority",
@@ -12764,7 +12890,138 @@
           "parameters.seniority_increments",
           "work_rules.sunday_holidays"
         ]
+      },
+      {
+        "id": "2026-12-26-ai-portieri-fabbricati-confedilizia-renewal-and-fine",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The salary table in force before the renewal (agreement of 24 January 2022, p. 2, on its page image) for the 5% tax of L. 199/2025 art. 1 c. 7, arts. 99, 144 and 147 c. 4 of the ipotesi of 30 October 2025 on its OCR, and its text by OCR again for the pay clauses without a row of the survey.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/147902",
+            "sha256": "c442be75dd67f56a5722888f439781bfd97a8a793ca87a7207774d0a102e5651"
+          }
+        ],
+        "findings": [
+          "The file did not list its renewal, so the increase was taxed as ordinary income: with up to EUR 33,000 of employment income in 2025 it is taxed at 5%. An A3 with two increments and 30,000 had 1,256.30 net in April 2026 and has 1,290.24.",
+          "The fine of art. 144 c. 3 had no cap in the file: four hours of the salario, 27.88 for an A3.",
+          "The suspension of art. 144 and the indemnity of a new parent who resigns (art. 99) were computed but had no row in the inventory."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.renewals",
+          "work_rules.fine_caps",
+          "work_rules.notice",
+          "work_rules.absence_rules"
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-portieri-fabbricati-confedilizia-whole-recheck",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The clauses that move money, in five blind packets (time and holidays, pay, absences and funds, end of the employment, and the table of 2022 with the INPS rates of circ. 194/2014), read on the page images alone, without our values and without being told there were any. Names, signatures, initials and stamps were cut away. The answers were compared with the file by claude-opus-5-6. Whether the INPS rates of 2014 still hold is not a question the pages answer: see the note INPS.",
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/147902",
+            "sha256": "c442be75dd67f56a5722888f439781bfd97a8a793ca87a7207774d0a102e5651"
+          },
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2014/12/Circolare_3410/Allegati/1456_Circolare-numero-194-del-30-12-2014_Allegato-n-1.pdf",
+            "sha256": "f89b56c2036cb85a4a4b8e8cc9df92aec7696f069543088f3f600e0b81722184"
+          }
+        ],
+        "findings": [
+          "Every amount that both could compute is the same, but for the points below.",
+          "Increments of a B1 hired in May 1985: it has 186.84 a month, counting from 1985; the file has 134.94, because art. 129 f) (p. 78, read again on the image) has the service of this profile start on 1 January 2000 at the earliest.",
+          "Increments of an A3 hired in January 1968: it has 102.00 a month, all the eight old ones at 7.75; the file has 95.28, with the one matured before 1974 at 1.03, as art. 125 cc. 3 a), 5, 6 and 7 say (\"scatti [...] maturati a far data dal 1° gennaio 1974\").",
+          "The table of 2022 and the INPS rates by group are the same as the file. It notes that the table alone does not say that its amounts went on after 2022: the file takes that from art. 147 c. 4 (\"periodo di vacanza contrattuale, durante il quale ha prodotto i suoi effetti il CCNL scaduto\").",
+          "Yard and garden above 300 and 100 square metres: it reads the excess alone (1.94 each); the file pays the whole area (7.76 and 3.88), the maintainer's reading in favour of the worker.",
+          "Sickness longer than 14 days: art. 106 c. 1 a) contradicts itself on the first days; it prefers, with low confidence, the payment of the file from the first day past 8 days.",
+          "Holiday on 19 March: it prefers 1/26 of the pay without the increments (52.28); the file counts them (53.05), as art. 117 puts them in the pay.",
+          "Doubled notice after the sale of the building: it reads the notice of the worker as doubled too, with low confidence; the file doubles that of the employer alone."
+        ],
+        "independence": "separate_model",
+        "rechecks": [
+          "2026-11-05-ai-apprentice-seniority",
+          "2026-11-06-ai-portieri-art36",
+          "2026-11-09-ai-portieri-b5-short-schedule",
+          "2026-11-10-ai-c4-entry",
+          "2026-11-10-ai-a-profile-monthly",
+          "2026-11-10-ai-a-profile-hourly-divisor",
+          "2026-11-15-ai-portieri-fabbricati-confedilizia-comporto-window",
+          "2026-12-06-ai-portieri-fabbricati-confedilizia-closure",
+          "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-weekly-thresholds",
+          "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-rates",
+          "2026-12-16-ai-portieri-notice",
+          "2026-12-22-ai-portieri-fabbricati-confedilizia-daily-overtime",
+          "2026-12-22-ai-portieri-fabbricati-confedilizia-daily-hours-worked",
+          "2026-12-23-ai-portieri-fabbricati-confedilizia-month-without-pay",
+          "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+          "2026-12-25-ai-portieri-fabbricati-confedilizia-funds-and-tasks",
+          "2026-12-26-ai-portieri-fabbricati-confedilizia-leave-and-absences",
+          "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
+          "2026-12-26-ai-portieri-fabbricati-confedilizia-renewal-and-fine"
+        ],
+        "checked": [
+          "apprenticeship",
+          "coverage.notes",
+          "levels",
+          "levels.A1-A9.base_salary",
+          "levels.A2.fixed_allowances",
+          "levels.A4.fixed_allowances",
+          "levels.A7.fixed_allowances",
+          "levels.A9.fixed_allowances",
+          "levels.C1",
+          "levels.C2",
+          "levels.C4_PRIMO_IMPIEGO.base_salary",
+          "levels.C4_PRIMO_IMPIEGO.transition_service_months",
+          "levels.hourly_base_method",
+          "levels.hourly_base_provenance",
+          "levels.hourly_divisor",
+          "levels[*].fixed_allowances ALLOGGIO_PROVA",
+          "levels[*].fixed_allowances ALLOGGIO_SOSTITUTO_VANO",
+          "levels[*].fixed_allowances RISCALDAMENTO_SOSTITUTIVA",
+          "levels[B5].fixed_allowances[B5_ORARIO_RIDOTTO]",
+          "meta.insured_groups",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "parameters.hourly_pay",
+          "parameters.renewals",
+          "parameters.seniority_increments",
+          "parameters.seniority_increments.amount_by_level",
+          "parameters.task_allowances",
+          "parameters.una_tantum",
+          "work_rules.absence_rules",
+          "work_rules.capability_basis.travel_allowance",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules_by_level",
+          "work_rules.notice",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_level",
+          "work_rules.sunday_holidays",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.hourly_base_excluded",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bands.levels",
+          "work_rules.time_supplements.overtime_bands[OT_DIURNO_DALLA_10]",
+          "work_rules.time_supplements.supplement_bands"
+        ]
       }
-    ]
+    ],
+    "generated_cases": 1
   }
 }
