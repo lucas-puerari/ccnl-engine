@@ -103,8 +103,8 @@ class Allowance(BaseModel):
     contractual value whatever the part-time fraction (fixed welfare
     contributions, presence-based indennità the CCNL do not reduce).
     ``hourly`` is a per-paid-hour rate for a role allowance; its monthly
-    component is zero and the rate is paid on stated hours in a pay-posting
-    run, rather than divided by a contractual monthly divisor.
+    component is zero and the rate is paid on the stated hours of the month,
+    ``month_hours_cap`` of them at most (EVR of the edili, art. 38: 173).
 
     ``replaced_by`` names what replaces a national element paid only in its
     absence: ``provincial_element`` (Commercio Art. 215, terzo elemento),
@@ -163,6 +163,7 @@ class Allowance(BaseModel):
     description: str
     monthly: TimeSeries
     hourly: TimeSeries | None = None
+    month_hours_cap: int | None = Field(None, ge=1)
     role: str | None = None
     also_roles: tuple[str, ...] = ()
     excluded_roles: tuple[str, ...] = ()
@@ -230,10 +231,7 @@ class Allowance(BaseModel):
         if self.hourly is not None and any(
             period.value != 0 for period in self.monthly.periods
         ):
-            msg = (
-                f"allowance {self.code}: hourly rate requires "
-                "a zero monthly placeholder"
-            )
+            msg = f"allowance {self.code}: hourly rate requires a zero monthly amount"
             raise ValueError(msg)
         if self.paid_when_unstated and self.replaced_by is None:
             msg = f"allowance {self.code}: paid_when_unstated needs replaced_by"

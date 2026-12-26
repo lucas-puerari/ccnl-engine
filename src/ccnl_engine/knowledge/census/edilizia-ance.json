@@ -4404,12 +4404,13 @@
       "calculation": "src/ccnl_engine: holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_pay_text.py::test_a_holiday[level_3]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_fourth_november_text.py::test_the_fourth_of_november[level_3]",
         "tests/knowledge/ccnl_engine/compensation/test_ance_operai_pay_text.py::test_a_holiday[fourth_of_october]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_pay_text.py::test_a_holiday[level_3]",
         "tests/knowledge/ccnl_engine/compensation/test_ance_operai_pay_text.py::test_a_holiday[row_b]",
         "tests/knowledge/ccnl_engine/compensation/test_ance_operai_pay_text.py::test_a_holiday_is_in_the_riposi_and_the_cassa_edile"
       ],
-      "remediation": "Recheck the linked tests against art. 17 (PDF pp. 18-19) when the text changes. The caller states the number of holidays due, 4 November included.",
+      "remediation": "Recheck the linked tests against art. 17 (PDF pp. 18-19) when the text changes. The caller states the number of holidays due; the run of November pays the 4 November by itself.",
       "origin": "text",
       "links": {
         "limitations": [],

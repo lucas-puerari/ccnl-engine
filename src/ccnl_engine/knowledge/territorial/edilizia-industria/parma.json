@@ -355,8 +355,9 @@
     },
     {
       "code": "evr",
-      "description": "EVR operai: the EVR of the year 2025 (80% of the 4% of the minimi of 1 January 2018, three territorial indicators of four) is paid in four equal rate with the pay of June, July, August and September 2026 to the workers in force in June 2026, prorated for the hires of 2025 (verbale of 29 April 2026, circolare 1/2026 of the Cassa; from 80.67 EUR a rata at level 1 to 161.34 at level 7, one scale for operai and impiegati; a company with one negative indicator pays half); the payment months are gaps, January to May 2026 owe none; no amount found for 2025 and from October 2026. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "description": "EVR operai: the EVR of the year 2025 (80% of the 4% of the minimi of 1 January 2018, three territorial indicators of four) is paid in four equal rate with the pay of June, July, August and September 2026 to the workers in force in June 2026, prorated for the hires of 2025 (verbale of 29 April 2026, circolare 1/2026 of the Cassa; from 80.67 EUR a rata at level 1 to 161.34 at level 7, one scale for operai and impiegati; a company with one negative indicator pays half); the payment months are gaps, January to May 2026 owe none; no amount found for 2025 and from October 2026. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included. At most 173 hours a month (CCNL art. 38, coordinated text of 2025, PDF p. 39).",
       "kind": "hourly_allowance",
+      "month_hours_cap": 173,
       "categories": [
         "operaio"
       ],

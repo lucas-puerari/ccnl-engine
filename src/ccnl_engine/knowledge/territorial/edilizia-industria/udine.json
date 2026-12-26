@@ -865,8 +865,9 @@
     },
     {
       "code": "evr",
-      "description": "EVR operai of the measure set for 2025 and for 2026 (75% of the 4% of the minimi of 1 July 2014, three territorial indicators of four; verbali of 23 May 2025 and 14 May 2026, circolari 5/2025 and 3/2026 of the Cassa), owed on the ordinary hours worked, at most 173 a month: the months January to June are paid together with the June pay, then month by month from July, so January to May owe none, June is a gap and July to December pay the amount; no amount from 2027; a company with one negative indicator pays the reduced amount (70% of the 4%), none with two. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "description": "EVR operai of the measure set for 2025 and for 2026 (75% of the 4% of the minimi of 1 July 2014, three territorial indicators of four; verbali of 23 May 2025 and 14 May 2026, circolari 5/2025 and 3/2026 of the Cassa), owed on the ordinary hours worked, at most 173 a month: the months January to June are paid together with the June pay, then month by month from July, so January to May owe none, June is a gap and July to December pay the amount; no amount from 2027; a company with one negative indicator pays the reduced amount (70% of the 4%), none with two. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included. At most 173 hours a month (CCNL art. 38, coordinated text of 2025, PDF p. 39).",
       "kind": "hourly_allowance",
+      "month_hours_cap": 173,
       "categories": [
         "operaio"
       ],

@@ -659,8 +659,9 @@
     },
     {
       "code": "evr",
-      "description": "EVR operai per hour, 4%, twelve months from January 2026 ('per un massimo di 12 mesi a partire da GENNAIO 2026'). Elemento variabile della retribuzione (CCNL artt. 12 and 38): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "description": "EVR operai per hour, 4%, twelve months from January 2026 ('per un massimo di 12 mesi a partire da GENNAIO 2026'). Elemento variabile della retribuzione (CCNL artt. 12 and 38): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included. At most 173 hours a month (CCNL art. 38, coordinated text of 2025, PDF p. 39).",
       "kind": "hourly_allowance",
+      "month_hours_cap": 173,
       "categories": [
         "operaio"
       ],

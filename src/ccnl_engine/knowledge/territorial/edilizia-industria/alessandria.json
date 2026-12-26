@@ -2514,8 +2514,9 @@
     },
     {
       "code": "evr",
-      "description": "EVR operai per ordinary hour actually worked, the full measure (3.60%) of 2026 (verbale 21 aprile 2026, Allegato 2). Elemento variabile della retribuzione (CCNL artt. 12 and 38): no incidence on any institute, TFR included; a company with negative indicators pays the reduced measure after the procedure of art. 38, which the engine does not read.",
+      "description": "EVR operai per ordinary hour actually worked, the full measure (3.60%) of 2026 (verbale 21 aprile 2026, Allegato 2). Elemento variabile della retribuzione (CCNL artt. 12 and 38): no incidence on any institute, TFR included; a company with negative indicators pays the reduced measure after the procedure of art. 38, which the engine does not read. At most 173 hours a month (CCNL art. 38, coordinated text of 2025, PDF p. 39).",
       "kind": "hourly_allowance",
+      "month_hours_cap": 173,
       "categories": [
         "operaio"
       ],

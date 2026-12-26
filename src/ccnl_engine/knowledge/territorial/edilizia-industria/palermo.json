@@ -833,8 +833,9 @@
     },
     {
       "code": "evr",
-      "description": "EVR operai per hour, 3% of the minimi from 1 April 2026 ('Dalla procedura annuale di verifica dei parametri dell'EVR per l'anno 2026, condivisa dalle Parti Sociali in data 23.04.2026, risulta che sussistono le condizioni per l'applicazione dell'EVR. Pertanto a decorrere dal 1° aprile 2026, l'EVR resta determinato nel 3% dei minimi in vigore.'); no amount found before April 2026. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "description": "EVR operai per hour, 3% of the minimi from 1 April 2026 ('Dalla procedura annuale di verifica dei parametri dell'EVR per l'anno 2026, condivisa dalle Parti Sociali in data 23.04.2026, risulta che sussistono le condizioni per l'applicazione dell'EVR. Pertanto a decorrere dal 1° aprile 2026, l'EVR resta determinato nel 3% dei minimi in vigore.'); no amount found before April 2026. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included. At most 173 hours a month (CCNL art. 38, coordinated text of 2025, PDF p. 39).",
       "kind": "hourly_allowance",
+      "month_hours_cap": 173,
       "categories": [
         "operaio"
       ],

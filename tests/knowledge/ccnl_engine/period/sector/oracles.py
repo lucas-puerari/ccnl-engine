@@ -1669,11 +1669,23 @@ def _by_the_hour(monthly: Decimal) -> Decimal:
     return _cents(monthly / _HOURS) * _HOURS
 
 
+def _fourth_november(minimo: Decimal) -> Decimal:
+    """Eight hours of minimo and contingenza, by themselves (art. 17, p. 19).
+
+    Returns:
+        6.46 + 2.96 = 9.42 an hour, 75.36: out of the 4.95%, of the 18.5% and
+        of the funds, in the TFR base (art. 33).
+    """
+    return 8 * (_cents(minimo / _HOURS) + _cents(_CONTINGENZA / _HOURS))
+
+
 def _operaio(month: int) -> Pay:
     minimo = _OPERAIO_UNTIL_FEBRUARY if month < 3 else _OPERAIO_FROM_MARCH
     base = _by_the_hour(minimo) + _by_the_hour(_CONTINGENZA)
     edr = _by_the_hour(_EDR)
     gross = base + edr + _cents(base * _RIPOSI) + _cents(base * _CASSA)
+    if month == 11:
+        gross += _fourth_november(minimo)
     #: The EDR of the Protocollo of 31 July 1992 bears on no other
     #: institute: outside the TFR base.
     sanedil = _cents((base + edr) * _SANEDIL)

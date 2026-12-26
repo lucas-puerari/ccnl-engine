@@ -362,8 +362,9 @@
     },
     {
       "code": "evr",
-      "description": "EVR operai of the accordo territoriale 30 giugno 2025 (Padova, Rovigo, Treviso, Verona, Vicenza; competence years 2024-2027): paid a consuntivo, once with the August pay (or the pay of a termination from April to July), on every ordinary hour worked in the year before up to 173 a month, so outside a monthly amount; the August EVR is a gap, the other months owe none. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "description": "EVR operai of the accordo territoriale 30 giugno 2025 (Padova, Rovigo, Treviso, Verona, Vicenza; competence years 2024-2027): paid a consuntivo, once with the August pay (or the pay of a termination from April to July), on every ordinary hour worked in the year before up to 173 a month, so outside a monthly amount; the August EVR is a gap, the other months owe none. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included. At most 173 hours a month (CCNL art. 38, coordinated text of 2025, PDF p. 39).",
       "kind": "hourly_allowance",
+      "month_hours_cap": 173,
       "categories": [
         "operaio"
       ],

@@ -20,7 +20,7 @@ if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
 
-def _eligible(percentage: HourlyPercentage, allowance: Allowance) -> bool:
+def eligible(percentage: HourlyPercentage, allowance: Allowance) -> bool:
     """Return whether ``allowance`` enters the base of ``percentage``.
 
     Returns:
@@ -53,7 +53,7 @@ def percentage_base(chain: MonthlyPayChain, percentage: HourlyPercentage) -> Dec
         (
             value
             for allowance, value in chain.allowances
-            if _eligible(percentage, allowance)
+            if eligible(percentage, allowance)
         ),
         Decimal(0),
     )
@@ -90,7 +90,7 @@ def percentage_hourly_base(
         The monthly base over ``divisor`` plus the eligible hourly elements.
     """
     return percentage_base(chain, percentage) / divisor + hourly_elements(
-        chain, day, lambda allowance: _eligible(percentage, allowance)
+        chain, day, lambda allowance: eligible(percentage, allowance)
     )
 
 
