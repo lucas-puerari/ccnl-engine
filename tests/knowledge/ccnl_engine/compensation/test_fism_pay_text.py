@@ -30,7 +30,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import pytest
 
@@ -43,7 +43,7 @@ from ccnl_engine.events import (
     OvertimeEvent,
     OvertimeKind,
 )
-from ccnl_engine.inputs import Apprentice, EmploymentChange, WeeklyHours
+from ccnl_engine.inputs import Apprentice, EmploymentChange, FixedTerm, WeeklyHours
 from tests.knowledge.ccnl_engine.fism_cases import (
     CCNL_ID,
     item,
@@ -52,10 +52,17 @@ from tests.knowledge.ccnl_engine.fism_cases import (
     school_year,
 )
 
+if TYPE_CHECKING:
+    from ccnl_engine.period.results import PeriodResult
+
 pytestmark = pytest.mark.census("scuole-materne-fism")
 
 _DAY = date(2026, 3, 10)
 _THIRTEENTH = PayrollRun.thirteenth(2026, 12)
+
+
+def _tfr(result: PeriodResult) -> list[object]:
+    return [d.inputs["base"] for d in result.decisions if d.capability == "tfr"]
 
 
 @pytest.mark.parametrize(
@@ -151,6 +158,17 @@ def test_the_thirteenth() -> None:
     assert school(run=_THIRTEENTH, month=12).period_gross == Decimal("1699.55")
     hired = school(run=_THIRTEENTH, month=12, hired=date(2026, 9, 1))
     assert hired.period_gross == Decimal("566.52")
+
+
+def test_a_fixed_term_is_paid_like_the_others() -> None:
+    """Art. 21.10 (p. 18): the same month, ferie, art. 65 days, 13th and TFR."""
+    term = FixedTerm(renewals=0, term_ends_on=date(2027, 8, 31))
+    for run, month in ((None, 3), (None, 8), (_THIRTEENTH, 12)):
+        fixed = school(run=run, month=month, contract_type=term)
+        permanent = school(run=run, month=month)
+        assert fixed.period_gross == permanent.period_gross
+        assert fixed.leave_balances == permanent.leave_balances
+        assert _tfr(fixed) == _tfr(permanent)
 
 
 def test_the_thirteenth_of_who_changes_the_hours() -> None:

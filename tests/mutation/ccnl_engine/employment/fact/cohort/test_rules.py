@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.decision.models import CalculationStatus
+from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.employment.fact.cohort.rules import cohort_allowance_issue
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
 
@@ -60,10 +60,10 @@ def test_the_sums_in_force_are_named(day: date, codes: str) -> None:
         "date is not stated: the amounts shown leave them out; state "
         "Employment.employment_period"
     )
-    assert (issue.code, issue.capability, issue.fact, issue.status) == (
+    assert (issue.code, issue.capability, issue.cause, issue.status) == (
         "allowance_hire_date_unknown",
         "base_salary",
-        "employment_period",
+        IssueCause.CONDITION,
         CalculationStatus.INCOMPLETE,
     )
     assert issue.blocks

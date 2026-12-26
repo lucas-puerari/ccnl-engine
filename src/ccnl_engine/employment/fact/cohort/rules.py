@@ -4,7 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from ccnl_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
@@ -42,5 +46,5 @@ def cohort_allowance_issue(ctx: RunContext) -> CalculationIssue | None:
             "state Employment.employment_period"
         ),
         status=CalculationStatus.INCOMPLETE,
-        fact="employment_period",
+        cause=IssueCause.CONDITION,
     )

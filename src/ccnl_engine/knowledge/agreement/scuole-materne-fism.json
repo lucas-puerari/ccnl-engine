@@ -1133,7 +1133,7 @@
             "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
           },
           "page": "74-75",
-          "section": "Allegato 4, punti 5 e 9",
+          "section": "Allegato 4, punti 5 e 11",
           "quote": "Il lavoratore intermittente, nei periodi in cui non viene utilizzata la prestazione, non matura alcun trattamento economico e normativo. [...] Il contratto di lavoro intermittente prevede il trattamento economico e normativo previsto dal CCNL FISM, riproporzionato in ragione della prestazione lavorativa eseguita."
         },
         "transformation": "Paid by the hour worked at the hourly quota of art. 51, nothing between the calls. DECLARED READING of 'riproporzionato in ragione della prestazione': the 13th, the 30 days of ferie (30/26 of a month) and the four days of art. 65 are paid with the hours, in proportion to them, and none accrues. The text does not forbid paying them in December and in August: the sum of the year is the same.",
@@ -1334,7 +1334,7 @@
                     "section": "Art. 46, CCNL 2021-2023",
                     "quote": "Salario di anzianità: importi e decorrenze [...] Prima del 31/12/2018: 27,00 dal 31/12/2018, 15,00 dal 01/09/2023; dal 01/01/2019 al 31/08/2023: 15,00 dal 01/09/2023"
                   },
-                  "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker). Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
+                  "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker): for a hire between 1 January 2017 and 30 December 2018 the older text alone would give nothing, 351.00 a year less. Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
@@ -1366,7 +1366,7 @@
               "section": "Art. 46, CCNL 2021-2023",
               "quote": "Salario di anzianità: importi e decorrenze [...] Prima del 31/12/2018: 27,00 dal 31/12/2018, 15,00 dal 01/09/2023; dal 01/01/2019 al 31/08/2023: 15,00 dal 01/09/2023"
             },
-            "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker). Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
+            "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker): for a hire between 1 January 2017 and 30 December 2018 the older text alone would give nothing, 351.00 a year less. Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1865,7 +1865,7 @@
                     "section": "Art. 46, CCNL 2021-2023",
                     "quote": "Salario di anzianità: importi e decorrenze [...] Prima del 31/12/2018: 27,00 dal 31/12/2018, 15,00 dal 01/09/2023; dal 01/01/2019 al 31/08/2023: 15,00 dal 01/09/2023"
                   },
-                  "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker). Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
+                  "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker): for a hire between 1 January 2017 and 30 December 2018 the older text alone would give nothing, 351.00 a year less. Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
@@ -1897,7 +1897,7 @@
               "section": "Art. 46, CCNL 2021-2023",
               "quote": "Salario di anzianità: importi e decorrenze [...] Prima del 31/12/2018: 27,00 dal 31/12/2018, 15,00 dal 01/09/2023; dal 01/01/2019 al 31/08/2023: 15,00 dal 01/09/2023"
             },
-            "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker). Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
+            "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker): for a hire between 1 January 2017 and 30 December 2018 the older text alone would give nothing, 351.00 a year less. Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2396,7 +2396,7 @@
                     "section": "Art. 46, CCNL 2021-2023",
                     "quote": "Salario di anzianità: importi e decorrenze [...] Prima del 31/12/2018: 27,00 dal 31/12/2018, 15,00 dal 01/09/2023; dal 01/01/2019 al 31/08/2023: 15,00 dal 01/09/2023"
                   },
-                  "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker). Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
+                  "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker): for a hire between 1 January 2017 and 30 December 2018 the older text alone would give nothing, 351.00 a year less. Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
@@ -2428,7 +2428,7 @@
               "section": "Art. 46, CCNL 2021-2023",
               "quote": "Salario di anzianità: importi e decorrenze [...] Prima del 31/12/2018: 27,00 dal 31/12/2018, 15,00 dal 01/09/2023; dal 01/01/2019 al 31/08/2023: 15,00 dal 01/09/2023"
             },
-            "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker). Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
+            "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker): for a hire between 1 January 2017 and 30 December 2018 the older text alone would give nothing, 351.00 a year less. Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2927,7 +2927,7 @@
                     "section": "Art. 46, CCNL 2021-2023",
                     "quote": "Salario di anzianità: importi e decorrenze [...] Prima del 31/12/2018: 27,00 dal 31/12/2018, 15,00 dal 01/09/2023; dal 01/01/2019 al 31/08/2023: 15,00 dal 01/09/2023"
                   },
-                  "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker). Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
+                  "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker): for a hire between 1 January 2017 and 30 December 2018 the older text alone would give nothing, 351.00 a year less. Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
@@ -2959,7 +2959,7 @@
               "section": "Art. 46, CCNL 2021-2023",
               "quote": "Salario di anzianità: importi e decorrenze [...] Prima del 31/12/2018: 27,00 dal 31/12/2018, 15,00 dal 01/09/2023; dal 01/01/2019 al 31/08/2023: 15,00 dal 01/09/2023"
             },
-            "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker). Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
+            "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker): for a hire between 1 January 2017 and 30 December 2018 the older text alone would give nothing, 351.00 a year less. Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3458,7 +3458,7 @@
                     "section": "Art. 46, CCNL 2021-2023",
                     "quote": "Salario di anzianità: importi e decorrenze [...] Prima del 31/12/2018: 27,00 dal 31/12/2018, 15,00 dal 01/09/2023; dal 01/01/2019 al 31/08/2023: 15,00 dal 01/09/2023"
                   },
-                  "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker). Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
+                  "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker): for a hire between 1 January 2017 and 30 December 2018 the older text alone would give nothing, 351.00 a year less. Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
@@ -3490,7 +3490,7 @@
               "section": "Art. 46, CCNL 2021-2023",
               "quote": "Salario di anzianità: importi e decorrenze [...] Prima del 31/12/2018: 27,00 dal 31/12/2018, 15,00 dal 01/09/2023; dal 01/01/2019 al 31/08/2023: 15,00 dal 01/09/2023"
             },
-            "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker). Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
+            "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker): for a hire between 1 January 2017 and 30 December 2018 the older text alone would give nothing, 351.00 a year less. Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -4060,7 +4060,7 @@
                     "section": "Art. 46, CCNL 2021-2023",
                     "quote": "Salario di anzianità: importi e decorrenze [...] Prima del 31/12/2018: 27,00 dal 31/12/2018, 15,00 dal 01/09/2023; dal 01/01/2019 al 31/08/2023: 15,00 dal 01/09/2023"
                   },
-                  "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker). Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
+                  "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker): for a hire between 1 January 2017 and 30 December 2018 the older text alone would give nothing, 351.00 a year less. Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
@@ -4092,7 +4092,7 @@
               "section": "Art. 46, CCNL 2021-2023",
               "quote": "Salario di anzianità: importi e decorrenze [...] Prima del 31/12/2018: 27,00 dal 31/12/2018, 15,00 dal 01/09/2023; dal 01/01/2019 al 31/08/2023: 15,00 dal 01/09/2023"
             },
-            "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker). Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
+            "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker): for a hire between 1 January 2017 and 30 December 2018 the older text alone would give nothing, 351.00 a year less. Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -4875,7 +4875,7 @@
                     "section": "Art. 46, CCNL 2021-2023",
                     "quote": "Salario di anzianità: importi e decorrenze [...] Prima del 31/12/2018: 27,00 dal 31/12/2018, 15,00 dal 01/09/2023; dal 01/01/2019 al 31/08/2023: 15,00 dal 01/09/2023"
                   },
-                  "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker). Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
+                  "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker): for a hire between 1 January 2017 and 30 December 2018 the older text alone would give nothing, 351.00 a year less. Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
@@ -4907,7 +4907,7 @@
               "section": "Art. 46, CCNL 2021-2023",
               "quote": "Salario di anzianità: importi e decorrenze [...] Prima del 31/12/2018: 27,00 dal 31/12/2018, 15,00 dal 01/09/2023; dal 01/01/2019 al 31/08/2023: 15,00 dal 01/09/2023"
             },
-            "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker). Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
+            "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker): for a hire between 1 January 2017 and 30 December 2018 the older text alone would give nothing, 351.00 a year less. Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6116,7 +6116,7 @@
                     "section": "Art. 46, CCNL 2021-2023",
                     "quote": "Salario di anzianità: importi e decorrenze [...] Prima del 31/12/2018: 27,00 dal 31/12/2018, 15,00 dal 01/09/2023; dal 01/01/2019 al 31/08/2023: 15,00 dal 01/09/2023"
                   },
-                  "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker). Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
+                  "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker): for a hire between 1 January 2017 and 30 December 2018 the older text alone would give nothing, 351.00 a year less. Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
@@ -6148,7 +6148,7 @@
               "section": "Art. 46, CCNL 2021-2023",
               "quote": "Salario di anzianità: importi e decorrenze [...] Prima del 31/12/2018: 27,00 dal 31/12/2018, 15,00 dal 01/09/2023; dal 01/01/2019 al 31/08/2023: 15,00 dal 01/09/2023"
             },
-            "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker). Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
+            "transformation": "The table of the signed text gives 27.00 a month to who was hired before 31 December 2018, thirteen months. The CCNL 2016-2018 asked two years of service on that day: the later table, wider, is followed (more favourable to the worker): for a hire between 1 January 2017 and 30 December 2018 the older text alone would give nothing, 351.00 a year less. Art. 46 of the CCNL 2024-2027 keeps it: 'Tale importo si aggiunge a quanto già maturato come salario di anzianità'.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6595,7 +6595,7 @@
     "effective_until": null,
     "source": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
     "verification_status": "verified",
-    "source_hash": "43a908fd63b89b0c8ddb46e8907aca13fda7f03f88695fe1fd307a74dbae9a17",
+    "source_hash": "032c284136e0f5b98147159aeb8da4a7e6d735b7d6d3cb836cf5378bdf7b47c1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6867,7 +6867,7 @@
           },
           "page": "38",
           "section": "Art. 51",
-          "quote": "La quota giornaliera viene determinata dividendo la retribuzione globale mensile in godimento per 26, La quota oraria mensile viene determinata come segue: - peri dipendenti a 37 ore settimanali: retribuzione mensile diviso 160; - peri dipendenti a 35 ore settimanali: retribuzione mensile diviso 152; - peri dipendenti a 32 ore settimanali: retribuzione mensile diviso 139."
+          "quote": "La quota giornaliera viene determinata dividendo la retribuzione globale mensile in godimento per 26, La quota oraria mensile viene determinata come segue: - per i dipendenti a 37 ore settimanali: retribuzione mensile diviso 160; - per i dipendenti a 35 ore settimanali: retribuzione mensile diviso 152; - per i dipendenti a 32 ore settimanali: retribuzione mensile diviso 139."
         },
         "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
         "extraction": {
@@ -7506,7 +7506,7 @@
             "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
             "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
           },
-          "page": "47",
+          "page": "48",
           "section": "Art. 74, Tutela della maternità e della paternità — Congedo di maternità / paternità e congedo parentale",
           "quote": "Per il personale docente, data la specifica caratterizzazione delle istituzioni oggetto del presente CCNL, la fruizione del congedo parentale potrà aver luogo esclusivamente su base giornaliera. Per tutto il restante personale il congedo parentale è fruibile nella singola giornata in modalità oraria pari alla metà dell'orario medio giornaliero, riferito al mese precedente nel corso del quale ha inizio il congedo parentale"
         },

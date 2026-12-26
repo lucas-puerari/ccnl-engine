@@ -435,7 +435,7 @@
         "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[october]",
         "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[sixteen-days]",
         "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[fifteen-days]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_thirteenth"
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_a_fixed_term_is_paid_like_the_others"
       ],
       "remediation": "Recheck art. 21.10 (p. 18) on a renewal: the ferie, the 13th and the TFR have no other rule for a fixed term"
     },
@@ -1210,7 +1210,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[31-december-2018]",
         "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_run_asks_the_day_of_the_hire"
       ],
-      "remediation": "Recheck art. 46 on a renewal: 27.00 for the hires before 31 December 2018, by the table of the CCNL 2021-2023, which the last one keeps ('si aggiunge a quanto già maturato')"
+      "remediation": "Recheck art. 46 on a renewal: 27.00 for the hires before 31 December 2018, by the table of the CCNL 2021-2023, which the last one keeps ('si aggiunge a quanto già maturato'). Our reading, for the worker: art. 46 of the CCNL 2016-2018 asks two years of service on 31 December 2018, the table does not, so a hire from 1 January 2017 to 30 December 2018 would have nothing by the older text, 351.00 a year less"
     },
     {
       "id": "seniority_cohort_2023",

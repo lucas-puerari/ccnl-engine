@@ -121,7 +121,6 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "seniority": "Employment.seniority",
     "apprenticeship_months": "SeniorityFact.apprenticeship_months",
     "earned": "SeniorityFact.earned",
-    "employment_period": "Employment.employment_period",
     "hours_worked_last_year": "NoticeIndemnityEvent.hours_worked_last_year",
     "short_absence_exempt": "SicknessEpisode.short_absence_exempt",
     "during_notice": "SicknessEpisode.during_notice",

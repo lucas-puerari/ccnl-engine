@@ -927,9 +927,7 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
                 opening_state=fresh_tax_year(),
             ),
         ),
-        _employment_pair(
-            _TEACHER, replace(_TEACHER, employment_period=None), "employment_period"
-        ),
+        _employment_pair(_TEACHER, replace(_TEACHER, employment_period=None)),
     ),
     "NoticeIndemnityEvent.hours_worked_last_year": (
         DefaultCase(
