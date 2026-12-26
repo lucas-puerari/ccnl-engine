@@ -1,8 +1,8 @@
-"""The payslip reading of the demo: typed fields only, nothing personal sent.
+"""The payslip reading of the demo: typed fields only, nothing personal kept.
 
 The fixtures are synthetic payslips of three layouts, with an invented
 name, tax code, IBAN and employer: the reading must find the contract
-facts and totals, and the case sent must hold none of the personal data,
+facts and totals, and the facts of the run must hold none of the personal data,
 whatever the reading found.  The ``.pdf`` beside each ``.txt`` is the same
 text as a PDF (``cupsfilter -m application/pdf name.txt > name.pdf``), to
 try the page in a browser.
@@ -58,10 +58,9 @@ _PERSONAL = (
     "2024-09-15",
     "01/01/2025",
 )
-#: A sent value is a number, a year-month, a code or an element code:amount.
+#: A typed value is a number, a year-month or a code.
 _TYPED = re.compile(
     r"-?\d+\.\d{2}|-?\d+\.\d{4}|20\d\d-\d\d|[a-z0-9_-]+|[A-Z0-9]{1,6}|IT-\d\d"
-    r"|([a-z_]+:-?\d+\.\d{2};?)+|[0-9a-f]{32}"
 )
 
 
@@ -163,19 +162,18 @@ def test_the_reading_names_the_personal_data_it_drops(
         "pagheopen_commercio_parttime",
     ],
 )
-def test_the_case_holds_typed_values_only(payslip: types.ModuleType, name: str) -> None:
+def test_the_facts_hold_typed_values_only(payslip: types.ModuleType, name: str) -> None:
     """No personal value, and every value a number, a year-month or a code."""
     reading = _read(payslip, name)
-    fields = {**reading["fields"], "elements": reading["elements"]}
-    case = payslip.payload(fields, _LISTS)
-    sent = json.dumps(case)
-    assert not any(value in sent for value in _PERSONAL)
+    case = payslip.typed_facts(reading["fields"], _LISTS)
+    text = json.dumps(case)
+    assert not any(value in text for value in _PERSONAL)
     assert all(_TYPED.fullmatch(value) for value in case.values()), case
 
 
-def test_text_in_a_field_never_reaches_the_case(payslip: types.ModuleType) -> None:
-    """A misread field holding a name is sent as ``other`` or not at all."""
-    case = payslip.payload(
+def test_text_in_a_field_never_reaches_the_facts(payslip: types.ModuleType) -> None:
+    """A misread field holding a name becomes ``other`` or is left out."""
+    case = payslip.typed_facts(
         {
             "ccnl": "ROSSI MARIO",
             "level": "Via Roma 1",
@@ -184,7 +182,6 @@ def test_text_in_a_field_never_reaches_the_case(payslip: types.ModuleType) -> No
             "competence": "Rossi 2026",
             "gross": "ROSSI",
             "net": "1,5e3",
-            "elements": [{"code": "MARIO", "amount": "10"}],
         },
         _LISTS,
     )
@@ -194,15 +191,6 @@ def test_text_in_a_field_never_reaches_the_case(payslip: types.ModuleType) -> No
     assert "competence" not in case
     assert "gross" not in case
     assert "net" not in case
-    assert case["elements"] == "other:10.00"
-
-
-def test_the_case_carries_a_version_and_a_random_id(payslip: types.ModuleType) -> None:
-    """Two sends of the same fields get two ids, so a retry is told apart."""
-    first = payslip.payload({}, _LISTS)
-    second = payslip.payload({}, _LISTS)
-    assert first["schema"] == "1"
-    assert first["case_id"] != second["case_id"]
 
 
 def test_the_engine_runs_on_the_case(payslip: types.ModuleType) -> None:
@@ -213,7 +201,7 @@ def test_the_engine_runs_on_the_case(payslip: types.ModuleType) -> None:
     differs by the 2.07 of an element those facts decide.
     """
     reading = _read(payslip, "zucchetti_commercio")
-    case = payslip.payload(reading["fields"], _LISTS)
+    case = payslip.typed_facts(reading["fields"], _LISTS)
     result = json.loads(payslip.compare_payslip(json.dumps(case)))
     totals = {row["total"]: row for row in result["totals"]}
     assert {"gross", "employee_contributions", "net", "tax"} == set(totals)
@@ -228,7 +216,7 @@ def test_a_case_without_its_facts_is_not_run(payslip: types.ModuleType) -> None:
     assert result == {"error": "missing_facts"}
 
 
-def test_a_sensitive_element_is_dropped_not_sent(payslip: types.ModuleType) -> None:
+def test_a_sensitive_element_is_dropped(payslip: types.ModuleType) -> None:
     """Sickness, union dues and a garnishment reveal art. 9 data: dropped whole."""
     text = (
         "CCNL Terziario Confcommercio\nLivello 4\nGennaio 2026\n"
@@ -239,17 +227,13 @@ def test_a_sensitive_element_is_dropped_not_sent(payslip: types.ModuleType) -> N
     reading = _reading(payslip, text, _CATALOG)
     assert reading["elements"] == [{"code": "base_salary", "amount": "1257.46"}]
     assert "sensitive_element" in reading["discarded"]
-    case = payslip.payload(
-        {**reading["fields"], "elements": reading["elements"]}, _LISTS
-    )
-    assert case["elements"] == "base_salary:1257.46"
 
 
-def test_the_software_is_shown_but_not_sent(payslip: types.ModuleType) -> None:
-    """The payroll software helps the reading; it is not needed by a case."""
+def test_the_software_is_shown_but_no_fact(payslip: types.ModuleType) -> None:
+    """The payroll software helps the reading; the run does not need it."""
     reading = _read(payslip, "zucchetti_commercio")
     assert reading["fields"]["software"] == "zucchetti"
-    assert "software" not in payslip.payload(reading["fields"], _LISTS)
+    assert "software" not in payslip.typed_facts(reading["fields"], _LISTS)
 
 
 def test_the_spacing_of_pdfjs_and_the_whole_catalog(payslip: types.ModuleType) -> None:
@@ -270,7 +254,7 @@ def test_the_spacing_of_pdfjs_and_the_whole_catalog(payslip: types.ModuleType) -
 def test_a_case_the_engine_refuses_is_an_answer(payslip: types.ModuleType) -> None:
     """A part-time share of 0 names the error, it does not raise."""
     reading = _read(payslip, "zucchetti_commercio")
-    case = payslip.payload({**reading["fields"], "part_time": "0"}, _LISTS)
+    case = payslip.typed_facts({**reading["fields"], "part_time": "0"}, _LISTS)
     result = json.loads(payslip.compare_payslip(json.dumps(case)))
     assert result["error"] == "InvalidInputError"
     assert result["detail"]
@@ -384,8 +368,8 @@ def test_a_fractional_part_time_keeps_its_four_places(
     """M29: 62,50% reads as 0.625 and reaches the engine as 25 hours of 40."""
     reading = _reading(payslip, "Part-time 62,50%", [])
     assert reading["fields"]["part_time"] == "0.625"
-    assert payslip.payload({"part_time": "0,625"}, _LISTS)["part_time"] == "0.6250"
-    assert payslip.payload({"part_time": "0.625"}, _LISTS)["part_time"] == "0.6250"
+    assert payslip.typed_facts({"part_time": "0,625"}, _LISTS)["part_time"] == "0.6250"
+    assert payslip.typed_facts({"part_time": "0.625"}, _LISTS)["part_time"] == "0.6250"
 
 
 @pytest.mark.parametrize(
@@ -404,7 +388,7 @@ def test_the_months_of_service_are_those_on_the_first_of_the_month(
     reading = _reading(payslip, f"Mese 03/2026\nAssunzione {hired}", [])
     assert reading["fields"]["seniority_months"] == months
     assert "hire_date" in reading["discarded"]
-    assert hired not in json.dumps(payslip.payload(reading["fields"], _LISTS))
+    assert hired not in json.dumps(payslip.typed_facts(reading["fields"], _LISTS))
 
 
 def test_an_ambiguous_ccnl_is_left_to_confirm(payslip: types.ModuleType) -> None:

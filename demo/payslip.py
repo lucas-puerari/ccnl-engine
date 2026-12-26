@@ -6,10 +6,9 @@ passes them here, in Pyodide: nothing leaves the browser.  Payroll software
 prints a value beside its label or, more often, in the row below it:
 :func:`_below` pairs the two by column.  :func:`read_payslip` returns what it
 found, each field with the text it was read from (shown to the visitor
-only), and the kinds of personal data it saw and dropped.  :func:`payload`
-turns the fields the visitor confirmed into the minimal case that may be
-sent: numbers, a year-month and codes from closed lists, never text read
-from the payslip, so no name can reach it even when the reading is wrong.
+only), and the kinds of personal data it saw and dropped.  :func:`typed_facts`
+turns the fields the visitor confirmed into the facts of a run: numbers, a
+year-month and codes from closed lists, never text read from the payslip.
 :func:`compare_payslip` runs the engine on the same facts.
 """
 
@@ -19,14 +18,11 @@ import json
 import operator
 import re
 import unicodedata
-import uuid
 from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any, NamedTuple
 
-#: Version of the payload a sent case follows.
-SCHEMA_VERSION = "1"
 #: Codes a pay element of the payslip is mapped to, by the words of its label.
 ELEMENT_CODES: dict[str, tuple[str, ...]] = {
     "base_salary": (
@@ -866,18 +862,17 @@ _NUMBERS = (
 )
 
 
-def payload(fields: dict[str, Any], lists: dict[str, list[str]]) -> dict[str, str]:
-    """Return the minimal case of the confirmed fields.
+def typed_facts(fields: dict[str, Any], lists: dict[str, list[str]]) -> dict[str, str]:
+    """Return the typed facts of the confirmed fields.
 
     Every value is a number, a year-month or a member of a closed list:
     ``lists`` gives the CCNL ids, the level codes of the CCNL, the region
-    codes; the categories, contracts and element codes are fixed
-    here.  A value outside its list is sent as ``other``; a number or a
+    codes; the categories and contracts are fixed here.
+    A value outside its list becomes ``other``; a number or a
     year-month that does not parse is left out.
 
     Returns:
-        The flat case, field name to text, with a schema version and a
-        random case id.
+        The flat facts, field name to text.
     """
     closed = {
         "ccnl": lists.get("ccnl", []),
@@ -886,7 +881,7 @@ def payload(fields: dict[str, Any], lists: dict[str, list[str]]) -> dict[str, st
         "category": ["operaio", "impiegato", "quadro"],
         "contract": ["permanent", "fixed_term", "apprentice"],
     }
-    case = {"schema": SCHEMA_VERSION, "case_id": uuid.uuid4().hex}
+    case: dict[str, str] = {}
     for name, allowed in closed.items():
         value = fields.get(name)
         if value is not None:
@@ -898,14 +893,6 @@ def payload(fields: dict[str, Any], lists: dict[str, list[str]]) -> dict[str, st
         value = (_share if name == "part_time" else _number)(fields.get(name))
         if value is not None:
             case[name] = value
-    elements = []
-    for element in fields.get("elements", [])[:20]:
-        code = element.get("code")
-        amount = _number(element.get("amount"))
-        if amount is not None:
-            elements.append(f"{code if code in ELEMENT_CODES else 'other'}:{amount}")
-    if elements:
-        case["elements"] = ";".join(elements)
     return case
 
 
@@ -965,13 +952,13 @@ def read_payslip_json(words_json: str, catalog_json: str) -> str:
     return json.dumps(read_payslip(rows, json.loads(catalog_json)))
 
 
-def payload_json(fields_json: str, lists_json: str) -> str:
-    """JSON glue of :func:`payload` for the page.
+def typed_facts_json(fields_json: str, lists_json: str) -> str:
+    """JSON glue of :func:`typed_facts` for the page.
 
     Returns:
-        The case as JSON.
+        The facts as JSON.
     """
-    return json.dumps(payload(json.loads(fields_json), json.loads(lists_json)))
+    return json.dumps(typed_facts(json.loads(fields_json), json.loads(lists_json)))
 
 
 def _provider_totals(case: dict[str, str]) -> dict[str, Decimal]:

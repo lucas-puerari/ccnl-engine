@@ -1,5 +1,5 @@
-// Drive demo/payslip.js with a stand-in page, Python and network, and
-// print what each scenario sent and showed, as JSON, for test_payslip_flow.py.
+// Drive demo/payslip.js with a stand-in page and Python, and
+// print what each scenario showed, as JSON, for test_payslip_flow.py.
 // Usage: node payslip_flow.mjs <path to demo/payslip.js>
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
@@ -35,40 +35,32 @@ function scenario() {
     if (!elements.has(id)) elements.set(id, new Element(id));
     return elements.get(id);
   };
-  const posts = [];
-  const pending = [];
-  let caseNumber = 0;
   const context = {
     console,
-    URLSearchParams,
-    Blob: class { constructor(parts) { this.text = parts.join(""); } },
-    URL: { createObjectURL: blob => `blob:${blob.text}`, revokeObjectURL() {} },
     document: {
       getElementById: element,
       createElement: () => new Element("a"),
     },
     show: (id, visible) => { element(id).hidden = !visible; },
-    t: (key, values = {}) => `${key}${values.id ? `:${values.id}` : ""}${values.detail ? `:${values.detail}` : ""}`,
+    t: (key, values = {}) => `${key}${values.detail ? `:${values.detail}` : ""}`,
     esc: text => String(text),
     fmt: number => String(number),
     fmtNumber: number => String(number),
     _lists: { ccnls: [], regioni: [] },
     // The fields of the review: the part-time share decides whether the
-    // engine accepts the case.
+    // engine accepts the facts.
     py: (call, ...args) => {
-      if (call === "_payslip.payload_json") {
-        caseNumber += 1;
-        const fields = JSON.parse(args[0]);
-        return { schema: "1", case_id: `case-${caseNumber}`, part_time: fields.part_time ?? "" };
+      if (call === "_payslip.typed_facts_json") {
+        return { part_time: JSON.parse(args[0]).part_time ?? "" };
       }
       if (call === "_payslip.compare_payslip") {
-        const sent = JSON.parse(args[0]);
+        const facts = JSON.parse(args[0]);
         // As demo/payslip.py: a refusal of the engine is an answer, a
         // missing fact leaves nothing to compare; "x" stands for a failure.
         const assumptions = [{ field: "headcount", value: "15", source: "assumed" }];
-        if (sent.part_time === "0") return { error: "InvalidInputError", detail: "weekly hours must be positive", assumptions };
-        if (sent.part_time === "") return { error: "missing_facts" };
-        if (sent.part_time === "x") throw new Error("PythonError: broken");
+        if (facts.part_time === "0") return { error: "InvalidInputError", detail: "weekly hours must be positive", assumptions };
+        if (facts.part_time === "") return { error: "missing_facts" };
+        if (facts.part_time === "x") throw new Error("PythonError: broken");
         return { totals: [], blockers: [], assumptions };
       }
       if (call === "_payslip.read_payslip_json") {
@@ -80,20 +72,12 @@ function scenario() {
       }
       throw new Error(`unexpected call ${call}`);
     },
-    fetch: (url, options) => new Promise(resolve => {
-      posts.push(new URLSearchParams(options.body).get("entry.1"));
-      pending.push(resolve);
-    }),
   };
   vm.createContext(context);
-  const source = readFileSync(script, "utf8").replace(
-    /const PAYSLIP_FORM = \{[^}]*\};/,
-    'const PAYSLIP_FORM = { action: "https://form.test/formResponse", entry: "entry.1", notice: "" };',
-  );
-  vm.runInContext(source, context);
+  vm.runInContext(readFileSync(script, "utf8"), context);
   vm.runInContext("_reading = { fields: {}, sources: {}, elements: [], discarded: [], missing: [] };", context);
   vm.runInContext("wirePayslip();", context);
-  return { context, element, posts, pending };
+  return { context, element };
 }
 
 async function compare(page, partTime) {
@@ -101,121 +85,50 @@ async function compare(page, partTime) {
   vm.runInContext("comparePayslip();", page.context);
 }
 
-async function consent(page) {
-  const box = page.element("ps-consent");
-  box.checked = true;
-  await box.fire("change");
-}
-
-const send = page => vm.runInContext("sendCase()", page.context);
-
 const results = {};
 
-// A case consented to, then a field made invalid: nothing can be sent.
+const shown = page => !page.element("ps-compare").hidden;
+
+// A field changed after a comparison clears it.
 {
   const page = scenario();
   await compare(page, "1");
-  await consent(page);
-  const ready = !page.element("ps-send-btn").disabled;
+  const before = shown(page);
   await page.element("ps-fields").fire("input", page.element("ps-part_time"));
-  await compare(page, "0");
-  await send(page);
-  results.invalid_after_consent = {
-    ready,
-    consent: page.element("ps-consent").checked,
-    button_disabled: page.element("ps-send-btn").disabled,
-    shown: page.element("ps-case-json").textContent,
-    posts: page.posts.length,
-  };
+  results.field_changed = { before, after: shown(page) };
 }
 
-// A slow send, another case compared meanwhile: the confirmation names
-// the case sent, and a double click sends once.
+// A new file clears the comparison of the one before it.
 {
   const page = scenario();
   await compare(page, "1");
-  await consent(page);
-  const shown = page.element("ps-case-json").textContent;
-  const first = send(page);
-  const second = send(page);
-  await compare(page, "0.5");
-  page.pending.forEach(resolve => resolve({}));
-  await Promise.all([first, second]);
-  results.slow_send = {
-    posts: page.posts,
-    sent_is_shown: page.posts[0] === shown,
-    status: page.element("ps-send-status").textContent,
-  };
-}
-
-// A new file withdraws the consent given to the case before it.
-{
-  const page = scenario();
-  await compare(page, "1");
-  await consent(page);
   vm.runInContext("pdfWords = async () => []; payslipModule = async () => {};", page.context);
   await vm.runInContext("readPayslip({ arrayBuffer: async () => new ArrayBuffer(0) })", page.context);
-  await send(page);
-  results.new_file = {
-    consent: page.element("ps-consent").checked,
-    button_disabled: page.element("ps-send-btn").disabled,
-    posts: page.posts.length,
-  };
+  results.new_file = { shown: shown(page), status: page.element("ps-status").textContent };
 }
 
-// The example payslip is compared, and there is nothing to consent to.
+// The example payslip is compared like any other, and named as an example.
 {
   const page = scenario();
   vm.runInContext("payslipModule = async () => {}; pdfWords = async () => [['A'.padEnd(200, ' x')]];", page.context);
   page.context.fetch = async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(0) });
   await vm.runInContext("readSample()", page.context);
   await compare(page, "1");
-  await consent(page);
-  await send(page);
-  results.sample = {
-    compare_shown: !page.element("ps-compare").hidden,
-    note_shown: !page.element("ps-sample-note").hidden,
-    send_shown: !page.element("ps-send").hidden,
-    button_disabled: page.element("ps-send-btn").disabled,
-    case_shown: page.element("ps-case-json").textContent !== "",
-    posts: page.posts.length,
-  };
+  results.sample = { shown: shown(page), note_shown: !page.element("ps-sample-note").hidden };
 }
 
-// Another language redraws the texts: the fields, the case and the consent
-// given to it stay.
+// Another language redraws the texts: the fields and the comparison stay.
 {
   const page = scenario();
   await compare(page, "1");
-  await consent(page);
   const fields = page.element("ps-fields");
   fields.innerHTML = "corrected";
-  const shown = page.element("ps-case-json").textContent;
   vm.runInContext("redrawPayslip();", page.context);
-  results.language = {
-    fields_kept: fields.innerHTML === "corrected",
-    case_kept: page.element("ps-case-json").textContent === shown && shown !== "",
-    consent: page.element("ps-consent").checked,
-    button_enabled: !page.element("ps-send-btn").disabled,
-  };
-}
-
-// The download is the text on the page.
-{
-  const page = scenario();
-  await compare(page, "1");
-  const links = [];
-  page.context.document.createElement = () => {
-    const link = new Element("a");
-    links.push(link);
-    return link;
-  };
-  vm.runInContext("downloadCase();", page.context);
-  results.download = links[0].href === `blob:${page.element("ps-case-json").textContent}`;
+  results.language = { fields_kept: fields.innerHTML === "corrected", shown: shown(page) };
 }
 
 // A reading that finishes after a later file was chosen changes nothing:
-// the fields, the case, its download and the consent stay those of B.
+// the fields and the comparison stay those of B.
 for (const outcome of ["success", "error", "scan"]) {
   const page = scenario();
   const texts = new Map();
@@ -231,27 +144,15 @@ for (const outcome of ["success", "error", "scan"]) {
   texts.get("B").resolve([["B".padEnd(200, " x")]]);
   await second;
   await compare(page, "1");
-  await consent(page);
-  const shown = page.element("ps-case-json").textContent;
   const fields = page.element("ps-fields").innerHTML;
   if (outcome === "success") texts.get("A").resolve([["A".padEnd(200, " x")]]);
   else if (outcome === "error") texts.get("A").reject(new Error("broken PDF"));
   else texts.get("A").resolve([]);
   await first;
-  const links = [];
-  page.context.document.createElement = () => {
-    const link = new Element("a");
-    links.push(link);
-    return link;
-  };
-  vm.runInContext("downloadCase();", page.context);
   results[`late_${outcome}`] = {
     fields_kept: page.element("ps-fields").innerHTML === fields,
     fields_of_b: fields.includes("BLV") && !fields.includes("ALV"),
-    case_kept: page.element("ps-case-json").textContent === shown && shown !== "",
-    download_is_case: links[0]?.href === `blob:${shown}`,
-    consent: page.element("ps-consent").checked,
-    button_enabled: !page.element("ps-send-btn").disabled,
+    shown: shown(page),
     status: page.element("ps-status").textContent,
   };
 }
@@ -275,19 +176,14 @@ for (const outcome of ["success", "error", "scan"]) {
   };
 }
 
-// Each way a comparison ends, after consent on a compared case: refused by
-// the engine (shown, sendable), incomplete and failed (nothing to send).
-// The consent given before is withdrawn every time.
+// Each way a comparison ends: refused by the engine and incomplete are shown,
+// failed is not.
 for (const [outcome, partTime] of [["refused", "0"], ["incomplete", ""], ["failed", "x"]]) {
   const page = scenario();
   await compare(page, "1");
-  await consent(page);
   await compare(page, partTime);
   results[`outcome_${outcome}`] = {
-    consent: page.element("ps-consent").checked,
-    compare_shown: !page.element("ps-compare").hidden,
-    send_shown: !page.element("ps-send").hidden,
-    case_shown: page.element("ps-case-json").textContent !== "",
+    shown: shown(page),
     assumptions: page.element("ps-compare-assumptions").innerHTML.includes("payslip.assumption.headcount"),
   };
 }
