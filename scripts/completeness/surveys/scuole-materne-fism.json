@@ -12,6 +12,24 @@
       "sha256": "860148c95c1a4133983bf0d706f645a4895301fc99b4a4bd8aa05afef7d2da26",
       "version": "Accordo economico 2026-2027 sottoscritto 7 luglio 2026",
       "signed_on": "2026-07-07"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/164809",
+      "sha256": "2a558172e9683cfb183593ddf8626cf224c7900cd0d444c1d0c0f205ae1b71ef",
+      "version": "CCNL 2021-2023, archivio CNEL 164809",
+      "signed_on": "2023-03-01"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84969",
+      "sha256": "196c9678414f6596dfc4a0ed856c2dadb2709d5f005c0c3de038b503e2d5201e",
+      "version": "CCNL 2016-2018, archivio CNEL 84969",
+      "signed_on": "2016-12-12"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/4418",
+      "sha256": "e24133f3f485300a5d860c85693656cb388b9f4b44b16f2410361c079a5c6bc7",
+      "version": "CCNL 2006-2009, archivio CNEL 4418",
+      "signed_on": "2007-12-13"
     }
   ],
   "institutes": [
@@ -258,6 +276,17 @@
       ]
     },
     {
+      "id": "disciplinary_deduction",
+      "variant": "suspension",
+      "clause": "Art. 82 d",
+      "text": 0,
+      "page": 51,
+      "quote": "d. sospensione dal lavoro e dalla retribuzione fino ad un massimo di tre giorni di effettivo lavoro",
+      "requirement_ids": [
+        "disciplinary_deduction_suspension"
+      ]
+    },
+    {
       "id": "fixed_term_accrual",
       "variant": "equal_treatment",
       "clause": "Art. 21.10",
@@ -490,6 +519,17 @@
     },
     {
       "id": "overtime",
+      "variant": "bank_staff",
+      "clause": "Art. 61 d",
+      "text": 0,
+      "page": 42,
+      "quote": "possono essere trasformate",
+      "requirement_ids": [
+        "overtime_bank_staff"
+      ]
+    },
+    {
+      "id": "overtime",
       "variant": "holiday",
       "clause": "Art. 61 d",
       "text": 0,
@@ -710,6 +750,17 @@
     },
     {
       "id": "safety_leave",
+      "variant": "over_fifteen",
+      "clause": "Annex 1, section B",
+      "text": 0,
+      "page": 60,
+      "quote": "18 ore annue per le scuole con numero di",
+      "requirement_ids": [
+        "safety_leave_over_fifteen"
+      ]
+    },
+    {
+      "id": "safety_leave",
       "variant": "representatives",
       "clause": "Annex 1, section 3",
       "text": 0,
@@ -728,6 +779,28 @@
       "quote": "La contrattazione di secondo livello può prevedere un salario aggiuntivo a favore del personale che\npresta la propria attività volontaria nelle attività dei centri estivi.",
       "requirement_ids": [
         "seasonal_salary_voluntary_extra"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "cohort_2018",
+      "clause": "Art. 46, CCNL 2021-2023",
+      "text": 2,
+      "page": 32,
+      "quote": "Si riportano in tabella gli importi del salario di anzianità spettante sulla base della data di",
+      "requirement_ids": [
+        "seniority_cohort_2018"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "cohort_2023",
+      "clause": "Art. 46, CCNL 2021-2023",
+      "text": 2,
+      "page": 32,
+      "quote": "un importo di 15,00 euro a tutto il personale che a quella data abbia maturato 2 anni di",
+      "requirement_ids": [
+        "seniority_cohort_2023"
       ]
     },
     {
@@ -787,6 +860,17 @@
     },
     {
       "id": "sickness",
+      "variant": "comporto",
+      "clause": "Art. 69",
+      "text": 0,
+      "page": 46,
+      "quote": "giorni nel periodo di 3 anni solari dovute anche ad eventi morbosi diversi",
+      "requirement_ids": [
+        "sickness_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "lifesaving_therapies",
       "clause": "Art. 69",
       "text": 0,
@@ -842,6 +926,17 @@
     },
     {
       "id": "termination_notice",
+      "variant": "apprentice_probation",
+      "clause": "Art. 27.5",
+      "text": 0,
+      "page": 23,
+      "quote": "durante i quali è reciproco il diritto di risolvere il rapporto con un preavviso scritto di almeno tre",
+      "requirement_ids": [
+        "termination_notice_apprentice_probation"
+      ]
+    },
+    {
+      "id": "termination_notice",
       "variant": "fixed_term_resignation",
       "clause": "Art. 88",
       "text": 0,
@@ -893,6 +988,17 @@
       "quote": "- dipendenti del 7° e 8° livello: 3 mesi",
       "requirement_ids": [
         "termination_notice_levels_7_8"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "resignation_waived",
+      "clause": "Art. 88",
+      "text": 0,
+      "page": 54,
+      "quote": "senza obbligo di corresponsione della relativa indennità sostitutiva",
+      "requirement_ids": [
+        "termination_notice_resignation_waived"
       ]
     },
     {
@@ -1314,5 +1420,5 @@
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "The signed 2025 CCNL and the 2026 renewal are read; FISM CCNL 2006-2009 art. 35 and 2016-2018 arts. 44, 45 and 54, which still govern seniority and Espero, are not yet read."
+  "perimeter_reason": "The 92 pages of the text signed on 28 May 2025 and the 7 of the accord of 7 July 2026 are read, a scan and its OCR, the clauses with a figure on the page images. The three older texts of the CNEL archive are read for the clauses that still pay: art. 46 of 2021-2023 (the salario di anzianita by the day of the hire), arts. 44 to 46 of 2016-2018 (the scatti frozen on 31 December 2015) and art. 35 of 2006-2009. PagheOpen has no table of September 2026. Left before production: an independent recheck of the clauses that move money, and a payslip of another program."
 }

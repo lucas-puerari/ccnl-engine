@@ -26,6 +26,8 @@ from ccnl_engine.termination.notice.protection.rules import (
     probation_role_unknown,
     protected_reading,
 )
+from ccnl_engine.termination.notice.worker import resignation_period
+from ccnl_engine.types import present
 from tests.mutation.ccnl_engine.termination.notice.test_worker import _terms
 
 if TYPE_CHECKING:
@@ -198,3 +200,52 @@ def test_a_protected_resignation_names_both_amounts(just_cause: bool | None) -> 
     assert issue.status is CalculationStatus.PROVISIONAL
     assert issue.cause is IssueCause.RULE
     assert not issue.blocks
+
+
+@pytest.mark.parametrize(
+    ("both", "just_cause", "cause", "nil"),
+    [
+        (True, False, _R, False),
+        (False, False, _R, True),
+        (True, True, _R, True),
+        (True, None, _R, True),
+        (False, False, _D, False),
+        (True, False, TerminationCause.DEATH, True),
+    ],
+)
+def test_a_clause_without_a_role(
+    both: bool, just_cause: bool | None, cause: TerminationCause, nil: bool
+) -> None:
+    """FISM art. 27.5: three days of either party, whatever the roles."""
+    clause = present(_rules().probation_notice).model_copy(
+        update={"role": None, "both_parties": both}
+    )
+    rules = _rules().model_copy(update={"probation_notice": clause})
+    terms = _domestic(
+        probation_until=_DAY, roles=None, rules=rules, just_cause=just_cause
+    )
+
+    assert nil_reason(_ACT, terms, cause) == (PROBATION if nil else None)
+    assert not probation_role_unknown(_ACT, terms)
+
+
+def test_a_resignation_in_the_probation_has_its_days() -> None:
+    """The three days come before the band: Commercio level 4, from the 16th."""
+    clause = present(_rules().probation_notice).model_copy(
+        update={"role": None, "both_parties": True}
+    )
+    rules = _rules("commercio-confcommercio").model_copy(
+        update={"probation_notice": clause}
+    )
+    inside = resignation_period(
+        _ACT, _terms(rules=rules, level="4", probation_until=_DAY)
+    )
+    after = resignation_period(_ACT, _terms(rules=rules, level="4"))
+
+    assert inside is not None
+    assert (inside.first_day, inside.last_day) == (
+        date(2026, 3, 11),
+        date(2026, 3, 13),
+    )
+    assert after is not None
+    assert after.first_day == date(2026, 3, 16)

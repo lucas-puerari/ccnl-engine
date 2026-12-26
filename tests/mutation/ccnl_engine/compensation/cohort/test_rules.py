@@ -119,7 +119,7 @@ def test_a_class_table_starts_at_zero_and_rises() -> None:
         (date(2011, 1, 25), True),
         (date(2011, 1, 26), True),
         (date(2011, 1, 27), False),
-        (None, False),
+        (None, True),
     ],
 )
 def test_the_allowance_of_the_staff_in_service(
@@ -127,7 +127,8 @@ def test_the_allowance_of_the_staff_in_service(
 ) -> None:
     """Logistica art. 60 c. 8: the EDR of the workers in service on 26 January 2011.
 
-    The other allowances of the level stay, and so does a role-gated one.
+    The other allowances of the level stay, and so does a role-gated one.  With
+    no hire date they stay too, for the issue that names them.
     """
     ccnl = load_ccnl("logistica-trasporto-confetra")
     period = None if hired_on is None else EmploymentPeriod(hired_on, None)

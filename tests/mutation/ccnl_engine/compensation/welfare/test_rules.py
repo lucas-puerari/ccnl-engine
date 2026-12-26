@@ -13,7 +13,12 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.welfare.rules import welfare_issue
 from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.events import WelfareEvent
-from ccnl_engine.inputs import EmploymentPeriod, FixedTerm, Permanent
+from ccnl_engine.inputs import (
+    ContributableHours,
+    EmploymentPeriod,
+    FixedTerm,
+    Permanent,
+)
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.run.types import PeriodId
 
@@ -30,6 +35,7 @@ def _context(
     month: tuple[int, int] = (2026, 1),
     kind: RunKind = RunKind.REGULAR,
     given: tuple[str, ...] = (),
+    hours: tuple[int, int] = (38, 38),
 ) -> RunContext:
     return cast(
         "RunContext",
@@ -40,6 +46,8 @@ def _context(
                 period_id=PeriodId(*month),
                 employment_period=period,
                 contract_type=contract or Permanent(),
+                weekly_hours=ContributableHours(Decimal(hours[0])),
+                full_time_weekly_hours=ContributableHours(Decimal(hours[1])),
                 events=tuple(
                     WelfareEvent(date(2026, 1, 9), Decimal(amount)) for amount in given
                 ),
@@ -130,3 +138,69 @@ def test_a_fixed_term_needs_three_months_of_the_year(
 def test_a_fixed_term_without_a_hire_date() -> None:
     """An unknown hire leaves the length unknown: the notice stands."""
     assert welfare_issue(_context(None, FixedTerm(planned_months=1))) is not None
+
+
+def _fism(
+    month: int,
+    hired: date | None = date(2020, 1, 1),
+    ended: date | None = None,
+    contract: Permanent | FixedTerm | None = None,
+    hours: tuple[int, int] = (38, 38),
+    year: int = 2026,
+) -> str | None:
+    period = None if hired is None else EmploymentPeriod(hired, ended)
+    issue = welfare_issue(
+        _context(period, contract, "scuole-materne-fism", (year, month), hours=hours)
+    )
+    return None if issue is None else issue.message.split(" euro")[0].split()[-1]
+
+
+def test_a_credit_of_the_end_of_the_year() -> None:
+    """FISM art. 45: December, or the month of leaving from September."""
+    assert _fism(12) == "100.00"
+    assert _fism(12, None) == "100.00"
+    assert _fism(12, date(2026, 12, 31)) == "100.00"
+    assert [_fism(month) for month in (1, 8, 9, 11)] == [None] * 4
+    assert _fism(9, ended=date(2026, 9, 1)) == "100.00"
+    assert _fism(8, ended=date(2026, 8, 31)) is None
+    assert _fism(9, ended=date(2026, 10, 31)) is None
+    assert _fism(9, ended=date(2027, 9, 30)) is None
+    assert _fism(12, year=2027) == "100.00"
+    assert _fism(12, year=2028) is None
+    assert _fism(12, year=2025) is None
+
+
+def test_a_credit_in_proportion_to_the_hours() -> None:
+    """A third of the hours is 33.33; Autoscuole pays the whole."""
+    whole = welfare_issue(_context(hours=(12, 36)))
+
+    assert _fism(12, hours=(12, 36)) == "33.33"
+    assert whole is not None
+    assert "make 200.00 euro" in whole.message
+
+
+@pytest.mark.parametrize(
+    ("hired", "ended", "term", "due"),
+    [
+        (date(2026, 10, 1), None, date(2027, 6, 30), True),
+        (date(2026, 10, 2), None, date(2027, 6, 30), False),
+        (date(2026, 10, 1), None, None, True),
+        (date(2026, 10, 2), None, None, False),
+        (date(2025, 9, 1), date(2026, 12, 1), date(2026, 12, 1), True),
+    ],
+)
+def test_a_fixed_term_is_counted_within_the_year(
+    hired: date, ended: date | None, term: date | None, due: bool
+) -> None:
+    """Three months to 31 December, whatever is left of the term."""
+    value = _fism(12, hired, ended, FixedTerm(renewals=0, term_ends_on=term))
+
+    assert (value is not None) is due
+
+
+def test_a_fixed_term_that_ends_in_september() -> None:
+    """Three months to its last day, not one less."""
+    contract = FixedTerm(renewals=0, term_ends_on=date(2026, 9, 30))
+
+    assert _fism(9, date(2026, 7, 1), date(2026, 9, 30), contract) == "100.00"
+    assert _fism(9, date(2026, 7, 2), date(2026, 9, 30), contract) is None

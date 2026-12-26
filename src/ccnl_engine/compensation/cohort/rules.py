@@ -89,8 +89,9 @@ def _with_in_service_cohort(ccnl: CCNL, period: EmploymentPeriod | None) -> CCNL
 def _with_in_service_allowances(ccnl: CCNL, period: EmploymentPeriod | None) -> CCNL:
     """Return ``ccnl`` without the allowances of a cohort the worker is not in.
 
-    One gated by a role stays: the pay chain leaves it out by the hire date,
-    and the missing roles are named first when the hire date is unknown.
+    One gated by a role stays: the pay chain leaves it out by the hire date.
+    So does every one when the hire date is unknown, for
+    :func:`~ccnl_engine.employment.fact.cohort.rules.cohort_allowance_issue` to name.
 
     Returns:
         ``ccnl`` with the allowances whose ``in_service_on`` is unset or on
@@ -101,9 +102,7 @@ def _with_in_service_allowances(ccnl: CCNL, period: EmploymentPeriod | None) -> 
     def kept(allowance: Allowance) -> bool:
         day = allowance.in_service_on
         return (
-            day is None
-            or allowance.role_gated
-            or (hired_on is not None and hired_on <= day)
+            day is None or allowance.role_gated or hired_on is None or hired_on <= day
         )
 
     if all(kept(a) for level in ccnl.levels for a in level.fixed_allowances):

@@ -8,11 +8,12 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.leave.accrual.ferie.models import FerieAccrual
 from ccnl_engine.leave.accrual.models import AccrualFacts, MonthService
 from ccnl_engine.leave.accrual.patron import PatronDay
 from ccnl_engine.leave.accrual.rules import accrue_month, month_service
 from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from ccnl_engine.leave.models import FerieAccrual, LeaveEntitlementTier, LeaveRules
+from ccnl_engine.leave.models import LeaveEntitlementTier, LeaveRules
 from ccnl_engine.leave.permit.models import (
     PermitExtraHours,
     PermitHours,

@@ -15,11 +15,11 @@ from ccnl_engine.decision.models import (
     IssueCause,
 )
 from ccnl_engine.event.total.handlers import _EventTotals
+from ccnl_engine.leave.accrual.ferie.models import FerieAccrual
 from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from ccnl_engine.leave.deadline.models import PermitDeadline
 from ccnl_engine.leave.handlers import LeaveTerms
 from ccnl_engine.leave.models import (
-    FerieAccrual,
     LeaveRules,
     LeaveTermination,
 )

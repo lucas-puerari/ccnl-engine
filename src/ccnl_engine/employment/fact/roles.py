@@ -42,6 +42,17 @@ def _asks_unstated_roles(allowance: Allowance, category: WorkerCategory | None) 
     return not asked <= settled
 
 
+def _open_to(allowance: Allowance, ctx: RunContext) -> bool:
+    """Return whether the hire date may give the worker the allowance.
+
+    Returns:
+        ``False`` for a worker hired after its ``in_service_on``; ``True``
+        when the hire date is not stated.
+    """
+    period, day = ctx.request.employment_period, allowance.in_service_on
+    return day is None or period is None or period.started_on <= day
+
+
 def roles_issue(ctx: RunContext) -> CalculationIssue | None:
     """Return the missing-fact issue of unknown roles on a role-gated level.
 
@@ -57,8 +68,6 @@ def roles_issue(ctx: RunContext) -> CalculationIssue | None:
     if ctx.request.roles is not None:
         return None
     competence = ctx.contract.tctx.competence
-    period = ctx.request.employment_period
-    hired_on = None if period is None else period.started_on
     gated = sorted(
         [
             a.code
@@ -66,11 +75,7 @@ def roles_issue(ctx: RunContext) -> CalculationIssue | None:
             if _asks_unstated_roles(a, ctx.request.category)
             and not a.uncommon_role
             and a.monthly.applies_on(competence)
-            and (
-                a.in_service_on is None
-                or hired_on is None
-                or hired_on <= a.in_service_on
-            )
+            and _open_to(a, ctx)
         ]
         + [
             a.code
@@ -112,7 +117,9 @@ def uncommon_role_issue(ctx: RunContext) -> CalculationIssue | None:
     Returns:
         A provisional, non-blocking notice naming each role and the amount a
         whole month at full time is worth, when the roles are not stated;
-        ``None`` when they are, even as an empty set.
+        ``None`` when they are, even as an empty set.  One of the staff in
+        service on a day is not named to a worker hired after it, nor one a
+        role only takes away.
     """
     if ctx.request.roles is not None:
         return None
@@ -120,7 +127,10 @@ def uncommon_role_issue(ctx: RunContext) -> CalculationIssue | None:
     uncommon = [
         a
         for a in level.fixed_allowances
-        if a.uncommon_role and a.monthly.applies_on(day)
+        if a.uncommon_role
+        and a.role is not None
+        and a.monthly.applies_on(day)
+        and _open_to(a, ctx)
     ]
     if not uncommon:
         return None

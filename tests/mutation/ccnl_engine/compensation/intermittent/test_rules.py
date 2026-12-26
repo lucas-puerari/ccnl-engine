@@ -19,6 +19,7 @@ from ccnl_engine.compensation.hourly.models import HourlyPay, PercentageSettleme
 from ccnl_engine.compensation.intermittent.rules import (
     intermittent_clause,
     with_intermittent_pay,
+    yearly_payments,
 )
 from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
@@ -190,3 +191,51 @@ def test_an_hourly_pay_is_of_somebody() -> None:
     assert HourlyPay(every_worker=True, provenance=record).every_worker
     with pytest.raises(ValueError, match="categories, levels, every_worker or rates"):
         HourlyPay(provenance=record)
+
+
+def test_the_yearly_payments_with_the_ratei_of_the_hours() -> None:
+    """Studi: 12 beside the hours, 14 with the two extra months in them."""
+    paid = _paid()
+
+    assert yearly_payments(paid, _MARCH, by_hour=False) == 12
+    assert yearly_payments(paid, _MARCH, by_hour=True) == 14
+    assert yearly_payments(_studi(), _MARCH, by_hour=False) == 14
+
+
+def test_a_ccnl_without_hourly_shares_keeps_its_payments() -> None:
+    """Nothing is paid with the hours: the payments of the CCNL."""
+    ccnl = load_ccnl("scuole-materne-fism")
+    bare = ccnl.model_copy(
+        update={"parameters": ccnl.parameters.model_copy(update={"hourly_pay": None})}
+    )
+
+    assert yearly_payments(bare, _MARCH, by_hour=True) == 13
+
+
+def test_the_permits_in_days_are_over_the_days_of_the_month() -> None:
+    """FISM: ferie 30 / 26 / 12, four days of art. 65 over 12 x 26, 13th 1/12."""
+    ccnl = load_ccnl("scuole-materne-fism")
+
+    assert _rates(_paid(ccnl)) == {
+        "RATEI_MENSILITA": Decimal("0.083333"),
+        "FERIE": Decimal("0.096154"),
+        "PERMESSI": Decimal("0.012821"),
+    }
+
+
+def test_the_permits_in_days_without_a_daily_divisor_are_over_the_hours() -> None:
+    """The fallback: four over 12 x 160."""
+    ccnl = load_ccnl("scuole-materne-fism")
+    work = ccnl.work_rules
+    assert work is not None
+    assert work.leave_rules is not None
+    basis = work.leave_rules.termination
+    assert basis is not None
+    leave = work.leave_rules.model_copy(
+        update={"termination": basis.model_copy(update={"ferie_divisor": None})}
+    )
+    bare = ccnl.model_copy(
+        update={"work_rules": work.model_copy(update={"leave_rules": leave})}
+    )
+
+    assert _rates(_paid(bare))["PERMESSI"] == Decimal("0.002083")

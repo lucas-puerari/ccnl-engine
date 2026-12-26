@@ -46,11 +46,18 @@ def apprentice_notice(
 
     Returns:
         ``rules`` with its ``apprentice_bands`` in place of its bands for an
-        apprentice; else ``rules``, as for a worker kept on after the training.
+        apprentice, and its ``apprentice_probation_notice`` as the notice
+        within the probation; else ``rules``, as for a worker kept on after the
+        training.
     """
-    if rules is None or not rules.apprentice_bands:
+    if rules is None:
         return rules
     if not isinstance(contract, Apprentice):
+        return rules
+    own = rules.apprentice_probation_notice
+    if own is not None:
+        rules = rules.model_copy(update={"probation_notice": own})
+    if not rules.apprentice_bands:
         return rules
     return rules.model_copy(update={"bands": rules.apprentice_bands})
 

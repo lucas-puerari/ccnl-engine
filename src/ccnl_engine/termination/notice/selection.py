@@ -40,9 +40,9 @@ __all__ = [
     "_employer_period",
     "_issue",
     "_unstated",
-    "_week_issues",
 ]
 
+_DISMISSAL = TerminationCause.DISMISSAL
 #: Capability of the notice indemnity.
 NOTICE = "termination_notice"
 
@@ -190,9 +190,15 @@ def _by_category(
 
 
 def _band(
-    event: NoticeIndemnityEvent, terms: NoticeTerms
+    event: NoticeIndemnityEvent,
+    terms: NoticeTerms,
+    cause: TerminationCause = TerminationCause.DISMISSAL,
 ) -> tuple[NoticeBand, int] | EventEffect:
     """Return the CCNL band of the worker and the months of service, or why not.
+
+    A death takes the band the CCNL sets for it (FISM art. 90: "una indennità
+    pari a due mensilità", for the levels whose notice is shorter), else that
+    of the dismissal (art. 2122 c.c.).
 
     Returns:
         The band and the months of service on the day of the act, or the
@@ -202,9 +208,10 @@ def _band(
     if missing is not None:
         return missing
     assert terms.rules is not None
+    own = any(cause in b.causes and terms.level in b.levels for b in terms.rules.bands)
     band, months = service_band(
         terms,
-        TerminationCause.DISMISSAL,
+        cause if own else TerminationCause.DISMISSAL,
         event.received_on,
         terms.ground,
         event.conventional_seniority_months,
@@ -223,36 +230,6 @@ def _band(
             "indemnity is not computed",
         )
     return band, months
-
-
-def _week_issues(band: NoticeBand, terms: NoticeTerms) -> tuple[CalculationIssue, ...]:
-    """Return the week issue of a band in working days on an unstated week.
-
-    Returns:
-        :func:`_week_assumed` when it applies, else nothing.
-    """
-    return (_week_assumed(),) if band.working_days and terms.week_days is None else ()
-
-
-def _week_assumed() -> CalculationIssue:
-    """Return the notice that a six-day week was assumed for working days.
-
-    Returns:
-        A provisional issue whose message names
-        ``Employment.full_time_week_days``: the amount stands, and a five-day
-        week would pay the working days over 22, not 26.
-    """
-    return CalculationIssue(
-        code="notice_week_days_assumed",
-        message=(
-            "the notice is in working days and the week is not stated "
-            "(Employment.full_time_week_days): a six-day week is assumed; a "
-            "five-day week pays the working days over 22, not 26"
-        ),
-        status=CalculationStatus.PROVISIONAL,
-        capability=NOTICE,
-        cause=IssueCause.CONDITION,
-    )
 
 
 def _employer_period(
@@ -281,7 +258,9 @@ def _employer_period(
     special = apprentice_end_period(event, terms, cause, ended)
     if special is not None:
         return special, "apprentice_end"
-    found = _band(event, terms)
+    found = _band(
+        event, terms, cause if cause is TerminationCause.DEATH else _DISMISSAL
+    )
     if isinstance(found, EventEffect):
         return found
     band, months = found

@@ -316,67 +316,66 @@ The table shows examples, not the list: 125 CCNLs state a notice, each on
 its contract page. A CCNL that states none raises the `incomplete` rule
 issue `notice_rule_missing` on a `NoticeIndemnityEvent`.
 
-`NoticeIndemnityEvent(received_on)`, passed to the run of the month of the last day
-of the employment, pays the indemnity of the notice not worked when the employer
-owes it, by how the employment ends (`EmploymentPeriod.ended_by` and `just_cause`; a
-`missing_fact` when not stated): a dismissal without just cause or a death (art.
-2118 c.c.), a resignation for just cause (art. 2119 c. 1). A dismissal for just
-cause and a mutual agreement owe none; a resignation without just cause makes the
-worker owe the unworked days at the measure of the indemnity, or at the monthly pay
-without the ratei of the extra months where the clause names that pay alone
-(`worker_debt_without_ratei`; Farmacie private art. 75): the employer states whether it
-withholds them (`NoticeIndemnityEvent.withheld_from_worker`, else
-`notice_owed_by_worker` names the fact), and the run then takes them off the net pay
-left after every other line, the TFR settled included, without moving the INPS base, the
-IRPEF taxable income or the TFR accrued (provisional: no INPS or Agenzia delle Entrate
-text rules on it); what the net does not cover is `notice_worker_debt_residual`; when
-the employer ended the notice of the resignation early by its own choice
+`NoticeIndemnityEvent(received_on)`, passed to the run of the month of the last day of
+the employment, pays the indemnity of the notice not worked when the employer owes it,
+by how the employment ends (`EmploymentPeriod.ended_by` and `just_cause`; a
+`missing_fact` when not stated): a dismissal without just cause or a death (art. 2118
+c.c.; a band of its own where the CCNL has one, FISM art. 90), a resignation for just
+cause (art. 2119 c. 1). A dismissal for just cause and a mutual agreement owe none; a
+resignation without just cause makes the worker owe the unworked days at the measure of
+the indemnity, or at the monthly pay without the ratei of the extra months where the
+clause names that pay alone (`worker_debt_without_ratei`; Farmacie private art. 75): the
+employer states whether it withholds them (`NoticeIndemnityEvent.withheld_from_worker`,
+else `notice_owed_by_worker` names the fact), and the run then takes them off the net
+pay left after every other line, the TFR settled included, without moving the INPS base,
+the IRPEF taxable income or the TFR accrued (provisional: no INPS or Agenzia delle
+Entrate text rules on it); what the net does not cover is `notice_worker_debt_residual`;
+when the employer ended the notice of the resignation early by its own choice
 (`NoticeIndemnityEvent.ended_by_employer`), the worker owes nothing and the employer
-owes the days left where the CCNL says so (`early_end_indemnity`; Commercio art. 256),
-else the run raises `notice_early_end_rule_missing`; who resigns without notice soon
-after the firm changed owner (`NoticeIndemnityEvent.ownership_changed_on`) owes nothing
-and is paid a part of the indemnity of a dismissal where the CCNL says so
-(`ownership_change`; Unionchimica art. 49: a third to the quadri, within 90 days), taxed
-apart and out of the INPS and TFR bases, while a dismissal then doubles the notice
-(`ownership_doubling`; Portieri art. 143); a resignation's resignation band needs the
-same facts as a dismissal (a CCNL notice, the service, the role when a band of the level
-is for roles), else the issue of the missing fact and no debt stated.
-Where the CCNL makes the worker who leaves a fixed-term contract
-early, or is dismissed for his own fault, owe the pay left to the term
-(`fixed_term_end.worker_owes`; Turismo arts. 211 and 262 cc. 2-3), the same
-statement decides whether the run withholds it; a dismissal for just cause
-makes that debt only with `EmploymentPeriod.disciplinary_dismissal=True`. A level whose every band is for some categories (Tabacco art. 39:
-level 3B holds impiegati and operai), those of a role the worker does not
-hold left out (Vetro art. 73: the qualifica speciale), needs the category
-(`Employment.category`); without it the run raises
-`notice_category_unknown`. A band in working days on an unstated week
-(`Employment.full_time_week_days`) counts six days and adds
-`notice_week_days_assumed` to every outcome, `notice_worked` included. The band is that of the service on the
-day of the act; the indemnity is its monthly pays on the monthly pay of
-art. 2121 c.c., times the share of the notice not worked, counted in the
-unit of the band (calendar days, or working days for a band in working
-days), with the decision `notice_indemnity_due` (inputs `notice_days`,
-`unworked_days`, `indemnity_months`, `monthly_pay`); a notice worked to its
-end gives `notice_worked` and no item. It is in the INPS base
-(art. 12 c. 4 lett. b L. 153/1969: "fatta salva l'imponibilità
-dell'indennità sostitutiva del preavviso") and out of the TFR base unless
-the CCNL puts it in (`tfr_base`): "L'indennità di mancato preavviso non
-rientra nella base di computo del T.f.r." (Cass. 19 January 2023 n. 1581,
-after Cass. 21216/2009 and 17248/2015). The monthly pay counts the ratei of
-the extra months, as art. 2121 c.c. includes every continuing element: each
-element of the monthly pay times the payments a year that pay it, over
-twelve. An allowance paid twelve times a year adds no rateo, an EDR paid in
-the 13th and not in the 14th adds one, and the seniority none for an extra
-month it does not enter. It is taxed apart (art. 17 c. 1 lett. a
-TUIR), net of its employee INPS, at the rate of the TFR settlement of the
-run (art. 19 c. 2); its INPS is no deduction of the ordinary taxable. That
-INPS is the share of the employee INPS of the run in proportion to the
-indemnity, not a second computation: an indemnity that is all the pay of the
-run takes the whole of it, and the ordinary taxable is zero.
-Without a TFR settlement taxed in the run, nothing is withheld on it and the
-run raises `notice_indemnity_tax_rate_unknown`. An employer that is not a
-withholding agent (a household, for the domestic CCNLs) withholds nothing on
-it: the decision is `not_withholding_agent` and no rate is asked.
+owes the days left where the CCNL says so (`early_end_indemnity: true`; Commercio art.
+256) and nothing where it says that (`false`; FISM art. 88), else the run raises
+`notice_early_end_rule_missing`; who resigns without notice soon after the firm changed
+owner (`NoticeIndemnityEvent.ownership_changed_on`) owes nothing and is paid a part of
+the indemnity of a dismissal where the CCNL says so (`ownership_change`; Unionchimica
+art. 49: a third to the quadri, within 90 days), taxed apart and out of the INPS and TFR
+bases, while a dismissal then doubles the notice (`ownership_doubling`; Portieri art.
+143); a resignation's resignation band needs the same facts as a dismissal (a CCNL
+notice, the service, the role when a band of the level is for roles), else the issue of
+the missing fact and no debt stated. The notice of an intermittent worker may be a share
+of the hours of the last year (`notice.intermittent`; FISM annex 4), which
+`NoticeIndemnityEvent.hours_worked_last_year` states.
+Where the CCNL makes the worker who leaves a fixed-term contract early, or is dismissed
+for his own fault, owe the pay left to the term (`fixed_term_end.worker_owes`; Turismo
+arts. 211 and 262 cc. 2-3), the same statement decides whether the run withholds it; a
+dismissal for just cause makes that debt only with
+`EmploymentPeriod.disciplinary_dismissal=True`. A level whose every band is for some
+categories (Tabacco art. 39: level 3B holds impiegati and operai), those of a role the
+worker does not hold left out (Vetro art. 73: the qualifica speciale), needs the
+category (`Employment.category`); without it the run raises `notice_category_unknown`. A
+band in working days on an unstated week (`Employment.full_time_week_days`) counts six
+days and adds `notice_week_days_assumed` to every outcome, `notice_worked` included. The
+band is that of the service on the day of the act; the indemnity is its monthly pays on
+the monthly pay of art. 2121 c.c., times the share of the notice not worked, counted in
+the unit of the band (calendar days, or working days for a band in working days), with
+the decision `notice_indemnity_due` (inputs `notice_days`, `unworked_days`,
+`indemnity_months`, `monthly_pay`); a notice worked to its end gives `notice_worked` and
+no item. It is in the INPS base (art. 12 c. 4 lett. b L. 153/1969: "fatta salva
+l'imponibilità dell'indennità sostitutiva del preavviso") and out of the TFR base unless
+the CCNL puts it in (`tfr_base`): "L'indennità di mancato preavviso non rientra nella
+base di computo del T.f.r." (Cass. 19 January 2023 n. 1581, after Cass. 21216/2009 and
+17248/2015). The monthly pay counts the ratei of the extra months, as art. 2121 c.c.
+includes every continuing element: each element of the monthly pay times the payments a
+year that pay it, over twelve. An allowance paid twelve times a year adds no rateo, an
+EDR paid in the 13th and not in the 14th adds one, and the seniority none for an extra
+month it does not enter. It is taxed apart (art. 17 c. 1 lett. a TUIR), net of its
+employee INPS, at the rate of the TFR settlement of the run (art. 19 c. 2); its INPS is
+no deduction of the ordinary taxable. That INPS is the share of the employee INPS of the
+run in proportion to the indemnity, not a second computation: an indemnity that is all
+the pay of the run takes the whole of it, and the ordinary taxable is zero. Without a
+TFR settlement taxed in the run, nothing is withheld on it and the run raises
+`notice_indemnity_tax_rate_unknown`. An employer that is not a withholding agent (a
+household, for the domestic CCNLs) withholds nothing on it: the decision is
+`not_withholding_agent` and no rate is asked.
 
 A CCNL may count, for a dismissal notice alone, the months of the worker's titles
 (Commercio, Allegato 6: at most 36; `NoticeIndemnityEvent.conventional_seniority_months`).

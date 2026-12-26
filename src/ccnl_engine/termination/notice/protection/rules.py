@@ -95,15 +95,19 @@ def _probation_notice(terms: NoticeTerms, cause: TerminationCause) -> bool:
     """Return whether the CCNL may owe a notice within the probation.
 
     Returns:
-        ``True`` on a dismissal without just cause under a CCNL with the
-        clause, for a worker who holds its role or states no roles.
+        ``True`` on a dismissal without just cause, or a resignation of a
+        clause of both parties, under a CCNL with the clause, for a worker who
+        holds its role, if it has one, or states no roles.
     """
     clause = None if terms.rules is None else terms.rules.probation_notice
-    return (
-        clause is not None
-        and cause is TerminationCause.DISMISSAL
-        and terms.just_cause is False
-        and (terms.roles is None or clause.role in terms.roles)
+    if clause is None or terms.just_cause is not False:
+        return False
+    if cause is TerminationCause.RESIGNATION:
+        owed = clause.both_parties
+    else:
+        owed = cause is TerminationCause.DISMISSAL
+    return owed and (
+        clause.role is None or terms.roles is None or clause.role in terms.roles
     )
 
 
@@ -126,15 +130,18 @@ def probation_role_unknown(event: NoticeIndemnityEvent, terms: NoticeTerms) -> b
 
     Returns:
         ``True`` on an act within the probation of a worker whose roles are
-        not stated; the caller has ruled out :func:`nil_reason`.
+        not stated, for a clause of a role; the caller has ruled out
+        :func:`nil_reason`.
     """
-    return in_probation(event, terms) and terms.roles is None
+    clause = None if terms.rules is None else terms.rules.probation_notice
+    by_role = clause is None or clause.role is not None
+    return by_role and in_probation(event, terms) and terms.roles is None
 
 
 def probation_period(
     event: NoticeIndemnityEvent, terms: NoticeTerms, cause: TerminationCause
 ) -> NoticePeriod | None:
-    """Return the notice of a dismissal within the probation, if any.
+    """Return the notice of an act within the probation, if any.
 
     The caller has ruled out :func:`nil_reason`.
 

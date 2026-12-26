@@ -1,11 +1,9 @@
 """Unknown roles block a run only when a role-gated allowance can be paid.
 
-FISM art. 46 (PDF pp. 35-36): from 1 September 2025, 15 EUR a month for
-the levels I-IV and 20 EUR for the levels V-VIII held on that day, to the
-staff with two years of uninterrupted service with the same Ente.  Each
-level carries both allowances, each restricted to the role that states the
-group held on 1 September 2025, and to the workers hired by 1 September
-2023 (``in_service_on``).
+FISM art. 46 (PDF pp. 35-36): from 1 September 2025, 15 EUR a month for the
+levels I-IV and 20 EUR for the levels V-VIII held on that day, to the staff
+hired by 1 September 2023 (``in_service_on``).  The level of the run decides,
+but for the worker of an uncommon role, who held the other group on that day.
 """
 
 from __future__ import annotations
@@ -58,6 +56,25 @@ def _context(
     )
 
 
+def _of_a_role(hired: date | None) -> RunContext:
+    """Return level VI with its uncommon allowances asked as common ones.
+
+    Returns:
+        The context of a run whose worker states no roles.
+    """
+    level = _FISM.level_by_code("VI")
+    asked = tuple(
+        a.model_copy(update={"uncommon_role": False})
+        for a in level.fixed_allowances
+        if a.in_service_on is not None
+    )
+    ctx = _context(_FISM, "VI", hired)
+    ctx.contract.level = level.model_copy(  # type: ignore[misc]
+        update={"fixed_allowances": asked}
+    )
+    return ctx
+
+
 @pytest.mark.parametrize(
     ("hired", "blocked"),
     [
@@ -70,15 +87,21 @@ def _context(
 def test_a_hire_after_the_in_service_day_needs_no_roles(
     hired: date | None, *, blocked: bool
 ) -> None:
-    """Hired by 1 September 2023 the roles decide 15 or 20 EUR; after it, 0."""
-    issue = roles_issue(_context(_FISM, "VI", hired))
+    """Hired by 1 September 2023 the role may count; after it, it cannot.
+
+    As the file has it, uncommon, the role gives a notice and no block.
+    """
+    issue = roles_issue(_of_a_role(hired))
+    notice = uncommon_role_issue(_context(_FISM, "VI", hired))
 
     assert (issue is not None) is blocked
+    assert roles_issue(_context(_FISM, "VI", hired)) is None
+    assert notice is not None
+    assert "coordinatore_1_sezioni" in notice.message
+    assert ("SALARIO_ANZIANITA_2025_LIVELLI_I_IV" in notice.message) is blocked
     if issue is not None:
         assert (issue.code, issue.fact) == ("roles_unknown", "roles")
-        assert "SALARIO_ANZIANITA_2025_I_IV, SALARIO_ANZIANITA_2025_V_VIII" in (
-            issue.message
-        )
+        assert "SALARIO_ANZIANITA_2025_LIVELLI_I_IV" in issue.message
 
 
 def test_an_allowance_of_no_in_service_day_needs_the_roles_of_any_hire() -> None:
@@ -92,28 +115,29 @@ def test_an_allowance_of_no_in_service_day_needs_the_roles_of_any_hire() -> None
 
 
 @pytest.mark.parametrize(
-    ("roles", "expected"),
+    ("level", "role", "expected"),
     [
-        (frozenset({"salario_anzianita_2025_i_iv"}), Decimal("15.00")),
-        (frozenset({"salario_anzianita_2025_v_viii"}), Decimal("20.00")),
-        (frozenset(), Decimal("0.00")),
+        ("VI", "salario_anzianita_2025_i_iv", "15.00"),
+        ("VI", None, "20.00"),
+        ("IV", "salario_anzianita_2025_v_viii", "20.00"),
+        ("IV", None, "15.00"),
     ],
-    ids=["held-i-iv", "held-v-viii", "not-qualified"],
 )
 def test_the_amount_follows_the_group_held_not_the_level_of_the_run(
-    roles: frozenset[str], expected: Decimal
+    level: str, role: str | None, expected: str
 ) -> None:
-    """Level VI in 2026: 15 EUR if level I-IV was held on the day, else 20 or 0."""
+    """The level of the run in 2026, unless the other group was held on the day."""
     chain, _ = _resolve_chain(
         _FISM,
-        _FISM.level_by_code("VI"),
+        _FISM.level_by_code(level),
         Permanent(),
         _AS_OF,
-        roles=roles,
+        roles=frozenset() if role is None else frozenset({role}),
         hired_on=date(2020, 1, 1),
     )
+    sums = [v for a, v in chain.allowances if "_2025" in a.code]
 
-    assert sum((v for _, v in chain.allowances), Decimal("0.00")) == expected
+    assert sum(sums, Decimal(0)) == Decimal(expected)
 
 
 def _uncommon(roles: frozenset[str] | None, *, uncommon: bool = True) -> RunContext:

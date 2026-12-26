@@ -284,6 +284,10 @@ class YearTreatment:
             carenza_rate=self._carenza_rate(index) if serious is None else serious,
         )
         last = last_period(self.rules, self._months, index, treatment)
+        if self.rules.excluded_treatment_days and day in (
+            self.episode.excluded_comporto_days or ()
+        ):
+            return last  # a treatment day is out of the days of the year too
         episodes = (*self.earlier, self.episode)
         return year_capped(self.rules, lambda: self.year_days(day), last, episodes, day)
 
