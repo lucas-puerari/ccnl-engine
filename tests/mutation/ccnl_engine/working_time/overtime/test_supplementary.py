@@ -10,14 +10,18 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
+from pydantic import ValidationError
 
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
+from ccnl_engine.inputs import WeeklyHours, WorkPattern
+from ccnl_engine.period.context.agreement.week.services import with_role_hours
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.services import (
     bundled_policies,
@@ -26,8 +30,10 @@ from ccnl_engine.period.services import (
 )
 from ccnl_engine.run.types import PeriodId
 from ccnl_engine.working_time.overtime.supplementary import (
+    DailyShare,
     SupplementaryExcess,
     excess_rate,
+    with_daily_share,
 )
 
 if TYPE_CHECKING:
@@ -155,3 +161,118 @@ def test_a_caller_multiplier_is_applied_as_given() -> None:
     assert not any(
         d.reason_code == "part_time_supplementary_excess" for d in result.decisions
     )
+
+
+@pytest.mark.parametrize(
+    ("daily", "share"),
+    [
+        ("2", "0.5"),
+        ("4", "0.5"),
+        ("4.01", "0.3"),
+        ("5", "0.3"),
+        ("6", "0.2"),
+        ("6.01", "0.1"),
+        (None, "0.1"),
+    ],
+)
+@pytest.mark.census("chimica-farmaceutica-federchimica")
+def test_the_share_follows_the_hours_of_the_day(daily: str | None, share: str) -> None:
+    """Chimica art. 3 D 10; the longest day when the hours are not stated."""
+    ccnl = load_ccnl("chimica-farmaceutica-federchimica")
+    own = with_daily_share(ccnl, None if daily is None else Decimal(daily))
+    assert own.work_rules is not None
+    assert own.work_rules.time_supplements is not None
+    rule = own.work_rules.time_supplements.supplementary_excess
+    assert rule is not None
+    assert (rule.share, rule.daily_shares) == (Decimal(share), ())
+    limit = _ANNUAL * Decimal(share)
+    found = excess_rate(_event(limit - 4), rule)
+    assert found is not None
+    assert (found.hours, found.threshold) == (Decimal(6), limit)
+
+
+def test_a_flat_share_does_not_follow_the_day() -> None:
+    """Federmeccanica, and a CCNL without the clause, the premiums or the rules."""
+    flat = load_ccnl("metalmeccanico-federmeccanica")
+    assert flat.work_rules is not None
+    none = flat.work_rules.model_copy(update={"time_supplements": None})
+    bare = flat.model_copy(update={"work_rules": None})
+    empty = flat.model_copy(update={"work_rules": none})
+    for ccnl in (flat, bare, empty, load_ccnl("commercio-confcommercio")):
+        assert with_daily_share(ccnl, Decimal(4)) is ccnl
+    assert _rule("metalmeccanico-federmeccanica").share_of(None) == Decimal("0.5")
+
+
+_A, _B = (
+    DailyShare(up_to=Decimal(4), share=Decimal("0.5")),
+    DailyShare(up_to=Decimal(6), share=Decimal("0.2")),
+)
+_LONG = DailyShare(up_to=None, share=Decimal("0.1"))
+
+
+@pytest.mark.parametrize(
+    ("share", "daily", "why"),
+    [
+        (None, (), "a share or daily_shares, not both"),
+        (Decimal("0.5"), (_A, _LONG), "a share or daily_shares, not both"),
+        (None, (_A, _B), "go up by hours, and the last has no limit"),
+        (None, (_B, _A, _LONG), "go up by hours, and the last has no limit"),
+        (None, (_A, _A, _LONG), "go up by hours, and the last has no limit"),
+        (None, (_A, _LONG, _LONG), "alone has no limit"),
+    ],
+)
+def test_the_shares_a_clause_refuses(
+    share: Decimal | None, daily: tuple[DailyShare, ...], why: str
+) -> None:
+    """One measure, in order, with one share of no limit at the end."""
+    rule = _rule("metalmeccanico-federmeccanica")
+    fields = {
+        "share": share,
+        "daily_shares": daily,
+        "rate": rule.rate,
+        "provenance": rule.provenance,
+    }
+    with pytest.raises(ValidationError, match=why):
+        SupplementaryExcess.model_validate(fields)
+
+
+@pytest.mark.parametrize(
+    ("weekly", "pattern", "week_days", "share"),
+    [
+        (20, None, None, "0.5"),
+        (25, None, None, "0.3"),
+        (25, None, 6, "0.3"),
+        (24, None, None, "0.3"),
+        (24, None, 6, "0.5"),
+        (24, (8, 8, 8, 0, 0, 0, 0), 6, "0.1"),
+        (24, (6, 6, 6, 6, 0, 0, 0), None, "0.2"),
+        (None, None, None, "0.1"),
+    ],
+)
+@pytest.mark.census("chimica-farmaceutica-federchimica")
+def test_the_hours_of_a_day(
+    weekly: int | None,
+    pattern: tuple[int, ...] | None,
+    week_days: int | None,
+    share: str,
+) -> None:
+    """The weekly hours over the days worked, else those of the week, else five."""
+    days = None if pattern is None else tuple(Decimal(h) for h in pattern)
+    request = SimpleNamespace(
+        weekly_hours=None if weekly is None else WeeklyHours(Decimal(weekly)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+        full_time_week_days=week_days,
+        work_pattern=None if days is None else WorkPattern(days),
+        held_roles=frozenset(),
+        employer=SimpleNamespace(subsector=None),
+    )
+    ccnl = with_role_hours(
+        load_ccnl("chimica-farmaceutica-federchimica"),
+        cast("PeriodCalculationRequest", request),
+        None,
+    )
+    assert ccnl.work_rules is not None
+    assert ccnl.work_rules.time_supplements is not None
+    rule = ccnl.work_rules.time_supplements.supplementary_excess
+    assert rule is not None
+    assert rule.share == Decimal(share)

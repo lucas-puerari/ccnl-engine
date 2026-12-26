@@ -397,6 +397,21 @@
         "kind": "info",
         "capability": "variable_pay",
         "text": "OPERATORI DI VENDITA (role operatore_vendita): the monthly average of the incentives of the 12 months before is in the 13th and in the ferie (Appendix 3, art. 31 point 1, p. 364; not in the Lubrificanti e GPL): with 300.00 a month, 300.00 and 13.71 a day of ferie. The diaria is the agreed one, two fifths for a day not travelled, half of it pay 'ad ogni effetto' (art. 19 point 2, p. 74), in the TFR too. A run without the role reads neither, and refuses a stated average."
+      },
+      {
+        "kind": "info",
+        "capability": "base_salary",
+        "text": "PART TIME, PAY IN PLACE OF THE HOURS OF REDUCTION (I.P.T., art. 3 D 20, p. 25): a part-time worker accrues no ROL and is paid them, hs x ROL x Rh / 40 a year in twelve shares: 20 hours of a D1 39.19 a month in 2026. Out of the 13th and of the TFR. With the role rol_in_riposi, for a written agreement, the hours accrue and no allowance is paid."
+      },
+      {
+        "kind": "info",
+        "capability": "base_salary",
+        "text": "PART TIME OF THE SATURDAY AND THE SUNDAY (role part_time_fine_settimana, art. 3 D 17, pp. 24-25): 35% on the monthly pay, 30% more on the hours past 20 a week, 50% at night, 35% or 100% more on a public holiday of a Saturday or a Sunday; 16 hours of a D1 338.84 a month in 2026. Our reading: the 35% stands for the premiums of the Saturday, the Sunday and the night. The extra hours of a festive Sunday are priced as those of a festive Saturday, with a notice."
+      },
+      {
+        "kind": "info",
+        "capability": "overtime",
+        "text": "PART TIME, SUPPLEMENTARY HOURS (art. 3 D 10-11, pp. 23-24): 10%, then 50% past the share of the agreed yearly hours: 50% up to 4 hours a day, 30% up to 5, 20% up to 6, 10% beyond. The caller states the supplementary hours before the event and the agreed yearly hours. A vertical part time has the overtime of the full time (point 12)."
       }
     ]
   },
@@ -15916,7 +15931,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "9419f4fad581ff18392d3bc5c000d81df723bbf834402fd37ec22b9c4b87aa76",
+    "source_hash": "6280017eb9129a2e14a785e5670674f60c9df704adf7032bf14249bef8f8a829",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17289,7 +17304,9 @@
           "base": "gross_incl_allowances",
           "base_excluded": [
             "ELEMENTO_PEREQUATIVO",
-            "EDR"
+            "EDR",
+            "INDENNITA_PART_TIME_ROL",
+            "MAGGIORAZIONE_FINE_SETTIMANA"
           ],
           "provenance": {
             "status": "verified",
@@ -19454,6 +19471,62 @@
             "review_id": "2026-12-26-ai-chimica-hours-by-role"
           }
         }
+      },
+      "supplementary_excess": {
+        "daily_shares": [
+          {
+            "up_to": "4",
+            "share": "0.5"
+          },
+          {
+            "up_to": "5",
+            "share": "0.3"
+          },
+          {
+            "up_to": "6",
+            "share": "0.2"
+          },
+          {
+            "up_to": null,
+            "share": "0.1"
+          }
+        ],
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2019-01-01",
+              "valid_until": null,
+              "value": "0.50"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+              "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+              "kind": "associazione",
+              "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+              "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+              "published_on": "2018-07-19"
+            },
+            "page": "23-24",
+            "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punti 10 e 11",
+            "quote": "part-time fino a quattro ore giornaliere: 50% dell'orario annuo previsto dal rapporto part-time — part-time fino a cinque ore giornaliere: 30% [...] — part-time fino a sei ore giornaliere: 20% [...] — part-time oltre sei ore giornaliere: 10% [...]. Le ore eventualmente prestate oltre i limiti quantitativi di cui al precedente punto 10 comporteranno una maggiorazione del 50%"
+          },
+          "transformation": "50% in place of 10% on the supplementary hours of the year past the share of the agreed yearly hours (OvertimeEvent.supplementary_hours_before and agreed_annual_hours). The hours of the day are the weekly hours over the days worked: those of the pattern, else those of the full-time week, five when not stated. A vertical part time has no supplementary hours: point 12 gives it the overtime rules of the full time.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T16:00:00Z",
+            "effective_from": "2019-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T16:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-chimica-part-time"
+          }
+        }
       }
     },
     "absence_rules": {
@@ -19908,7 +19981,37 @@
         ],
         "disabled_comporto_increase": "0.30",
         "therapy_cap_share": "1",
-        "exhausted_restart_stay_days": 10
+        "exhausted_restart_stay_days": 10,
+        "vertical": {
+          "year_share": "0.80",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                "kind": "associazione",
+                "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                "published_on": "2018-07-19"
+              },
+              "page": "24",
+              "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punto 16",
+              "quote": "Nel rapporto di lavoro part-time verticale, il periodo di conservazione del posto di lavoro non potrà superare l'80% della prestazione annua concordata fermo restando il riferimento ad un arco temporale pari a 36 mesi nel caso di più assenze."
+            },
+            "transformation": "The 8, 10 and 12 months are those of the full time (point 16 a-c), in calendar days; those of a vertical part time (WorkPattern) end at 80% of the year, 292 calendar days, so the 300 and the 360 days are cut. READING: the year agreed is measured in calendar days, as the sickness is; counted in the days agreed, a cap of a contract of some months a year would be lower.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T16:00:00Z",
+              "effective_from": "2019-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T16:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-chimica-part-time"
+            }
+          }
+        }
       },
       "provenance": {
         "status": "verified",
@@ -20167,7 +20270,9 @@
       "excluded": [
         "EAR",
         "EDR",
-        "ELEMENTO_PEREQUATIVO"
+        "ELEMENTO_PEREQUATIVO",
+        "INDENNITA_PART_TIME_ROL",
+        "MAGGIORAZIONE_FINE_SETTIMANA"
       ],
       "statutory_only_roles": [
         "turno_semicontinuo",
@@ -20189,7 +20294,9 @@
         "excluded": [
           "EAR",
           "EDR",
-          "ELEMENTO_PEREQUATIVO"
+          "ELEMENTO_PEREQUATIVO",
+          "INDENNITA_PART_TIME_ROL",
+          "MAGGIORAZIONE_FINE_SETTIMANA"
         ],
         "no_overnight_deduction": "232.41",
         "last_fraction_from": "12"
@@ -20241,7 +20348,9 @@
             "excluded": [
               "EAR",
               "EDR",
-              "ELEMENTO_PEREQUATIVO"
+              "ELEMENTO_PEREQUATIVO",
+              "INDENNITA_PART_TIME_ROL",
+              "MAGGIORAZIONE_FINE_SETTIMANA"
             ],
             "no_overnight_deduction": "232.41",
             "last_fraction_from": "12"
@@ -22043,7 +22152,9 @@
               "base": "gross_incl_allowances",
               "base_excluded": [
                 "ELEMENTO_PEREQUATIVO",
-                "EDR"
+                "EDR",
+                "INDENNITA_PART_TIME_ROL",
+                "MAGGIORAZIONE_FINE_SETTIMANA"
               ],
               "provenance": {
                 "status": "verified",
@@ -23078,6 +23189,62 @@
                 "verified_at": "2026-12-26T09:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-hours-by-role"
+              }
+            }
+          },
+          "supplementary_excess": {
+            "daily_shares": [
+              {
+                "up_to": "4",
+                "share": "0.5"
+              },
+              {
+                "up_to": "5",
+                "share": "0.3"
+              },
+              {
+                "up_to": "6",
+                "share": "0.2"
+              },
+              {
+                "up_to": null,
+                "share": "0.1"
+              }
+            ],
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2019-01-01",
+                  "valid_until": null,
+                  "value": "0.50"
+                }
+              ]
+            },
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "23-24",
+                "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punti 10 e 11",
+                "quote": "part-time fino a quattro ore giornaliere: 50% dell'orario annuo previsto dal rapporto part-time — part-time fino a cinque ore giornaliere: 30% [...] — part-time fino a sei ore giornaliere: 20% [...] — part-time oltre sei ore giornaliere: 10% [...]. Le ore eventualmente prestate oltre i limiti quantitativi di cui al precedente punto 10 comporteranno una maggiorazione del 50%"
+              },
+              "transformation": "50% in place of 10% on the supplementary hours of the year past the share of the agreed yearly hours (OvertimeEvent.supplementary_hours_before and agreed_annual_hours). The hours of the day are the weekly hours over the days worked: those of the pattern, else those of the full-time week, five when not stated. A vertical part time has no supplementary hours: point 12 gives it the overtime rules of the full time.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T16:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-part-time"
               }
             }
           }
@@ -26345,7 +26512,9 @@
               "base": "gross_incl_allowances",
               "base_excluded": [
                 "ELEMENTO_PEREQUATIVO",
-                "EDR"
+                "EDR",
+                "INDENNITA_PART_TIME_ROL",
+                "MAGGIORAZIONE_FINE_SETTIMANA"
               ],
               "provenance": {
                 "status": "verified",
@@ -26964,6 +27133,62 @@
                 "verified_at": "2026-12-26T09:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-hours-by-role"
+              }
+            }
+          },
+          "supplementary_excess": {
+            "daily_shares": [
+              {
+                "up_to": "4",
+                "share": "0.5"
+              },
+              {
+                "up_to": "5",
+                "share": "0.3"
+              },
+              {
+                "up_to": "6",
+                "share": "0.2"
+              },
+              {
+                "up_to": null,
+                "share": "0.1"
+              }
+            ],
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2019-01-01",
+                  "valid_until": null,
+                  "value": "0.50"
+                }
+              ]
+            },
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "23-24",
+                "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punti 10 e 11",
+                "quote": "part-time fino a quattro ore giornaliere: 50% dell'orario annuo previsto dal rapporto part-time — part-time fino a cinque ore giornaliere: 30% [...] — part-time fino a sei ore giornaliere: 20% [...] — part-time oltre sei ore giornaliere: 10% [...]. Le ore eventualmente prestate oltre i limiti quantitativi di cui al precedente punto 10 comporteranno una maggiorazione del 50%"
+              },
+              "transformation": "50% in place of 10% on the supplementary hours of the year past the share of the agreed yearly hours (OvertimeEvent.supplementary_hours_before and agreed_annual_hours). The hours of the day are the weekly hours over the days worked: those of the pattern, else those of the full-time week, five when not stated. A vertical part time has no supplementary hours: point 12 gives it the overtime rules of the full time.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T16:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-part-time"
               }
             }
           }
@@ -31339,7 +31564,9 @@
               "base": "gross_incl_allowances",
               "base_excluded": [
                 "ELEMENTO_PEREQUATIVO",
-                "EDR"
+                "EDR",
+                "INDENNITA_PART_TIME_ROL",
+                "MAGGIORAZIONE_FINE_SETTIMANA"
               ],
               "provenance": {
                 "status": "verified",
@@ -33447,6 +33674,62 @@
                 "verified_at": "2026-12-26T09:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-hours-by-role"
+              }
+            }
+          },
+          "supplementary_excess": {
+            "daily_shares": [
+              {
+                "up_to": "4",
+                "share": "0.5"
+              },
+              {
+                "up_to": "5",
+                "share": "0.3"
+              },
+              {
+                "up_to": "6",
+                "share": "0.2"
+              },
+              {
+                "up_to": null,
+                "share": "0.1"
+              }
+            ],
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2019-01-01",
+                  "valid_until": null,
+                  "value": "0.50"
+                }
+              ]
+            },
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "23-24",
+                "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punti 10 e 11",
+                "quote": "part-time fino a quattro ore giornaliere: 50% dell'orario annuo previsto dal rapporto part-time — part-time fino a cinque ore giornaliere: 30% [...] — part-time fino a sei ore giornaliere: 20% [...] — part-time oltre sei ore giornaliere: 10% [...]. Le ore eventualmente prestate oltre i limiti quantitativi di cui al precedente punto 10 comporteranno una maggiorazione del 50%"
+              },
+              "transformation": "50% in place of 10% on the supplementary hours of the year past the share of the agreed yearly hours (OvertimeEvent.supplementary_hours_before and agreed_annual_hours). The hours of the day are the weekly hours over the days worked: those of the pattern, else those of the full-time week, five when not stated. A vertical part time has no supplementary hours: point 12 gives it the overtime rules of the full time.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T16:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-part-time"
               }
             }
           }
@@ -36241,7 +36524,9 @@
         "excluded": [
           "EAR",
           "EDR",
-          "ELEMENTO_PEREQUATIVO"
+          "ELEMENTO_PEREQUATIVO",
+          "INDENNITA_PART_TIME_ROL",
+          "MAGGIORAZIONE_FINE_SETTIMANA"
         ],
         "excluded_subsectors": [
           "abrasivi",
@@ -36288,7 +36573,9 @@
         "excluded": [
           "EAR",
           "EDR",
-          "ELEMENTO_PEREQUATIVO"
+          "ELEMENTO_PEREQUATIVO",
+          "INDENNITA_PART_TIME_ROL",
+          "MAGGIORAZIONE_FINE_SETTIMANA"
         ],
         "minimum_roles": [
           "due_turni",
@@ -36410,6 +36697,751 @@
           "verified_at": "2026-12-26T14:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-chimica-sales-operators"
+        }
+      }
+    },
+    "part_time_pay": {
+      "permit_indemnity": {
+        "code": "INDENNITA_PART_TIME_ROL",
+        "description": "Indennità part-time in luogo della riduzione di orario (I.P.T.)",
+        "bucket": "rol",
+        "rest_role": "rol_in_riposi",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+              "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+              "kind": "associazione",
+              "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+              "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+              "published_on": "2018-07-19"
+            },
+            "page": "25",
+            "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punto 20",
+            "quote": "verrà riconosciuta una indennità annua in cifra fissa (I.P.T.) da erogarsi in dodici quote mensili calcolata secondo la seguente formula: hs x ROL x Rh / 40 (hs = numero di ore settimanali di lavoro part-time; ROL = numero di ore di riduzione di orario di lavoro spettanti; Rh = retribuzione oraria del lavoratore part-time). [...] Con accordo tra le Parti risultante da atto scritto la suddetta indennità potrà essere sostituita dalla fruizione, secondo le regole contrattuali, delle ore di riduzione di orario"
+          },
+          "transformation": "The hours of reduction of the sector and of the shift (68; 76 on the 3x5 of the Chimica; 64 in the Abrasivi), a twelfth a month, at the hourly pay of art. 16 point 2 (art. 14 point 1 over 175, 173 in the Abrasivi): 68 / 2,100 of the monthly pay. They no longer accrue; the ex festività do. No hours, no allowance, on the 3x7 and 2x7. The worker who agreed in writing to take the hours states the role rol_in_riposi. Twelve months, so out of the 13th; out of the closed list of the TFR (art. 42), of the hourly pay, and not cut by an absence ('in cifra fissa').",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T16:00:00Z",
+            "effective_from": "2019-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T16:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-chimica-part-time"
+          }
+        }
+      },
+      "weekend": {
+        "code": "MAGGIORAZIONE_FINE_SETTIMANA",
+        "description": "Maggiorazione del part-time di sabato e domenica",
+        "role": "part_time_fine_settimana",
+        "rate": "0.35",
+        "long_week_hours": "20",
+        "long_week_rate": "0.30",
+        "base_allowances": [
+          "EAR",
+          "INDENNITA_MANEGGIO_DENARO_VENDITA",
+          "INDENNITA_ORARIO_A",
+          "INDENNITA_ORARIO_B",
+          "INDENNITA_ORARIO_C",
+          "INDENNITA_TURNO_3X7"
+        ],
+        "overtime_bands": [
+          {
+            "code": "OT_FINE_SETTIMANA",
+            "description": "Part-time di fine settimana, ore in più",
+            "kind": "percentage",
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2019-01-01",
+                  "valid_until": null,
+                  "value": "0.35"
+                }
+              ]
+            },
+            "applies_to_kinds": [
+              "weekday",
+              "sunday"
+            ],
+            "levels": [
+              "F",
+              "E4",
+              "E3",
+              "E2",
+              "E1",
+              "D3",
+              "D2",
+              "D1",
+              "C2",
+              "C1",
+              "C3",
+              "B2",
+              "B1",
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "G",
+              "H",
+              "I"
+            ],
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "24-25",
+                "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punto 17",
+                "quote": "andrà applicata la maggiorazione del 35%. Nel caso di prestazione in orario di lavoro notturno la maggiorazione sarà elevata al 50%. Sulle quote orarie relative a prestazioni eccedenti le 20 ore sarà applicata una maggiorazione aggiuntiva pari al 30%. Per le prestazioni di lavoro in giornata festiva coincidente con il sabato e con la domenica verrà riconosciuta una maggiorazione aggiuntiva pari, rispettivamente, al 35% e al 100% delle quote ordinarie di retribuzione sopra richiamate."
+              },
+              "transformation": "The contracts of the Saturday and the Sunday (role part_time_fine_settimana). 35% of the monthly pay in proportion to the hours, on the elements of art. 14 points 1 and 2 (the EAR, the cash handling and the shift allowances of the Lubrificanti e GPL counted; the EDR, point 3, and the elemento perequativo out), 30% more on the hours of the contract past 20 a week; in the 13th, the 'retribuzione globale mensile di fatto' (art. 17), and out of the closed list of the TFR (art. 42). At night 15% more on the monthly 35%, the 50% of the text; on a public holiday 35% more, 100% of a Sunday. Extra hours 35%, 65% past 20 a week, at night 50% and 80%. READING: the 35% stands for the premiums of the Saturday, the Sunday and the night of the others, so that no premium for the same work is added to it; the fixed amount of a night shift stays.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T16:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-part-time"
+              }
+            }
+          },
+          {
+            "code": "OT_FINE_SETTIMANA_20",
+            "description": "Part-time di fine settimana, ore oltre la 20a",
+            "kind": "percentage",
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2019-01-01",
+                  "valid_until": null,
+                  "value": "0.65"
+                }
+              ]
+            },
+            "hour_threshold_per_week": "20",
+            "applies_to_kinds": [
+              "weekday",
+              "sunday"
+            ],
+            "levels": [
+              "F",
+              "E4",
+              "E3",
+              "E2",
+              "E1",
+              "D3",
+              "D2",
+              "D1",
+              "C2",
+              "C1",
+              "C3",
+              "B2",
+              "B1",
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "G",
+              "H",
+              "I"
+            ],
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "24-25",
+                "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punto 17",
+                "quote": "andrà applicata la maggiorazione del 35%. Nel caso di prestazione in orario di lavoro notturno la maggiorazione sarà elevata al 50%. Sulle quote orarie relative a prestazioni eccedenti le 20 ore sarà applicata una maggiorazione aggiuntiva pari al 30%. Per le prestazioni di lavoro in giornata festiva coincidente con il sabato e con la domenica verrà riconosciuta una maggiorazione aggiuntiva pari, rispettivamente, al 35% e al 100% delle quote ordinarie di retribuzione sopra richiamate."
+              },
+              "transformation": "The contracts of the Saturday and the Sunday (role part_time_fine_settimana). 35% of the monthly pay in proportion to the hours, on the elements of art. 14 points 1 and 2 (the EAR, the cash handling and the shift allowances of the Lubrificanti e GPL counted; the EDR, point 3, and the elemento perequativo out), 30% more on the hours of the contract past 20 a week; in the 13th, the 'retribuzione globale mensile di fatto' (art. 17), and out of the closed list of the TFR (art. 42). At night 15% more on the monthly 35%, the 50% of the text; on a public holiday 35% more, 100% of a Sunday. Extra hours 35%, 65% past 20 a week, at night 50% and 80%. READING: the 35% stands for the premiums of the Saturday, the Sunday and the night of the others, so that no premium for the same work is added to it; the fixed amount of a night shift stays.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T16:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-part-time"
+              }
+            }
+          },
+          {
+            "code": "OT_FINE_SETTIMANA_NOTTE",
+            "description": "Part-time di fine settimana, ore in più di notte",
+            "kind": "percentage",
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2019-01-01",
+                  "valid_until": null,
+                  "value": "0.50"
+                }
+              ]
+            },
+            "applies_to_kinds": [
+              "night"
+            ],
+            "levels": [
+              "F",
+              "E4",
+              "E3",
+              "E2",
+              "E1",
+              "D3",
+              "D2",
+              "D1",
+              "C2",
+              "C1",
+              "C3",
+              "B2",
+              "B1",
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "G",
+              "H",
+              "I"
+            ],
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "24-25",
+                "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punto 17",
+                "quote": "andrà applicata la maggiorazione del 35%. Nel caso di prestazione in orario di lavoro notturno la maggiorazione sarà elevata al 50%. Sulle quote orarie relative a prestazioni eccedenti le 20 ore sarà applicata una maggiorazione aggiuntiva pari al 30%. Per le prestazioni di lavoro in giornata festiva coincidente con il sabato e con la domenica verrà riconosciuta una maggiorazione aggiuntiva pari, rispettivamente, al 35% e al 100% delle quote ordinarie di retribuzione sopra richiamate."
+              },
+              "transformation": "The contracts of the Saturday and the Sunday (role part_time_fine_settimana). 35% of the monthly pay in proportion to the hours, on the elements of art. 14 points 1 and 2 (the EAR, the cash handling and the shift allowances of the Lubrificanti e GPL counted; the EDR, point 3, and the elemento perequativo out), 30% more on the hours of the contract past 20 a week; in the 13th, the 'retribuzione globale mensile di fatto' (art. 17), and out of the closed list of the TFR (art. 42). At night 15% more on the monthly 35%, the 50% of the text; on a public holiday 35% more, 100% of a Sunday. Extra hours 35%, 65% past 20 a week, at night 50% and 80%. READING: the 35% stands for the premiums of the Saturday, the Sunday and the night of the others, so that no premium for the same work is added to it; the fixed amount of a night shift stays.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T16:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-part-time"
+              }
+            }
+          },
+          {
+            "code": "OT_FINE_SETTIMANA_NOTTE_20",
+            "description": "Part-time di fine settimana, ore di notte oltre la 20a",
+            "kind": "percentage",
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2019-01-01",
+                  "valid_until": null,
+                  "value": "0.80"
+                }
+              ]
+            },
+            "hour_threshold_per_week": "20",
+            "applies_to_kinds": [
+              "night"
+            ],
+            "levels": [
+              "F",
+              "E4",
+              "E3",
+              "E2",
+              "E1",
+              "D3",
+              "D2",
+              "D1",
+              "C2",
+              "C1",
+              "C3",
+              "B2",
+              "B1",
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "G",
+              "H",
+              "I"
+            ],
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "24-25",
+                "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punto 17",
+                "quote": "andrà applicata la maggiorazione del 35%. Nel caso di prestazione in orario di lavoro notturno la maggiorazione sarà elevata al 50%. Sulle quote orarie relative a prestazioni eccedenti le 20 ore sarà applicata una maggiorazione aggiuntiva pari al 30%. Per le prestazioni di lavoro in giornata festiva coincidente con il sabato e con la domenica verrà riconosciuta una maggiorazione aggiuntiva pari, rispettivamente, al 35% e al 100% delle quote ordinarie di retribuzione sopra richiamate."
+              },
+              "transformation": "The contracts of the Saturday and the Sunday (role part_time_fine_settimana). 35% of the monthly pay in proportion to the hours, on the elements of art. 14 points 1 and 2 (the EAR, the cash handling and the shift allowances of the Lubrificanti e GPL counted; the EDR, point 3, and the elemento perequativo out), 30% more on the hours of the contract past 20 a week; in the 13th, the 'retribuzione globale mensile di fatto' (art. 17), and out of the closed list of the TFR (art. 42). At night 15% more on the monthly 35%, the 50% of the text; on a public holiday 35% more, 100% of a Sunday. Extra hours 35%, 65% past 20 a week, at night 50% and 80%. READING: the 35% stands for the premiums of the Saturday, the Sunday and the night of the others, so that no premium for the same work is added to it; the fixed amount of a night shift stays.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T16:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-part-time"
+              }
+            }
+          },
+          {
+            "code": "OT_FINE_SETTIMANA_FESTIVO",
+            "description": "Part-time di fine settimana, ore in più di un festivo",
+            "kind": "percentage",
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2019-01-01",
+                  "valid_until": null,
+                  "value": "0.70"
+                }
+              ]
+            },
+            "applies_to_kinds": [
+              "holiday"
+            ],
+            "levels": [
+              "F",
+              "E4",
+              "E3",
+              "E2",
+              "E1",
+              "D3",
+              "D2",
+              "D1",
+              "C2",
+              "C1",
+              "C3",
+              "B2",
+              "B1",
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "G",
+              "H",
+              "I"
+            ],
+            "exception": "on a public holiday of a Sunday the premium of the hour is 65 points higher",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "24-25",
+                "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punto 17",
+                "quote": "andrà applicata la maggiorazione del 35%. Nel caso di prestazione in orario di lavoro notturno la maggiorazione sarà elevata al 50%. Sulle quote orarie relative a prestazioni eccedenti le 20 ore sarà applicata una maggiorazione aggiuntiva pari al 30%. Per le prestazioni di lavoro in giornata festiva coincidente con il sabato e con la domenica verrà riconosciuta una maggiorazione aggiuntiva pari, rispettivamente, al 35% e al 100% delle quote ordinarie di retribuzione sopra richiamate."
+              },
+              "transformation": "The contracts of the Saturday and the Sunday (role part_time_fine_settimana). 35% of the monthly pay in proportion to the hours, on the elements of art. 14 points 1 and 2 (the EAR, the cash handling and the shift allowances of the Lubrificanti e GPL counted; the EDR, point 3, and the elemento perequativo out), 30% more on the hours of the contract past 20 a week; in the 13th, the 'retribuzione globale mensile di fatto' (art. 17), and out of the closed list of the TFR (art. 42). At night 15% more on the monthly 35%, the 50% of the text; on a public holiday 35% more, 100% of a Sunday. Extra hours 35%, 65% past 20 a week, at night 50% and 80%. READING: the 35% stands for the premiums of the Saturday, the Sunday and the night of the others, so that no premium for the same work is added to it; the fixed amount of a night shift stays.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T16:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-part-time"
+              }
+            }
+          },
+          {
+            "code": "OT_FINE_SETTIMANA_FESTIVO_20",
+            "description": "Part-time di fine settimana, ore di un festivo oltre la 20a",
+            "kind": "percentage",
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2019-01-01",
+                  "valid_until": null,
+                  "value": "1.00"
+                }
+              ]
+            },
+            "hour_threshold_per_week": "20",
+            "applies_to_kinds": [
+              "holiday"
+            ],
+            "levels": [
+              "F",
+              "E4",
+              "E3",
+              "E2",
+              "E1",
+              "D3",
+              "D2",
+              "D1",
+              "C2",
+              "C1",
+              "C3",
+              "B2",
+              "B1",
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "G",
+              "H",
+              "I"
+            ],
+            "exception": "on a public holiday of a Sunday the premium of the hour is 65 points higher",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "24-25",
+                "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punto 17",
+                "quote": "andrà applicata la maggiorazione del 35%. Nel caso di prestazione in orario di lavoro notturno la maggiorazione sarà elevata al 50%. Sulle quote orarie relative a prestazioni eccedenti le 20 ore sarà applicata una maggiorazione aggiuntiva pari al 30%. Per le prestazioni di lavoro in giornata festiva coincidente con il sabato e con la domenica verrà riconosciuta una maggiorazione aggiuntiva pari, rispettivamente, al 35% e al 100% delle quote ordinarie di retribuzione sopra richiamate."
+              },
+              "transformation": "The contracts of the Saturday and the Sunday (role part_time_fine_settimana). 35% of the monthly pay in proportion to the hours, on the elements of art. 14 points 1 and 2 (the EAR, the cash handling and the shift allowances of the Lubrificanti e GPL counted; the EDR, point 3, and the elemento perequativo out), 30% more on the hours of the contract past 20 a week; in the 13th, the 'retribuzione globale mensile di fatto' (art. 17), and out of the closed list of the TFR (art. 42). At night 15% more on the monthly 35%, the 50% of the text; on a public holiday 35% more, 100% of a Sunday. Extra hours 35%, 65% past 20 a week, at night 50% and 80%. READING: the 35% stands for the premiums of the Saturday, the Sunday and the night of the others, so that no premium for the same work is added to it; the fixed amount of a night shift stays.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T16:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-part-time"
+              }
+            }
+          }
+        ],
+        "supplement_bands": [
+          {
+            "code": "FINE_SETTIMANA_NOTTE",
+            "description": "Part-time di fine settimana, lavoro notturno",
+            "work": "night",
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2019-01-01",
+                  "valid_until": null,
+                  "value": "0.15"
+                }
+              ]
+            },
+            "hours_paid_apart": false,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "24-25",
+                "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punto 17",
+                "quote": "andrà applicata la maggiorazione del 35%. Nel caso di prestazione in orario di lavoro notturno la maggiorazione sarà elevata al 50%. Sulle quote orarie relative a prestazioni eccedenti le 20 ore sarà applicata una maggiorazione aggiuntiva pari al 30%. Per le prestazioni di lavoro in giornata festiva coincidente con il sabato e con la domenica verrà riconosciuta una maggiorazione aggiuntiva pari, rispettivamente, al 35% e al 100% delle quote ordinarie di retribuzione sopra richiamate."
+              },
+              "transformation": "The contracts of the Saturday and the Sunday (role part_time_fine_settimana). 35% of the monthly pay in proportion to the hours, on the elements of art. 14 points 1 and 2 (the EAR, the cash handling and the shift allowances of the Lubrificanti e GPL counted; the EDR, point 3, and the elemento perequativo out), 30% more on the hours of the contract past 20 a week; in the 13th, the 'retribuzione globale mensile di fatto' (art. 17), and out of the closed list of the TFR (art. 42). At night 15% more on the monthly 35%, the 50% of the text; on a public holiday 35% more, 100% of a Sunday. Extra hours 35%, 65% past 20 a week, at night 50% and 80%. READING: the 35% stands for the premiums of the Saturday, the Sunday and the night of the others, so that no premium for the same work is added to it; the fixed amount of a night shift stays.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T16:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-part-time"
+              }
+            }
+          },
+          {
+            "code": "FINE_SETTIMANA_TURNO_NOTTE",
+            "description": "Part-time di fine settimana, turno di notte",
+            "work": "night_shift",
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2019-01-01",
+                  "valid_until": null,
+                  "value": "0.15"
+                }
+              ]
+            },
+            "hours_paid_apart": false,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "24-25",
+                "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punto 17",
+                "quote": "andrà applicata la maggiorazione del 35%. Nel caso di prestazione in orario di lavoro notturno la maggiorazione sarà elevata al 50%. Sulle quote orarie relative a prestazioni eccedenti le 20 ore sarà applicata una maggiorazione aggiuntiva pari al 30%. Per le prestazioni di lavoro in giornata festiva coincidente con il sabato e con la domenica verrà riconosciuta una maggiorazione aggiuntiva pari, rispettivamente, al 35% e al 100% delle quote ordinarie di retribuzione sopra richiamate."
+              },
+              "transformation": "The contracts of the Saturday and the Sunday (role part_time_fine_settimana). 35% of the monthly pay in proportion to the hours, on the elements of art. 14 points 1 and 2 (the EAR, the cash handling and the shift allowances of the Lubrificanti e GPL counted; the EDR, point 3, and the elemento perequativo out), 30% more on the hours of the contract past 20 a week; in the 13th, the 'retribuzione globale mensile di fatto' (art. 17), and out of the closed list of the TFR (art. 42). At night 15% more on the monthly 35%, the 50% of the text; on a public holiday 35% more, 100% of a Sunday. Extra hours 35%, 65% past 20 a week, at night 50% and 80%. READING: the 35% stands for the premiums of the Saturday, the Sunday and the night of the others, so that no premium for the same work is added to it; the fixed amount of a night shift stays.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T16:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-part-time"
+              }
+            }
+          },
+          {
+            "code": "FINE_SETTIMANA_DOMENICA",
+            "description": "Part-time di fine settimana, domenica compresa nel 35%",
+            "work": "sunday",
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2019-01-01",
+                  "valid_until": null,
+                  "value": "0"
+                }
+              ]
+            },
+            "hours_paid_apart": false,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "24-25",
+                "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punto 17",
+                "quote": "andrà applicata la maggiorazione del 35%. Nel caso di prestazione in orario di lavoro notturno la maggiorazione sarà elevata al 50%. Sulle quote orarie relative a prestazioni eccedenti le 20 ore sarà applicata una maggiorazione aggiuntiva pari al 30%. Per le prestazioni di lavoro in giornata festiva coincidente con il sabato e con la domenica verrà riconosciuta una maggiorazione aggiuntiva pari, rispettivamente, al 35% e al 100% delle quote ordinarie di retribuzione sopra richiamate."
+              },
+              "transformation": "The contracts of the Saturday and the Sunday (role part_time_fine_settimana). 35% of the monthly pay in proportion to the hours, on the elements of art. 14 points 1 and 2 (the EAR, the cash handling and the shift allowances of the Lubrificanti e GPL counted; the EDR, point 3, and the elemento perequativo out), 30% more on the hours of the contract past 20 a week; in the 13th, the 'retribuzione globale mensile di fatto' (art. 17), and out of the closed list of the TFR (art. 42). At night 15% more on the monthly 35%, the 50% of the text; on a public holiday 35% more, 100% of a Sunday. Extra hours 35%, 65% past 20 a week, at night 50% and 80%. READING: the 35% stands for the premiums of the Saturday, the Sunday and the night of the others, so that no premium for the same work is added to it; the fixed amount of a night shift stays.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T16:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-part-time"
+              }
+            }
+          },
+          {
+            "code": "FINE_SETTIMANA_SABATO",
+            "description": "Part-time di fine settimana, sabato compreso nel 35%",
+            "work": "saturday_sixth_day",
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2019-01-01",
+                  "valid_until": null,
+                  "value": "0"
+                }
+              ]
+            },
+            "hours_paid_apart": false,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "24-25",
+                "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punto 17",
+                "quote": "andrà applicata la maggiorazione del 35%. Nel caso di prestazione in orario di lavoro notturno la maggiorazione sarà elevata al 50%. Sulle quote orarie relative a prestazioni eccedenti le 20 ore sarà applicata una maggiorazione aggiuntiva pari al 30%. Per le prestazioni di lavoro in giornata festiva coincidente con il sabato e con la domenica verrà riconosciuta una maggiorazione aggiuntiva pari, rispettivamente, al 35% e al 100% delle quote ordinarie di retribuzione sopra richiamate."
+              },
+              "transformation": "The contracts of the Saturday and the Sunday (role part_time_fine_settimana). 35% of the monthly pay in proportion to the hours, on the elements of art. 14 points 1 and 2 (the EAR, the cash handling and the shift allowances of the Lubrificanti e GPL counted; the EDR, point 3, and the elemento perequativo out), 30% more on the hours of the contract past 20 a week; in the 13th, the 'retribuzione globale mensile di fatto' (art. 17), and out of the closed list of the TFR (art. 42). At night 15% more on the monthly 35%, the 50% of the text; on a public holiday 35% more, 100% of a Sunday. Extra hours 35%, 65% past 20 a week, at night 50% and 80%. READING: the 35% stands for the premiums of the Saturday, the Sunday and the night of the others, so that no premium for the same work is added to it; the fixed amount of a night shift stays.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T16:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-part-time"
+              }
+            }
+          },
+          {
+            "code": "FINE_SETTIMANA_FESTIVO",
+            "description": "Part-time di fine settimana, festivo di sabato o di domenica",
+            "work": "holiday",
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2019-01-01",
+                  "valid_until": null,
+                  "value": "0.35"
+                }
+              ]
+            },
+            "sunday_rate": "1",
+            "hours_paid_apart": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "24-25",
+                "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punto 17",
+                "quote": "andrà applicata la maggiorazione del 35%. Nel caso di prestazione in orario di lavoro notturno la maggiorazione sarà elevata al 50%. Sulle quote orarie relative a prestazioni eccedenti le 20 ore sarà applicata una maggiorazione aggiuntiva pari al 30%. Per le prestazioni di lavoro in giornata festiva coincidente con il sabato e con la domenica verrà riconosciuta una maggiorazione aggiuntiva pari, rispettivamente, al 35% e al 100% delle quote ordinarie di retribuzione sopra richiamate."
+              },
+              "transformation": "The contracts of the Saturday and the Sunday (role part_time_fine_settimana). 35% of the monthly pay in proportion to the hours, on the elements of art. 14 points 1 and 2 (the EAR, the cash handling and the shift allowances of the Lubrificanti e GPL counted; the EDR, point 3, and the elemento perequativo out), 30% more on the hours of the contract past 20 a week; in the 13th, the 'retribuzione globale mensile di fatto' (art. 17), and out of the closed list of the TFR (art. 42). At night 15% more on the monthly 35%, the 50% of the text; on a public holiday 35% more, 100% of a Sunday. Extra hours 35%, 65% past 20 a week, at night 50% and 80%. READING: the 35% stands for the premiums of the Saturday, the Sunday and the night of the others, so that no premium for the same work is added to it; the fixed amount of a night shift stays.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T16:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-part-time"
+              }
+            }
+          },
+          {
+            "code": "FINE_SETTIMANA_FESTIVO_RIPOSO",
+            "description": "Part-time di fine settimana, festivo con riposo compensativo",
+            "work": "holiday_compensatory_rest",
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2019-01-01",
+                  "valid_until": null,
+                  "value": "0.35"
+                }
+              ]
+            },
+            "sunday_rate": "1",
+            "hours_paid_apart": false,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "24-25",
+                "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punto 17",
+                "quote": "andrà applicata la maggiorazione del 35%. Nel caso di prestazione in orario di lavoro notturno la maggiorazione sarà elevata al 50%. Sulle quote orarie relative a prestazioni eccedenti le 20 ore sarà applicata una maggiorazione aggiuntiva pari al 30%. Per le prestazioni di lavoro in giornata festiva coincidente con il sabato e con la domenica verrà riconosciuta una maggiorazione aggiuntiva pari, rispettivamente, al 35% e al 100% delle quote ordinarie di retribuzione sopra richiamate."
+              },
+              "transformation": "The contracts of the Saturday and the Sunday (role part_time_fine_settimana). 35% of the monthly pay in proportion to the hours, on the elements of art. 14 points 1 and 2 (the EAR, the cash handling and the shift allowances of the Lubrificanti e GPL counted; the EDR, point 3, and the elemento perequativo out), 30% more on the hours of the contract past 20 a week; in the 13th, the 'retribuzione globale mensile di fatto' (art. 17), and out of the closed list of the TFR (art. 42). At night 15% more on the monthly 35%, the 50% of the text; on a public holiday 35% more, 100% of a Sunday. Extra hours 35%, 65% past 20 a week, at night 50% and 80%. READING: the 35% stands for the premiums of the Saturday, the Sunday and the night of the others, so that no premium for the same work is added to it; the fixed amount of a night shift stays.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T16:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-part-time"
+              }
+            }
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+              "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+              "kind": "associazione",
+              "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+              "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+              "published_on": "2018-07-19"
+            },
+            "page": "24-25",
+            "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punto 17",
+            "quote": "andrà applicata la maggiorazione del 35%. Nel caso di prestazione in orario di lavoro notturno la maggiorazione sarà elevata al 50%. Sulle quote orarie relative a prestazioni eccedenti le 20 ore sarà applicata una maggiorazione aggiuntiva pari al 30%. Per le prestazioni di lavoro in giornata festiva coincidente con il sabato e con la domenica verrà riconosciuta una maggiorazione aggiuntiva pari, rispettivamente, al 35% e al 100% delle quote ordinarie di retribuzione sopra richiamate."
+          },
+          "transformation": "The contracts of the Saturday and the Sunday (role part_time_fine_settimana). 35% of the monthly pay in proportion to the hours, on the elements of art. 14 points 1 and 2 (the EAR, the cash handling and the shift allowances of the Lubrificanti e GPL counted; the EDR, point 3, and the elemento perequativo out), 30% more on the hours of the contract past 20 a week; in the 13th, the 'retribuzione globale mensile di fatto' (art. 17), and out of the closed list of the TFR (art. 42). At night 15% more on the monthly 35%, the 50% of the text; on a public holiday 35% more, 100% of a Sunday. Extra hours 35%, 65% past 20 a week, at night 50% and 80%. READING: the 35% stands for the premiums of the Saturday, the Sunday and the night of the others, so that no premium for the same work is added to it; the fixed amount of a night shift stays.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T16:00:00Z",
+            "effective_from": "2019-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T16:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-chimica-part-time"
+          }
         }
       }
     }
@@ -37678,6 +38710,38 @@
         ],
         "findings": [
           "CORRECTED: the ferie and the 13th of an operatore di vendita left out the average of the incentives; his diaria was priced as the trasferta of the others, and a day not travelled was refused."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-chimica-part-time",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The part time, read on the text of 19 July 2018 (PDF pp. 22-26, 59, 72, 98).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.supplementary_excess",
+          "work_rules.subsector_rules.fibre.time_supplements.supplementary_excess",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplementary_excess",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.supplementary_excess",
+          "work_rules.sickness_rules.cumulation.vertical",
+          "work_rules.part_time_pay.permit_indemnity",
+          "work_rules.part_time_pay.weekend",
+          "coverage.notes.38.text",
+          "coverage.notes.39.text",
+          "coverage.notes.40.text"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+            "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519"
+          }
+        ],
+        "findings": [
+          "CORRECTED: a part-time worker accrued the hours of reduction the text pays as a monthly allowance.",
+          "CORRECTED: the supplementary hours past the yearly limits were paid 10% and not 50%.",
+          "CORRECTED: the contracts of the Saturday and the Sunday had none of their premiums, and the comporto of a vertical part time went past 80% of the year."
         ]
       }
     ],

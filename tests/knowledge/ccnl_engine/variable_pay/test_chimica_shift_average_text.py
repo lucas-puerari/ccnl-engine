@@ -190,14 +190,18 @@ def test_the_ferie_taken_hold_the_average(
 
 
 def test_a_part_timer_has_the_average_of_the_own_pay() -> None:
-    """Twenty hours of forty: half of the 99.58 of five days."""
+    """Twenty hours of forty: half of the 99.58 of five days.
+
+    The day worker beside it has 39.19 of reduction hours paid by the month
+    (art. 3 D 17), which the 3x7 cycle does not have.
+    """
     half = {
         "weekly_hours": WeeklyHours(Decimal(20)),
         "full_time_weekly_hours": WeeklyHours(Decimal(40)),
     }
     more = _more(9, _CYCLE, events=(_ferie(5),), employment=half)
 
-    assert more == Decimal("49.79")
+    assert more == Decimal("49.79") - Decimal("39.19")
 
 
 def test_the_permits_do_not_hold_the_average() -> None:

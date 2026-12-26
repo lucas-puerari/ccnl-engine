@@ -1678,11 +1678,21 @@
         "section": "Art.3 D(20)"
       },
       "discriminant": "rol_ipt_annual",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.part_time_pay.permit_indemnity",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 3 D 20 (p. 25): hs x ROL x Rh / 40 in twelve instalments in place of the reduction of hours. Engine work: 20 hours of D1 470.22 a year, 39.19 a month; today the hours of reduction accrue instead."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_hours_of_reduction_are_paid[D1]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_hours_of_reduction_are_paid[fibre]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_hours_of_reduction_are_paid[abrasivi]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_hours_of_reduction_are_paid[lubrificanti]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_hours_of_reduction_are_paid[semicontinuo]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_hours_of_reduction_are_paid[3x7]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_hours_of_reduction_are_paid[in-rest]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_hours_of_reduction_do_not_accrue",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_allowance_is_not_in_the_tredicesima"
+      ],
+      "remediation": "Recheck art. 3 D 20 (PDF p. 25). A written agreement to take the hours is the role rol_in_riposi."
     },
     {
       "id": "part_time_supplemental_10_50_percent",
@@ -1693,11 +1703,19 @@
         "section": "Art.3 D(11)"
       },
       "discriminant": "supplemental_10_50_percent",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.supplementary_excess",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "PDF p. 23: 10% is modelled; 50% past 50, 30, 20 or 10% of the yearly hours, by the hours of the day, needs supplementary_excess with a share by daily hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_supplementary_hours_past_the_share[four-hours]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_supplementary_hours_past_the_share[five-hours]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_supplementary_hours_past_the_share[six-hours]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_supplementary_hours_past_the_share[seven-hours]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_supplementary_hours_past_the_share[fibre]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_supplementary_hours_past_the_share[abrasivi]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_supplementary_hours_past_the_share[lubrificanti]"
+      ],
+      "remediation": "Recheck art. 3 D 10-11 (PDF pp. 23-24)."
     },
     {
       "id": "part_time_weekend_35_50_night_30_extra_35_100_holiday",
@@ -1708,11 +1726,25 @@
         "section": "Art.3 D(17)"
       },
       "discriminant": "weekend_35_50_night_30_extra_35_100_holiday",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.part_time_pay.weekend",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 3 D 17 (pp. 24-25): 35% for the contracts of the Saturday and the Sunday, 50% at night. Engine work, a role with its own bands: D1 77.45 for 16 hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_month[D1]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_month[past-20]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_month[A1]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_month[abrasivi]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_ordinary_hours[night]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_ordinary_hours[sunday]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_ordinary_hours[holiday-saturday]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_ordinary_hours[holiday-sunday]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[to-20]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[past-20]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[night]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[night-past-20]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[holiday]"
+      ],
+      "remediation": "Recheck art. 3 D 17 (PDF pp. 24-25). The role is part_time_fine_settimana."
     },
     {
       "id": "paternity_leave_two_extra_days",
@@ -1973,11 +2005,14 @@
         "section": "Art.3 D(16)"
       },
       "discriminant": "part_time_comporto",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.sickness_rules.cumulation.vertical",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 3 D 16 (p. 24): the months are those of the full time; the cap of the vertical part-time, 80% of the yearly work, is not modelled: engine work, on the days kept, not on the pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_chimica_vertical_sickness_text.py::test_the_days_past_the_cap[vertical]",
+        "tests/knowledge/ccnl_engine/sickness/test_chimica_vertical_sickness_text.py::test_the_days_past_the_cap[horizontal]"
+      ],
+      "remediation": "Recheck art. 3 D 16 (PDF p. 24). READING: 80% of the year in calendar days, 292."
     },
     {
       "id": "sickness_seniority_3_5_4_6_5_7_months_pay",

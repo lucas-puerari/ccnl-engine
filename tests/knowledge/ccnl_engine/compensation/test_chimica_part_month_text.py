@@ -112,10 +112,10 @@ def test_a_hire_and_an_absence_of_one_month_count_together(
 @pytest.mark.parametrize(
     ("absent", "left"),
     [
-        pytest.param(0, "601.61", id="none-away"),
-        pytest.param(1, "601.61", id="one-day"),
-        pytest.param(5, "387.24", id="five-days"),
-        pytest.param(11, "55.32", id="one-worked"),
+        pytest.param(0, "621.09", id="none-away"),
+        pytest.param(1, "621.09", id="one-day"),
+        pytest.param(5, "406.72", id="five-days"),
+        pytest.param(11, "74.80", id="one-worked"),
         pytest.param(12, "0.00", id="none-worked"),
     ],
 )
@@ -125,7 +125,8 @@ def test_a_part_timer_hired_inside_the_month_and_away(absent: int, left: str) ->
     1,210.13 a month, 13.83 an hour on 87.5: the 11 weekdays before the hire
     are 44 hours, 43.5 x 1,210.13 / 87.5 = 601.61.  One day away leaves 44
     hours worked, over those 43.5; five leave 28 hours, 387.24; eleven leave
-    4, 55.32.
+    4, 55.32.  To these the hours of reduction paid by the month (art. 3 D 17)
+    add 78.37 / 2 x 43.5 / 87.5 = 19.48, unless no day is worked.
     """
     days = [d for n in range(16, 32) if (d := date(2026, 7, n)).weekday() < 5]
     result = month(
