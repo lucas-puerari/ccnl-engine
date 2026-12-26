@@ -89,6 +89,9 @@ class HourlyInjuryIntegration(BaseModel):
             in the calendar month before (Edilizia ANCE Art. 27: "ridotto di
             1/173 per ogni ora di assenza ingiustificata", 1/208 for the
             operai discontinui).
+        disease_days: Days the job of an occupational disease is kept, and the
+            treatment paid (Edilizia Artigianato art. 28: nine months);
+            ``None`` for no limit apart from that of an injury.
 
     Raises:
         ValueError: Without a band, or with bands out of day order.
@@ -101,6 +104,7 @@ class HourlyInjuryIntegration(BaseModel):
     week_days: int = Field(ge=1, le=7)
     bands: tuple[HourlyInjuryBand, ...]
     absence_reduction: bool = False
+    disease_days: int | None = Field(default=None, ge=1)
 
     @model_validator(mode="after")
     def _check(self) -> Self:

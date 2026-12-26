@@ -174,7 +174,8 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   indemnity is set against the top-up. The top-up can
   differ by worker category, also within a
   sub-sector (`injury_rules_by_category`), and a day from which the text
-  leaves it open is told by the run (`injury_top_up_open`). Where the CCNL
+  leaves it open is told by the run (`injury_top_up_open`). A CCNL can keep the job of an
+  occupational disease for a time (`disease_days_before`, then no treatment). Where the CCNL
   withholds the part of the indemnity for the 13th
   and 14th when it pays them (`extra_months_withheld`), that part
   stays out of the comparison, and the caller states the daily pay of the ferie

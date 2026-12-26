@@ -66,6 +66,7 @@ class LimitationFacts:
         hired_on: Stated first day of the employment, ``None`` when unknown.
         legacy_pay_element: Whether the worker keeps an element of a past time,
             ``None`` when not stated.
+        roles: Roles the worker is stated to hold.
     """
 
     ccnl_id: str
@@ -81,6 +82,7 @@ class LimitationFacts:
     subsector: str | None = None
     hired_on: date | None = None
     legacy_pay_element: bool | None = None
+    roles: frozenset[str] = frozenset()
 
 
 class LimitationScope(BaseModel):
@@ -102,6 +104,8 @@ class LimitationScope(BaseModel):
             changes above a size threshold).
         subsectors: Employer sub-sectors concerned (an unstated sector does
             not match).
+        roles: ``Employment.roles`` codes concerned: a worker stated to hold
+            one of them (roles not stated do not match).
         hired_by: Last hire date concerned, for an element kept by who was in
             service then. ``Employment.legacy_pay_element`` decides when stated;
             else an unstated hire date does not match, and a recognised seniority
@@ -120,6 +124,7 @@ class LimitationScope(BaseModel):
     seniority_months_from: int | None = Field(None, ge=1)
     headcount_from: int | None = Field(None, ge=2)
     subsectors: frozenset[str] | None = Field(None, min_length=1)
+    roles: frozenset[str] | None = Field(None, min_length=1)
     hired_by: date | None = None
     effective_from: date | None = None
     effective_until: date | None = None
@@ -149,6 +154,7 @@ class LimitationScope(BaseModel):
             and _at_least(self.seniority_months_from, facts.seniority_months)
             and _at_least(self.headcount_from, facts.headcount)
             and (self.subsectors is None or facts.subsector in self.subsectors)
+            and (self.roles is None or not self.roles.isdisjoint(facts.roles))
             and self._keeps_element(facts)
             and (self.effective_from is None or facts.as_of >= self.effective_from)
             and (self.effective_until is None or facts.as_of < self.effective_until)

@@ -21,6 +21,7 @@ calendar days at 0.2538, a seventh of the week each: 11.397225 x 40 / 7 x
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -128,3 +129,105 @@ def test_a_missed_medical_check(
     assert paid.get("crnz", Decimal(0)) == Decimal(waiting)
     assert paid["intg"] == Decimal("115.34")
     assert paid["cassa_edile_sickness0"] == Decimal(accrued)
+
+
+def _on_trial(
+    event: SicknessEpisode | WorkInjuryEvent, until: date | None
+) -> dict[str, Decimal]:
+    """Return the month at level 3 of a worker on trial ``until`` a day.
+
+    Returns:
+        The amounts by line.
+    """
+    result = building_payslip(
+        "edilizia-ance 3 operaio", hours=80, probation=until, events=(event,)
+    )
+    return {i.item_id.split("_evt0_")[-1]: i.amount for i in result.pay_items}
+
+
+def _percentages(paid: dict[str, Decimal]) -> dict[str, Decimal]:
+    """Return the 4.95% and the 18.5% the absence adds to those of the hours.
+
+    Returns:
+        The amounts by line, without the accruals and the contributions.
+    """
+    return {
+        code: amount
+        for code, amount in paid.items()
+        if code.startswith(("riposi_annui_", "cassa_edile_"))
+        and not code.endswith(("-regular", "_accrual", "_er", "_emp"))
+    }
+
+
+_ILLNESS = SicknessEpisode(
+    episode_id="march",
+    started_on=date(2026, 3, 2),
+    ended_on=date(2026, 3, 11),
+    inps_base=InpsSicknessBase(Decimal(2000), Decimal(0), paid_days=26),
+)
+
+
+@pytest.mark.parametrize(
+    ("probation", "pay"),
+    [
+        (date(2026, 3, 31), ["0", "0"]),
+        (date(2026, 3, 5), ["0", "144.17"]),
+        (date(2026, 3, 1), ["125.26", "173.01"]),
+    ],
+    ids=["whole", "ends_in_the_illness", "over"],
+)
+def test_an_illness_in_the_probation_is_not_paid(
+    probation: date, pay: list[str]
+) -> None:
+    """Art. 26: "all'operaio e all'apprendista non in prova"."""
+    paid = _on_trial(_ILLNESS, probation)
+    assert [paid.get(k, Decimal(0)) for k in ("crnz", "intg")] == [
+        Decimal(v) for v in pay
+    ]
+
+
+def test_the_percentages_of_an_illness_in_the_probation() -> None:
+    """Art. 26: the 18.5% runs with the job kept, of who is out of the probation."""
+    assert _percentages(_on_trial(_ILLNESS, date(2026, 3, 31))) == {}
+    assert _percentages(_on_trial(_ILLNESS, None))
+
+
+def test_an_injury_in_the_probation_keeps_the_percentage_alone() -> None:
+    """Art. 27 (p. 33): no coefficient; the percentage of Art. 18, if confirmed."""
+    injury = WorkInjuryEvent(date(2026, 3, 9), date(2026, 3, 29))
+    after, on_trial = (_on_trial(injury, day) for day in (None, date(2026, 3, 31)))
+    assert after["intg"] == Decimal("330.58")
+    assert "intg" not in on_trial
+    assert _percentages(on_trial) == _percentages(after)
+    assert _percentages(on_trial)["cassa_edile_injury0"] > 0
+
+
+@pytest.mark.parametrize(
+    ("started", "before", "pay"),
+    [
+        (date(2025, 6, 19), 0, "56.07"),
+        (date(2025, 9, 27), 100, "56.07"),
+        (date(2025, 6, 19), None, "115.89"),
+        (date(2025, 9, 27), 270, None),
+    ],
+    ids=["first", "after_100_days", "injury", "used_up"],
+)
+def test_an_occupational_disease_is_paid_nine_months(
+    started: date, before: int | None, pay: str | None
+) -> None:
+    """The 270th day is Sunday 15 March; an injury goes on to the recovery."""
+    event = WorkInjuryEvent(
+        injury_on=started,
+        ended_on=date(2026, 4, 30),
+        inail_ferie_pay=Decimal(0),
+        disease_days_before=before,
+    )
+    paid = _paid("3", event).get("intg")
+    assert paid == (None if pay is None else Decimal(pay))
+
+
+def test_the_waiting_days_of_a_short_illness_are_paid_in_the_probation() -> None:
+    """Art. 26 (p. 32): the 4.95% is given "all'operaio": 24 hours, 273.53 x 0.0495."""
+    short = replace(_ILLNESS, ended_on=date(2026, 3, 4))
+    on_trial = _on_trial(short, date(2026, 3, 31))
+    assert _percentages(on_trial) == {"riposi_annui_sickness0": Decimal("13.54")}

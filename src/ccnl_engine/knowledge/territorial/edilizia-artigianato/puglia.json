@@ -1,0 +1,189 @@
+{
+  "family": "edilizia-artigianato",
+  "provinces": [
+    "IT-FG",
+    "IT-BA",
+    "IT-TA",
+    "IT-BR",
+    "IT-LE",
+    "IT-BT"
+  ],
+  "description": "Puglia: the A.P.E. contribution the firm owes the Cassa Edile or Edilcassa (CCNL edilizia artigianato). The amounts of the local agreement (ITS, premio di produzione, EVR, mensa, trasporto) are stated by the employer as territorial SecondLevelElements coded 'its', 'premio_produzione', 'evr', 'mensa' and 'trasporto'; the RLST and the other funds of the place with a BilateralFundEvent.",
+  "checked_on": "2026-12-26",
+  "sources": [
+    {
+      "document_id": "ccnl-edilizia-industria-2025-coordinato",
+      "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+      "kind": "associazione",
+      "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+      "published_on": "2026-04-01",
+      "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+    },
+    {
+      "document_id": "accordo-fnape-2018-01-31",
+      "title": "Accordo nazionale 31 gennaio 2018 sul contributo APE e sul contributo minimo (ANCE, ACI PL, ANAEPA, CNA, FIAE, CLAAI, Feneal, Filca, Fillea), con il documento della Commissione APE del 13 dicembre 2017",
+      "kind": "associazione",
+      "url": "https://www.filleacgil.net/images/VILLANI/AccNazFnape31gennaio18.pdf",
+      "published_on": "2018-01-31",
+      "sha256": "824931631ee496bc1e0b7552d995fa6248e828736f8cdeab4651211b1ac0bd00"
+    }
+  ],
+  "elements": [
+    {
+      "code": "ape",
+      "description": "Contributo A.P.E. (FNAPE), aliquota regionale dell'accordo nazionale 8 ottobre 2025",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2023-10-01",
+            "valid_until": "2025-10-01",
+            "value": "0.0263",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                  "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+                  "kind": "associazione",
+                  "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                  "published_on": "2026-04-01",
+                  "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+                },
+                "page": "335",
+                "section": "Allegato 49, tabella dell'accordo nazionale 8 ottobre 2025, aliquote in vigore dal 1° ottobre 2023",
+                "quote": "PUGLIA 2,63% 2,24%"
+              },
+              "transformation": "Regional A.P.E. rate up to 30 September 2025, on the elements of point 3 of Art. 25 (minimo with the superminimo, contingenza, ITS) for the ordinary hours and the festività of Art. 20 (CCNL edilizia artigianato, print of 20 May 2025, PDF p. 59: 'Il contributo è computato sugli elementi della retribuzione di cui al punto 3 dell’Art. 25'). The accord is signed by ANAEPA, CNA Costruzioni, FIAE and CLAAI too (PDF p. 330) and binds 'le imprese (e relativi lavoratori) che applicano i CCNL sottoscritti dalle Parti nazionali firmatarie' (p. 331); the table is of every 'Cassa Edile / Edilcassa aderente al FNAPE'. It names the rate the Casse pay to the FNAPE: DECLARED READING, the firm pays the same, no table of a crafts Cassa having been read.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T16:03:18Z",
+                "effective_from": "2023-10-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T16:03:18Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-crafts-fnape"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-10-01",
+            "valid_until": null,
+            "value": "0.0224",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                  "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+                  "kind": "associazione",
+                  "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                  "published_on": "2026-04-01",
+                  "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+                },
+                "page": "335",
+                "section": "Allegato 49, tabella dell'accordo nazionale 8 ottobre 2025",
+                "quote": "PUGLIA 2,63% 2,24%"
+              },
+              "transformation": "Regional A.P.E. rate from 1 October 2025, already less the 15% of point 7 (PDF p. 332), on the elements of point 3 of Art. 25 (minimo with the superminimo, contingenza, ITS) for the ordinary hours and the festività of Art. 20 (CCNL edilizia artigianato, print of 20 May 2025, PDF p. 59: 'Il contributo è computato sugli elementi della retribuzione di cui al punto 3 dell’Art. 25'). The accord is signed by ANAEPA, CNA Costruzioni, FIAE and CLAAI too (PDF p. 330) and binds 'le imprese (e relativi lavoratori) che applicano i CCNL sottoscritti dalle Parti nazionali firmatarie' (p. 331); the table is of every 'Cassa Edile / Edilcassa aderente al FNAPE'. It names the rate the Casse pay to the FNAPE: DECLARED READING, the firm pays the same, no table of a crafts Cassa having been read.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T16:03:18Z",
+                "effective_from": "2025-10-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T16:03:18Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-crafts-fnape"
+              }
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "rate_individual": true,
+      "floor": {
+        "base": "1600",
+        "started_after": 13,
+        "ended_before": 19,
+        "absence_hours": "60",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "accordo-fnape-2018-01-31",
+              "title": "Accordo nazionale 31 gennaio 2018 sul contributo APE e sul contributo minimo (ANCE, ACI PL, ANAEPA, CNA, FIAE, CLAAI, Feneal, Filca, Fillea), con il documento della Commissione APE del 13 dicembre 2017",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/VILLANI/AccNazFnape31gennaio18.pdf",
+              "published_on": "2018-01-31",
+              "sha256": "824931631ee496bc1e0b7552d995fa6248e828736f8cdeab4651211b1ac0bd00"
+            },
+            "page": "2, 6",
+            "section": "Punto 4 e tabella 2",
+            "quote": "conferma che il contributo minimo di cui sopra non si applicherà nei seguenti casi: inizio rapporti di lavoro successivo al giorno 13 del mese; termine rapporto di lavoro antecedente il giorno 19 del mese; assenza di durata complessiva non inferiore a 60 ore nello stesso mese per cassa integrazione, malattia e infortunio, ferie e permessi retribuiti (nei limiti, rispettivamente, di 160 e 88 ore annue), ore denunciate ad altre Casse Edili."
+          },
+          "transformation": "Least A.P.E. contribution of a month for each worker, on 160 hours from 1 October 2024 (CCNL edilizia artigianato, print of 20 May 2025, PDF p. 60, Art. 31 norma transitoria, lett. d: 'a 160 ore dal 1 ottobre 2024'). The accord turns the hours into euro at 10.00 an hour (tabella 2: 30.00 for 2.5% on 120 hours): 1,600 euro times the rate, rounded to the euro. ANAEPA, CNA, FIAE and CLAAI signed it. The 35 euro under 100 hours of Allegato F point 5 (p. 177) is the older text, replaced by lett. d.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T16:03:18Z",
+            "effective_from": "2024-10-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T16:03:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-edilizia-crafts-fnape"
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-edilizia-industria-2025-coordinato",
+            "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+            "kind": "associazione",
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "published_on": "2026-04-01",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          "page": "335",
+          "section": "Allegato 49, tabella dell'accordo nazionale 8 ottobre 2025",
+          "quote": "PUGLIA 2,63% 2,24%"
+        },
+        "transformation": "The A.P.E. contribution of the operai of the region, all of the firm, on the elements of point 3 of Art. 25 (minimo with the superminimo, contingenza, ITS) for the ordinary hours and the festività of Art. 20 (CCNL edilizia artigianato, print of 20 May 2025, PDF p. 59: 'Il contributo è computato sugli elementi della retribuzione di cui al punto 3 dell’Art. 25'). The accord is signed by ANAEPA, CNA Costruzioni, FIAE and CLAAI too (PDF p. 330) and binds 'le imprese (e relativi lavoratori) che applicano i CCNL sottoscritti dalle Parti nazionali firmatarie' (p. 331); the table is of every 'Cassa Edile / Edilcassa aderente al FNAPE'. It names the rate the Casse pay to the FNAPE: DECLARED READING, the firm pays the same, no table of a crafts Cassa having been read.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T16:03:18Z",
+          "effective_from": "2025-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T16:03:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-crafts-fnape"
+        }
+      }
+    }
+  ],
+  "caller_stated": [
+    {
+      "code": "its",
+      "categories": [
+        "operaio"
+      ]
+    },
+    {
+      "code": "premio_produzione",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ]
+    }
+  ]
+}

@@ -80,24 +80,23 @@ class OvertimeBand(BaseModel):
     * ``percentage``: supplement = rate * full-time hourly base * hours.
     * ``indennita_per_hour``, ``indennita_per_shift``: fixed EUR each.
 
-    ``applies_to_kinds``: its work kinds; ``hour_threshold_per_day`` / ``_week``
-    / ``_year`` (overtime of the year) keep it to the hours beyond;
-    ``daily_count``, ``weekly_count``: which hours of the day, of the week count.
+    ``applies_to_kinds``: its work kinds; ``hour_threshold_per_day``/``_week``/``_year``
+    keep it to the hours beyond; ``daily_count``, ``weekly_count``: which hours count.
     ``required_context_kinds``: applied only when ALL have declared hours.
     ``levels``, ``subsectors`` and ``categories`` restrict it when non-empty.
     ``premium_base``: the monthly elements of the percentage premium, when not
     those of the ordinary hour; ``hour_base``: those of the hour itself (Cooperative
-    agricole art. 48: the impiegati on minimo, integrativo and seniority).
+    agricole art. 48); ``base_excluded``: what the hour and its premium leave out, in
+    place of ``hourly_base_excluded`` (Edilizia artigianato art. 97: the cash is in).
     ``shift_workers`` keeps an overtime band to the turnisti
     (``OvertimeEvent.in_periodic_shift``) if ``True``, to the others if ``False``, to
-    all if ``None`` (Federmeccanica art. 7: a column for each); ``after_night_shift``
-    to that after a night shift of so many hours; ``role``, to an ``Employment.roles``
-    code, replacing the general band; ``occasional`` alike
-    (``OvertimeEvent.non_occasional`` is its contrary). ``hour_paid`` false pays the
-    premium alone (Commercio art. 149, quadri). ``premium_on_actual_pay``: the
-    individual elements count in the premium of an ``hour_only`` CCNL too (Commercio
-    art. 96 and FIMAA art. 8). ``exception``: a case the clause leaves out and no
-    event states (notice). ``tfr``: its pay in the TFR base, over ``SupplementTfrRule``.
+    all if ``None`` (Federmeccanica art. 7); ``after_night_shift`` to that after a night
+    shift of so many hours; ``role``, to an ``Employment.roles`` code, replacing the
+    general band; ``occasional`` alike (not ``OvertimeEvent.non_occasional``).
+    ``hour_paid`` false pays the premium alone (Commercio art. 149, quadri).
+    ``premium_on_actual_pay``: the individual elements count in the premium of an
+    ``hour_only`` CCNL too (Commercio art. 96). ``exception``: a case the clause leaves
+    out and no event states (notice). ``tfr``: in the TFR base, over the CCNL's rule.
     ``sunday_rate``: the rate of a date that is a Sunday (Chimica art. 3 D 17).
     """
 
@@ -121,6 +120,7 @@ class OvertimeBand(BaseModel):
     role: str | None = None
     premium_base: HourlyBaseMethod | None = None
     hour_base: HourlyBaseMethod | None = None
+    base_excluded: tuple[str, ...] | None = None
     shift_workers: bool | None = None
     after_night_shift: Decimal | None = Field(default=None, gt=Decimal(0))
     occasional: bool | None = None

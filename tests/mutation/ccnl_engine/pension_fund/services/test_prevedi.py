@@ -287,7 +287,7 @@ def test_a_strike_still_counts() -> None:
 @pytest.mark.parametrize(
     ("ccnl_id", "level", "category"),
     [
-        ("edilizia-artigianato-cna", "6", WorkerCategory.OPERAIO),
+        ("edilizia-pmi-confapi-aniem", "5", WorkerCategory.OPERAIO),
         (_IMPIEGATI, "7", WorkerCategory.DIRIGENTE),
     ],
     ids=["operaio_without_hourly_rate", "dirigente"],

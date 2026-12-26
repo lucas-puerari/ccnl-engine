@@ -18,6 +18,7 @@ inside or outside INPS cover is paid as uncovered with a provisional issue.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -42,6 +43,7 @@ from ccnl_engine.pay_item.services import (
     _treatment_from_resolution,
 )
 from ccnl_engine.sickness.carenza_adjustment import carenza_adjustment
+from ccnl_engine.sickness.day.condition import in_probation
 from ccnl_engine.sickness.day.rules import SickDayKind
 from ccnl_engine.sickness.holiday.category.rules import holiday_category_issue
 from ccnl_engine.sickness.holiday.rules import legacy_section_issue
@@ -210,11 +212,15 @@ def _post_percentages(
     days: tuple[tuple[date, int], ...],
     ctx: _EventHandlerCtx,
 ) -> None:
-    """Add the percentages of the sick ``days``, less a missed medical check."""
-    owed = None if terms.rules is None else terms.rules.ccnl.owed
+    """Add the percentages the CCNL owes on the sick ``days`` to the effect."""
+    rules = terms.rules
+    owed = None if rules is None else rules.ccnl.owed
     kept = {day: kept_share(event, owed, index, day) for day, index in days}
     length = terms.history.offset(event) + event.days
     absence = None if ctx.insured is None else ctx.insured.absence
+    if absence is not None and rules is not None:
+        on_trial = frozenset(day for day, _ in days if in_probation(rules, day))
+        absence = replace(absence, on_trial=on_trial)
     post_absence(effect, absence, "sickness", days, length, ctx, kept)
 
 

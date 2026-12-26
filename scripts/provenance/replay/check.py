@@ -94,6 +94,7 @@ INPUT_KEYS: Final = frozenset({
     "contractual_funds",
     "provincial_pay_element",
     "second_level_premium",
+    "territorial_elements",
     "tfr_fund",
     "opening",
     "leave_carried",
@@ -237,6 +238,12 @@ def _payable_facts_errors(inputs: Mapping[str, object]) -> Iterator[str]:
     for flag in ("provincial_pay_element", "second_level_premium"):
         if not isinstance(inputs.get(flag, False), bool):
             yield f"{flag!r} must be true or false"
+    elements = inputs.get("territorial_elements", {})
+    if not isinstance(elements, dict) or not all(
+        _non_negative_decimal(amount) and Decimal(amount)
+        for amount in elements.values()
+    ):
+        yield "'territorial_elements' states a positive monthly amount for each code"
     fund = inputs.get("tfr_fund")
     if fund is not None and not (
         isinstance(fund, dict) and set(fund) == _TFR_FUND_FIELDS

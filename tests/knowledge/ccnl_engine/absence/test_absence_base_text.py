@@ -96,7 +96,7 @@ def test_alimentari_divide_the_monthly_pay() -> None:
 
 @pytest.mark.census("edilizia-artigianato-cna")
 def test_building_crafts_divide_the_increments_too() -> None:
-    """(1646.04 + 62.75 + 522.92) x 8 / 173 = 103.20; the EDR is not listed."""
+    """(1646.04 + 62.75 + 522.91) x 8 / 173 = 103.20; the EDR is not listed."""
     amount, divided = _day_off("edilizia-artigianato-cna", "5")
 
     assert amount == Decimal("103.20")

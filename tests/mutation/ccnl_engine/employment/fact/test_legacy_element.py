@@ -119,3 +119,31 @@ def test_the_scope_of_who_was_hired_by_a_day(
 
     assert LimitationScope(hired_by=_DAY).matches(facts) is concerned
     assert LimitationScope().matches(facts)
+
+
+@pytest.mark.parametrize(
+    ("held", "concerned"),
+    [
+        (frozenset(), False),
+        (frozenset({"caposquadra"}), False),
+        (frozenset({"caposquadra", "custode"}), True),
+    ],
+    ids=["unstated", "other", "one-of-them"],
+)
+def test_the_scope_of_a_role(held: frozenset[str], *, concerned: bool) -> None:
+    """A role not stated is not concerned."""
+    facts = LimitationFacts(
+        ccnl_id="x",
+        as_of=date(2026, 9, 1),
+        contract_type="permanent",
+        level_code="1",
+        worker_category=None,
+        run_kind="regular",
+        seniority_months=None,
+        applicable=frozenset(),
+        roles=held,
+    )
+
+    scope = LimitationScope(roles=frozenset({"custode", "usciere"}))
+    assert scope.matches(facts) is concerned
+    assert LimitationScope().matches(facts)

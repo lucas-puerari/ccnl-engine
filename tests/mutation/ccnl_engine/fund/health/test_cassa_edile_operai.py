@@ -6,10 +6,11 @@ Edilcassa of Confapi Aniem, the Cassa Edile Artigiana of CNA, the Cassa
 edile of the cooperatives): 15% of 100.00 = 15.00 joins the INPS base and
 the worker's 20.00, withheld from a pay already in it, leaves it: 5.00 less.
 Level 3 operaio: Confapi Aniem 2,398 to 2,393 (IVS 9.19%: 220.38 to 219.92),
-CNA 2,411 to 2,406 (221.57 to 221.11), cooperatives 2,436 to 2,431 (223.87
-to 223.41).  The impiegati are not enrolled with the Cassa: a level 7
-impiegato's event adds nothing (2,763, 2,814, 2,970), nor does one of a
-run that states no category.
+CNA 2,415 to 2,410 (221.94 to 221.48), cooperatives 2,436 to 2,431 (223.87
+to 223.41); the 2,415 are the 2,410.91 of gross, 15% of the 74.93 the run pays to
+the Cassa by itself (11.24) and the 7.29 withheld out.
+The impiegati are not enrolled with the Cassa: a level 7 impiegato's event adds
+nothing (2,763, 2,814, 2,970), nor does one of a run that states no category.
 """
 
 from __future__ import annotations
@@ -88,7 +89,7 @@ def _ivs_employee(result: PeriodResult) -> tuple[Decimal, Decimal]:
     ("ccnl_id", "without", "with_event"),
     [
         (_PMI, ("2398.00", "220.38"), ("2393.00", "219.92")),
-        (_CNA, ("2411.00", "221.57"), ("2406.00", "221.11")),
+        (_CNA, ("2415.00", "221.94"), ("2410.00", "221.48")),
         (_COOP, ("2436.00", "223.87"), ("2431.00", "223.41")),
     ],
     ids=["confapi-aniem", "cna", "ancpl"],

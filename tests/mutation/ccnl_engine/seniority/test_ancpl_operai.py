@@ -79,12 +79,12 @@ def test_aniem_gives_the_operai_no_scatti_either() -> None:
 
 
 @pytest.mark.parametrize(
-    ("category", "amount"),
-    [(WorkerCategory.IMPIEGATO, "46.26"), (WorkerCategory.OPERAIO, "0")],
+    ("category", "level", "amount"),
+    [(WorkerCategory.IMPIEGATO, "6", "46.26"), (WorkerCategory.OPERAIO, "5", "0")],
 )
 def test_cna_pays_the_impiegato_of_level_6_15_42(
-    category: WorkerCategory, amount: str
+    category: WorkerCategory, level: str, amount: str
 ) -> None:
     """Art. 56 (testo integrale 2025, p. 87): 'Impiegato 1ª (6º livello): € 15,42'."""
     ccnl_id = "edilizia-artigianato-cna"
-    assert _seniority(category, ccnl_id, "6") == Decimal(amount)
+    assert _seniority(category, ccnl_id, level) == Decimal(amount)

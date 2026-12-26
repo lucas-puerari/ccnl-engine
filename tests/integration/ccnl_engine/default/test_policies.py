@@ -91,6 +91,10 @@ _NOT_EXERCISED: dict[str, str] = {
         "honoured by a non-blocking missing_fact notice; tests/mutation/"
         "ccnl_engine/absence/insured/ratei/test_handlers.py shows it"
     ),
+    "WorkInjuryEvent.disease_days_before": (
+        "honoured by the non-blocking occupational_disease_unstated notice; "
+        "tests/mutation/ccnl_engine/absence/insured/disease/test_rules.py shows it"
+    ),
     "ImportedRatei.insurer_ratei": (
         "honoured by the non-blocking insurer_ratei_unknown notice; "
         "tests/mutation/ccnl_engine/extra_month/insurer/test_services.py shows it"

@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.base.rules import leave_base, withheld_share
 from ccnl_engine.absence.insured.count.rules import counted_from, first_day_notice
+from ccnl_engine.absence.insured.disease.rules import disease_notice, paid_span
 from ccnl_engine.absence.insured.holiday.rules import injury_holidays, leave_holidays
 from ccnl_engine.absence.insured.injury_hourly import with_hourly_injury
 from ccnl_engine.absence.insured.injury_integration import (
@@ -244,7 +245,9 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     )
     held = replace(terms.pay, agreed_share=terms.pay.agreed_share + terms.shift_average)
     pay = injury_month(event, span, terms, held, rules, holidays)
-    pay, rules = with_hourly_injury(pay, rules, terms, event, span)
+    paid = paid_span(rules, event, span)
+    left_open = disease_notice(rules, event, span[1])
+    pay, rules = with_hourly_injury(pay, rules, terms, event, paid)
     advanced = employer_advances(rules, terms, event.injury_on)
     effect = post_lines(
         (
@@ -262,9 +265,10 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     effect.issues = [] if rules is not None else [not_modelled(INJURY)]
     effect.issues.extend(injury_issues(rules, terms, span, event.injury_on))
     effect.issues.extend((*asked, *probation_issues(rules, terms, event.injury_on)))
-    effect.issues.extend(insurer_issues(clause, rules, pay.indemnity))
+    effect.issues.extend((*left_open, *insurer_issues(clause, rules, pay.indemnity)))
     with_injury_ratei(effect, event, span, terms, rules, pay, ctx, advanced=advanced)
     days = span_days(span[0], span[1], event.injury_on, 0)
-    post_absence(effect, terms.absence, "injury", days, None, ctx)
+    kept = tuple(item for item in days if item[0] <= paid[1])
+    post_absence(effect, terms.absence, "injury", kept, None, ctx)
     effect.tfr_delta += suspension_tfr(terms, pay.units, (day for day, _ in days))
     return effect

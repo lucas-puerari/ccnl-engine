@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
-from typing import Literal
+from typing import Literal, get_args
 
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.sickness.base.inputs import InpsSicknessBase
@@ -51,11 +51,7 @@ def _clip(
 type MaternityVariableKind = Literal[
     "unit_productivity", "individual_or_group_targets", "work_performed"
 ]
-_VARIABLE_KINDS = frozenset((
-    "unit_productivity",
-    "individual_or_group_targets",
-    "work_performed",
-))
+_VARIABLE_KINDS = frozenset(get_args(MaternityVariableKind.__value__))
 
 
 @dataclass(frozen=True, slots=True)
@@ -204,11 +200,8 @@ class PaternityLeaveEvent:
             feature=_PATERNITY,
             optional=True,
         )
-        require_bool(
-            self.multiple_birth,
-            "PaternityLeaveEvent.multiple_birth",
-            feature=_PATERNITY,
-        )
+        path = "PaternityLeaveEvent.multiple_birth"
+        require_bool(self.multiple_birth, path, feature=_PATERNITY)
         require_int(
             self.days_taken_before,
             "PaternityLeaveEvent.days_taken_before",
@@ -257,6 +250,9 @@ class WorkInjuryEvent:
         inail_ferie_pay: Daily pay of the ferie in it (a notice if withheld).
         unjustified_absence_hours_before: Hours of unjustified absence in the
             calendar month before, for a CCNL that cuts its pay for them.
+        disease_days_before: For an occupational disease (its first
+            day is ``injury_on``), the days of the earlier ones in the same
+            twelve months, 0 for none; ``None`` for an injury.
 
     Raises:
         InvalidInputError: When a field is not of its type or the inability
@@ -268,6 +264,7 @@ class WorkInjuryEvent:
     inail_extra_months_pay: Decimal | None = None
     inail_ferie_pay: Decimal | None = None
     unjustified_absence_hours_before: Decimal | None = None
+    disease_days_before: int | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         for name in (
@@ -277,6 +274,8 @@ class WorkInjuryEvent:
         ):
             path, value = f"WorkInjuryEvent.{name}", getattr(self, name)
             require_decimal(value, path, feature=_INJURY, minimum=_ZERO, optional=True)
+        path, value = "WorkInjuryEvent.disease_days_before", self.disease_days_before
+        require_int(value, path, feature=_INJURY, minimum=0, optional=True)
         for name in ("injury_on", "ended_on"):
             path = f"WorkInjuryEvent.{name}"
             require_date(getattr(self, name), path, feature=_INJURY)

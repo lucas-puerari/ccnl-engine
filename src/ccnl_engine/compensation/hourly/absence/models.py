@@ -39,6 +39,9 @@ class AbsenceBand(BaseModel):
             withheld from the pay; set for a ``cassa_edile`` percentage.
         max_episode_days: Longest illness the band applies to, its
             relapses counted; ``None`` for any.
+        in_probation: Whether the CCNL owes the band to the "operaio", on
+            trial too, where the pay of the illness is of who is past the
+            probation (Edilizia art. 26, the 4.95% of the waiting days).
 
     Raises:
         ValueError: When a rate is outside [0, 1], the net rate exceeds
@@ -52,6 +55,7 @@ class AbsenceBand(BaseModel):
     rate: Decimal = Field(ge=0, le=1)
     net_rate: Decimal | None = Field(default=None, ge=0, le=1)
     max_episode_days: int | None = Field(default=None, ge=1)
+    in_probation: bool = False
 
     @model_validator(mode="after")
     def _check(self) -> Self:

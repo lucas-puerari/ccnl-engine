@@ -180,6 +180,8 @@ class CCNLMeta(BaseModel):
             ``tax_sector``, the core activity of the CCNL, with a notice that
             does not block the run (Igiene ambientale: the collection of
             waste, industria); ``False`` leaves a ``missing_fact`` blocker.
+        cigo_activity_default: Activity of an employer that states none, with a
+            notice (Edilizia artigianato: construction); ``None`` for no default.
         insured_groups: The levels whose workers INPS charges other rates
             than those of the sector (the porters and the office staff of
             the owners of buildings); ``None`` when none does.
@@ -228,6 +230,7 @@ class CCNLMeta(BaseModel):
     )
     cigo_activities: frozenset[EmployerActivity] = frozenset()
     cigo_provenance: RuleProvenance | None = None
+    cigo_activity_default: EmployerActivity | None = None
     other_subsectors: tuple[OtherSubsector, ...] = ()
     main_subsector: MainSubsector | None = None
 

@@ -52,6 +52,14 @@ PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
         "integration where the CCNL says so (Edilizia ANCE operai art. 27), are "
         "a fact the event records"
     ),
+    "WorkInjuryEvent.disease_days_before": requires_fact(
+        "workplace_injury",
+        "event.disease_days_before",
+        FactEnforcement.REPORTED,
+        "an injury, paid to the recovery; past the days a CCNL keeps the job of an "
+        "occupational disease (Edilizia Artigianato art. 28) the run has an "
+        "occupational_disease_unstated notice",
+    ),
     "WorkInjuryEvent.inail_ferie_pay": requires_fact(
         "workplace_injury",
         "event.inail_ferie_pay",

@@ -94,6 +94,8 @@ class AbsenceTerms:
         worked: Whether the run pays any hour worked: a pay period with
             none is one the conventional net of the Cassa Edile does not
             apply to (Allegato on the withholdings, point 4).
+        on_trial: Sick days in a probation the CCNL pays after: only a band
+            owed ``in_probation`` holds them.
     """
 
     percentages: tuple[tuple[HourlyPercentage, AbsencePercentage], ...]
@@ -106,6 +108,7 @@ class AbsenceTerms:
     rule_version: str
     day: date
     worked: bool = True
+    on_trial: frozenset[date] = frozenset()
 
     def daily_hours(self, clause: AbsencePercentage) -> Decimal:
         """Return the hours of a normal working day under ``clause``.
@@ -205,7 +208,9 @@ def _counts(
     counts = [_ZERO] * len(bands)
     for day, index in days:
         found = _band(bands, index, length)
-        if found is not None and terms.working(clause, day):
+        if found is None or not terms.working(clause, day):
+            continue
+        if bands[found].in_probation or day not in terms.on_trial:
             counts[found] += kept.get(day, _ONE)
     return counts
 

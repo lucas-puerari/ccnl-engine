@@ -53,19 +53,19 @@ def _percentage_track_chain(
 
     Every bundled percentage track declares whether the percentage reduces
     each allowance of its levels (``apprenticeship_pct_relevant``); an
-    allowance in the track's ``whole_elements`` is paid whole.
+    allowance in the track's ``whole_elements`` is paid whole.  The period of
+    100% follows the training: it pays the destination level, whatever the
+    reference level of the percentages.
 
     Returns:
         A tuple of (chain, apprenticeship_pct, None).
     """
-    reference = (
-        ccnl.level_by_code(track.reference_level)
-        if track.reference_level is not None
-        else level
-    )
+    percentage = track.periods[period_index].percentage
+    trained = percentage == 1
+    code = level.code if trained else (track.reference_level or level.code)
     chain = _level_chain(
         ccnl,
-        reference,
+        ccnl.level_by_code(code),
         count,
         roles,
         as_of,
@@ -84,7 +84,7 @@ def _percentage_track_chain(
                 for a, v in chain.allowances
             ),
         )
-    return chain, track.periods[period_index].percentage, None
+    return chain, percentage, None
 
 
 def _without(level: Level, codes: tuple[str, ...]) -> Level:

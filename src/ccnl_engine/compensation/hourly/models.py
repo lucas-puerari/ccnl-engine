@@ -84,12 +84,10 @@ class HourlyPercentage(BaseModel):
             fixed-term worker needs to be paid it
             (``FixedTerm.qualifying_years``; operai agricoli art. 54-bis);
             ``None`` pays it to every worker of the rule.
-        role: Role code (``Employment.roles``) a worker must hold to be
-            paid it (Edilizia Art. 21 B: the operaio "addetto ai lavori di
-            armamento ferroviario"); ``None`` pays every worker of the rule.
-        worked_hours_only: Whether it is paid on the hours actually worked,
-            the overtime hours included and the paid holidays left out
-            (Art. 21 B: "per ogni ora di effettivo lavoro").
+        role: Role code (``Employment.roles``) a worker must hold to be paid it
+            (Edilizia Art. 21 B: armamento ferroviario); ``None`` for all.
+        worked_hours_only: Whether it is paid on the hours worked, the overtime
+            in and the holidays out (Art. 21 B: "di effettivo lavoro").
         absence: Its rates on the normal hours of the sick and injury
             days (:mod:`~ccnl_engine.compensation.hourly.absence.models`);
             ``None`` when it is paid on the hours worked alone.
@@ -171,11 +169,11 @@ class HourlyPay(BaseModel):
             take precedence over category-based monthly pay divided by hours.
         subsector_rise: Rise of ``rates`` in some sub-sectors, if any.
         percentages: Percentages of the hourly elements on the same hours.
-        holiday_hours: Hours paid per caller-stated eligible holiday, separately
-            from hours actually worked.  ``None`` when no rule is encoded.
-        holiday_hours_by_level: Hours of a holiday for the levels that differ
-            (Edilizia ANCE art. 17: "Per gli addetti ai lavori discontinui o di
-            semplice attesa o custodia [...] è pari a 9,6 ore").
+        holiday_hours: Hours paid per holiday the caller states, apart from
+            those worked.  ``None`` when no rule is encoded.
+        holiday_hours_by_level: Those of a level (Edilizia ANCE art. 17: 9.6).
+        holiday_hours_by_week: Those of a full-time week that differs (Edilizia
+            artigianato art. 20: ten hours on the 48 of the discontinui).
         weekly_hours_by_level: Normal week of the levels that differ, where the
             worker states none (the same art. 6: 48 hours; 9.6 a day of five).
         holiday_provenance: Source of the holiday treatment and those weeks.
@@ -215,6 +213,7 @@ class HourlyPay(BaseModel):
     percentages: tuple[HourlyPercentage, ...] = ()
     holiday_hours: Decimal | None = Field(default=None, gt=0)
     holiday_hours_by_level: dict[str, Decimal] = Field(default_factory=dict)
+    holiday_hours_by_week: dict[Decimal, Decimal] = Field(default_factory=dict)
     weekly_hours_by_level: dict[str, Decimal] = Field(default_factory=dict)
     holiday_provenance: RuleProvenance | None = None
     minimum_service_hours: Decimal | None = Field(default=None, gt=0)
@@ -231,10 +230,10 @@ class HourlyPay(BaseModel):
         if (self.holiday_hours is None) != (self.holiday_provenance is None):
             msg = "holiday hours require their own provenance"
             raise ValueError(msg)
-        if self.holiday_hours_by_level and (
-            self.holiday_hours is None or min(self.holiday_hours_by_level.values()) <= 0
-        ):
-            msg = "holiday hours by level need positive hours and holiday_hours"
+        by_level, by_week = self.holiday_hours_by_level, self.holiday_hours_by_week
+        own = (*by_level.values(), *by_week.values())
+        if own and (self.holiday_hours is None or min(own) <= 0):
+            msg = "holiday hours apart need positive hours and holiday_hours"
             raise ValueError(msg)
         if (self.minimum_service_hours is None) != (
             self.minimum_service_provenance is None
@@ -288,12 +287,14 @@ class HourlyPay(BaseModel):
                 msg = f"hourly_pay {name} names unknown allowances {unknown}"
                 raise ValueError(msg)
 
-    def holiday_hours_of(self, level_code: str | None) -> Decimal | None:
-        """Return the hours of a holiday for ``level_code``.
+    def holiday_hours_of(
+        self, level: str | None, week: Decimal | None = None
+    ) -> Decimal | None:
+        """Return the hours of a holiday for a level and a full-time week.
 
         Returns:
-            The level's own hours, else ``holiday_hours``.
+            The level's own hours, else those of the week, else ``holiday_hours``.
         """
-        if level_code is not None and level_code in self.holiday_hours_by_level:
-            return self.holiday_hours_by_level[level_code]
-        return self.holiday_hours
+        if level is not None and level in self.holiday_hours_by_level:
+            return self.holiday_hours_by_level[level]
+        return self.holiday_hours_by_week.get(week or _ZERO, self.holiday_hours)

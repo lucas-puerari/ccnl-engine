@@ -41,24 +41,48 @@ def test_the_holiday_hours_of_a_level() -> None:
     assert spec.holiday_hours_of(None) == Decimal(8)
 
 
+def test_the_holiday_hours_of_a_week() -> None:
+    """Building crafts: 10 on a week of 48 hours, 8 on another or none stated."""
+    spec = load_ccnl("edilizia-artigianato-cna").parameters.hourly_pay
+    assert spec is not None
+
+    weeks = (Decimal(48), Decimal(40), None)
+    assert [spec.holiday_hours_of("3", week) for week in weeks] == [10, 8, 8]
+
+
+def test_the_hours_of_a_level_come_before_those_of_a_week() -> None:
+    """The guard of ANCE keeps 9.6 whatever the week says."""
+    spec = _ANCE.parameters.hourly_pay
+    assert spec is not None
+    both = spec.model_copy(update={"holiday_hours_by_week": {Decimal(48): Decimal(10)}})
+
+    assert both.holiday_hours_of("D2", Decimal(48)) == Decimal("9.6")
+
+
 @pytest.mark.parametrize(
-    ("hours", "by_level"),
-    [(None, {"D1": Decimal("9.6")}), (Decimal(8), {"D1": Decimal(0)})],
+    ("hours", "field", "own"),
+    [
+        (None, "holiday_hours_by_level", {"D1": Decimal("9.6")}),
+        (Decimal(8), "holiday_hours_by_level", {"D1": Decimal(0)}),
+        (None, "holiday_hours_by_week", {Decimal(48): Decimal(10)}),
+        (Decimal(8), "holiday_hours_by_week", {Decimal(48): Decimal(0)}),
+    ],
 )
-def test_hours_by_level_need_hours_and_must_be_positive(
-    hours: Decimal | None, by_level: dict[str, Decimal]
+def test_hours_apart_need_hours_and_must_be_positive(
+    hours: Decimal | None, field: str, own: dict[object, Decimal]
 ) -> None:
-    """Hours by level without the hours of the others, or of zero, fail."""
+    """Hours of a level or week without those of the others, or of zero, fail."""
     spec = _ANCE.parameters.hourly_pay
     assert spec is not None
     data = spec.model_dump() | {
         "holiday_hours": hours,
-        "holiday_hours_by_level": by_level,
+        "holiday_hours_by_level": {},
+        field: own,
     }
     if hours is None:
         data["holiday_provenance"] = None
 
-    with pytest.raises(ValueError, match="holiday hours"):
+    with pytest.raises(ValueError, match="holiday hours apart need positive hours"):
         HourlyPay.model_validate(data)
 
 
