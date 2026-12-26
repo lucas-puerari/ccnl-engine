@@ -119,6 +119,8 @@ class NoticeRules(BaseModel):
             (Commercio art. 256, Turismo art. 189 c. 2); ``False`` when the
             text frees it (FISM art. 88: "senza obbligo di corresponsione");
             ``None`` when the text was not read or does not say.
+        early_end_categories: The categories that clause is of (Area meccanica
+            artigianato art. 67, the impiegati); empty for all of them.
         intermittent: The notice of a dismissed intermittent worker.
         service_from_hire: Whether the bands count the service of this
             employment alone (:func:`.own_service`).
@@ -159,6 +161,7 @@ class NoticeRules(BaseModel):
     worker_debt_without_ratei: bool = False
     conventional_seniority_max_months: int | None = Field(default=None, ge=1)
     early_end_indemnity: bool | None = None
+    early_end_categories: tuple[WorkerCategory, ...] = ()
     intermittent: IntermittentNotice | None = None
     service_from_hire: bool = False
     hourly_elements: bool = False

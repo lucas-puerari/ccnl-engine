@@ -72,7 +72,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "SCOPE: the crafts firms of metalworking and installation, goldsmiths, silversmiths and the like, dental laboratories and restoration of cultural heritage, whose associations are Confartigianato, CNA, Casartigiani and CLAAI. EmployerProfile.subsector is one of metalmeccanica, orafi, odontotecnica and restauro, each with its tables, increments, supplements, notice and allowances. Unstated, the run takes metalmeccanica and says so."
+        "text": "SCOPE: the crafts firms of metalworking and installation, goldsmiths, silversmiths and the like, dental laboratories and restoration of cultural heritage, whose associations are Confartigianato, CNA, Casartigiani and CLAAI. EmployerProfile.subsector is one of metalmeccanica, orafi, odontotecnica and restauro, each with its tables, increments, supplements, notice and allowances. Unstated, the run takes metalmeccanica and says so, but for the notice, which it asks the sector for."
       },
       {
         "kind": "info",
@@ -80,7 +80,7 @@
       },
       {
         "kind": "info",
-        "text": "CONGLOBATED MINIMUMS: the tabellare holds the old base pay, the contingenza and the EDR, one amount since 16 June 2011 (EBNA print of 2026, PDF p. 154). The allowance of EUR 70.00 of the quadri and that of EUR 50.00 of who has funzioni direttive (role 'funzioni_direttive'), art. 22, p. 120, are apart. The text gives a month's amount, 'esclusivamente per la definizione dei nuovi minimi tabellari', and does not name the thirteenth nor the TFR: it is paid as an ordinary element of the pay, and is not reduced by the percentage of an apprentice."
+        "text": "CONGLOBATED MINIMUMS: the tabellare holds the old base pay, the contingenza and the EDR, one amount since 16 June 2011 (EBNA print of 2026, PDF p. 154). The allowance of EUR 70.00 of the quadri and that of EUR 50.00 of who has funzioni direttive at level 1 (role 'funzioni_direttive', p. 149), art. 22, p. 120, are apart. The text gives a month's amount, 'esclusivamente per la definizione dei nuovi minimi tabellari', and does not name the thirteenth nor the TFR: it is paid as an ordinary element of the pay, and is not reduced by the percentage of an apprentice."
       },
       {
         "kind": "info",
@@ -108,7 +108,7 @@
       },
       {
         "kind": "info",
-        "text": "INPS: reuses 2026-artigianato.json (ARTIGIANATO sector), one table for the operai and one for the impiegati and quadri. The firm has no CIGO nor CIGS: the wage integration of the crafts is the FSBA (Regolamento of 2024, art. 3), 0.45% of the employer and 0.15% of the worker up to 15 employees, 0.75% and 0.25% above, outside the INPS rate. A firm INPS puts in the industria or in the terziario states it (EmployerProfile.inps_sector) and pays no FSBA. The accord of 7 February 2018 (point 2, p. 360) kept the 0.60%, paid to the territorial body, on those of up to five employees: the run does not charge it, 10.33 a month at level 4 with three scatti: since 2022 such a firm owes the FIS (INPS circ. 76/2022), and the texts do not say whether the 0.60% goes on beside it."
+        "text": "INPS: reuses 2026-artigianato.json (ARTIGIANATO sector), one table for the operai and one for the impiegati and quadri. The firm has no CIGO nor CIGS: the wage integration of the crafts is the FSBA (Regolamento of 2024, art. 3), 0.45% of the employer and 0.15% of the worker up to 15 employees, 0.75% and 0.25% above, outside the INPS rate. A firm INPS puts in the industria or in the terziario states it (EmployerProfile.inps_sector) and pays no FSBA. The accord of 7 February 2018 (point 2, p. 360) kept the 0.60%, paid to the territorial body, on those of up to five employees: the run does not charge it, 10.33 a month at level 4 with three scatti: since 2022 the FIS of INPS covers the firms of that size that have no CIGO (circ. 76/2022), and the texts do not say whether the 0.60% goes on beside it."
       },
       {
         "kind": "info",
@@ -149,7 +149,7 @@
       {
         "kind": "info",
         "capability": "termination_notice",
-        "text": "TERMINATION NOTICE: the ladder follows the sector (EmployerProfile.subsector) and, in metalmeccanica, orafi and odontotecnica, the category: arts. 62 and 67 (pp. 192 and 202), 75 and 80 (pp. 212 and 222), 91 and 99 (pp. 232 and 242); Restauro has one table for all (art. 81, p. 223). Without the sector the run asks for it. The clauses of the impiegati count the period of the notice in the service for the TFR 'anche se sostituito dalla corrispondente indennità' (arts. 67, 80 and 99, pp. 202, 222 and 243): read as the indemnity in the base of the TFR, for them alone. At the end of an apprenticeship the notice starts from the day after the training (art. 27 point 19, p. 145, and art. 42 c. 4 D.Lgs. 81/2015). In metalmeccanica and orafi the notices given to operai before 1 March 2025 had other terms, not held."
+        "text": "TERMINATION NOTICE: the ladder follows the sector (EmployerProfile.subsector) and, in metalmeccanica, orafi and odontotecnica, the category: arts. 62 and 67 (pp. 192 and 202), 75 and 80 (pp. 212 and 222), 91 and 99 (pp. 232 and 242); Restauro has one table for all (art. 81, p. 223). Without the sector the run asks for it. The clauses of the impiegati count the period of the notice in the service for the TFR 'anche se sostituito dalla corrispondente indennità' (arts. 67, 80 and 99, pp. 202, 222 and 243): read as the indemnity in the base of the TFR, for them alone. They also let who receives the notice end it at once and owe nothing; arts. 62, 75 and 91 of the operai do not, and the run says it has no rule for a firm that ends the notice of an operaio who resigned. At the end of an apprenticeship the notice starts from the day after the training (art. 27 point 19, p. 145, and art. 42 c. 4 D.Lgs. 81/2015). In metalmeccanica and orafi the notices given to operai before 1 March 2025 had other terms, not held."
       },
       {
         "kind": "info",
@@ -157,11 +157,11 @@
       },
       {
         "kind": "info",
-        "text": "READINGS IN FAVOUR OF THE WORKER, level 4 with three scatti in March 2026 unless another month is named. (1) Restauro has no rates in art. 22: those of the Orafi (8.73 more for eight ordinary hours at night than the 15%). (2) The 8% of the Orafi for the Sunday with a rest elsewhere also to the operai (6.39 for eight hours). (3) The hours worked on a rest day are paid on top of the month also to the operai (79.64 for eight hours). (4) Odontotecnica: 'superiore a 7 (sette) giorni 9 (nove) giorni' (p. 230) as seven: the first days of an illness of eight or nine days (228.00). (5) The patron saint on a Sunday is paid a sixth of the week to the operai too (p. 109: the sentence on the Sundays names no point), 67.13 in November 2026. (6) Odontotecnica: the custody of precious metals, 'pari a quello previsto dall'art.145' (p. 232), an article the CCNL does not have, as the 6% of the cash handling. (7) Restauro is not named by the clause of the 16 hours of permits (p. 114): they are given to it too, 168.65 a year on its minimum. (8) The 10% of the flexible hours is paid in both the regimes of art. 19 (p. 114), 119.45 for the 120 hours a year of metalmeccanica. (9) An operaio of Restauro has the notice of art. 81 and not the 25 days of art. 75: longer, for who resigns too."
+        "text": "READINGS IN FAVOUR OF THE WORKER, level 4 with three scatti in March 2026 unless another month is named. (1) Restauro has no rates in art. 22: those of the Orafi (8.73 more for eight ordinary hours at night than the 15%). (2) The 8% of the Orafi for the Sunday with a rest elsewhere also to the operai (6.39 for eight hours). (3) The hours worked on a rest day are paid on top of the month also to the operai (79.64 for eight hours). (4) Odontotecnica: 'superiore a 7 (sette) giorni 9 (nove) giorni' (p. 230) as seven: the first days of an illness of eight or nine days (228.00). (5) The patron saint on a Sunday is paid a sixth of the week to the operai too (p. 109: the sentence on the Sundays names no point), 67.13 in November 2026. (6) Odontotecnica: the custody of precious metals, 'pari a quello previsto dall'art.145' (p. 232), an article the CCNL does not have, as the 6% of the cash handling. (7) Restauro is not named by the clause of the 16 hours of permits (p. 114): they are given to it too, 168.65 a year on its minimum. (8) The 10% of the flexible hours is paid in both the regimes of art. 19 (p. 114), 119.45 for the 120 hours a year of metalmeccanica. (9) An operaio of Restauro has the notice of art. 81 and not the 25 days of art. 75: longer but for the sixth level past ten years, and for who resigns too."
       },
       {
         "kind": "info",
-        "text": "OTHER READINGS. The Quadro Super of Restauro has the 50.00 of p. 152 alone and its Quadro the 70.00 of p. 120: 20.00 or 70.00 a month more on other readings. The ordinary Sunday of an operaio of metalmeccanica with his rest on another day has no supplement (art. 22, p. 118). A third of the trasferta for the days in hospital is stated as a day with one meal (p. 158), for fifteen days at most, which the run does not count. The bank of hours left at the end of the year is paid in December, inside the twelve months of art. 21 (p. 117); a banked hour of a Saturday past the third is credited 1.3125 hours as the first three and not 1.575, 2.61 less each with three scatti, to be stated apart. The union dues are withheld on twelve payslips, not on the 13th: art. 8 (p. 35) does not say how many. A suspension the firm wants leaves the month of the impiegati of Orafi and Restauro whole, 'salvo diverso accordo tra le parti in sede sindacale' (art. 83, p. 224): the caller states no absence, or the one agreed. Odontotecnica, a holiday worked by an impiegato: p. 110 gives 'una quota giornaliera [...] pari a 1/26' whatever the hours, p. 112 and art. 95 (p. 237) 'Mensilità x ore lavorate / 173' for the 'festività lavorate'. The hours are paid, with the 45% of art. 22: at level 4 with three scatti eight hours are 110.20 in place of 63.21, but one hour is 13.78 in place of 63.21; below about 4.6 hours the 26th is more and the caller has to state the difference."
+        "text": "OTHER READINGS. The quadri and who has funzioni direttive have no pay for the overtime (art. 22, p. 120). The Quadro Super of Restauro has the 50.00 of p. 152 alone and its Quadro the 70.00 of p. 120: 20.00 or 70.00 a month more on other readings. The ordinary Sunday of an operaio of metalmeccanica with his rest on another day has no supplement (art. 22, p. 118). A third of the trasferta for the days in hospital is stated as a day with one meal (p. 158), for fifteen days at most, which the run does not count. The bank of hours left at the end of the year is paid in December, inside the twelve months of art. 21 (p. 117); a banked hour of a Saturday past the third is credited 1.3125 hours as the first three and not 1.575, 2.61 less each with three scatti, to be stated apart. The union dues are withheld on twelve payslips, not on the 13th: art. 8 (p. 35) does not say how many. A suspension the firm wants leaves the month of the impiegati of Orafi and Restauro whole, 'salvo diverso accordo tra le parti in sede sindacale' (art. 83, p. 224): the caller states no absence, or the one agreed. Odontotecnica, a holiday worked by an impiegato: p. 110 gives 'una quota giornaliera [...] pari a 1/26' whatever the hours, p. 112 and art. 95 (p. 237) 'Mensilità x ore lavorate / 173' for the 'festività lavorate'. The hours are paid, with the 45% of art. 22: at level 4 with three scatti eight hours are 110.20 in place of 63.21, but one hour is 13.78 in place of 63.21; below about 4.6 hours the 26th is more and the caller has to state the difference."
       },
       {
         "kind": "info",
@@ -8474,7 +8474,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "c0751e81f9f147bbe19e10949aa197d2079d53b8d32c95398b39ff61e8d526db",
+    "source_hash": "1b717fa747af6f5214b108e79b6b3ee65c39b68a9ed55d12d2e581079772a7ed",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8812,7 +8812,10 @@
             "night",
             "holiday",
             "night_holiday",
-            "saturday"
+            "saturday",
+            "rest_day",
+            "sunday",
+            "night_sunday"
           ],
           "provenance": {
             "status": "derived",
@@ -11151,6 +11154,10 @@
       ],
       "starts": "first_or_sixteenth",
       "early_end_indemnity": false,
+      "early_end_categories": [
+        "impiegato",
+        "quadro"
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -11165,7 +11172,7 @@
           "section": "Art. 62 (operai) e art. 67 (impiegati) - Preavviso di licenziamento e dimissioni",
           "quote": "potranno aver luogo in qualunque giorno della settimana con un preavviso di: 5° e 6° livello con anzianità fino a 5 anni: 20 giorni di calendario; 3° e 4° livello con anzianità fino a 5 anni: 25 giorni di calendario [...] Per i lavoratori inquadrati nel livello 2 bis (seconda categoria bis) trovano applicazione i medesimi periodi di preavviso previsti per i lavoratori inquadrati nella terza e quarta categoria. [...] I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] É in facoltà della parte che riceve la disdetta ai sensi del 1º comma di troncare il rapporto, sia all'inizio o sia nel corso del preavviso senza che da ciò derivi alcun obbligo di indennizzo per il periodo di preavviso non compiuto."
         },
-        "transformation": "Either party, up to 5 years, over 5 and up to 10, over 10. Operai (art. 62, p. 192; art. 75, p. 212, the same for the goldsmiths) in calendar days from any day: levels 6 and 5 20, 25, 30; 4, 3 and 2 bis 25, 30, 35, for the notices given from 1 March 2025 (nota a verbale; acts_from). Impiegati (art. 67, p. 202; art. 80, p. 222, the same for the goldsmiths) in months from the next 1st or 16th: categories 1 and 2 1 1/2, 2, 2 1/2; 3 to 6 1, 1 1/2, 2, a half month 15 days. The quadri of 1Q take the terms of the impiegati of level 1 (p. 120: 'al quadro trovano applicazione quelli previsti per gli impiegati di 1 livello'). No term is set for an operaio of level 2 nor for an impiegato of 2 bis: no band, the run says so. Art. 67 closes: 'Il periodo di preavviso anche se sostituito dalla corrispondente indennità, è computato nell'anzianità agli effetti del trattamento di fine rapporto', read as the indemnity in the TFR base (tfr_base of the bands of the impiegati and quadri), as for Federterme and Assaeroporti: the sentence names the service and not the pay, and the worker-favourable reading is taken, since under art. 2120 c.c. a period adds to the TFR through its pay alone. Art. 62 of the operai has no such sentence: their bands say nothing and the indemnity stays out. At the end of an apprenticeship the withdrawal is the one of art. 2118 c.c. (art. 27 point 19, p. 145), so with the notice of the level, which the law starts on the day after the training (D.Lgs. 81/2015 art. 42 c. 4). Art. 67 (p. 202) and art. 80 (p. 222) let the party that receives the notice of an impiegato end at once and owe nothing: no indemnity when the firm ends the notice of a resignation early (early_end_indemnity). Arts. 62 and 75 of the operai do not say it: there the indemnity is of 'la parte che risolve il rapporto', so of the worker who resigned and not of the firm that waives the days, 1,865.65 euro at level 4 with six years; to the same effect Cass. ord. 27934/2021, known here from summaries and not read.",
+        "transformation": "Either party, up to 5 years, over 5 and up to 10, over 10. Operai (art. 62, p. 192; art. 75, p. 212, the same for the goldsmiths) in calendar days from any day: levels 6 and 5 20, 25, 30; 4, 3 and 2 bis 25, 30, 35, for the notices given from 1 March 2025 (nota a verbale; acts_from). Impiegati (art. 67, p. 202; art. 80, p. 222, the same for the goldsmiths) in months from the next 1st or 16th: categories 1 and 2 1 1/2, 2, 2 1/2; 3 to 6 1, 1 1/2, 2, a half month 15 days. The quadri of 1Q take the terms of the impiegati of level 1 (p. 120: 'al quadro trovano applicazione quelli previsti per gli impiegati di 1 livello'). No term is set for an operaio of level 2 nor for an impiegato of 2 bis: no band, the run says so. Art. 67 closes: 'Il periodo di preavviso anche se sostituito dalla corrispondente indennità, è computato nell'anzianità agli effetti del trattamento di fine rapporto', read as the indemnity in the TFR base (tfr_base of the bands of the impiegati and quadri), as for Federterme and Assaeroporti: the sentence names the service and not the pay, and the worker-favourable reading is taken, since under art. 2120 c.c. a period adds to the TFR through its pay alone. Art. 62 of the operai has no such sentence: their bands say nothing and the indemnity stays out. At the end of an apprenticeship the withdrawal is the one of art. 2118 c.c. (art. 27 point 19, p. 145), so with the notice of the level, which the law starts on the day after the training (D.Lgs. 81/2015 art. 42 c. 4). Art. 67 (p. 202) and art. 80 (p. 222) let the party that receives the notice of an impiegato end at once and owe nothing: no indemnity when the firm ends the notice of a resignation early (early_end_indemnity). Arts. 62 and 75 of the operai do not say it: for them the run says it has no rule, 1,865.65 euro at level 4 with six years. Cass. ord. 27934/2021, known here from summaries and not read, frees the firm in the silence of the text.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -12487,7 +12494,9 @@
           "2bis",
           "2",
           "1",
-          "1Q"
+          "1Q",
+          "1S",
+          "1QS"
         ],
         "hours": "3",
         "provenance": {
@@ -13065,7 +13074,10 @@
                 "night",
                 "holiday",
                 "night_holiday",
-                "saturday"
+                "saturday",
+                "rest_day",
+                "sunday",
+                "night_sunday"
               ],
               "provenance": {
                 "status": "derived",
@@ -15846,6 +15858,10 @@
           ],
           "starts": "first_or_sixteenth",
           "early_end_indemnity": false,
+          "early_end_categories": [
+            "impiegato",
+            "quadro"
+          ],
           "provenance": {
             "status": "verified",
             "location": {
@@ -15870,7 +15886,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-metal-crafts-uncovered-clauses"
             },
-            "transformation": "At the end of an apprenticeship as in the general rule. Art. 99 (pp. 242-243) lets the party that receives the notice end at once 'senza che da ciò derivi alcun obbligo di indennizzo'; art. 91 of the operai (p. 232) puts the indemnity on 'la parte che risolve il rapporto': the firm that ends the notice of a resignation early owes nothing."
+            "transformation": "At the end of an apprenticeship as in the general rule. Art. 99 (pp. 242-243) lets the party that receives the notice end at once 'senza che da ciò derivi alcun obbligo di indennizzo'; the firm that ends the notice of a resignation early owes an impiegato nothing. The clause that lets who receives the notice end it at once is of the impiegati alone (arts. 67, 80 and 99): art. 62, 75 and 91 of the operai do not say it, and the run says it has no rule for them."
           },
           "apprentice_end_by_level": true
         },
@@ -16372,7 +16388,10 @@
                 "night",
                 "holiday",
                 "night_holiday",
-                "saturday"
+                "saturday",
+                "rest_day",
+                "sunday",
+                "night_sunday"
               ],
               "provenance": {
                 "status": "derived",
@@ -18751,6 +18770,39 @@
           "The 16 hours of permits of Restauro were valued on the minimum of metalmeccanica: 168.65 a year and not 153.25.",
           "The twelfths of the thirteenth of an impiegato who leaves in the probation were called a reading of the clause: its words leave that impiegato out, and paying them is a choice, now said so.",
           "Three amounts of the readings in favour of the worker were on the bare minimum while the note says with three scatti: 8.73, 6.39 and 228.00, not 8.43, 6.14 and 219.75."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-metal-crafts-after-the-groups",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What the reading of the groups of rules by another model contradicted: the early end of the notice, the overtime of the quadri, the cap of the fines, six notes. Written at 23:10.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice",
+          "work_rules.subsector_rules.odontotecnica.notice",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.subsector_rules",
+          "work_rules.fine_caps",
+          "coverage.notes.0.text",
+          "coverage.notes.2.text",
+          "coverage.notes.9.text",
+          "coverage.notes.19.text",
+          "coverage.notes.21.text",
+          "coverage.notes.22.text"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          }
+        ],
+        "findings": [
+          "Who receives the notice may end it owing nothing in arts. 67, 80 and 99 of the impiegati and in art. 81 of Restauro: it was given to the operai too, whose articles do not say it.",
+          "The quadri had no band for the overtime of a Sunday or of a rest day, which art. 22 leaves unpaid as the rest.",
+          "The three hours of the cap of the fines (art. 34) left out the levels 1S and 1QS."
         ]
       }
     ],

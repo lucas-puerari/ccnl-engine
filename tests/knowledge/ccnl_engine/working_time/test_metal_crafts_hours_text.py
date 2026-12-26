@@ -31,6 +31,7 @@ from ccnl_engine.events import (
     StandbyEvent,
     StandbyKind,
 )
+from ccnl_engine.inputs import WorkerCategory
 from tests.knowledge.ccnl_engine.employment.metal_builders import (
     HALF_TIME,
     crafts_run,
@@ -173,3 +174,12 @@ def test_the_overtime_of_uneven_weeks() -> None:
 
     assert crafts_run().period_gross == Decimal("1722.14")
     assert posted(crafts_run(past))["evt0"] == Decimal("24.89")
+
+
+@pytest.mark.parametrize("kind", [_K.WEEKDAY, _K.SUNDAY, _K.REST_DAY, _K.NIGHT_SUNDAY])
+def test_the_quadri_have_no_overtime_pay(kind: OvertimeKind) -> None:
+    """Art. 22 (p. 120): "sono esclusi i lavoratori con funzioni direttive"."""
+    worker: dict[str, Any] = {"level": "1Q", "category": WorkerCategory.QUADRO}
+    hours = OvertimeEvent(_DAY, Decimal(4), kind=kind)
+
+    assert crafts_run(hours, **worker).period_gross == crafts_run(**worker).period_gross

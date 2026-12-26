@@ -102,7 +102,10 @@ def test_the_notice_after_the_place_is_no_longer_kept(
 def test_the_firm_that_ends_the_notice_of_a_resignation(
     sector: str, category: WorkerCategory
 ) -> None:
-    """Pp. 202, 222, 223, 242: who receives the notice may end it and owes nothing."""
+    """Pp. 202, 222, 223, 242: who receives the notice may end it and owes nothing.
+
+    Arts. 62, 75 and 91 of the operai do not say it: the run says it has no rule.
+    """
     leaver = Leaver(METAL_CRAFTS, "4", _HIRED, category, subsector=sector)
     result = terminate(
         leaver, date(2026, 3, 31), TerminationCause.RESIGNATION, early_end=True
@@ -111,7 +114,8 @@ def test_the_firm_that_ends_the_notice_of_a_resignation(
     codes = {i.code for i in result.issues}
 
     assert not [k for k in kinds if "notice" in k]
-    assert "notice_early_end_rule_missing" not in codes
+    silent = category is _OPERAIO and sector != "restauro"
+    assert ("notice_early_end_rule_missing" in codes) is silent
 
 
 def test_no_notice_in_the_probation() -> None:
