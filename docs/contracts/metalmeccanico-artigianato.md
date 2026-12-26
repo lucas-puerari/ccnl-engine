@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 102 verified / 20 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 177 verified / 41 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -98,6 +98,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-25 | claude-opus-5-6 (ai) | The pay a firm outside the EBNA owes in place of the contribution: art. 11 (EBNA print of 2026, PDF pp. 37 and 42), the one for SAN.ARTI., art. 12 (pp. 42-43), and the base of the overtime, arts. 22 and 28 (pp. 118-119 and 147). | corrected | The 30.00 a month of the EBNA was paid as a sum apart: the overtime, the indemnities and the leave left did not hold it. It is now pay of the month. The 13th stays 30.00 and the TFR leaves it out.<br>Art. 12, the 25.00 for SAN.ARTI., was a sum apart too. It is now pay of the month, out of the TFR: the clause calls it E.a.r. 'così come previsto dal presente c.c.n.l.', the element art. 11 defines. A declared reading.<br>Arts. 22 and 28: the maggiorazioni are on the retribuzione di fatto, which holds the superminimi. The file did not say so and refused the overtime of a worker with an element of his own. |
 | 2026-12-25 | gpt-6-sol (ai) | The same clauses, on the text of the pages with open questions, without this file nor its answers. | flagged | Confirmed as the better grounded reading, arts. 11, 22 and 28: the 30.00 are in the pay of the overtime, 126.60 for ten hours, in the ferie and in the 13th once, and out of the TFR.<br>OPEN, art. 11 (p. 42): the amount of 2022 comes 'con le modalità previste dagli accordi interconfederali in essere' and does not repeat the words written for the 25.00 (p. 37). The reader keeps them, as the new text changes the sum and the date.<br>OPEN, art. 28 (p. 147): the list of the retribuzione di fatto does not name the element; on that list alone ten hours are 124.43.<br>OPEN, art. 12 (pp. 42-43): the 25.00 for SAN.ARTI. have not those words. The reader finds better grounded that they stay out of the retribuzione di fatto of the overtime, 124.43 for ten hours; the file takes the reading more favourable to the worker, 126.24, and says so. As one of the 'altri elementi retributivi' of art. 28 they would be in the retribuzione globale di fatto of the ferie.<br>Confirmed, arts. 22 and 28: a superminimo of 100 is in the hour and in the 25%, 26.33 for two hours. |
 | 2026-12-26 | claude-opus-5-6 (ai) | The general clauses of the CCNL and those of the sector Metalmeccanica ed installazione di impianti, EBNA print of 2026: arts. 11, 12, 18 to 24, 27 to 34, 42 to 55 bis, 57, 58, 63 to 65, 68 and allegato 1 p. 255 (PDF pp. 36-43, 107-125, 136-147, 155-181, 185-203, 255); the scan of the signed renewal of 2024 for art. 55 bis (p. 17). | corrected | The file did not enrol in SAN.ARTI. the fixed terms of at least twelve months, had no Fon.Te., no permits (32 and 16 hours), no premium of 10% for the part-timers and the flexible schedule, no on-call pay, no top-up in maternity, no cap of the fines, and kept the overtime in the TFR.<br>The impiegati have five more days of ferie past 18 years of service.<br>No clause prices a day of absence: it was read as 1/26 of the month, and is now the hours not worked over 173. |
+| 2026-12-26 | claude-opus-5-6 (ai) | The sectors Orafi, argentieri ed affini, Restauro di beni culturali and Odontotecnica: arts. 16, 17 (mobility and first levels), 18 bis, 22, 27 points 7 to 9 bis, 29 (tables), 30 bis, 70 to 71, 75, 77 to 78, 80 to 83, 85 to 86, 90 to 91, 93 to 94, 97, 99 of the EBNA print of 2026 (PDF pp. 46-48, 75, 91, 103, 109-110, 118-120, 139-142, 150-153, 162-165, 205-243); the tables on the scan of the signed renewal of 2024 (pp. 28-29); the notice of Restauro, arts. 71 and 86 on the signed consolidated text filed at the CNEL. | corrected | The file held the tables of the sector Metalmeccanica ed installazione di impianti alone: an employer of the other three sectors was paid them.<br>The top-up of an injury of the operai of Orafi, Restauro and Odontotecnica ends on the 150th day.<br>The print of EBNA has the first column of the table of the Orafi wrong: the signed scan gives the amounts.<br>Art. 22 has no overtime rates for Restauro: those of the Orafi, in the same section, are taken, a declared reading. |
 
 ## Salary table
 
@@ -105,6 +106,8 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
+| `1QS` | Level Quadro Super, Restauro: restorer with the functions of manager of the firm | € 2,820.94 | 2026-11-01 |
+| `1S` | Level 1S, Odontotecnica: coordination of the main services, offices or production sectors | € 2,184.74 | 2026-11-01 |
 | `1Q` | Level 1Q — quadri: high-responsibility managerial functions | € 2,106.03 | 2026-11-01 |
 | `1` | Level 1 — white-collar employees with managerial functions | € 2,106.03 | 2026-11-01 |
 | `2` | Level 2 — conceptual tasks or high technical specialisation | € 1,959.57 | 2026-11-01 |
@@ -133,15 +136,27 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **operai** (type: `percentage`)  
-Destination levels: `5`, `4`, `3`, `2bis`, `2`, `1`  
+Destination levels: `5`, `4`, `3`, `2bis`, `2`, `1`, `1S`  
 percentage: 1.00
 
 **impiegati** (type: `percentage`)  
-Destination levels: `5`, `4`, `3`, `2`, `1`  
+Destination levels: `5`, `4`, `3`, `2`, `1`, `1S`  
 percentage: 1.00
 
 **impiegati_centralinisti** (type: `percentage`)  
 Destination levels: `5`  
+percentage: 1.00
+
+**restauro_livello_2** (type: `percentage`)  
+Destination levels: `2`  
+percentage: 1.00
+
+**restauro_livelli_3_5** (type: `percentage`)  
+Destination levels: `5`, `4`, `3`  
+percentage: 1.00
+
+**restauro_amministrazione** (type: `percentage`)  
+Destination levels: `5`, `4`  
 percentage: 1.00
 
 ## Known simplifications

@@ -261,8 +261,8 @@
         "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[metalmeccanico-artigianato-ebna-30.00]",
         "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_ratei_of_the_end_hold_it[metalmeccanico-artigianato-ebna-7.50-0]",
         "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_tfr_of_the_artisans_leaves_it_out[metalmeccanico-artigianato-ebna]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[metalmeccanico-artigianato-ebna-False-37.50-0.19]",
-        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[metalmeccanico-artigianato-ebna-True-86.25-0.43]"
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[metalmeccanico-artigianato-ebna-False-40.50-0.20]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_tfr_text.py::test_the_indemnities_of_the_end_leave_it_out_of_the_tfr[metalmeccanico-artigianato-ebna-True-89.25-0.45]"
       ],
       "remediation": "30 a month on 13 months, pay of the month and out of the TFR (art. 11 n. 4 and the amount of 2022). Recheck art. 11 (EBNA print of 2026, PDF pp. 37 and 42) when the text changes."
     },

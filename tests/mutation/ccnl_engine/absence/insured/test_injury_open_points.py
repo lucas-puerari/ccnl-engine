@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
@@ -23,16 +24,20 @@ _ON = date(2026, 1, 9)
 
 
 def _rules() -> InjuryRules:
-    """Return the rules of Metalmeccanica artigianato, open from the 151st day.
+    """Return the rules of Metalmeccanica artigianato, left open from day 151.
 
     Returns:
-        The injury rules of the operai.
+        The injury rules of the operai, with a point the text does not settle.
     """
     work = load_ccnl("metalmeccanico-artigianato").work_rules
     assert work is not None
     assert work.insured_absence is not None
     assert work.insured_absence.injury is not None
-    return work.insured_absence.injury
+    bands = (
+        InjuryIntegrationBand(day_from=1, rate=Decimal(1)),
+        InjuryIntegrationBand(day_from=151, rate=Decimal(1), open_point="a limit"),
+    )
+    return work.insured_absence.injury.model_copy(update={"integration_bands": bands})
 
 
 def _terms(
@@ -58,7 +63,7 @@ def test_the_open_point_starts_on_its_day() -> None:
     (issue,) = injury_issues(_rules(), terms, (_ON, date(2026, 6, 9)), _ON)
     assert before == []
     assert issue.code == "injury_top_up_open"
-    assert issue.message == _rules().integration_bands[1].open_point
+    assert issue.message == "a limit"
     assert issue.status is CalculationStatus.PROVISIONAL
     assert issue.capability == "workplace_injury"
     assert issue.cause is IssueCause.RULE

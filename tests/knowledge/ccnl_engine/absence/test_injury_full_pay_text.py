@@ -20,8 +20,9 @@
 
 Injury of Wednesday 4 March 2026, recovered on the 13th: 5, 6 and 7 March are
 the waiting days, three 26ths of the pay; 8 to 13 are five 26ths and six days
-of INAIL. In the metal crafts a day is 8 hours over 173, on five days a week. The long one is of Friday 9 January. INAIL pays 60% of a sixth of
-the week, 75% from the 91st day. The daily base includes x 13 / 12
+of INAIL. In the metal crafts a day is 8 hours over 173, on five days a week.
+The long one is of Friday 9 January. INAIL pays 60% of a sixth of the week, 75%
+from the 91st day. The daily base includes x 13 / 12
 for the 13th month of these CCNLs; round only the run's indemnity.
 """
 
@@ -158,12 +159,12 @@ def test_metal_crafts_past_150_days() -> None:
     To 8 June the 8 calendar days at 75% pay INAIL 415.04; against
     6 days 459.74, less 415.04 / 0.9081 = 457.04: 2.70.
     To the 30th INAIL is 1,556.41; its gross equivalent exceeds
-    1,656.98, so the top-up is zero. The orafi and odontotecnici limit is told.
+    1,656.98, so the top-up is zero, with no limit in this sector.
     """
     within = _injury(_METAL, "4", _OPERAIO, date(2026, 6, 8))
     assert (within.top_up, within.issues) == ("2.70", ())
     past = _injury(_METAL, "4", _OPERAIO, date(2026, 6, 30))
-    assert (past.top_up, past.issues) == ("0.00", (_OPEN,))
+    assert (past.top_up, past.issues) == ("0.00", ())
 
 
 @pytest.mark.census("metalmeccanico-artigianato")
