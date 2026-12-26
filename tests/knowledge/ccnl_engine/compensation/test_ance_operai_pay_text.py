@@ -30,6 +30,9 @@ in cents as the table of Allegato A prints them (p. 110: 8,40), times 176 are
 - Art. 12 (p. 15), EVR: Napoli pays 0.32 an hour at level 3 from October 2026,
   56.32 on 176 hours, and "non avrà incidenza sui singoli istituti": the riposi stay
   on minimo, contingenza and 1.44 of indennità territoriale, 2,259.84 x 4.95%.
+  One the employer states, 55.36 a month, adds 55.36 and nothing to an hour of
+  overtime; an indennità territoriale of the same sum adds 23.45% of it, 68.34, and
+  the 15% of the railway site 8.30 more.
 """
 
 from __future__ import annotations
@@ -42,6 +45,7 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.events import OvertimeEvent, OvertimeKind
+from ccnl_engine.inputs import SecondLevelAgreement, SecondLevelElement
 from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
 from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
 
@@ -92,6 +96,45 @@ def test_the_evr_of_napoli_has_no_incidence() -> None:
     items = _items(building_payslip(_LEVEL_3, 10, hours=176, province="IT-NA"))
     assert items["allowance_evr"] == Decimal("55.36")
     assert items["riposi_annui"] == Decimal("111.86")
+
+
+def _stated(code: str) -> SecondLevelElement:
+    return SecondLevelElement(
+        code=code,
+        monthly=Decimal("55.36"),
+        agreement=SecondLevelAgreement.TERRITORIAL,
+        valid_from=date(2026, 1, 1),
+        extra_months=False,
+        tfr_relevant=False,
+    )
+
+
+@pytest.mark.parametrize(
+    ("code", "role", "added"),
+    [
+        ("evr", "", "55.36"),
+        ("evr", " armamento_ferroviario", "55.36"),
+        ("indennita_territoriale", "", "68.34"),
+        ("indennita_territoriale", " armamento_ferroviario", "76.64"),
+    ],
+)
+def test_a_stated_element_in_the_percentages(code: str, role: str, added: str) -> None:
+    """Art. 12: the EVR alone; art. 24 n. 3: the indennità is in the base."""
+    worker = _LEVEL_3 + role
+    plain = building_payslip(worker, hours=173).period_gross
+    paid = building_payslip(worker, hours=173, elements=(_stated(code),)).period_gross
+    assert paid - plain == Decimal(added)
+
+
+@pytest.mark.parametrize(
+    ("code", "pay"), [("evr", "153.86"), ("indennita_territoriale", "158.18")]
+)
+def test_a_stated_element_in_the_overtime_hour(code: str, pay: str) -> None:
+    """Art. 24 n. 3: ten hours at 135%, with 0.32 more an hour for the indennità."""
+    elements = (_stated(code),)
+    plain = building_payslip(_LEVEL_3, hours=173, elements=elements)
+    paid = building_payslip(_LEVEL_3, hours=173, elements=elements, events=(_TEN,))
+    assert paid.period_gross - plain.period_gross == Decimal(pay)
 
 
 def test_the_hours_are_paid_over_173() -> None:
