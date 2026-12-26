@@ -4,8 +4,9 @@ Each :class:`~ccnl_engine.compensation.individual.inputs.IndividualElement`
 of the employment joins the fixed allowances of every level, so the pay chain
 treats it like a CCNL allowance: part time, a partial month and the ratei
 of an extra month scale it, and its flags decide the extra months and the
-TFR base.  An apprentice is paid the agreed amount whole: the
-apprenticeship percentage reduces the CCNL elements only.
+TFR base, unless the CCNL keeps every such element out of the base.  An
+apprentice is paid the agreed amount whole: the apprenticeship percentage
+reduces the CCNL elements only.
 
 An absorbable element (superminimo assorbibile) is reduced by the
 increases of the minimo tabellare of the level from the day its amount is
@@ -16,6 +17,7 @@ cut of the minimo does not raise it.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import ROUND_DOWN, Decimal
 from typing import TYPE_CHECKING
@@ -25,6 +27,7 @@ from ccnl_engine.compensation.individual.inputs import FEATURE
 from ccnl_engine.compensation.models import Allowance
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.working_time.tfr.models import SupplementTfr
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
@@ -94,9 +97,22 @@ def with_individual_elements(
         and not any(a.absorbed_by_individual_excess for a in worker.fixed_allowances)
     ):
         return ccnl
+    if _outside_tfr(ccnl):
+        elements = tuple(replace(e, tfr_relevant=False) for e in elements)
     amounts = {e.code: monthly_on(e, worker, day) for e in elements}
     levels = tuple(_with(level, elements, dict(amounts), day) for level in ccnl.levels)
     return ccnl.model_copy(update={"levels": levels})
+
+
+def _outside_tfr(ccnl: CCNL) -> bool:
+    """Return whether the TFR base of ``ccnl`` has no individual element.
+
+    Returns:
+        ``True`` when its rule says so (``SupplementTfrRule.individual``).
+    """
+    work = ccnl.work_rules
+    rule = None if work is None else work.supplement_tfr
+    return rule is not None and rule.individual is SupplementTfr.EXCLUDED
 
 
 def _with(

@@ -90,6 +90,8 @@ class Employment(EntrustedWork, WithheldSums):
         qualifying_shifts: Whether the worker is in a rotation of 15 or more weekly
             shifts with nights (day worker: ``False``); ``weekly_shifts`` how many,
             for PAR hours from 18 or 21 (Federmeccanica art. 5).
+        legacy_pay_element: Whether the worker keeps an element the CCNL left to who was
+            in service on a past day (Chimica affini PMI art. 22).
         rota: Rota of a security guard (``5+1``, ``6+1+1``, ``5+2``), for a CCNL that
             sets the ferie by rota (FEDERDAT art. 89); ``None`` the default days.
         work_pattern: How a part time is spread: the hours of each day of the week,
@@ -173,6 +175,7 @@ class Employment(EntrustedWork, WithheldSums):
     full_time_week_days: int | None = None
     rota: Rota | None = None
     qualifying_shifts: bool | None = None
+    legacy_pay_element: bool | None = None
     weekly_shifts: int | None = None
     work_pattern: WorkPattern | None = None
     weekly_rest_day: Weekday = Weekday.SUNDAY

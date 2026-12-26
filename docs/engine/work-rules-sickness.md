@@ -141,7 +141,8 @@ Federmeccanica (pp. 156 and 160) and Confapi (pp. 133 and 138) top a sickness an
 an injury up to what the worker "avrebbe percepito se avesse lavorato", and give a
 maternity "l'intera retribuzione globale": for a worker paid by piecework both hold
 the profit. `PeriodFacts.piecework_hourly_average` states it, the hourly average of
-the quarter before (the window of the ferie), zero for none.
+the quarter before (the window of the ferie), zero for none. Where the CCNL keeps the
+piecework out of the TFR (Chimica affini PMI art. 63) the average is in the pay alone.
 
 | Question | What the run does |
 | --- | --- |

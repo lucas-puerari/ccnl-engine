@@ -19,6 +19,7 @@ from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProv
 from ccnl_engine.sickness.variant.rules import with_sickness_variant
 from ccnl_engine.working_time.subsector.models import SubsectorRules
 from ccnl_engine.working_time.subsector.rules import with_subsector
+from ccnl_engine.working_time.tfr.models import SupplementTfr, SupplementTfrRule
 
 _CLAUSE = RuleProvenance(status=ProvenanceStatus.ASSUMED)
 _CCNL = load_ccnl("ceramica-industria-confindustria")
@@ -39,6 +40,12 @@ def _days(days: int) -> LeaveRules:
 
 _BONUS = HolidayBonus(rate=Decimal("0.22"), payment_month=7, provenance=_CLAUSE)
 _OWN = _allowance("OWN", "33")
+_OUT = SupplementTfrRule(
+    overtime=SupplementTfr.EXCLUDED,
+    premiums=SupplementTfr.EXCLUDED,
+    individual=SupplementTfr.EXCLUDED,
+    provenance=_CLAUSE,
+)
 _WORK = CCNLWorkRules(
     leave_rules=_days(20),
     leave_rules_by_level={_FIRST: _days(21)},
@@ -48,6 +55,11 @@ _WORK = CCNLWorkRules(
             allowances_by_level={_FIRST: (_OWN,), _SECOND: ()},
             holiday_bonus=_BONUS,
             leave_rules=_days(27),
+        ),
+        "kinds": SubsectorRules(
+            leave_rules=_days(24),
+            leave_rules_by_category={_OPERAIO: _days(23)},
+            supplement_tfr=_OUT,
         ),
         "plain": SubsectorRules(),
     },
@@ -94,10 +106,47 @@ def test_the_leave_of_the_sub_sector_is_the_one_of_every_worker(
     assert work.leave_rules == _days(days)
 
 
-def test_leave_that_varies_with_the_week_is_refused() -> None:
+@pytest.mark.parametrize(
+    ("category", "days"), [(_OPERAIO, 23), (WorkerCategory.IMPIEGATO, 24), (None, 24)]
+)
+def test_a_category_of_the_sub_sector_has_its_own_leave(
+    category: WorkerCategory | None, days: int
+) -> None:
+    """The others take the one of the sub-sector, none that of the CCNL."""
+    ccnl, _ = with_subsector(_BASE, "kinds", category)
+    work = with_sickness_variant(ccnl, category, None, _FIRST).work_rules
+
+    assert work is not None
+    assert work.leave_rules == _days(days)
+
+
+@pytest.mark.parametrize(
+    ("subsector", "rule"), [("kinds", _OUT), ("plain", _WORK.supplement_tfr)]
+)
+def test_the_tfr_rule_of_the_sub_sector(
+    subsector: str, rule: SupplementTfrRule | None
+) -> None:
+    """In place of the CCNL's, which stays where there is none."""
+    work = with_subsector(_BASE, subsector, _OPERAIO)[0].work_rules
+
+    assert work is not None
+    assert work.supplement_tfr == rule
+
+
+@pytest.mark.parametrize("by_category", [False, True])
+def test_leave_that_varies_with_the_week_is_refused(*, by_category: bool) -> None:
     """The week is read before the sub-sector: its days would be ignored."""
     week = WeekDaysLeave(days=6, annual_days=Decimal(26), provenance=_CLAUSE)
     leave = LeaveRules(default_annual_days=Decimal(22), week_days_annual_days=(week,))
 
     with pytest.raises(ValidationError, match="working week"):
-        SubsectorRules(leave_rules=leave)
+        SubsectorRules(
+            leave_rules=_days(20) if by_category else leave,
+            leave_rules_by_category={_OPERAIO: leave} if by_category else {},
+        )
+
+
+def test_leave_by_category_alone_is_refused() -> None:
+    """The other categories would have none of the sub-sector."""
+    with pytest.raises(ValidationError, match="need those of the others"):
+        SubsectorRules(leave_rules_by_category={_OPERAIO: _days(23)})
