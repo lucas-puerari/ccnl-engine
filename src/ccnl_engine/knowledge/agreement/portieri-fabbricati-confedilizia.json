@@ -149,7 +149,7 @@
       },
       {
         "kind": "info",
-        "text": "INPS: the rates of the terziario (CSC 7.06.01), less what the porters and the office staff do not pay: the levels are meta.insured_groups, the shares inps.insured_groups of the contribution file. An apprentice pays the rates of the law, whatever the group. CARRIED OVER FROM 2014: the IVS of the porters (A1 to A9 and D1), 32.30% and 8.84% of it the worker's, is that of INPS circ. 194/2014, allegato 1, Tabella 7.20; no later INPS table of the CSC was found. To be confirmed on an independent payroll or on a real F24 of a condominium with a porter. A first comparison takes a profile B, whose rates are those of the sector table of the year."
+        "text": "INPS: the rates of the terziario (CSC 7.06.01), less what the porters and the office staff do not pay: the levels are meta.insured_groups, the shares inps.insured_groups of the contribution file. An apprentice pays the rates of the law, whatever the group. CARRIED OVER FROM 2014: the IVS of the porters (A1 to A9 and D1), 32.30% and 8.84% of it the worker's, is that of INPS circ. 194/2014, allegato 1, Tabella 7.20; no later INPS table of the CSC was found. The 0.70 less is the ex GESCAL contribution, which the porters never owed: L. 335/1995 art. 3 c. 24 made it IVS only for who owed it, and INPS circ. 9/1996 names the porters among who does not. The table of an independent payroll program, PagheOpen 02.80.34, has the same 26.19 and 8.84. Reading not taken: the sector rates, 4.76 a month more for the worker and as much for the employer on an A3. An F24 of a condominium with a porter has not been seen."
       },
       {
         "kind": "info",
@@ -213,6 +213,11 @@
         "kind": "info",
         "capability": "base_salary",
         "text": "HOURLY PAY (arts. 122 and 124, PDF pp. 74-75; tables B and D, pp. 10 and 12): the profiles B, D2 and D4 are paid by the hour, at the hourly values printed under the tables (B4 7,759 in 2026: 1,342.34 / 173 cut to the third decimal); the scatti and the other monthly elements at 1/173 without a cut, so that the 15% of a B5 below 8 hours a week can be a cent or two above the printed 8,405. The engine counts the hours to pay from the calendar: the week of the worker (Employment.weekly_hours, work_pattern, full_time_week_days, weekly_rest_day; five days when not stated) on the days of the month, less the holidays and the absences the run holds, with the notice hourly_pay_hours_counted, which does not block; PeriodFacts.ordinary_hours_worked takes its place, with the ferie and the paid permits in it and the holidays left out. Full time in 2026: a B4 has 1,241.44 in February (160 hours) and 1,365.58 in March (176), not 1,342.34. A holiday is a sixth of the hours of the week (art. 79 c. 3 b), on a free Saturday too: declared reading, 51.73 a B4 for 25 April 2026. The ferie, the marriage leave, the bereavement, the prenatal visits and the day of prevention stay in the hours. The time a sickness, an injury, a maternity or an unpaid absence takes leaves them, and the TFR keeps the pay of the first three (art. 2120 c. 3 c.c.). The allowances of the tasks on the building are \"indennità minime mensili\" (art. 118): whole in a whole month. The thirteenth is a month of 173 hours (art. 130). A holiday in an INAIL leave is still 1/26 of the month: 0.10 less than the sixth on a B4. A change of level or of hours inside the month is refused. PagheOpen 02.80.34, an independent payroll program, holds 1,342.48 for a B4 and 1,518.94 for a B1, 173 times the hourly value rounded to the cent (7.76 and 8.78): 0.18 more than here on a B4 in March; the printed tables decide."
+      },
+      {
+        "kind": "info",
+        "capability": "base_salary",
+        "text": "OUT OF THE PAYSLIP: who lived for at least six months with a porter who died, and leaves the lodging within four months, is owed EUR 1,600.00 gross by the employer, in equal parts (art. 142 c. 3, PDF p. 83); the Cassa refunds the employer in order with its contributions (art. 106 c. 8). It is not pay of the worker: no run posts it."
       }
     ]
   },
@@ -281,9 +286,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T02:09:56Z",
+                  "extraction_timestamp": "2026-12-26T02:14:20Z",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T02:09:56Z",
+                  "verified_at": "2026-12-26T02:14:20Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
                   "effective_from": "2025-11-01"
@@ -380,9 +385,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T02:09:56Z",
+                  "extraction_timestamp": "2026-12-26T02:14:20Z",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T02:09:56Z",
+                  "verified_at": "2026-12-26T02:14:20Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
                   "effective_from": "2025-11-01"
@@ -479,9 +484,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T02:09:56Z",
+                  "extraction_timestamp": "2026-12-26T02:14:20Z",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T02:09:56Z",
+                  "verified_at": "2026-12-26T02:14:20Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
                   "effective_from": "2025-11-01"
@@ -578,9 +583,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T02:09:56Z",
+                  "extraction_timestamp": "2026-12-26T02:14:20Z",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T02:09:56Z",
+                  "verified_at": "2026-12-26T02:14:20Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
                   "effective_from": "2025-11-01"
@@ -1464,9 +1469,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T02:09:56Z",
+          "extraction_timestamp": "2026-12-26T02:14:20Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T02:09:56Z",
+          "verified_at": "2026-12-26T02:14:20Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
           "effective_from": "2025-11-01"
@@ -2913,9 +2918,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-26T02:09:56Z",
+            "extraction_timestamp": "2026-12-26T02:14:20Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-26T02:09:56Z",
+            "verified_at": "2026-12-26T02:14:20Z",
             "verification_status": "verified",
             "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
             "effective_from": "2025-11-01"
@@ -2940,9 +2945,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-26T02:09:56Z",
+            "extraction_timestamp": "2026-12-26T02:14:20Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-26T02:09:56Z",
+            "verified_at": "2026-12-26T02:14:20Z",
             "verification_status": "verified",
             "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
             "effective_from": "2025-11-01"
@@ -2968,9 +2973,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T02:09:56Z",
+          "extraction_timestamp": "2026-12-26T02:14:20Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T02:09:56Z",
+          "verified_at": "2026-12-26T02:14:20Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
           "effective_from": "2025-11-01"
@@ -8109,7 +8114,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "7c446f8c1e311118f065697c7c07f2babc9277046a0c23e1138659f5897bfe21",
+    "source_hash": "82881fd927c5f680bbd28ce96c7addc974fe6c74cd748a9304973603ded0c269",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12731,6 +12736,33 @@
           "work_rules.notice",
           "parameters.seniority_increments",
           "parameters.employer_funds"
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 79, 81, 84, 85, 87, 92, 117, 118, 122, 124, 125, 130 and 142 and Tables B and D of the ipotesi of 30 October 2025, on its OCR; pp. 10, 12, 74 and 75 read on the page images too.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          }
+        ],
+        "findings": [
+          "The profiles B, D2 and D4 are paid by the hour (arts. 122 and 124): they were paid a month of 173 hours whatever the month. A full-time B4 had 1,342.34 and is due 1,241.44 in February 2026, 1,365.58 in March and 1,406.97 in April.",
+          "A holiday of who is paid by the hour is 1/6 of the week and not 1/26 of the month (art. 79 cc. 3 b and 4): 52.79 and not 52.69 on a B4 with two increments.",
+          "The allowances of the tasks are minimum monthly amounts (art. 118): whole for a whole month, whatever its hours.",
+          "The porters hired before 1980 had twelve increments at the later amounts: the eight up to 2003 are at 7.75, or 1.03 when matured before 1974, and the four later ones at 10.00 (art. 125 cc. 1 to 3 and 10).",
+          "The EUR 1,600 of art. 142 c. 3 is due to who lived with the porter who died, not to the worker: out of the runs."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.hourly_pay",
+          "parameters.seniority_increments",
+          "work_rules.sunday_holidays"
         ]
       }
     ]
