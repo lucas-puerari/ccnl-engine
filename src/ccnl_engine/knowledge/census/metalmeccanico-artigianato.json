@@ -376,7 +376,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Annex 11, accord of 2 September 2022 point 3 (EBNA 2026, p. 366): 4% of the pay lost, of a firm above fifteen workers that asks for the ACIGS: a cost of the firm alone, 0.40 for an hour of level 4, on a suspension the run has no event for. Nothing in the payslip of the worker; the firm adds it."
+      "remediation": "Annex 11, accord of 2 September 2022 point 3 (EBNA 2026, p. 366): 4% of the pay lost, of a firm above fifteen workers that asks for the ACIGS: a cost of the firm alone, 0.40 for an hour of level 4 (half of it, by the Regolamento of 2024, art. 3, for a firm with no request in 24 months), on a suspension the run has no event for. Nothing in the payslip of the worker; the firm adds it."
     },
     {
       "id": "bilateral_funds_arrears_2019_2021",
@@ -1801,7 +1801,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_increments_of_who_was_there_in_1997"
       ],
-      "remediation": "Recheck Arts. 57, 70, 85 and 94 (EBNA 2026, pp. 186, 206, 226 and 236) when the text changes. An amount of each worker (in Odontotecnica of the increments to 31 December 1984): inside the sum the firm states (SeniorityFact.earned), which the run asks for from who was there in the nineties."
+      "remediation": "Recheck Arts. 57, 70, 85 and 94 (EBNA 2026, pp. 186, 206, 226 and 236) when the text changes. An amount of each worker (in Odontotecnica of the increments to 31 December 1984): inside the sum the firm states (SeniorityFact.earned), which the run asks for from who was there in the nineties. Restauro has one table for all (p. 208) and no increments of before: nothing is asked."
     },
     {
       "id": "seniority_max_5",
@@ -2730,6 +2730,7 @@
       "calculation": "src/ccnl_engine: thirteenth_month",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_the_month_of_maternity[impiegato]",
         "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_the_thirteenth_goes_on_in_an_illness[impiegato]",
         "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[15-days-of-june-impiegato]",
         "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[16-days-of-june-impiegato]"
@@ -2784,6 +2785,7 @@
       "calculation": "src/ccnl_engine: thirteenth_month",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_the_month_of_maternity[operaio]",
         "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_the_thirteenth_goes_on_in_an_illness[operaio]",
         "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[15-days-of-june-operaio]",
         "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[16-days-of-june-operaio]"
@@ -3621,7 +3623,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sixth_level_text.py::test_the_fifth_level_comes_by_the_months[operaio-twenty-four-months]",
         "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sixth_level_text.py::test_an_unknown_category_blocks_only_while_it_decides_the_pay[twelve]"
       ],
-      "remediation": "Recheck the 12 and 24 months of art. 17 A at the next renewal. Orafi (p. 75), Odontotecnica (p. 91) and Restauro (p. 103) have months of their own and no pay table here."
+      "remediation": "Recheck the 12 and 24 months of art. 17 A at the next renewal. Orafi (p. 75), Odontotecnica (p. 91) and Restauro (p. 103) have months of their own, in the row worker_category_sixth_level_other_sectors."
     },
     {
       "id": "workplace_injury_impiegati",
