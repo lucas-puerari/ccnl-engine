@@ -105,7 +105,7 @@
       },
       {
         "kind": "source",
-        "text": "EVR (Art. 12 and 38): paid from the edilizia-industria provincial table of PeriodFacts.work_province, per ordinary hour actually worked and at most 173 a month (Art. 38, PDF p. 39; month_hours_cap of the element), outside every institute of the CCNL and the TFR ('non avrà incidenza sui singoli istituti retributivi previsti dal vigente contratto, ivi compreso il trattamento di fine rapporto'). It follows the contratto integrativo applied to the worker 'indipendentemente dal luogo di esecuzione della prestazione lavorativa' (Art. 38, PDF p. 38): the province to state is the one of that contract. The table amount is the territorial one, owed in full when both company indicators are equal or positive. Where the agreement pays the EVR once a year on the hours of the year before (Verona, Vicenza, Padova, Treviso, Rovigo: with the August pay; Venezia: April, March in 2025; Brescia: April and September; Parma: the EVR 2025 in four rate, June to September 2026; Udine: January to June summed in the June pay, then month by month), the table carries it as not owed (not_applicable) in the other months and as a missing gap in the payment month, so only that month is named unpriced; an EVR owed only from April to December (Reggio Emilia) is not owed from January to March. Bundled tables (knowledge/territorial/edilizia-industria): Alessandria; Ancona; Aosta; Bari and Barletta-Andria-Trani (the comuni the Bari agreements name, not Margherita di Savoia, San Ferdinando di Puglia and Trinitapoli); Bergamo; Bologna; Brescia; Campobasso and Isernia; Cagliari and Sud Sardegna (the tables name Cagliari, Carbonia-Iglesias and Medio Campidano; a comune of Sud Sardegna outside those former provinces is not told apart); Catania; Como (not Lecco, which the same Cassa covers with its own rates and no pay table found); Cosenza; Firenze; Genova; Lecce; Matera; Milano, Lodi and Monza e Brianza; Modena; Napoli; Padova; Palermo; Parma; Perugia; Potenza; Reggio Emilia; Roma; Rovigo; Salerno; Teramo; Torino; Trento; Treviso; Udine; Varese; Venezia; Verona; Vicenza. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown."
+        "text": "EVR (Art. 12 and 38): paid from the edilizia-industria provincial table of PeriodFacts.work_province, per ordinary hour actually worked and at most 173 a month (Art. 38, PDF p. 39; month_hours_cap of the element), outside every institute of the CCNL and the TFR ('non avrà incidenza sui singoli istituti retributivi previsti dal vigente contratto, ivi compreso il trattamento di fine rapporto'). It follows the contratto integrativo applied to the worker 'indipendentemente dal luogo di esecuzione della prestazione lavorativa' (Art. 38, PDF p. 38): the province to state is the one of that contract. The table amount is the territorial one, owed in full when both company indicators are equal or positive. Where the agreement pays the EVR once a year on the hours of the year before (Verona, Vicenza, Padova, Treviso, Rovigo: with the August pay; Venezia: April, March in 2025; Brescia: April and September; Parma: the EVR 2025 in four rate, June to September 2026; Udine: January to June summed in the June pay, then month by month), the table carries it as not owed (not_applicable) in the other months and as a missing gap in the payment month, so only that month is named unpriced; an EVR owed only from April to December (Reggio Emilia) is not owed from January to March. Bundled tables (knowledge/territorial/edilizia-industria): Alessandria; Ancona; Aosta; Bari and Barletta-Andria-Trani (the comuni the Bari agreements name, not Margherita di Savoia, San Ferdinando di Puglia and Trinitapoli); Bergamo; Bologna; Brescia; Campobasso and Isernia; Cagliari and Sud Sardegna (the tables name Cagliari, Carbonia-Iglesias and Medio Campidano; a comune of Sud Sardegna outside those former provinces is not told apart); Catania; Como (not Lecco, which the same Cassa covers with its own rates and no pay table found); Cosenza; Firenze; Genova; Lecce; Matera; Milano, Lodi and Monza e Brianza; Modena; Napoli; Padova; Palermo; Parma; Perugia; Potenza; Reggio Emilia; Roma; Rovigo; Salerno; Teramo; Torino; Trento; Treviso; Udine; Varese; Venezia; Verona; Vicenza. A province with no table raises territorial_table_missing, an element of a table with no amount on the day (a missing gap, never zero) territorial_value_missing; an unstated province raises work_province_unknown. An EVR the employer states itself, for a province without a table, is a territorial SecondLevelElement with the code evr, extra_months and tfr_relevant false: the code keeps it out of the 4.95%, the 18.5%, the 15% of the railway site and the overtime hour."
       },
       {
         "kind": "info",
@@ -750,6 +750,9 @@
           },
           "include_individual": true,
           "include_territorial": true,
+          "excluded": [
+            "evr"
+          ],
           "absence": {
             "injury": [
               {
@@ -859,6 +862,9 @@
           },
           "include_individual": true,
           "include_territorial": true,
+          "excluded": [
+            "evr"
+          ],
           "absence": {
             "injury": [
               {
@@ -935,6 +941,9 @@
           "settlement": "cash",
           "include_individual": true,
           "include_territorial": true,
+          "excluded": [
+            "evr"
+          ],
           "role": "armamento_ferroviario",
           "worked_hours_only": true,
           "provenance": {
@@ -3429,7 +3438,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "d97344450a70729b4827d8fea89d626d44e62a3b191a3406326432da90bf2fd2",
+    "source_hash": "2c3af6eac4324c5ccb0d229d3d94f5698bcc61a9d37cec71ee38642fa8fdcd67",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3464,7 +3473,8 @@
         }
       },
       "hourly_base_excluded": [
-        "EDR"
+        "EDR",
+        "evr"
       ],
       "hourly_base_elements": {
         "by_hour": [
@@ -7928,6 +7938,29 @@
           "The second model marked contradicted the province of the EVR, which follows the agreement applied and not the site: note 8 says it, and the caller states that province.",
           "Conditions the caller applies, not in the notes: the four hours of presence for the mensa of Cosenza, the hours of the trasporto of Molise, the replacement day of a patron saint that falls on another holiday, the procedure for local hardships.",
           "Not listed, no page given settles it: note 22 (the table of Modena). In the other notes these parts stay unconfirmed: the signature of 24 March 2026, the absence of a decree of 2026 on the contributory reduction, the Casse web pages of Milano and Roma, the agreement of Napoli of 2022, L. 208/2015 art. 1 c. 182, the publication of the decree of 2025 in the Gazzetta Ufficiale, the 0.31% of the reserves in Basilicata, the municipalities outside the Bari table."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-edilizia-ance-stated-evr",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether an EVR the employer states, for a province without a table, enters the 4.95%, the 18.5%, the 15% of the railway site and the overtime hour: arts. 12, 24 and 38 of the text of 2025 (PDF pp. 15, 29-30, 38).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.hourly_pay.percentages",
+          "work_rules.time_supplements.hourly_base_excluded",
+          "coverage.notes.8.text"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "A stated territorial element with the code evr joined every percentage and the overtime hour, while the EVR of the provincial tables did not: 55.36 a month at level 3 were paid 68.34, and 4.32 more on ten hours of overtime. Art. 12: 'non avrà incidenza sui singoli istituti retributivi previsti dal vigente contratto'."
         ]
       }
     ],
