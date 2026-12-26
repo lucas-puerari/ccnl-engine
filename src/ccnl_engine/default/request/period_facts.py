@@ -48,6 +48,23 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "no sign that the worker is paid by commission; a month with "
         "commissions or an operatore di vendita is checked field by field"
     ),
+    "PeriodFacts.thirteenth_shift_months": requires_fact(
+        "base_salary",
+        "facts.thirteenth_shift_months",
+        _PERIOD_REPORTED,
+        "unknown months on shifts: a tredicesima, or its twelfths at the end, with an "
+        "average shift premium in it (Chimica art. 10) takes every matured month, with "
+        "a provisional thirteenth_shift_months notice; no other run reads them",
+    ),
+    "PeriodFacts.fourteenth_shift_months": requires_fact(
+        "base_salary",
+        "facts.fourteenth_shift_months",
+        _PERIOD_REPORTED,
+        "unknown months on shifts: a quattordicesima, or its twelfths at the end, with "
+        "a monthly shift indemnity in it (Lubrificanti e GPL artt. 9/10) takes "
+        "every matured month, with a provisional fourteenth_shift_months notice; no "
+        "other run reads them",
+    ),
     "CommissionFacts.fixed_part": requires_fact(
         "base_salary",
         "facts.commission.fixed_part",

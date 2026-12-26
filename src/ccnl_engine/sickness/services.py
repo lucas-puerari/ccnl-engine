@@ -50,7 +50,10 @@ from ccnl_engine.sickness.term.rules import DailyQuota, SicknessTerms
 from ccnl_engine.sickness.variant.rules import section_unstated
 from ccnl_engine.sickness.wage.rules import derived_wages
 from ccnl_engine.variable_pay.piecework.average.services import piecework_by_day
-from ccnl_engine.variable_pay.reflection.services import run_pay_share
+from ccnl_engine.variable_pay.reflection.services import (
+    run_pay_share,
+    run_shift_average,
+)
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
@@ -233,7 +236,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
             ccnl_rules,
             fixed_term=contract.type == "fixed_term",
         ),
-        agreed_share=run_pay_share(ctx),
+        agreed_share=run_pay_share(ctx) + run_shift_average(ctx),
         piecework=piecework_by_day(ctx),
         thermal_cure=None if ccnl.work_rules is None else ccnl.work_rules.thermal_cure,
         notice_sickness=None

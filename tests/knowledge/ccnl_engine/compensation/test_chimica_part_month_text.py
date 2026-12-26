@@ -14,7 +14,9 @@ month.  D1, 2,360.26 to June 2026 and 2,420.26 from July, days of 8 hours:
 
 Art. 11 (p. 55) pays the holiday on a Sunday to the day workers and the turni
 2x5 and 2x6 alone.  25 April stays paid to all by law (L. 260/1949 art. 5): in
-2027 it is a Sunday, 2,420.26 / 25 = 96.81.
+2027 it is a Sunday, 2,420.26 / 25 = 96.81, with the average shift premium of
+art. 10 (p. 54) 2,759.10 / 25 = 110.36 on the 3x5, 2,517.07 / 25 = 100.68 on the
+2x7, 2,855.91 / 25 = 114.24 on the 3x7.
 
 Art. 3 A 7 (pp. 16-17): "Agli apprendisti non si applica quanto previsto
 dall'art. 15 punto 5) e quindi per gli stessi non è previsto l'EDR".  The minimo
@@ -173,9 +175,9 @@ def _on_the_run(
     ("role", "november", "april"),
     [
         pytest.param(None, "96.81", "96.81", id="day"),
-        pytest.param("turno_semicontinuo", "0", "96.81", id="3x5-3x6"),
-        pytest.param("turno_2x7", "0", "96.81", id="2x7"),
-        pytest.param("turno_3x7", "0", "96.81", id="3x7"),
+        pytest.param("turno_semicontinuo", "0", "110.36", id="3x5-3x6"),
+        pytest.param("turno_2x7", "0", "100.68", id="2x7"),
+        pytest.param("turno_3x7", "0", "114.24", id="3x7"),
     ],
 )
 def test_the_shifts_keep_the_holidays_of_the_law_alone(

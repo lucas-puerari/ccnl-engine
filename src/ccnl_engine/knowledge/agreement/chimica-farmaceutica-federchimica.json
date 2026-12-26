@@ -98,7 +98,7 @@
       },
       {
         "kind": "info",
-        "text": "PREMIUMS BY SECTOR (text of 19 July 2018): the Fibre take the general table with a night-shift indemnity of 5 EUR a shift (p. 51); the Abrasivi (pp. 211-213) and the Lubrificanti e GPL (pp. 258-262) their own tables, in subsector_rules. An Abrasivi night in two shifts is ShiftWorkEvent.service due_turni; without it the 35% of three shifts, the 45% of the continuous cycle with the role turno_3x7. The monthly shift premiums of the Lubrificanti e GPL (18.5%, 11.5%, 10.5%, 4.5% of the pay) are not modelled: state them as an individual element."
+        "text": "PREMIUMS BY SECTOR (text of 19 July 2018): the Fibre take the general table with a night-shift indemnity of 5 EUR a shift (p. 51); the Abrasivi (pp. 211-213) and the Lubrificanti e GPL (pp. 258-262) their own tables, in subsector_rules. An Abrasivi night in two shifts is ShiftWorkEvent.service due_turni; without it the 35% of three shifts, the 45% of the continuous cycle with the role turno_3x7."
       },
       {
         "kind": "info",
@@ -341,6 +341,18 @@
         "kind": "info",
         "capability": "termination_notice",
         "text": "TERMINATION NOTICE (art. 41 of the coordinated text of 19 July 2018, unchanged by the renewals of 2022 and 2025): operai 15 days; qualifiche speciali (role qualifica_speciale) of category D (C in the Abrasivi) 1, 1.5, 2 months and of category E 1, 1, 1.5; quadri and impiegati A-B 2, 3, 4 months, C-D 1.5, 2, 3, E-F 1, 1.5, 2, up to 5, 10, over 10 years; resignation at half (22.5 days rounded down to 22); from the next 16th or 1st; indemnity in the TFR base. Lubrificanti e GPL: their own chapter XVII table (subsector lubrificanti), 4 service bands up to over 15 years, operai 3 or 2 months. EmployerProfile.subsector is 'chimica' for a chemical, chemical-pharmaceutical employer: the notice needs it stated, the Lubrificanti e GPL having their own."
+      },
+      {
+        "kind": "info",
+        "text": "AVERAGE SHIFT PREMIUM (art. 10, PDF p. 54): the premiums of art. 9 point 5 enter the holidays, the ferie taken, the sickness, the injury and the tredicesima at the average of the cycle of the worker, by role: 18% on the 3x7 (turno_3x7), 14% on the 3x5 and 3x6 (turno_semicontinuo), 4% on two shifts (turno_2x7; due_turni for the 2x5 and 2x6). The Abrasivi (p. 213) have 15% on the continuous cycle and 1.5% of minimo and IPO on two shifts, the latter out of the tredicesima; the Lubrificanti e GPL a chapter of their own. The TFR of the protected absences holds it too (art. 42, p. 98). The hours of art. 12 do not. Our reading puts it in three institutes art. 10 does not name, for the Chimica, the Fibre and the Abrasivi: the notice indemnity of a worker on shifts when the employment ends (art. 2121 c.c., 'ogni altro compenso di carattere continuativo'), the ferie left at the end (art. 13 c. 10, p. 58, 'retribuzione globale di fatto in atto al momento della liquidazione'; Directive 2003/88 art. 7 and Court of Justice C-350/06, par. 61; against it, art. 10 says 'ferie fruite') and the maternity (art. 32, p. 90, 'normale retribuzione globale di fatto': the reading more favourable to the worker). For a D1 on the 3x7 a month of notice is 3,093.90 with the twelfth of the tredicesima, not 2,621.95; a day of ferie left 130.56, not 110.64; a month of maternity 2,855.91, not 2,420.26. The notice a resigning worker owes is measured on the same pay, because art. 2118 c.c. sets one indemnity for whoever withdraws: 2,268.86 for the 22 days of an impiegato D1 of up to 5 years, 1,922.76 without the average. In the maternity the whole INPS indemnity, the premiums of the month before included, is set against the pay with the average: nothing is paid twice. Our reading: a holiday of Monday to Friday without a HolidayWorkEvent was not worked; no event says that it was a rest day of the 3x7 cycle. The holidays paid with the average are those from Monday to Friday: a worker whose cycle holds Saturdays (2x6, 3x6, 2x7, 3x7) has none for a holiday on a Saturday. The cycle rotates evenly, each shift as often as the others. The tredicesima has a twelfth of the average for each month on shifts, a fraction above 15 days counting whole: PeriodFacts.thirteenth_shift_months. Without it every matured month counts and the run says so (thirteenth_shift_months_unknown)."
+      },
+      {
+        "kind": "info",
+        "text": "LEAVING THE SHIFTS (art. 10 cc. 3-5, PDF p. 54): a shift worker of 55 years moved to day work for good keeps \"ad personam ed in cifra fissa\" as many fifteenths of the last average shift allowance as the years on shifts in the firm, at most fifteen. 28 years of proven compulsory pension contributions are a second way in, at any age: the same sum, 25% less. Our reading: a worker of 55 years who also has the 28 keeps the whole sum of the first way (at twelve years on the 3x7, D1 348.52; the separate model that read the clause again takes the 25% off here too, 261.39). The caller works the sum out and states it in Employment.individual_elements, not absorbable: it is pay of every month, of the tredicesima and of the TFR base (art. 42, p. 98: \"aumenti di merito ed altre eccedenze mensili sul minimo contrattuale\", \"indennità di turno\"). The engine computes neither the fifteenths nor the 25%, whose years it does not know. Back on shifts \"la cifra maggiore assorbe la minore\": the caller lowers the element by the shift premium of the month, down to zero. A company agreement can set other solutions (c. 6). At fifteen years on the 3x7, D1 435.65 a month."
+      },
+      {
+        "kind": "info",
+        "text": "MONTHLY SHIFT INDEMNITY (Lubrificanti e GPL, artt. 9/10 B and C, PDF pp. 259-261): each month 18.5% of the minimo and of the individual elements on the 3x7 (role turno_3x7), 11.5% on the 3x5 and 3x6 (turno_semicontinuo), 10.5% on the 2x7 (turno_2x7), 4.5% on the 2x5 and 2x6 (due_turni): D 459.73, 285.78, 260.93 and 111.83. The clause names the ferie, the sickness, the injury and, by twelfths on shifts, the two extra months ('dodicesimi interi', p. 260: only the months wholly on shifts count, the fraction of 15 days of art. 17, p. 269, being for the hire and the end: 3x7 from 1 January to 20 June 2026, five twelfths, D 191.55); art. 41 (p. 271) the notice; the maternity is topped up to the 'normale retribuzione globale di fatto' (art. 32, p. 90) and the ferie left are paid on the 'retribuzione globale di fatto' (art. 13 c. 10, p. 58), read with the indemnity in them. It is not in the hourly base (p. 259). A month of entry to or exit from the shifts, or with more than 15 days running of day work, is paid 'per le ore effettivamente lavorate in turno': the caller leaves the role out and states that part as an individual element. LEAVING THE SHIFTS by decision of the firm or for a permanent unfitness for shifts 'per grave malattia', certified by a public-law institute (p. 260): 30% of the last indemnity kept 'in cifra' over 50 years, 50% over 53, 80% over 55 with 20 years on shifts, 100% over 55 with 25. The caller works it out and states it in Employment.individual_elements: the engine does not know the years on shifts nor the reason. Back on shifts it is absorbed by the indemnity and is not in its base: the caller takes it off."
       },
       {
         "kind": "simplification",
@@ -610,7 +622,7 @@
           "section": "Art. 17 - 13ª mensilità",
           "quote": "computando come mese intero la frazione di mese superiore a 15 giorni."
         },
-        "transformation": "Twelfths of the months served; a part of a month counts from the 16th day. The Lubrificanti e GPL count it from the 15th (p. 269: 'pari o superiori a 15 giorni'): not modelled apart.",
+        "transformation": "Twelfths of the months served; a part of a month counts from the 16th day. The Lubrificanti e GPL count it from the 15th (p. 269: 'pari o superiori a 15 giorni'): work_rules.subsector_rules.lubrificanti.accrual_rule.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -14962,7 +14974,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "bdc2fc75a3d0371fc3c60310560ca68c77138699f22149aad20f28814c7e0844",
+    "source_hash": "778a919288cd029861435143cd6c57c321b776b49a64c6ab1ea37433bc228299",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -18836,16 +18848,59 @@
                   "section": "Settore Abrasivi, art. 9 A",
                   "quote": "6) lavoro domenicale, non in turni, con riposo compensativo 12%"
                 },
-                "transformation": "For the operai and the qualifiche speciali (p. 212, point 7: 'solo per le qualifiche speciali'), not for the impiegati.",
+                "transformation": "For the operai; the qualifiche speciali have a band of their own (p. 212, point 7), the impiegati none.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-24T18:34:00Z",
+                  "extraction_timestamp": "2026-12-25T02:52:00Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-24T18:34:00Z",
+                  "verified_at": "2026-12-25T02:52:00Z",
                   "verification_status": "verified",
-                  "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-premiums"
+                  "review_id": "2026-12-25-ai-chimica-shift-average-notice-ferie-maternity"
+                }
+              }
+            },
+            {
+              "code": "ABR_DOMENICA_QUALIFICHE_SPECIALI",
+              "description": "Lavoro domenicale, non in turni, con riposo compensativo, qualifiche speciali (Abrasivi)",
+              "work": "sunday",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0.12"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "role": "qualifica_speciale",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "212",
+                  "section": "Settore Abrasivi, art. 9 B",
+                  "quote": "7) lavoro domenicale, non in turni, con riposo compensativo (solo per le qualifiche speciali) 12%"
+                },
+                "transformation": "Role qualifica_speciale, whatever the category stated.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T02:52:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T02:52:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-shift-average-notice-ferie-maternity"
                 }
               }
             },
@@ -20237,7 +20292,7 @@
                   "section": "Capitolo XVII, Lubrificanti e GPL, art. 17 - Mensilità aggiuntive",
                   "quote": "Le aziende corrisponderanno a tutti i lavoratori in occasione del Santo Natale una tredicesima mensilità ed alla fine del mese di giugno una quattordicesima mensilità [...] la quattordicesima mensilità si intenderà riferita al periodo dal 1° luglio al 30 giugno."
                 },
-                "transformation": "Two additional months, the quattordicesima accrued from 1 July to 30 June and paid at the end of June. 'Le frazioni di mese pari o superiori a 15 giorni' count as a twelfth: a part of exactly 15 days still takes the general rule (over 15).",
+                "transformation": "Two additional months, the quattordicesima accrued from 1 July to 30 June and paid at the end of June.",
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
@@ -22336,6 +22391,194 @@
               "option_choices": [
                 "gpl"
               ]
+            },
+            {
+              "code": "INDENNITA_TURNO_3X7",
+              "description": "Indennità per lavoro in turni continui e avvicendati 3x7, 18,5% (Lubrificanti e GPL, artt. 9/10 C)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_3x7",
+              "uncommon_role": true,
+              "percentage_rate": "0.185",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 C",
+                  "quote": "Ai lavoratori che prestano la loro opera in turni continui e avvicendati sia diurni che notturni verrà corrisposta una maggiorazione unica del 18,50% sulla retribuzione mensile di fatto."
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_A",
+              "description": "Maggiorazione per orari di tipo A, 3x5 e 3x6, 11,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_semicontinuo",
+              "excluded_roles": [
+                "turno_3x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.115",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo A (3x5 e 3x6) : 11,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_B",
+              "description": "Maggiorazione per orari di tipo B, 2x7, 10,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_2x7",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.105",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo B (2x7) : 10,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_C",
+              "description": "Maggiorazione per orari di tipo C, 2x5 e 2x6, 4,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "due_turni",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo",
+                "turno_2x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.045",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo C (2x5 e 2x6) : 4,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
             }
           ],
           "Q2": [
@@ -22428,6 +22671,194 @@
               "option_choices": [
                 "gpl"
               ]
+            },
+            {
+              "code": "INDENNITA_TURNO_3X7",
+              "description": "Indennità per lavoro in turni continui e avvicendati 3x7, 18,5% (Lubrificanti e GPL, artt. 9/10 C)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_3x7",
+              "uncommon_role": true,
+              "percentage_rate": "0.185",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 C",
+                  "quote": "Ai lavoratori che prestano la loro opera in turni continui e avvicendati sia diurni che notturni verrà corrisposta una maggiorazione unica del 18,50% sulla retribuzione mensile di fatto."
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_A",
+              "description": "Maggiorazione per orari di tipo A, 3x5 e 3x6, 11,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_semicontinuo",
+              "excluded_roles": [
+                "turno_3x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.115",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo A (3x5 e 3x6) : 11,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_B",
+              "description": "Maggiorazione per orari di tipo B, 2x7, 10,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_2x7",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.105",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo B (2x7) : 10,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_C",
+              "description": "Maggiorazione per orari di tipo C, 2x5 e 2x6, 4,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "due_turni",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo",
+                "turno_2x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.045",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo C (2x5 e 2x6) : 4,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
             }
           ],
           "A": [
@@ -22478,6 +22909,194 @@
               "option_choices": [
                 "gpl"
               ]
+            },
+            {
+              "code": "INDENNITA_TURNO_3X7",
+              "description": "Indennità per lavoro in turni continui e avvicendati 3x7, 18,5% (Lubrificanti e GPL, artt. 9/10 C)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_3x7",
+              "uncommon_role": true,
+              "percentage_rate": "0.185",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 C",
+                  "quote": "Ai lavoratori che prestano la loro opera in turni continui e avvicendati sia diurni che notturni verrà corrisposta una maggiorazione unica del 18,50% sulla retribuzione mensile di fatto."
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_A",
+              "description": "Maggiorazione per orari di tipo A, 3x5 e 3x6, 11,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_semicontinuo",
+              "excluded_roles": [
+                "turno_3x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.115",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo A (3x5 e 3x6) : 11,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_B",
+              "description": "Maggiorazione per orari di tipo B, 2x7, 10,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_2x7",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.105",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo B (2x7) : 10,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_C",
+              "description": "Maggiorazione per orari di tipo C, 2x5 e 2x6, 4,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "due_turni",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo",
+                "turno_2x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.045",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo C (2x5 e 2x6) : 4,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
             }
           ],
           "B": [
@@ -22528,6 +23147,194 @@
               "option_choices": [
                 "gpl"
               ]
+            },
+            {
+              "code": "INDENNITA_TURNO_3X7",
+              "description": "Indennità per lavoro in turni continui e avvicendati 3x7, 18,5% (Lubrificanti e GPL, artt. 9/10 C)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_3x7",
+              "uncommon_role": true,
+              "percentage_rate": "0.185",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 C",
+                  "quote": "Ai lavoratori che prestano la loro opera in turni continui e avvicendati sia diurni che notturni verrà corrisposta una maggiorazione unica del 18,50% sulla retribuzione mensile di fatto."
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_A",
+              "description": "Maggiorazione per orari di tipo A, 3x5 e 3x6, 11,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_semicontinuo",
+              "excluded_roles": [
+                "turno_3x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.115",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo A (3x5 e 3x6) : 11,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_B",
+              "description": "Maggiorazione per orari di tipo B, 2x7, 10,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_2x7",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.105",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo B (2x7) : 10,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_C",
+              "description": "Maggiorazione per orari di tipo C, 2x5 e 2x6, 4,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "due_turni",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo",
+                "turno_2x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.045",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo C (2x5 e 2x6) : 4,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
             }
           ],
           "C": [
@@ -22578,6 +23385,194 @@
               "option_choices": [
                 "gpl"
               ]
+            },
+            {
+              "code": "INDENNITA_TURNO_3X7",
+              "description": "Indennità per lavoro in turni continui e avvicendati 3x7, 18,5% (Lubrificanti e GPL, artt. 9/10 C)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_3x7",
+              "uncommon_role": true,
+              "percentage_rate": "0.185",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 C",
+                  "quote": "Ai lavoratori che prestano la loro opera in turni continui e avvicendati sia diurni che notturni verrà corrisposta una maggiorazione unica del 18,50% sulla retribuzione mensile di fatto."
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_A",
+              "description": "Maggiorazione per orari di tipo A, 3x5 e 3x6, 11,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_semicontinuo",
+              "excluded_roles": [
+                "turno_3x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.115",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo A (3x5 e 3x6) : 11,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_B",
+              "description": "Maggiorazione per orari di tipo B, 2x7, 10,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_2x7",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.105",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo B (2x7) : 10,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_C",
+              "description": "Maggiorazione per orari di tipo C, 2x5 e 2x6, 4,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "due_turni",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo",
+                "turno_2x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.045",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo C (2x5 e 2x6) : 4,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
             }
           ],
           "D": [
@@ -22628,6 +23623,194 @@
               "option_choices": [
                 "gpl"
               ]
+            },
+            {
+              "code": "INDENNITA_TURNO_3X7",
+              "description": "Indennità per lavoro in turni continui e avvicendati 3x7, 18,5% (Lubrificanti e GPL, artt. 9/10 C)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_3x7",
+              "uncommon_role": true,
+              "percentage_rate": "0.185",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 C",
+                  "quote": "Ai lavoratori che prestano la loro opera in turni continui e avvicendati sia diurni che notturni verrà corrisposta una maggiorazione unica del 18,50% sulla retribuzione mensile di fatto."
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_A",
+              "description": "Maggiorazione per orari di tipo A, 3x5 e 3x6, 11,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_semicontinuo",
+              "excluded_roles": [
+                "turno_3x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.115",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo A (3x5 e 3x6) : 11,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_B",
+              "description": "Maggiorazione per orari di tipo B, 2x7, 10,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_2x7",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.105",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo B (2x7) : 10,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_C",
+              "description": "Maggiorazione per orari di tipo C, 2x5 e 2x6, 4,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "due_turni",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo",
+                "turno_2x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.045",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo C (2x5 e 2x6) : 4,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
             }
           ],
           "E": [
@@ -22678,6 +23861,194 @@
               "option_choices": [
                 "gpl"
               ]
+            },
+            {
+              "code": "INDENNITA_TURNO_3X7",
+              "description": "Indennità per lavoro in turni continui e avvicendati 3x7, 18,5% (Lubrificanti e GPL, artt. 9/10 C)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_3x7",
+              "uncommon_role": true,
+              "percentage_rate": "0.185",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 C",
+                  "quote": "Ai lavoratori che prestano la loro opera in turni continui e avvicendati sia diurni che notturni verrà corrisposta una maggiorazione unica del 18,50% sulla retribuzione mensile di fatto."
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_A",
+              "description": "Maggiorazione per orari di tipo A, 3x5 e 3x6, 11,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_semicontinuo",
+              "excluded_roles": [
+                "turno_3x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.115",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo A (3x5 e 3x6) : 11,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_B",
+              "description": "Maggiorazione per orari di tipo B, 2x7, 10,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_2x7",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.105",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo B (2x7) : 10,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_C",
+              "description": "Maggiorazione per orari di tipo C, 2x5 e 2x6, 4,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "due_turni",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo",
+                "turno_2x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.045",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo C (2x5 e 2x6) : 4,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
             }
           ],
           "F": [
@@ -22728,6 +24099,194 @@
               "option_choices": [
                 "gpl"
               ]
+            },
+            {
+              "code": "INDENNITA_TURNO_3X7",
+              "description": "Indennità per lavoro in turni continui e avvicendati 3x7, 18,5% (Lubrificanti e GPL, artt. 9/10 C)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_3x7",
+              "uncommon_role": true,
+              "percentage_rate": "0.185",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 C",
+                  "quote": "Ai lavoratori che prestano la loro opera in turni continui e avvicendati sia diurni che notturni verrà corrisposta una maggiorazione unica del 18,50% sulla retribuzione mensile di fatto."
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_A",
+              "description": "Maggiorazione per orari di tipo A, 3x5 e 3x6, 11,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_semicontinuo",
+              "excluded_roles": [
+                "turno_3x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.115",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo A (3x5 e 3x6) : 11,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_B",
+              "description": "Maggiorazione per orari di tipo B, 2x7, 10,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_2x7",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.105",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo B (2x7) : 10,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_C",
+              "description": "Maggiorazione per orari di tipo C, 2x5 e 2x6, 4,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "due_turni",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo",
+                "turno_2x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.045",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo C (2x5 e 2x6) : 4,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
             }
           ],
           "G": [
@@ -22778,6 +24337,194 @@
               "option_choices": [
                 "gpl"
               ]
+            },
+            {
+              "code": "INDENNITA_TURNO_3X7",
+              "description": "Indennità per lavoro in turni continui e avvicendati 3x7, 18,5% (Lubrificanti e GPL, artt. 9/10 C)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_3x7",
+              "uncommon_role": true,
+              "percentage_rate": "0.185",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 C",
+                  "quote": "Ai lavoratori che prestano la loro opera in turni continui e avvicendati sia diurni che notturni verrà corrisposta una maggiorazione unica del 18,50% sulla retribuzione mensile di fatto."
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_A",
+              "description": "Maggiorazione per orari di tipo A, 3x5 e 3x6, 11,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_semicontinuo",
+              "excluded_roles": [
+                "turno_3x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.115",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo A (3x5 e 3x6) : 11,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_B",
+              "description": "Maggiorazione per orari di tipo B, 2x7, 10,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_2x7",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.105",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo B (2x7) : 10,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_C",
+              "description": "Maggiorazione per orari di tipo C, 2x5 e 2x6, 4,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "due_turni",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo",
+                "turno_2x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.045",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo C (2x5 e 2x6) : 4,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
             }
           ],
           "H": [
@@ -22828,6 +24575,194 @@
               "option_choices": [
                 "gpl"
               ]
+            },
+            {
+              "code": "INDENNITA_TURNO_3X7",
+              "description": "Indennità per lavoro in turni continui e avvicendati 3x7, 18,5% (Lubrificanti e GPL, artt. 9/10 C)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_3x7",
+              "uncommon_role": true,
+              "percentage_rate": "0.185",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 C",
+                  "quote": "Ai lavoratori che prestano la loro opera in turni continui e avvicendati sia diurni che notturni verrà corrisposta una maggiorazione unica del 18,50% sulla retribuzione mensile di fatto."
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_A",
+              "description": "Maggiorazione per orari di tipo A, 3x5 e 3x6, 11,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_semicontinuo",
+              "excluded_roles": [
+                "turno_3x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.115",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo A (3x5 e 3x6) : 11,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_B",
+              "description": "Maggiorazione per orari di tipo B, 2x7, 10,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_2x7",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.105",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo B (2x7) : 10,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_C",
+              "description": "Maggiorazione per orari di tipo C, 2x5 e 2x6, 4,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "due_turni",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo",
+                "turno_2x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.045",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo C (2x5 e 2x6) : 4,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
             }
           ],
           "I": [
@@ -22878,8 +24813,227 @@
               "option_choices": [
                 "gpl"
               ]
+            },
+            {
+              "code": "INDENNITA_TURNO_3X7",
+              "description": "Indennità per lavoro in turni continui e avvicendati 3x7, 18,5% (Lubrificanti e GPL, artt. 9/10 C)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_3x7",
+              "uncommon_role": true,
+              "percentage_rate": "0.185",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 C",
+                  "quote": "Ai lavoratori che prestano la loro opera in turni continui e avvicendati sia diurni che notturni verrà corrisposta una maggiorazione unica del 18,50% sulla retribuzione mensile di fatto."
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_A",
+              "description": "Maggiorazione per orari di tipo A, 3x5 e 3x6, 11,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_semicontinuo",
+              "excluded_roles": [
+                "turno_3x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.115",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo A (3x5 e 3x6) : 11,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_B",
+              "description": "Maggiorazione per orari di tipo B, 2x7, 10,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "turno_2x7",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.105",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo B (2x7) : 10,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
+            },
+            {
+              "code": "INDENNITA_ORARIO_C",
+              "description": "Maggiorazione per orari di tipo C, 2x5 e 2x6, 4,5% (Lubrificanti e GPL, artt. 9/10 B)",
+              "monthly": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "role": "due_turni",
+              "excluded_roles": [
+                "turno_3x7",
+                "turno_semicontinuo",
+                "turno_2x7"
+              ],
+              "uncommon_role": true,
+              "percentage_rate": "0.045",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "259; 260",
+                  "section": "Settori Lubrificanti e GPL, artt. 9/10 B",
+                  "quote": "per gli orari di tipo C (2x5 e 2x6) : 4,5%"
+                },
+                "transformation": "A share of the month on the 'retribuzione di fatto costituita esclusivamente dal minimo mensile tabellare, gli aumenti di merito, le eventuali altre eccedenze sul minimo predetto' (p. 259): the minimo and the individual elements, without the EAR, the EDR and the elemento perequativo. The higher one of the roles held.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-25T01:58:00Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-25T01:58:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+                },
+                "note": "Computed 'nel trattamento corrisposto nelle ferie e nei casi di malattia e infortunio' and in the 13th and 14th by twelfths on shifts (p. 260); in the notice (art. 41, p. 271) and in the TFR (art. 42, p. 98). A month of entry or exit is paid 'per le ore effettivamente lavorate in turno' (p. 261): the caller states the part of the month as an individual element, without the role."
+              }
             }
           ]
+        },
+        "accrual_rule": {
+          "min_days": 15,
+          "comparison": "at_least",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                "kind": "associazione",
+                "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                "published_on": "2018-07-19"
+              },
+              "page": "269",
+              "section": "Settori Lubrificanti e GPL, art. 17 - Mensilità aggiuntive",
+              "quote": "Le frazioni di mese pari o superiori a 15 giorni verranno considerate a questi effetti come un dodicesimo. Le frazioni inferiori saranno trascurate."
+            },
+            "transformation": "A part of a month counts from the 15th day, in the tredicesima and in the quattordicesima.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-25T01:58:00Z",
+              "effective_from": "2019-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-25T01:58:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+            }
+          }
         }
       },
       "fibre": {
@@ -26533,7 +28687,148 @@
           "review_id": "2026-12-24-ai-chimica-farmaceutica-federchimica-leave-by-sector"
         }
       }
-    }
+    },
+    "shift_averages": [
+      {
+        "rates": {
+          "turno_3x7": "0.18",
+          "turno_semicontinuo": "0.14",
+          "turno_2x7": "0.04",
+          "due_turni": "0.04"
+        },
+        "thirteenth_rates": {
+          "turno_3x7": "0.18",
+          "turno_semicontinuo": "0.14",
+          "turno_2x7": "0.04",
+          "due_turni": "0.04"
+        },
+        "excluded": [
+          "EAR",
+          "EDR",
+          "ELEMENTO_PEREQUATIVO"
+        ],
+        "excluded_subsectors": [
+          "abrasivi",
+          "lubrificanti"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+              "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+              "kind": "associazione",
+              "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+              "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+              "published_on": "2018-07-19"
+            },
+            "page": "54; 49; 50",
+            "section": "Art. 10 - Computo della maggiorazione per lavoro a turni agli effetti degli istituti contrattuali; art. 9 punto 5",
+            "quote": "le maggiorazioni di cui al punto 5) dell’art. 9 saranno computate nella retribuzione agli effetti delle festività, delle ferie fruite, del trattamento di malattia e infortunio sulla base della maggiorazione media relativa al ciclo completo dei turni al quale il lavoratore partecipa. Tale maggiorazione media sarà computata anche agli effetti della 13ª mensilità"
+          },
+          "transformation": "Art. 9 point 5: 4% by day, 34% by night, 46% by night on the 3x7. An even cycle of two days and a night averages (4 + 4 + 46) / 3 = 18% on the 3x7 and (4 + 4 + 34) / 3 = 14% on the 3x5 and 3x6 (role turno_semicontinuo); two shifts by day are 4% (turno_2x7; due_turni for the 2x5 and 2x6). On the pay of art. 14 point 1, as the premiums.",
+          "note": "The Sunday 33% (point 6) and the amount in cifra of the night (letter H, 'non ha riflesso alcuno') stay out. The article pays a twelfth of the tredicesima for each month on shifts: PeriodFacts.thirteenth_shift_months, every month matured, with a notice, when not stated. Three institutes the article does not name hold the average too, as our reading. NOTICE indemnity of a worker on shifts at the end: art. 2121 c.c. (Normattiva) counts 'ogni altro compenso di carattere continuativo', a law the silence of art. 10 cannot set aside. FERIE left at the end: art. 13 c. 10 (PDF p. 58) has a base of its own, 'nella misura della retribuzione globale di fatto in atto al momento della liquidazione'; art. 7 c. 2 of Directive 2003/88 pays them at the normal remuneration of the ferie taken (Court of Justice, 20 January 2009, C-350/06 and C-520/06, par. 61). 'Ferie fruite' in art. 10 is the argument against. MATERNITY: art. 32 (PDF p. 90) tops up to the 'normale retribuzione globale di fatto' and the text does not settle the average, so the reading more favourable to the worker.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T02:52:00Z",
+            "effective_from": "2019-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T02:52:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-chimica-shift-average-notice-ferie-maternity"
+          }
+        }
+      },
+      {
+        "rates": {
+          "turno_3x7": "0.15",
+          "turno_2x7": "0.015",
+          "due_turni": "0.015"
+        },
+        "thirteenth_rates": {
+          "turno_3x7": "0.15"
+        },
+        "excluded": [
+          "EAR",
+          "EDR",
+          "ELEMENTO_PEREQUATIVO"
+        ],
+        "minimum_roles": [
+          "due_turni",
+          "turno_2x7"
+        ],
+        "subsectors": [
+          "abrasivi"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+              "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+              "kind": "associazione",
+              "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+              "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+              "published_on": "2018-07-19"
+            },
+            "page": "213; 211-212",
+            "section": "Capitolo XVI, art. 9 - Incidenza delle maggiorazioni per lavoro in turni su TFR e 13ª mensilità",
+            "quote": "agli effetti della 13a mensilità sarà aggiunta alla retribuzione da porsi a base del calcolo, nella misura di un terzo del suo ammontare, esclusivamente la percentuale di maggiorazione di cui al punto 10 lettera A), punto 11 lettera B)."
+          },
+          "transformation": "The night of the continuous cycle is 45%: a third is 15% of the pay in the tredicesima, and the average of an even cycle of two days without a premium and a night is 15% in the ferie, holidays, sickness and injury. The 1.5% of two shifts, on minimo and IPO (p. 212), is in the last four alone.",
+          "note": "'Esclusivamente' leaves out the nights of the 3x5 and 3x6 (35%) and of two shifts (20%). The notice indemnity, the ferie left at the end and the maternity hold the two averages as in the chemical sector; here the list names 'delle ferie', without 'fruite'.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T02:52:00Z",
+            "effective_from": "2019-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T02:52:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-chimica-shift-average-notice-ferie-maternity"
+          }
+        }
+      },
+      {
+        "monthly_allowances": [
+          "INDENNITA_TURNO_3X7",
+          "INDENNITA_ORARIO_A",
+          "INDENNITA_ORARIO_B",
+          "INDENNITA_ORARIO_C"
+        ],
+        "subsectors": [
+          "lubrificanti"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+              "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+              "kind": "associazione",
+              "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+              "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+              "published_on": "2018-07-19"
+            },
+            "page": "260; 269",
+            "section": "Settori Lubrificanti e GPL, artt. 9/10 C 2; art. 17",
+            "quote": "nella 13a e 14a mensilità in proporzione ai dodicesimi interi di permanenza ai turni nell’anno di riferimento."
+          },
+          "transformation": "The part of the monthly indemnity in the 13th (1 January to 31 December) and in the 14th (1 July to 30 June) is a twelfth for each month on shifts: PeriodFacts.thirteenth_shift_months and fourteenth_shift_months; every matured month, with a notice, when not stated.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T01:58:00Z",
+            "effective_from": "2019-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T01:58:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+          }
+        }
+      }
+    ]
   },
   "verification": {
     "confidence": "verified",
@@ -27559,6 +29854,129 @@
         ],
         "findings": [
           "CORRECTED: the apprentices of the two sectors were paid the chemical minimo, for category D from 1 July 2026 2,053.03 in place of 1,998.03 (Fibre) and 1,828.44 (Abrasivi)."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-chimica-shift-average",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The average shift premium of art. 10 (PDF p. 54), of the chapter of the Abrasivi (p. 213) and its place in the TFR (art. 42, p. 98).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.shift_averages"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+            "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519"
+          }
+        ],
+        "findings": [
+          "CORRECTED: a shift worker was paid the holidays, the ferie, the sickness, the injury and the tredicesima without the average premium: D1 on the 3x7 from July 2026, 435.65 in the tredicesima and 398.31 on twenty days of ferie."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-chimica-lubrificanti-shift-indemnity",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The monthly shift indemnities of the Lubrificanti e GPL (PDF pp. 259-261), their place in the extra months (pp. 260, 269), in the notice (p. 271) and in the TFR (p. 98), and the fraction of a month that is a twelfth (p. 269).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules.lubrificanti.allowances_by_level",
+          "work_rules.subsector_rules.lubrificanti.accrual_rule",
+          "work_rules.shift_averages"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+            "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519"
+          }
+        ],
+        "findings": [
+          "CORRECTED: a shift worker of the sector was paid no monthly indemnity unless the caller stated it: a D from July 2026 459.73 EUR a month on the 3x7, 285.78 on the 3x5 and 3x6, 260.93 on the 2x7, 111.83 on the 2x5 and 2x6, fourteen times a year.",
+          "CORRECTED: a month of hire or end with exactly 15 days of service was no twelfth of the 13th and 14th: D 207.08 EUR each."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-chimica-shift-average-notice-ferie-maternity",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The average shift premium in the notice indemnity, in the ferie left at the end and in the maternity (arts. 10, 13 c. 10, 32 and 41 of the text of 19 July 2018, PDF pp. 54, 58, 90 and 97; p. 213 for the Abrasivi) and the Sunday of the qualifiche speciali of the Abrasivi (p. 212).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.shift_averages",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands ABR_DOMENICA_QUALIFICHE_SPECIALI"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+            "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519"
+          },
+          {
+            "url": "https://www.normattiva.it/atto/caricaArticolo?art.versione=2&art.idGruppo=267&art.flagTipoArticolo=2&art.codiceRedazionale=042U0262&art.idArticolo=2121&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1942-04-04&art.progressivo=0",
+            "sha256": "d0e0175efc4dd4c7e4cc4d8431ed107547531932ccfc6dc5e078b94f0a45e7ec"
+          },
+          {
+            "url": "https://www.globalhealthrights.org/wp-content/uploads/2013/02/ECJ-2008-Joined-cases-of-Gerhard-Schultz-Hoff-and-Stringer-and-Ors.pdf",
+            "sha256": "574ce038cdb8357825728cd87af6970586764bc8145363849b59f6b9330579be"
+          }
+        ],
+        "findings": [
+          "CORRECTED: the average was in none of the three. D1 on the 3x7 from July 2026: a month of notice 3,093.90 in place of 2,621.95, a day of ferie left 130.56 in place of 110.64, a month of maternity 2,855.91 in place of 2,420.26.",
+          "CORRECTED: the Sunday with compensatory rest was refused to the qualifiche speciali of the Abrasivi stated as impiegati: 12%, 12.02 EUR for eight hours of a D1.",
+          "The judgment of the Court of Justice was read on a copy published by a third party: EUR-Lex did not answer an automated request."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-chimica-farmaceutica-federchimica-clauses-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Closed-text recheck, by a separate model that saw only the pages (text layer) and 42 questions without our answers: the part months and the discontinuous workers, the pay and the premiums by sector, the average shift premium, the monthly indemnity of the Lubrificanti e GPL and the TFR base (PDF pp. 11-12, 16-17, 22-25, 49-59, 68-72, 78-79, 88-90, 97-98, 132-133, 211-214, 219-220, 257-263 and 268-271).",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.subsector_rules",
+          "levels[Q1].fixed_allowances",
+          "levels[Q2].fixed_allowances",
+          "levels[C3].fixed_allowances",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements.supplement_bands",
+          "levels[*].fixed_allowances ELEMENTO_PEREQUATIVO",
+          "work_rules.absence_rules.part_month_less_hours",
+          "work_rules.sunday_holidays.statutory_only_roles",
+          "apprenticeship[0].excluded_elements",
+          "work_rules.shift_averages",
+          "work_rules.subsector_rules.lubrificanti.allowances_by_level",
+          "work_rules.subsector_rules.lubrificanti.accrual_rule"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-premiums",
+          "2026-12-24-ai-chimica-farmaceutica-federchimica-tfr-items",
+          "2026-12-24-ai-chimica-farmaceutica-federchimica-part-month",
+          "2026-12-24-ai-chimica-shift-average",
+          "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+            "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519"
+          }
+        ],
+        "findings": [
+          "MATCH: every amount it worked out is that of the file: the part months 1,203.21, 2,309.62 and 110.64; the premiums of the Fibre, the Abrasivi and the Lubrificanti e GPL; the averages of 18, 14 and 4% and of 15 and 1.5%; the indemnities of 459.73, 285.78, 260.93 and 111.83; the notice of an operaio D of six years, 10,306.54; the items of the TFR.",
+          "OPEN for it, and declared as our reading: the average in the notice indemnity, in the ferie left at the end and in the maternity. It finds the inclusion better grounded; the file now has it.",
+          "OPEN for it, with the reading of the file preferred: no average in the rests of art. 12; no pay for the 4 November of the Abrasivi.",
+          "OPEN for it, against the file: the elemento perequativo of the GPL, 27.00 or 42.00 EUR, and the EAR of the quadri Q1 and Q2 of the Lubrificanti, 180.00 and 158.00 EUR, in the 13th and 14th. It prefers to leave them out; the file pays them, the reading more favourable to the worker.",
+          "DIFFERENT: a worker of 55 years who also has 28 years of contributions keeps for it the sum less 25%; the file reads the 28 years as a second way in, the whole sum staying to whoever has the 55 years.",
+          "CORRECTED on its reading: the Sunday of the qualifiche speciali of the Abrasivi (p. 212, point 7), and the note on the 'dodicesimi interi' of the Lubrificanti e GPL.",
+          "Not compared: the minimi by sector, the travel and transfer allowances, the hire cohorts and the sickness periods."
         ]
       }
     ],

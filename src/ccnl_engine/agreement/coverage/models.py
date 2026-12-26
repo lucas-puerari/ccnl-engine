@@ -53,6 +53,7 @@ from ccnl_engine.variable_pay.commission.models import (
 )
 from ccnl_engine.variable_pay.crew.models import CrewCover
 from ccnl_engine.variable_pay.piecework.models import PieceworkRules
+from ccnl_engine.variable_pay.shift_average.models import ShiftAverage
 from ccnl_engine.working_time.availability.models import IntermittentAvailability
 from ccnl_engine.working_time.call_back.models import CallBack
 from ccnl_engine.working_time.models import TimeSupplements
@@ -196,6 +197,8 @@ class CCNLWorkRules(BaseModel):
     ``crew_cover`` the pay of an absent member shared by the crew;
     ``regular_shift_premiums`` the clause that puts the average premiums of the
     regular shifts in the normal pay (Unimatica arts. 114 and 115);
+    ``shift_averages`` the average shift premium of the days not worked, by
+    sub-sector (Chimica art. 10);
     ``higher_duties`` the difference owed for the duties of a higher level.
     """
 
@@ -260,6 +263,7 @@ class CCNLWorkRules(BaseModel):
     crew_cover: CrewCover | None = None
     regular_shift_premiums: RuleProvenance | None = None
     higher_duties: HigherDutiesPay | None = None
+    shift_averages: tuple[ShiftAverage, ...] = ()
 
 
 class CCNLCoverage(BaseModel):

@@ -54,12 +54,19 @@ def test_a_holiday_on_a_sunday_is_a_25th(
     assert amount(result, "sunday_holiday_2026-11-regular") == Decimal(quota)
 
 
-@pytest.mark.parametrize("role", ["turno_semicontinuo", "turno_3x7"])
-def test_the_shifts_of_the_lubricants_have_none(role: str) -> None:
-    """Art. 11 of the sector (p. 262): the day workers, the 2x5 and the 2x6."""
+@pytest.mark.parametrize(
+    ("role", "gross"),
+    [("turno_semicontinuo", "2770.78"), ("turno_3x7", "2944.73")],
+    ids=["turno_semicontinuo", "turno_3x7"],
+)
+def test_the_shifts_of_the_lubricants_have_none(role: str, gross: str) -> None:
+    """Art. 11 of the sector (p. 262): the day workers, the 2x5 and the 2x6.
+
+    The month is 2,485.00 with the 11.5% or the 18.5% of artt. 9/10, and no more.
+    """
     result = month(11, "D", "lubrificanti", employment={"roles": frozenset({role})})
 
-    assert result.period_gross == Decimal("2485.00")
+    assert result.period_gross == Decimal(gross)
 
 
 def test_the_abrasivi_have_the_patron_saint_too() -> None:

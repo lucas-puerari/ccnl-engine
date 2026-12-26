@@ -31,7 +31,7 @@ from ccnl_engine.termination.notice.period.rules import period_terms
 from ccnl_engine.termination.notice.protection.rules import housed_notice
 from ccnl_engine.termination.notice.regime.rules import regime_unknown
 from ccnl_engine.variable_pay.commission.window.rules import Window
-from ccnl_engine.variable_pay.reflection.services import run_pay_share
+from ccnl_engine.variable_pay.reflection.services import notice_shift_pay, run_pay_share
 from ccnl_engine.variable_pay.shift_premium.rules import shift_average_outside_tfr
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
@@ -68,8 +68,7 @@ class NoticeTerms:
         week_days: Working days of the full-time week, ``None`` when not
             stated; with the national ``holidays`` it counts a notice in
             working days.
-        absences: The documented sickness and work injuries that suspend the
-            notice, by a CCNL that says so (:mod:`.absences`).
+        absences: Sickness and work injuries that suspend the notice (:mod:`.absences`).
         open_absences: Those a clause may suspend a resignation's notice for.
         deferral: The sickness, work injuries and ferie a dismissal notice
             may not start in, by a CCNL that says so (:mod:`.deferral.rules`).
@@ -78,8 +77,7 @@ class NoticeTerms:
         roles: Roles of the worker, ``None`` when not stated.
         training_hours: Hours of the training a longer resignation notice
             follows (:mod:`.training`), ``None`` when not stated.
-        weekly_hours: Contractual weekly hours of the worker, ``None`` when
-            not stated: they select the bands of some hours.
+        weekly_hours: Contractual weekly hours of the worker, if stated.
         protected_parent: Whether a resignation falls in the protected period
             of a parent (``EmploymentPeriod.naspi_case`` protected
             maternity): D.Lgs. 151/2001 art. 55 cc. 1 and 5 give the
@@ -91,12 +89,10 @@ class NoticeTerms:
         regime_unknown: Whether the CCNL sets the notice by the employer's
             sub-sector (Servizi ambientali art. 69 c. 4) and the run states
             none.
-        monthly: Monthly pay of art. 2121 c.c.: base salary, seniority,
-            cash allowances, the elements paid by the hour, the
-            pay share of an agreed diaria and the free board and lodging, a
-            porter's too.
-        yearly_payments: Monthly payments of a year (13 with the 13th, 14
-            with the 14th).
+        monthly: Monthly pay of art. 2121 c.c.: base salary, seniority, cash
+            allowances, the elements paid by the hour, the pay share of an agreed
+            diaria, the shift premium, the free board and lodging, a porter's too.
+        yearly_payments: Monthly payments of a year (13 or 14).
         extra_unpaid: What the extra months of a year leave out of
             ``monthly``: the elements they do not pay.
         outside_tfr: The elements the TFR leaves out, with their ratei.
@@ -245,6 +241,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     board += lodging_in_kind(chain)
     day = ctx.contract.tctx.competence
     payments = yearly_payments(ccnl, day)
+    average, unpaid = notice_shift_pay(ctx, chain, payments)
     month = ccnl.parameters.hourly_divisor.value_at(day)
     month *= part_time_ratio(request) or 1
     paid_by_hour = Decimal(0)
@@ -269,10 +266,13 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         + indemnity_allowances(chain)
         + paid_by_hour
         + run_pay_share(ctx, Window.NOTICE)
+        + average
         + board,
         month_hours=month,
         yearly_payments=payments,
-        extra_unpaid=extra_months_unpaid(chain, payments) + board * (payments - 12),
+        extra_unpaid=extra_months_unpaid(chain, payments)
+        + unpaid
+        + board * (payments - 12),
         outside_tfr=outside_tfr(chain, payments)
         + shift_average_outside_tfr(ccnl, request) * payments / 12,
         rule=f"{name}:work_rules.notice",

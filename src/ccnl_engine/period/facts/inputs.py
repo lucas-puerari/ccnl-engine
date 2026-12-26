@@ -108,6 +108,15 @@ class PeriodFacts:
             the piecework tariffs (Comunicazione art. 54, role
             ``lavorante_a_domicilio``): it takes the place of the monthly pay.
             ``None`` is unknown: the run then has a ``missing_fact`` blocker.
+        thirteenth_shift_months: Months the worker was on shifts, of those the
+            tredicesima of the run pays, a fraction above 15 days counted
+            whole, for a CCNL that puts the average shift premium in it
+            (Chimica art. 10); whole months only for the Lubrificanti e GPL
+            ("dodicesimi interi").  ``None`` is unknown: every matured month
+            counts, with a notice.
+        fourteenth_shift_months: The same for the quattordicesima, of the twelve
+            months it is of, for a CCNL that puts a monthly shift indemnity in it
+            (Chimica, Lubrificanti e GPL artt. 9/10), whole months only.
         piecework_hourly_average: Average hourly profit (utile di cottimo) over
             the paga base of the quarter before, of a worker paid by piecework
             (Federmeccanica, Confapi).  The engine pays it in the CCNL pay of
@@ -127,29 +136,22 @@ class PeriodFacts:
         presence_days: Days actually present at work in this month, for a home
             worker the days paid; ``None`` means not supplied, zero means no
             qualifying days.
-        site_presence_days: Of those days, days actually present at the
-            contractual work site; ``None`` means not supplied.
+        site_presence_days: Those of them at the contractual work site; ``None``
+            means not supplied.
         holidays_as_permit: Day codes (``MM-DD``, ``patron``) of the holidays of
             the month the worker takes as a paid permit, in the place of the
             further day of pay, where the CCNL gives the choice (Cooperative
             sociali art. 60: ``11-04``).  The day of permit needs no event;
             one never taken is paid: leave its code out.  Empty: each holiday
             is paid.
-        events: Variable work events of the run (overtime, absences,
-            bonuses, supplements), each one of the
-            :data:`~ccnl_engine.event.types.WorkEvent` types.  A
-            list is accepted and stored as a tuple.
-        regione: ISO 3166-2:IT region code for the regional surtax, e.g.
-            ``"IT-45"``, ``"IT-BZ"`` / ``"IT-TN"`` for the autonomous
-            provinces.  ``None`` is unknown: when the employer
-            withholds, a ``residence_unknown`` decision and a
-            ``requirement_unresolved`` blocker on
-            ``addizionale_regionale``.
-        comune_belfiore: Belfiore code for the municipal surtax, e.g.
-            ``"F257"``.  ``None`` is unknown: when the employer
-            withholds, a ``residence_unknown`` decision and a
-            ``requirement_unresolved`` blocker on
-            ``addizionale_comunale``.
+        events: Variable work events of the run, each one of the
+            :data:`~ccnl_engine.event.types.WorkEvent` types; a list becomes a tuple.
+        regione: ISO 3166-2:IT region code for the regional surtax, e.g. ``"IT-45"``,
+            ``"IT-BZ"`` / ``"IT-TN"`` for the autonomous provinces.  ``None`` is
+            unknown: when the employer withholds, a ``residence_unknown`` decision and
+            a ``requirement_unresolved`` blocker on ``addizionale_regionale``.
+        comune_belfiore: Belfiore code for the municipal surtax, e.g. ``"F257"``.
+            ``None`` is unknown: the same on ``addizionale_comunale``.
         work_province: ISO 3166-2:IT code of the province where the worker
             works (the site, or the Cassa Edile area), e.g. ``"IT-RG"``.  It
             selects the provincial tables of a CCNL that declares a
@@ -185,6 +187,8 @@ class PeriodFacts:
     shift_premium_average: Decimal | None = None
     service_percentage_pay: Decimal | None = None
     home_work: HomeWorkFacts | None = None
+    thirteenth_shift_months: int | None = None
+    fourteenth_shift_months: int | None = None
     piecework_hourly_average: Decimal | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
@@ -260,14 +264,20 @@ class PeriodFacts:
         validate_presence_days(
             self.presence_days, self.site_presence_days, owner="PeriodFacts"
         )
-        require_int(
-            self.meal_benefit_days,
-            "PeriodFacts.meal_benefit_days",
-            feature=feature,
-            minimum=0,
-            maximum=31,
-            optional=True,
-        )
+        most_of = {
+            "meal_benefit_days": 31,
+            "thirteenth_shift_months": 12,
+            "fourteenth_shift_months": 12,
+        }
+        for name, most in most_of.items():
+            require_int(
+                getattr(self, name),
+                f"PeriodFacts.{name}",
+                feature=feature,
+                minimum=0,
+                maximum=most,
+                optional=True,
+            )
         codes = tuple_of(
             self.holidays_as_permit,
             "PeriodFacts.holidays_as_permit",
