@@ -14,8 +14,8 @@ EBNA print of 2026, PDF pages.
 
 Level 4 in March 2026: 1,656.98; the qualified worker keeps 90.81% of it and an
 apprentice 94.16%: at most 1,598.03.  With 60 school, 20 training and 80 work hours the
-first level has 45% of (80 + 20 x 10%) / 160 = 51.25%, 382.14: the 10% is of the pay
-of the year.
+first level has 45% of (80 + 20 x 10%) / 160 = 51.25%, 382.14: the training is
+paid "10 per cento di quella che gli sarebbe dovuta" (p. 131), the pay of the year.
 """
 
 from __future__ import annotations

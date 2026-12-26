@@ -2,10 +2,9 @@
 
 EBNA print of 2026, PDF pages.
 
-- Art. 18 ter (pp. 110-112): "4 settimane",
-  20 days on five days a week and 24 on six; "25 giorni lavorativi" for the impiegati
-  past 18 years; a twelfth for each month, "le frazioni di mese superiori ai 15
-  giorni" as a month.
+- Art. 18 ter (pp. 110-112): "4 settimane", 20 days on five days a week and 24 on
+  six; "4 settimane più 5 giorni retribuiti" for the impiegati past 18 years; a
+  twelfth for each month, "la frazione di mese superiore ai 15 giorni" as a month.
 - Art. 18: 32 hours in place of the abolished holidays, those not taken by April of
   the next year paid.  Art. 19: 16 hours of permits, 8 more past 40 flexible hours;
   Orafi and Odontotecnica 8 more past 48.

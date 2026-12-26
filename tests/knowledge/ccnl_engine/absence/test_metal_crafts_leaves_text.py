@@ -196,8 +196,18 @@ def test_a_month_out_of_the_seniority(
         (Decimal(5), None, 8, "49.77"),
         (Decimal(16), 2, 9, "159.27"),
         (Decimal("0.5"), None, 8, "4.98"),
+        (Decimal(10), None, 9, "99.55"),
+        (Decimal(40), 5, 12, "398.18"),
     ],
-    ids=["bereavement", "return-or-exam", "union-officer", "training", "shift-meal"],
+    ids=[
+        "bereavement",
+        "return-or-exam",
+        "union-officer",
+        "training",
+        "shift-meal",
+        "assembly",
+        "safety-representative",
+    ],
 )
 def test_a_paid_leave_keeps_the_month_whole(
     hours: Decimal, days: int | None, last: int, deducted: str
@@ -230,3 +240,13 @@ def test_the_rest_of_the_overtime_is_not_paid() -> None:
 
     assert (found["evt0"], found["evt1"]) == (Decimal("124.43"), Decimal("19.91"))
     assert result.extra_months == crafts_run(month=6).extra_months
+
+
+@pytest.mark.parametrize(("hours", "deducted"), [(8, "79.64"), (3, "29.86")])
+def test_an_absence_comes_off_by_its_hours(hours: int, deducted: str) -> None:
+    """Arts. 23 bis (p. 121) and 28 (p. 147): 9.954566 an hour, no day at a 26th."""
+    absence = AbsenceEvent(
+        date(2026, 3, 9), Decimal(hours), suspends_accrual=False, no_pay_due=True
+    )
+
+    assert posted(crafts_run(absence))["evt0"] == Decimal(deducted)

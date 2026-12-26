@@ -7,7 +7,7 @@ EBNA print of 2026, PDF pages.
 - Arts. 29 bis and 29 ter: the thirteenth is a month of the "retribuzione globale di
   fatto", a twelfth for each month, a fraction past 15 days counting whole.
 - Art. 18 bis: a holiday on a Sunday is a sixth of the week for the operai, a 26th of
-  the month for the impiegati, the patron saint of these alone; 4 November is kept on
+  the month for the impiegati, the patron saint included; 4 November is kept on
   the first Sunday of the month.
 - Art. 30 point XI and the article on the "maneggio di denaro": 30% and 6% of the
   minimum.
@@ -209,7 +209,7 @@ def test_the_thirteenth_of_an_apprentice() -> None:
         (10, _OPERAIO, "06-24", "1722.14"),
         (11, _OPERAIO, "06-24", "1876.41"),
         (11, _IMPIEGATO, "06-24", "1876.15"),
-        (11, _OPERAIO, "11-08", "1876.41"),
+        (11, _OPERAIO, "11-08", "1943.54"),
         (11, _IMPIEGATO, "11-08", "1943.16"),
     ],
     ids=[
@@ -226,7 +226,7 @@ def test_the_holidays_on_a_sunday(
     """1 November 2026 is a Sunday and keeps 4 November: two quotas.
 
     An operaio 2 x 40 / 6 x 10.070173 = 134.27; an impiegato 2 x 1,742.14 / 26 =
-    134.01, and 67.01 more for a patron saint of Sunday 8 November.
+    134.01; 67.13 and 67.01 more for a patron saint of Sunday 8 November.
     """
     result = crafts_run(
         month=month, category=category, firm={"patron_saint_day": patron}

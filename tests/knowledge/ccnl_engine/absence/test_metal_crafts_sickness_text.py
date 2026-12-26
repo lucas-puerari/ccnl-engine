@@ -188,3 +188,17 @@ def test_the_patron_saint_in_an_illness(
 
     assert paid.get("crnz") == (Decimal(waiting) if waiting else None)
     assert (paid["abs"], paid["intg"]) == (Decimal("398.19"), Decimal(top_up))
+
+
+def test_an_illness_on_the_power_lines() -> None:
+    """Art. 30 point XI (p. 161): the 30% of the minimum goes on in an illness.
+
+    Five days are 40 / 173 of 1,722.14 + 497.09 = 513.12 and INPS pays half of two,
+    205.25 / 2.
+    """
+    ill = _ill(
+        date(2026, 3, 9), date(2026, 3, 13), month=3, roles=frozenset({"stesura_linee"})
+    )
+    paid = _paid(ill)
+
+    assert (paid["abs"], paid["inps"]) == (Decimal("513.12"), Decimal("102.63"))

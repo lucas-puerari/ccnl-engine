@@ -1067,7 +1067,7 @@
       "calculation": "src/ccnl_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[union-officer]"
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[assembly]"
       ],
       "remediation": "Recheck Art. 10 (EBNA 2026, p. 36) when the text changes. The month is paid whole: the caller states no absence."
     },
@@ -1227,7 +1227,7 @@
       "calculation": "src/ccnl_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[union-officer]"
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[safety-representative]"
       ],
       "remediation": "Recheck Annex 2 point 2.2.3 (EBNA 2026, p. 265) when the text changes. The month is paid whole: the caller states no absence."
     },
@@ -1620,7 +1620,7 @@
       "variant": "fixed_term_prior_service",
       "source": {
         "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
-        "section": "Art. 25 (EBNA 2026, p. 127)"
+        "section": "Art. 25 (EBNA 2026, p. 128)"
       },
       "discriminant": "fixed_term_prior_service",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
@@ -1629,7 +1629,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_increments_of_two_years[two-years-operaio]"
       ],
-      "remediation": "Recheck Art. 25 (EBNA 2026, p. 127) when the text changes. The caller states the start of the seniority (SeniorityFact), the earlier terms with gaps up to twelve months inside it."
+      "remediation": "Recheck Art. 25 (EBNA 2026, p. 128) when the text changes. The caller states the start of the seniority (SeniorityFact), the earlier terms with gaps up to twelve months inside it."
     },
     {
       "id": "seniority_max_5",
@@ -2607,9 +2607,9 @@
       "calculation": "src/ccnl_engine: travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_allowances_of_a_task[stesura_linee-allowance_LINEE_ITINERANTI-497.09]"
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_an_illness_on_the_power_lines"
       ],
-      "remediation": "Recheck Art. 30 point XI (EBNA 2026, p. 161) when the text changes. The 30% is an element of the month, so it is in the pay the illness is measured on."
+      "remediation": "Recheck Art. 30 point XI (EBNA 2026, p. 161) when the text changes. The 30% is an element of the month, so the illness is paid on it for all its days: the days of point V are fewer."
     },
     {
       "id": "travel_allowance_mountain_10",
@@ -2855,8 +2855,10 @@
       "calculation": "src/ccnl_engine: unpaid_absence",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[assembly]",
         "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[bereavement]",
         "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[return-or-exam]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[safety-representative]",
         "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[shift-meal]",
         "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[training]",
         "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[union-officer]"
@@ -2908,11 +2910,8 @@
       "calculation": "src/ccnl_engine: unpaid_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[bereavement]",
-        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[return-or-exam]",
-        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[shift-meal]",
-        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[training]",
-        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[union-officer]"
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_an_absence_comes_off_by_its_hours[3-29.86]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_an_absence_comes_off_by_its_hours[8-79.64]"
       ],
       "remediation": "Recheck Arts. 23 bis and 23 ter (EBNA 2026, p. 121) when the text changes. The hours not worked come off the month at the hourly pay."
     },
