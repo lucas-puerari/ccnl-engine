@@ -52,7 +52,7 @@ from ccnl_engine.sickness.issue.handlers import (
     episode_limitations,
 )
 from ccnl_engine.sickness.notice.rules import episode_terms
-from ccnl_engine.sickness.owed.rules import kept_share
+from ccnl_engine.sickness.owed.rules import hourly_share
 from ccnl_engine.sickness.pay.guarantee.rules import within_wage_guarantee
 from ccnl_engine.sickness.pay.handlers import EpisodePay, episode_pay
 from ccnl_engine.sickness.short.rules import short_notice, with_short_deduction
@@ -210,9 +210,8 @@ def _post_percentages(
     days: tuple[tuple[date, int], ...],
     ctx: _EventHandlerCtx,
 ) -> None:
-    """Add the percentages of the sick ``days``, less a missed medical check."""
-    owed = None if terms.rules is None else terms.rules.ccnl.owed
-    kept = {day: kept_share(event, owed, index, day) for day, index in days}
+    """Add the percentages the CCNL owes on the sick ``days`` to the effect."""
+    kept = {day: hourly_share(event, terms.rules, index, day) for day, index in days}
     length = terms.history.offset(event) + event.days
     absence = None if ctx.insured is None else ctx.insured.absence
     post_absence(effect, absence, "sickness", days, length, ctx, kept)

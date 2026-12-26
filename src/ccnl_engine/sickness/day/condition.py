@@ -11,9 +11,19 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.cumulation.rules import CcnlDay
     from ccnl_engine.sickness.day.models import SickPayRules
 
-__all__ = ["day_conditions"]
+__all__ = ["day_conditions", "in_probation"]
 
 _ZERO = Decimal(0)
+
+
+def in_probation(rules: SickPayRules, day: date) -> bool:
+    """Return whether ``day`` is in a probation the CCNL treatment starts after.
+
+    Returns:
+        False when the CCNL has no such condition or its end is not stated.
+    """
+    until = rules.worker.probation_until
+    return rules.ccnl.after_probation and until is not None and day <= until
 
 
 def day_conditions(
@@ -26,8 +36,7 @@ def day_conditions(
         pays after; and the hospital share of the day, zero off a stay, on
         such a day or past the comporto.
     """
-    until = rules.worker.probation_until
-    not_yet = rules.ccnl.after_probation and until is not None and day <= until
+    not_yet = in_probation(rules, day)
     entitlement = rules.ccnl.entitlement
     if entitlement is not None:
         not_yet = not_yet or entitlement.before_service(day, rules.worker.hired_on)

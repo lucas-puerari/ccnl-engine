@@ -62,13 +62,15 @@ def building_payslip(
     individual: tuple[IndividualElement, ...] = (),
     hired: date = _HIRED,
     ended: date | None = None,
+    probation: date | None = None,
     apprentice: Apprentice | None = None,
     dues: str | None = None,
     withholdings: tuple[PersonalWithholding, ...] = (),
 ) -> PeriodResult:
     """Return the payslip of ``worker``: CCNL, level, category, then any role.
 
-    Hired on 1 May 2025 unless ``hired`` (up to ``ended``), with 25,000 of
+    Hired on 1 May 2025 unless ``hired`` (up to ``ended``, on trial to
+    ``probation``), with 25,000 of
     employment income in the year before ``year``; ``hours`` are the
     ones worked by an operaio, ``at_levels`` those of them on the duties of a
     higher level, ``contributable`` those the contributions are on when they
@@ -92,7 +94,9 @@ def building_payslip(
                 level_code=level,
                 category=WorkerCategory(category),
                 contract_type=apprentice or Permanent(),
-                employment_period=EmploymentPeriod(hired, ended),
+                employment_period=EmploymentPeriod(
+                    hired, ended, probation_until=probation
+                ),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 sector=EmploymentSector.PRIVATE,
                 pension_fund=NoPensionFund(),

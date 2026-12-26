@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.errors import MissingRuleError
+from ccnl_engine.sickness.day.condition import in_probation
 
 if TYPE_CHECKING:
     from datetime import date
@@ -17,7 +18,13 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.models import SicknessEpisode
     from ccnl_engine.sickness.owed.models import OwedSickPay
 
-__all__ = ["kept_share", "owed_treatment", "pay_share", "share_without"]
+__all__ = [
+    "hourly_share",
+    "kept_share",
+    "owed_treatment",
+    "pay_share",
+    "share_without",
+]
 
 _ONE = Decimal(1)
 _ZERO = Decimal(0)
@@ -81,6 +88,26 @@ def kept_share(
     if index <= owed.missed_check_days:
         return _ZERO
     return 1 - owed.missed_check_share
+
+
+def hourly_share(
+    episode: SicknessEpisode, rules: SickPayRules | None, index: int, day: date
+) -> Decimal:
+    """Return the share of the pay by the hour the CCNL owes on ``day``.
+
+    The coefficients and the percentages of an operaio paid by the hour are
+    apart from the rates of :func:`owed_treatment`: in the probation the CCNL
+    pays neither (Edilizia artigianato art. 27: "all'operaio e all'apprendista
+    non in prova").
+
+    Returns:
+        Zero in a probation the CCNL pays after, else :func:`kept_share`.
+    """
+    if rules is None:
+        return kept_share(episode, None, index, day)
+    if in_probation(rules, day):
+        return _ZERO
+    return kept_share(episode, rules.ccnl.owed, index, day)
 
 
 def owed_treatment(

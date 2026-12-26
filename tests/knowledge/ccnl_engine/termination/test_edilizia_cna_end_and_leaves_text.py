@@ -116,6 +116,18 @@ def test_the_hours_of_study_are_150() -> None:
         )
 
 
+def test_the_hours_of_study_of_a_part_time_are_in_proportion() -> None:
+    """Art. 97 (p. 144): half the week, 75 hours; one more is refused."""
+    kind, day = StudyPermitKind.RIGHT_TO_STUDY, date(2026, 3, 9)
+    whole = StudyPermitEvent(day, kind, Decimal(4), Decimal(71))
+    plain = building_payslip(_FIFTH, weekly=20).period_gross
+
+    assert building_payslip(_FIFTH, weekly=20, events=(whole,)).period_gross == plain
+    beyond = StudyPermitEvent(day, kind, Decimal(1), Decimal(75))
+    with pytest.raises(InvalidInputError):
+        building_payslip(_FIFTH, weekly=20, events=(beyond,))
+
+
 @pytest.mark.parametrize(
     ("overnight", "refunded", "expenses", "amount"),
     [(True, "both", 120, "18.00"), (False, "one", 30, "4.50")],

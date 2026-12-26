@@ -16,6 +16,7 @@ from ccnl_engine.sickness.cumulation.rules import CcnlDay
 from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.sickness.owed.models import OwedSickPay
 from ccnl_engine.sickness.owed.rules import (
+    hourly_share,
     kept_share,
     owed_treatment,
     pay_share,
@@ -209,3 +210,47 @@ def test_without_a_missed_check_the_whole_share_is_kept() -> None:
     episode = SicknessEpisode("e", date(2026, 3, 2), date(2026, 3, 10))
 
     assert kept_share(episode, None, 1, date(2026, 3, 2)) == 1
+
+
+@pytest.mark.parametrize(
+    ("probation", "day", "after", "share"),
+    [
+        pytest.param(10, 10, True, "0", id="last-day-of-it"),
+        pytest.param(10, 11, True, "1", id="day-after"),
+        pytest.param(None, 1, True, "1", id="end-not-stated"),
+        pytest.param(10, 1, False, "1", id="paid-from-the-start"),
+    ],
+)
+def test_the_pay_by_the_hour_starts_after_the_probation(
+    probation: int | None, day: int, after: bool, share: str
+) -> None:
+    """The coefficients and the percentages of a day, for who is out of it."""
+    until = None if probation is None else date(2026, 9, probation)
+    rules = cast(
+        "SickPayRules",
+        SimpleNamespace(
+            ccnl=SimpleNamespace(owed=None, after_probation=after),
+            worker=SimpleNamespace(probation_until=until),
+        ),
+    )
+    assert hourly_share(_ill(), rules, day, date(2026, 9, day)) == _D(share)
+
+
+def test_the_pay_by_the_hour_of_a_missed_check() -> None:
+    """The clause of the CCNL lowers it; without rules there is no clause."""
+    rules = cast(
+        "SickPayRules",
+        SimpleNamespace(
+            ccnl=SimpleNamespace(
+                owed=OwedSickPay(missed_check_days=10, missed_check_share=_D("0.25")),
+                after_probation=True,
+            ),
+            worker=SimpleNamespace(probation_until=None),
+        ),
+    )
+    ill = _ill(missed=True)
+    assert hourly_share(ill, rules, 10, _FIRST) == _D(0)
+    assert hourly_share(ill, rules, 11, _FIRST) == _D("0.75")
+    assert hourly_share(_ill(), None, 1, _FIRST) == _D(1)
+    with pytest.raises(MissingRuleError):
+        hourly_share(ill, None, 1, _FIRST)

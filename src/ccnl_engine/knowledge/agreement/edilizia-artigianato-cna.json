@@ -1370,8 +1370,8 @@
           {
             "code": "lavori_in_acqua",
             "description": "Lavori in acqua o melma oltre 12 cm (art. 23 A 14)",
-            "rate": "0.17",
-            "extra_rate": "0.35",
+            "rate": "0.16",
+            "extra_rate": "0.28",
             "cumulative": true
           },
           {
@@ -1482,16 +1482,16 @@
             "section": "Art. 23 Indennità per lavori speciali disagiati",
             "quote": "Agli operai che lavorano nelle condizioni di disagio in seguito elencate vanno corrisposte, in aggiunta alla retribuzione, le indennità personali sottoindicate da computarsi sugli elementi della retribuzione di cui al punto 3), lett. a) dell’Art. 25 [...] In situazione extra si trovano le seguenti province: Bologna, Ferrara, Genova, La Spezia, Lecce, Modena, Parma, Piacenza, Ravenna, Savona."
           },
-          "transformation": "For each block of hours the caller states (HardshipWorkEvent), the hours times the hourly elements of Art. 25 point 3 times the share of each condition: national column, or the extra one in the ten provinces named. The print of 2025 leaves the figures of nn. 6 and 8 blank: 8 and 17, 10 and 10 are those of the text of 1 October 2004 (CNEL 656, sha256 23376fa653cb048e50226ede92079d17cd9bc8417ba6bc809a0e4e7151d1dc5c), whose other rows are the same but nn. 14, 16 and 17, on which the print in force prevails. DECLARED READING: the shares of conditions that hold together add up, as nothing in the article says that the higher absorbs the lower (the industry text does); with that rule two conditions of 17% and 13% would pay 17% alone, 1.46 an hour less at level 3. The gallerie (18% and 20% at most) and the alta montagna are set locally: the event states their share. Not in the base of the 4.95% and of the 18.5% (Arts. 7 and 21).",
+          "transformation": "For each block of hours the caller states (HardshipWorkEvent), the hours times the hourly elements of Art. 25 point 3 times the share of each condition: national column, or the extra one in the ten provinces named. The figures are those of the text signed on 15 October 2025 (CNEL 224212, sha256 2f0ed6307013f33074f2febb7bebb48911882c1d026590cdf1384c0b8bf0ee95, PDF pp. 34-36, page images). The print differs in three rows, and the signed text prevails: it leaves nn. 6 and 8 blank (signed: 8 and 17, 10 and 10), and gives 17 and 35 for n. 14, water or mud above 12 cm (signed: 16 and 28). DECLARED READING: the shares of conditions that hold together add up, as nothing in the article says that the higher absorbs the lower (the industry text does); with that rule two conditions of 17% and 13% would pay 17% alone, 1.46 an hour less at level 3. The gallerie (18% and 20% at most) and the alta montagna are set locally: the event states their share. Not in the base of the 4.95% and of the 18.5% (Arts. 7 and 21).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-26T14:25:57Z",
+            "extraction_timestamp": "2026-12-26T18:10:30Z",
             "effective_from": "2025-05-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-26T14:25:57Z",
+            "verified_at": "2026-12-26T18:10:30Z",
             "verification_status": "verified",
-            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-operai-occasional"
+            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
           }
         },
         "tfr_provenance": {
@@ -6523,7 +6523,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
     "verification_status": "unverified",
-    "source_hash": "f229c17a3a95604b968d08b6931a8b2bae89118f027f0c451b040e258afebbb3",
+    "source_hash": "bfd3edc6a207a29d868295906438fa3aeba7c8ae2d3a340c35c92daa34db629f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7956,22 +7956,23 @@
             "section": "Art. 27 Trattamento in caso di malattia (operai)",
             "quote": "In caso di malattia l’operaio non in prova ha diritto alla conservazione del posto per un periodo di nove mesi consecutivi, senza interruzione dell’anzianità. L’operaio con un’anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo di dodici mesi consecutivi, senza interruzione dell’anzianità. [...] a) per il 1°, 2°, 3° giorno nel caso la malattia superi 6 giorni:............................ 0,5495; b) per il 1°, 2°, 3° giorno nel caso la malattia superi 12 giorni:.......................... 1,0495; c) dal 4° al 20° giorno, per le giornate indennizzate, dall’I.N.P.S.:................... 0,3795; d) dal 21° al 180° giorno, per le giornate indennizzate dall’I.N.P.S.:................ 0,1565; e) dal 181° al 365° giorno, per le sole giornate non indennizzate dall’I.N.P.S.:.......0,5495; [...] Il trattamento economico giornaliero come sopra determinato è corrisposto dall’impresa all’operaio per sei giorni la settimana escluse le festività."
           },
-          "transformation": "The operai paid by the hour: the employer pays, six days a week without the holidays, the hourly minimo, ex contingenza and indennità territoriale di settore times one sixth of the weekly hours, times 0.5495 or 1.0495 for the first three days of an illness of more than 6 or 12 days, 0.3795 for days 4-20 and 0.1565 for days 21-180 the INPS pays, 0.5495 for days 181-365; the INPS indemnity is apart. Job kept 9 consecutive months (274 days), 12 above three and a half years; several illnesses 274 days in 20 months, 365 in 24 (comporto_windows). The relapse the INPS recognises follows the INPS for the coefficients (the chain of the episode). The indennità territoriale di settore is among the elements the article names. An unjustified absence in the calendar month before the start takes 1/173 off the treatment for each hour (PDF pp. 56, 58). A missed medical check loses the treatment whole for the first ten days and by half after them (Art. 87, PDF p. 132).",
+          "transformation": "The operai paid by the hour: the employer pays, six days a week without the holidays, the hourly minimo, ex contingenza and indennità territoriale di settore times one sixth of the weekly hours, times 0.5495 or 1.0495 for the first three days of an illness of more than 6 or 12 days, 0.3795 for days 4-20 and 0.1565 for days 21-180 the INPS pays, 0.5495 for days 181-365; the INPS indemnity is apart. Job kept 9 consecutive months (274 days), 12 above three and a half years; several illnesses 274 days in 20 months, 365 in 24 (comporto_windows). The relapse the INPS recognises follows the INPS for the coefficients (the chain of the episode). The indennità territoriale di settore is among the elements the article names. An unjustified absence in the calendar month before the start takes 1/173 off the treatment for each hour (PDF pp. 56, 58). A missed medical check loses the treatment whole for the first ten days and by half after them (Art. 87, PDF p. 132). In the probation the CCNL pays nothing: the treatment is of 'all’operaio e all’apprendista non in prova', the 18.5% runs within a job kept to the operaio 'non in prova', and the illness 'sospende il rapporto di lavoro' (p. 56). DECLARED READING: the 4.95% of the waiting days of a short illness stops too; paid, it would be about 4.45 for a day of eight hours at level 3.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T15:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T18:10:30Z",
             "effective_from": "2025-05-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T15:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T18:10:30Z",
             "verification_status": "verified",
-            "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sickness"
+            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
           }
         },
         "owed": {
           "missed_check_days": 10,
           "missed_check_share": "0.5"
-        }
+        },
+        "after_probation": true
       },
       "impiegato": {
         "carenza_integration_rate": "1",
@@ -8467,18 +8468,19 @@
             "section": "Art. 28 Trattamento in caso di infortunio sul lavoro o malattia professionale",
             "quote": "Durante l’assenza dal lavoro per infortunio o malattia professionale, l’impresa, entro i limiti della conservazione del posto di cui al presente articolo, è tenuta ad erogare mensilmente all’operaio non in prova un trattamento economico giornaliero pari all’importo che risulta moltiplicando le quote orarie sotto indicate della retribuzione costituita dal minimo di paga base, dalla indennità territoriale di settore e dall’indennità di contingenza, per il numero di ore corrispondente alla divisione per sette dell’orario contrattuale settimanale in vigore nella circoscrizione durante l’assenza per infortunio o malattia professionale. A partire dal 1° novembre 2004 è introdotta una prestazione collaterale, integrativa di quanto dovuto per legge dal datore di lavoro. [...] a) dal 1° giorno successivo al giorno di infortunio o dalla data di inizio della malattia professionale e fino al 90° giorno di assenza: 0,2538 b) dal 91° giorno in poi: 0,0574 [...] Il trattamento economico giornaliero come sopra determinato è corrisposto dall’impresa all’operaio per tutte le giornate indennizzate dall’I.N. A.I.L. comprese le domeniche. In caso di contratto di lavoro a tempo parziale, il trattamento economico giornaliero si ottiene moltiplicando le quote orarie di cui al settimo comma per il numero delle ore di lavoro giornaliere risultanti dalla divisione per sette dell’orario settimanale convenuto."
           },
-          "transformation": "Each calendar day of the inability, Sundays and holidays included, from day 1 after the injury (the injury day is 0) to day 90 at 0.2538 and from day 91 at 0.0574 of the hourly base (minimo and contingenza over the hourly divisor) times the weekly hours over seven: the contracted weekly hours of a part-time worker, else 40. Paid to the operai paid by the hour, beside the statutory waiting period and the INAIL indemnity, which INAIL pays to the worker. The indennità territoriale di settore is provincial and the bundle holds no table of it for this CCNL: the base takes the minimo and the contingenza. The impiegati and the quadri have their own treatment (injury_rules_by_category). The indennità territoriale di settore is among the elements the article names. An unjustified absence in the calendar month before the start takes 1/173 off the treatment for each hour (PDF pp. 56, 58). An occupational disease (WorkInjuryEvent.disease_days_before) keeps the job, and the treatment and the accrual of the percentages with it (Art. 21, p. 42: 'nei limiti della conservazione del posto'), nine months, also in all within twelve (pp. 56-57): 274 days as for the sickness, the days stated before taken off. Without that fact an absence is paid as an injury, with a notice past the 274th day.",
+          "transformation": "Each calendar day of the inability, Sundays and holidays included, from day 1 after the injury (the injury day is 0) to day 90 at 0.2538 and from day 91 at 0.0574 of the hourly base (minimo and contingenza over the hourly divisor) times the weekly hours over seven: the contracted weekly hours of a part-time worker, else 40. Paid to the operai paid by the hour, beside the statutory waiting period and the INAIL indemnity, which INAIL pays to the worker. The indennità territoriale di settore is provincial and the bundle holds no table of it for this CCNL: the base takes the minimo and the contingenza. The impiegati and the quadri have their own treatment (injury_rules_by_category). The indennità territoriale di settore is among the elements the article names. An unjustified absence in the calendar month before the start takes 1/173 off the treatment for each hour (PDF pp. 56, 58). An occupational disease (WorkInjuryEvent.disease_days_before) keeps the job, and the treatment and the accrual of the percentages with it (Art. 21, p. 42: 'nei limiti della conservazione del posto'), nine months, also in all within twelve (pp. 56-57): 274 days as for the sickness, the days stated before taken off. Without that fact an absence is paid as an injury, with a notice past the 274th day. In the probation (p. 58) the coefficients are not due, being of the 'operaio non in prova'; the percentage of Art. 21 is, 'sempre che, superato il periodo di prova medesimo, l’operaio sia confermato in servizio'. DECLARED READING: that percentage is paid in the month, as the confirmation comes later; an employer that does not confirm the operaio takes it back, about 16.60 for a day of eight hours at level 3 while the firm owes the whole 18.5%.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T20:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T18:10:30Z",
             "effective_from": "2025-05-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T20:00:00Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T18:10:30Z",
             "verification_status": "verified",
-            "review_id": "2026-12-07-ai-edilizia-artigianato-cna-injury"
+            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
           }
-        }
+        },
+        "after_probation": "everyone"
       },
       "marriage_leave": {
         "net_basis": false,
@@ -9577,7 +9579,7 @@
       "right_to_study": {
         "hours": "150",
         "years": 3,
-        "part_time_proportional": false,
+        "part_time_proportional": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -9592,16 +9594,16 @@
             "section": "Art. 86 Diritto allo studio",
             "quote": "Il lavoratore potrà richiedere permessi retribuiti per un massimo di 150 ore in un triennio, usufruibile anche in un solo anno. Tale norma si applica nelle imprese con almeno 8 dipendenti"
           },
-          "transformation": "150 paid hours in three years, for a worker past the probation of a firm of at least eight employees. The article sets no proportion for a part time.",
+          "transformation": "150 paid hours in three years, for a worker past the probation of a firm of at least eight employees. For a part time the hours follow the working time: 'tutti gli istituti contrattuali, saranno proporzionati all’orario di lavoro concordato' (Art. 97, PDF p. 144).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-26T14:25:57Z",
+            "extraction_timestamp": "2026-12-26T18:10:30Z",
             "effective_from": "2025-05-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-26T14:25:57Z",
+            "verified_at": "2026-12-26T18:10:30Z",
             "verification_status": "verified",
-            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-operai-occasional"
+            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
           }
         }
       }
@@ -11220,6 +11222,31 @@
           "DECLARED READING: Art. 97 (part time) names the numbers 1 to 6, 8 and 9. The numbers of the print pay the scatti and the cassa too and are kept; those of the signed text would leave them out.",
           "DECLARED READING: the elements 1 to 12 of Arts. 62 to 65 keep any other allowance, n. 12 of the print and n. 13 of the signed text.",
           "The contribution for the union representatives has no amount in the text in force: the firm that owes it states it."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "x",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224212",
+            "sha256": "2f0ed6307013f33074f2febb7bebb48911882c1d026590cdf1384c0b8bf0ee95"
+          }
+        ],
+        "findings": [
+          "x"
         ]
       }
     ]

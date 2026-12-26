@@ -48,6 +48,37 @@ def _paid(
     return {i.item_id.split("_evt0_")[-1]: i.amount for i in result.pay_items}
 
 
+def _on_trial(
+    event: SicknessEpisode | WorkInjuryEvent, until: date | None
+) -> dict[str, Decimal]:
+    """Return the month of a worker on trial ``until`` a day.
+
+    Returns:
+        The amounts by line.
+    """
+    result = building_payslip(
+        "edilizia-artigianato-cna 3 operaio",
+        hours=80,
+        probation=until,
+        events=(event,),
+    )
+    return {i.item_id.split("_evt0_")[-1]: i.amount for i in result.pay_items}
+
+
+def _percentages(paid: dict[str, Decimal]) -> dict[str, Decimal]:
+    """Return the 4.95% and the 18.5% the absence adds to those of the hours.
+
+    Returns:
+        The amounts by line, without the accruals and the contributions.
+    """
+    return {
+        code: amount
+        for code, amount in paid.items()
+        if code.startswith(("riposi_annui_", "cassa_edile_"))
+        and not code.endswith(("-regular", "_accrual", "_er", "_emp"))
+    }
+
+
 def _illness(ended: int, **facts: object) -> SicknessEpisode:
     return SicknessEpisode(
         episode_id="march",
@@ -138,3 +169,39 @@ def test_the_indennita_territoriale_is_in_the_base() -> None:
     )
     paid = {i.item_id.split("_evt0_")[-1]: i.amount for i in result.pay_items}
     assert (paid["crnz"], paid["intg"]) == (Decimal("134.52"), Decimal("185.81"))
+
+
+@pytest.mark.parametrize(
+    ("probation", "pay"),
+    [
+        (date(2026, 3, 31), ["0", "0"]),
+        # out of it from Friday the 6th: five payable days but Sunday the 8th
+        (date(2026, 3, 5), ["0", "142.19"]),
+        (date(2026, 3, 1), ["123.53", "170.63"]),
+    ],
+    ids=["whole", "ends_in_the_illness", "over"],
+)
+def test_an_illness_in_the_probation_is_not_paid(
+    probation: date, pay: list[str]
+) -> None:
+    """Art. 27: "all'operaio e all'apprendista non in prova", nor the 18.5%."""
+    paid = _on_trial(_illness(11), probation)
+    assert [paid.get(k, Decimal(0)) for k in ("crnz", "intg")] == [
+        Decimal(v) for v in pay
+    ]
+
+
+def test_the_percentages_of_an_illness_in_the_probation() -> None:
+    """Art. 27: the 18.5% runs with the job kept, of who is out of the probation."""
+    assert _percentages(_on_trial(_illness(11), date(2026, 3, 31))) == {}
+    assert _percentages(_on_trial(_illness(11), None))
+
+
+def test_an_injury_in_the_probation_keeps_the_percentage_alone() -> None:
+    """Art. 28 (p. 58): no coefficient; the percentage of Art. 21, if confirmed."""
+    injury = WorkInjuryEvent(date(2026, 3, 9), date(2026, 3, 29))
+    after, on_trial = (_on_trial(injury, day) for day in (None, date(2026, 3, 31)))
+    assert after["intg"] == Decimal("326.03")
+    assert "intg" not in on_trial
+    assert _percentages(on_trial) == _percentages(after)
+    assert _percentages(on_trial)["cassa_edile_injury0"] == Decimal("66.54")

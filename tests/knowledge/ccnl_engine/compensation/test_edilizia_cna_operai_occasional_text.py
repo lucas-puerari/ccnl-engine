@@ -131,11 +131,20 @@ def test_the_diaria(roles: str, pay: str) -> None:
         (("pioggia_neve", "scavo_oltre_3_50"), "IT-RM", "15.29"),
         (("scavo_cimiteri",), "IT-RM", "7.19"),
         (("scavo_cimiteri",), "IT-RA", "15.29"),
-        (("lavori_in_acqua",), "IT-RM", "15.29"),
+        # 16 and 28 in the signed text; the print has 17 and 35
+        (("lavori_in_acqua",), "IT-RM", "14.39"),
+        (("lavori_in_acqua",), "IT-RA", "25.18"),
         # nothing says that the higher absorbs the lower: 16% and 5%
         (("demolizione_pericolanti", "martelli_pneumatici"), "IT-RM", "18.88"),
     ],
-    ids=["rain_and_digging", "graves", "graves_extra", "water", "two_together"],
+    ids=[
+        "rain_and_digging",
+        "graves",
+        "graves_extra",
+        "water",
+        "water_extra",
+        "two_together",
+    ],
 )
 def test_the_hardship(conditions: tuple[str, ...], province: str, pay: str) -> None:
     """Art. 23: each share on the eight hours, added up."""
