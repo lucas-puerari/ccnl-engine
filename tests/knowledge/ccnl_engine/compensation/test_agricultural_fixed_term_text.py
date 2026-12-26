@@ -9,6 +9,9 @@ R is the renewal of 28 May 2026, C the CCNL of 23 May 2022 (PDF pages).
 - Art. 58 (R p. 35): the TFR, 8.63% of the salario contrattuale; "per le ore di
   lavoro non ordinario, svolto a titolo non occasionale", 10%.
 - Art. 50 (R p. 30): 13.00 euro a month, 0.50 a day, without EBAN.
+- Arts. 21 and 22 (R pp. 14 and 16): the workers of letters b) and c) "possono essere
+  retribuiti con le stesse modalità previste per gli operai a tempo indeterminato",
+  the 13th and the 14th "proporzionati alle giornate lavorate e rapportati a 312".
 
 Area 2, 100 hours of March 2026: 1,330.25 / 169 x 100 = 787.13; the provincial
 wage 200.00 a month more: 118.34 on the hours.
@@ -21,9 +24,13 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import HolidayWorkEvent, OvertimeEvent
+from ccnl_engine import PayrollRun
+from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.events import AbsenceEvent, HolidayWorkEvent, OvertimeEvent
+from ccnl_engine.inputs import FixedTerm
 from tests.knowledge.ccnl_engine.employment.agri_builders import (
     FLOWERS,
+    agri_run,
     otd_run,
     posted,
     provincial,
@@ -33,6 +40,8 @@ pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
 
 D = Decimal
 _DAY = date(2026, 3, 10)
+_AS_PERMANENT = FixedTerm(renewals=0, paid_as_permanent=True)
+_MARCH = EmploymentPeriod(date(2026, 3, 9), date(2026, 3, 31))
 
 
 @pytest.mark.parametrize(
@@ -100,3 +109,43 @@ def test_the_quota_of_who_does_not_pay_eban() -> None:
 
     assert found["eban_otd_element"] == D("7.69")
     assert found["tfr"] == D("67.93")
+
+
+@pytest.mark.parametrize(
+    ("sector", "wage"), [("agricoli", "1330.25"), (FLOWERS, "1367.21")]
+)
+def test_the_month_of_who_is_paid_as_a_permanent(sector: str, wage: str) -> None:
+    """The month of a permanent worker, no terzo elemento and no increment."""
+    found = posted(agri_run(sector=sector, contract_type=_AS_PERMANENT))
+
+    assert found["base_salary"] == D(wage)
+    assert not {"terzo_elemento", "seniority"} & found.keys()
+
+
+def test_the_thirteenth_by_the_days_over_312() -> None:
+    """Hired on 8 April: 20 days of April and 8 months of 26, 1,398.09 x 228 / 312."""
+    result = agri_run(
+        month=12,
+        run=PayrollRun.thirteenth(2026, 12),
+        contract_type=_AS_PERMANENT,
+        employment_period=EmploymentPeriod(date(2026, 4, 8)),
+    )
+
+    assert posted(result)["base_salary"] == D("1021.68")
+
+
+@pytest.mark.parametrize(
+    ("absent", "paid"),
+    [((), "85.27"), ((date(2026, 3, 18),), "81.01")],
+    ids=["twenty-days", "a-day-without-pay"],
+)
+def test_the_ratei_of_a_short_term(absent: tuple[date, ...], paid: str) -> None:
+    """From 9 to 31 March: 1,330.25 x 20 / 312, x 19 / 312; the ferie are paid too."""
+    events = [AbsenceEvent(day, D("6.5"), working_days=1) for day in absent]
+    found = posted(
+        agri_run(*events, contract_type=_AS_PERMANENT, employment_period=_MARCH)
+    )
+
+    assert found["extra_month_thirteenth"] == D(paid)
+    assert found["extra_month_fourteenth"] == D(paid)
+    assert "leave_ferie" in found

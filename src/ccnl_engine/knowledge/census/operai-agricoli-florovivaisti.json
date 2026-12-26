@@ -108,11 +108,13 @@
         "section": "Art. 36 (renewal of 28 May 2026, p. 22)"
       },
       "discriminant": "under_sixteen",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.leave_rules.ferie_accrual",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 36 (renewal of 28 May 2026, p. 22): OPEN. The clause sends to the law, thirty days for who is under sixteen: an apprentice of first level of fifteen years. The run accrues 26. Read as calendar days thirty are the 26 of a week of six and nothing is missing; read as working days four a year are, 99.15 at Area 2 with 45% of the pay (4 x 55.08 x 45%). Read the law in force and decide."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_agricultural_leave_text.py::test_the_leave_of_who_is_under_sixteen"
+      ],
+      "remediation": "Recheck Art. 36 (renewal of 28 May 2026, p. 22) when the text changes."
     },
     {
       "id": "apprenticeship_first_and_third_level_pay",
@@ -445,11 +447,17 @@
         "section": "Artt. 21 e 22 (renewal of 28 May 2026, p. 14)"
       },
       "discriminant": "paid_as_permanent",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.accrual_rule_fixed_term",
       "calculation": "src/ccnl_engine: fixed_term",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Artt. 21 e 22 (renewal of 28 May 2026, p. 14): OPEN. The parties may pay the workers of letters b) and c) as the permanent ones, their 13th and 14th by the days worked over 312. The caller states a permanent contract, whose twelfths go by the month: with twenty days worked in a month 113.69 for 87.46 on each extra month at Area 2 in March 2026 (1,364.33 / 12 and x 20 / 312). Model the ratei by the day."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_month_of_who_is_paid_as_a_permanent[agricoli-1330.25]",
+        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_month_of_who_is_paid_as_a_permanent[florovivaisti-1367.21]",
+        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_thirteenth_by_the_days_over_312",
+        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_ratei_of_a_short_term[a-day-without-pay]",
+        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_ratei_of_a_short_term[twenty-days]"
+      ],
+      "remediation": "Recheck Artt. 21 e 22 (renewal of 28 May 2026, p. 14) when the text changes."
     },
     {
       "id": "fourteenth_month_agricultural_otd",
@@ -1897,11 +1905,15 @@
         "section": "Art. 88 (CCNL of 23 May 2022, p. 76)"
       },
       "discriminant": "contributo_contrattuale",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.health_funds",
       "calculation": "src/ccnl_engine: union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 88 (CCNL of 23 May 2022, p. 76): OPEN. The firm and the worker pay a contribution for each day of work and the share of the worker is withheld, but 'modalità ed entità di tale contributo sono determinate da appositi accordi', which are not in the two texts. Find the accords; the run withholds nothing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_the_contributo_contrattuale[trento]",
+        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_the_contributo_contrattuale[verona]",
+        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_the_contributo_contrattuale_without_its_shares"
+      ],
+      "remediation": "Recheck Art. 88 (CCNL of 23 May 2022, p. 76) when the text changes."
     },
     {
       "id": "union_dues_delegation",

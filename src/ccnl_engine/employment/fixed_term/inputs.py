@@ -120,13 +120,17 @@ class FixedTerm:
             below the level of its duties (Comunicazione artigianato art. 38
             bis: two levels in the first half, one in the second).  The caller
             states the level of the duties.
+        paid_as_permanent: Whether the employer pays the worker as a permanent
+            one, where the CCNL lets it and else pays him by the hour with a
+            percentage (operai agricoli artt. 21-22: who has more than 100
+            days a year guaranteed, or 180 in one employment).
 
     Raises:
         InvalidInputError: When ``renewals`` or ``qualifying_years`` is not
             a non-negative int, ``planned_months`` not a positive int,
             ``term_ends_on`` or ``first_term_ends_on`` not a date,
-            ``naspi_exclusion`` names no exclusion or ``peak_period`` or
-            ``entry_pay`` is not a bool.
+            ``naspi_exclusion`` names no exclusion or ``peak_period``,
+            ``entry_pay`` or ``paid_as_permanent`` is not a bool.
     """
 
     renewals: int | None = None
@@ -137,6 +141,7 @@ class FixedTerm:
     term_ends_on: date | None = None
     first_term_ends_on: date | None = None
     entry_pay: bool = False
+    paid_as_permanent: bool = False
     type: Literal["fixed_term"] = field(default="fixed_term", init=False)
 
     def __post_init__(self) -> None:  # noqa: D105
@@ -175,7 +180,8 @@ class FixedTerm:
                 feature=_FEATURE,
             )
             object.__setattr__(self, "naspi_exclusion", exclusion)
-        require_bool(self.entry_pay, "FixedTerm.entry_pay", feature=_FEATURE)
+        for name in ("entry_pay", "paid_as_permanent"):
+            require_bool(getattr(self, name), f"FixedTerm.{name}", feature=_FEATURE)
         if self.peak_period is not None:
             require_bool(self.peak_period, "FixedTerm.peak_period", feature=_FEATURE)
 

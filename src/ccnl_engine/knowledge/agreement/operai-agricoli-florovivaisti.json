@@ -100,7 +100,12 @@
       },
       {
         "kind": "info",
-        "text": "OPERAI A TEMPO DETERMINATO: the hours worked x the wage / 169, and the terzo elemento of 30.44% on them (art. 50, R p. 29: holidays 5.45%, ferie, 13th and 14th 8.33% each). 5.45% is 17 days of 312, as many as the listed holidays with the four abolished ones: no holiday, no ferie and no extra month is paid apart. 100 hours: 787.13 + 239.60. It is paid on the overtime hours too, 'nella misura in atto per le ore ordinarie' (C pp. 48-50). The hours worked on a holiday are among the hours the caller states, and the event adds the supplement alone. The parties may agree the pay of an OTI for the workers of arts. 21 and 22 b) and c) (R pp. 13-16): the caller then states a permanent contract."
+        "text": "OPERAI A TEMPO DETERMINATO: the hours worked x the wage / 169, and the terzo elemento of 30.44% on them (art. 50, R p. 29: holidays 5.45%, ferie, 13th and 14th 8.33% each). 5.45% is 17 days of 312, as many as the listed holidays with the four abolished ones: no holiday, no ferie and no extra month is paid apart. 100 hours: 787.13 + 239.60. It is paid on the overtime hours too, 'nella misura in atto per le ore ordinarie' (C pp. 48-50). The hours worked on a holiday are among the hours the caller states, and the event adds the supplement alone. "
+      },
+      {
+        "kind": "info",
+        "text": "FIXED-TERM WORKERS PAID AS PERMANENT: the workers of letters b) and c) of arts. 21 and 22 (R pp. 13-16), more than 100 days a year guaranteed or over 180 in one employment, 'possono essere retribuiti con le stesse modalità previste per gli operai a tempo indeterminato' (FixedTerm.paid_as_permanent): the monthly wage, the ferie and the holidays, no terzo elemento. The 13th and the 14th go by the days over 312, 85.27 each for the twenty days from 9 to 31 March 2026 at 1,330.25, where a permanent worker has a twelfth, 110.85. DECLARED READING: the days with pay and no work count as worked, 4.26 a day on each extra month; a day without pay does not.",
+        "capability": "additional_months"
       },
       {
         "kind": "info",
@@ -147,7 +152,7 @@
       },
       {
         "kind": "info",
-        "text": "FERIE: 26 days a year for the permanent workers, a twelfth for each month of who is hired or leaves, more than fifteen days counting as one (art. 36, R p. 22). The days left at the end are paid a 26th of the month each (art. 50, R p. 29): 110.85 for one month of service at Area 2, 1,330.25 / 12. The days are 26 whatever the week the caller states. For who is under sixteen art. 36 sends to the law, thirty days: the run keeps 26, four days a year short if the thirty are working days, 99.15 for an apprentice at 45%."
+        "text": "FERIE: 26 days a year for the permanent workers, a twelfth for each month of who is hired or leaves, more than fifteen days counting as one (art. 36, R p. 22). The days left at the end are paid a 26th of the month each (art. 50, R p. 29): 110.85 for one month of service at Area 2, 1,330.25 / 12. The days are 26 whatever the week the caller states. For who is under sixteen art. 36 sends to art. 23 of L. 977/1967, in force since 23 October 1999: 'non può essere inferiore a giorni 30', 20 past sixteen (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1967-10-17;977~art23!vig=). DECLARED READING: the law says days and not working days, so they are of the calendar, and the 26 of a week of six are 30.33: nothing more is due. As working days they would be four more, 99.15 a year for an apprentice at 45%."
       },
       {
         "kind": "info",
@@ -192,7 +197,8 @@
       },
       {
         "kind": "info",
-        "text": "CONTRIBUTO CONTRATTUALE: art. 88 (C p. 76) has the firm and the worker pay a contribution for each day of work, the share of the worker withheld. Its amount is in separate accords, not in these texts: the run does not withhold it."
+        "text": "CONTRIBUTO CONTRATTUALE (CAC): art. 88 (C p. 76) has the firm and the worker pay it for each day of work, the share of the worker withheld, 'modalità ed entità' by separate accords. The provinces set it: 0.30% each in Trento (https://ebta.it/imprese/contribuzione-ad-ebta), 0.20% the firm and 0.80% the worker in Verona (https://agribi.verona.it/it-IT/ente-bilaterale). The employer names the fund assistenza_contrattuale in EmployerProfile.contractual_funds with the shares of its province in fund_rates, on the INPS pay: 3.08 or 8.21 withheld on 1,026.73. Named without them, nothing is withheld and the run says so; not named, nothing is said. INPS collected a national share too (circ. 85/1998): its amount of today was not found.",
+        "capability": "bilateral_funds"
       },
       {
         "kind": "info",
@@ -572,7 +578,34 @@
         ]
       },
       "overtime_tfr_second_level": true,
-      "holiday_hours_in_worked": true
+      "holiday_hours_in_worked": true,
+      "as_permanent": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "verbale-ccnl-operai-agricoli-2026-05-28-flai",
+            "title": "Verbale di accordo di rinnovo del CCNL operai agricoli e florovivaisti, 28 maggio 2026 (FLAI CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/Verbale-di-accordo-CCNL-operai-agricoli-e-florovivaisti-maggio-2026.pdf",
+            "published_on": "2026-05-28",
+            "sha256": "487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa"
+          },
+          "page": "14",
+          "section": "Artt. 21 e 22 - Operai a tempo determinato, agricoli (p. 14) e florovivaisti (p. 16)",
+          "quote": "A decorrere dal 1.1.2003 gli operai di cui alle lettere b) e c) possono essere retribuiti con le stesse modalità previste per gli operai a tempo indeterminato. I ratei di tredicesima e quattordicesima mensilità verranno proporzionati alle giornate lavorate e rapportati a 312 giorni lavorativi annui."
+        },
+        "transformation": "The employer that chooses it (FixedTerm.paid_as_permanent) pays the monthly wage, the 13th, the 14th and the ferie of a permanent worker, and no terzo elemento, which stands for them. Letters b) (more than 100 days a year guaranteed in the contract) and c) (over 180 days in one employment) alone: the caller states it for them. The text does not name the ferie; they are among the 'stesse modalità', since the terzo elemento that pays them stops.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T23:45:15Z",
+          "effective_from": "2022-06-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T23:45:15Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-agri-close"
+        }
+      }
     },
     "employer_funds": [
       {
@@ -792,6 +825,40 @@
             ]
           }
         }
+      },
+      {
+        "code": "assistenza_contrattuale",
+        "description": "Contributo contrattuale (CAC), art. 88",
+        "rate_base": "inps_pay",
+        "extra_months": true,
+        "on_statement": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-operai-agricoli-2022-2025-flai",
+              "title": "CCNL operai agricoli e florovivaisti 23 maggio 2022 (FLAI CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf",
+              "published_on": "2022-05-23",
+              "sha256": "49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c"
+            },
+            "page": "76",
+            "section": "Art. 88 - Contributo contrattuale",
+            "quote": "I datori di lavoro ed i lavoratori a titolo di assistenza contrattuale, sono tenuti a versare a favore delle rispettive Organizzazioni sindacali nazionali e provinciali stipulanti il presente Contratto ed i contratti provinciali, un contributo per ogni giornata di lavoro. Modalità ed entità di tale contributo sono determinate da appositi accordi. La quota a carico del lavoratore sarà trattenuta dal datore di lavoro e da questi versata, unitamente alla propria."
+          },
+          "transformation": "The text prints no measure: the fund has no amount here, is posted when the employer names it, at the shares of its province (EmployerProfile.fund_rates), on the INPS pay of the run, the base INPS collects it on (circ. 85/1998, 'sulla stessa base imponibile'). The provinces differ, on the pages of their bodies read on 27 December 2026: Trento 0.30% the firm and 0.30% the worker (https://ebta.it/imprese/contribuzione-ad-ebta), Verona 0.20% and 0.80% (https://agribi.verona.it/it-IT/ente-bilaterale). On 100 hours at Area 2 with the terzo elemento, 1,026.73, the worker is withheld 3.08 in Trento and 8.21 in Verona. No national accord with today's amount was found.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T23:46:41Z",
+            "effective_from": "2022-06-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T23:46:41Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-agri-close"
+          }
+        }
       }
     ],
     "renewals": [
@@ -905,6 +972,37 @@
           "verified_at": "2026-12-26T22:30:52Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-agri-pay"
+        }
+      }
+    },
+    "accrual_rule_fixed_term": {
+      "comparison": "working_days_26",
+      "unpaid_periods_deducted": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "verbale-ccnl-operai-agricoli-2026-05-28-flai",
+            "title": "Verbale di accordo di rinnovo del CCNL operai agricoli e florovivaisti, 28 maggio 2026 (FLAI CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/Verbale-di-accordo-CCNL-operai-agricoli-e-florovivaisti-maggio-2026.pdf",
+            "published_on": "2026-05-28",
+            "sha256": "487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa"
+          },
+          "page": "14",
+          "section": "Artt. 21 e 22 - Operai a tempo determinato, agricoli (p. 14) e florovivaisti (p. 16)",
+          "quote": "A decorrere dal 1.1.2003 gli operai di cui alle lettere b) e c) possono essere retribuiti con le stesse modalità previste per gli operai a tempo indeterminato. I ratei di tredicesima e quattordicesima mensilità verranno proporzionati alle giornate lavorate e rapportati a 312 giorni lavorativi annui."
+        },
+        "transformation": "312 days a year are 26 a month: a month accrues its days from Monday to Saturday over 26, a whole month a twelfth, and each day absent without pay takes a twenty-sixth off. DECLARED READING, for the worker: the days with pay and no work (ferie, holidays, sickness) count as worked, since the 312 days of the year hold them; at Area 2 in March 2026 each is worth 4.37 on each extra month (1,364.33 / 312).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T23:45:15Z",
+          "effective_from": "2022-06-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T23:45:15Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-agri-close"
         }
       }
     }
@@ -1900,7 +1998,7 @@
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "0e8d5a061d598fe60ac57a4f00d2b214d71a386c7472791a9cbdbf8df9cb1500",
+    "source_hash": "5b2118fa3db4fbd7e21e094c006e6ea8210cff396dd3c819be602a4b6bb5b80d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4699,7 +4797,7 @@
         "date": "2026-12-27",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The pay of the month: the provincial wage, the minimi, the extra months, the holidays, EBAN and the union dues, read clause by clause on the signed renewal of 28 May 2026 and on the CCNL of 23 May 2022. Written at 00:37.",
+        "scope": "The pay of the month: the provincial wage, the minimi, the extra months, the holidays, EBAN and the union dues, read clause by clause on the signed renewal of 28 May 2026 and on the CCNL of 23 May 2022. Written at 00:13.",
         "independence": "same_process",
         "checked": [
           "parameters.provincial_pay",
@@ -4741,7 +4839,7 @@
         "date": "2026-12-27",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The hour of the supplements, the part time, the travel, the TFR of the overtime and the apprentices of first and third level. Written at 00:37.",
+        "scope": "The hour of the supplements, the part time, the travel, the TFR of the overtime and the apprentices of first and third level. Written at 00:13.",
         "independence": "same_process",
         "checked": [
           "work_rules.time_supplements",
@@ -4775,7 +4873,7 @@
         "date": "2026-12-27",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Ferie, injury, fines, maternity, marriage leave, parental leave and study permits. Written at 00:37.",
+        "scope": "Ferie, injury, fines, maternity, marriage leave, parental leave and study permits. Written at 00:13.",
         "independence": "same_process",
         "checked": [
           "work_rules.subsector_rules.florovivaisti.injury_rules",
@@ -4808,7 +4906,7 @@
         "date": "2026-12-27",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The coverage notes, rewritten on the two texts: 24 before, 29 now. Written at 00:37.",
+        "scope": "The coverage notes, rewritten on the two texts: 24 before, 29 now. Written at 00:13.",
         "independence": "same_process",
         "checked": [
           "coverage.notes.0.text",
@@ -4854,6 +4952,35 @@
         "findings": [
           "Every note names the page of the signed renewal or of the CCNL of 2022 and the euro of its reading; the notes on other sites, on the CNEL code and on the history of the file are gone.",
           "The note on the apprentice INPS rates was not read again."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-agri-close",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clauses left open: the fixed-term workers paid as permanent, the contributo contrattuale and the ferie under sixteen. Written at 00:47.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fixed_term_pay.as_permanent",
+          "parameters.accrual_rule_fixed_term",
+          "parameters.health_funds.2"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/Verbale-di-accordo-CCNL-operai-agricoli-e-florovivaisti-maggio-2026.pdf",
+            "sha256": "487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa"
+          },
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf",
+            "sha256": "49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c"
+          }
+        ],
+        "findings": [
+          "Who is paid as permanent has the 13th and the 14th by the days over 312 (arts. 21 and 22, R pp. 14 and 16): 85.27 each for 9-31 March 2026 at Area 2, 110.85 by the month before.",
+          "The contributo contrattuale of art. 88 (C p. 76) is withheld at the shares of the province the employer states; before the run withheld nothing.",
+          "The thirty days of art. 23 of L. 977/1967 are days of the calendar: 26 working days hold them."
         ]
       }
     ],

@@ -29,7 +29,7 @@ from ccnl_engine.compensation.fixed_term.rules import (
     overtime_tfr,
     with_fixed_term_pay,
 )
-from ccnl_engine.errors import OutOfScopeError
+from ccnl_engine.errors import InvalidInputError, OutOfScopeError
 from ccnl_engine.events import OvertimeEvent
 from ccnl_engine.inputs import (
     ContributableHours,
@@ -313,3 +313,32 @@ def test_a_clause_the_rule_does_not_touch(
     own = with_fixed_term_pay(ccnl, WorkerCategory.OPERAIO, FixedTerm())
 
     assert getattr(own.work_rules, kept) == getattr(ccnl.work_rules, kept)
+
+
+def test_an_otd_paid_as_a_permanent_keeps_the_ccnl() -> None:
+    """Arts. 21-22: the monthly pay, the ferie and the holidays of an operaio OTI."""
+    ccnl = load_ccnl(_CCNL_ID)
+    contract = FixedTerm(renewals=0, paid_as_permanent=True)
+
+    assert with_fixed_term_pay(ccnl, WorkerCategory.OPERAIO, contract) is ccnl
+
+
+@pytest.mark.parametrize(
+    "ccnl_id", ["cooperative-consorzi-agricoli", "commercio-confcommercio"]
+)
+def test_no_clause_lets_an_employer_pay_as_a_permanent(ccnl_id: str) -> None:
+    """Refused with the pay of a fixed term and no clause, and without that pay."""
+    contract = FixedTerm(renewals=0, paid_as_permanent=True)
+
+    with pytest.raises(InvalidInputError) as raised:
+        with_fixed_term_pay(load_ccnl(ccnl_id), WorkerCategory.OPERAIO, contract)
+
+    error = raised.value
+    assert (error.field, error.feature) == (
+        "FixedTerm.paid_as_permanent",
+        "base_salary",
+    )
+    assert str(error).startswith(
+        "FixedTerm.paid_as_permanent must be false: no clause of the CCNL lets the "
+        "employer choose it; got True"
+    )

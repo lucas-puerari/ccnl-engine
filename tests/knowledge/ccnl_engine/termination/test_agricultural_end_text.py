@@ -11,6 +11,8 @@ R is the renewal of 28 May 2026, C the CCNL of 23 May 2022 (PDF pages).
 - Arts. 7 and 50 (C p. 10-11, R p. 30): EBAN 0.30%, or 13.00 euro a month, out of the
   TFR.  Art. 8 (R p. 7): the provincial funds.
 - Art. 47 (C p. 51): the tools lost are withheld.  Art. 89 (C p. 76): the union dues.
+- Art. 88 (C p. 76): the contributo contrattuale, whose "modalità ed entità" are
+  "determinate da appositi accordi".
 
 Area 2 hired in January 2020, March 2026: 1,364.33 and 52.47 for San Giuseppe.
 """
@@ -25,6 +27,8 @@ import pytest
 
 from ccnl_engine.inputs import (
     EmploymentPeriod,
+    FundRate,
+    FundRateBase,
     PensionFundEnrolment,
     PersonalWithholding,
     PersonalWithholdingKind,
@@ -132,6 +136,35 @@ def test_eban(funds: frozenset[str], paid: list[str]) -> None:
 
     assert found == paid
     assert _tfr(result) == D("104.95")
+
+
+@pytest.mark.parametrize(
+    ("firm", "worker", "paid"),
+    [("0.003", "0.003", ["3.08", "3.08"]), ("0.002", "0.008", ["2.05", "8.21"])],
+    ids=["trento", "verona"],
+)
+def test_the_contributo_contrattuale(firm: str, worker: str, paid: list[str]) -> None:
+    """Art. 88 (C p. 76): the shares of the province on the INPS pay, 1,026.73.
+
+    100 hours of a fixed-term worker, 787.13 + 239.60 of terzo elemento.
+    """
+    rate = FundRate(D(firm), D(worker), FundRateBase.INPS_PAY)
+    stated = {
+        "contractual_funds": frozenset({"eban_otd", "assistenza_contrattuale"}),
+        "fund_rates": {"assistenza_contrattuale": rate},
+    }
+
+    found = amounts(otd_run("100", firm=stated), "assistenza_contrattuale")
+    assert sorted(str(a) for a in found) == paid
+
+
+def test_the_contributo_contrattuale_without_its_shares() -> None:
+    """Named without a rate, nothing is posted and the run says so."""
+    named = {"contractual_funds": frozenset({"eban", "assistenza_contrattuale"})}
+    result = agri_run(firm=named)
+
+    assert amounts(result, "assistenza_contrattuale") == []
+    assert "contractual_fund_rate_unknown" in {i.code for i in result.issues}
 
 
 def test_the_dues_of_a_delegation() -> None:

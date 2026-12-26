@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.employment.fixed_term.inputs import NaspiExclusion
 from ccnl_engine.employment.inputs import FixedTerm
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.validators import reject
 from ccnl_engine.working_time.inputs import OvertimeEvent
 from ccnl_engine.working_time.tfr.models import SupplementTfr
 
@@ -40,13 +41,14 @@ def covers(ccnl: CCNL, category: WorkerCategory | None, contract_type: object) -
     Returns:
         ``True`` for a fixed-term worker of a category of
         ``parameters.fixed_term_pay``, seasonal when the rule is
-        ``seasonal_only``.
+        ``seasonal_only`` and not paid as a permanent one.
     """
     rule = ccnl.parameters.fixed_term_pay
     return (
         rule is not None
         and isinstance(contract_type, FixedTerm)
         and category in rule.categories
+        and not contract_type.paid_as_permanent
         and (
             not rule.seasonal_only
             or contract_type.naspi_exclusion is NaspiExclusion.SEASONAL
@@ -98,6 +100,17 @@ def _own_leave(work: CCNLWorkRules) -> LeaveRules | None:
     return found.model_copy(update={"ferie_accrual": None, "permits": ()})
 
 
+def _check_as_permanent(rule: FixedTermPay | None, contract_type: object) -> None:
+    stated = isinstance(contract_type, FixedTerm) and contract_type.paid_as_permanent
+    if stated and (rule is None or rule.as_permanent is None):
+        reject(
+            "FixedTerm.paid_as_permanent",
+            "false: no clause of the CCNL lets the employer choose it",
+            value=True,
+            feature="base_salary",
+        )
+
+
 def with_fixed_term_pay(
     ccnl: CCNL, category: WorkerCategory | None, contract_type: object
 ) -> CCNL:
@@ -113,9 +126,12 @@ def with_fixed_term_pay(
         ``ccnl`` unchanged, or a copy with the hourly pay, the monthly
         payments, the banked hours alone (:func:`_own_leave`), no Sunday-holiday
         clause, the TFR base (:func:`_own_tfr`) and the supplements
-        (:func:`_own_supplements`) of the fixed-term worker.
+        (:func:`_own_supplements`) of the fixed-term worker.  A worker stated
+        paid as a permanent one with no clause for it is refused with an
+        ``InvalidInputError``.
     """
     rule = ccnl.parameters.fixed_term_pay
+    _check_as_permanent(rule, contract_type)
     if rule is None or not covers(ccnl, category, contract_type):
         return ccnl
     parameters = ccnl.parameters.model_copy(
