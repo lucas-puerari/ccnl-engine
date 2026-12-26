@@ -48,6 +48,8 @@ class FundScope(EmployerSubsectors):
         association_share: Part of the rate of the firm the members of an
             association do not owe
             (:mod:`~ccnl_engine.fund.health.association.rules`; FASC, FAI).
+        first_term_alone: Whether the months of a fixed term are those first
+            agreed, without the extensions (FISM: "anche se seguita da proroga").
         in_place_of: Code of the pension fund of the CCNL whose firm share is
             not owed to the workers this fund covers (Logistica art. 50 c. 2,
             Priamo); ``None`` for none.
@@ -67,6 +69,7 @@ class FundScope(EmployerSubsectors):
     floor: FundFloor | None = None
     disputed_solidarity: Decimal = Field(default=Decimal(0), ge=0, lt=1)
     association_share: Decimal = Field(default=Decimal(0), ge=0, lt=1)
+    first_term_alone: bool = False
     in_place_of: str | None = None
 
     @model_validator(mode="after")

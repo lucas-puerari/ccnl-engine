@@ -110,7 +110,7 @@
       },
       {
         "kind": "info",
-        "text": "HEALTH FUND (art. 45 bis; from 30 June 2026 art. 6 of the accord of 7 July 2026, p. 6): 7.00 and then 7.042 a month, all of the employer, and the INPS solidarity of 10%, taken on top of it. A fixed term enters by the length first agreed: 'nel caso in cui la durata originaria sia inferiore a tre mesi, anche se seguita da proroga di qualsiasi durata, rimane escluso'. The run reads the whole term, extensions included: for a term of two months made longer it posts 7.74 a month of employer cost that is not due. The pay and the net of the worker do not change."
+        "text": "HEALTH FUND (art. 45 bis; from 30 June 2026 art. 6 of the accord of 7 July 2026, p. 6): 7.00 and then 7.042 a month, all of the employer, and the INPS solidarity of 10%, taken on top of it. A fixed term enters by the length first agreed: 'nel caso in cui la durata originaria sia inferiore a tre mesi, anche se seguita da proroga di qualsiasi durata, rimane escluso'. For a term made longer the caller states the last day first agreed (FixedTerm.first_term_ends_on): without it the run takes the term as never extended, and for one of two months made longer it posts 7.74 a month of employer cost that is not due."
       },
       {
         "kind": "info",
@@ -1043,6 +1043,7 @@
           }
         },
         "minimum_fixed_term_months": 3,
+        "first_term_alone": true,
         "solidarity_rate": "0.1",
         "provenance": {
           "status": "verified",
@@ -1059,7 +1060,7 @@
             "section": "Art. 45 bis, as rewritten from 30 June 2026",
             "quote": "A tutti i dipendenti con rapporto di lavoro a tempo indeterminato, compresi gli apprendisti, e a tempo determinato con contratti di durata iniziale superiore a tre mesi, è garantito l'istituto dell'Assistenza Sanitaria Integrativa (ASI). [...] Il contributo di cui al presente articolo non costituisce reddito imponibile [...] ed è assoggettato al solo contributo di solidarietà pari al 10%."
           },
-          "transformation": "Paid by the employer alone, for every permanent worker, apprentice and fixed term of three months or more at the start: the clause gives it to a term 'superiore a tre mesi' and takes it from one 'inferiore a tre mesi', so exactly three months is DECLARED in, more favourable to the worker (21.13 euro); the 10% solidarity contribution on it. A part-timer has it whole: the clause gives one amount 'per ciascun dipendente'.",
+          "transformation": "Paid by the employer alone, for every permanent worker, apprentice and fixed term of three months or more at the start: the clause gives it to a term 'superiore a tre mesi' and takes it from one 'inferiore a tre mesi', so exactly three months is DECLARED in, more favourable to the worker (21.13 euro); the 10% solidarity contribution on it. The length is the one first agreed, an extension apart ('durata iniziale' in art. 45 bis, p. 35, of 2025 too): FixedTerm.first_term_ends_on. A part-timer has it whole: the clause gives one amount 'per ciascun dipendente'.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -6859,7 +6860,7 @@
     "effective_until": null,
     "source": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
     "verification_status": "verified",
-    "source_hash": "24655c5a771eaf15da1bbe0eb220fbdf3626b9c08c2641ed254addd9241a2b53",
+    "source_hash": "9b6916a46ffb62d6aa5ecd7f26eec1af458ef8628a889cf5fd1ffa339f5a27fb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
