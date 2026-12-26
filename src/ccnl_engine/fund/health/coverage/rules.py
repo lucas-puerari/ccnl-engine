@@ -52,8 +52,8 @@ def excluded(
     ``excludes_probation``, a month starting within the probation are left out
     too (the month it ends in, for a fund with ``late_entry_whole``, is
     covered, but not for who leaves before it ends), the months counted within
-    the year of the run with ``fixed_term_months_in_year``.  A fixed term without
-    an end is covered.
+    the year of the run with ``fixed_term_months_in_year`` and those first agreed
+    with ``first_term_alone``.  A fixed term without an end is covered.
 
     Returns:
         True when the worker is not covered.
@@ -70,7 +70,7 @@ def excluded(
     hours, minimum = request.weekly_hours, fund.minimum_weekly_hours
     if minimum is not None and hours is not None and Decimal(hours.value) < minimum:
         return True
-    period, months = request.employment_period, fund.minimum_fixed_term_months
+    period = request.employment_period
     if (
         fund.excludes_probation
         and period is not None
@@ -78,14 +78,26 @@ def excluded(
         and day < _covered_from(fund, period.probation_until, period.ended_on)
     ):
         return True
-    if (
-        months is None
-        or not isinstance(request.contract_type, FixedTerm)
-        or period is None
-        or period.ended_on is None
-    ):
+    return _too_short(fund, request, day)
+
+
+def _too_short(
+    fund: ContractualFund, request: PeriodCalculationRequest, day: date
+) -> bool:
+    """Return whether the fixed term of the run is shorter than the fund asks.
+
+    Returns:
+        ``False`` for a fund without a minimum, for another contract and for a
+        term without an end.
+    """
+    contract, period = request.contract_type, request.employment_period
+    months = fund.minimum_fixed_term_months
+    if months is None or not isinstance(contract, FixedTerm) or period is None:
         return False
-    start, end = period.started_on, period.ended_on
+    first = contract.first_term_ends_on if fund.first_term_alone else None
+    start, end = period.started_on, first or period.ended_on
+    if end is None:
+        return False
     if fund.fixed_term_months_in_year:
         start, end = max(start, date(day.year, 1, 1)), min(end, date(day.year, 12, 31))
     return falls_short(start, end, months, over=fund.fixed_term_over_months)

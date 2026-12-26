@@ -52,6 +52,7 @@ decided:
 | `PeriodFacts.holidays_as_permit` | each holiday on a Sunday paid, and each former festivity the CCNL pays to who works on it (Portieri art. 79) | the worker takes one as a paid permit or has a rest day in its place, where the CCNL gives the choice (Cooperative sociali, 4 November; FISM; Formazione professionale; Portieri, the four former festivities) |
 | `EmployerProfile.flexibility_programme_month` | calendar-year permits | a programme of flexibility |
 | `FixedTerm.peak_period` | not a peak-period contract | a fixed term under a CCNL that spares them (Pubblici esercizi art. 114 c. 5) |
+| `FixedTerm.first_term_ends_on` | a term never extended | a term was extended and the fund of the CCNL reads the length first agreed (FISM, health fund) |
 
 ## Adding the facts of a payslip
 
