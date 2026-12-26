@@ -236,12 +236,14 @@ class Level(BaseModel):
         transition_to, transition_after_months, transition_hire_bands,
             transition_by, transition_apprentice_months: Entry promotion; an
             apprentice's comes after its months of apprenticeship.
-        transition_category_months: Months of the entry promotion by category.
+        transition_category_months, transition_category_months_by_subsector: Months
+            of the entry promotion by category, and those of a sub-sector.
         transition_service_months: Entry promotion after these months of
             effective service from the hire date, pushed later by the days
             not of effective service (:mod:`~ccnl_engine.compensation.entry.service`).
         passages: Passages to a higher level the run notices and does not apply.
-        fixed_allowances, category: Fixed allowances and optional worker category.
+        fixed_allowances, category, category_open_in: Fixed allowances and optional
+            worker category, not fixed for the sub-sectors named.
         flat_pay_max_weekly_hours: As the CCNL parameter, for this level alone
             (lavoro domestico Tabelle D and E).
         ladder: Career ladder of its own the level sits on, apart from the
@@ -266,6 +268,7 @@ class Level(BaseModel):
     absent_subsectors: tuple[str, ...] = ()
     fixed_allowances: tuple[Allowance, ...] = Field(default=())
     category: WorkerCategory | None = None
+    category_open_in: tuple[str, ...] = ()
     flat_pay_max_weekly_hours: int | None = Field(default=None, ge=1)
     ladder: str | None = None
     transition_to: str | None = None
@@ -275,6 +278,7 @@ class Level(BaseModel):
     transition_apprentice_months: int | None = Field(default=None, gt=0)
     transition_service_months: int | None = Field(default=None, gt=0)
     transition_category_months: dict[WorkerCategory, int] = Field(default_factory=dict)
+    transition_category_months_by_subsector: dict[str, dict[WorkerCategory, int]] = {}
     passages: tuple[LevelPassage, ...] = ()
     provenance: RuleProvenance | None = None
 

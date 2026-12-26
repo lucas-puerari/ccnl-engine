@@ -42,6 +42,7 @@ def _context(
         "seniority": None,
         "contract_type": Permanent(),
         "employment_period": period,
+        "employer": SimpleNamespace(subsector=None),
         **facts,
     }
     return cast(
@@ -157,6 +158,33 @@ def test_a_passage_of_every_category_on_the_months_alone() -> None:
         "the CCNL moves a worker from level D1 to level D2 after 6 months. "
         "Counted from the start at the level, 2025-12-01, they end on 2026-06-01."
     )
+
+
+@pytest.mark.parametrize(
+    ("stated", "category", "count"),
+    [
+        ("odontotecnica", _IMPIEGATO, 1),
+        ("restauro", None, 1),
+        ("orafi", _IMPIEGATO, 0),
+        (None, _IMPIEGATO, 0),
+        ("odontotecnica", WorkerCategory.OPERAIO, 0),
+    ],
+    ids=["first", "second-category-unknown", "another", "unstated", "operaio"],
+)
+def test_a_passage_of_some_sub_sectors(
+    stated: str | None, category: WorkerCategory | None, count: int
+) -> None:
+    """Only for an employer of one of them, and still by category."""
+    first = _CCNL.level_by_code("D1").passages[1]
+    ccnl = _with(first.model_copy(update={"subsectors": ("odontotecnica", "restauro")}))
+    context = _context(
+        ccnl,
+        category,
+        EmploymentPeriod(_HIRED),
+        employer=SimpleNamespace(subsector=stated),
+    )
+
+    assert len(passage_issues(context)) == count
 
 
 @pytest.mark.parametrize("to", ["D1", "Z9"])

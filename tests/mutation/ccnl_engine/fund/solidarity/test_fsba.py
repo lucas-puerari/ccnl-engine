@@ -88,7 +88,7 @@ def test_a_fixed_term_worker_is_charged() -> None:
 def test_every_artigianato_ccnl_has_the_fund() -> None:
     """The eight CCNL of the INPS artigianato sector charge FSBA.
 
-    A CCNL with a part for firms that are not artisan (Comunicazione) lists
+    A CCNL applied by firms that are not artisan too (Comunicazione) lists
     its funds by sector: the one of the artigianato is read.
     """
     artisans = [
@@ -114,8 +114,7 @@ def test_a_fund_without_top_up_tiers_is_left_as_it_is() -> None:
 
 def test_two_shapes_are_rejected() -> None:
     """A fund is flat, in place of the FIS or on top by headcount, never two."""
-    fund = load_ccnl(_CCNL).parameters.solidarity_fund
-    assert fund is not None
+    (fund,) = load_ccnl(_CCNL).parameters.solidarity_funds
     tiers = fund.top_up_tiers
     with pytest.raises(ValidationError, match="either an employer"):
         SolidarityFund(
@@ -128,8 +127,7 @@ def test_two_shapes_are_rejected() -> None:
 
 def test_top_up_tiers_need_one_open_tier() -> None:
     """Every headcount must fall in a tier."""
-    fund = load_ccnl(_CCNL).parameters.solidarity_fund
-    assert fund is not None
+    (fund,) = load_ccnl(_CCNL).parameters.solidarity_funds
     bounded = (
         SolidarityTier(
             max_employees=15,

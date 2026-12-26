@@ -139,6 +139,7 @@ def _solidarity(
 ) -> tuple[Decimal, Decimal]:
     """Return the worker and employer shares of the CCNL fund on top.
 
+    A CCNL that lists its funds has the one of its own sector.
     A flat fund charges the permanent workers; a fund by headcount
     (``top_up_tiers``, FSBA) the tier of ``_HEADCOUNT``, fixed terms too when
     ``covers_fixed_term``.
@@ -147,9 +148,11 @@ def _solidarity(
         The worker and the employer share, zero without a fund owed.
     """
     path = KNOWLEDGE_DIR / "agreement" / f"{slug}.json"
-    fund = json.loads(path.read_text(encoding="utf-8"))["parameters"].get(
-        "solidarity_fund"
-    )
+    data = json.loads(path.read_text(encoding="utf-8"))
+    fund = data["parameters"].get("solidarity_fund")
+    for listed in data["parameters"].get("solidarity_funds", ()):
+        if data["meta"]["tax_sector"] in (listed.get("sectors") or ()):
+            fund = listed
     if fund is None or (fixed_term and not fund.get("covers_fixed_term", False)):
         return Decimal(0), Decimal(0)
     tiers = fund.get("top_up_tiers") or []

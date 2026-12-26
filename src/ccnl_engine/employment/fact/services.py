@@ -110,7 +110,11 @@ def level_start_issue(ctx: RunContext) -> CalculationIssue | None:
     if isinstance(ctx.request.contract_type, Apprentice):
         return None  # Its months of apprenticeship time the promotion.
     if (
-        (level.transition_after_months is None and not level.transition_hire_bands)
+        not (
+            level.transition_after_months
+            or level.transition_hire_bands
+            or level.transition_category_months
+        )
         or ctx.request.level_started_on is not None
         or (cutoff is not None and ctx.contract.tctx.competence >= cutoff)
     ):
