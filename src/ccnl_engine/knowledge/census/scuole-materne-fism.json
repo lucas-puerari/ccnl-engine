@@ -360,9 +360,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination[VI-coordinatore_1_sezioni-25.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination[VI-coordinatore_4_sezioni-100.00]"
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination[VI-coordinatore_4_sezioni-100.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination_of_an_apprentice"
       ],
-      "remediation": "Recheck art. 48 (pp. 36-37) on a renewal. The caller states the role (Employment.roles)"
+      "remediation": "Recheck art. 48 (pp. 36-37) on a renewal. An apprentice has it at the percentage of the pay (arts. 27.8 and 40). The caller states the role (Employment.roles)"
     },
     {
       "id": "death_indemnity_two_months",

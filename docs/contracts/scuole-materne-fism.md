@@ -323,7 +323,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     APPRENTICE SENIORITY: the aumenti periodici are abolished for every worker since the CCNL 2016-2018 (Art. 44, p. 34 of the CCNL 2024-2027), so an apprentice matures none (seniority_increments.apprentice_amount 0.00).
     
-    COORDINATION (Art. 48): a role of Employment.roles, 'coordinatore_nido' at level V (20.00), 'coordinatore_N_sezioni' at level VI (25.00 for each of 1 to 4 sections) and at level VII (12.00 for each of 1 to 10 sections and nuclei), 'coordinatore' at level VIII (30.00). Roles not stated: the run names the allowance and pays none.
+    COORDINATION (Art. 48): a role of Employment.roles, 'coordinatore_nido' at level V (20.00), 'coordinatore_N_sezioni' at level VI (25.00 for each of 1 to 4 sections) and at level VII (12.00 for each of 1 to 10 sections and nuclei), 'coordinatore' at level VIII (30.00). Roles not stated: the run names the allowance and pays none. An apprentice has it at the percentage of the pay: art. 27.8 gives '90% della retribuzione globale in atto' and art. 40 (p. 32) counts the 'eventuali indennità aggiuntive e/o accessorie' among the elements of the monthly pay; art. 48 has it 'in aggiunta alla normale retribuzione mensile'. Paid whole it would be 2.00 to 12.00 a month more in the months at 90%.
     
     THE HOURS THE SCHOOL KEEPS: the 100 hours a year more of a teacher (art. 57) are rested as 22 or 26 days in proportion, and up to 40 hours of training out of the shift (art. 58) as permits. The monthly pay does not change: the run posts nothing for them, and an hour never rested is overtime the caller states.
     

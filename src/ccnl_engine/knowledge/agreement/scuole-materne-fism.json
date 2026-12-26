@@ -98,7 +98,7 @@
       },
       {
         "kind": "info",
-        "text": "COORDINATION (Art. 48): a role of Employment.roles, 'coordinatore_nido' at level V (20.00), 'coordinatore_N_sezioni' at level VI (25.00 for each of 1 to 4 sections) and at level VII (12.00 for each of 1 to 10 sections and nuclei), 'coordinatore' at level VIII (30.00). Roles not stated: the run names the allowance and pays none."
+        "text": "COORDINATION (Art. 48): a role of Employment.roles, 'coordinatore_nido' at level V (20.00), 'coordinatore_N_sezioni' at level VI (25.00 for each of 1 to 4 sections) and at level VII (12.00 for each of 1 to 10 sections and nuclei), 'coordinatore' at level VIII (30.00). Roles not stated: the run names the allowance and pays none. An apprentice has it at the percentage of the pay: art. 27.8 gives '90% della retribuzione globale in atto' and art. 40 (p. 32) counts the 'eventuali indennità aggiuntive e/o accessorie' among the elements of the monthly pay; art. 48 has it 'in aggiunta alla normale retribuzione mensile'. Paid whole it would be 2.00 to 12.00 a month more in the months at 90%."
       },
       {
         "kind": "info",
@@ -3829,6 +3829,7 @@
           },
           "role": "coordinatore_nido",
           "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4431,6 +4432,7 @@
           },
           "role": "coordinatore_1_sezioni",
           "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4502,6 +4504,7 @@
           },
           "role": "coordinatore_2_sezioni",
           "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4573,6 +4576,7 @@
           },
           "role": "coordinatore_3_sezioni",
           "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4644,6 +4648,7 @@
           },
           "role": "coordinatore_4_sezioni",
           "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5246,6 +5251,7 @@
           },
           "role": "coordinatore_1_sezioni",
           "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5317,6 +5323,7 @@
           },
           "role": "coordinatore_2_sezioni",
           "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5388,6 +5395,7 @@
           },
           "role": "coordinatore_3_sezioni",
           "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5459,6 +5467,7 @@
           },
           "role": "coordinatore_4_sezioni",
           "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5530,6 +5539,7 @@
           },
           "role": "coordinatore_5_sezioni",
           "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5601,6 +5611,7 @@
           },
           "role": "coordinatore_6_sezioni",
           "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5672,6 +5683,7 @@
           },
           "role": "coordinatore_7_sezioni",
           "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5743,6 +5755,7 @@
           },
           "role": "coordinatore_8_sezioni",
           "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5814,6 +5827,7 @@
           },
           "role": "coordinatore_9_sezioni",
           "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5885,6 +5899,7 @@
           },
           "role": "coordinatore_10_sezioni",
           "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -6487,6 +6502,7 @@
           },
           "role": "coordinatore",
           "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -6595,7 +6611,7 @@
     "effective_until": null,
     "source": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
     "verification_status": "verified",
-    "source_hash": "032c284136e0f5b98147159aeb8da4a7e6d735b7d6d3cb836cf5378bdf7b47c1",
+    "source_hash": "5e5b6814eeafecadebc47bed002e61537894d5c9016faea6f5a402e825a65b40",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

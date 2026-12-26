@@ -203,6 +203,16 @@ def test_the_coordination(level: str, role: str, paid: str) -> None:
     assert item(half, "COORDINAMENTO") == Decimal(paid) / 2
 
 
+def test_the_coordination_of_an_apprentice() -> None:
+    """Arts. 27.8 and 40: 90% of 1,659.55 and of 100.00 in the first year."""
+    result = school(
+        roles=frozenset({"coordinatore_4_sezioni"}),
+        contract_type=Apprentice(months_elapsed=3, track="livelli_4_8"),
+    )
+
+    assert result.period_gross == Decimal("1583.60")
+
+
 def test_a_coordination_not_stated_is_named() -> None:
     """The run pays none and says so, without blocking."""
     result = school(level="VIII", week=37, roles=None)
