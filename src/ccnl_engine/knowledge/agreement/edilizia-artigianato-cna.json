@@ -97,7 +97,7 @@
       {
         "kind": "info",
         "capability": "bilateral_funds",
-        "text": "CASSA EDILE: the operai are paid by the hour (Art. 25 point 1 and Art. 14: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 7 in cash and the 18.5% of Art. 21 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Cassa Edile, 14.20% of the base withheld from the net pay (Allegato B); both on the Art. 25 point 3 elements of the ordinary hours and of the 8 hours of each holiday of Art. 20 point 3. The impiegati are paid 14 months (Art. 63 and 64), the operai 12. The run pays the contributions the national text fixes (parameters.health_funds): 2.25% of Art. 43 (1.875% of the firm, 0.375% of the operaio), the quota nazionale of Allegato E, formazione e sicurezza 1%, qualificazione del settore 0.20%, prepensionamenti 0.20%, FIO 0.10% (nothing in 2026 and 2027, accord of 8 October 2025 point 10), FAQS 2.00 a month, Sanedil, and the A.P.E. of Art. 31 at the rate of the region of PeriodFacts.work_province (territorial tables edilizia-artigianato, on 160 hours at least). For a trasferta to a site opened after 1 October 2025 (Allegato C-2025, pp. 240-242) the A.P.E. is that of the home Cassa for the first three pay periods and that of the place of the works from the fourth: the caller states as work_province the province of the Cassa that takes it, and the RLST of the same Cassa. The other contributions stay with the home Cassa. An employer that names its funds in EmployerProfile.contractual_funds pays those alone. The RLST, the territorial quota di adesione and the lower rates of the virtuous firms are of each territory: the caller states them with a BilateralFundEvent that names the fund."
+        "text": "CASSA EDILE: the operai are paid by the hour (Art. 25 point 1 and Art. 14: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 7 in cash and the 18.5% of Art. 21 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Cassa Edile, 14.20% of the base withheld from the net pay (Allegato B); both on the Art. 25 point 3 elements of the ordinary hours and of the 8 hours of each holiday of Art. 20 point 3. The impiegati are paid 14 months (Art. 63 and 64), the operai 12. The run pays the contributions the national text fixes (parameters.health_funds): 2.25% of Art. 43 (1.875% of the firm, 0.375% of the operaio), the quota nazionale of Allegato E, formazione e sicurezza 1%, qualificazione del settore 0.20%, prepensionamenti 0.20%, FIO 0.10% (nothing in 2026 and 2027, accord of 8 October 2025 point 10), FAQS 2.00 a month, Sanedil, and the A.P.E. of Art. 31 at the rate of the region of PeriodFacts.work_province (territorial tables edilizia-artigianato, on 160 hours at least). For a trasferta to a site opened after 1 October 2025 (Allegato C-2025, pp. 240-242) the A.P.E. is that of the home Cassa for the first three pay periods and that of the place of the works from the fourth: work_province stays the place of the works, which sets the premiums of Art. 23 too; for the first three periods the caller states the A.P.E. of the home Cassa with a BilateralFundEvent whose fund is ape, which takes the place of the one of the region, and the RLST of the same Cassa. The other contributions stay with the home Cassa. An employer that names its funds in EmployerProfile.contractual_funds pays those alone, and the A.P.E. besides. The RLST, the territorial quota di adesione and the lower rates of the virtuous firms are of each territory: the caller states them with a BilateralFundEvent that names the fund."
       },
       {
         "kind": "info",
@@ -114,7 +114,7 @@
       },
       {
         "kind": "source",
-        "text": "APPRENTICE SENIORITY: the texts read rule no amount apart for the apprentices. They accrue the seniority increments of their level like the qualified workers, our reading: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1; parameters.seniority_increments.apprentice_level_amount)."
+        "text": "APPRENTICE SENIORITY: the texts read rule no amount apart for the apprentices. They accrue the seniority increments of their level like the qualified workers, our reading (without them an apprentice of level 5 would have 12.55 a month less for each): the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1; parameters.seniority_increments.apprentice_level_amount)."
       },
       {
         "kind": "source",
@@ -137,7 +137,7 @@
       {
         "kind": "info",
         "capability": "bilateral_funds",
-        "text": "CASSA EDILE ARTIGIANA SUMS IN THE INPS BASE (L. 153/1969 art. 12 c. 6, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153, Normattiva HTML, sha256 d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare'): 15% of the employer and worker shares of every BilateralFundEvent of an operaio (the Cassa Edile Artigiana contributions the employer states) joins the INPS base, rounded to the cent on each event (parameters.cassa_edile_inps_base_share); it enters neither the IRPEF nor the TFR base, and the IRPEF base falls by the worker INPS on it. Only the operai are enrolled with the Cassa Edile Artigiana (Art. 43 (PDF p. 76: 'La quota di contribuzione a carico dell’operaio deve essere trattenuta dal datore di lavoro sulla retribuzione di ogni singolo periodo di paga per il successivo versamento alla Cassa Edile Artigiana'), in the Parte Prima for the operai): an impiegato's BilateralFundEvent, or one of a run that states no category, takes no share. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation), the literal reading of edilizia-ance; an event stated with in_cassa_edile_share false takes no share: the caller states so the quote di adesione contrattuale, which the Casse Edili leave out of their 15% (Alessandria, note alla tabella operai of March 2026, p. 1: 'nonché delle quote di adesione contrattuale'; Brescia, contributi of January 2026, p. 2: 'con esclusione di: - quote di adesione contrattuale'), and any line its own Cassa leaves out of its list (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%). The worker's share of a sum in the 15%, withheld from a pay already in the INPS base in full, leaves it and enters at the 15% only (c. 6: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo'; the Cassa Edile di Vicenza worked payslip of March 2026, p. 1, '( 2.598,58 - 7,89 + 19,84) 2.610,53', https://cevi.it/wp-content/uploads/2026/03/Esempio-di-busta-paga-operaio-dal-01.03.2026.pdf, sha256 848bc922b438de3d122d0a476077672a2309c19b4868fda203209a509d75975f); a sum out of the share keeps the worker's share in the base in full."
+        "text": "CASSA EDILE ARTIGIANA SUMS IN THE INPS BASE (L. 153/1969 art. 12 c. 6, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153, Normattiva HTML, sha256 d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo sono soggette a contribuzione di previdenza e assistenza nella misura pari al 15 per cento del loro ammontare'): 15% of the employer and worker shares of every BilateralFundEvent of an operaio (the Cassa Edile Artigiana contributions the employer states) joins the INPS base, rounded to the cent on each event (parameters.cassa_edile_inps_base_share); it enters neither the IRPEF nor the TFR base, and the IRPEF base falls by the worker INPS on it. Only the operai are enrolled with the Cassa Edile Artigiana (Art. 43 (PDF p. 76: 'La quota di contribuzione a carico dell’operaio deve essere trattenuta dal datore di lavoro sulla retribuzione di ogni singolo periodo di paga per il successivo versamento alla Cassa Edile Artigiana'), in the Parte Prima for the operai): an impiegato's BilateralFundEvent, or one of a run that states no category, takes no share. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation), the literal reading of edilizia-ance; an event stated with in_cassa_edile_share false takes no share: the caller states so the quote di adesione contrattuale, which the Casse Edili leave out of their 15% (Alessandria, note alla tabella operai of March 2026, p. 1: 'nonché delle quote di adesione contrattuale'; Brescia, contributi of January 2026, p. 2: 'con esclusione di: - quote di adesione contrattuale'), and any line its own Cassa leaves out of its list (user decision of 2026-12-08: each Cassa Edile's own document governs its 15%). The worker's share of a sum in the 15%, withheld from a pay already in the INPS base in full, leaves it and enters at the 15% only (c. 6: 'Le somme a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo'; the Cassa Edile di Vicenza worked payslip of March 2026, p. 1, '( 2.598,58 - 7,89 + 19,84) 2.610,53', https://cevi.it/wp-content/uploads/2026/03/Esempio-di-busta-paga-operaio-dal-01.03.2026.pdf, sha256 848bc922b438de3d122d0a476077672a2309c19b4868fda203209a509d75975f); a sum out of the share keeps the worker's share in the base in full. DECLARED READINGS: with the impiegati in the 15%, the 2.00 of the FAQS would add 0.30 to their INPS base; with the share of the operaio left in it whole, his INPS would be about 0.53 a month more at level 3."
       },
       {
         "kind": "info",
@@ -222,7 +222,7 @@
       },
       {
         "kind": "info",
-        "text": "THE NUMBERS OF ART. 48: the text signed on 15 October 2025 (CNEL 224212, sha256 2f0ed6307013..., PDF p. 68) numbers the list of Art. 48 1 to 4 and then from 6 (6 indennità speciale, 7 scatti, 8 continuous premiums, 9 provvigioni, 10 cassa, 11 mensa, 12 gallery, 13 any other allowance); the print (PDF pp. 84-85) numbers it 1 to 15, and the clauses recall the same numbers in both. The overtime, night and holiday premiums (Art. 57) and the Saturday (Art. 47) follow the signed text: the scatti are in. The part time (Art. 97) follows the print, and the elements 1 to 12 of the extra months, the holidays and the premio di fedeltà (Arts. 62 to 65) keep any other allowance as in the print: readings chosen for the worker with scatti or a cassa allowance; a part-time worker with a continuous premium (n. 7 of the print, n. 8 of the signed text) has less under the print, by his hourly share of that premium."
+        "text": "THE NUMBERS OF ART. 48: the text signed on 15 October 2025 (CNEL 224212, sha256 2f0ed6307013..., PDF p. 68) numbers the list of Art. 48 1 to 4 and then from 6 (6 indennità speciale, 7 scatti, 8 continuous premiums, 9 provvigioni, 10 cassa, 11 mensa, 12 gallery, 13 any other allowance); the print (PDF pp. 84-85) numbers it 1 to 15, and the clauses recall the same numbers in both. The overtime, night and holiday premiums (Art. 57) and the Saturday (Art. 47) follow the signed text: the scatti are in. The part time (Art. 97) follows the print, and the elements 1 to 12 of the extra months, the holidays and the premio di fedeltà (Arts. 62 to 65) keep any other allowance as in the print: readings chosen for the worker with scatti or a cassa allowance; a part-time worker with a continuous premium (n. 7 of the print, n. 8 of the signed text) has less under the print, by his hourly share of that premium. The scatti weigh at most 62.75 over 173, 0.36 an hour at level 5 before the percentage."
       }
     ]
   },
@@ -245,15 +245,15 @@
           "section": "Art. 65, Loyalty premium",
           "quote": "All’impiegato in servizio, quando abbia presso la stessa azienda una anzianità ininterrotta ed effettiva di servizio di venti anni, va corrisposto annualmente un premio di fedeltà pari ad una mensilità degli elementi di cui ai numeri dall’1 al 12 dell’Art. 48. Non si computano nei venti anni di servizio ininterrotto ed effettivo le anzianità convenzionali di carattere militare. Il pagamento del premio deve essere effettuato nella ricorrenza della data di assunzione in servizio dell’impiegato. L’impiegato che avendo già maturato il diritto al premio venga licenziato non per motivi disciplinari, ha diritto a tanti dodicesimi del premio stesso quanti sono in mesi interi di servizio prestato alla epoca della maturazione del precedente premio."
         },
-        "transformation": "Twenty uninterrupted actual years (excluding conventional military seniority) from the caller's uninterrupted actual service start, defaulting to the hire date; payment on the hire anniversary. On a dismissal explicitly stated as non-disciplinary, pay one twelfth per whole month since the last qualifying hire anniversary; a missing cause or disciplinary fact blocks the amount on that closing run. The run-chain monthly pay approximates Art. 48 items 1–12. In the TFR base (art. 70: 'premio annuo e premio di fedeltà').",
+        "transformation": "Twenty uninterrupted actual years (excluding conventional military seniority) from the caller's uninterrupted actual service start, defaulting to the hire date; payment on the hire anniversary. On a dismissal explicitly stated as non-disciplinary, pay one twelfth per whole month since the last qualifying hire anniversary; a missing cause or disciplinary fact blocks the amount on that closing run. The run-chain monthly pay approximates Art. 48 items 1–12. In the TFR base (art. 70: 'premio annuo e premio di fedeltà'). DECLARED READING: the twelfths are those of the months since the last premium; the sentence of the print is garbled ('alla epoca della maturazione del precedente premio'), and each month is a twelfth of the monthly pay, 181.61 at level 5.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-10T02:16:10Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T18:37:25Z",
           "verification_status": "verified",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-10T02:16:10Z",
-          "review_id": "2026-11-10-ai-loyalty-dismissal-cna"
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T18:37:25Z",
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
         }
       }
     },
@@ -947,16 +947,16 @@
               "section": "Art. 7 Riposi annui; Art. 25 points 2-4",
               "quote": "La percentuale per i riposi annui pari al 4,95% calcolata sugli elementi della retribuzione di cui al punto 4 dell’Art. 25 è corrisposta alla scadenza di ciascun periodo di paga direttamente dall’impresa al lavoratore per tutte le ore di lavoro normale contrattuale di cui agli articoli 6 e 8 effettivamente prestate e sul trattamento economico delle festività di cui al punto 3 dell’Art. 20. [...] a) per gli operai che lavorano ad economia: – paga base di fatto; – indennità di contingenza; – indennità territoriale di settore; [...] Si intende la paga attribuita all’operaio ad personam (minimo contrattuale più eventuale superminimo). [...] 4) Ai fini dell’applicazione degli artt. 21 e 22 oltre gli elementi retributivi di cui al punto 3) del presente articolo deve essere assunta a base di calcolo, per i capisquadra, anche la speciale maggiorazione riconosciuta per tale particolare incarico."
             },
-            "transformation": "4.95% of the paga base di fatto (minimo plus superminimo), the ex contingenza and the indennità territoriale di settore (Art. 25 point 3 a, point 4) on the ordinary hours worked and the holiday treatment, paid with the pay of the period. Not on the EDR, which Art. 25 does not list (chiarimento a verbale: the EDR is ruled by the Protocol of 31 July 1992). The 88 hours of permits are covered by it and not paid as hours. The EVR of a local agreement (arts. 15 and 42) and its allowances for meals, transport, availability, own tools, moves and driving are out of the base, stated under those codes: they are not among the elements of art. 25 point 3.",
+            "transformation": "4.95% of the paga base di fatto (minimo plus superminimo), the ex contingenza and the indennità territoriale di settore (Art. 25 point 3 a, point 4) on the ordinary hours worked and the holiday treatment, paid with the pay of the period. Not on the EDR, which Art. 25 does not list (chiarimento a verbale: the EDR is ruled by the Protocol of 31 July 1992). The 88 hours of permits are covered by it and not paid as hours. The EVR of a local agreement (arts. 15 and 42) and its allowances for meals, transport, availability, own tools, moves and driving are out of the base, stated under those codes: they are not among the elements of art. 25 point 3. DECLARED READING for the mensa and the trasporto, which Art. 25 does not name: in the base, an allowance of 5.00 a day would add 0.25.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T18:37:25Z",
               "effective_from": "2025-05-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T12:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T18:37:25Z",
               "verification_status": "verified",
-              "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           },
           "absence": {
@@ -1239,16 +1239,16 @@
           "section": "Art. 97 Lavoro a tempo parziale",
           "quote": "Per il personale operaio, le eventuali ore di lavoro supplementare prestate nel rispetto del limite settimanale di cui sopra saranno compensate con la quota oraria di retribuzione diretta, maggiorata di una percentuale del 20%, calcolata sugli elementi della retribuzione di cui al punto 3 dell’Art. 25, che avrà incidenza su tutti gli istituti retributivi legali e contrattuali, indiretti e differiti, compresi le contribuzioni e gli accantonamenti in Cassa Edile. Per gli impiegati la maggiorazione del 20% per il lavoro supplementare sarà calcolata forfetariamente sugli elementi della retribuzione di cui ai punti 1,2,3,4,5,6,8 e 9 dell’Art. 48 ed il relativo compenso deve intendersi omnicomprensivo dell’incidenza sugli istituti retributivi contrattuali e legali, indiretti e differiti, e non avrà incidenza sul TFR."
         },
-        "transformation": "Each supplementary hour of a part-time operaio counts 1.20 hours in the bases of the 4.95% and of the 18.5% and enters the TFR: 'incidenza su tutti gli istituti'.",
+        "transformation": "Each supplementary hour of a part-time operaio counts 1.20 hours in the bases of the 4.95% and of the 18.5% and enters the TFR: 'incidenza su tutti gli istituti'. DECLARED READING, as in edilizia-ance: the 20% too enters the two percentages; counted as one hour, eight supplementary hours at level 3 would have 0.89 less of 4.95% and 3.33 less of 18.5%.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T14:25:57Z",
+          "extraction_timestamp": "2026-12-26T18:37:25Z",
           "effective_from": "2025-05-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T14:25:57Z",
+          "verified_at": "2026-12-26T18:37:25Z",
           "verification_status": "verified",
-          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-hours-and-absences"
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
         }
       },
       "higher_duties": {
@@ -1650,17 +1650,17 @@
             "section": "Fondo sanitario Sanedil",
             "quote": "Per gli impiegati, la contribuzione, da versarsi dal 1° gennaio 2019, è fissata nello 0,26% sulle seguenti voci retributive: Minimo; Contingenza; Edr; Premio di produzione."
           },
-          "transformation": "Employer share 0.26% of the minimo, the ex contingenza and the EDR of the run, on the tredicesima and the premio annuo too: the clause names the elements and no number of payments, the reading of the same clause of Edilizia ANCE. No worker share. INPS solidarity 10% on the employer share (L. 166/1991 art. 9-bis). Paid by default with a non-blocking notice, and left out when the employer states EmployerProfile.contractual_funds without it.",
+          "transformation": "Employer share 0.26% of the minimo, the ex contingenza and the EDR of the run, on the tredicesima and the premio annuo too: the clause names the elements and no number of payments, the reading of the same clause of Edilizia ANCE. No worker share. INPS solidarity 10% on the employer share (L. 166/1991 art. 9-bis). Paid by default with a non-blocking notice, and left out when the employer states EmployerProfile.contractual_funds without it. DECLARED READING: on twelve payments, as a Cassa Edile asks (Brescia, January 2026), it would be 6.24 less at level 5 in each of the two extra months, the 10% of solidarity included.",
           "note": "The provincial element of the base (premio di produzione) enters it when the employer states it as a second-level element with the code premio_produzione: no provincial table of this CCNL is in the bundle, and without it the contribution is on the national elements alone.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T06:02:38Z",
+            "extraction_timestamp": "2026-12-26T18:37:25Z",
             "effective_from": "2019-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T06:02:38Z",
+            "verified_at": "2026-12-26T18:37:25Z",
             "verification_status": "verified",
-            "review_id": "2026-12-24-ai-edilizia-artigianato-cna-sanedil"
+            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
           }
         }
       },
@@ -1825,16 +1825,16 @@
             "section": "Tabella of the contributions; Formazione e sicurezza",
             "quote": "A decorrere dall’1/10/2022, la contribuzione destinata all’Ente territoriale formazione e sicurezza sarà pari all’1%. [...] Ente Unico Formazione e Sicurezza (1%) (aliquota fissata da CCNL)"
           },
-          "transformation": "1% from the firm. The clause does not print the base: DECLARED READING, the elements of Art. 25 point 3, the base of the Cassa Edile contribution and of the other funds the same table lists (PDF p. 53). 15% of the sum joins the INPS base (L. 153/1969 art. 12 c. 6, parameters.cassa_edile_inps_base_share), with the reading of edilizia-ance.",
+          "transformation": "1% from the firm. The clause does not print the base: DECLARED READING, the elements of Art. 25 point 3, the base of the Cassa Edile contribution and of the other funds the same table lists (PDF p. 53). 15% of the sum joins the INPS base (L. 153/1969 art. 12 c. 6, parameters.cassa_edile_inps_base_share), with the reading of edilizia-ance. Read on the pay subject to the INPS it would be 4.80 a month more at level 3, all of the firm.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-26T14:08:51Z",
+            "extraction_timestamp": "2026-12-26T18:37:25Z",
             "effective_from": "2025-05-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-26T14:08:51Z",
+            "verified_at": "2026-12-26T18:37:25Z",
             "verification_status": "verified",
-            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-cassa-edile-funds"
+            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
           }
         }
       },
@@ -6523,7 +6523,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
     "verification_status": "unverified",
-    "source_hash": "f40dafc78dbc5c6ba0c4eee190e2f87a1c0805af0ee391fd00345ec8d2396217",
+    "source_hash": "7ec6a5faee4f07077bec362f94104ff1b1db97430d5050f8823c449cc9ff1297",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8422,14 +8422,14 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T15:18:57Z",
+            "extraction_timestamp": "2026-12-26T18:37:25Z",
             "effective_from": null,
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T15:18:57Z",
+            "verified_at": "2026-12-26T18:37:25Z",
             "verification_status": "verified",
-            "review_id": "2026-12-23-ai-edilizia-artigianato-cna-maternity"
+            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
           },
-          "transformation": "integration_whole_leave: the top-up lasts as long as the leave. The clause names the leave of art. 22 c. 1, with no length of its own. The leave of the law is two months before the expected date of birth and three after the birth, with the days in between when the birth is late and the days not taken before an early one (D.Lgs. 151/2001 art. 16 c. 1); art. 22 c. 1 counts in it the extension after the birth of arts. 7 c. 6 and 12 c. 2. net_basis false: the clause measures the retribuzione without saying netta."
+          "transformation": "integration_whole_leave: the top-up lasts as long as the leave. The clause names the leave of art. 22 c. 1, with no length of its own. The leave of the law is two months before the expected date of birth and three after the birth, with the days in between when the birth is late and the days not taken before an early one (D.Lgs. 151/2001 art. 16 c. 1); art. 22 c. 1 counts in it the extension after the birth of arts. 7 c. 6 and 12 c. 2. net_basis false: the clause measures the retribuzione without saying netta. DECLARED READING: the clause fixes the measure of the 'indennità' at 100% and does not say who pays the part the INPS does not: the firm, 20% of the pay, about 435.86 a month at level 5."
         }
       },
       "injury": {
@@ -8468,14 +8468,14 @@
             "section": "Art. 28 Trattamento in caso di infortunio sul lavoro o malattia professionale",
             "quote": "Durante l’assenza dal lavoro per infortunio o malattia professionale, l’impresa, entro i limiti della conservazione del posto di cui al presente articolo, è tenuta ad erogare mensilmente all’operaio non in prova un trattamento economico giornaliero pari all’importo che risulta moltiplicando le quote orarie sotto indicate della retribuzione costituita dal minimo di paga base, dalla indennità territoriale di settore e dall’indennità di contingenza, per il numero di ore corrispondente alla divisione per sette dell’orario contrattuale settimanale in vigore nella circoscrizione durante l’assenza per infortunio o malattia professionale. A partire dal 1° novembre 2004 è introdotta una prestazione collaterale, integrativa di quanto dovuto per legge dal datore di lavoro. [...] a) dal 1° giorno successivo al giorno di infortunio o dalla data di inizio della malattia professionale e fino al 90° giorno di assenza: 0,2538 b) dal 91° giorno in poi: 0,0574 [...] Il trattamento economico giornaliero come sopra determinato è corrisposto dall’impresa all’operaio per tutte le giornate indennizzate dall’I.N. A.I.L. comprese le domeniche. In caso di contratto di lavoro a tempo parziale, il trattamento economico giornaliero si ottiene moltiplicando le quote orarie di cui al settimo comma per il numero delle ore di lavoro giornaliere risultanti dalla divisione per sette dell’orario settimanale convenuto."
           },
-          "transformation": "Each calendar day of the inability, Sundays and holidays included, from day 1 after the injury (the injury day is 0) to day 90 at 0.2538 and from day 91 at 0.0574 of the hourly base (minimo and contingenza over the hourly divisor) times the weekly hours over seven: the contracted weekly hours of a part-time worker, else 40; the text takes the week in force in the place during the absence, which the caller states when it is another. Paid to the operai paid by the hour, beside the statutory waiting period and the INAIL indemnity, which INAIL pays to the worker. The indennità territoriale di settore is provincial and no table of it is held for this CCNL: it is in the base when the caller states it. The impiegati and the quadri have their own treatment (injury_rules_by_category). An unjustified absence that calls for a disciplinary measure, in the calendar month before the start takes 1/173 off the treatment for each hour (PDF pp. 56, 58). An occupational disease (WorkInjuryEvent.disease_days_before) keeps the job, and the treatment and the accrual of the percentages with it (Art. 21, p. 42: 'nei limiti della conservazione del posto'), nine months, also in all within twelve (pp. 56-57): 274 days as for the sickness, the days stated before taken off. Without that fact an absence is paid as an injury, with a notice past the 274th day. In the probation (p. 58) the coefficients are not due, being of the 'operaio non in prova'; the percentage of Art. 21 is, 'sempre che, superato il periodo di prova medesimo, l’operaio sia confermato in servizio'. DECLARED READING: that percentage is paid in the month, as the confirmation comes later; an employer that does not confirm the operaio takes it back, about 16.60 for a day of eight hours at level 3 while the firm owes the whole 18.5%.",
+          "transformation": "Each calendar day of the inability, Sundays and holidays included, from day 1 after the injury (the injury day is 0) to day 90 at 0.2538 and from day 91 at 0.0574 of the hourly base (minimo and contingenza over the hourly divisor) times the weekly hours over seven: the contracted weekly hours of a part-time worker, else 40; the text takes the week in force in the place during the absence, which the caller states when it is another. Paid to the operai paid by the hour, beside the statutory waiting period and the INAIL indemnity, which INAIL pays to the worker. The indennità territoriale di settore is provincial and no table of it is held for this CCNL: it is in the base when the caller states it. The impiegati and the quadri have their own treatment (injury_rules_by_category). An unjustified absence that calls for a disciplinary measure, in the calendar month before the start takes 1/173 off the treatment for each hour (PDF pp. 56, 58). An occupational disease (WorkInjuryEvent.disease_days_before) keeps the job, and the treatment and the accrual of the percentages with it (Art. 21, p. 42: 'nei limiti della conservazione del posto'), nine months, also in all within twelve (pp. 56-57): 274 days as for the sickness, the days stated before taken off. Without that fact an absence is paid as an injury, with a notice past the 274th day. In the probation (p. 58) the coefficients are not due, being of the 'operaio non in prova'; the percentage of Art. 21 is, 'sempre che, superato il periodo di prova medesimo, l’operaio sia confermato in servizio'. DECLARED READING: that percentage is paid in the month, as the confirmation comes later; an employer that does not confirm the operaio takes it back, about 16.60 for a day of eight hours at level 3 while the firm owes the whole 18.5%. DECLARED READING: the 4.95% of the day of the injury and the 2.97% of the three days after it stay in the probation too: Art. 28 (p. 57) gives them 'all’operaio' without 'non in prova', and the contract goes on, while the sickness suspends it (Art. 27, p. 56). For an injury of 9 to 29 March at level 3 they are 4.45 and 8.01.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-26T18:10:30Z",
+            "extraction_timestamp": "2026-12-26T18:37:25Z",
             "effective_from": "2025-05-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-26T18:10:30Z",
+            "verified_at": "2026-12-26T18:37:25Z",
             "verification_status": "verified",
             "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
           }
@@ -8845,15 +8845,15 @@
           "section": "Art. 33 (operai), art. 72 (impiegati), art. 77 (classificazione)",
           "quote": "I termini di cui sopra decorrono dalla metà o dalla fine di ciascun mese considerandosi come maggior termine di preavviso i giorni eventualmente intercorrenti tra la effettiva comunicazione e la metà o la fine del mese."
         },
-        "transformation": "Art. 33 (p. 61): operai 7 working days up to three years of uninterrupted service, 10 beyond, for either cause, on any working day. Art. 72 (pp. 97-98), impiegati by service up to 5 years, up to 10 and beyond: 1ª super and 1ª (levels 7 and 6) 2, 3, 4 months; 2ª and technical assistants of the 4th level (levels 5 and 4) 1 1/2, 2, 3; 3ª and 4ª (levels 3 and 2) 1, 1 1/2, 2; halved on resignation, a half day rounded down; the months run from the next 1st or 16th, the days before it added. Art. 77 (p. 102) maps the levels. Level 1 holds the impiegati of 4ª primo impiego, which art. 72 names only up to 5 years ('quinta categoria primo impiego'): they take the 4ª, the reading that favours the worker. The quadri (7Q) take the impiegati of 1ª super (art. 78).",
+        "transformation": "Art. 33 (p. 61): operai 7 working days up to three years of uninterrupted service, 10 beyond, for either cause, on any working day. Art. 72 (pp. 97-98), impiegati by service up to 5 years, up to 10 and beyond: 1ª super and 1ª (levels 7 and 6) 2, 3, 4 months; 2ª and technical assistants of the 4th level (levels 5 and 4) 1 1/2, 2, 3; 3ª and 4ª (levels 3 and 2) 1, 1 1/2, 2; halved on resignation, a half day rounded down; the months run from the next 1st or 16th, the days before it added. Art. 77 (p. 102) maps the levels. Level 1 holds the impiegati of 4ª primo impiego, which art. 72 names only up to 5 years ('quinta categoria primo impiego'): they take the 4ª, the reading that favours the worker. The quadri (7Q) take the impiegati of 1ª super (art. 78). DECLARED READINGS: the quarter of a month left by the half of one month and a half is cut to a whole day (22 and not 22.5 days, 36.32 at level 5); at level 1 the 4ª of the letters b) and c) holds past five years: with one month alone it would have half a month less, 810.11.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-16T22:30:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T22:30:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T18:37:25Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T18:37:25Z",
           "verification_status": "verified",
-          "review_id": "2026-12-16-ai-edilizia-cna-notice"
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
         }
       }
     },
@@ -9008,16 +9008,16 @@
               "section": "Art. 48, ultimo comma; art. 62; art. 47 B; art. 70",
               "quote": "Per determinare la quota oraria dei singoli elementi del trattamento economico globale assunti a base di calcolo per i vari istituti contrattuali, si divide l’importo mensile degli elementi stessi per 173. [...] La risoluzione del rapporto per qualsiasi motivo non pregiudica il diritto alle ferie maturate. [...] la retribuzione da prendere in considerazione agli effetti del trattamento di fine rapporto è costituita esclusivamente dai seguenti elementi"
             },
-            "transformation": "An hour is the monthly pay over 173 and a day of ferie of the week on five days is 8 hours: 173 / 8 = 21.625. Art. 70 takes 'esclusivamente' the elements it lists for the TFR, and neither the indemnity of the ferie nor that of the permits is one.",
+            "transformation": "An hour is the monthly pay over 173 and a day of ferie of the week on five days is 8 hours: 173 / 8 = 21.625. Art. 70 takes 'esclusivamente' the elements it lists for the TFR, and neither the indemnity of the ferie nor that of the permits is one. DECLARED READING: the text prints the 173 of the hour (Art. 48) and not a day; the month over 22 would give 99.06 for a day of ferie at level 5 against 100.78, and with the indemnities in the TFR a day would add 7.47 to it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T06:19:37Z",
+              "extraction_timestamp": "2026-12-26T18:37:25Z",
               "effective_from": "2025-05-20",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T06:19:37Z",
+              "verified_at": "2026-12-26T18:37:25Z",
               "verification_status": "verified",
-              "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         },
@@ -9206,16 +9206,16 @@
               "section": "Art. 48, ultimo comma; art. 62; art. 47 B; art. 70",
               "quote": "Per determinare la quota oraria dei singoli elementi del trattamento economico globale assunti a base di calcolo per i vari istituti contrattuali, si divide l’importo mensile degli elementi stessi per 173. [...] La risoluzione del rapporto per qualsiasi motivo non pregiudica il diritto alle ferie maturate. [...] la retribuzione da prendere in considerazione agli effetti del trattamento di fine rapporto è costituita esclusivamente dai seguenti elementi"
             },
-            "transformation": "An hour is the monthly pay over 173 and a day of ferie of the week on five days is 8 hours: 173 / 8 = 21.625. Art. 70 takes 'esclusivamente' the elements it lists for the TFR, and neither the indemnity of the ferie nor that of the permits is one.",
+            "transformation": "An hour is the monthly pay over 173 and a day of ferie of the week on five days is 8 hours: 173 / 8 = 21.625. Art. 70 takes 'esclusivamente' the elements it lists for the TFR, and neither the indemnity of the ferie nor that of the permits is one. DECLARED READING: the text prints the 173 of the hour (Art. 48) and not a day; the month over 22 would give 99.06 for a day of ferie at level 5 against 100.78, and with the indemnities in the TFR a day would add 7.47 to it.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T06:19:37Z",
+              "extraction_timestamp": "2026-12-26T18:37:25Z",
               "effective_from": "2025-05-20",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T06:19:37Z",
+              "verified_at": "2026-12-26T18:37:25Z",
               "verification_status": "verified",
-              "review_id": "2026-12-24-ai-edilizia-artigianato-cna-leave"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
             }
           }
         },
@@ -9625,16 +9625,16 @@
           "section": "Art. 46 Periodo di prova",
           "quote": "In caso di risoluzione del rapporto per volontà dell’impresa deve essere corrisposto all’impiegato il trattamento economico dovuto sino alla metà o alla fine del mese in corso, a seconda che la risoluzione avvenga entro la prima o la seconda quindicina del mese stesso."
         },
-        "transformation": "Impiegati and quadri: a dismissal in the probation by the 15th is paid to the 15th, after it to the end of the month; a resignation pays the days served.",
+        "transformation": "Impiegati and quadri: a dismissal in the probation by the 15th is paid to the 15th, after it to the end of the month; a resignation pays the days served. DECLARED READING: the clause rules the dismissal alone, and a resignation is paid for the days served; paid to the middle or to the end of the month like a dismissal it would be up to half a month more, 1,089.64 at level 5.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T14:25:57Z",
+          "extraction_timestamp": "2026-12-26T18:37:25Z",
           "effective_from": "2025-05-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T14:25:57Z",
+          "verified_at": "2026-12-26T18:37:25Z",
           "verification_status": "verified",
-          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-impiegati-allowances"
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
         }
       }
     },
@@ -9654,16 +9654,16 @@
           "section": "Art. 76 Quote sindacali",
           "quote": "È in facoltà del singolo impiegato di autorizzare il proprio datore di lavoro, con delega individuale debitamente sottoscritta e a tempo determinato, ad operare sulla retribuzione trattenuta di importo definito per contributi a favore delle organizzazioni sindacali."
         },
-        "transformation": "The delegation states the amount, which the caller gives (Employment.union_dues_amount). DECLARED READING: it is withheld on the twelve monthly payslips. The dues of an operaio are taken by the Cassa Edile from his deposits (Art. 41).",
+        "transformation": "The delegation states the amount, which the caller gives (Employment.union_dues_amount). DECLARED READING: it is withheld on the twelve monthly payslips. The dues of an operaio are taken by the Cassa Edile from his deposits (Art. 41). On fourteen payslips the sum of the delegation would be withheld twice more.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T14:25:57Z",
+          "extraction_timestamp": "2026-12-26T18:37:25Z",
           "effective_from": "2025-05-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T14:25:57Z",
+          "verified_at": "2026-12-26T18:37:25Z",
           "verification_status": "verified",
-          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-impiegati-allowances"
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-second-reading"
         }
       }
     },
@@ -11229,7 +11229,7 @@
         "date": "2026-12-26",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The rows a second reading of 26 December 2026 did not find supported, each settled on its page: the hardship table of Art. 23 on the scan of the signed text, the probation of the operai, the study hours of a part time, and the notes and provenance of the rules named below. Written at 2026-12-26T18:23:09Z.",
+        "scope": "The rows a second reading of 26 December 2026 did not find supported, each settled on its page: the hardship table of Art. 23 on the scan of the signed text, the probation of the operai, the study hours of a part time, and the notes and provenance of the rules named below. Written at 2026-12-26T18:23:09Z and completed at 2026-12-26T18:37:25Z.",
         "independence": "same_process",
         "checked": [
           "parameters.hourly_pay.hardship",
@@ -11271,7 +11271,15 @@
           "coverage.notes.11.text",
           "coverage.notes.14.text",
           "coverage.notes.15.text",
-          "coverage.notes.16.text"
+          "coverage.notes.16.text",
+          "work_rules.probation_exit",
+          "work_rules.notice",
+          "work_rules.insured_absence.maternity",
+          "work_rules.leave_rules_by_category.impiegato.termination",
+          "work_rules.union_dues",
+          "parameters.health_funds.1",
+          "parameters.health_funds.4",
+          "coverage.notes.7.text"
         ],
         "outcome": "corrected",
         "sources": [
@@ -11297,7 +11305,9 @@
           "Arts. 27 and 28: an operaio in the probation got the coefficients of the sickness and of the injury, which are of who is 'non in prova'. Ill from 2 to 11 March 2026 at level 3: 294.16 of the firm before, nothing now, nor the 18.5% and the 4.95% of those days; injured from 9 to 29 March: 326.03 before, nothing now, the percentage of Art. 21 kept (p. 58).",
           "Arts. 86 and 97: the 150 hours of study of a part time are in proportion: 75 on half the week.",
           "Art. 46: the probation of an impiegato was right already; the sickness and the injury get no pay of the CCNL, and the 60% of the waiting days is of the law.",
-          "The readings that move money, with the size of the other one, are in the notes 1, 2, 3, 4, 6, 8, 9, 11, 14, 15 and 16 and in the provenance of the rules checked."
+          "The readings that move money, with the size of the other one, are in the notes 1, 2, 3, 4, 6, 8, 9, 11, 14, 15 and 16 and in the provenance of the rules checked.",
+          "Allegato C-2025: for the first three periods of a transfer the A.P.E. of the home Cassa is stated with a BilateralFundEvent of fund ape; the province stays that of the works, which gives the extra column of Art. 23 (25.18 and not 14.39 at Ravenna for eight hours in water).",
+          "Art. 28: in the probation the 4.95% and the 2.97% of the first four days of an injury stay, a reading declared with its size (12.46 for the case above); readings of the notice, of the end of the probation, of the maternity, of the ferie paid at the end and of the funds have their size too."
         ]
       }
     ]

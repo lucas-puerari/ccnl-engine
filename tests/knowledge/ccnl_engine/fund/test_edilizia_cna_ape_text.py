@@ -21,6 +21,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.events import BilateralFundEvent, HardshipWorkEvent
 from ccnl_engine.territorial.loaders import load_territorial_tables
 from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
 
@@ -80,6 +81,22 @@ def test_no_least_contribution_with_sixty_hours_away() -> None:
     """80 hours in the month: 899.23 x 3.04%."""
     result = building_payslip(_THIRD, hours=80, province="IT-VR")
     assert _charged(result, "ape_") == Decimal("27.34")
+
+
+def test_the_home_cassa_in_the_first_three_periods_of_a_transfer() -> None:
+    """Allegato C-2025, PDF pp. 240-242: 1,944.57 x 2.43% of Rome, works at Ravenna.
+
+    The premium of the water stays that of Ravenna: 1,944.57 / 173 x 8 x 28%.
+    """
+    events = (
+        BilateralFundEvent(date(2026, 3, 31), Decimal(0), Decimal("47.25"), fund="ape"),
+        HardshipWorkEvent(date(2026, 3, 10), Decimal(8), ("lavori_in_acqua",)),
+    )
+    result = building_payslip(_THIRD, hours=173, province="IT-RA", events=events)
+    amounts = {i.item_id: i.amount for i in result.pay_items}
+    assert _charged(result, "ape_") == Decimal(0)
+    assert amounts["2026-03-regular_evt0_er"] == Decimal("47.25")
+    assert amounts["2026-03-regular_evt1_lavori_in_acqua"] == Decimal("25.18")
 
 
 def test_every_province_has_its_region() -> None:

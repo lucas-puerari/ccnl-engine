@@ -596,7 +596,7 @@
       "calculation": "src/ccnl_engine: base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 40 (PDF p. 69) and Allegato S (pp. 229-230): 'l’inquadramento di operaio qualificato entro 60 giorni', after 36 or 48 months certified by the Casse Edili and a course: the level the caller states. The clause sets no amount. With the course of the Mastro Formatore the term is 90 days (Allegato S, p. 231)."
+      "remediation": "Art. 40 (PDF p. 69) and Allegato S (pp. 229-230): 'l’inquadramento di operaio qualificato entro 60 giorni', after 36 or 48 months certified by the Casse Edili, 12 of them with the same employer, and a course: the level the caller states. The clause sets no amount. With the course of the Mastro Formatore the term is 90 days (Allegato S, p. 231)."
     },
     {
       "id": "bilateral_funds_cassa_edile_225_split_5_6_1_6",
@@ -734,7 +734,7 @@
       "calculation": "src/ccnl_engine: bilateral_funds",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allegato C-2025 (PDF pp. 240-242), for the sites opened after 1 October 2025: the firm deals with its own Cassa alone, and from the fourth pay period the A.P.E. and the RLST are those of the place of the works, so the cost changes with the region: 59.11 against 41.03 a month at level 3 between Verona and Potenza. No rule apart: the caller states as PeriodFacts.work_province the province of the Cassa that takes the A.P.E., the home one for three periods, and the RLST with a BilateralFundEvent."
+      "remediation": "Allegato C-2025 (PDF pp. 240-242), for the sites opened after 1 October 2025: the firm deals with its own Cassa alone, and from the fourth pay period the A.P.E. and the RLST are those of the place of the works, so the cost changes with the region: 59.11 against 41.03 a month at level 3 between Verona and Potenza. No rule apart: PeriodFacts.work_province is the place of the works, and for the first three periods the caller states the A.P.E. of the home Cassa with a BilateralFundEvent whose fund is ape, in place of that of the region; the RLST has its own event."
     },
     {
       "id": "bilateral_funds_travel_from_fourth_month_allocation",
@@ -749,7 +749,7 @@
       "calculation": "src/ccnl_engine: bilateral_funds",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allegato C-2025, table (PDF p. 242): from the fourth month the 0.75% of the Cassa Edile goes to the place of the works at the same rate, the A.P.E. and the RLST at the rate of that place, as the row bilateral_funds_transfer_contributions says; the other lines stay with the home Cassa. A reduced A.P.E. of a territory is stated with EmployerProfile.contractual_funds."
+      "remediation": "Allegato C-2025, table (PDF p. 242): from the fourth month the 0.75% of the Cassa Edile goes to the place of the works at the same rate, the A.P.E. and the RLST at the rate of that place, as the row bilateral_funds_transfer_contributions says; the other lines stay with the home Cassa. A reduced A.P.E. of a territory is stated with a BilateralFundEvent whose fund is ape."
     },
     {
       "id": "bilateral_funds_virtuous_employer_40_percent",
@@ -1602,7 +1602,7 @@
       "calculation": "health_surveillance",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The Formedil refunds the firm the cost of the doctor up to 100 euro a visit: no pay and no contribution of a worker."
+      "remediation": "The Formedil refunds the firm the cost of the doctor, at most 100 euro, in a project of one year, 2025 (PDF pp. 246-247; no extension found): no pay and no contribution of a worker."
     },
     {
       "id": "healthcare_fund_sanedil_impiegati_026",
@@ -2941,7 +2941,7 @@
       "calculation": "src/ccnl_engine: training_fund",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allegato R, art. 2 d) (PDF p. 224): a cut 'del 50% sul contributo al Fondo, dovuto per l’operaio formato per cui spetta l’incentivo', for the firm of a mastro formatore: a reward granted by the Cassa Edile on request, set off on its returns."
+      "remediation": "Allegato R, art. 2 d) (PDF p. 224): a cut 'del 50% sul contributo al Fondo, dovuto per l’operaio formato per cui spetta l’incentivo', for 18 months, for the firm whose mastro formatore trains its own operai: 1.80 a month less at level 3 on the 0.20%, a reward of the Fondo within its means, not of the CCNL rate. The firm that has it states the fund with a BilateralFundEvent."
     },
     {
       "id": "training_paid_entry_course_16_hours_refund",
