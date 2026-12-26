@@ -745,7 +745,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance-impiegati",
       "ruleset_version": "2026.2",
-      "source_hash": "e91b061a7bee1b52fcbe4849a3d5304ba0df8a324db2a16f43f723700d53829e",
+      "source_hash": "21afeabef416bd39c9a94eef98fe769fd97ba75a3dae5bd3d32b80ed9f5b192a",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance-impiegati.json.gz"
@@ -1496,7 +1496,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "60658bd74a84d92727ef02006b90c98e7f81307203e0e1c1a29f19a8f9ee8a14",
+      "source_hash": "6c179938e7a29cd9d4597673e098f76a79d64e9099f080437c21894c3276f7f4",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-confapi.json.gz"
@@ -1751,7 +1751,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/portieri-fabbricati-confedilizia",
       "ruleset_version": "2026.2",
-      "source_hash": "af1d3e4b40a334fe87d367ac22ee9beeaab0ad4e6419182c7c0e7aeeb64030db",
+      "source_hash": "111bffa778a82639c2ac68cf67b8d245eda146960b960a7f21828a0b9424e064",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/portieri-fabbricati-confedilizia.json.gz"
@@ -1785,7 +1785,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/pubblici-esercizi-fipe-angem-ristorazione-collettiva",
       "ruleset_version": "2026.2",
-      "source_hash": "1b030e0cf2722d42627e1a50c4b8b1e33f5a4619492a7dfd5645b68b1d50de49",
+      "source_hash": "5377c899a62ae3555a2bc55a6959e7e09b00d278a29afc374e622fe7c59de0fc",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json.gz"

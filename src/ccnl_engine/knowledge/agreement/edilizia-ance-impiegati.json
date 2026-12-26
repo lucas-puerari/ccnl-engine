@@ -71,11 +71,11 @@
       },
       {
         "kind": "info",
-        "text": "ART. 92: the coordinated CCNL of 2025 (PDF pp. 85-88) has the professionalising percentages and base of 2019 and the safeguard for the contracts before."
+        "text": "ART. 92: the coordinated CCNL of 2025 (PDF pp. 85-88) has the professionalising percentages and their base, for the contracts from 1 April 2019, and a safeguard for those signed before."
       },
       {
         "kind": "info",
-        "text": "RENEWAL: verbale di accordo of 21 February 2025 (ANCE, Legacoop Produzione e Servizi, Confcooperative Lavoro e Servizi, AGCI Produzione e Lavoro, Feneal-Uil, Filca-Cisl, Fillea-Cgil) renewing the CCNL of 3 March 2022 to 30 June 2028; three tranches of the minimi from 1 February 2025, 1 March 2026 and 1 March 2027 (ANCE table of the new minimi, the same as Allegato 10 of the verbale). Normative text: CCNL of 19 April 2010 (FILLEA text), as amended by the verbali of 2014, 2018, 2022 and 2025. The testo coordinato signed on 24 March 2026 is in the ANCE members' area and was not read."
+        "text": "RENEWAL: verbale di accordo of 21 February 2025 (ANCE, Legacoop Produzione e Servizi, Confcooperative Lavoro e Servizi, AGCI Produzione e Lavoro, Feneal-Uil, Filca-Cisl, Fillea-Cgil) renewing the CCNL of 3 March 2022 to 30 June 2028; three tranches of the minimi from 1 February 2025, 1 March 2026 and 1 March 2027 (ANCE table of the new minimi, the same as Allegato 10 of the verbale). Normative text: the coordinated text of 2025 that ANCE publishes (sha256 22363708...) and, where a value cites it, the CCNL of 19 April 2010 (FILLEA text)."
       },
       {
         "kind": "info",
@@ -155,7 +155,7 @@
       {
         "kind": "info",
         "capability": "bilateral_funds",
-        "text": "CASSA EDILE SUMS IN THE INPS BASE: no share (parameters.cassa_edile_inps_base_share unset). L. 153/1969 art. 12 c. 6 puts 15% of the sums paid to the Casse Edili in the INPS base; the impiegati are not enrolled with the Cassa Edile, which the CCNL ties to the operai (Art. 36, PDF p. 58: 'Con l’iscrizione alla Cassa Edile i datori di lavoro e gli operai sono vincolati al rispetto del presente contratto'; 'La quota di contribuzione a carico dell’operaio deve essere trattenuta dal datore di lavoro'), and every fund rate of the edilizia-industria tables applies to the operai only. Sanedil of the impiegati is a health fund with its 10% solidarity (parameters.health_funds), not a Cassa sum. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation)."
+        "text": "CASSA EDILE SUMS IN THE INPS BASE: no share (parameters.cassa_edile_inps_base_share unset). L. 153/1969 art. 12 c. 6 puts in the INPS base the whole of the sums paid to the Casse Edili for ferie, gratifica natalizia and riposi annui, and 15% of the others; the impiegati are not enrolled with the Cassa Edile, which the CCNL ties to the operai (Art. 36, PDF p. 58: 'Con l’iscrizione alla Cassa Edile i datori di lavoro e gli operai sono vincolati al rispetto del presente contratto'; 'La quota di contribuzione a carico dell’operaio deve essere trattenuta dal datore di lavoro'), and every fund rate of the edilizia-industria tables applies to the operai only. Sanedil of the impiegati is a health fund with its 10% solidarity (parameters.health_funds), not a Cassa sum. Maintainer decision of 2026-12-08 (general criterion: statutory INPS derivation)."
       },
       {
         "kind": "info",
@@ -5647,7 +5647,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "e91b061a7bee1b52fcbe4849a3d5304ba0df8a324db2a16f43f723700d53829e",
+    "source_hash": "21afeabef416bd39c9a94eef98fe769fd97ba75a3dae5bd3d32b80ed9f5b192a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
