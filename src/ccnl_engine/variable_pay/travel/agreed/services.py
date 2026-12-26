@@ -55,7 +55,8 @@ def request_pay_share(ccnl: CCNL, request: PeriodCalculationRequest) -> Decimal:
     Returns:
         The share of the stated average, unrounded; zero without one.
     """
-    return monthly_pay_share(ccnl, request.level_code, request.agreed_diaria_average)
+    average = request.agreed_diaria_average
+    return monthly_pay_share(ccnl, request.level_code, request.held_roles, average)
 
 
 def month_pay(
@@ -102,7 +103,7 @@ def absence_pay(
             level has no agreed diaria.
     """
     other = request.agreed_diaria_days or _ZERO
-    if other and clause_of(ccnl, request.level_code) is None:
+    if other and clause_of(ccnl, request.level_code, request.held_roles) is None:
         msg = (
             f"level {request.level_code} of {ccnl.meta.ccnl_id} has no agreed "
             "diaria that is part of the pay"

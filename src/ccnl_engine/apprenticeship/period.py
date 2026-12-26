@@ -33,6 +33,20 @@ def _find_period_index(periods: Sequence[MonthPeriod], months_elapsed: int) -> i
     )
 
 
+def _scaled(track: ApprenticeshipTrack, months: int, term: int, programme: int) -> int:
+    """Return the month of ``track`` that ``months`` of ``programme`` are in.
+
+    Returns:
+        The months elapsed measured on ``term``; with ``midpoint_month_second``
+        the last month the running one reaches, so that the month a period
+        starts within is paid at that period (Chimica art. 3 A 7: "trascorsi
+        due terzi della durata del contratto").
+    """
+    if getattr(track, "midpoint_month_second", False):
+        return ((months + 1) * term - 1) // programme
+    return months * term // programme
+
+
 def period_index(ccnl: CCNL, track: ApprenticeshipTrack, apprentice: Apprentice) -> int:
     """Return the period of ``track`` the apprentice is in.
 
@@ -57,7 +71,7 @@ def period_index(ccnl: CCNL, track: ApprenticeshipTrack, apprentice: Apprentice)
         months = apprentice.months_elapsed
         term = getattr(track, "term_months", None)
         if term is not None and apprentice.programme_months is not None:
-            months = months * term // apprentice.programme_months
+            months = _scaled(track, months, term, apprentice.programme_months)
         position = _find_period_index(
             track.periods,  # type: ignore[arg-type]
             months,

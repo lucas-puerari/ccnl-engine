@@ -13,6 +13,7 @@ lavoro pieno".
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -48,21 +49,29 @@ class VerticalWeek(BaseModel):
 
 
 class VerticalLimits(BaseModel):
-    """The limits of a vertical part time, for each length of the week.
+    """The limits of a vertical part time: a table by the week or a cap.
 
     Attributes:
-        weeks: One entry per length of the full-time week, five days first.
+        weeks: One entry per length of the full-time week, five days first;
+            ``None`` with ``year_share``.
+        year_share: The longest comporto, as a share of the year, for a CCNL that
+            keeps the calendar days of the full time (Chimica art. 3 D 16: "non
+            potrà superare l'80% della prestazione annua concordata").
         provenance: The clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    weeks: tuple[VerticalWeek, VerticalWeek]
+    weeks: tuple[VerticalWeek, VerticalWeek] | None = None
+    year_share: Decimal | None = Field(default=None, gt=0, le=1)
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _both_weeks(self) -> Self:
-        if [w.week_days for w in self.weeks] != [5, 6]:
+        if (self.weeks is None) == (self.year_share is None):
+            msg = "vertical limits need the weeks or the share of the year"
+            raise ValueError(msg)
+        if self.weeks is not None and [w.week_days for w in self.weeks] != [5, 6]:
             msg = "vertical limits need the week of 5 days, then the one of 6"
             raise ValueError(msg)
         return self

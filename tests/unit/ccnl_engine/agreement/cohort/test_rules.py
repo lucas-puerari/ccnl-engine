@@ -18,6 +18,7 @@ from ccnl_engine.employment.apprentice.inputs import (
 )
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.leave.models import LeaveEntitlementTier
 from ccnl_engine.run.types import PeriodId
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
 
@@ -130,6 +131,25 @@ def test_a_cohort_without_a_role_keeps_the_days_for_all() -> None:
     assert work.leave_rules is not None
     assert work.leave_rules.default_annual_days == Decimal(30)
     assert cohort_issue(_ctx(ccnl, request)) is None
+
+
+def test_the_days_of_a_role_outlive_those_of_the_cohort() -> None:
+    """Chimica: the 27 days of 1990 leave the two tiers of the long shift."""
+    assert _WORK is not None
+    assert _LEAVE is not None
+    tier = LeaveEntitlementTier(annual_days=Decimal(31), role="turno")
+    leave = _LEAVE.model_copy(
+        update={"entitlement_tiers": (*_LEAVE.entitlement_tiers, tier)}
+    )
+    work = _WORK.model_copy(update={"leave_rules": leave})
+    ccnl = _CCNL.model_copy(update={"work_rules": work})
+    request = _request(date(1999, 1, 1), "agenzie_scommesse", roles=_THIRTY_DAYS)
+    kept = with_cohorts(ccnl, request, _PERIOD).work_rules
+
+    assert kept is not None
+    assert kept.leave_rules is not None
+    tiers = kept.leave_rules.entitlement_tiers
+    assert [t.annual_days for t in tiers] == [Decimal(30), Decimal(31)]
 
 
 def test_the_role_a_cohort_needs_for_its_ferie() -> None:

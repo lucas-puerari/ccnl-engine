@@ -167,3 +167,36 @@ def test_every_fact_stated_pays_without_a_notice() -> None:
     assert probation_unknown(_NARROW, after, late, None) is None
     last = EmploymentPeriod(_HIRED, _APRIL, _FIRED, probation_until=_APRIL)
     assert probation_unknown(_NARROW, last, _APRIL, None) is not None
+
+
+_GROUPS = _NARROW.model_copy(update={"roles": ("speciale",)})
+_HOLDS, _NOT = frozenset({"speciale", "altro"}), frozenset({"altro"})
+
+
+@pytest.mark.parametrize(
+    ("category", "roles", "owed", "missing"),
+    [
+        (_MANUAL, _HOLDS, True, None),
+        (None, _HOLDS, True, None),
+        (_OFFICE, None, True, None),
+        (_MANUAL, _NOT, False, None),
+        (_MANUAL, None, True, "roles"),
+        (None, None, True, "category"),
+        (None, _NOT, True, "category"),
+    ],
+)
+def test_a_role_beside_the_categories(
+    category: WorkerCategory | None,
+    roles: frozenset[str] | None,
+    owed: bool,
+    missing: str | None,
+) -> None:
+    """Chimica art. 2: the Gruppi 1 and 2, and the qualifiche speciali of the 3."""
+    ended = date(2026, 3, 12)
+    period = EmploymentPeriod(_HIRED, ended, probation_until=_APRIL, ended_by=_FIRED)
+    found = owed_clause(_GROUPS, period, ended, "3S", category, roles)
+    assert (found is _GROUPS) is owed
+    issue = probation_unknown(found, period, ended, category, roles)
+    assert (None if issue is None else issue.fact) == missing
+    paid = paid_until(found, period, ended, category, roles)
+    assert paid == (date(2026, 3, 15) if owed and missing is None else None)

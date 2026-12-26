@@ -25,8 +25,27 @@ _INPUTS = {
         "EmploymentPeriod.probation_until if the worker was on probation"
     ),
     "category": "Employment.category",
+    "roles": "Employment.roles, empty for none",
     "ended_by": "EmploymentPeriod.ended_by",
 }
+
+
+def _holds(
+    clause: ProbationExitPay,
+    category: WorkerCategory | None,
+    roles: frozenset[str] | None,
+) -> bool | None:
+    """Return whether the clause is for a worker of the category and roles.
+
+    Returns:
+        ``None`` when a fact not stated could make it so.
+    """
+    if not clause.categories or category in clause.categories:
+        return True
+    if roles is not None and not roles.isdisjoint(clause.roles):
+        return True
+    unknown = category is None or (clause.roles and roles is None)
+    return None if unknown else False
 
 
 def owed_clause(
@@ -35,6 +54,7 @@ def owed_clause(
     last: date,
     level_code: str,
     category: WorkerCategory | None,
+    roles: frozenset[str] | None = None,
 ) -> ProbationExitPay | None:
     """Return the clause when the exit is one it may pay.
 
@@ -47,14 +67,15 @@ def owed_clause(
         last: Last employed day of the month.
         level_code: Level of the worker.
         category: Category of the worker, ``None`` when unknown.
+        roles: Roles of the worker, ``None`` when unknown.
 
     Returns:
         ``clause`` for an employment that ends on ``last``, unless its cause,
-        its length or the category leave it out; a fact not stated does not.
+        its length or the worker leave it out; a fact not stated does not.
     """
     if clause is None or period is None or period.ended_on != last:
         return None
-    if clause.categories and category not in {None, *clause.categories}:
+    if _holds(clause, category, roles) is False:
         return None
     causes = {None, TerminationCause.DISMISSAL}
     if clause.dismissal_only and period.ended_by not in causes:
@@ -67,6 +88,7 @@ def _missing(
     clause: ProbationExitPay,
     period: EmploymentPeriod,
     category: WorkerCategory | None,
+    roles: frozenset[str] | None,
 ) -> str | None:
     """Return the first fact the clause needs that is not stated.
 
@@ -75,8 +97,8 @@ def _missing(
     """
     if period.probation_until is None:
         return "probation_until"
-    if clause.categories and category is None:
-        return "category"
+    if _holds(clause, category, roles) is None:
+        return "category" if category is None else "roles"
     if clause.dismissal_only and period.ended_by is None:
         return "ended_by"
     return None
@@ -87,6 +109,7 @@ def paid_until(
     period: EmploymentPeriod | None,
     last: date,
     category: WorkerCategory | None = None,
+    roles: frozenset[str] | None = None,
 ) -> date | None:
     """Return the day the pay of the month runs to, past the last day.
 
@@ -95,6 +118,7 @@ def paid_until(
         period: The employment, with its end and its probation.
         last: Last employed day of the month.
         category: Category of the worker, ``None`` when unknown.
+        roles: Roles of the worker, ``None`` when unknown.
 
     Returns:
         The 15th for an end by the 15th, the last day of the month after it;
@@ -105,7 +129,7 @@ def paid_until(
         return None
     if period.probation_until is None or last > period.probation_until:
         return None
-    if _missing(clause, period, category) is not None:
+    if _missing(clause, period, category, roles) is not None:
         return None
     if last.day <= _HALF:
         return last.replace(day=_HALF)
@@ -117,6 +141,7 @@ def probation_unknown(
     period: EmploymentPeriod | None,
     last: date,
     category: WorkerCategory | None = None,
+    roles: frozenset[str] | None = None,
 ) -> CalculationIssue | None:
     """Return the notice of an early exit with a fact of the clause not stated.
 
@@ -132,7 +157,7 @@ def probation_unknown(
         return None
     if until is not None and last > until:
         return None
-    fact = _missing(clause, period, category)
+    fact = _missing(clause, period, category, roles)
     if fact is None:
         return None
     return CalculationIssue(

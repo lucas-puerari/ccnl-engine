@@ -15,11 +15,30 @@ if TYPE_CHECKING:
     from ccnl_engine.compensation.models import Level
     from ccnl_engine.employment.category.models import WorkerCategory
 
-__all__ = ["category_ladders", "pay_level", "track_level"]
+__all__ = ["category_ladders", "ladder_level", "pay_level", "track_level"]
 
 
 def _without(levels: tuple[Level, ...], skipped: tuple[str, ...]) -> tuple[Level, ...]:
     return tuple(lv for lv in levels if lv.code not in skipped)
+
+
+def ladder_level(
+    track: ApprenticeshipUnderClassification, destination: str, below: int
+) -> str:
+    """Return the level ``below`` ranks under the destination on ``track.ladder``.
+
+    Returns:
+        The code of the level.
+
+    Raises:
+        ValueError: When the ladder has no such level.
+    """
+    codes = track.ladder
+    rank = codes.index(destination) - below if destination in codes else -1
+    if rank < 0:
+        msg = f"no level {below} below {destination!r} on the ladder {list(codes)}"
+        raise ValueError(msg)
+    return codes[rank]
 
 
 def category_ladders(
@@ -149,8 +168,11 @@ def track_level(
 
     Returns:
         For a track with ``level_groups``, the highest level of the group
-        ``below`` groups under the destination's; else :func:`pay_level`.
+        ``below`` groups under the destination's; for one with a ``ladder``,
+        the level of it; else :func:`pay_level`.
     """
+    if track.ladder:
+        return ccnl.level_by_code(ladder_level(track, destination.code, below))
     if track.level_groups:
         return _group_level(ccnl, track, destination, below)
     return pay_level(ccnl, track, destination, below, category)

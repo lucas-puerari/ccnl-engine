@@ -2,8 +2,11 @@
 
 Chimica-farmaceutica Federchimica D1 earns a TEM of 2,360.26 a month from
 December 2025 and 2,420.26 from July 2026, with no other component in 2026
-(the EDR starts in July 2027).  Every expected amount is computed here by
-hand from those minimi, rounded to the cent once: never the engine output.
+(the EDR starts in July 2027) for the full time; a part time below the hours
+of the week has the reduction hours paid too, 68 / 2,100 of the TEM (art. 3
+D 17): 2,360.26 x 68 / 2,100 = 76.43 in the spring.  Every expected
+amount is computed here by hand from those minimi, rounded to the cent once:
+never the engine output.
 
 Calendar: the tredicesima of the CCNL (art. 21) is paid in December and
 accrues on the calendar year; a fraction of a month counts above 15 days.
@@ -90,29 +93,39 @@ def _inps_minimum_reason(result: PeriodResult) -> object:
 
 
 def test_decimal_weekly_hours_scale_the_minimum() -> None:
-    """37.5 of 40 hours: 2,360.26 x 37.5 / 40 = 2,212.74375, so 2,212.74."""
+    """37.5 of 40 hours: 2,360.26 x 37.5 / 40 = 2,212.74375, so 2,212.74.
+
+    On top, the reduction hours of a part time: 76.43 x 37.5 / 40 = 71.65.
+    """
     expected = _cents(_TEM_SPRING * Decimal("37.5") / Decimal(40))
 
     result = _run(PayrollRun.regular(2026, 3), _employment("37.5"))
 
     assert expected == Decimal("2212.74")
-    assert result.period_gross == expected
-    assert _base_salary(result) == ("pay_chain_applied", expected)
+    assert result.period_gross == expected + Decimal("71.65")
+    assert _base_salary(result) == ("pay_chain_applied", result.period_gross)
 
 
 def test_whole_weekly_hours_keep_their_amounts() -> None:
-    """20 of 40 hours, now a Decimal: half of 2,360.26 is 1,180.13."""
+    """20 of 40 hours, now a Decimal: half of 2,360.26 is 1,180.13.
+
+    On top, the reduction hours of a part time: half of 76.43.
+    """
     result = _run(PayrollRun.regular(2026, 3), _employment("20"))
 
-    assert result.period_gross == _cents(_TEM_SPRING / 2)
+    assert result.period_gross == Decimal("1180.13") + Decimal("38.22")
 
 
 def test_a_weekday_pattern_equals_the_horizontal_ratio() -> None:
-    """8 hours Monday to Wednesday are 24 weekly hours: 24 / 40 of the TEM."""
+    """8 hours Monday to Wednesday are 24 weekly hours: 24 / 40 of the TEM.
+
+    On top, the reduction hours of a part time: 76.43 x 24 / 40 = 45.86.
+    """
     horizontal = _run(PayrollRun.regular(2026, 3), _employment("24"))
     vertical = _run(PayrollRun.regular(2026, 3), _employment("24", pattern=_MON_TO_WED))
 
-    assert vertical.period_gross == _cents(_TEM_SPRING * 24 / 40)
+    expected = _cents(_TEM_SPRING * 24 / 40) + Decimal("45.86")
+    assert vertical.period_gross == expected
     assert vertical.period_gross == horizontal.period_gross
     assert vertical.period_net == horizontal.period_net
 

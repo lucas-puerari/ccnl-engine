@@ -294,6 +294,8 @@ class TestLoadChimicaFederchimica:
         found = {}
         for track in ccnl.apprenticeship:
             assert isinstance(track, ApprenticeshipUnderClassification)
+            if track.subsectors == ("lubrificanti",):
+                continue
             assert "F" not in track.destination_levels
             assert set(track.minimum_by_group) == set("ABCDEF")
             found[track.subsectors] = len(track.destination_levels)

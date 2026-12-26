@@ -41,8 +41,9 @@ def test_every_listed_contract_can_be_inspected() -> None:
 def test_the_axes_keep_each_kind_of_evidence_apart() -> None:
     """Metalmeccanico is source-checked and externally compared, not signed.
 
-    A reviewed CCNL without a verified case (Chimica) is source-checked only; no CCNL
-    of the bundle has a human sign-off, every review is an AI review.
+    Chimica is compared with another payroll program alone; a CCNL without a verified
+    case (Edilizia artigianato) with nothing; no CCNL of the bundle has a human
+    sign-off, every review is an AI review.
     """
     repo = BundledKnowledgeRepository()
 
@@ -56,9 +57,12 @@ def test_the_axes_keep_each_kind_of_evidence_apart() -> None:
     assert chimica.axes == AssuranceAxes(
         source_checked=True,
         externally_compared=False,
-        program_compared=False,
+        program_compared=True,
         human_signed_off=False,
     )
+    building = ccnl_axes(repo.load_ccnl("edilizia-artigianato-cna"))
+    assert not building.externally_compared
+    assert not building.program_compared
     assert not any(
         inspect_ruleset(repo, s.ccnl_id).axes.human_signed_off  # type: ignore[union-attr]
         for s in list_contracts(repo)

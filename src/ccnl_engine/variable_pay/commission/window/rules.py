@@ -25,6 +25,7 @@ __all__ = [
     "field_of",
     "month_commissions",
     "reads_average_only",
+    "role_leave_average",
     "suspension_average",
     "window_amount",
 ]
@@ -109,8 +110,8 @@ def _by_role(ccnl: CCNL, request: PeriodCalculationRequest, window: Window) -> b
     """Return whether ``commission_levels`` gives the window to the worker.
 
     Returns:
-        ``True`` for an extra month the CCNL names, at a level and in a role
-        paid by commission.
+        ``True`` for an extra month or the ferie the CCNL names, at a level
+        and in a role paid by commission.
     """
     levels = _levels(ccnl, request)
     return levels is not None and window.name.lower() in levels.runs
@@ -170,6 +171,17 @@ def window_amount(
     return value
 
 
+def role_leave_average(ccnl: CCNL, request: PeriodCalculationRequest) -> Decimal:
+    """Return the monthly average the ferie of a role of ``commission_levels`` hold.
+
+    Returns:
+        The stated average, zero when not stated or for any other worker.
+    """
+    if commission_worker(ccnl, request):
+        return _ZERO
+    return window_amount(ccnl, request, Window.LEAVE) or _ZERO
+
+
 def check_commission(ccnl: CCNL, request: PeriodCalculationRequest) -> None:
     """Refuse the stated averages that no clause of the CCNL reads.
 
@@ -187,7 +199,7 @@ def check_commission(ccnl: CCNL, request: PeriodCalculationRequest) -> None:
         if reads_average_only(ccnl, level):
             read = {_AVERAGE}
     else:
-        extra = (Window.THIRTEENTH, Window.FOURTEENTH)
+        extra = (Window.THIRTEENTH, Window.FOURTEENTH, Window.LEAVE)
         read = {_AVERAGE} if any(_by_role(ccnl, request, w) for w in extra) else set()
     for field in fields(facts):
         if field.name in read or field.name == "fixed_part":

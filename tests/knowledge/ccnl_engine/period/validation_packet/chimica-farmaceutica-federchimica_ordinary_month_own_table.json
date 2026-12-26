@@ -1,0 +1,178 @@
+{
+  "_description": "chimica-farmaceutica-federchimica level D1, 2026: Ordinary month, full time, compared with an independent payroll program on its own pay table and its own INPS row: no amount of the pay and no rate was entered by us. The tax, the net and the TFR on equal pay are in chimica-farmaceutica-federchimica_ordinary_month.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/chimica-farmaceutica-federchimica/D1-2026-03-own-table",
+    "kind": "provider_output",
+    "sha256": "98699920649581b7ccd5c631f49be3083cb5866e0f018bb5f9ed07dc264dbb81"
+  },
+  "provenance": {
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 36 ('Aziende industriali', CNEL B011), level D1, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-26",
+    "independence": "Independent software with its own pay table, INPS row and TFR, not derived from ccnl-engine. No amount of pay and no rate was entered by us: the pay is its table of 1 January 2019, and the INPS is its row 1007, 'Aziende con piu di 15 e fino a 50 dipendenti' of the group 'Industria in genere', office staff (worker 9.49%, employer 29.06%, dated 2019), chosen by content and not changed. The divisors, 25 and 175, and the 13 payments a year are its own. The hours of the calendar, 8 a day on five days, are facts of the case. How the program obtained its table is not known: it may come from the same signed table as ours.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "chimica-farmaceutica-federchimica",
+    "level_code": "D1",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": "37.5",
+    "full_time_weekly_hours": "37.5",
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [],
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january",
+    "second_level_premium": true,
+    "subsector": "chimica"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "2360.26",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 2005.26, the minimo of 1741.03 and the I.P.O. of 264.23 of its own table, equal to the signed table of 1 January 2019 (text of 19 July 2018, p. 61). The 355.00 more are the increases after that day, which its table does not have: 27.00 on 1 January 2020 and 24.00 on 1 July 2021 (text of 19 July 2018, p. 61), the tranches of the renewal of 2022 up to the 2,239.26 of 1 July 2024 (Intesa of 8 January 2024, p. 2), 101.00 on 1 July 2025, 20.00 of them still of the renewal of 2022, and 20.00 on 1 December 2025 (ipotesi of 15 April 2025, pp. 46 and 48)."
+    },
+    {
+      "output": "gross",
+      "value": "2360.26",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 2005.26, one daily line of 80.2104 x 25, none of it entered by us. The 355.00 more are the increases of the minimo and of the I.P.O. from 1 January 2020 to 1 December 2025. The firm of the case has a company premium, so no elemento perequativo is due; the worker has no other element."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "223.96",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 190.27 = 2005 x 9.49%, engine 223.96 = 2360 x 9.49%: the same rate, on the 355.00 more of the gross, 33.69."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "685.82",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 582.65 = 2005 x 29.06%, engine 685.82 = 2360 x 29.06%: the same rate, on the 355.00 more of the gross, 103.17 with the rounding. Neither side has INAIL."
+    },
+    {
+      "output": "tax",
+      "value": "208.52",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Not compared here: on 355.00 less the program presumes a lower yearly income, with other deductions, and its table holds no increase taxed at 5%. The tax on equal pay is in chimica-farmaceutica-federchimica_ordinary_month."
+    },
+    {
+      "output": "net",
+      "value": "1927.78",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Not compared here, as the tax. The net on equal pay is in chimica-farmaceutica-federchimica_ordinary_month."
+    },
+    {
+      "output": "tfr",
+      "value": "163.03",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 138.51 = 2005.26 / 13.5 - 0.5% x 2005, engine 163.03 = 2360.26 / 13.5 - 0.5% x 2360: 355.00 / 13.5 = 26.30, less 1.78 of the INPS adjustment, 24.52."
+    },
+    {
+      "output": "employer_cost",
+      "value": "3209.11",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider total by components 2726.42 = gross 2005.26 + INPS 582.65 + TFR 138.51: the sum is ours, the program stores no employer cost. Engine 3209.11 = 2360.26 + 685.82 + 163.03. The 482.69 is 355.00 of gross, 103.17 of INPS and 24.52 of TFR."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-26",
+    "owner": "maintainer",
+    "review_by": "2027-06-26"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "base_salary": "2005.26",
+      "gross": "2005.26",
+      "employee_contributions": "190.27",
+      "employer_contributions": "582.65",
+      "tfr": "138.51"
+    },
+    "pending": [
+      "tax",
+      "net"
+    ],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "the increases after 1 January 2019, which its table does not have",
+      "INAIL: neither side computes it",
+      "tax and net on a lower pay: compared on equal pay in the other packet"
+    ],
+    "perimeter": {
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "employer_cost": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run"
+    },
+    "tolerances": {
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tfr": "0.01",
+      "employer_cost": "0.01"
+    },
+    "date": "2026-12-26",
+    "reason": "Same synthetic worker, on the program's own pay table and INPS row",
+    "closure_evidence": "Each difference is the 355.00 of the increases from 1 January 2020 to 1 December 2025, on the gross, the INPS, the TFR and the cost, to the cent",
+    "artifact_sha256": "98699920649581b7ccd5c631f49be3083cb5866e0f018bb5f9ed07dc264dbb81",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  }
+}

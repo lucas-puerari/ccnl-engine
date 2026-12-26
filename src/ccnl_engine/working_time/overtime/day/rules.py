@@ -59,7 +59,7 @@ __all__ = [
 ]
 
 _HOURS_IN_A_DAY = Decimal(24)
-_COUNTED = frozenset({
+COUNTED = frozenset({
     OvertimeKind.WEEKDAY,
     OvertimeKind.NIGHT,
     OvertimeKind.HOLIDAY,
@@ -119,7 +119,7 @@ def daily_overtime_before(
         The hours of the earlier events of its date; ``None`` when the date
         holds more than 24 hours or ``event`` is not one of the counted ones.
     """
-    day = [e for e in events if e.event_date == event.event_date and e.kind in _COUNTED]
+    day = [e for e in events if e.event_date == event.event_date and e.kind in COUNTED]
     if sum((e.hours for e in day), Decimal(0)) > _HOURS_IN_A_DAY:
         return None
     before = Decimal(0)
@@ -147,7 +147,7 @@ def daily_hours_before(event: OvertimeEvent, day: DayEvents) -> Decimal | None:
         return None
     worked = _rest_day_hours(event, day)
     for each in takewhile(lambda e: e is not event, day.overtime):
-        if each.event_date != event.event_date or each.kind not in _COUNTED:
+        if each.event_date != event.event_date or each.kind not in COUNTED:
             continue
         if each.daily_hours_before is not None:
             worked = each.daily_hours_before

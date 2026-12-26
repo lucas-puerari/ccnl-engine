@@ -5,6 +5,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ccnl_engine.working_time.flat_pay.rules import flat_pay_divisor
+from ccnl_engine.working_time.overtime.role.rules import with_role_overtime
+from ccnl_engine.working_time.overtime.supplementary import with_daily_share
 from ccnl_engine.working_time.rota.rules import with_rota
 from ccnl_engine.working_time.week.role.rules import with_role_week
 from ccnl_engine.working_time.week.rules import (
@@ -14,11 +16,16 @@ from ccnl_engine.working_time.week.rules import (
 )
 
 if TYPE_CHECKING:
+    from decimal import Decimal
+
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
-__all__ = ["with_worker_week"]
+#: Days of the full-time week when the request does not state them.
+_WEEK_DAYS = 5
+
+__all__ = ["with_role_hours", "with_worker_week"]
 
 
 def with_worker_week(
@@ -26,9 +33,9 @@ def with_worker_week(
 ) -> CCNL:
     """Return the CCNL with the hours of the worker's week.
 
-    The divisor of the level, of a flat pay and of the week of a role come
-    before the one of the full-time week, which reads the level and the
-    ``category``; then the days of the week and the rota.
+    The divisor of the level and of a flat pay come before the one of the
+    full-time week, which reads the level and the ``category``; then the days of
+    the week and the rota.
 
     Returns:
         The CCNL the pay of the run is divided by.
@@ -36,8 +43,40 @@ def with_worker_week(
     level, full_time = request.level_code, request.full_time_weekly_hours
     own = with_level_divisor(ccnl, level, request.category)
     flat = flat_pay_divisor(own, request.weekly_hours, level)
-    of_role = with_role_week(
-        flat, full_time, request.held_roles, request.employer.subsector
-    )
-    divided = with_week_divisor(of_role, full_time, category, level)
+    divided = with_week_divisor(flat, full_time, category, level)
     return with_rota(with_week_days(divided, request.full_time_week_days), request.rota)
+
+
+def with_role_hours(
+    ccnl: CCNL, request: PeriodCalculationRequest, category: WorkerCategory | None
+) -> CCNL:
+    """Return the CCNL with the week and the overtime of the role and the day.
+
+    It comes after the rules of the sub-sector, whose pay, divisor and bands are
+    those the role changes.
+
+    Returns:
+        The CCNL of the hours of the role.
+    """
+    roles = request.held_roles
+    week = with_role_week(
+        ccnl, request.full_time_weekly_hours, roles, request.employer.subsector
+    )
+    own = with_role_overtime(week, roles, category)
+    return with_daily_share(own, _daily_hours(request))
+
+
+def _daily_hours(request: PeriodCalculationRequest) -> Decimal | None:
+    """Return the mean hours of a working day of the worker.
+
+    Returns:
+        The weekly hours over the days of the pattern, else over those of the
+        full-time week, five when not stated; ``None`` without weekly hours.
+    """
+    if request.weekly_hours is None:
+        return None
+    pattern = request.work_pattern
+    hours = None if pattern is None else pattern.weekday_hours
+    worked = 0 if hours is None else sum(1 for h in hours if h)
+    days = worked or request.full_time_week_days or _WEEK_DAYS
+    return request.weekly_hours.value / days

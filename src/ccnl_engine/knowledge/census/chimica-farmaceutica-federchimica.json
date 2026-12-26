@@ -3,6 +3,24 @@
   "ccnl_id": "chimica-farmaceutica-federchimica",
   "requirements": [
     {
+      "id": "annual_leave_abrasivi_rest_days_and_reductions",
+      "institute": "annual_leave",
+      "variant": "abrasivi_rest_days_and_reductions",
+      "source": {
+        "document_id": "official-coordinated-2018",
+        "section": "Settore Abrasivi, art. 12, PDF p. 214"
+      },
+      "discriminant": "abrasivi_rest_days_and_reductions",
+      "rule": "work_rules.subsector_rules.abrasivi.leave_rules",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_permits_of_a_year[abrasivi]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_time_off_text.py::test_the_permits_of_a_year[abrasivi-semicontinuous]"
+      ],
+      "remediation": "Recheck 64 hours and 4 days, two more for the night shift of the 3x5 and 3x6, none for the cycle."
+    },
+    {
       "id": "annual_leave_cycle_3x7_28_5_rest_days",
       "institute": "annual_leave",
       "variant": "cycle_3x7_28_5_rest_days",
@@ -83,11 +101,16 @@
         "section": "Settori Lubrificanti e GPL artt. 9-12, p. 261"
       },
       "discriminant": "lub_gpl_pre_2002_extra_cycle",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Chapter XVII, artt. 9-10 F (p. 261): the further ferie of the 3x7 in force on 12 February 2002, in art. 22 of the CCNL of 23 July 1998, which was not found. Blocked on that text."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_chimica_lubrificanti_shift_leave_text.py::test_the_further_ferie_of_the_long_shift[15-years]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_lubrificanti_shift_leave_text.py::test_the_further_ferie_of_the_long_shift[22-years]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_lubrificanti_shift_leave_text.py::test_the_further_ferie_of_the_long_shift[no-role]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_lubrificanti_shift_leave_text.py::test_a_worker_hired_before_1990_keeps_them"
+      ],
+      "remediation": "Chapter XVII, artt. 9-10 F (PDF p. 261), and art. 22 of the CCNL of 3 June 1994 (CNEL 4562), which the renewal of 23 July 1998 (CNEL 4564) leaves as it was."
     },
     {
       "id": "annual_leave_lubricants_gpl_ten_eighteen_bands",
@@ -156,11 +179,19 @@
         "section": "Appendice 3 art.31"
       },
       "discriminant": "sales_operator_variable_pay_12_month_average",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.commission_levels",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Appendix 3, art. 31 point 1 (p. 364). Engine work: the monthly average of the incentives of 12 months in the pay of the ferie: with 300.00 a month, 13.71 a day of ferie."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_the_incentives_in_the_ferie[chimica]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_the_incentives_in_the_ferie[fibre]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_the_incentives_in_the_ferie[abrasivi]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_the_incentives_in_the_ferie_left",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_the_average_must_be_stated",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_who_is_no_sales_operator[no-role]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_who_is_no_sales_operator[lubrificanti]"
+      ],
+      "remediation": "Recheck Appendix 3, art. 31 point 1 (PDF p. 364) and art. 16 point 2 (p. 72). The caller states the average (CommissionFacts.twelve_month_average)."
     },
     {
       "id": "annual_leave_termination_fraction_15_days",
@@ -208,11 +239,37 @@
         "section": "Art.3 A(7)"
       },
       "discriminant": "apprentice_lubricants_gpl_two_periods",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#apprenticeship",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 3 A 7, Lubrificanti e GPL (p. 17): two levels below, then one. Engine work: the track refuses these levels, so no apprentice of the sector is paid."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[G-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[G-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[F-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[F-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[E-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[E-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[D-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[D-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[C-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[C-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[B-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[B-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[A-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[A-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[Q2-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[Q2-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[Q1-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[Q1-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_destination_h[23-of-36]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_destination_h[24-of-36]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_destination_h[19-of-30]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_destination_h[20-of-30]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_no_apprentice_is_destined_to_the_lowest_level",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_destination_h[12-of-20]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_destination_h[13-of-20]"
+      ],
+      "remediation": "Recheck art. 3 A 7, Lubrificanti e GPL (PDF p. 17). The amounts are the minimi of July 2026."
     },
     {
       "id": "base_salary_apprentice_two_periods_no_ipo",
@@ -419,11 +476,18 @@
         "section": "Art.2"
       },
       "discriminant": "probation_termination_month_half",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.probation_exit",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "PDF pp. 11-12: modelled for quadri and impiegati (work_rules.probation_exit); the qualifiche speciali of group 3 state no category of their own and are paid the days served."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_a_dismissal_in_the_probation[qualifica-speciale-first-half]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_a_dismissal_in_the_probation[qualifica-speciale-second-half]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_a_dismissal_in_the_probation[impiegato]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_a_dismissal_in_the_probation[operaio]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_a_dismissal_in_the_probation[resigned]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_a_dismissal_in_the_probation[first-month]"
+      ],
+      "remediation": "Recheck art. 2 (PDF pp. 11-12). The Gruppo 3 is the role qualifica_speciale."
     },
     {
       "id": "base_salary_young_nonapprentice_company_agreement",
@@ -554,11 +618,59 @@
         "section": "Appendice 3 art.31"
       },
       "discriminant": "sales_operator_6_percent",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:cash_handling",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#levels[*].fixed_allowances",
       "calculation": "cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Appendix 3, art. 31 point 2 (p. 364): 6% of the minimo and the contingenza of 1 January, for the firms that classed viaggiatori; appendix 4 abolished the same 6% from 2016. The two texts disagree: to be settled before it is modelled. Up to 145.22 a month for D1."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_the_sales_operator[D1]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_the_sales_operator[C1]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_the_sales_operator[fibre]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_the_sales_operator[abrasivi]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_in_the_tredicesima",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_2024[E1-None-103.07]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_2024[D1-None-114.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_2024[C1-None-123.26]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_2024[B1-None-138.25]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_2024[D1-fibre-111.36]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_2024[E1-fibre-101.75]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_2024[C1-abrasivi-113.52]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_2024[B1-abrasivi-129.92]"
+      ],
+      "remediation": "Recheck Appendix 3, art. 31 point 2 (PDF p. 364) against Appendix 4 (p. 365), which ends the like 6% of art. 20 of 2012: our reading keeps the special clause."
+    },
+    {
+      "id": "disciplinary_deduction_fine_four_hours",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_four_hours",
+      "source": {
+        "document_id": "official-coordinated-2018",
+        "section": "Art. 39, PDF p. 95"
+      },
+      "discriminant": "fine_four_hours",
+      "rule": "ccnl_engine.personal_withholding.fine",
+      "calculation": "disciplinary_fine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_chimica_general_part_text.py::test_a_fine_stops_at_four_hours"
+      ],
+      "remediation": "The same four hours of base pay of art. 7 c. 4 L. 300/1970, which the engine applies; recheck the cap."
+    },
+    {
+      "id": "disciplinary_deduction_suspension_eight_days",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension_eight_days",
+      "source": {
+        "document_id": "official-coordinated-2018",
+        "section": "Art. 39, PDF p. 95"
+      },
+      "discriminant": "suspension_eight_days",
+      "rule": "work_rules.absence_rules",
+      "calculation": "absence_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_chimica_general_part_text.py::test_the_hours_not_paid[suspension-of-eight-days]"
+      ],
+      "remediation": "The caller states the hours of the suspension; the run does not check the eight days. Recheck their value."
     },
     {
       "id": "equalisation_element_without_pdp",
@@ -627,11 +739,13 @@
         "section": "Abrasivi Art.15(B1)"
       },
       "discriminant": "abrasivi_edr_excluded_tfr",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:fixed_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#levels[*].fixed_allowances",
       "calculation": "fixed_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Chapter XVI, art. 15 B1 (p. 219). The table of July 2027 of the Abrasivi is not published: a run from that month has no EDR and is not payable. To be read when it is."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_no_run_is_payable_on_minimi_not_published[abrasivi]"
+      ],
+      "remediation": "Chapter XVI, art. 15 B1 (p. 219): the EDR of the sector is out of the TFR. Nothing is due until June 2027: the EDR starts on 1 July 2027 with a table the parties have not published ('saranno diffusi non appena definiti', renewal of 15 April 2025, PDF p. 47). Searched: the renewal, the tables of Federchimica of July 2024, 2025 and 2026, the CNEL archive under B011 (26 December 2026). A run from that month is not payable: the limitation sector_tables_july_2027 blocks it until the table is added, out of the TFR (issue 3041 of the repository)."
     },
     {
       "id": "fixed_allowance_ear_quadri_b",
@@ -644,9 +758,18 @@
       "discriminant": "ear_quadri_b",
       "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#levels[*].fixed_allowances",
       "calculation": "fixed_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 15 B 3 (PDF p. 70). 190 EUR of A and 100 of B are tested (test_the_ear_by_category), and overtime of A and B is refused, so the two never add up. Left: the firm may absorb the EAR in the superminimo ('potranno essere assorbiti'), which it cannot state: up to 190.00 a month. The B of the Abrasivi have none (test_the_ear_of_the_sector)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_ear_the_superminimo_absorbs[A1]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_ear_the_superminimo_absorbs[B1]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_ear_the_superminimo_absorbs[A1-part]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_ear_the_superminimo_absorbs[Q1]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_ear_the_superminimo_absorbs[Q2]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_ear_the_superminimo_absorbs[A1-abrasivi]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_ear_the_superminimo_absorbs[A1-fibre]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_another_superminimo_leaves_the_ear"
+      ],
+      "remediation": "Recheck art. 15 B 3 (PDF p. 70) and chapter XVII (p. 269). The absorption is a choice of the firm, stated by the code superminimo_assorbe_ear; overtime of A and B is refused, so the two never add up."
     },
     {
       "id": "fixed_allowance_edr_levels_2027",
@@ -723,11 +846,14 @@
         "section": "Settori Lubrificanti e GPL artt. 15/17/41, p. 268"
       },
       "discriminant": "lub_gpl_edr_excluded_tfr",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:fixed_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#levels[*].fixed_allowances",
       "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Chapter XVII, art. 15 B1 (p. 268). The table of July 2027 of the sector is not published: a run from that month is not payable. To be read when it is."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_no_run_is_payable_on_minimi_not_published[lub-d]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_no_run_is_payable_on_minimi_not_published[lub-f]"
+      ],
+      "remediation": "Chapter XVII, art. 15 B1 (p. 268): the EDR of the sector is out of the TFR. Nothing is due until June 2027: the EDR starts on 1 July 2027 with a table the parties have not published ('saranno diffusi non appena definiti', renewal of 15 April 2025, PDF p. 47). Searched: the renewal, the tables of Federchimica of July 2024, 2025 and 2026, the CNEL archive under B011 (26 December 2026). A run from that month is not payable: the limitation sector_tables_july_2027 blocks it until the table is added, out of the TFR (issue 3041 of the repository)."
     },
     {
       "id": "fixed_allowance_lub_gpl_quadro_ear_180_158",
@@ -818,6 +944,24 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_exit_text.py::test_the_sum_kept_is_in_the_tredicesima[contributions]"
       ],
       "remediation": "Recheck art. 10 cc. 3-5 (PDF p. 54): 55 years, or at any age 28 years of contributions with 25% less. The sum is stated in Employment.individual_elements: the caller works out the fifteenths and the 25%, and lowers the element on a return to the shifts."
+    },
+    {
+      "id": "health_fund_faschim_member_shares",
+      "institute": "health_fund",
+      "variant": "faschim_member_shares",
+      "source": {
+        "document_id": "official-coordinated-2018",
+        "section": "Art. 62, pp. 158-160"
+      },
+      "discriminant": "faschim_member_shares",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#parameters.health_funds",
+      "calculation": "health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_chimica_faschim_text.py::test_the_shares_of_who_joined[D1]",
+        "tests/knowledge/ccnl_engine/fund/test_chimica_faschim_text.py::test_who_is_not_covered[probation]"
+      ],
+      "remediation": "Recheck art. 62 point 4 at the next renewal."
     },
     {
       "id": "holiday_bonus_abrasivi_22_percent_tem_july",
@@ -980,11 +1124,34 @@
         "section": "Art.22 B"
       },
       "discriminant": "night_watchman_10_percent",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:night_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 22 B (p. 78): 10% on the hour of a night watchman. Engine work, a role with a premium on its ordinary hours: D1 1.38 an hour, about 242 a month of nights."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_night_of_the_watchman[watchman]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_night_of_the_watchman[another-worker]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_night_of_the_watchman[fibre]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_night_of_the_watchman[abrasivi]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_night_of_the_watchman[lubrificanti]"
+      ],
+      "remediation": "Recheck art. 22 B (PDF pp. 78-79). The 10% is in place of the 50%."
+    },
+    {
+      "id": "night_work_outside_the_shifts",
+      "institute": "night_work",
+      "variant": "outside_the_shifts",
+      "source": {
+        "document_id": "official-coordinated-2018",
+        "section": "Art. 9 A(4), PDF p. 49"
+      },
+      "discriminant": "outside_the_shifts",
+      "rule": "work_rules.time_supplements.supplement_bands",
+      "calculation": "night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[night]"
+      ],
+      "remediation": "Recheck 50% on the ordinary night hours out of the shifts."
     },
     {
       "id": "night_work_shift_34_46_day_4",
@@ -1001,7 +1168,10 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[day-shift]",
         "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[night-shift]",
-        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[night-shift-3x7]"
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[night-shift-3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_ordinary_hours[turno_2x7-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_ordinary_hours[turno_2x7-sunday-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_ordinary_hours[turno_2x7-holiday-night]"
       ],
       "remediation": "Recheck art. 9 A 5 and H (PDF pp. 49-50); the amount in cifra is 15.50 EUR from 1 July 2027."
     },
@@ -1030,6 +1200,24 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_average_end_text.py::test_a_month_of_maternity_holds_the_average[3x7]"
       ],
       "remediation": "Art. 10 (PDF p. 54): 18% on the 3x7, 14% on the 3x5 and 3x6, 4% on two shifts, as an even cycle; a twelfth of the tredicesima for each month on shifts, PeriodFacts.thirteenth_shift_months. By our reading also in the notice indemnity, the ferie left at the end and the maternity (note AVERAGE SHIFT PREMIUM)."
+    },
+    {
+      "id": "overtime_abrasivi_hours",
+      "institute": "overtime",
+      "variant": "abrasivi_hours",
+      "source": {
+        "document_id": "official-coordinated-2018",
+        "section": "Settore Abrasivi, art. 9, PDF p. 211"
+      },
+      "discriminant": "abrasivi_hours",
+      "rule": "work_rules.subsector_rules.abrasivi.time_supplements",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_abrasivi[operai-26]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_abrasivi[impiegati-night-70]"
+      ],
+      "remediation": "Recheck 5, 26 and 30%, 55 and 70% at night and on holidays."
     },
     {
       "id": "overtime_abrasivi_impiegati_41_44_26_then_30",
@@ -1088,11 +1276,31 @@
         "section": "Art.9 F"
       },
       "discriminant": "continuous_cycle_10_25_35",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.role_overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 9 F (p. 50): 10% for the first four hours of the week, 25% for the next four, 35% past eight. Engine work, a band by role: eight hours past 37h45 take today 5, 10 and 25%, D1 13.14 of premium in place of 19.36."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[a-day-10-25-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[whatever-the-week-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[past-8-35-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[night-50-60-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[night-75-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[festive-54-70-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[festive-night-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[day-and-night-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[another-week-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[a-day-10-25-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[whatever-the-week-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[past-8-35-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[night-50-60-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[night-75-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[festive-54-70-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[festive-night-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[day-and-night-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[another-week-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_continuous_cycle_of_the_fibre"
+      ],
+      "remediation": "Recheck art. 9 F and the scheme of p. 53 (PDF pp. 50 and 53). Not for the Abrasivi nor the Lubrificanti e GPL, whose chapters replace art. 9."
     },
     {
       "id": "overtime_continuous_cycle_extra_day",
@@ -1103,11 +1311,16 @@
         "section": "Art.8 B(3)"
       },
       "discriminant": "continuous_cycle_extra_day",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.role_overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 8 B 3 (p. 43): a day past the 232.5 of the programme is overtime: the caller states it, and the rates are those of the row on art. 9 F."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[a-day-10-25-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[a-day-10-25-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[another-week-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_a_week_begun_in_the_month_before_asks_for_its_hours"
+      ],
+      "remediation": "Art. 8 B 3 (PDF p. 43): the caller states the hours of the day past the 232.5 of the programme; the rates are those of art. 9 F."
     },
     {
       "id": "overtime_discontinuous_10_35_percent",
@@ -1118,11 +1331,20 @@
         "section": "Art.22 B"
       },
       "discriminant": "discontinuous_10_35_percent",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.role_week",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 22 B (p. 78): plain hours to the 48th, 10% to the 60th, 35% past 60 or ten a day. Engine work, a role with its own bands: today the hours past 40 take 10% and those past 44 take 25%, D1 1.38 and 3.46 an hour too much up to the 48th; from there 35% in place of 10%."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_month_of_a_discontinuo[chimica-48]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_month_of_a_discontinuo[chimica-40]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_month_of_a_discontinuo[abrasivi-48]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_thirteenth_of_a_discontinuo_follows_the_week",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_overtime_of_a_discontinuo[to-48-plain]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_overtime_of_a_discontinuo[past-48-10]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_overtime_of_a_discontinuo[past-60-35]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_overtime_of_a_discontinuo[past-10-a-day-35]"
+      ],
+      "remediation": "Recheck art. 22 B (PDF p. 78). The week of the others is 37h45, 38 in the Abrasivi: our reading."
     },
     {
       "id": "overtime_excess_hours_payment_rest_options",
@@ -1194,11 +1416,14 @@
         "section": "Settori Lubrificanti e GPL artt. 9-12, p. 261"
       },
       "discriminant": "lub_gpl_multiperiod_extra_10",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Chapter XVII, artt. 9-10 E (p. 261): 10% for the hours beyond the programme from 37h45 to 40. Engine work, a band for the multi-period hours: today 5%, D 0.71 an hour too little."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_a_multi_period_programme[lubrificanti]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_a_multi_period_programme[lubrificanti-past-40]"
+      ],
+      "remediation": "Recheck chapter XVII, artt. 9-10 E (PDF p. 261)."
     },
     {
       "id": "overtime_lubricants_gpl_discontinuous_30_percent",
@@ -1209,11 +1434,17 @@
         "section": "Art.22, settori Lubrificanti/GPL"
       },
       "discriminant": "lubricants_gpl_discontinuous_30_percent",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 22, Lubrificanti e GPL (p. 79): 30% past 45 hours, 44 for the drivers. Same engine work as the row on art. 22 B: D 4.26 an hour, paid today from the 41st."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_month_of_a_discontinuo[lubrificanti-45]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_overtime_of_a_discontinuo_of_the_lubrificanti[to-45-plain]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_overtime_of_a_discontinuo_of_the_lubrificanti[past-45-30]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_overtime_of_a_discontinuo_of_the_lubrificanti[driver-to-44]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_overtime_of_a_discontinuo_of_the_lubrificanti[driver-past-44]"
+      ],
+      "remediation": "Recheck art. 22, Lubrificanti e GPL (PDF p. 79)."
     },
     {
       "id": "overtime_managers_night_rest_day_half_full_day",
@@ -1224,11 +1455,33 @@
         "section": "Art.21(9)"
       },
       "discriminant": "managers_night_rest_day_half_full_day",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.supplement_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 21 point 9 (pp. 77-78): 1/50 or 1/25 of minimo and IPO for half a day or a day at night or in a day of rest. Engine work, an event in days: A1 66.77 or 133.54."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_extra_service_of_a_manager[a-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_extra_service_of_a_manager[half-a-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_extra_service_of_a_manager[less]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_extra_service_of_a_manager[abrasivi]"
+      ],
+      "remediation": "Recheck art. 21 point 9 (PDF pp. 77-78). Half a day is four hours: our reading."
+    },
+    {
+      "id": "overtime_multi_period_programme_and_saturday",
+      "institute": "overtime",
+      "variant": "multi_period_programme_and_saturday",
+      "source": {
+        "document_id": "official-coordinated-2018",
+        "section": "Art. 9 A(9), A(10), PDF p. 49"
+      },
+      "discriminant": "multi_period_programme_and_saturday",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_hours_of_the_programme[plurisettimanale-roles0]"
+      ],
+      "remediation": "Recheck 10% past the eighth hour of the day and on Saturday, the premium alone."
     },
     {
       "id": "overtime_night_50_60_75",
@@ -1248,7 +1501,25 @@
         "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[night-75]",
         "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[festive-night-50]",
         "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[festive-night-70]",
-        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[festive-night-75]"
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[festive-night-75]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night-37.75-due_turni]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night-40-due_turni]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night-44-due_turni]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night-48-due_turni]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night_holiday-40-due_turni]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night_holiday-44-due_turni]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night_holiday-48-due_turni]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[holiday-40-due_turni]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[holiday-44-due_turni]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night-37.75-turno_semicontinuo]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night-40-turno_semicontinuo]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night-44-turno_semicontinuo]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night-48-turno_semicontinuo]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night_holiday-40-turno_semicontinuo]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night_holiday-44-turno_semicontinuo]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night_holiday-48-turno_semicontinuo]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[holiday-40-turno_semicontinuo]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[holiday-44-turno_semicontinuo]"
       ],
       "remediation": "Recheck art. 9 A 7-8 and the summary table (PDF pp. 49 and 52)."
     },
@@ -1318,9 +1589,9 @@
       "discriminant": "bone_marrow_donor",
       "rule": "ccnl/chimica-farmaceutica-federchimica:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 27 C of the renewal of 2025 (PDF p. 34): 'hanno diritto a permessi retribuiti per il tempo occorrente'. The pay of the month runs on unchanged. Left: whether L. 52/2001 gives the employer a refund, and by whom, was not read: it would change the cost of the employer."
+      "remediation": "Art. 27 C of the renewal of 2025 (PDF p. 34): 'permessi retribuiti per il tempo occorrente per l'effettuazione degli accertamenti, del prelievo, delle giornate di degenza necessarie al prelievo e a quelle di convalescenza [...] ai sensi di quanto previsto dalla Legge n. 52/2001'. A paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. A refund the firm asks the INPS (circ. 97/2006 par. 1) covers those days with notional contributions: it is a rule of the law, the same for every CCNL, that no run applies."
     },
     {
       "id": "paid_leave_disciplinary_precautionary_suspension_pay",
@@ -1372,6 +1643,21 @@
         "tests/knowledge/ccnl_engine/absence/test_chimica_permits_text.py::test_a_permit_for_a_family_need_is_paid_at_thirty[family_need-77.45]"
       ],
       "remediation": "Recheck art. 27 B (PDF p. 83). The limit of the year is read as three days of pay, ten days at 30%; the caller keeps the reason within it."
+    },
+    {
+      "id": "paid_leave_faschim_bodies_and_assembly_hour",
+      "institute": "paid_leave",
+      "variant": "faschim_bodies_and_assembly_hour",
+      "source": {
+        "document_id": "official-coordinated-2018",
+        "section": "Art. 62(3), PDF p. 159"
+      },
+      "discriminant": "faschim_bodies_and_assembly_hour",
+      "rule": "ccnl/chimica-farmaceutica-federchimica:paid_leave",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 62 point 3 (p. 159): a paid permit of a monthly-paid worker: the pay of the month runs on unchanged, with no amount or rate of its own."
     },
     {
       "id": "paid_leave_fonchim_assembly_extra_hour",
@@ -1507,6 +1793,21 @@
       "remediation": "Recheck art. 12 A 1-2 (PDF p. 56) and, for the Abrasivi, p. 214."
     },
     {
+      "id": "paid_leave_rsu_and_union_hours",
+      "institute": "paid_leave",
+      "variant": "rsu_and_union_hours",
+      "source": {
+        "document_id": "official-coordinated-2018",
+        "section": "Art. 51, PDF p. 135"
+      },
+      "discriminant": "rsu_and_union_hours",
+      "rule": "ccnl/chimica-farmaceutica-federchimica:paid_leave",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 51 (p. 135): 'monte ore annuo di 1,5 ore per dipendente': a paid permit of a monthly-paid worker: the pay of the month runs on unchanged, with no amount or rate of its own."
+    },
+    {
       "id": "paid_leave_safety_assembly_extra_hour",
       "institute": "paid_leave",
       "variant": "safety_assembly_extra_hour",
@@ -1522,19 +1823,49 @@
       "remediation": "Art. 66 B (p. 180): 'sarà possibile l’utilizzo di una ulteriore ora con diritto alla retribuzione': a paid permit of a monthly-paid worker: the pay of the month runs on unchanged, with no amount or rate of its own."
     },
     {
-      "id": "paid_leave_training_company_match_1_5_days",
+      "id": "paid_leave_training_company_match_2_5_days",
       "institute": "paid_leave",
-      "variant": "training_company_match_1_5_days",
+      "variant": "training_company_match_2_5_days",
       "source": {
-        "document_id": "filctemcgil-it-images-download-contratti-chimico_farmaceutico-180719_chimico-far",
-        "section": "Art.63(4)"
+        "document_id": "ccnl-chimica-rinnovo-2022-06-13",
+        "section": "Art. 63(4), PDF p. 12"
       },
-      "discriminant": "training_company_match_1_5_days",
+      "discriminant": "training_company_match_2_5_days",
       "rule": "ccnl/chimica-farmaceutica-federchimica:paid_leave",
       "calculation": "paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 63 point 4 (p. 165): 'Le imprese concorreranno, in modo paritetico, con ulteriori 1,5 giornate': a paid permit of a monthly-paid worker: the pay of the month runs on unchanged, with no amount or rate of its own. The days the worker gives are permits taken, which the caller states."
+      "remediation": "Art. 63 point 4 (renewal of 2022, PDF p. 12, 1,5 days in the text of 2018): 'Le imprese concorreranno, in modo paritetico, con ulteriori 2,5 giornate': a paid permit of a monthly-paid worker: the pay of the month runs on unchanged, with no amount or rate of its own. The days the worker gives are permits taken, which the caller states."
+    },
+    {
+      "id": "paid_leave_union_assembly_ten_hours",
+      "institute": "paid_leave",
+      "variant": "union_assembly_ten_hours",
+      "source": {
+        "document_id": "official-coordinated-2018",
+        "section": "Art. 52, PDF p. 138"
+      },
+      "discriminant": "union_assembly_ten_hours",
+      "rule": "ccnl/chimica-farmaceutica-federchimica:paid_leave",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 52 (p. 138): 'limitato a 10 ore all’anno, compensate con la retribuzione ordinaria': a paid permit of a monthly-paid worker: the pay of the month runs on unchanged, with no amount or rate of its own."
+    },
+    {
+      "id": "paid_leave_union_office_seven_days",
+      "institute": "paid_leave",
+      "variant": "union_office_seven_days",
+      "source": {
+        "document_id": "official-coordinated-2018",
+        "section": "Art. 53, PDF p. 138"
+      },
+      "discriminant": "union_office_seven_days",
+      "rule": "ccnl/chimica-farmaceutica-federchimica:paid_leave",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 53 (p. 138): 'retribuiti fino ad un massimo di 7 giornate all’anno': a paid permit of a monthly-paid worker: the pay of the month runs on unchanged, with no amount or rate of its own."
     },
     {
       "id": "part_time_elastic_10_20_percent",
@@ -1565,11 +1896,21 @@
         "section": "Art.3 D(20)"
       },
       "discriminant": "rol_ipt_annual",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.part_time_pay.permit_indemnity",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 3 D 20 (p. 25): hs x ROL x Rh / 40 in twelve instalments in place of the reduction of hours. Engine work: 20 hours of D1 470.22 a year, 39.19 a month; today the hours of reduction accrue instead."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_hours_of_reduction_are_paid[D1]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_hours_of_reduction_are_paid[fibre]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_hours_of_reduction_are_paid[abrasivi]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_hours_of_reduction_are_paid[lubrificanti]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_hours_of_reduction_are_paid[semicontinuo]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_hours_of_reduction_are_paid[3x7]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_hours_of_reduction_are_paid[in-rest]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_hours_of_reduction_do_not_accrue",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_allowance_is_not_in_the_tredicesima"
+      ],
+      "remediation": "Recheck art. 3 D 20 (PDF p. 25). A written agreement to take the hours is the role rol_in_riposi."
     },
     {
       "id": "part_time_supplemental_10_50_percent",
@@ -1580,11 +1921,19 @@
         "section": "Art.3 D(11)"
       },
       "discriminant": "supplemental_10_50_percent",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.time_supplements.supplementary_excess",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "PDF p. 23: 10% is modelled; 50% past 50, 30, 20 or 10% of the yearly hours, by the hours of the day, needs supplementary_excess with a share by daily hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_supplementary_hours_past_the_share[four-hours]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_supplementary_hours_past_the_share[five-hours]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_supplementary_hours_past_the_share[six-hours]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_supplementary_hours_past_the_share[seven-hours]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_supplementary_hours_past_the_share[fibre]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_supplementary_hours_past_the_share[abrasivi]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_part_time_text.py::test_the_supplementary_hours_past_the_share[lubrificanti]"
+      ],
+      "remediation": "Recheck art. 3 D 10-11 (PDF pp. 23-24)."
     },
     {
       "id": "part_time_weekend_35_50_night_30_extra_35_100_holiday",
@@ -1595,11 +1944,29 @@
         "section": "Art.3 D(17)"
       },
       "discriminant": "weekend_35_50_night_30_extra_35_100_holiday",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.part_time_pay.weekend",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 3 D 17 (pp. 24-25): 35% for the contracts of the Saturday and the Sunday, 50% at night. Engine work, a role with its own bands: D1 77.45 for 16 hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_month[D1]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_month[past-20]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_month[A1]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_month[abrasivi]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_ordinary_hours[night]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_ordinary_hours[sunday]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_ordinary_hours[holiday-saturday]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_ordinary_hours[holiday-sunday]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[to-20]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[past-20]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[night]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[night-past-20]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[holiday]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[holiday-sunday]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[holiday-night]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[holiday-sunday-night]",
+        "tests/knowledge/ccnl_engine/employment/test_chimica_weekend_part_time_text.py::test_the_extra_hours[holiday-sunday-past-20]"
+      ],
+      "remediation": "Recheck art. 3 D 17 (PDF pp. 24-25). The role is part_time_fine_settimana."
     },
     {
       "id": "paternity_leave_two_extra_days",
@@ -1691,6 +2058,21 @@
       "remediation": "Recheck art. 14 point 1 d) (PDF p. 59): the frozen scatti are an amount of the worker, stated as an individual element that no rise absorbs."
     },
     {
+      "id": "seniority_leave_for_public_or_union_office",
+      "institute": "seniority",
+      "variant": "leave_for_public_or_union_office",
+      "source": {
+        "document_id": "official-coordinated-2018",
+        "section": "Art. 54, PDF p. 139"
+      },
+      "discriminant": "leave_for_public_or_union_office",
+      "rule": "ccnl/chimica-farmaceutica-federchimica:seniority",
+      "calculation": "seniority",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 54 (p. 139): the leave counts as service: the seniority the caller states runs on, with no amount of its own."
+    },
+    {
       "id": "seniority_qualification_transfer_actual_service",
       "institute": "seniority",
       "variant": "qualification_transfer_actual_service",
@@ -1707,6 +2089,43 @@
         "tests/knowledge/ccnl_engine/termination/test_chimica_notice_text.py::test_the_notice_by_category_and_service[C-D]"
       ],
       "remediation": "Recheck art. 6 B (PDF p. 40): the service of the caller's seniority date counts whole, whatever the category of the past."
+    },
+    {
+      "id": "shift_work_abrasivi_night_sunday_and_shifts",
+      "institute": "shift_work",
+      "variant": "abrasivi_night_sunday_and_shifts",
+      "source": {
+        "document_id": "official-coordinated-2018",
+        "section": "Settore Abrasivi, art. 9, PDF p. 212"
+      },
+      "discriminant": "abrasivi_night_sunday_and_shifts",
+      "rule": "work_rules.subsector_rules.abrasivi.time_supplements",
+      "calculation": "shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_abrasivi[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_abrasivi[three-shifts]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_abrasivi[two-shifts-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_abrasivi[sunday]"
+      ],
+      "remediation": "Recheck the premiums of the night, the Sunday, the holiday and the shifts, the higher one absorbing the lower."
+    },
+    {
+      "id": "shift_work_abrasivi_paid_rest",
+      "institute": "shift_work",
+      "variant": "abrasivi_paid_rest",
+      "source": {
+        "document_id": "official-coordinated-2018",
+        "section": "Settore Abrasivi, art. 9, PDF p. 213"
+      },
+      "discriminant": "abrasivi_paid_rest",
+      "rule": "OvertimeEvent.multiplier",
+      "calculation": "shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_chimica_general_part_text.py::test_the_paid_rest_of_the_abrasivi"
+      ],
+      "remediation": "The caller states the half hour, or the 20 minutes, added to eight worked hours as an OvertimeEvent of multiplier 1; inside the eight hours the pay is unchanged. The clause pays the minimo and the IPO: with a superminimo or an EAR the event pays a few cents more."
     },
     {
       "id": "shift_work_lub_gpl_continuous_18_5",
@@ -1789,6 +2208,24 @@
       "remediation": "Recheck arts. 9/10 C (PDF p. 261)."
     },
     {
+      "id": "sickness_comporto_permanent_8_10_12_months",
+      "institute": "sickness",
+      "variant": "comporto_permanent_8_10_12_months",
+      "source": {
+        "document_id": "official-coordinated-2018",
+        "section": "Art. 31 B, PDF p. 87"
+      },
+      "discriminant": "comporto_permanent_8_10_12_months",
+      "rule": "work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_chimica_sickness_text.py::test_the_days_the_post_is_kept[permanent]",
+        "tests/knowledge/ccnl_engine/sickness/test_chimica_sickness_text.py::test_the_days_the_post_is_kept[disabled]"
+      ],
+      "remediation": "Recheck 240, 300 and 360 days, 30% more for a certified disability (renewal of 2025, PDF p. 36), the hospital stays over 7 days and the therapy days left out."
+    },
+    {
       "id": "sickness_fixed_term_apprentice_30_45_60_75_days",
       "institute": "sickness",
       "variant": "fixed_term_apprentice_30_45_60_75_days",
@@ -1860,11 +2297,14 @@
         "section": "Art.3 D(16)"
       },
       "discriminant": "part_time_comporto",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.sickness_rules.cumulation.vertical",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 3 D 16 (p. 24): the months are those of the full time; the cap of the vertical part-time, 80% of the yearly work, is not modelled: engine work, on the days kept, not on the pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_chimica_vertical_sickness_text.py::test_the_days_past_the_cap[vertical]",
+        "tests/knowledge/ccnl_engine/sickness/test_chimica_vertical_sickness_text.py::test_the_days_past_the_cap[horizontal]"
+      ],
+      "remediation": "Recheck art. 3 D 16 (PDF p. 24). READING: 80% of the year in calendar days, 292."
     },
     {
       "id": "sickness_seniority_3_5_4_6_5_7_months_pay",
@@ -1885,6 +2325,21 @@
         "tests/knowledge/ccnl_engine/sickness/test_chimica_sickness_text.py::test_the_net_of_an_operaio_is_the_one_of_a_worked_month"
       ],
       "remediation": "Recheck art. 31 C (PDF p. 89)."
+    },
+    {
+      "id": "study_leave_triennial_150_hours",
+      "institute": "study_leave",
+      "variant": "triennial_150_hours",
+      "source": {
+        "document_id": "official-coordinated-2018",
+        "section": "Art. 63, 7(b), PDF p. 168"
+      },
+      "discriminant": "triennial_150_hours",
+      "rule": "ccnl/chimica-farmaceutica-federchimica:study_leave",
+      "calculation": "study_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 63 point 7 b) (p. 168): 'permessi retribuiti nella misura massima di 150 ore triennali pro-capite': a paid permit of a monthly-paid worker: the pay of the month runs on unchanged, with no amount or rate of its own. The pool of the firm is the caller's."
     },
     {
       "id": "study_leave_university_exam",
@@ -1916,7 +2371,9 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[holiday]",
         "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[sunday-3x7]"
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[sunday-3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_ordinary_hours[day-worker-sunday-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_ordinary_hours[day-worker-holiday-night]"
       ],
       "remediation": "Recheck art. 9 A 3 and 6 (PDF p. 49)."
     },
@@ -1929,11 +2386,17 @@
         "section": "Settori Lubrificanti e GPL artt. 9-12, p. 263"
       },
       "discriminant": "lub_gpl_dec_24_31_after_four_hours",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:sunday_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Chapter XVII, art. 11 (p. 263): the hours after the first four of 24 and 31 December paid once more. Engine work, two half festivita by sub-sector: D 56.80 a day."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_afternoon_of_24_and_31_december[24-december]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_afternoon_of_24_and_31_december[31-december]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_afternoon_of_24_and_31_december[3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_afternoon_of_24_and_31_december[2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_afternoon_of_24_and_31_december[a-holiday]"
+      ],
+      "remediation": "Recheck chapter XVII, art. 11 (PDF p. 263)."
     },
     {
       "id": "sunday_holiday_lub_gpl_sunday_holiday_daily_pay",
@@ -2169,6 +2632,23 @@
       "remediation": "Recheck art. 41 b) (PDF p. 97)."
     },
     {
+      "id": "termination_notice_resignation_after_suspension_15_days",
+      "institute": "termination_notice",
+      "variant": "resignation_after_suspension_15_days",
+      "source": {
+        "document_id": "official-coordinated-2018",
+        "section": "Art. 25, PDF p. 82"
+      },
+      "discriminant": "resignation_after_suspension_15_days",
+      "rule": "work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_chimica_general_part_text.py::test_who_resigns_after_a_long_suspension_has_the_notice[resignation-after-a-suspension]"
+      ],
+      "remediation": "The caller states the just cause of the resignation (EmploymentPeriod.just_cause); recheck the indemnity against the one of a dismissal."
+    },
+    {
       "id": "termination_tfr_enumerated_components",
       "institute": "termination_tfr",
       "variant": "enumerated_components",
@@ -2200,11 +2680,18 @@
         "section": "Art.21(2)"
       },
       "discriminant": "quadri_ownership_change_one_third_notice",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:termination_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.notice.ownership_change",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 21 point 2 (p. 76): a third of the notice indemnity to a quadro who leaves within 90 days of a change of ownership. Engine work, a cause of the end: A1 past ten years, four months with the twelfth, 5,096.69."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_chimica_ownership_change_text.py::test_a_third_of_the_notice[chimica]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_ownership_change_text.py::test_a_third_of_the_notice[lubrificanti]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_ownership_change_text.py::test_who_has_the_ordinary_notice[91-days]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_ownership_change_text.py::test_who_has_the_ordinary_notice[no-change]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_ownership_change_text.py::test_who_has_the_ordinary_notice[dismissed]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_ownership_change_text.py::test_who_has_the_ordinary_notice[impiegato]"
+      ],
+      "remediation": "Recheck art. 21 point 2 (PDF p. 76). The caller states NoticeIndemnityEvent.ownership_changed_on. READING: out of the INPS base (art. 12 c. 4 b L. 153/1969)."
     },
     {
       "id": "termination_tfr_second_advance",
@@ -2217,9 +2704,9 @@
       "discriminant": "second_advance",
       "rule": "ccnl/chimica-farmaceutica-federchimica:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 42 (p. 98). Engine work: an advance on the TFR is refused for an employer that withholds tax, because its separate taxation (artt. 17 and 19 TUIR) is not modelled. On 10,000.00 at 23%, 2,300.00 of tax."
+      "remediation": "Art. 42 (PDF p. 98): 'può chiedere all'impresa per una seconda volta un'anticipazione sul trattamento di fine rapporto maturato per le causali previste dalla legge'. It says when the worker may ask, and sets no amount: each advance the firm pays, first or second, is a TfrAdvanceEvent with its amount."
     },
     {
       "id": "thirteenth_month_abrasivi_continuous_cycle_one_third_shift",
@@ -2329,11 +2816,13 @@
         "section": "Appendice 3 art.31"
       },
       "discriminant": "sales_operator_variable_pay_12_month_average",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:thirteenth_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.commission_levels",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Appendix 3, art. 31 point 1 (p. 364). Engine work: the monthly average of the incentives of 12 months in the thirteenth: with 300.00 a month, 300.00."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_the_incentives_in_the_tredicesima"
+      ],
+      "remediation": "Recheck Appendix 3, art. 31 point 1 (PDF p. 364)."
     },
     {
       "id": "travel_allowance_long_stay_35_20_percent",
@@ -2368,7 +2857,9 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_trasferta_of_a_day[first-month]",
         "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_trasferta_of_a_day[frequent]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_trasferta_of_a_day[no-night]"
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_trasferta_of_a_day[no-night]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_last_part_of_a_trasferta[last-12-of-60]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_last_part_of_a_trasferta[last-11-of-59]"
       ],
       "remediation": "Recheck art. 19 point 1 d) (PDF pp. 73-74); Lubrificanti e GPL 25 and 10%."
     },
@@ -2381,11 +2872,68 @@
         "section": "Art.19(2)"
       },
       "discriminant": "sales_diaria_2_5_not_travelled",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:travel_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.travel_allowance.agreed_diaria",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 19 point 2 (p. 74): two fifths of the agreed diaria, half of which is pay. Engine work: working_time.travel.agreed names levels, and here the operatori di vendita share theirs with the others: a role is needed. With a diaria of 40.00, 16.00 a day."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_the_diaria[travelled]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_the_diaria[not-travelled]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_the_diaria[lubrificanti]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_a_day_not_travelled_needs_the_role",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_half_of_the_diaria_in_the_tredicesima"
+      ],
+      "remediation": "Recheck art. 19 point 2 (PDF p. 74). The role is operatore_vendita, the diaria the agreed one."
+    },
+    {
+      "id": "union_dues_one_percent",
+      "institute": "union_dues",
+      "variant": "one_percent",
+      "source": {
+        "document_id": "official-coordinated-2018",
+        "section": "Art. 56, PDF p. 140"
+      },
+      "discriminant": "one_percent",
+      "rule": "work_rules.union_dues",
+      "calculation": "union_dues",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_chimica_general_part_text.py::test_the_union_dues[after-the-raise-of-july]"
+      ],
+      "remediation": "Recheck 1% of the TEM of 31 December of the year before, on the twelve months."
+    },
+    {
+      "id": "unpaid_absence_assisted_fertilisation_20_days",
+      "institute": "unpaid_absence",
+      "variant": "assisted_fertilisation_20_days",
+      "source": {
+        "document_id": "filctemcgil-it-images-download-contratti-chimico_farmaceutico-250415-_chimico-fa",
+        "section": "Art. 27, PDF p. 34"
+      },
+      "discriminant": "assisted_fertilisation_20_days",
+      "rule": "work_rules.absence_rules",
+      "calculation": "absence_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_chimica_general_part_text.py::test_the_hours_not_paid[assisted-fertilisation-day]"
+      ],
+      "remediation": "Twenty working days in a year without pay, stated by the caller, who keeps their count; recheck the value of a day."
+    },
+    {
+      "id": "unpaid_absence_late_arrival_half_hour",
+      "institute": "unpaid_absence",
+      "variant": "late_arrival_half_hour",
+      "source": {
+        "document_id": "official-coordinated-2018",
+        "section": "Art. 35, PDF p. 92"
+      },
+      "discriminant": "late_arrival_half_hour",
+      "rule": "work_rules.absence_rules",
+      "calculation": "absence_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_chimica_general_part_text.py::test_the_hours_not_paid[late-arrival]"
+      ],
+      "remediation": "The caller states the half hour as an absence without pay; recheck its value."
     },
     {
       "id": "wage_withholding_damages_max_10_percent",
