@@ -219,7 +219,7 @@
       },
       {
         "kind": "info",
-        "text": "WHO HAS THE OVERTIME PREMIUMS: in the Chimica and the Fibre the premiums are measured on the elements of art. 14 point 1 (art. 9 C, p. 50), superminimi included. Art. 9 B (p. 49) leaves out 'i lavoratori quadri o impiegati direttivi (in quanto non soggetti a limitazione di orario)', without naming a category. Art. 15 B 3 (p. 70) ties them: 190 EUR to the 'lavoratori con qualifica di quadro, inquadrati nella categoria A' and 100 to the category B 'in relazione alla non applicabilità della disciplina legislativa e contrattuale in materia di lavoro eccedente e/o straordinario', neither to be cumulated with the pay of arts. 8 and 9 for overtime. So the overtime bands of the Chimica and the Fibre are of the levels F to C1. The Abrasivi, whose art. 9 (pp. 211-213) excludes nobody by itself, have them from F to B1, the EAR being there of the A alone (p. 220). In the Lubrificanti e GPL they are of the levels I to B, the level A being that of the 'lavoratori con funzioni direttive' (p. 238), whom art. 21 (p. 78) leaves out of the overtime too. Its 'riconoscimento del lavoro effettuato', at night and on holidays when the firm asks for it, has no measure of its own: the engine pays level A and the quadri the premiums of the ordinary holiday and night work of p. 258, our reading. The EAR is out of the hourly quota of art. 16. The holiday and shift premiums of art. 9 set no limit and apply to every level."
+        "text": "WHO HAS THE OVERTIME PREMIUMS: in the Chimica and the Fibre the premiums are measured on the elements of art. 14 point 1 (art. 9 C, p. 50), superminimi included. Art. 9 B (p. 49) leaves out 'i lavoratori quadri o impiegati direttivi (in quanto non soggetti a limitazione di orario)', without naming a category. Art. 15 B 3 (p. 70) ties them: 190 EUR to the 'lavoratori con qualifica di quadro, inquadrati nella categoria A' and 100 to the category B 'in relazione alla non applicabilità della disciplina legislativa e contrattuale in materia di lavoro eccedente e/o straordinario', neither to be cumulated with the pay of arts. 8 and 9 for overtime. So the overtime bands of the Chimica and the Fibre are of the levels F to C1. In the Abrasivi they are of F to B1: the category B holds those with 'funzioni direttive', whom art. 21 point 9 (p. 77) leaves out, and those with 'particolari mansioni specialistiche' (p. 202), who are not, and the level does not tell them apart. No B of that sector has the EAR paid in place of the overtime (p. 220), so the rates are there: for a B with directive functions the caller states no overtime. In the Lubrificanti e GPL they are of the levels I to B, the level A being that of the 'lavoratori con funzioni direttive' (p. 238), whom art. 21 (p. 78) leaves out of the overtime too. Its 'riconoscimento del lavoro effettuato', at night and on holidays when the firm asks for it, has no measure of its own: the engine pays level A and the quadri the premiums of the ordinary holiday and night work of p. 258, our reading. The premiums of the holidays, the Sundays and the shifts apply to every level, each to the workers its own line names (the 12% of a Sunday of the Abrasivi to the operai and the qualifiche speciali, pp. 211-212). NIGHT OF THE QUADRI AND DIRETTIVI: art. 9 B takes from them the overtime alone, and the 1/25 or 1/50 of art. 21 point 9 (pp. 77-78) is for the 'prestazioni aggiuntive' at night or on a day of rest. The engine pays the 1/25 or 1/50 for every night event out of the shifts, our reading: a night of eight hours of an A1 is 133.54 EUR, 76.31 at the 50% of an ordinary night. THE EAR AND THE HOUR: the EAR is out of the hourly quota of art. 16, which divides the elements of art. 14 point 1. The Abrasivi divide the 'retribuzione di fatto' (p. 72), a word the text does not define and which could hold the EAR of the A: the engine leaves it out there too, our reading. With it the hour of an A1 would be 1.10 EUR higher, in the premiums and in the absences alike."
       },
       {
         "kind": "simplification",
@@ -843,7 +843,7 @@
             "section": "Art. 62, points 1 and 4",
             "quote": "Il contributo annuale a FASCHIM a far data dal 1° gennaio 2020 è pari a: a carico delle imprese 270 euro annui da corrispondere al Fondo con rate trimestrali di 67,5 euro; a carico dei lavoratori 48 euro annui da corrispondere al Fondo con rate mensili di 4 euro."
           },
-          "transformation": "A twelfth a month: 22.50 EUR of the employer and 4.00 of the worker. Only for the worker who joins ('con espressa manifestazione di volontà'), whose fund the employer names: past the probation, at 20 weekly hours or more ('pari o superiore al 50% dell'orario normale legale') and, on a fixed term, of six months or more, extensions counted and probation apart. The employer share carries the 10% INPS solidarity contribution (L. 166/1991 art. 9-bis), 2.25, and the worker share leaves the IRPEF base (TUIR art. 51 c. 2 lett. a). The family shares, set by the fund, are not modelled. A firm with a scheme of its own, whose cost the contract does not add to that of FASCHIM (point 6), does not name the fund.",
+          "transformation": "A twelfth a month: 22.50 EUR of the employer and 4.00 of the worker. Only for the worker who joins ('con espressa manifestazione di volontà'), whose fund the employer names: past the probation, at 20 weekly hours or more ('pari o superiore al 50% dell'orario normale legale') and, on a fixed term, of six months or more, extensions counted and probation apart. The employer share carries the 10% INPS solidarity contribution (L. 166/1991 art. 9-bis), 2.25, and the worker share leaves the IRPEF base (TUIR art. 51 c. 2 lett. a). The family shares, set by the fund, are not modelled. A firm with a scheme of its own, whose cost may be neither below that of FASCHIM nor added to it (point 6), does not name the fund.",
           "note": "The text of 19 July 2018 (PDF p. 160) still prints 252 and 36 EUR. The agreement of 15 July 2019 raised them from January 2020 by 1.50 a month for the firm and 1.00 for the worker (https://www.faschim.it/pdf/pdf_pdf_193055805.pdf, sha256 1dc005fada56402ba53a8e4f8c4f4cc5e39e8ea4bbd8842418ef999173dd50e7). Both are scans: the figures were read by OCR and on the page image. The Lubrificanti and GPL list the fund too (p. 269).",
           "extraction": {
             "method": "ai",
@@ -15994,7 +15994,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "1b3c797e8709c70ce5a33422874794d58462a570a50f8c1f016af3adfdf1bc13",
+    "source_hash": "f662c49626bab8aa6120f164551dc6e82e9d1d10de5d2965114fdd796fe58bac",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -21491,10 +21491,10 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL names the leave by the hour only among the examples of company projects ('modalità di fruizione oraria dei congedi parentali', text of 2019, p. 150). It sets no rule on it, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf, sha256 00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee; https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf, sha256 614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519)."
+        "transformation": "The CCNL names the leave by the hour only among the examples of company projects ('modalità di fruizione oraria dei congedi parentali', text of 2019, p. 150). It sets no rule on it, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies, unless a company agreement sets another: half of the average daily hours of the pay period before (documents read: https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf, sha256 00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee; https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf, sha256 614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519)."
       }
     },
     "subsector_rules": {
@@ -42149,7 +42149,8 @@
           "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands.OT_LUB_CICLO",
           "work_rules.union_dues",
           "work_rules.subsector_rules.lubrificanti.time_supplements.overtime_bands.levels",
-          "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands.levels"
+          "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands.levels",
+          "work_rules.parental_hourly"
         ],
         "rechecks": [
           "2026-12-26-ai-chimica-second-reading",
@@ -42181,8 +42182,11 @@
           "CORRECTED on its reading: the level A of the Lubrificanti e GPL had the overtime bands (p. 78). It read the levels again.",
           "It went through the four texts in force article by article for a clause with no row: 18 named, the union dues added, the others computed already or paid permits; the profiles of the classification were skimmed.",
           "CHOICE, declared: the 20 hours of FASCHIM as half of the legal week of 40; 26 and 30% on the hours added to the cycle below the 40th, for which the chapters print no rate of their own; the role of the 3x7 alone for them.",
-          "CHOICE, declared: the union dues on the twelve months alone and in proportion for a part time; the premiums of p. 258 for the level A and the quadri of the Lubrificanti. INCOMPLETE and then completed: note 18 now says which sector each sentence is of.",
-          "The 10% INPS solidarity contribution on FASCHIM and the deduction of the share of the worker are of the law, not on the pages it was given."
+          "CHOICE, declared: the union dues on the twelve months alone and in proportion for a part time; the premiums of p. 258 for the level A and the quadri of the Lubrificanti; the EAR out of the hour of the Abrasivi.",
+          "The 10% INPS solidarity contribution on FASCHIM and the deduction of the share of the worker are of the law, not on the pages it was given.",
+          "DISAGREEMENT, the category B of the Abrasivi: for it the 'funzioni direttive' of p. 202 take the overtime from the B; the file keeps the rates, as the same category holds specialists who have it. Declared in note 18.",
+          "DISAGREEMENT, the night of the quadri and direttivi: for it the 1/25 is for the additional services alone, an ordinary night has the 50%; the file pays the 1/25 for both, the higher for a night of eight hours. Declared in note 18.",
+          "CORRECTED on its reading, and not read again: in note 18 the Sunday premium of the Abrasivi and the sentences on the two points above; the paragraph of the INPS circular 152/2015 on the leave by the hour (par. 1, not 2.1), whose rule in force in 2026 rests on art. 32 c. 1-ter D.Lgs. 151/2001 and not on the pages it was given."
         ]
       }
     ]

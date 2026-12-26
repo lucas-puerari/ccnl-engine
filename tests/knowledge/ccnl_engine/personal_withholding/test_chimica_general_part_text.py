@@ -4,7 +4,8 @@ Text of 19 July 2018 (PDF pages).  D1 in September 2026: 2,420.26 a month, an ho
 of 175 13.8301; Abrasivi 2,166.50, an hour of 173 12.5231.
 
 - Art. 56 (p. 140): 1% "sul TEM in vigore al 31 dicembre dell'anno precedente":
-  D1 2,360.26 from December 2025, 23.60; A1 3,248.48, 32.48, its EAR left out.
+  D1 2,360.26 from December 2025, 23.60; A1 3,248.48, 32.48, its EAR left out;
+  Fibre 2,300.26, Abrasivi 2,114.50, level D of the Lubrificanti 2,425.00.
 - Art. 39 (p. 95): "La multa non può superare l'importo di 4 ore di retribuzione",
   4 x 13.8301 = 55.32; a suspension of eight days at most: 64 hours, 885.12.
 - Art. 35 (p. 92): who comes late is paid "a partire da mezz'ora dopo": 6.92 less.
@@ -40,20 +41,27 @@ _END = date(2026, 9, 30)
 
 
 @pytest.mark.parametrize(
-    ("number", "level", "category", "due"),
+    ("number", "level", "sector", "due"),
     [
-        (1, "D1", "impiegato", "23.60"),
-        (9, "D1", "impiegato", "23.60"),
-        (9, "A1", "quadro", "32.48"),
+        (1, "D1", None, "23.60"),
+        (9, "D1", None, "23.60"),
+        (9, "A1", None, "32.48"),
+        (9, "D1", "fibre", "23.00"),
+        (9, "D1", "abrasivi", "21.15"),
+        (9, "D", "lubrificanti", "24.25"),
     ],
-    ids=["january", "after-the-raise-of-july", "quadro"],
+    ids=["january", "after-the-raise-of-july", "quadro", "fibre", "abrasivi", "lub"],
 )
-def test_the_union_dues(number: int, level: str, category: str, due: str) -> None:
+def test_the_union_dues(number: int, level: str, sector: str | None, due: str) -> None:
     """The table of 31 December 2025 holds for the whole of 2026."""
     result = month(
         number,
         level,
-        employment={"category": category, "union_dues_from": date(2026, 1, 1)},
+        sector,
+        employment={
+            "category": "quadro" if level == "A1" else "impiegato",
+            "union_dues_from": date(2026, 1, 1),
+        },
     )
     dues = [
         e.amount
