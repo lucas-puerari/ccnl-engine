@@ -547,7 +547,6 @@
           "work_rules.sickness_rules",
           "work_rules.hire_cohorts",
           "work_rules.leave_rules",
-          "levels.H.premium_hourly_divisor",
           "work_rules.notice"
         ],
         "outcome": "corrected",
@@ -563,7 +562,7 @@
         ],
         "findings": [
           "Art. 45, from 1 January 2026: 90 more days of comporto for a certified disability, without pay; they were past the comporto.",
-          "Art. 17, note: the maggiorazioni of the quadri are a share of the monthly pay over 165; they were on 175.",
+          "Art. 17, note: the maggiorazioni of the quadri are a share of the monthly pay over 165; they were on 175. WITHDRAWN on 26 December 2026: the note stands under the heading Vetro, which opens on p. 144; the Chimica has one divisor, 175 (art. 17, p. 140; art. 24, p. 160).",
           "Art. 21 C: 27 days of ferie for impiegati and quadri hired by 31 July 1990; they had 25.",
           "Art. 62: one month of notice at the end of an apprenticeship; the band of the level applied. The month of a withdrawal during the training stays open.",
           "Not modelled: the seniority the 90 days of art. 45 stop for every institute."
@@ -1089,7 +1088,6 @@
           "levels.F.fixed_allowances",
           "levels.G.fixed_allowances",
           "levels.H.fixed_allowances",
-          "levels.H.premium_hourly_divisor",
           "levels[].provenance",
           "meta.main_subsector",
           "parameters.additional_months",
@@ -4168,41 +4166,6 @@
           "verification_status": "verified",
           "review_id": "2026-12-25-ai-chimica-pmi-refused-cases"
         }
-      },
-      "premium_hourly_divisor": {
-        "periods": [
-          {
-            "valid_from": "2009-12-17",
-            "valid_until": null,
-            "value": "165",
-            "provenance": {
-              "status": "verified",
-              "location": {
-                "source_document": {
-                  "document_id": "unionchimica-ccnl-testo-completo-2010",
-                  "title": "CCNL Unionchimica Confapi, testo completo 2010 (scansione firmata)",
-                  "kind": "associazione",
-                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
-                  "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
-                },
-                "page": "146",
-                "section": "Art. 17 - Maggiorazioni, Chimica - Concia e Settori accorpati, nota",
-                "quote": "Per la categoria dei lavoratori di cui al gruppo 1) la retribuzione oraria, ai soli effetti del calcolo delle maggiorazioni di cui all'art. 17, viene ottenuta dividendo per 165 la retribuzione mensile composta dagli elementi di cui all'art. 24."
-              },
-              "transformation": "Group 1) of art. 11 are the quadri, level H (PDF p. 56). 165 divides the pay for the maggiorazioni alone; the hour itself stays a 175th (art. 24, p. 160).",
-              "extraction": {
-                "method": "ai",
-                "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-22T21:40:00Z",
-                "effective_from": "2009-12-17",
-                "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-22T21:40:00Z",
-                "verification_status": "verified",
-                "review_id": "2026-12-22-ai-chimica-pmi-recheck"
-              }
-            }
-          }
-        ]
       }
     }
   ],
@@ -4267,7 +4230,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "90f313e6b8b9e64db1ce381edef1174b82e0b376dd7405d92ec5571c4ad4d7c0",
+    "source_hash": "cae290cf7993a66c60c93f0ffe07b97acfb0e0c8e74ef776e2275774a2d501f4",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
