@@ -3438,7 +3438,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "2c3af6eac4324c5ccb0d229d3d94f5698bcc61a9d37cec71ee38642fa8fdcd67",
+    "source_hash": "753379b32d16a424b93ed7de2d2e0c045f0e34625d7a326672dafa246b6777c4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7948,9 +7948,11 @@
         "scope": "Whether an EVR the employer states, for a province without a table, enters the 4.95%, the 18.5%, the 15% of the railway site and the overtime hour: arts. 12, 24 and 38 of the text of 2025 (PDF pp. 15, 29-30, 38).",
         "independence": "same_process",
         "checked": [
-          "parameters.hourly_pay.percentages",
-          "work_rules.time_supplements.hourly_base_excluded",
-          "coverage.notes.8.text"
+          "parameters.hourly_pay.percentages.0.excluded",
+          "parameters.hourly_pay.percentages.1.excluded",
+          "parameters.hourly_pay.percentages.2.excluded",
+          "work_rules.time_supplements.hourly_base_excluded.evr",
+          "coverage.notes.8.text (the EVR stated by the employer)"
         ],
         "outcome": "corrected",
         "sources": [
@@ -7961,6 +7963,35 @@
         ],
         "findings": [
           "A stated territorial element with the code evr joined every percentage and the overtime hour, while the EVR of the provincial tables did not: 55.36 a month at level 3 were paid 68.34, and 4.32 more on ten hours of overtime. Art. 12: 'non avrà incidenza sui singoli istituti retributivi previsti dal vigente contratto'."
+        ]
+      },
+      {
+        "id": "2026-12-26-claude-sonnet-edilizia-ance-stated-evr",
+        "date": "2026-12-26",
+        "reviewer": "claude-sonnet-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Second reading, by another model that saw neither the file nor the first review, of the EVR stated by the employer: eight statements against PDF pp. 11-12, 15-16, 18-21, 23-31, 37-40 of the text of 2025.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.hourly_pay.percentages.0.excluded",
+          "parameters.hourly_pay.percentages.1.excluded",
+          "parameters.hourly_pay.percentages.2.excluded",
+          "work_rules.time_supplements.hourly_base_excluded.evr",
+          "coverage.notes.8.text (the EVR stated by the employer)"
+        ],
+        "rechecks": [
+          "2026-12-26-ai-edilizia-ance-stated-evr"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "All eight supported. The base of the plain hour of overtime is not in express words: it follows from art. 24 n. 3 (p. 30), a list without the EVR, and from the clause that gives it no incidence (pp. 15 and 38).",
+          "For it the EVR is out of every institute of the CCNL and due on the ordinary hours worked: the note names only the percentages and the overtime hour. The absences are not covered by this reading."
         ]
       }
     ],
