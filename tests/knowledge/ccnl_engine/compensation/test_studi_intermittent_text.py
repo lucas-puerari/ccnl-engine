@@ -166,7 +166,8 @@ def test_the_notice_holds_the_ratei(roles: frozenset[str]) -> None:
         (end,) = (
             d for d in result.decisions if d.reason_code == "leave_paid_with_hours"
         )
-        assert (end.amount, end.status.value) == (0, "final")
+        assert end.amount == Decimal(0)
+        assert end.status.value == "final"
 
 
 def test_another_worker_keeps_the_month() -> None:

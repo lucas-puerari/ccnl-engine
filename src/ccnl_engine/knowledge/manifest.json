@@ -1938,7 +1938,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-materne-fism",
       "ruleset_version": "2026.2",
-      "source_hash": "df4f3acd62efc89819ed41884758a3f69a189b9d6710158b67da24ba4b5d52f8",
+      "source_hash": "62ad823ac721febe0a63436f446e6fbca86b4e34412e02e8af9511e4b1132d61",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/scuole-materne-fism.json.gz"

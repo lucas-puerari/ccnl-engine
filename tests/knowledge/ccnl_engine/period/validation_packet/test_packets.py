@@ -8,8 +8,8 @@ artigianato, the Multiservizi of the cooperatives, the Terziario
 Confesercenti, the Distribuzione moderna, the Informatica Unimatica, the
 Acconciatura ed estetica, the Area comunicazione, the nursery schools of FISM and the
 three of domestic work, has a packet for each scenario of the minimum set of the
-validation review, ready to hand to a payroll provider.  Until a provider computes them they are
-``engine_provisional``: valid, covering nothing, and pinned to what the
+validation review, ready to hand to a payroll provider.  Until a provider computes
+them they are ``engine_provisional``: valid, covering nothing, and pinned to what the
 engine computes today.  A packet a provider has computed covers the totals it matched.
 """
 

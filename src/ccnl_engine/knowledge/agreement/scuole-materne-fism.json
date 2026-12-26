@@ -90,7 +90,7 @@
       },
       {
         "kind": "source",
-        "text": "SICKNESS (Art. 69): 100% of the net monthly pay ('retribuzione mensile netta') from the first day for 180 days of the calendar year, apprentices included. The text does not say how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the gross daily quota; IRPEF is left out, as it falls on both (maintainer decision of 2026-12-05). The continuous illness of more than 180 days that runs over two calendar years keeps the top-up in the second: the run gives no notice that the 180 days which keep the job are over."
+        "text": "SICKNESS (Art. 69): 100% of the net monthly pay ('retribuzione mensile netta') from the first day for 180 days of the calendar year, apprentices included. The text does not say how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the gross daily quota; IRPEF is left out, as it falls on both (maintainer decision of 2026-12-05). The continuous illness of more than 180 days that runs over two calendar years keeps the top-up in the second: the text counts such an illness 'secondo le indicazioni INPS'. The run says when the 180 days in a row which keep the job are over."
       },
       {
         "kind": "info",
@@ -107,6 +107,10 @@
       {
         "kind": "info",
         "text": "REALIGNMENT (annex 7, PDF pp. 91-92): a school that leaves another CCNL and signs the annex may pay, for six school years from 2025/2026 or four from 2026/2027, the table it had and 15% or 20% a year of the difference to this one. The old table is of another contract: this file does not hold the path and pays the whole table, so a school on it is out of the scope of the file."
+      },
+      {
+        "kind": "info",
+        "text": "HEALTH FUND (art. 45 bis; from 30 June 2026 art. 6 of the accord of 7 July 2026, p. 6): 7.00 and then 7.042 a month, all of the employer, and the INPS solidarity of 10%, taken on top of it. A fixed term enters by the length first agreed: 'nel caso in cui la durata originaria sia inferiore a tre mesi, anche se seguita da proroga di qualsiasi durata, rimane escluso'. The run reads the whole term, extensions included: for a term of two months made longer it posts 7.74 a month of employer cost that is not due. The pay and the net of the worker do not change."
       }
     ]
   },
@@ -114,6 +118,7 @@
     "confidence": "unverified",
     "readiness": "exploratory",
     "verified_cases": 0,
+    "generated_cases": 1,
     "reviews": [
       {
         "id": "2026-10-18-ai-accrual-rule",
@@ -604,6 +609,100 @@
           "The run names the 180 days in a row past which the employer may end the employment; no amount changes.",
           "The names of the levels III, IV, VII and VIII said other jobs than the declaratorie; no amount depends on them.",
           "The agreement of 7 July 2026 calls itself 'il presente rinnovo': its increments, from September 2026, are of a renewal too. The 5% was already on them, from the table before the renewal of 28 May 2025."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-fism-blind-reading",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Fifteen questions on the clauses that move money, on the text of 70 pages alone (the OCR of the two agreements and of the pages of the three older texts), without our values nor our readings. The pages with the signatories were left out. The answers were compared with the file by claude-opus-5-6, each difference on the image of the page.",
+        "independence": "separate_model",
+        "checked": [
+          "levels[*].base_salary",
+          "parameters.hourly_divisor",
+          "parameters.additional_months",
+          "parameters.accrual_rule",
+          "parameters.health_funds",
+          "parameters.employer_funds",
+          "parameters.welfare_credit",
+          "work_rules.notice",
+          "work_rules.travel_allowance",
+          "apprenticeship"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+          },
+          {
+            "url": "https://fism.net/wp-content/uploads/2026/07/CCNL-FISM-ACCORDO-ECONOMICO-2026-2027.pdf",
+            "sha256": "860148c95c1a4133983bf0d706f645a4895301fc99b4a4bd8aa05afef7d2da26"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/164809",
+            "sha256": "2a558172e9683cfb183593ddf8626cf224c7900cd0d444c1d0c0f205ae1b71ef"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84969",
+            "sha256": "196c9678414f6596dfc4a0ed856c2dadb2709d5f005c0c3de038b503e2d5201e"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/4418",
+            "sha256": "e24133f3f485300a5d860c85693656cb388b9f4b44b16f2410361c079a5c6bc7"
+          }
+        ],
+        "findings": [
+          "It finds the same minimi at the three dates, weeks, divisors, notices, premiums, 13th, ferie, coordination allowances, apprentice percentages, travel, welfare and 62.00 of seniority for a teacher hired in 2016.",
+          "15.00 to who was hired from 2 September 2021 to 31 August 2023: it finds the table of the text of 2021-2023 (p. 31) with no condition and the clause with two years of service, and gives the clause precedence. The file takes the table, for the worker.",
+          "27.00 to who was hired in 2017 and 2018: it prefers it, and says the text of 2016-2018 can be read without. For who was hired on 31 December 2018 itself the table has no row ('Prima del 31/12/2018', 'dal 01/01/2019'): the file pays 15.00 and not 27.00.",
+          "Death: it reads two months at every level; it did not have art. 2122 c.c., for which the levels VII and VIII keep three.",
+          "An illness over two calendar years: it prefers 180 days in each year, as the file, and says that 'secondo le indicazioni INPS' leaves it open.",
+          "A fixed term of exactly three months: it reads 'superiore a tre mesi' and leaves it out of the health fund; the file has it in, as it is not 'inferiore a tre mesi' either.",
+          "4 October: the pages do not name it. The file has it as a holiday by the law of 2025."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-fism-after-recheck",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The points on which the blind reading differs, on the images of the pages (arts. 68 to 71, 88 to 90; art. 46 of 2021-2023; art. 6 of the accord of 7 July 2026), and the articles no row cites.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes",
+          "parameters.health_funds",
+          "parameters.seniority_increments",
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+          },
+          {
+            "url": "https://fism.net/wp-content/uploads/2026/07/CCNL-FISM-ACCORDO-ECONOMICO-2026-2027.pdf",
+            "sha256": "860148c95c1a4133983bf0d706f645a4895301fc99b4a4bd8aa05afef7d2da26"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/164809",
+            "sha256": "2a558172e9683cfb183593ddf8626cf224c7900cd0d444c1d0c0f205ae1b71ef"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84969",
+            "sha256": "196c9678414f6596dfc4a0ed856c2dadb2709d5f005c0c3de038b503e2d5201e"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/4418",
+            "sha256": "e24133f3f485300a5d860c85693656cb388b9f4b44b16f2410361c079a5c6bc7"
+          }
+        ],
+        "findings": [
+          "No amount changed.",
+          "Arts. 62, 68, 71 and 89 were in no row: a rest day, the leave of the polling stations left to the law, the right to a part time and the lower duties of who is unfit; none sets a sum.",
+          "A term first agreed for less than three months and made longer is out of the health fund and the run has it in: 7.74 a month of employer cost, now in the coverage notes."
         ]
       }
     ]
@@ -6755,7 +6854,7 @@
     "effective_until": null,
     "source": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
     "verification_status": "verified",
-    "source_hash": "df4f3acd62efc89819ed41884758a3f69a189b9d6710158b67da24ba4b5d52f8",
+    "source_hash": "62ad823ac721febe0a63436f446e6fbca86b4e34412e02e8af9511e4b1132d61",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

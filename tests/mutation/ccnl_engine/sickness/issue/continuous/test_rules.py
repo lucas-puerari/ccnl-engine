@@ -9,7 +9,11 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from ccnl_engine.decision.models import CalculationStatus, IssueCause
-from ccnl_engine.provenance.source.models import SourceDocument, SourceLocation
+from ccnl_engine.provenance.source.models import (
+    SourceDocument,
+    SourceKind,
+    SourceLocation,
+)
 from ccnl_engine.sickness.history import SicknessHistory
 from ccnl_engine.sickness.issue.continuous.rules import continuous_issues
 from ccnl_engine.sickness.models import SicknessEpisode
@@ -24,7 +28,9 @@ _END = date(2026, 7, 31)
 _D180, _D181 = date(2026, 3, 29), date(2026, 3, 30)
 _EPISODE = SicknessEpisode("a", _START, _END)
 _SOURCE = SourceLocation(
-    source_document=SourceDocument(document_id="x", title="x", kind="associazione")
+    source_document=SourceDocument(
+        document_id="x", title="x", kind=SourceKind.ASSOCIAZIONE
+    )
 )
 
 

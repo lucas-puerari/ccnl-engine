@@ -1372,6 +1372,14 @@
       "reason": "Fund enrollment administration, separate from the employer contribution."
     },
     {
+      "institute": "illness_part_time",
+      "clause": "Art. 71",
+      "text": 0,
+      "page": 47,
+      "quote": "trasformazione del rapporto di lavoro da tempo pieno a tempo parziale.",
+      "reason": "A right to a part time, paid as every part time."
+    },
+    {
       "institute": "joint_commissions",
       "clause": "pp. 5-6",
       "text": 0,
@@ -1412,6 +1420,14 @@
       "reason": "Only 2022 and 2023: not owed in 2026-2027."
     },
     {
+      "institute": "polling_station_leave",
+      "clause": "Art. 68",
+      "text": 0,
+      "page": 45,
+      "quote": "Per il trattamento economico e normativo relativo alle giornate in cui si svolgono le operazioni",
+      "reason": "The pay of these days is of the law (L. 69/1992), not of the CCNL."
+    },
+    {
       "institute": "school_organisation",
       "clause": "Arts. 35, 39",
       "text": 0,
@@ -1444,6 +1460,22 @@
       "reason": "Employer eligibility/agency administration; staff pay governed by ordinary CCNL."
     },
     {
+      "institute": "unfitness_lower_duties",
+      "clause": "Art. 89",
+      "text": 0,
+      "page": 54,
+      "quote": "servizio il dipendente, anche adibendolo a mansioni diverse pure se inferiori a quelle già svolte; in",
+      "reason": "No sum: the caller states the level of the new duties."
+    },
+    {
+      "institute": "weekly_rest",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 42,
+      "quote": "Tutto il personale gode di un giorno di riposo settimanale normalmente coincidente con la",
+      "reason": "The day of rest; the work on a Sunday is paid by art. 61 and has its own rows."
+    },
+    {
       "institute": "workplace_safety_procedures",
       "clause": "Annex 1, pp. 59-63",
       "text": 0,
@@ -1452,6 +1484,6 @@
       "reason": "Safety elections/organisations; paid safety representative time inventoried separately."
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "The 92 pages of the text signed on 28 May 2025 and the 7 of the accord of 7 July 2026 are read, a scan and its OCR, the clauses with a figure on the page images. The three older texts of the CNEL archive are read for the clauses that still pay: art. 46 of 2021-2023 (the salario di anzianita by the day of the hire), arts. 44 to 46 of 2016-2018 (the scatti frozen on 31 December 2015) and art. 35 of 2006-2009. PagheOpen has no table of September 2026. Left before production: an independent recheck of the clauses that move money, and a payslip of another program."
+  "perimeter_verified": true,
+  "perimeter_reason": "The 92 pages of the text signed on 28 May 2025 and the 7 of the accord of 7 July 2026 are read, a scan and its OCR, the clauses with a figure on the page images; every article a second time on 26 December 2026 for a pay clause with no row. The three older texts of the CNEL archive are read for the clauses that still pay: art. 46 of 2021-2023 (the salario di anzianita by the day of the hire), arts. 44 to 46 of 2016-2018 (the scatti frozen on 31 December 2015) and art. 35 of 2006-2009. Another model read the clauses that move money again without our values. PagheOpen, with its own table of September 2025, gives the same pay and TFR at levels I, VI and VII; it has no table of September 2026. Out of the file: the path of a school that comes from another CCNL (annex 7)."
 }
