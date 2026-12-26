@@ -194,12 +194,9 @@ def test_an_hourly_pay_is_of_somebody() -> None:
 
 
 def test_the_yearly_payments_with_the_ratei_of_the_hours() -> None:
-    """Studi: 12 beside the hours, 14 with the two extra months in them."""
-    paid = _paid()
-
-    assert yearly_payments(paid, _MARCH, by_hour=False) == 12
-    assert yearly_payments(paid, _MARCH, by_hour=True) == 14
-    assert yearly_payments(_studi(), _MARCH, by_hour=False) == 14
+    """Studi: 14 for an intermittent worker, as for one paid by the month."""
+    assert yearly_payments(_paid(), _MARCH) == 14
+    assert yearly_payments(_studi(), _MARCH) == 14
 
 
 def test_a_ccnl_without_hourly_shares_keeps_its_payments() -> None:
@@ -209,7 +206,7 @@ def test_a_ccnl_without_hourly_shares_keeps_its_payments() -> None:
         update={"parameters": ccnl.parameters.model_copy(update={"hourly_pay": None})}
     )
 
-    assert yearly_payments(bare, _MARCH, by_hour=True) == 13
+    assert yearly_payments(bare, _MARCH) == 13
 
 
 def test_the_permits_in_days_are_over_the_days_of_the_month() -> None:

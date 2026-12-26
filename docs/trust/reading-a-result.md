@@ -162,7 +162,7 @@ does not report its gap as well.
 
 A `derived` rule (taken from a cited document location, with no recorded
 human check) lowers the evidence axis but does not block on its own. Only
-<!-- trust:rules-verified -->9937<!-- /trust:rules-verified --> payable rules of
+<!-- trust:rules-verified -->9938<!-- /trust:rules-verified --> payable rules of
 the bundle are `verified`, so requiring `verified` would block almost every
 result; the evidence axis keeps the difference visible instead.
 
@@ -384,8 +384,7 @@ Issues that lower the calculation axis include:
 | `pay_category_unknown` | `incomplete` | The CCNL pays the operai by the hour and the impiegati by the month (construction), the level fixes no category and none was declared: the amounts are those of a worker paid by the month. It stands for every other issue that asks for the category |
 | `premium_category_unknown` | `incomplete` | The CCNL sets the premium of some work of the run by worker category, the level fixes no category and none was declared: the hours are paid without the premium. A run without that work has no such issue |
 | `seniority_category_unknown` | `incomplete` | The CCNL sets the seniority increments of the level by worker category (Servizi postali, Multiservizi, Cooperative e consorzi agricoli), the seniority is stated, the level fixes no category and none was declared: the increments are left out of the pay. When operai and impiegati have the same amount it is paid and there is no such issue |
-| `allowance_hire_date_unknown` | `incomplete` | The level has allowances of the workers in service on a day (FISM art. 46, Autoscuole, Logistica) and `Employment.employment_period` is not stated: the amounts shown leave them out |
-| `frozen_increments_unknown` | `incomplete` | The worker was in service when the CCNL froze the increments already matured, which that staff keeps (Aziende termali art. 36: 31 December 1979; FISM: 31 December 2015), and `SeniorityFact.earned` is not stated: the amount shown is the one of the later staff. The message names the category too when it is not known |
+| `frozen_increments_unknown` | `incomplete` | The worker was in service when the CCNL froze the increments already matured and set a maximum of its own for that staff (Aziende termali art. 36: 31 December 1979), and `SeniorityFact.earned` is not stated: the amount shown is the one of the later staff. The message names the category too when it is not known |
 | `seniority_kept_from_higher_level` | `final` | The CCNL keeps the matured increments at the amounts of the level left (Turismo, Commercio, Multiservizi) and the last change recorded left a higher level: the increments are paid at its amounts. Right for a move down for good; on a return to the level of the contract state the first day of the higher duties as `SeniorityFact.promotion` |
 | `absence_holiday_category_unknown` | `incomplete` | The CCNL tops up a holiday in a sickness or a maternity leave for some categories only (Aziende termali art. 30: the operai, on the patron saint's day), the day falls in the absence, is not paid in full otherwise, and the category is not known: it is paid without the top-up |
 | `employer_rate_category_assumed` | `provisional` | The sector sets INPS employer rates by worker category (artigianato: impiegati and quadri 24.71%), the level fixes no category and none was declared, so the general rate (26.93%, the operai rate) applied |

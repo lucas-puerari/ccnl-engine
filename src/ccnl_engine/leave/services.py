@@ -2,8 +2,7 @@
 
 From the leave account of the opening state to the closing one, in this order:
 
-1. a regular run credits its competence month, when the CCNL states an
-   accrual;
+1. a regular run credits its competence month, when the CCNL states an accrual;
 2. each leave-taken event of the run consumes its bucket, and the days that
    matured at other hours pay their difference (:mod:`~ccnl_engine.leave.hours`);
 3. the permits and the banked overtime left at their deadline are paid;
@@ -17,6 +16,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.element.indemnity import indemnity_allowances, outside_tfr
+from ccnl_engine.compensation.intermittent.rules import intermittent_clause
 from ccnl_engine.compensation.presence.rules import ferie_day_rate
 from ccnl_engine.compensation.service_percentage.policies import service_percentage
 from ccnl_engine.decision.models import (
@@ -71,13 +71,14 @@ __all__ = ["RunLeave", "leave_terms", "run_leave"]
 
 
 def leave_rules(ctx: RunContext) -> LeaveRules | None:
-    """Return the leave rules of the CCNL of the run.
+    """Return the leave rules of the CCNL for the roles of the run.
 
     Returns:
         The rules, ``None`` when the CCNL file has none.
     """
     work = ctx.contract.ccnl.work_rules
-    return None if work is None else work.leave_rules
+    rules = None if work is None else work.leave_rules
+    return None if rules is None else rules.for_roles(ctx.request.roles)
 
 
 def leave_terms(ctx: RunContext) -> LeaveTerms:
@@ -87,13 +88,12 @@ def leave_terms(ctx: RunContext) -> LeaveTerms:
         The terms the leave handler and the settlement read.
     """
     bands = CCNLOvertimeBands.of(ctx.contract.ccnl, ctx.contract.tctx.competence.year)
-    ratio = part_time_ratio(ctx.request)
-    request = ctx.request
-    spec = service_percentage(ctx.contract.ccnl, request.roles, request.level_code)
+    ccnl, request = ctx.contract.ccnl, ctx.request
+    part = part_time_ratio(request)
+    spec = service_percentage(ccnl, request.roles, request.level_code)
     apart = frozenset() if spec is None else frozenset({LeaveBucket.GIORNATE_PERMESSO})
-    rules = leave_rules(ctx)
-    held = None if rules is None else rules.for_roles(request.roles)
-    return LeaveTerms(held, bands.ruleset, bands.version, ratio, apart)
+    paid = intermittent_clause(ccnl, request.roles) is not None
+    return LeaveTerms(leave_rules(ctx), bands.ruleset, bands.version, part, apart, paid)
 
 
 def _monthly_pay(ctx: RunContext, chain: MonthlyPayChain) -> Decimal:

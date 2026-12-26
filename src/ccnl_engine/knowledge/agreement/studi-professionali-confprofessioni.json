@@ -2744,7 +2744,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "abf29b964c5f4a40e49621e5dc7c5d40f231d85f5c238529f336241f8a25f53c",
+    "source_hash": "b4673ea811b8f6e8119dda419a14587de07b7328e40ff4e2058d17feb992c7f2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4329,7 +4329,7 @@
           "section": "Artt. 146 (termini di preavviso), 147 (indennità sostitutiva), 148 (trattamento di fine rapporto)",
           "quote": "I termini di preavviso, intesi in giorni di calendario, in caso di dimissioni sono i seguenti [...] I termini di preavviso di cui sopra hanno inizio dal 1° o dal 16° giorno di ciascun mese. [...] una indennità equivalente all'importo della retribuzione globale di fatto corrispondente al periodo di cui all'articolo precedente comprensiva dei ratei di tredicesima mensilità e quattordicesima mensilità."
         },
-        "transformation": "Two tables in calendar days by level and seniority (up to 5 years, 5 to 10, over 10), one for dismissal and one for resignation; the levels Quadri, I, II, III Super, III, IV Super, IV, V are the codes Q, 1, 2, 3S, 3, 4S, 4, 5. The indemnity carries the ratei of the 13th and 14th (Art. 147); Art. 148 lists the elements of the TFR base and not the indemnity, so it is out of it. Text of 10 April 2026, art. 131 (PDF p. 120): the conventional seniority for war service counts 'agli effetti del preavviso' and for the TFR 'in caso di licenziamento', 'cumulabili fino al limite di 36 (trentasei) mesi' (conventional_seniority_max_months; the caller states the months). Art. 147 (PDF p. 130): 'Ove invece il datore di lavoro intenda di sua iniziativa far cessare il rapporto prima della scadenza del preavviso, [...] dovrà corrispondere al lavoratore l'indennità sostitutiva per il periodo di anticipata risoluzione' (early_end_indemnity).",
+        "transformation": "Two tables in calendar days by level and seniority (up to 5 years, 5 to 10, over 10), one for dismissal and one for resignation; the levels Quadri, I, II, III Super, III, IV Super, IV, V are the codes Q, 1, 2, 3S, 3, 4S, 4, 5. The indemnity carries the ratei of the 13th and 14th (Art. 147); so also for the intermittent worker of art. 58, whose hours already hold the ratei of the days worked: at level 3 a month is 1,990.77 for him too. The text gives no measure of his month, and the engine takes the whole one: in proportion to 80 hours of 170 (D.Lgs. 81/2015 art. 17 c. 2) it would be 936.83. Art. 148 lists the elements of the TFR base and not the indemnity, so it is out of it. Text of 10 April 2026, art. 131 (PDF p. 120): the conventional seniority for war service counts 'agli effetti del preavviso' and for the TFR 'in caso di licenziamento', 'cumulabili fino al limite di 36 (trentasei) mesi' (conventional_seniority_max_months; the caller states the months). Art. 147 (PDF p. 130): 'Ove invece il datore di lavoro intenda di sua iniziativa far cessare il rapporto prima della scadenza del preavviso, [...] dovrà corrispondere al lavoratore l'indennità sostitutiva per il periodo di anticipata risoluzione' (early_end_indemnity).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

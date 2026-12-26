@@ -1343,9 +1343,12 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_comporto_of_365_days[9-False]",
-        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_comporto_of_365_days[10-True]"
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_comporto_of_365_days[10-True]",
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_180_continuous_days[started0-3-True]",
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_180_continuous_days[started1-3-False]",
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_180_continuous_days[started2-4-True]"
       ],
-      "remediation": "Recheck art. 69 (p. 46) on a renewal. The run says when the 365 days of three calendar years are over. The text has a second limit, 180 days in a row, which the run does not name: it ends no pay, it lets the employer end the employment (in an illness from 1 October 2025, from 30 March 2026). The unpaid months a worker may ask for after them are an AbsenceEvent the caller states. Our reading: calendar years, as for the 180 paid days; three years back from the day would count the end of 2023 too: with 184 days of sickness from July to December 2023, 90 in 2024 and an illness from 1 January 2026, the 365th day is 1 April 2026 on that reading and 2 October on ours. The clause frees the employer of the notice after the comporto, less than art. 2110 c. 2 c.c. gives: the notice is computed"
+      "remediation": "Recheck art. 69 (p. 46) on a renewal. The run says when the 365 days of three calendar years are over. The text has a second limit, 180 days in a row (work_rules.sickness_rules.continuous_comporto_days): the run says when it is passed (in an illness from 1 October 2025, from 30 March 2026) and changes no amount. The unpaid months a worker may ask for after them are an AbsenceEvent of reason leave_after_comporto. Our reading: calendar years, as for the 180 paid days; three years back from the day would count the end of 2023 too: with 184 days of sickness from July to December 2023, 90 in 2024 and an illness from 1 January 2026, the 365th day is 1 April 2026 on that reading and 2 October on ours. The clause frees the employer of the notice after the comporto, less than art. 2110 c. 2 c.c. gives: the notice is computed"
     },
     {
       "id": "sickness_lifesaving_therapies",
@@ -1785,6 +1788,23 @@
       "remediation": "Art. 7 (p. 7): 'permessi retribuiti pari a 75 ore per anno scolastico' for each representation: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
+      "id": "unpaid_leave_after_comporto",
+      "institute": "unpaid_leave",
+      "variant": "after_comporto",
+      "source": {
+        "document_id": "fism-ccnl-2024-2027-firmato",
+        "section": "Art. 69"
+      },
+      "discriminant": "after_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules.reasons",
+      "calculation": "src/ccnl_engine/absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_a_month_out_of_the_seniority[leave_after_comporto]"
+      ],
+      "remediation": "Recheck art. 69 (p. 46) on a renewal. Our reading: 'sola conservazione del posto di lavoro' leaves the TFR out too; art. 93 does not name this leave, and the other reading is 114.63 a month more at level VI"
+    },
+    {
       "id": "unpaid_leave_personal_ten_days",
       "institute": "unpaid_leave",
       "variant": "personal_ten_days",
@@ -1800,6 +1820,40 @@
         "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_an_unpaid_leave[personal]"
       ],
       "remediation": "Recheck art. 67 (p. 45) on a renewal"
+    },
+    {
+      "id": "unpaid_leave_public_office",
+      "institute": "unpaid_leave",
+      "variant": "public_office",
+      "source": {
+        "document_id": "fism-ccnl-2024-2027-firmato",
+        "section": "Art. 76"
+      },
+      "discriminant": "public_office",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules.reasons",
+      "calculation": "src/ccnl_engine/absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_a_month_out_of_the_seniority[public_office_leave]"
+      ],
+      "remediation": "Recheck art. 76 (p. 49) on a renewal"
+    },
+    {
+      "id": "unpaid_leave_up_to_one_year",
+      "institute": "unpaid_leave",
+      "variant": "up_to_one_year",
+      "source": {
+        "document_id": "fism-ccnl-2024-2027-firmato",
+        "section": "Art. 77"
+      },
+      "discriminant": "up_to_one_year",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules.reasons",
+      "calculation": "src/ccnl_engine/absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_a_month_out_of_the_seniority[personal_leave]"
+      ],
+      "remediation": "Recheck art. 77 (p. 49) on a renewal"
     },
     {
       "id": "welfare_annual_2026_2027",

@@ -30,6 +30,8 @@ school of ten: 1,659.55 a month, a day 63.828846 (art. 51, over 26), an hour
   parental leave past the three months of the law, 1,659.55 x 13 / 12 x 0.3 = 539.35;
   the paternity whole, 5 x 1,659.55 x 13 / 12 / 30 = 299.64; two hours a day of
   nursing, 10 x 11.939209 = 119.39; a child's sickness has no pay.
+- Arts. 69 b), 76 and 77 (pp. 46 and 49): the unpaid leaves out of the seniority, a
+  whole month of no pay, 13th, ferie and TFR.
 - Art. 75 (p. 49): a month of recall, 1,659.55 x 13 / 12 = 1,797.85.
 """
 
@@ -133,6 +135,24 @@ def test_the_days_of_a_life_saving_therapy() -> None:
     assert item(school(event, month=7), "_intg") == Decimal("127.65")
 
 
+@pytest.mark.parametrize(
+    ("started", "month", "past"),
+    [
+        (date(2025, 10, 1), 3, True),
+        (date(2025, 10, 3), 3, False),
+        (date(2025, 10, 3), 4, True),
+    ],
+)
+def test_the_180_continuous_days(started: date, month: int, *, past: bool) -> None:
+    """The 180th day of an illness from 3 October 2025 is 31 March 2026."""
+    result = school(SicknessEpisode("ill", started, date(2026, 7, 31)), month=month)
+    found = [i for i in result.issues if "continuous" in i.code]
+
+    assert [(i.code, i.blocks) for i in found] == (
+        [("sickness_continuous_comporto_passed", False)] if past else []
+    )
+
+
 @pytest.mark.parametrize(("month", "past"), [(9, False), (10, True)])
 def test_the_comporto_of_365_days(month: int, past: bool) -> None:
     """From 1 October 2025 the 365th day is 30 September 2026."""
@@ -216,6 +236,31 @@ def test_an_unpaid_leave(reason: str) -> None:
     event = AbsenceEvent(_DAY, Decimal("6.4"), reason=reason, no_pay_due=True)
 
     assert item(school(event), "evt0") == Decimal("63.83")
+
+
+@pytest.mark.parametrize(
+    "reason", ["personal_leave", "leave_after_comporto", "public_office_leave"]
+)
+def test_a_month_out_of_the_seniority(reason: str) -> None:
+    """No pay, no thirteenth, no ferie, no TFR; one of the ten days keeps them."""
+    month = AbsenceEvent(
+        _MARCH[0],
+        Decimal("140.8"),
+        end_date=_MARCH[1],
+        working_days=22,
+        reason=reason,
+        no_pay_due=True,
+    )
+    day = AbsenceEvent(_DAY, Decimal("6.4"), reason="personal", no_pay_due=True)
+    out, kept = school(month), school(day)
+
+    assert item(out, "evt0") == Decimal("1659.55")
+    assert [m.months for m in out.extra_months] == [
+        m.months - 1 for m in kept.extra_months
+    ]
+    assert [b.accrued for b in out.leave_balances if b.accrued] == []
+    assert sum(items(out, "tfr")) == 0
+    assert sum(items(kept, "tfr")) > 0
 
 
 def test_a_month_of_recall() -> None:

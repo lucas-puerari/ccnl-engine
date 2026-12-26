@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 105 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 106 verified / 1 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -84,6 +84,9 @@ Durata 24 mesi: QQ
 | 2026-12-26 | claude-opus-5-6 (ai) | Arts. 11, 45, 45 bis and 54 with annex 5 of the signed text and arts. 5 and 6 of the accord of 7 July 2026, read on the page images. | corrected | Added: 7.00 euro a month for the health cover from 1 September 2025 and 84.50 a year from 30 June 2026, the 1% of Espero, the welfare of 100 euro, the union dues. |
 | 2026-12-26 | claude-opus-5-6 (ai) | Arts. 27.5, 27.9, 82, 88, 90 and 93 and annex 4 of the signed text, read on the page images. | corrected | Added: the notice of who resigns from a fixed term, the two monthly pays of a death, the notice of an intermittent worker, the three days of an apprentice in the probation, the start of the notice after sickness and ferie, the fine up to four hours of the paga base. |
 | 2026-12-26 | claude-opus-5-6 (ai) | Art. 46 of the signed texts 2021-2023 (CNEL) and 2024-2027 and art. 48, read on the page images. | corrected | Corrected: 27.00 and 15.00 of the earlier renewals were left to the caller; they are paid by the day of the hire, as is the sum of 2025, which needed a role.<br>Added: the coordination allowance by level and number of sections. |
+| 2026-12-26 | claude-opus-5-6 (ai) | The quotes of the survey that the plain text did not hold, each on the image of its page; art. 34 (levels, pp. 27-30), arts. 69 b), 76 and 77 (unpaid leaves, pp. 46 and 49), the 180 days in a row of art. 69 b) 1, the signing days of the two agreements. | corrected | 31 quotes had signs of the OCR in them: they now have the words of the page. No value changed with them.<br>The unpaid year of art. 77 was not in the file: 'Tale periodo non è computabile ad alcun effetto', so a month of it has no pay, no 13th, no ferie and no TFR; at level VI 1,659.55 of pay, 138.30 of 13th and 114.63 of TFR less. The leave after the comporto (art. 69 b) and that of the public offices (art. 76) are the same.<br>The run names the 180 days in a row past which the employer may end the employment; no amount changes.<br>The names of the levels III, IV, VII and VIII said other jobs than the declaratorie; no amount depends on them.<br>The agreement of 7 July 2026 calls itself 'il presente rinnovo': its increments, from September 2026, are of a renewal too. The 5% was already on them, from the table before the renewal of 28 May 2025. |
+| 2026-12-26 | gpt-6-sol (ai) | Fifteen questions on the clauses that move money, on the text of 70 pages alone (the OCR of the two agreements and of the pages of the three older texts), without our values nor our readings. The pages with the signatories were left out. The answers were compared with the file by claude-opus-5-6, each difference on the image of the page. | flagged | It finds the same minimi at the three dates, weeks, divisors, notices, premiums, 13th, ferie, coordination allowances, apprentice percentages, travel, welfare and 62.00 of seniority for a teacher hired in 2016.<br>15.00 to who was hired from 2 September 2021 to 31 August 2023: it finds the table of the text of 2021-2023 (p. 31) with no condition and the clause with two years of service, and gives the clause precedence. The file takes the table, for the worker.<br>27.00 to who was hired in 2017 and 2018: it prefers it, and says the text of 2016-2018 can be read without. For who was hired on 31 December 2018 itself the table has no row ('Prima del 31/12/2018', 'dal 01/01/2019'): the file pays 15.00 and not 27.00.<br>Death: it reads two months at every level; it did not have art. 2122 c.c., for which the levels VII and VIII keep three.<br>An illness over two calendar years: it prefers 180 days in each year, as the file, and says that 'secondo le indicazioni INPS' leaves it open.<br>A fixed term of exactly three months: it reads 'superiore a tre mesi' and leaves it out of the health fund; the file has it in, as it is not 'inferiore a tre mesi' either.<br>4 October: the pages do not name it. The file has it as a holiday by the law of 2025. |
+| 2026-12-26 | claude-opus-5-6 (ai) | The points on which the blind reading differs, on the images of the pages (arts. 68 to 71, p. 45 to 47; 88 to 90, pp. 54 and 55; 93, p. 56; art. 46 of 2021-2023, p. 32; art. 6 of the accord of 7 July 2026, p. 6). The articles no row cites, on the OCR and four of them on the page. | corrected | No amount changed.<br>Arts. 62, 68, 71 and 89 were in no row: a rest day, the leave of the polling stations left to the law, the right to a part time and the lower duties of who is unfit; none sets a sum.<br>The unpaid leave after the comporto accrues no TFR in the file; the text gives 'la sola conservazione del posto' and art. 93 does not name it. Declared in the coverage notes: 114.63 a month at level VI.<br>A term first agreed for less than three months and made longer is out of the health fund and the run has it in: 7.74 a month of employer cost, now in the coverage notes. |
 
 ## Salary table
 
@@ -91,14 +94,14 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
-| `VIII` | Livello VIII — Dirigente scolastico / direttore | € 1,955.38 | 2027-09-01 |
-| `VII` | Livello VII — Coordinatore pedagogico / insegnante senior | € 1,912.11 | 2027-09-01 |
-| `VI` | Livello VI — Insegnante di scuola dell'infanzia | € 1,739.55 | 2027-09-01 |
-| `V` | Livello V — Educatore di nido / personale specializzato | € 1,719.76 | 2027-09-01 |
-| `IV` | Livello IV — Educatore / personale qualificato | € 1,630.03 | 2027-09-01 |
-| `III` | Livello III — Personale amministrativo / ausiliario specializzato | € 1,579.50 | 2027-09-01 |
-| `II` | Livello II — Personale ausiliario qualificato / assistente | € 1,577.20 | 2027-09-01 |
-| `I` | Livello I — Personale ausiliario non qualificato | € 1,517.75 | 2027-09-01 |
+| `VIII` | Livello VIII — Coordinatore o direttore di reti di scuole a livello territoriale | € 1,955.38 | 2027-09-01 |
+| `VII` | Livello VII — Coordinatore di scuola dell'infanzia con almeno 5 sezioni o di nido con almeno 3 nuclei, responsabile amministrativo | € 1,912.11 | 2027-09-01 |
+| `VI` | Livello VI — Docente di scuola dell'infanzia | € 1,739.55 | 2027-09-01 |
+| `V` | Livello V — Educatore di asilo nido e di sezione primavera, personale con specializzazione | € 1,719.76 | 2027-09-01 |
+| `IV` | Livello IV — Personale di concetto, operatore specializzato, assistenti al pre e post scuola | € 1,630.03 | 2027-09-01 |
+| `III` | Livello III — Operatore qualificato: cura dei bambini, cuochi, assistenti di asilo nido | € 1,579.50 | 2027-09-01 |
+| `II` | Livello II — Personale esecutivo | € 1,577.20 | 2027-09-01 |
+| `I` | Livello I — Ausiliari | € 1,517.75 | 2027-09-01 |
 
 ## Seniority increments
 
@@ -329,7 +332,11 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     REALIGNMENT (annex 7, PDF pp. 91-92): a school that leaves another CCNL and signs the annex may pay, for six school years from 2025/2026 or four from 2026/2027, the table it had and 15% or 20% a year of the difference to this one. The old table is of another contract: this file does not hold the path and pays the whole table, so a school on it is out of the scope of the file.
     
-    SICKNESS (Art. 69): 100% of the net monthly pay ('retribuzione mensile netta') from the first day for 180 days of the calendar year, apprentices included. The text does not say how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the gross daily quota; IRPEF is left out, as it falls on both (maintainer decision of 2026-12-05). The continuous illness of more than 180 days that runs over two calendar years keeps the top-up in the second: the run gives no notice that the 180 days which keep the job are over.
+    HEALTH FUND (art. 45 bis; from 30 June 2026 art. 6 of the accord of 7 July 2026, p. 6): 7.00 and then 7.042 a month, all of the employer, and the INPS solidarity of 10%, taken on top of it. A fixed term enters by the length first agreed: 'nel caso in cui la durata originaria sia inferiore a tre mesi, anche se seguita da proroga di qualsiasi durata, rimane escluso'. The run reads the whole term, extensions included: for a term of two months made longer it posts 7.74 a month of employer cost that is not due. The pay and the net of the worker do not change.
+    
+    UNPAID LEAVE AFTER THE COMPORTO (art. 69 b, p. 46): 'aspettativa non retribuita con diritto alla sola conservazione del posto di lavoro': our reading, no 13th, ferie nor TFR. Art. 93 counts the pay of who is ill in the TFR and does not name this leave: read so, the TFR would be 114.63 a month more at level VI.
+    
+    SICKNESS (Art. 69): 100% of the net monthly pay ('retribuzione mensile netta') from the first day for 180 days of the calendar year, apprentices included. The text does not say how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the gross daily quota; IRPEF is left out, as it falls on both (maintainer decision of 2026-12-05). The continuous illness of more than 180 days that runs over two calendar years keeps the top-up in the second: the text counts such an illness 'secondo le indicazioni INPS'. The run says when the 180 days in a row which keep the job are over.
     
 
 ## Raw data
