@@ -44,6 +44,9 @@ class PieceworkRules(BaseModel):
         minimum_by_role: The shares by level of the workers with a role
             (``Employment.roles``), in place of ``minimum_by_level`` (Confapi
             art. 37 point 2: the table of the goldsmiths' firms).
+        base_deduction: Monthly amount by level taken off the minimo the shares are
+            of (Chimica affini PMI art. 28: "detratta la contingenza di cui all'art.
+            19 del CCNL 14.5.1994").
         guarantees: Shares of an average profit, by the kind of the hours
             (``PieceworkEvent.guarantee``).
         apprentices: Whether an apprentice may be paid by piecework.
@@ -66,6 +69,7 @@ class PieceworkRules(BaseModel):
     minimum_by_role: Mapping[str, Mapping[str, TimeSeries]] = Field(
         default_factory=dict
     )
+    base_deduction: Mapping[str, Decimal] = Field(default_factory=dict)
     guarantees: Mapping[str, PieceworkGuarantee] = Field(default_factory=dict)
     apprentices: bool = True
     premium_role: str | None = None
@@ -78,6 +82,14 @@ class PieceworkRules(BaseModel):
             msg = "the piecework minimum is one for all the levels or by level"
             raise ValueError(msg)
         return self
+
+    def base_of(self, minimo: Decimal, level_code: str | None) -> Decimal:
+        """Return the monthly base the minimum shares are of.
+
+        Returns:
+            ``minimo`` less the deduction of the level, never below zero.
+        """
+        return max(Decimal(0), minimo - self.base_deduction.get(level_code or "", 0))
 
     def minimum_of(
         self, level_code: str | None, roles: frozenset[str] | None

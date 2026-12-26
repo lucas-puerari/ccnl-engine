@@ -58,6 +58,7 @@ from ccnl_engine.inputs import (
     OpeningBalances,
     PensionFundEnrolment,
     PeriodState,
+    Permanent,
     PriorYearTaxFacts,
     SeniorityFact,
     SenioritySource,
@@ -275,6 +276,30 @@ def _portieri(
         assigned_tasks=tasks,
     )
     return _january(employment)
+
+
+def _old_service(keeps: bool | None) -> PeriodInput:
+    """Build a run hired in 1995 with a service recognised from 1980.
+
+    The element of 1983 of Unionchimica (art. 22) is for who was in service by 5
+    February 1987: the recognised service alone does not say whether it was.
+
+    Returns:
+        The request with the fact stated, or left to its default.
+    """
+    return _january(
+        Employment(
+            ccnl_id="chimica-affini-pmi-unionchimica",
+            level_code="F",
+            contract_type=Permanent(),
+            category=WorkerCategory.IMPIEGATO,
+            seniority=SeniorityFact.since(
+                date(1980, 1, 1), SenioritySource.EMPLOYER_RECORDS
+            ),
+            employment_period=EmploymentPeriod(date(1995, 1, 1)),
+            legacy_pay_element=keeps,
+        )
+    )
 
 
 def _domestic(pattern: WorkPattern | None) -> PeriodInput:
@@ -957,6 +982,9 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
             _CONFAPI_HOLIDAYS,
             replace(_CONFAPI_HOLIDAYS, holiday_company_offset=None),
         ),
+    ),
+    "Employment.legacy_pay_element": (
+        DefaultCase(_old_service(False), _old_service(None), "legacy_pay_element"),
     ),
     "Employment.qualifying_shifts": (
         _employment_pair(

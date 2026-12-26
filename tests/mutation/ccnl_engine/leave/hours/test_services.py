@@ -22,7 +22,8 @@ from ccnl_engine.leave.hours.services import (
     month_ratio,
     taken_difference,
 )
-from ccnl_engine.leave.models import LeaveRules, LeaveTermination
+from ccnl_engine.leave.models import LeaveRules
+from ccnl_engine.leave.settlement.basis.models import LeaveTermination
 from ccnl_engine.leave.settlement.models import SettlementTerms
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.ledger.models import AccountKind

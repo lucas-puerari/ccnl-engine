@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.employment.fact.diaria.rules import TFR_SUSPENSIONS
 from ccnl_engine.event.facade import PieceworkEvent
+from ccnl_engine.variable_pay.tfr.rules import piecework_in_tfr
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
@@ -34,15 +35,16 @@ def piecework_issue(ctx: RunContext) -> CalculationIssue | None:
     away = any(isinstance(event, TFR_SUSPENSIONS) for event in request.events)
     if not (paid_by_it and away):
         return None
+    held = " and the TFR of these and of the other protected leaves hold"
+    held = held if piecework_in_tfr(ctx.contract.ccnl) else " holds"
     return CalculationIssue(
         code=f"{_FACT}_unknown",
         capability="piecework",
         message=(
             "the worker is paid by piecework and the pay of the sickness, injury and "
-            "maternity and the TFR of these and of the other protected leaves hold "
-            "the average profit, which is not stated: the run pays none; state "
-            f"PeriodFacts.{_FACT}, the hourly average of the quarter before, zero "
-            "for none"
+            f"maternity{held} the average profit, which is not stated: the run pays "
+            f"none; state PeriodFacts.{_FACT}, the hourly average of the quarter "
+            "before unless the CCNL names another time, zero for none"
         ),
         status=CalculationStatus.PROVISIONAL,
         fact=_FACT,

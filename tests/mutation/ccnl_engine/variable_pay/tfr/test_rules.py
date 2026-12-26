@@ -12,7 +12,11 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.variable_pay.inputs import BonusEvent
-from ccnl_engine.variable_pay.tfr.rules import BONUS_TFR_UNSTATED, bonus_tfr
+from ccnl_engine.variable_pay.tfr.rules import (
+    BONUS_TFR_UNSTATED,
+    bonus_tfr,
+    piecework_in_tfr,
+)
 
 _IN, _POLICY = Decimal(1000), Decimal(7)
 _LOGISTICA = "logistica-trasporto-confetra"
@@ -72,3 +76,30 @@ def test_the_value_is_a_bool() -> None:
     with pytest.raises(InvalidInputError, match="tfr_relevant") as e:
         _event(stated="yes")  # type: ignore[arg-type]
     assert e.value.feature == "bonus"
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "held"),
+    [
+        (None, True),
+        ("metalmeccanico-federmeccanica", True),
+        ("chimica-affini-pmi-unionchimica", False),
+    ],
+)
+def test_the_piecework_is_in_unless_the_ccnl_leaves_it_out(
+    ccnl_id: str | None, *, held: bool
+) -> None:
+    """Chimica affini PMI art. 63 has a closed list without it."""
+    ccnl = None if ccnl_id is None else load_ccnl(ccnl_id)
+
+    assert piecework_in_tfr(ccnl) is held
+
+
+def test_a_ccnl_without_a_rule_keeps_the_piecework() -> None:
+    """No work rules, or none on the TFR."""
+    ccnl = load_ccnl("chimica-affini-pmi-unionchimica")
+    assert ccnl.work_rules is not None
+    unread = ccnl.work_rules.model_copy(update={"supplement_tfr": None})
+
+    assert piecework_in_tfr(ccnl.model_copy(update={"work_rules": None}))
+    assert piecework_in_tfr(ccnl.model_copy(update={"work_rules": unread}))

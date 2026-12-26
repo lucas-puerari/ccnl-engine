@@ -13,6 +13,7 @@ from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.employment.fact.piecework.rules import piecework_issue
 from ccnl_engine.events import LeaveTakenEvent, PieceworkEvent, SicknessEpisode
 from ccnl_engine.leave.types import LeaveBucket
+from ccnl_engine.working_time.tfr.models import SupplementTfr
 
 if TYPE_CHECKING:
     from ccnl_engine.event.types import WorkEvent
@@ -30,8 +31,11 @@ def _ctx(
     roles: frozenset[str] | None = None,
     average: str | None = None,
     rules: SimpleNamespace | None = _PIECEWORK,
+    tfr: SupplementTfr | None = None,
 ) -> RunContext:
-    work = SimpleNamespace(piecework=rules)
+    work = SimpleNamespace(
+        piecework=rules, supplement_tfr=SimpleNamespace(piecework=tfr)
+    )
     return cast(
         "RunContext",
         SimpleNamespace(
@@ -68,8 +72,19 @@ def test_the_notice(ctx: RunContext) -> None:
         "maternity and the TFR of these and of the other protected leaves hold the "
         "average profit, which is not stated: the run pays none; state "
         "PeriodFacts.piecework_hourly_average, the hourly average of the quarter "
-        "before, zero for none"
+        "before unless the CCNL names another time, zero for none"
     )
+
+
+def test_the_notice_of_a_ccnl_with_none_in_the_tfr() -> None:
+    """The pay alone holds the profit."""
+    issue = piecework_issue(_ctx(_SICK, _WORK, tfr=SupplementTfr.EXCLUDED))
+
+    assert issue is not None
+    assert (
+        "the pay of the sickness, injury and maternity holds the average profit, "
+        "which is not stated"
+    ) in issue.message
 
 
 @pytest.mark.parametrize(

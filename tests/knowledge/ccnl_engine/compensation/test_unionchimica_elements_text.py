@@ -7,8 +7,8 @@ corrisposti importi perequativi".  Renewal of 8 March 2019 (pp. 12-13): A 106, B
 122, C 133, E 173, F 186, G 207, H 229 a year, "corrisposti su base mensile
 dividendo l'importo previsto per 12. In tal caso il suddetto importo non ha
 alcuna incidenza sulla retribuzione diretta, indiretta o differita".  The table
-leaves D out: the 149 of 2016 (p. 9) stay.  A twelfth: 106 / 12 = 8.83, 122 / 12
-= 10.17, 133 / 12 = 11.08, 149 / 12 = 12.42, 173 / 12 = 14.42, 186 / 12 = 15.50,
+leaves D out: 155, a reading declared.  A twelfth: 106 / 12 = 8.83, 122 / 12
+= 10.17, 133 / 12 = 11.08, 155 / 12 = 12.92, 173 / 12 = 14.42, 186 / 12 = 15.50,
 207 / 12 = 17.25, 229 / 12 = 19.08.
 
 Art. 35, text of 2009 (pp. 189-190): B 65.07, C 71.75, D 79.02, E 83.15, F 95.03,
@@ -52,7 +52,7 @@ _CASHIER = frozenset({"maneggio_denaro"})
         ("A", "8.83", "0"),
         ("B", "10.17", "65.07"),
         ("C", "11.08", "71.75"),
-        ("D", "12.42", "79.02"),
+        ("D", "12.92", "79.02"),
         ("E", "14.42", "83.15"),
         ("F", "15.50", "95.03"),
         ("G", "17.25", "104.84"),
@@ -77,7 +77,7 @@ def test_a_company_premium_takes_the_yearly_amount_away() -> None:
     unstated = run(9, roles=frozenset())
 
     assert paid(premium, _YEARLY) == paid(premium, _CASH) == 0
-    assert paid(unstated, _YEARLY) == Decimal("12.42")
+    assert paid(unstated, _YEARLY) == Decimal("12.92")
     assert "second_level_premium_unknown" in {i.code for i in unstated.notices}
 
 

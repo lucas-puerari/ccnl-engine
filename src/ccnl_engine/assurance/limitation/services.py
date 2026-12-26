@@ -41,6 +41,7 @@ def limitation_facts(
     """
     request = ctx.request
     category = ctx.worker_category
+    period = request.employment_period
     return LimitationFacts(
         ccnl_id=ctx.contract.ccnl.meta.ccnl_id,
         as_of=ctx.contract.tctx.competence,
@@ -59,6 +60,8 @@ def limitation_facts(
         traversed=frozenset(ctx.chain.limitations) | traversed | contractual_paths(ctx),
         headcount=request.employer.headcount.value,
         subsector=request.employer.subsector,
+        hired_on=None if period is None else period.started_on,
+        legacy_pay_element=request.legacy_pay_element,
     )
 
 

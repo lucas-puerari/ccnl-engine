@@ -10,7 +10,6 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.fact.inputs import WeeklyHours
-from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.working_time.week.role.rules import role_week_of, with_role_week
 
 if TYPE_CHECKING:
@@ -91,25 +90,40 @@ def test_a_ccnl_without_the_clause_is_left_as_it_is() -> None:
     assert with_role_week(ccnl, _48, _ROLE) is ccnl
 
 
-@pytest.mark.parametrize("hours", [_48, None])
-def test_the_role_of_a_text_not_held_is_refused_whatever_the_week(
-    hours: WeeklyHours | None,
-) -> None:
-    """The concia alone; another role of it and another sector are paid."""
-    ccnl = _ccnl()
-    with pytest.raises(InvalidInputError) as refused:
-        with_role_week(ccnl, hours, _ROLE, "concia")
+def _starts(hours: str, subsector: str | None) -> dict[str, tuple[Decimal | None, str]]:
+    week = WeeklyHours(Decimal(hours))
+    bands = _supplements(with_role_week(_ccnl(), week, _ROLE, subsector)).overtime_bands
+    return {
+        b.code: (b.hour_threshold_per_week, b.description)
+        for b in bands
+        if b.code.startswith("OT_DISCONTINUI")
+    }
 
-    assert refused.value.field == "Employment.roles"
-    assert refused.value.feature == "worker_category"
-    assert (
-        "the 'discontinuo' workers of 'concia' are under annex 10 of the CCNL of 5 "
-        "October 2006, which no source of this CCNL prints: their week and rates "
-        "are not known"
-    ) in str(refused.value)
-    assert with_role_week(ccnl, hours, frozenset({"guardiano"}), "concia") is ccnl
-    paid = with_role_week(ccnl, hours, _ROLE, "coibentazione")
-    assert paid == with_role_week(ccnl, hours, _ROLE)
+
+@pytest.mark.census("chimica-affini-pmi-unionchimica")
+@pytest.mark.parametrize("hours", ["38", "45"])
+def test_a_tannery_pays_the_premium_sooner_up_to_a_week_of_45(hours: str) -> None:
+    """From 45 and 54 hours in place of 48 and 60, said in the band; the rest stays."""
+    general, own = _starts(hours, "chimica"), _starts(hours, "concia")
+
+    assert {code: start for code, (start, _) in own.items()} == {
+        "OT_DISCONTINUI": None,
+        "OT_DISCONTINUI_48": Decimal(45),
+        "OT_DISCONTINUI_60": Decimal(54),
+        "OT_DISCONTINUI_10_GIORNO": None,
+    }
+    assert own["OT_DISCONTINUI"] == general["OT_DISCONTINUI"]
+    assert own["OT_DISCONTINUI_60"][1] == (
+        f"{general['OT_DISCONTINUI_60'][1]} (from 54 in this sub-sector)"
+    )
+
+
+@pytest.mark.parametrize(
+    ("hours", "subsector"), [("45.5", "concia"), ("48", "concia"), ("45", None)]
+)
+def test_the_bands_of_the_others_stay(hours: str, subsector: str | None) -> None:
+    """Past 45 hours, or in another firm."""
+    assert _starts(hours, subsector) == _starts(hours, "chimica")
 
 
 def test_a_ccnl_without_the_clause_has_no_role_week() -> None:

@@ -33,6 +33,7 @@ from ccnl_engine.variable_pay.commission.models import (
 from ccnl_engine.variable_pay.crew.models import CrewCover
 from ccnl_engine.working_time.models import TimeSupplements
 from ccnl_engine.working_time.standby.models import StandbyRules
+from ccnl_engine.working_time.tfr.models import SupplementTfrRule
 from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
 __all__ = ["SubsectorRules"]
@@ -106,6 +107,11 @@ class SubsectorRules(BaseModel):
         leave_rules: The ferie and the permits of the sub-sector, in place of
             the CCNL's, those by level and by category included (Chimica
             art. 13, Lubrificanti e GPL: 20, 23 and 27 days).
+        leave_rules_by_category: The leave rules of a category in the
+            sub-sector, beside ``leave_rules`` (Chimica affini PMI, annex 8 of
+            2006: the operai of the tanneries).
+        supplement_tfr: What enters the TFR base in the sub-sector, in place of
+            the CCNL's (the same, annex 12: no increase of merit).
         commission_pay: The institutes that hold the average commissions in
             the sub-sector alone (Industria turistica arts. 193, 210 and 211:
             the travel firms).
@@ -148,14 +154,23 @@ class SubsectorRules(BaseModel):
     allowances_by_level: dict[str, tuple[Allowance, ...]] = Field(default_factory=dict)
     holiday_bonus: HolidayBonus | None = None
     leave_rules: LeaveRules | None = None
+    leave_rules_by_category: dict[WorkerCategory, LeaveRules] = Field(
+        default_factory=dict
+    )
+    supplement_tfr: SupplementTfrRule | None = None
 
     @model_validator(mode="after")
     def _leave_of_any_week(self) -> Self:
-        leave = self.leave_rules
-        if leave is not None and (
-            leave.week_days_annual_days or leave.rota_annual_days
+        own = (self.leave_rules, *self.leave_rules_by_category.values())
+        if any(
+            leave is not None
+            and (leave.week_days_annual_days or leave.rota_annual_days)
+            for leave in own
         ):
             msg = "the leave rules of a sub-sector do not vary with the working week"
+            raise ValueError(msg)
+        if self.leave_rules_by_category and self.leave_rules is None:
+            msg = "the leave rules by category need those of the others"
             raise ValueError(msg)
         return self
 

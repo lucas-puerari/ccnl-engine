@@ -430,3 +430,36 @@ def test_a_contract_without_piecework_refuses_an_average() -> None:
     _run(commercio, average="0", **office)
     with pytest.raises(InvalidInputError, match="has no piecework"):
         _run(commercio, average="1.50", **office)
+
+
+@pytest.mark.census("chimica-affini-pmi-unionchimica")
+@pytest.mark.parametrize(
+    ("event", "pay"),
+    [
+        (_SICK_WEEK, "56.25"),
+        (MaternityLeaveEvent(_WEEK[0], _WEEK[4]), "56.25"),
+        (PaternityLeaveEvent(_WEEK), "0"),
+        (GenderViolenceLeaveEvent(_WEEK), "0"),
+    ],
+    ids=["sickness", "maternity", "paternity", "violence"],
+)
+def test_a_closed_list_keeps_the_average_out_of_the_tfr(
+    event: WorkEvent, pay: str
+) -> None:
+    """Chimica affini PMI art. 63 names no piecework: 37.5 hours paid, none counted."""
+    full = WeeklyHours(Decimal("37.5"))
+    months = [
+        _run(
+            "chimica-affini-pmi-unionchimica",
+            event,
+            average=average,
+            roles=frozenset(),
+            level_code="D",
+            weekly_hours=full,
+            full_time_weekly_hours=full,
+        )
+        for average in ("1.50", "0")
+    ]
+
+    assert _paid(months[0]) - _paid(months[1]) == Decimal(pay)
+    assert _base(months[0]) == _base(months[1])

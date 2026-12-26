@@ -132,6 +132,14 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "inexact where the clause can grant them, and hours paid with the "
         "thirteenth wait for the rotation and the sub-sector",
     ),
+    "Employment.legacy_pay_element": requires_fact(
+        "base_salary",
+        "employment.legacy_pay_element",
+        _REPORTED,
+        "unknown: a worker hired by the day of the clause is taken to keep the "
+        "element, and a recognised seniority alone that reaches back to it has a "
+        "missing_fact legacy_pay_element blocker",
+    ),
     **WEEK_DEFAULTS,
     "Employment.individual_elements": absence_is_fact("no element above the minimo"),
     "Employment.personal_withholdings": absence_is_fact("no order notified"),

@@ -95,6 +95,23 @@ class OtherSubsector(BaseModel):
     provenance: RuleProvenance
 
 
+class MainSubsector(BaseModel):
+    """The sub-sector of an employer that states none, with others set apart.
+
+    Attributes:
+        code: Its code, accepted as ``EmployerProfile.subsector``; a run that
+            states none is priced as this one, with a notice.
+        apart: What each other sub-sector has rules of its own for, by its code.
+        provenance: The clauses that set them apart.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    code: str = Field(min_length=1)
+    apart: dict[str, str] = Field(min_length=1)
+    provenance: RuleProvenance
+
+
 class InsuredGroupLevels(BaseModel):
     """The groups of workers INPS sets apart in the sector, by level.
 
@@ -182,6 +199,7 @@ class CCNLMeta(BaseModel):
             contribution for the listed activities.
         other_subsectors: Sub-sectors that have left the CCNL for another
             one; a run that states one of them is refused with its name.
+        main_subsector: The sub-sector of a run that states none.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -211,6 +229,7 @@ class CCNLMeta(BaseModel):
     cigo_activities: frozenset[EmployerActivity] = frozenset()
     cigo_provenance: RuleProvenance | None = None
     other_subsectors: tuple[OtherSubsector, ...] = ()
+    main_subsector: MainSubsector | None = None
 
     def insured_group(self, level_code: str) -> str | None:
         """Return the INPS group of the workers of ``level_code``.

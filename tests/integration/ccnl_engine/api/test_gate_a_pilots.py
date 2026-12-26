@@ -156,13 +156,15 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "pulizia-artigianato-confartigianato": frozenset(),
     "acconciatura-estetica-confartigianato": frozenset(),
     "comunicazione-artigianato-confartigianato": frozenset(),
+    "chimica-affini-pmi-unionchimica": frozenset(),
     "informatica-pmi-unimatica": frozenset(),
     "multiservizi-cooperative-confapi": frozenset(),
-    "scuole-materne-fism": _not_production("scuole-materne-fism"),
+    "scuole-materne-fism": frozenset(),
     "commercio-confcommercio": frozenset(),
     "cooperative-sociali": frozenset(),
     "logistica-trasporto-confetra": frozenset(),
     "logistica-trasporto-confetra-viaggiante": frozenset(),
+    "edilizia-ance": frozenset(),
     "edilizia-ance-impiegati": frozenset(),
     "portieri-fabbricati-confedilizia": frozenset(),
 }
@@ -256,6 +258,7 @@ _INPS_SECTOR: Final = {
     _PRINT: TaxSector.ARTIGIANATO,
 }
 _ANCE = "edilizia-ance-impiegati"
+_SITE = "edilizia-ance"
 _CRAFT: Final = frozenset({
     "pulizia-artigianato-confartigianato",
     "acconciatura-estetica-confartigianato",
@@ -276,7 +279,7 @@ def _base_case(
                 contract_type=Permanent(),
                 category=(
                     WorkerCategory.OPERAIO
-                    if ccnl_id == _DRIVERS
+                    if ccnl_id in {_DRIVERS, _SITE}
                     else WorkerCategory.IMPIEGATO
                 ),
                 employment_period=EmploymentPeriod(_HIRED, None),
@@ -324,7 +327,11 @@ def _base_case(
                 comune_belfiore=comune,
                 family_composition=FamilyComposition(),
                 # Edilizia: the premio di produzione is of the province.
-                work_province="IT-MI" if ccnl_id == _ANCE else None,
+                work_province="IT-MI" if ccnl_id in {_ANCE, _SITE} else None,
+                # The operai of the building sites are paid by the hour.
+                ordinary_hours_worked=(
+                    ContributableHours(Decimal(173)) if ccnl_id == _SITE else None
+                ),
             ),
         )
     )

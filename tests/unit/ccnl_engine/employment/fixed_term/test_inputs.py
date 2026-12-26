@@ -73,3 +73,12 @@ def test_the_term_is_a_date() -> None:
     assert FixedTerm(term_ends_on=date(2026, 9, 30)).term_ends_on == date(2026, 9, 30)
     with pytest.raises(InvalidInputError, match=r"FixedTerm\.term_ends_on"):
         FixedTerm(term_ends_on="2026-09-30")  # type: ignore[arg-type]
+
+
+def test_the_first_term_is_optional_and_a_date() -> None:
+    """``None`` is a term never extended."""
+    assert FixedTerm().first_term_ends_on is None
+    first = FixedTerm(first_term_ends_on=date(2026, 2, 28))
+    assert first.first_term_ends_on == date(2026, 2, 28)
+    with pytest.raises(InvalidInputError, match=r"FixedTerm\.first_term_ends_on"):
+        FixedTerm(first_term_ends_on="2026-02-28")  # type: ignore[arg-type]

@@ -6,11 +6,11 @@ two Logistica Confetra), the Autoscuole, the Metalmeccanica Confapi, the
 Terme, the Studi professionali, the Industria turistica, the Pulizia
 artigianato, the Multiservizi of the cooperatives, the Terziario
 Confesercenti, the Distribuzione moderna, the Informatica Unimatica, the
-Acconciatura ed estetica, the Area comunicazione, the nursery schools of FISM, the
-porters of Confedilizia and the three of domestic work, has a packet for each scenario
-of the minimum set of the validation review, ready to hand to a payroll provider.
-Until a provider computes them they are ``engine_provisional``: valid, covering
-nothing, and pinned to what the
+Acconciatura ed estetica, the Area comunicazione, the Chimica affini
+Unionchimica, the nursery schools of FISM, the porters of Confedilizia and the three
+of domestic work, has a packet for each scenario of the minimum set of the validation
+review, ready to hand to a payroll provider.  Until a provider computes them they are
+``engine_provisional``: valid, covering nothing, and pinned to what the
 engine computes today.  A packet a provider has computed covers the totals it matched.
 """
 
@@ -65,6 +65,7 @@ _PILOTS = (
     "pulizia-artigianato-confartigianato",
     "acconciatura-estetica-confartigianato",
     "comunicazione-artigianato-confartigianato",
+    "chimica-affini-pmi-unionchimica",
     "portieri-fabbricati-confedilizia",
     "multiservizi-cooperative-confapi",
     "scuole-materne-fism",
@@ -119,6 +120,7 @@ _PROVIDED = {
     "pulizia-artigianato-confartigianato_ordinary_month": tuple(READER_OF),
     "acconciatura-estetica-confartigianato_ordinary_month": tuple(READER_OF),
     "comunicazione-artigianato-confartigianato_ordinary_month": tuple(READER_OF),
+    "chimica-affini-pmi-unionchimica_ordinary_month": tuple(READER_OF),
     "dmo-federdistribuzione_ordinary_month": tuple(READER_OF),
     "portieri-fabbricati-confedilizia_ordinary_month": tuple(READER_OF),
     "portieri-fabbricati-confedilizia_ordinary_month_assistant": tuple(READER_OF),

@@ -35,7 +35,8 @@ class PieceworkFloor:
     Attributes:
         share: Share of the hourly minimo; ``None`` when the CCNL sets none
             for the level or the kind of hours.
-        hourly_minimum: Hourly minimo the share is of.
+        hourly_minimum: Hourly minimo the share is of, less what the CCNL takes
+            off it.
         guaranteed: Share of the average profit; ``None`` without one.
         amount: The least profit of the hours, rounded to the cent.
     """
@@ -111,7 +112,7 @@ def piecework_floor(
     with rule_scope(ruleset=terms.ruleset, feature=FEATURE):
         share = None if series is None else series.value_at(day)
         divisor = terms.ccnl.parameters.hourly_divisor.value_at(day)
-    minimo = terms.chain.base / divisor
+    minimo = rules.base_of(terms.chain.base, terms.level_code) / divisor
     least = event.hours * minimo * (share or _ZERO)
     guaranteed = None
     if guarantee is not None:
@@ -140,4 +141,5 @@ def piecework_in_premiums(terms: HourlyTerms, day: date) -> Decimal:
     if series is None:
         return _ZERO
     with rule_scope(ruleset=terms.ruleset, feature=FEATURE):
-        return terms.chain.base * series.value_at(day)
+        base = rules.base_of(terms.chain.base, terms.level_code)
+        return base * series.value_at(day)

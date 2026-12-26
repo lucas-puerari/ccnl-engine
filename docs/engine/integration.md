@@ -45,6 +45,7 @@ decided:
 | `Employment.employment_period` | a full month and full ratei | the employment starts or ends in the year |
 | `Employment.weekly_hours` | full time | part time, unless the days of `WorkPattern` state it |
 | `Employment.qualifying_shifts`, `Employment.weekly_shifts` | no rotation of 15 or more shifts | a CCNL grants PAR hours by rotation (Federmeccanica art. 5) |
+| `Employment.legacy_pay_element` | the hire date decides | the recognised seniority alone reaches back to a day by which the CCNL left an element to who was in service (Chimica affini PMI art. 22, before 6 February 1987) |
 | `SeniorityFact.birth_date` | an adult hire | a CCNL counts increments from an age |
 | `EmploymentPeriod.uninterrupted_service_started_on` | service uninterrupted since the hire | a conventional seniority or a break |
 | `SeniorityFact.career_months` | the service months | a career-gated allowance or loyalty award |
@@ -52,6 +53,7 @@ decided:
 | `PeriodFacts.holidays_as_permit` | each holiday on a Sunday paid, and each former festivity the CCNL pays to who works on it (Portieri art. 79) | the worker takes one as a paid permit or has a rest day in its place, where the CCNL gives the choice (Cooperative sociali, 4 November; FISM; Formazione professionale; Portieri, the four former festivities) |
 | `EmployerProfile.flexibility_programme_month` | calendar-year permits | a programme of flexibility |
 | `FixedTerm.peak_period` | not a peak-period contract | a fixed term under a CCNL that spares them (Pubblici esercizi art. 114 c. 5) |
+| `FixedTerm.first_term_ends_on` | a term never extended | a term was extended and the fund of the CCNL reads the length first agreed (FISM, health fund) |
 
 ## Adding the facts of a payslip
 
