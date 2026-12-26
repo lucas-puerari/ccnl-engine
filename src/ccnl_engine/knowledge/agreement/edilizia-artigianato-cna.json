@@ -801,6 +801,9 @@
         "operaio"
       ],
       "holiday_hours": "8",
+      "holiday_hours_by_week": {
+        "48": "10"
+      },
       "holiday_provenance": {
         "status": "verified",
         "location": {
@@ -813,9 +816,9 @@
           },
           "page": "41",
           "section": "Art. 20 Festività",
-          "quote": "A decorrere dal 1° luglio 1985 per le festività di cui al punto 3), il trattamento economico è corrisposto dall’impresa all’operaio a norma di legge nella misura di 8 ore degli elementi della retribuzione di cui al punto 3) dell’Art. 25."
+          "quote": "A decorrere dal 1° luglio 1985 per le festività di cui al punto 3), il trattamento economico è corrisposto dall’impresa all’operaio a norma di legge nella misura di 8 ore degli elementi della retribuzione di cui al punto 3) dell’Art. 25. [...] Per gli addetti ai lavori discontinui o di semplice attesa o custodia per i quali sia applicato l’orario normale settimanale di 48 ore in attuazione dell’Art. 8, il trattamento economico per le festività è pari rispettivamente a dieci ore."
         },
-        "transformation": "For each holiday of point 3 stated by the caller, pay eight hourly quotas of the Art. 25 point 3 elements apart from the hours worked; the 4.95% of Art. 7 and the 18.5% of Art. 21 are computed on this treatment too. Under part time the hours are proportioned like the hourly divisor. The ten hours of the discontinuous workers on a 48-hour week are not modelled.",
+        "transformation": "For each holiday of point 3 stated by the caller, pay eight hourly quotas of the Art. 25 point 3 elements apart from the hours worked; the 4.95% of Art. 7 and the 18.5% of Art. 21 are computed on this treatment too. Under part time the hours are proportioned like the hourly divisor. On a full-time week of 48 hours (art. 8, discontinuous workers), ten hours (holiday_hours_by_week).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -6346,7 +6349,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
     "verification_status": "unverified",
-    "source_hash": "9ad82f64f0da2338ba567209058ded83392d54d7089f8f2fb22733a5e7ee64a2",
+    "source_hash": "35f20f10ba95e620c50cc3d6c9e96017b78c6bea5c10e3c34b87223873bb03ff",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

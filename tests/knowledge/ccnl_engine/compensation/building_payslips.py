@@ -57,10 +57,12 @@ def building_payslip(
     province: str | None = None,
     holidays: int | None = None,
     weekly: int | None = None,
+    full_week: int = 40,
     individual: tuple[IndividualElement, ...] = (),
     hired: date = _HIRED,
     ended: date | None = None,
     apprentice: Apprentice | None = None,
+    dues: str | None = None,
 ) -> PeriodResult:
     """Return the payslip of ``worker``: CCNL, level, category, then any role.
 
@@ -69,9 +71,9 @@ def building_payslip(
     ones worked by an operaio, ``at_levels`` those of them on the duties of a
     higher level, ``contributable`` those the contributions are on when they
     differ, and ``holidays`` the ones paid to him, ``province``
-    that of the work; ``weekly`` the hours of a part time, on a week of 40;
+    that of the work; ``weekly`` the hours of a week, on a full time of ``full_week``;
     ``individual`` the elements of the worker alone; ``apprentice`` the contract
-    of one, else a permanent one.
+    of one, else a permanent one; ``dues`` those of a union a month.
 
     Returns:
         The result of the run.
@@ -93,10 +95,12 @@ def building_payslip(
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
                 roles=frozenset(roles),
+                union_dues_from=None if dues is None else hired,
+                union_dues_amount=None if dues is None else Decimal(dues),
                 full_time_week_days=5,
                 weekly_hours=None if weekly is None else WeeklyHours(Decimal(weekly)),
                 full_time_weekly_hours=(
-                    None if weekly is None else WeeklyHours(Decimal(40))
+                    None if weekly is None else WeeklyHours(Decimal(full_week))
                 ),
             ),
             employer=EmployerProfile(
