@@ -77,7 +77,7 @@
       },
       {
         "kind": "info",
-        "text": "Seniority: 5 scatti biennali (cadence_months=24, maximum_count=5). Amounts from Art. 36 CCNL PDF page 46: 1SA/1SB=18.07, 1=16.01, 2=13.68, 3=12.13, 4S/4=11.62, 5=11.36, 6=10.58 EUR. PDF confirmed directly from scanned image. Art. 36, 2) and 3) (p. 46): on a change of level the increments matured stay at their amount and the next ones are of the new level, up to its maximum; the part of the two years run counts. The caller states them in SeniorityFact.earned and promotion."
+        "text": "Seniority: 5 scatti biennali (cadence_months=24, maximum_count=5). Amounts from Art. 36 CCNL PDF page 46: 1SA/1SB=18.07, 1=16.01, 2=13.68, 3=12.13, 4S/4=11.62, 5=11.36, 6=10.58 EUR. PDF confirmed directly from scanned image. Art. 36, 2) and 3) (p. 46): on a change of level the increments matured stay at their amount and the next ones are of the new level, up to the maximum amount of that level, what was matured before included; the part of the two years run counts. The caller states them in SeniorityFact.earned and promotion."
       },
       {
         "kind": "info",
@@ -97,7 +97,7 @@
       },
       {
         "kind": "source",
-        "text": "BILATERAL FUNDS (art. 1 declaration, PDF p. 10; art. 77, PDF pp. 67-68): the Osservatorio levy of 0.20% of paga base and contingenza (0.10% worker, 0.10% employer) and the health contribution of 10 euro employer and 2 euro worker are accrued. No EBITERME contribution beyond the 0.20% Osservatorio levy is owed: the signed text names the payments to EBITERME but fixes no separate amount (maintainer decision of 2026-12-05). The 15 euro of art. 77 III are a cost of the employer in the month of hiring, for a worker no earlier employer enrolled in the fund."
+        "text": "BILATERAL FUNDS (art. 1 declaration, PDF p. 10; art. 77, PDF pp. 67-68): the Osservatorio levy of 0.20% of paga base and contingenza (0.10% worker, 0.10% employer) and the health contribution of 10 euro employer and 2 euro worker are accrued. The engine accrues no contribution to EBITERME beyond the 0.20% of the Osservatorio: the signed text read sets no other amount (maintainer decision of 2026-12-05). The 10 and 2 euro are a month's share: the fund takes 144 euro a year in advance. The 15 euro of art. 77 III are owed 'all'atto dell'iscrizione': a cost of the employer in the month of hiring, a reading, for a worker no earlier employer enrolled in the fund."
       },
       {
         "kind": "simplification",
@@ -106,7 +106,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SIMPLIFICATION: Storia salariale ante 1 ottobre 2024 non modellata. Il precedente CCNL (scaduto 31 dicembre 2019) non è disponibile in formato leggibile.",
+        "text": "The file starts on 1 October 2024, the first date of the pay tables (PDF p. 69): the pay of the months before is not in it.",
         "monetary_impact": "no"
       },
       {
@@ -143,7 +143,7 @@
       },
       {
         "kind": "source",
-        "text": "TRAVEL AND TRANSFERS (arts. 40 and 41; PDF pp. 49-50): the hours of travel within the working hours are in the monthly pay and use the first 8 of the day; the pay of the others is wage (\"normale retribuzione\"), taxed whole, not an allowance exempt under art. 51 c. 5 TUIR. The clause is not for the travelling staff of the transports (dichiarazione a verbale), nor art. 41 for who asks for the transfer (IX): no event is stated for them. The indennità of art. 41 is taxed under art. 51 c. 7 TUIR."
+        "text": "TRAVEL AND TRANSFERS (arts. 40 and 41; PDF pp. 49-50): the hours of travel are paid at the normal pay up to 8 a day and at 50% beyond; those within the working hours are in the monthly pay and use the first 8 of the day; the pay of the others is wage (\"normale retribuzione\"), taxed whole, not an allowance exempt under art. 51 c. 5 TUIR. The clause is not for the travelling staff of the transports (dichiarazione a verbale), nor art. 41 for who asks for the transfer (IX): no event is stated for them. The indennità of art. 41 is taxed under art. 51 c. 7 TUIR."
       },
       {
         "kind": "source",
@@ -163,7 +163,7 @@
       },
       {
         "kind": "source",
-        "text": "AGREED ALLOWANCES (arts. 50, 52 and 59 II; PDF pp. 58-60): the lodging where there is none, the worker's own vehicle and the operaio's own tools are paid 'una indennità da concordarsi': the CCNL sets no amount and the caller states it as an IndividualElement."
+        "text": "AGREED ALLOWANCES (arts. 50, 52 and 59 II; PDF pp. 58-60): the worker's own vehicle and the operaio's own tools are paid 'una indennità da concordarsi'. The lodging is of the impiegato only, where the place of work has neither adequate lodging nor public transport to an inhabited centre, is more than 5 km from it and the employer gives no transport: 'un adeguato indennizzo'. The CCNL sets no amount for any of them and the caller states it as an IndividualElement."
       },
       {
         "kind": "info",
@@ -4499,7 +4499,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "766b7877cbe526ccfa46cc7e618386085b99e68f0d5fc86f8575663f6665adf5",
+    "source_hash": "51666e6a23d4648a0091043392309733192d305fd7b6d713a156f27d1edd2ad4",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -5308,7 +5308,7 @@
           "section": "Art. 24, XII; orario settimanale: art. 18, punto 1 (p. 32)",
           "quote": "Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile (e cioè minimo tabellare, eventuale superminimo, eventuali scatti di anzianità ed eventuale terzo elemento) più la contingenza."
         },
-        "transformation": "The plain hour is the monthly pay, the EDR of art. 83 included, over 173.33: c. XII sets the base of the percentages only. They are measured on its closed list, minimo, scatti and contingenza (premium_base of each overtime band, base of each supplement band), which does not name the EDR. The 6.5% of art. 25 is on the whole retribuzione. The other reading takes the EDR for the 'eventuale terzo elemento' and puts it in the base: 0.24 EUR more for ten hours at 40%. Art. 83 II gives the EDR to every worker under a name of its own.",
+        "transformation": "The plain hour is the monthly pay, the EDR of art. 83 included, over 173.33: c. XII sets the base of the percentages only. They are measured on its closed list, minimo, superminimo, scatti, eventuale terzo elemento and contingenza; the superminimo enters by individual_elements (premium_base of each overtime band, base of each supplement band), which does not name the EDR. The 6.5% of art. 25 is on the whole retribuzione. The other reading takes the EDR for the 'eventuale terzo elemento' and puts it in the base: 0.24 EUR more for ten hours at 40%. Art. 83 II gives the EDR to every worker under a name of its own.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -7910,7 +7910,6 @@
         "independence": "separate_model",
         "checked": [
           "apprenticeship",
-          "coverage.notes",
           "levels.*.fixed_allowances.EDR",
           "levels.1SA.category",
           "levels.1SB.category",
@@ -7928,9 +7927,7 @@
           "parameters.parental_leave_accrual",
           "parameters.season_end_bonus",
           "parameters.seniority_increments",
-          "parameters.seniority_increments.frozen_cohort",
           "work_rules.fine_caps",
-          "work_rules.insured_absence.gender_violence",
           "work_rules.insured_absence.injury",
           "work_rules.insured_absence.maternity",
           "work_rules.leave_rules",
@@ -7942,7 +7939,6 @@
           "work_rules.study_permits",
           "work_rules.supplement_tfr",
           "work_rules.time_supplements.annual_limits",
-          "work_rules.time_supplements.hourly_base_provenance",
           "work_rules.time_supplements.individual_elements",
           "work_rules.time_supplements.overtime_bands",
           "work_rules.time_supplements.overtime_bands[OT_FESTIVO_OLTRE_8_IMPIEGATI]",
@@ -7955,7 +7951,6 @@
         "outcome": "corrected",
         "rechecks": [
           "2026-11-07-ai-aziende-termali-federterme-corrections",
-          "2026-11-10-ai-terme-funds",
           "2026-11-13-ai-aziende-termali-federterme-edr",
           "2026-12-11-ai-terme-injury",
           "2026-12-11-federterme-sickness",
@@ -7967,13 +7962,9 @@
           "2026-12-22-ai-aziende-termali-federterme-daily-hours-worked",
           "2026-12-22-ai-termali-night-overtime-turnisti",
           "2026-12-23-ai-aziende-termali-federterme-mixed-levels",
-          "2026-12-23-ai-aziende-termali-federterme-legacy-and-patron-saint",
-          "2026-12-23-ai-aziende-termali-federterme-premium-bases",
           "2026-12-23-ai-aziende-termali-federterme-leave-part-time",
           "2026-12-23-ai-aziende-termali-federterme-tfr-list",
           "2026-12-23-ai-aziende-termali-federterme-pay-items",
-          "2026-12-23-ai-aziende-termali-federterme-monthly-pay-and-leaves",
-          "2026-12-23-ai-aziende-termali-federterme-fixed-term-ratei",
           "2026-12-23-ai-terme-generated-payslip"
         ],
         "sources": [
@@ -7992,7 +7983,8 @@
           "Declared after it with the other reading and its amount: the EDR in the 14th pay and in the TFR, the half gap between levels 5 and 6, the notice.",
           "The payslip of another program was not given to the reader. The two values that review names were read on the page: the fixed allowances and the number of monthly pays.",
           "The file had no renewal when the reader saw it. It copied the first column of art. 82, the minimo before the renewal: the nine amounts are the ones added after it. This entry does not cover the rate of 5% nor the day of the signature: 2026-12-23-ai-aziende-termali-federterme-renewal-2024 came after it.",
-          "It pointed out the 15 euro of the first enrolment in Fontur, a cost of the employer. The file did not hold them: 2026-12-23-ai-termali-fontur-enrolment-fee added them after this entry, which does not cover them."
+          "It pointed out the 15 euro of the first enrolment in Fontur, a cost of the employer. The file did not hold them: 2026-12-23-ai-termali-fontur-enrolment-fee added them after this entry, which does not cover them.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 42 to 38, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes, parameters.seniority_increments.frozen_cohort, work_rules.insured_absence.gender_violence, work_rules.time_supplements.hourly_base_provenance). With them go 5 of the 21 ids of rechecks, whose list the entry no longer covers: 2026-11-10-ai-terme-funds, 2026-12-23-ai-aziende-termali-federterme-legacy-and-patron-saint, 2026-12-23-ai-aziende-termali-federterme-premium-bases, 2026-12-23-ai-aziende-termali-federterme-monthly-pay-and-leaves, 2026-12-23-ai-aziende-termali-federterme-fixed-term-ratei."
         ]
       },
       {
@@ -8011,15 +8003,9 @@
           "work_rules.supplement_tfr",
           "parameters.health_funds",
           "parameters.hourly_pay",
-          "coverage.notes",
-          "parameters.accrual_rule_fixed_term",
-          "work_rules.time_supplements.hourly_base_provenance"
+          "parameters.accrual_rule_fixed_term"
         ],
         "outcome": "flagged",
-        "rechecks": [
-          "2026-12-23-ai-aziende-termali-federterme-recheck-corrections",
-          "2026-12-23-ai-aziende-termali-federterme-fixed-term-ratei"
-        ],
         "sources": [
           {
             "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
@@ -8034,7 +8020,8 @@
           "MATCH: the overtime and supplement bands, their hourly base, the levels of the apprentices, the health fund and the ratei of a fixed term. No value changes.",
           "Not taken: the reader puts the EDR in the base of the premiums, 0.24 more for ten hours at 40%. Art. 24 XII (PDF p. 41) lists the elements of that base and does not name it.",
           "Declared after it with the other reading and its amount: night overtime on a holiday that is not the rest day, the ratei of a fixed term by whole months, the days counted over 26, the 16.00 of a month wholly without pay for a firm that never joined the fund.",
-          "In the sickness rules, the notice, the elements of the TFR and the hourly pay the corrections changed notes alone. The reader did not read those articles again; their values were read in the first recheck."
+          "In the sickness rules, the notice, the elements of the TFR and the hourly pay the corrections changed notes alone. The reader did not read those articles again; their values were read in the first recheck.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 11 to 9, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes, work_rules.time_supplements.hourly_base_provenance). With them go 2 of the 2 ids of rechecks, whose list the entry no longer covers: 2026-12-23-ai-aziende-termali-federterme-recheck-corrections, 2026-12-23-ai-aziende-termali-federterme-fixed-term-ratei."
         ]
       },
       {
@@ -8047,13 +8034,9 @@
         "checked": [
           "work_rules.sickness_rules",
           "work_rules.sickness_rules_by_category",
-          "work_rules.insured_absence",
-          "coverage.notes"
+          "work_rules.insured_absence"
         ],
         "outcome": "confirmed",
-        "rechecks": [
-          "2026-12-23-ai-aziende-termali-federterme-six-months-and-injury-holiday"
-        ],
         "sources": [
           {
             "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
@@ -8064,7 +8047,8 @@
           "MATCH: the top-up is written in months; from 9 January 2026 it ends on 8 July, from 31 March on 30 September.",
           "MATCH: art. 30 III names sickness, injury, pregnancy and puerperium, and the operaio alone.",
           "The reader holds the gross for the stronger reading of 'retribuzione normale', since arts. 44 and 46 say net, and adds that the text does not settle it. The net reading is declared with its amounts.",
-          "Not certain in the text, declared: how a relapse adds up to months, and the pay of the days past the 180 of INPS."
+          "Not certain in the text, declared: how a relapse adds up to months, and the pay of the days past the 180 of INPS.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 4 to 3, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes). With them go 1 of the 1 ids of rechecks, whose list the entry no longer covers: 2026-12-23-ai-aziende-termali-federterme-six-months-and-injury-holiday."
         ]
       },
       {
@@ -8467,6 +8451,147 @@
           "Confirmed, art. 77 VIII (p. 68): the 16.00 are pay, in the hour of overtime, in the 13th and the 14th once, in the ferie, the notice and the sickness.",
           "OPEN, art. 24 XII (p. 41): the reader finds better grounded that the 40% leaves them out, as the list does not name them, 131.23 for ten hours; the file takes the reading more favourable to the worker, 131.60, and says so.",
           "OPEN, art. 43 II (p. 51): the list of the TFR does not name them; the reader would count those of the 13th and the 14th alone. The file counts the fourteen, as before, and says so."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-aziende-termali-federterme-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: terme-recheck and its rounds 2 to 5 (16 packets, 111 questions; questions first); terme part of a month, whole schedule, fourteenth, Fontur fee, renewal allowances (6 packets, 21 questions; blind); terme single clauses (4 packets; blind). Blind: the pages and the questions, without our values. Questions first: the answers were written before the values of the file were opened. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "coverage.notes",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.2.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.22.text",
+          "coverage.notes.23.text",
+          "coverage.notes.24.text",
+          "coverage.notes.25.text",
+          "coverage.notes.26.text",
+          "coverage.notes.27.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "levels.*.fixed_allowances.EDR",
+          "levels.1SA.category",
+          "levels.1SB.category",
+          "levels.3.category",
+          "levels.4.category",
+          "levels.5.category",
+          "levels.base_salary",
+          "levels.fixed_allowances",
+          "levels[*].fixed_allowances",
+          "levels[*].fixed_allowances[MANEGGIO_DENARO]",
+          "parameters.accrual_rule_fixed_term",
+          "parameters.additional_months",
+          "parameters.fourteenth_accrual",
+          "parameters.health_funds",
+          "parameters.health_funds[fontur_terme]",
+          "parameters.hourly_pay",
+          "parameters.parental_leave_accrual",
+          "parameters.renewals",
+          "parameters.renewals[*].allowances",
+          "parameters.season_end_bonus",
+          "parameters.seniority_increments",
+          "parameters.seniority_increments.frozen_cohort",
+          "work_rules.absence_rules",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.maternity",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules.termination",
+          "work_rules.notice",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.carenza_by_event",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.study_permits",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements.annual_limits",
+          "work_rules.time_supplements.hourly_base_provenance",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bands[OT_FESTIVO_OLTRE_8_IMPIEGATI]",
+          "work_rules.time_supplements.overtime_bands[OT_FESTIVO_OLTRE_8_OPERAI]",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.week_divisors",
+          "work_rules.travel_allowance",
+          "work_rules.travel_allowance.relocation_months",
+          "work_rules.union_dues"
+        ],
+        "rechecks": [
+          "2026-11-07-ai-aziende-termali-federterme-corrections",
+          "2026-11-10-ai-terme-funds",
+          "2026-11-13-ai-aziende-termali-federterme-edr",
+          "2026-12-11-ai-terme-injury",
+          "2026-12-11-federterme-sickness",
+          "2026-12-11-ai-federterme-notice",
+          "2026-12-19-ai-termali-overtime-shift",
+          "2026-12-19-ai-termali-parental-fourteenth",
+          "2026-12-19-ai-termali-fontur-fixed-term",
+          "2026-12-22-ai-aziende-termali-federterme-daily-overtime",
+          "2026-12-22-ai-aziende-termali-federterme-daily-hours-worked",
+          "2026-12-22-ai-termali-night-overtime-turnisti",
+          "2026-12-23-ai-aziende-termali-federterme-mixed-levels",
+          "2026-12-23-ai-aziende-termali-federterme-legacy-and-patron-saint",
+          "2026-12-23-ai-aziende-termali-federterme-premium-bases",
+          "2026-12-23-ai-aziende-termali-federterme-leave-part-time",
+          "2026-12-23-ai-aziende-termali-federterme-tfr-list",
+          "2026-12-23-ai-aziende-termali-federterme-pay-items",
+          "2026-12-23-ai-aziende-termali-federterme-monthly-pay-and-leaves",
+          "2026-12-23-ai-aziende-termali-federterme-fixed-term-ratei",
+          "2026-12-23-ai-aziende-termali-federterme-recheck-corrections",
+          "2026-12-23-ai-aziende-termali-federterme-six-months-and-injury-holiday",
+          "2026-12-23-ai-aziende-termali-federterme-renewal-2024",
+          "2026-12-23-ai-termali-fontur-enrolment-fee",
+          "2026-12-23-ai-terme-generated-payslip",
+          "2026-12-23-ai-aziende-termali-federterme-cash-role",
+          "2026-12-24-ai-aziende-termali-federterme-rests-tfr",
+          "2026-12-24-ai-aziende-termali-federterme-renewal-allowances",
+          "2026-12-24-ai-aziende-termali-federterme-transfer-base",
+          "2026-12-24-ai-aziende-termali-federterme-part-time-day",
+          "2026-12-24-ai-aziende-termali-federterme-fourteenth-accrual",
+          "2026-12-25-ai-aziende-termali-federterme-element-in-pay"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
+            "sha256": "5032131e3e3742dabdea2ad11a074fb602c965cb9e0b34c77d73d04e9623c0a5"
+          },
+          {
+            "url": "https://www.fontur.it/Fontur.PORTAL.WEB/Upload/docs/REGOLAMENTO_FONTUR_CCNL_TERME_2025.pdf",
+            "sha256": "e9d91808f8484356bc9126ac044eb9f55b7edade0f188c7b29a1a209e29ccb95"
+          }
+        ],
+        "findings": [
+          "work_rules.insured_absence.gender_violence, not settled: the three more months at the whole indemnity were read; who pays them is not on the pages (the file: the employer, 90 days).",
+          "Readings that the second model contradicts and the file keeps, declared; open: note 23: art. 16 II says the maximum of the higher level; the file takes level 4 and not 4 super (declared): 33.00 a month less.",
+          "The second model contradicts these notes; read again on the page, the file is right: note 0: eight hours on five days is the default of the program, not a rule claimed for the text; note 15: the caller states the increments earned; a residual fraction of 1979 is in that fact; note 18: the text says 'non in prova'; the note declares it and follows D.Lgs. 66/2003 art. 10.",
+          "Words corrected on 26 December 2026, no value changed: note 25: lodging, p. 58: only impiegati, no public transport, over 5 km, 'adeguato indennizzo'; not 'da concordarsi'. The amount stays the caller's; work_rules.time_supplements.hourly_base_provenance: note incomplete: the clause names the superminimo and a third element too.",
+          "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it.",
+          "Note 26: the 26.72 and 6.43 of its example are sums of ours, on no page.",
+          "work_rules.time_supplements.hourly_base_provenance: the second model finds that art. 24 c. XII defines the base of the percentages and not every item of the plain hour, as the file says; that the EDR is a 'terzo elemento' it finds not established."
         ]
       }
     ],

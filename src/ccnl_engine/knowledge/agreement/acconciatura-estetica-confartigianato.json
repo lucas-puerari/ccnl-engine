@@ -121,15 +121,11 @@
       },
       {
         "kind": "source",
-        "text": "INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json)."
+        "text": "INPS RATES: the employer and worker rates of the artigianato come from the INPS tables of 2007 (circ. 136/2007, allegato 2) and 2014 (circ. 194/2014, allegato 1, Tabella 4.1), with the Fondo di garanzia TFR at the 0.20% of circ. 70/2023. No INPS table of the sector later than 2014 was found: that the same rates hold in 2026 is a maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). The contributions of every run rest on them."
       },
       {
         "kind": "info",
         "text": "APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of the sector is the FSBA, paid outside INPS (F24, code EBNA), not part of the INPS employer rate."
-      },
-      {
-        "kind": "info",
-        "text": "REVIEWED READINGS: the clauses on which the independent reader leans the other way, or that it finds open, are listed with the amounts in the findings of the review 2026-12-25-gpt-acconciatura-whole-recheck."
       }
     ]
   },
@@ -1798,7 +1794,7 @@
     "effective_until": null,
     "source": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
     "verification_status": "unverified",
-    "source_hash": "3bd4d0520cd708b1e5df3ea68b8ef52ff43d05653e1bd7564fd4b46b2cd2412b",
+    "source_hash": "68f31f8eca689ce84418080aab004b9282e3c95a8c6911b211c35f34e37c2d77",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4213,18 +4209,15 @@
         "independence": "separate_model",
         "rechecks": [
           "2026-11-08-ai-acconciatura-estetica-confartigianato-fsba",
-          "2026-11-14-ai-artigianato-apprentice-inps",
           "2026-12-11-ai-acconciatura-notice",
           "2026-12-23-ai-overtime-rates",
           "2026-12-23-ai-acconciatura-estetica-confartigianato-renewal-increase",
           "2026-12-23-ai-acconciatura-estetica-categories",
           "2026-12-25-ai-acconciatura-other-clauses",
-          "2026-12-25-ai-acconciatura-whole-text",
           "2026-12-25-ai-acconciatura-elastic-hours"
         ],
         "checked": [
           "apprenticeship",
-          "coverage.notes",
           "levels",
           "parameters.accrual_rule",
           "parameters.additional_months",
@@ -4295,7 +4288,103 @@
           "THE READER LEANS THE OTHER WAY, against the worker; the file keeps the reading for the worker. (1) Three days of cures of a disability: 0.00, the waiting days of the sickness (medium); the file 207.43. (2) Four hours of overtime at night alone, or on a holiday alone: 46.67 at 35% in one packet (low), 51.86 at 50% in another (medium); the file 51.86. (3) Eight ordinary hours on a holiday: 24.20, the premium alone (medium); the file 93.34, the hours again, which L. 260/1949 art. 5 owes to who has a fixed pay. (4) The ferie of who is hired on 14 January: the months run from the day of hire (medium) or are calendar months served whole (low); the file counts January, 1.67 days. (5) The hours of a bank whose agreement is silent on the premium: eight hours and 17.29 (medium); the file ten hours.",
           "THE READER LEANS THE OTHER WAY, with no side: the comporto of a vertical part time by the calendar year (high); the file counts the 365 days that end on the day, its reading of 'anno solare' in every CCNL. A day of a part time of three days a week: eight hours at the hour of the full time, 69.14 (medium); the engine divides the reduced pay, less taken off.",
           "OPEN for the reader and declared in the file: the months of the violence leave run on from the first day, with no accrual (low); the special illnesses and the tuberculosis out of the common comporto (medium); the seniority in an unpaid personal leave; the day the sum of the hours of one date stops at; the indemnity of a notice not worked, 1,495.25 or 1,380.23 on 260 days a year, 1,472.59 in the file for the notice of 31 March 2026, on the working days of the period. Not asked to the reader: the INPS minimum on the months of the violence leave, 142.64 withheld of 441.60.",
-          "The payslip of March 2026 at level 3 was computed by another payroll program from its own table: base salary, gross and TFR are the same to the cent, the other differences are in the validation packet."
+          "The payslip of March 2026 at level 3 was computed by another payroll program from its own table: base salary, gross and TFR are the same to the cent, the other differences are in the validation packet.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 23 to 22, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes). With them go 2 of the 9 ids of rechecks, whose list the entry no longer covers: 2026-11-14-ai-artigianato-apprentice-inps, 2026-12-25-ai-acconciatura-whole-text."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-acconciatura-estetica-confartigianato-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: accbl (4 packets, 21 questions; blind); accbl2 (7 packets, 70 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries. Added at 11:46: a blind reading of the points that were left out (packet leftovers-9, one question each).",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "apprenticeship[].training_months",
+          "coverage.notes",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.10.text",
+          "coverage.notes.2.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "levels",
+          "levels[].fixed_allowances",
+          "parameters.accrual_rule",
+          "parameters.additional_months",
+          "parameters.apprentice_net_cap",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "parameters.seniority_increments",
+          "parameters.solidarity_fund",
+          "work_rules.absence_rules",
+          "work_rules.capability_basis",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.maternity",
+          "work_rules.leave_rules",
+          "work_rules.notice",
+          "work_rules.parental_hourly",
+          "work_rules.sickness_rules",
+          "work_rules.study_permits",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "rechecks": [
+          "2026-11-08-ai-acconciatura-estetica-confartigianato-fsba",
+          "2026-11-14-ai-artigianato-apprentice-inps",
+          "2026-12-11-ai-acconciatura-notice",
+          "2026-12-23-ai-overtime-rates",
+          "2026-12-23-ai-acconciatura-estetica-categories",
+          "2026-12-25-ai-acconciatura-pay-clauses",
+          "2026-12-25-ai-acconciatura-other-clauses",
+          "2026-12-25-ai-acconciatura-whole-text",
+          "2026-12-25-ai-acconciatura-elastic-hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.cna.it/wp-content/uploads/2021/01/Accordo-di-rinnovo-CCNL-Acconciatura-ed-Estetica-8-settembre-2014.pdf",
+            "sha256": "29f97c65d51d1be92f6a2b0e1b20e6df99fec3ede288478b56b0079964e41982"
+          },
+          {
+            "url": "https://uiltucsemiliaromagna.it/wp-content/uploads/2019/11/CCNL-Acconciatura-ed-estetica-2010.pdf",
+            "sha256": "5c9ac40043f9f193e0d552f3dba6b89d79231f858abb6fe0569b1c1f5c49aa4a"
+          },
+          {
+            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          },
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-ACC.TAB_.23.5.24.pdf",
+            "sha256": "622a0618909c759371d74b11471a1573be59db188d2e20e7bcbe2f6164f73c88"
+          },
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2022/10/CCNL-ACCONCIATURA-CON-TABELLE-10.10.2022.pdf",
+            "sha256": "142dcfe339b3b9e1b0d6f49bf467f5ba01dddb6c8299c945e4cc39b905490d70"
+          },
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
+            "sha256": "565e82e9b89b69b5c9797f1b397a00028f7c6f5b61240856085af36214365d96"
+          },
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2024/07/20240521_CCNL-Acconciatura-ed-Estetica-Confartigianato-e-verbale_integrativo.pdf",
+            "sha256": "87cb4b43c90a9fa85a029710bfd0fe7a6719eef837c5352698972f2d528331fd"
+          }
+        ],
+        "findings": [
+          "parameters.health_funds, EBNA: the reader gave 12.65 a month, the file has 11.65: read again on the image, 11.65 is printed. No money moves.",
+          "The second model contradicts these notes; read again on the page, the file is right: note 1: the reader had single pages, not the whole texts; whether each was read whole is no fact of the pages; note 5: the note says the old tables are not in the file; the reader took it as not on the pages.",
+          "Names of earlier entries that the file no longer has, listed here under the current one: parameters.renewals (was renewals).",
+          "INPS RATES, read blind: the tables of 2007 (circ. 136/2007, p. 14) and of 2014 (circ. 194/2014, Tabella 4.1) give the same figures: worker 9.19, employer 26.93 for an operaio and 24.71 for an impiegato; Fondo di garanzia 0.20 (circ. 70/2023). The second model finds no table of the sector after 2014: the continuity to 2026 is our decision, not on a page. The words of the note were corrected, no value changed."
         ]
       }
     ]

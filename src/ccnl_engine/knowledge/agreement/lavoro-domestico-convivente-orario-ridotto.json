@@ -62,15 +62,15 @@
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS: 13 (tredicesima mensilita, Art. 39 CCNL 28/10/2025). No quattordicesima for domestic workers."
+        "text": "ADDITIONAL MONTHS: 13 (tredicesima mensilita, Art. 39 CCNL 28/10/2025). The CCNL names no quattordicesima."
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP: none. Domestic workers are excluded from D.lgs. 81/2015 Art. 47 apprenticeship provisions."
+        "text": "APPRENTICESHIP: none. The CCNL of 28 October 2025 has no apprenticeship: no title, duration or pay for it."
       },
       {
         "kind": "simplification",
-        "text": "INPS BAND: the engine chooses the band of up to 24 weekly hours on the paga oraria effettiva of INPS (circ. 9/2026; INPS page Contributi e agevolazioni fiscali per chi assume un lavoratore domestico): the monthly pay with board and lodging over the hours of the employment (weekly hours x 52 / 12), raised by the tredicesima (x 13 / 12). The 2026 bands match the published quarterly worked examples of CCNL signatory DOMINA (review of 2026-10-16); the caller must still state the actual monthly pay and contributable hours.",
+        "text": "INPS BAND: the engine chooses the band of up to 24 weekly hours on the paga oraria effettiva of INPS (circ. 9/2026; INPS page Contributi e agevolazioni fiscali per chi assume un lavoratore domestico): the monthly pay with board and lodging over the hours of the employment (weekly hours x 52 / 12), raised by the tredicesima (x 13 / 12). The caller must still state the actual monthly pay and contributable hours.",
         "capability": "inps_employer",
         "monetary_impact": "unknown",
         "limitation": {
@@ -117,7 +117,7 @@
       },
       {
         "kind": "simplification",
-        "text": "The cash indennita sostitutiva of board and lodging is not paid for the days the convivente does not take them: ferie (Art. 17 c. 7), sospensioni extraferiali (Art. 18 c. 1), congedo matrimoniale (Art. 24 c. 2), malattia and infortunio outside hospital (Art. 27 c. 9, Art. 29 c. 7). The request states those days with BoardLodgingEvent, and the engine pays the value in kind over 30 for each of them.",
+        "text": "The cash indennità sostitutiva of board and lodging is owed for the days on which the convivente does not take them: ferie (Art. 17 c. 7), sospensioni extraferiali (Art. 18 c. 1), congedo matrimoniale (Art. 24 c. 2), malattia and infortunio outside hospital (Art. 27 c. 9, Art. 29 c. 7). The request states those days with BoardLodgingEvent, and the engine pays the value in kind over 30 for each of them.",
         "capability": "base_salary",
         "monetary_impact": "unknown",
         "limitation": {
@@ -154,7 +154,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 27 c. 6: the comporto is 50% longer for an oncological illness certified by the ASL. The sickness bands carry it (serious_comporto_days 15, 68 and 270 days, the periods of c. 4 raised by 50%) and apply it when the episode states SicknessEpisode.serious_illness. History: the review of 2026-10-30 found the ordinary comporto applied to such an episode; resolved since by those bands.",
+        "text": "Art. 27 c. 6: the comporto is 50% longer for an oncological illness certified by the ASL. The sickness bands carry it (serious_comporto_days 15, 68 and 270 days, the periods of c. 4 raised by 50%) and apply it when the episode states SicknessEpisode.serious_illness.",
         "capability": "sickness",
         "monetary_impact": "unknown",
         "limitation": {
@@ -200,7 +200,7 @@
       },
       {
         "kind": "simplification",
-        "text": "ANNUAL MINIMI: the minimi of the CCNL are updated every year from 1 January by the Commissione nazionale (Art. 38, ISTAT variation of the consumer prices); the bundle holds the table of 2026. From 1 January 2027 the amounts are those of 2026 until the 2027 table is published and added, so a 2027 run is not payable.",
+        "text": "ANNUAL MINIMI: the minimi of the CCNL are updated every year from 1 January by the Commissione nazionale (Art. 38, ISTAT variation of the consumer prices); the bundle holds the table of 2026. Art. 55 c. 1 (PDF p. 47) also prints the increases of the renewal: for level B super of Tabella A 30.00 from 1 January 2027, 15.00 from 1 January 2028 and 15.00 from 1 September 2028, in proportion for the other levels and tables. They are not in the bundle, since the amounts of 2027 depend on the ISTAT variation too. The text asks the new amounts from 1 January 2027: until the table of 2027 is published and added, a run of 2027 shows those of 2026 and is not payable.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -1198,7 +1198,7 @@
     "effective_until": null,
     "source": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
     "verification_status": "unverified",
-    "source_hash": "849070745c45a50e14cc288ced847ea92795e914390f7dc8a7bc4f3cf9ab4835",
+    "source_hash": "d47fd3e7967e74255783e7359497d4c43d023000cafb2dbcbd1c11387b2cf4b2",
     "published_at": "2026-10-08",
     "source_type": "commercial_secondary"
   },
@@ -2605,13 +2605,13 @@
         ],
         "findings": [
           "- R1 — MATCH (termination 1/26 is an inference from the day-of-leave rate). - R2 — MATCH (physical PDF art. 34 pp. 42–43; Table F/H/I/L p. 59). - R3 — MATCH for allowances/declared limitations; student routing to ordinary regime UNVERIFIABLE as a contractual rule. - R4 — MATCH, assuming caller accurately classifies hours; unsupported night-holiday input remains an engine limitation. - R5 — MATCH on amounts, scope and disclosed caller-gated conditions/offsets. - R6 — MATCH for 2026 INPS table and four live DOMINA examples; HTML SHA differs and ≤24-hour live-in board/lodging example remains UNVERIFIABLE. - R7 — UNVERIFIABLE against requested Cas.Sa.Colf PDF (HTTP 526); Assindatcolf clauses provisionally support rates and scope, subject to transfer/shift caveats.",
-          "Corrected: the same note on the offsets of art. 34; the DOMINA page hash refreshed. Where the Cas.Sa.Colf PDF was unreachable (HTTP 526), the Assindatcolf edition of the same CCNL confirmed the rates and allowances."
+          "Corrected: the same note on the offsets of art. 34; the DOMINA page hash refreshed. Where the Cas.Sa.Colf PDF was unreachable (HTTP 526), the Assindatcolf edition of the same CCNL confirmed the rates and allowances.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 8 to 7, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes). With them go 4 of the 7 ids of rechecks, whose list the entry no longer covers: 2026-11-08-ai-babysitter-limitation-review, 2026-11-09-ai-domestic-arrangement, 2026-11-09-ai-domestic-role-audit, 2026-11-09-ai-domestic-band-audit."
         ],
         "independence": "separate_model",
         "checked": [
           "work_rules.leave_rules",
           "levels[].fixed_allowances",
-          "coverage.notes",
           "work_rules.time_supplements.overtime_bands",
           "work_rules.time_supplements",
           "work_rules.sunday_holidays",
@@ -2621,10 +2621,6 @@
         "rechecks": [
           "2026-11-01-ai-leave-accrual",
           "2026-11-08-ai-lavoro-domestico-convivente-orario-ridotto-art34-allowances",
-          "2026-11-08-ai-babysitter-limitation-review",
-          "2026-11-09-ai-domestic-arrangement",
-          "2026-11-09-ai-domestic-role-audit",
-          "2026-11-09-ai-domestic-band-audit",
           "2026-11-15-ai-lavoro-domestico-supplements"
         ]
       },
@@ -2953,7 +2949,6 @@
         "scope": "Recheck by a separate model in eleven parts, each with its pages of the CCNL and the laws, and no value of this file: hours; night and special work; holidays and leave; absences; end of the job; pay and allowances; contributions; pension fund and 2027; sickness and notice; other readings; the sum on joining the fund. Each difference was then read on the page image by the process that keeps this file.",
         "independence": "separate_model",
         "checked": [
-          "coverage.notes",
           "levels[B].base_salary",
           "parameters.employer_funds",
           "work_rules.absence_rules",
@@ -2969,16 +2964,7 @@
         ],
         "outcome": "corrected",
         "rechecks": [
-          "2026-12-16-ai-domestic-notice",
-          "2026-12-22-ai-domestic-rest-injury-leave",
-          "2026-12-22-ai-domestic-direct-benefits",
-          "2026-12-23-ai-domestic-night-tables",
-          "2026-12-23-ai-domestic-recheck",
-          "2026-12-23-ai-domestic-tfr-tax",
-          "2026-12-23-ai-domestic-tfr-advance",
-          "2026-12-23-ai-domestic-supplement-tfr",
-          "2026-12-23-ai-domestic-open-rows",
-          "2026-12-23-ai-domestic-recheck-fixes"
+          "2026-12-23-ai-domestic-supplement-tfr"
         ],
         "sources": [
           {
@@ -3014,7 +3000,8 @@
           "The first eight parts found the tredicesima of a sickness past the job protection, and the source of the fund fee, in force only from November 2026: corrected in 2026-12-23-ai-domestic-recheck-fixes. The last three read those points again and give the same amounts.",
           "Same amounts: pay tables (Tabella B, level B: 702,35 on the printed CCNL, settled at 702,25 by the table signed on 11 February 2026), overtime and night bands, leave, sickness, injury, notice, TFR and its advance, INPS and Cassacolf contributions, 1% and 0.55% to the fund, 2.58 each on joining.",
           "The reader prefers, on a text that leaves it open: no 10% on the fee of the employer; days of 1/26 for the transfer; the baby-sitter allowance once for each child; two payments for a holiday on a Sunday of an hourly worker, which its first reading paid once. The notes declare them with their amounts. Fifteen days of transfer at 1/26 are more than the pay of the period, of which art. 32 c. 2 takes the 20%; for the Sunday of the hourly worker the signatory Assindatcolf (21 September 2026) states the sixth of the week alone.",
-          "A protected resignation: the reader chooses the indemnity, 15 days and not doubled, and names the reading by which nothing is owed."
+          "A protected resignation: the reader chooses the indemnity, 15 days and not doubled, and names the reading by which nothing is owed.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 13 to 12, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes). With them go 9 of the 10 ids of rechecks, whose list the entry no longer covers: 2026-12-16-ai-domestic-notice, 2026-12-22-ai-domestic-rest-injury-leave, 2026-12-22-ai-domestic-direct-benefits, 2026-12-23-ai-domestic-night-tables, 2026-12-23-ai-domestic-recheck, 2026-12-23-ai-domestic-tfr-tax, 2026-12-23-ai-domestic-tfr-advance, 2026-12-23-ai-domestic-open-rows, 2026-12-23-ai-domestic-recheck-fixes."
         ]
       },
       {
@@ -3047,12 +3034,9 @@
         "scope": "The tredicesima in a compulsory maternity leave and in an injury, read by a separate model on the pages of the CCNL and the laws, with no value of this file. The one difference was then read on the page image by the process that keeps this file.",
         "independence": "separate_model",
         "checked": [
-          "coverage.notes"
+          "coverage.notes.24.text"
         ],
         "outcome": "confirmed",
-        "rechecks": [
-          "2026-12-23-ai-domestic-maternity-thirteenth"
-        ],
         "sources": [
           {
             "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
@@ -3064,7 +3048,8 @@
           "The reader has the household pay what the public body has not paid as tredicesima, and takes nothing off without proof of such an amount: no text it was given separates it, and D.P.R. 1403/1971 art. 5 says only that the conventional pay holds a share. The file pays the whole, as the maintainer chose, and declares the other reading.",
           "The estimate of the INPS share is the same as here (one thirteenth, 26 days a month): 446.40 at 54 weekly hours, 330.67 at 40, 248.00 at 30. The reader calls it a hypothesis and not a rule.",
           "An injury: the same words, up to the end of the job protection; the part of INAIL is not quantified.",
-          "One difference, settled on the text: the reader took board and lodging for 26 days a month (173.16). Its pages did not include art. 36 c. 3 (PDF p. 44), which sets 30: 'I valori mensili si ottengono moltiplicando per 30 quelli giornalieri', 199.80. No amount changes."
+          "One difference, settled on the text: the reader took board and lodging for 26 days a month (173.16). Its pages did not include art. 36 c. 3 (PDF p. 44), which sets 30: 'I valori mensili si ottengono moltiplicando per 30 quelli giornalieri', 199.80. No amount changes.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 1 to 1, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes). The entry read one note, on the tredicesima in the maternity leave: the list names it. With them go 1 of the 1 ids of rechecks, whose list the entry no longer covers: 2026-12-23-ai-domestic-maternity-thirteenth."
         ]
       },
       {
@@ -3114,6 +3099,118 @@
           "MATCH: 30 weekly hours are 130 a month. For who agrees 20 of them the text does not settle the divisor: on 825.89 it finds 6.35 at the 130 and 9.53 at the 86.67, and says that the 130 takes less. Both are declared in the file.",
           "DIFFERS, declared: it lists as possible the hour as an eighth of the 26th, 8.27 on 1,720.00, and says that no page prints it.",
           "MATCH: no clause it read prices an unpaid absence of some hours, and none stops the hours of a date at the day or says which of the two amounts applies: both are declared in the file as our reading."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-lavoro-domestico-convivente-orario-ridotto-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: domestic-recheck (12 packets, 95 questions; blind); the 180 days of the INPS (1 packet, 6 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.2.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.22.text",
+          "coverage.notes.23.text",
+          "coverage.notes.24.text",
+          "coverage.notes.25.text",
+          "coverage.notes.26.text",
+          "coverage.notes.27.text",
+          "coverage.notes.28.text",
+          "coverage.notes.29.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "levels[B].base_salary",
+          "levels[].fixed_allowances",
+          "parameters.employer_funds",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.hours",
+          "work_rules.capability_basis",
+          "work_rules.insured_absence",
+          "work_rules.leave_rules",
+          "work_rules.notice",
+          "work_rules.sickness_rules",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.tfr_advance",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.travel_allowance"
+        ],
+        "rechecks": [
+          "2026-11-01-ai-leave-accrual",
+          "2026-11-08-ai-lavoro-domestico-convivente-orario-ridotto-art34-allowances",
+          "2026-11-08-ai-babysitter-limitation-review",
+          "2026-11-09-ai-domestic-arrangement",
+          "2026-11-09-ai-domestic-role-audit",
+          "2026-11-09-ai-domestic-band-audit",
+          "2026-11-15-ai-lavoro-domestico-supplements",
+          "2026-12-16-ai-domestic-notice",
+          "2026-12-22-ai-domestic-rest-injury-leave",
+          "2026-12-22-ai-domestic-direct-benefits",
+          "2026-12-23-ai-domestic-night-tables",
+          "2026-12-23-ai-domestic-recheck",
+          "2026-12-23-ai-domestic-tfr-tax",
+          "2026-12-23-ai-domestic-tfr-advance",
+          "2026-12-23-ai-domestic-supplement-tfr",
+          "2026-12-23-ai-domestic-open-rows",
+          "2026-12-23-ai-domestic-recheck-fixes",
+          "2026-12-23-ai-domestic-maternity-thirteenth",
+          "2026-12-24-ai-lavoro-domestico-convivente-orario-ridotto-absence-hour"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/02/Circolare_15154/Allegati/16551_Circolare-numero-9-del-03-02-2026.pdf",
+            "sha256": "69025160fd599ca2c5ebde1c6c5643923157102a0c83c045ebf9d00ed5ccbfb3"
+          },
+          {
+            "url": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
+            "sha256": "122ca6a72196a835976abac7fb988dc1502973941d52891a546512347fdc9dcf"
+          },
+          {
+            "url": "https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_02ParteI_InfoChiaveAderente_SchedaCosti.pdf",
+            "sha256": "7d1db1f68c0d6ca97988cd260a71c3dddd5ff473df76d2cc498286cc15ad99d9"
+          },
+          {
+            "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/tabella-lavoro-domestico-2026",
+            "sha256": "c986d5942940883dec0858242d501eba7192ea6a3fe0abf103757d436170ae91"
+          },
+          {
+            "url": "https://www.cassacolf.it/wp-content/uploads/2026/09/CCNL-sulla-disciplina-del-rapporto-di-lavoro-domestico-28ott25.pdf",
+            "sha256": "1c5868b1d9f78acb5e89c9a1c8757ff0dbda7af92dae02fd99036ec02ab11837"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20152%20del%2018-08-2015.pdf",
+            "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
+          }
+        ],
+        "findings": [
+          "levels and parameters.seniority_increments: the hourly rates and the 4% were read; the monthly amounts are derived from them.",
+          "Readings that the second model contradicts and the file keeps, declared; open: note 0: above the agreed hours the text pays the excess; the program rejects a contract over 30 hours. The statement mixes the two; note 12: 365 days 'decorrenti dall'evento'; the file ends them on the sick day; declared in the rule; note 24: reading decided by the maintainer; declared.",
+          "The second model contradicts these notes; read again on the page, the file is right: note 3: students of other levels are declared as not modelled, by a decision of the maintainer; note 8: the counterexamples are of non-live-in staff, outside this file.",
+          "Words corrected on 26 December 2026, no value changed: note 10: first sentence reversed: the value is owed for the days it is not taken (arts. 17, 18, 27, 29). The rest of the note and the pay are right; note 17: omits the +30.00 from 1 January 2027 (BS, in proportion for the others), printed on p. 47. A run of 2027 is not payable, so no amount goes out.",
+          "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it."
         ]
       }
     ],

@@ -98,7 +98,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "RENEWAL 2025: CCNL signed 2025-10-30. Normative provisions from 2025-11-01; economic provisions (salary tranches) from 2026-01-01. Contract expiry 2028-10-31. Signatories: Confedilizia + FILCAMS-CGIL, FISASCAT-CISL, UILTuCS."
+        "text": "RENEWAL 2025: CCNL signed 2025-10-30. Normative provisions from 2025-11-01; the salary tranches from 2026-01-01, the first instalment of the una tantum with the pay of November 2025. Expiry 2028-10-31 (art. 150). Signatories: Confedilizia + FILCAMS-CGIL, FISASCAT-CISL, UILTuCS."
       },
       {
         "kind": "info",
@@ -111,7 +111,7 @@
       {
         "kind": "source",
         "capability": "base_salary",
-        "text": "SERVICE LODGING SUBSTITUTES (coordinator correction of 2026-12-06): Tables A to A-quater (PDF pp. 3, 5, 7, 9) print the substitutes: heating EUR 33.96 a month of the local heating period (art. 119 c. 2), housing EUR 123.31 before the lodging is taken (art. 33 c. 2), EUR 11.50 a room for a non-resident substitute (art. 27 c. 5) and the energy as 40 kWh at the supplier's first band, with no EUR amount. Employment.service_lodging states heating_months, lodging_from and non_resident_rooms, and the amounts the tables do not print: energy_substitute (in the TFR, an indemnity, art. 2120 c.c.) and autonomous_heating_refund (art. 119 c. 3, analytic under C.P.N. 1/2019: pay, out of the TFR as a refund of expenses and out of the extra months; art. 134 is silent on it). An unheated lodging without heating_months, an autonomous heating without its refund and a non-resident substitute without the energy value carry a non-blocking notice. The extra allowances of arts. 115 and 118 depend on the building: see BUILDING TASKS. The PDF prints 2026-2028 amounts only; the open-ended 2028 period is not evidence of a new 2029 rate."
+        "text": "SERVICE LODGING SUBSTITUTES: Tables A to A-quater (PDF pp. 3, 5, 7, 9) print the substitutes: heating EUR 33.96 a month of the local heating period (art. 119 c. 2), housing EUR 123.31 before the lodging is taken (art. 33 c. 2), EUR 11.50 a room for a non-resident substitute, 'il tutto rapportato alla durata delle sue prestazioni' (art. 27 c. 5) and the energy as 40 kWh at the supplier's first band, with no EUR amount. Employment.service_lodging states heating_months, lodging_from and non_resident_rooms, and the amounts the tables do not print: energy_substitute (in the TFR as an indemnity, a reading of art. 2120 c.c.: art. 134 names only the values in kind) and autonomous_heating_refund (art. 119 c. 3, analytic under C.P.N. 1/2019: pay, out of the TFR as a refund of expenses and out of the extra months; art. 134 is silent on it). An unheated lodging without heating_months, an autonomous heating without its refund and a non-resident substitute without the energy value carry a non-blocking notice. The extra allowances of arts. 115 and 118 depend on the building: see BUILDING TASKS. The PDF prints 2026-2028 amounts only; the open-ended 2028 period is not evidence of a new 2029 rate."
       },
       {
         "kind": "source",
@@ -120,15 +120,15 @@
       },
       {
         "kind": "info",
-        "text": "SALARY TRANCHES: three annual steps — 2026-01-01, 2027-01-01, 2028-01-01 — as published on Confedilizia official table (3-column layout: 2026, 2027, 2028). D1 is a separate row (1439.90/1468.70/1498.07); D2-D3-D4 share a combined row (1438.58/1467.35/1496.70), confirmed by parsing raw HTML from confedilizia.it."
+        "text": "SALARY TRANCHES: three annual steps — 2026-01-01, 2027-01-01, 2028-01-01 — Tables A to D (three columns: 2026, 2027, 2028). D1 is a separate row (1439.90/1468.70/1498.07); D2-D3-D4 share a combined row (1438.58/1467.35/1496.70)."
       },
       {
         "kind": "info",
-        "text": "SENIORITY INCREMENTS (arts. 125 to 129, PDF pp. 75-78): one every 36 months, 12 at most, each at the amount of the day it matured: EUR 7.75 up to 31 December 2003 and 10.00 later for the profiles A, the two columns of arts. 126 and 127 for B and C, 10.00 for D. The service counts from the first day of art. 129 for the profile at the earliest, so a seniority stated from the hire is enough (SeniorityFact.since); what the payslip shows as matured is SeniorityFact.earned, and prevails. A porter A1 to A4 hired before 1980 had the eight increments that were the maximum up to 2003: the four later ones are at 10.00 (art. 125 c. 10), and those matured before 1974 at 1.03. Hired in 1975: 8 x 7.75 + 4 x 10.00 = 102.00. The increments of a B5 below 8 hours a week take the 15% of art. 122 c. 2 (art. 126 c. 4)."
+        "text": "SENIORITY INCREMENTS (arts. 125 to 129, PDF pp. 75-78): one every 36 months, 12 at most, each at the amount of the day it matured: EUR 7.75 up to 31 December 2003 and 10.00 later for the profiles A, the two columns of arts. 126 and 127 for B and C, 10.00 for D. The service counts from the first day of art. 129 for the profile at the earliest, so a seniority stated from the hire is enough (SeniorityFact.since), without the time of an apprenticeship for the profiles B, C and D, which does not count; what the payslip shows as matured is SeniorityFact.earned, and prevails. A porter A1 to A4 hired before 1980 had the eight increments that were the maximum up to 2003: the four later ones are at 10.00 (art. 125 c. 10), and those matured before 1974 at 1.03. For the ninth the time after the eighth counts at 40%, and not before 1 January 2004: all twelve are matured by 2016 for a worker with eight at the end of 2003. Hired in 1975: 8 x 7.75 + 4 x 10.00 = 102.00. The increments of a B5 below 8 hours a week take the 15% of art. 122 c. 2 (art. 126 c. 4)."
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS: 13 (tredicesima only — Art. 130 'Gratifica natalizia'). Art. 130 provides tredicesima in December equal to one monthly salary; no quattordicesima provision exists in this CCNL. Confirmed via ilccnl.it full CCNL text and targeted search."
+        "text": "ADDITIONAL MONTHS: 13 (tredicesima only — Art. 130 'Gratifica natalizia'). Art. 130 provides tredicesima in December equal to one monthly salary."
       },
       {
         "kind": "simplification",
@@ -187,12 +187,12 @@
       {
         "kind": "source",
         "capability": "base_salary",
-        "text": "BUILDING TASKS (arts. 20, 21, 23, 43, 46, 114, 115, 118; Tables A to A-quater and D): Employment.assigned_tasks states the units of each task entrusted in the month of the run, by code (parameters.task_allowances): lifts, stairs, cadastral rooms, square metres, units that produce waste, and so on. A stated mapping is complete: a task it does not name is not entrusted; without one no task is paid and the run says so. One exception: the on-call duty (EUR 12.52) is part of the full-time contract (art. 46 c. 1), so a full-time A2, A4, A7 or A9 is paid it, with a notice, unless on_call is stated as 0. Whoever stated these allowances as Employment.individual_elements removes them from there when stating the task, or they are paid twice; a run that pays both carries a notice. Limits: the sum collected is stated by run, and in a month employed in part it is reduced by the days like the other allowances; a calculation of the whole year pays the same tasks in every month, so the boilers are stated run by run; two heating boilers in different rooms, on which the text is silent, are one unit, and what is agreed for the second is an individual element; the ad personam conditions of 1991 (art. 23 c. 3) and of A5 before 2000 are Employment.individual_elements; the local agreements (arts. 23 c. 1, 118 c. 1) are the employer's second-level elements."
+        "text": "BUILDING TASKS (arts. 20, 21, 23, 43, 46, 114, 115, 118; Tables A to A-quater and D): Employment.assigned_tasks states the units of each task entrusted in the month of the run, by code (parameters.task_allowances): lifts, stairs, cadastral rooms, square metres, units that produce waste, and so on. A stated mapping is complete: a task it does not name is not entrusted; without one no task is paid and the run says so. One exception: the on-call duty (EUR 12.52) is part of the full-time contract (art. 46 c. 1), so a full-time A2, A4, A7 or A9 is paid it, with a notice, unless on_call is stated as 0. Whoever stated these allowances as Employment.individual_elements removes them from there when stating the task, or they are paid twice; a run that pays both carries a notice. A part time takes whole the allowances art. 121 (PDF p. 74) lists and the others in proportion. Limits: the sum collected is stated by run, and in a month employed in part it is reduced by the days like the other allowances; a calculation of the whole year pays the same tasks in every month, so the boilers are stated run by run; two heating boilers in different rooms, on which the text is silent, are one unit, and what is agreed for the second is an individual element; the ad personam conditions of August 1991 (art. 23 c. 3) and of A5 before 2000 are Employment.individual_elements; the local agreements (arts. 23 c. 1, 118 c. 1) are the employer's second-level elements."
       },
       {
         "kind": "info",
         "capability": "leave",
-        "text": "LEAVES (arts. 81 and 84, PDF pp. 57-58): 26 working days a year from Monday to Saturday, or 30 calendar days for a profile B who does not work on every day of the week, stated by Employment.full_time_week_days 5; permits of 60 hours (A), 20 (B) and 28 (C and D), less in proportion for a part time. The permits left at 31 December are paid with December at the hourly pay, unless the parties agree to carry them (EmployerProfile.permit_carryover true). The day of medical prevention of art. 84 c. 8 is an absence with pay: stated or not, it changes no amount for who is paid by the month."
+        "text": "LEAVES (arts. 81 and 84, PDF pp. 57-58): 26 working days a year from Monday to Saturday, or 30 calendar days for a profile B who does not work on every day of the week, stated by Employment.full_time_week_days 5; permits of 60 hours (A), 20 (B) and 28 (C and D), less in proportion for a part time. The permits left at 31 December are paid with December at the hourly pay, unless the parties agree to carry them (EmployerProfile.permit_carryover true). The day of medical prevention of art. 84 c. 8, from 2026, asked for and proved by the worker, is an absence with pay: stated or not, it changes no amount for who is paid by the month."
       },
       {
         "kind": "info",
@@ -222,7 +222,7 @@
       {
         "kind": "info",
         "capability": "base_salary",
-        "text": "RENEWAL TAX (L. 199/2025 art. 1 c. 7): the 5% is on the difference between the salario conglobato and the table of 24 January 2022, in force up to December 2025 (art. 147 c. 4, PDF p. 85). NOT UNDER IT, taxed as ordinary income: the allowance for the keys of the let flats (EUR 15.00 a flat), which the renewal created, and what it added to the one for the mail and the parcels (0.10 a unit), because the engine compares the minimums alone. For five flats and for 24 units the worker's net is lower by about EUR 13.50 and 0.43 a month: the caller sees them as ordinary pay."
+        "text": "RENEWAL TAX (L. 199/2025 art. 1 c. 7): the 5% is on the difference between the salario conglobato and the table of 24 January 2022, the last one before the renewal: its months end in December 2022, and art. 147 c. 4 (PDF p. 85) pays the time without a contract with a one-off alone. NOT UNDER IT, taxed as ordinary income: the allowance for the keys of the let flats (EUR 15.00 a flat), which the renewal created, and what it added to the one for the mail and the parcels (0.10 a unit), because the engine compares the minimums alone. For five flats and for 24 units the worker's net is lower by about EUR 13.50 and 0.43 a month: the caller sees them as ordinary pay."
       },
       {
         "kind": "info",
@@ -8178,7 +8178,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "df0c9113c525329e236ab777acc795bddac3a7fe40877577f44be7c082b35363",
+    "source_hash": "83e4e3590a5f24c20333067c0091e6725510f3fe523a416c57197969b954cdad",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12950,33 +12950,82 @@
           "Yard and garden above 300 and 100 square metres: it reads the excess alone (1.94 each); the file pays the whole area (7.76 and 3.88), the maintainer's reading in favour of the worker.",
           "Sickness longer than 14 days: art. 106 c. 1 a) contradicts itself on the first days; it prefers, with low confidence, the payment of the file from the first day past 8 days.",
           "Holiday on 19 March: it prefers 1/26 of the pay without the increments (52.28); the file counts them (53.05), as art. 117 puts them in the pay.",
-          "Doubled notice after the sale of the building: it reads the notice of the worker as doubled too, with low confidence; the file doubles that of the employer alone."
+          "Doubled notice after the sale of the building: it reads the notice of the worker as doubled too, with low confidence; the file doubles that of the employer alone.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 44 to 25, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes, levels.A1-A9.base_salary, levels.A2.fixed_allowances, levels.A7.fixed_allowances, levels.A9.fixed_allowances, levels.C1, levels.C2, levels.C4_PRIMO_IMPIEGO.base_salary, levels.hourly_base_provenance, levels[*].fixed_allowances ALLOGGIO_PROVA, levels[*].fixed_allowances ALLOGGIO_SOSTITUTO_VANO, levels[*].fixed_allowances RISCALDAMENTO_SOSTITUTIVA, levels[B5].fixed_allowances[B5_ORARIO_RIDOTTO], parameters.seniority_increments, parameters.seniority_increments.amount_by_level, parameters.task_allowances, parameters.una_tantum, work_rules.absence_rules, work_rules.capability_basis.travel_allowance). With them go 13 of the 19 ids of rechecks, whose list the entry no longer covers: 2026-11-05-ai-apprentice-seniority, 2026-11-09-ai-portieri-b5-short-schedule, 2026-11-10-ai-c4-entry, 2026-11-10-ai-a-profile-monthly, 2026-11-10-ai-a-profile-hourly-divisor, 2026-11-15-ai-portieri-fabbricati-confedilizia-comporto-window, 2026-12-06-ai-portieri-fabbricati-confedilizia-closure, 2026-12-23-ai-portieri-fabbricati-confedilizia-month-without-pay, 2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off, 2026-12-25-ai-portieri-fabbricati-confedilizia-funds-and-tasks, 2026-12-26-ai-portieri-fabbricati-confedilizia-leave-and-absences, 2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay, 2026-12-26-ai-portieri-fabbricati-confedilizia-renewal-and-fine."
         ],
         "independence": "separate_model",
         "rechecks": [
-          "2026-11-05-ai-apprentice-seniority",
           "2026-11-06-ai-portieri-art36",
-          "2026-11-09-ai-portieri-b5-short-schedule",
-          "2026-11-10-ai-c4-entry",
-          "2026-11-10-ai-a-profile-monthly",
-          "2026-11-10-ai-a-profile-hourly-divisor",
-          "2026-11-15-ai-portieri-fabbricati-confedilizia-comporto-window",
-          "2026-12-06-ai-portieri-fabbricati-confedilizia-closure",
           "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-weekly-thresholds",
           "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-rates",
           "2026-12-16-ai-portieri-notice",
           "2026-12-22-ai-portieri-fabbricati-confedilizia-daily-overtime",
-          "2026-12-22-ai-portieri-fabbricati-confedilizia-daily-hours-worked",
-          "2026-12-23-ai-portieri-fabbricati-confedilizia-month-without-pay",
-          "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
-          "2026-12-25-ai-portieri-fabbricati-confedilizia-funds-and-tasks",
-          "2026-12-26-ai-portieri-fabbricati-confedilizia-leave-and-absences",
-          "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
-          "2026-12-26-ai-portieri-fabbricati-confedilizia-renewal-and-fine"
+          "2026-12-22-ai-portieri-fabbricati-confedilizia-daily-hours-worked"
         ],
         "checked": [
           "apprenticeship",
+          "levels",
+          "levels.A4.fixed_allowances",
+          "levels.C4_PRIMO_IMPIEGO.transition_service_months",
+          "levels.hourly_base_method",
+          "levels.hourly_divisor",
+          "meta.insured_groups",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "parameters.hourly_pay",
+          "parameters.renewals",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules_by_level",
+          "work_rules.notice",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_level",
+          "work_rules.sunday_holidays",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.hourly_base_excluded",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bands.levels",
+          "work_rules.time_supplements.overtime_bands[OT_DIURNO_DALLA_10]",
+          "work_rules.time_supplements.supplement_bands"
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-portieri-fabbricati-confedilizia-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: porters (absence, end, pay, rates, time) (5 packets, 58 questions; blind); porters pay tables a and b (2 packets, 13 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries. Added at 11:46: a blind reading of the points that were left out (packet leftovers-9, one question each).",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
           "coverage.notes",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.2.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.22.text",
+          "coverage.notes.23.text",
+          "coverage.notes.24.text",
+          "coverage.notes.25.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
           "levels",
           "levels.A1-A9.base_salary",
           "levels.A2.fixed_allowances",
@@ -13019,6 +13068,50 @@
           "work_rules.time_supplements.overtime_bands.levels",
           "work_rules.time_supplements.overtime_bands[OT_DIURNO_DALLA_10]",
           "work_rules.time_supplements.supplement_bands"
+        ],
+        "rechecks": [
+          "2026-11-06-ai-portieri-art36",
+          "2026-11-09-ai-portieri-b5-short-schedule",
+          "2026-11-10-ai-c4-entry",
+          "2026-11-10-ai-a-profile-monthly",
+          "2026-11-10-ai-a-profile-hourly-divisor",
+          "2026-11-15-ai-portieri-fabbricati-confedilizia-comporto-window",
+          "2026-12-06-ai-portieri-fabbricati-confedilizia-closure",
+          "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-weekly-thresholds",
+          "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-rates",
+          "2026-12-16-ai-portieri-notice",
+          "2026-12-22-ai-portieri-fabbricati-confedilizia-daily-overtime",
+          "2026-12-22-ai-portieri-fabbricati-confedilizia-daily-hours-worked",
+          "2026-12-23-ai-portieri-fabbricati-confedilizia-month-without-pay",
+          "2026-12-25-ai-portieri-fabbricati-confedilizia-inps-sickness-one-off",
+          "2026-12-25-ai-portieri-fabbricati-confedilizia-funds-and-tasks",
+          "2026-12-26-ai-portieri-fabbricati-confedilizia-leave-and-absences",
+          "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
+          "2026-12-26-ai-portieri-fabbricati-confedilizia-renewal-and-fine"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/238224",
+            "sha256": "8e06dc0540dce0b2e2d06329ea732f7ae5e0eabc1df519ba1eac6e1d6d16d2b6"
+          }
+        ],
+        "findings": [
+          "levels[B5].fixed_allowances[B5_ORARIO_RIDOTTO], not settled: the 15% on the pay was read; whether it is due on the increments too is not said. The file counts them, in favour of the worker.",
+          "parameters.task_allowances, not settled: the prices were read. Four points stay open: the mail prices of the A levels given to B5, the waste price of a part-timer (paid whole in the file: 0.50 to 1.50 a unit), tasks h to o for A6 and A7, a part of a month.",
+          "work_rules.absence_rules, not settled: the text has no rule for the deduction of an unpaid absence; the reader finds 1/26 and the hourly divisors of art. 117.",
+          "work_rules.capability_basis.travel_allowance: the text is silent on the trasferta, and the file says none.",
+          "work_rules.time_supplements.overtime_bands, lodged porters: the reader finds no rate for their daytime overtime and prefers not to extend the 15% and the 20%; the file applies them, in favour of the worker. OPEN.",
+          "The entry of the same day says that every amount that both could compute is the same: that was so for the amounts asked in its five packets. The tables a and b then read all the others.",
+          "Readings that the second model contradicts and the file keeps, declared; open: note 12: no overtime for C1 and C2 is a decision of ours, not words of the text; declared; note 15: part time follows the average of six months in the text; declared limit; note 16: art. 6 c. 6 names the TFR among the items of the base; the file leaves it out (declared).",
+          "The second model contradicts these notes; read again on the page, the file is right: note 2: the exception of C1 and C2 is in the file; note 14: the consent of A and D is declared as not checked; note 19: the pay is owed for the day worked, as the caller states it.",
+          "Notes 3 and 17: the energy substitute in the TFR base and one unit for two boilers in different rooms are readings, not settled by the words.",
+          "Note 24, the 5% of L. 199/2025: the law speaks of the increases paid under a renewal and not of the minimums alone. The file taxes in the ordinary way the new allowance for the keys and the 0.10 added to that for the parcels, and declares it: about 13.50 a month of net for five flats. OPEN, against the worker.",
+          "Note 9, INPS, read blind on circ. 194/2014, Tabella 7.20, and circ. 9/1996: pension rate of the porters 32.30, 8.84 of it the worker's, 26.19 in all for the employer; the porters are named among who never owed the ex GESCAL contribution. No table after 2014 was found. Not on those pages: the comparison with PagheOpen and the 4.76 a month of the other reading, which is our arithmetic."
         ]
       }
     ],

@@ -82,7 +82,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`recapito-corrispondenza-fise`](../contracts/recapito-corrispondenza-fise.md) | 1 000 | exploratory | 0 | 12 | 44 | party or official | none | none |
 | [`servizi-postali-appalto-fise`](../contracts/servizi-postali-appalto-fise.md) | 1 000 | exploratory | 0 | 26 | 37 | party or official | none | none |
 | [`agenti-immobiliari-fiaip`](../contracts/agenti-immobiliari-fiaip.md) | none | exploratory | 0 | 2 | 45 | party or official | none | none |
-| [`autoscuole-unasca`](../contracts/autoscuole-unasca.md) | none | production | 0 | 9 | 69 | party or official | maintainer | 2027-01-31 |
+| [`autoscuole-unasca`](../contracts/autoscuole-unasca.md) | none | production | 0 | 9 | 70 | party or official | maintainer | 2027-01-31 |
 | [`aziende-termali-federterme`](../contracts/aziende-termali-federterme.md) | none | production | 0 | 0 | 106 | party or official | maintainer | 2027-01-31 |
 | [`multiservizi-cooperative-confapi`](../contracts/multiservizi-cooperative-confapi.md) | none | production | 0 | 24 | 173 | party or official | maintainer | 2027-04-30 |
 | [`turismo-confesercenti`](../contracts/turismo-confesercenti.md) | none | exploratory | 0 | 7 | 63 | aggregator | none | none |

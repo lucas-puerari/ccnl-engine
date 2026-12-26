@@ -79,7 +79,7 @@
             "section": "Parties; Art. 1 - Sfera di applicazione (as replaced)",
             "quote": "1) AZIENDE ALBERGHIERE [...] II) COMPLESSI TURISTICO - RICETTIVI DELL'ARIA APERTA [...] III) PORTI E APPRODI TURISTICI [...] IV) RIFUGI ALPINI"
           },
-          "transformation": "The scope of the 2010 text had seven points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
+          "transformation": "The scope of the 2010 text had eight points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
           "note": "The public establishments, the beaches and the day hotels that stand alone are in the CCNL of 8 February 2018 (FIPE, Angem, Legacoop). Those annexed to a hotel under its direct management stay here (art. 1 I b), at the hotel rules.",
           "extraction": {
             "method": "ai",
@@ -112,7 +112,7 @@
             "section": "Parties; Art. 1 - Sfera di applicazione (as replaced)",
             "quote": "1) AZIENDE ALBERGHIERE [...] II) COMPLESSI TURISTICO - RICETTIVI DELL'ARIA APERTA [...] III) PORTI E APPRODI TURISTICI [...] IV) RIFUGI ALPINI"
           },
-          "transformation": "The scope of the 2010 text had seven points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
+          "transformation": "The scope of the 2010 text had eight points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
           "note": "The collective catering is in the CCNL of 8 February 2018 (Angem, Legacoop).",
           "extraction": {
             "method": "ai",
@@ -145,7 +145,7 @@
             "section": "Parties; Art. 1 - Sfera di applicazione (as replaced)",
             "quote": "1) AZIENDE ALBERGHIERE [...] II) COMPLESSI TURISTICO - RICETTIVI DELL'ARIA APERTA [...] III) PORTI E APPRODI TURISTICI [...] IV) RIFUGI ALPINI"
           },
-          "transformation": "The scope of the 2010 text had seven points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
+          "transformation": "The scope of the 2010 text had eight points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
           "note": "The travel agencies are in the CCNL of 24 July 2019 (Fiavet), renewed on 26 July 2024.",
           "extraction": {
             "method": "ai",
@@ -5243,7 +5243,7 @@
       },
       {
         "kind": "info",
-        "text": "CNEL code H052 is shared with CCNL Agenzie di Viaggio Fiavet: the engine allows duplicates."
+        "text": "CNEL CODE: H052, the archive of the CNEL holds under it the agreements of the travel agencies (Fiavet) too."
       },
       {
         "kind": "source",
@@ -5251,7 +5251,7 @@
       },
       {
         "kind": "info",
-        "text": "SUB-SECTOR: the lower paga base of Art. 152 c. 2 (renewal of 5 July 2024, p. 43) for the alberghi a una e due stelle and the campeggi up to 1200 presenze-licenza is the sibling turismo-federalberghi-alberghi-minori. PERIMETER: the scope is Art. 1 of the text of 5 July 2024 (pp. 4-5), signed by Federalberghi and Faita (p. 2). Inside: hotels, hostels, residences, holiday villages, room rentals, the restaurants, bars and beaches annexed to a hotel under its direct management, the open-air businesses, the tourist ports and moorings and the alpine huts. Only two of them have rules of their own and state a sub-sector: 'aria_aperta' and 'stabilimenti_balneari' (annexed). The others state none. Outside, since their employers signed another CCNL: the public establishments, the beaches and the day hotels that stand alone (pubblici-esercizi-fipe-angem), the collective catering (pubblici-esercizi-fipe-angem-ristorazione-collettiva) and the travel agencies (agenzie-viaggio-fiavet): a run that states one of them is refused with the CCNL that governs it. A beach that stands alone and states 'stabilimenti_balneari' cannot be told from an annexed one: it belongs to the CCNL of the public establishments."
+        "text": "SUB-SECTOR: the lower paga base of Art. 152 c. 2 (renewal of 5 July 2024, p. 43) for the alberghi a una e due stelle and the campeggi up to 1200 presenze-licenza is the sibling turismo-federalberghi-alberghi-minori. The clause leaves out the hostels, the bed and breakfast, the affittacamere and the jobs of cuoco, cameriere and barista it names: they stay here. PERIMETER: the scope is Art. 1 of the text of 5 July 2024 (pp. 4-5), signed by Federalberghi and Faita. Inside: hotels, hostels, residences, holiday villages, room rentals, the restaurants, bars and beaches annexed to a hotel under its direct management, the open-air businesses, the tourist ports and moorings and the alpine huts. The file tells two of them apart by a sub-sector: 'aria_aperta' and 'stabilimenti_balneari' (annexed). The others state none. Outside, since their employers signed another CCNL: the public establishments, the beaches and the day hotels that stand alone (pubblici-esercizi-fipe-angem), the collective catering (pubblici-esercizi-fipe-angem-ristorazione-collettiva) and the travel agencies (agenzie-viaggio-fiavet): a run that states one of them is refused with the CCNL that governs it. A beach that stands alone and states 'stabilimenti_balneari' cannot be told from an annexed one: it belongs to the CCNL of the public establishments."
       },
       {
         "kind": "source",
@@ -5271,7 +5271,7 @@
       },
       {
         "kind": "info",
-        "text": "Verbale of 30 November 2016: the lower ramp of the hires from 14 November 2016 ran by calendar date (November 2016, August 2017, January 2018). The renewal of 5 July 2024 (CNEL 194291, p. 42) replaces the tables with one per level from July 2024, with no separate ramp: nothing of it applies to the tax years the engine computes."
+        "text": "Verbale of 30 November 2016: the lower ramp of the hires from 14 November 2016 ran by calendar date (November 2016, August 2017, January 2018). The renewal of 5 July 2024 (CNEL 194291, p. 42) replaces the tables from July 2024, that of the small hotels included (p. 43), with no ramp: nothing of it applies to the tax years the engine computes."
       },
       {
         "kind": "info",
@@ -5293,7 +5293,7 @@
       },
       {
         "kind": "info",
-        "text": "LEAVE AT TERMINATION: no clause of the texts read (2010, 2014 version, 2024 ipotesi) names the indemnity for the ferie and permits not taken; the daily pay of Art. 150 (monthly pay / 26, 'valido a tutti i fini contrattuali', p. 134) prices a residual day of ferie, and the hourly pay of Art. 151 (/ 172) a residual hour of ROL, the measure Art. 111 c.7 uses for the permits left at the deadline."
+        "text": "LEAVE AT TERMINATION: the clauses on the ferie, the permits and the pay (texts of 2010, 2014 and 2024) name no indemnity, at the end of the employment, for the ferie and permits not taken; the daily pay of Art. 150 (monthly pay / 26, 'valido a tutti i fini contrattuali', p. 134) prices a residual day of ferie, and the hourly pay of Art. 151 (/ 172) a residual hour of ROL, the measure Art. 111 c.7 uses for the permits left at the deadline."
       },
       {
         "kind": "info",
@@ -5317,7 +5317,7 @@
       },
       {
         "kind": "info",
-        "text": "EXTENDED FLEXIBILITY (Art. 114 c. 5, 2010 text, Federalberghi copy, PDF pp. 117-118): a worker on a programme of twelve and twenty-four weeks takes 116 hours of permits a year instead of the 104 of Art. 111 (108 in the stabilimenti balneari). State the role flessibilita_estesa in Employment.roles for the months of the year the programme covers: without it, or with the roles not stated, the ordinary pool accrues and no issue says so."
+        "text": "EXTENDED FLEXIBILITY (Art. 114 c. 5, 2010 text, Federalberghi copy, PDF pp. 117-118): a worker on a programme extended to twelve and twenty-four weeks by the procedure of the clause takes 116 hours of permits a year instead of the 104 of Art. 111 (108 in the stabilimenti balneari). State the role flessibilita_estesa in Employment.roles for the months of the year the programme covers: without it, or with the roles not stated, the ordinary pool accrues and no issue says so."
       },
       {
         "kind": "info",
@@ -5336,7 +5336,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "b8e4fc7f0b3cf86df6f988f196ccac64c28cd6e4ee6fb2fd3b0518281ea58e71",
+    "source_hash": "9fc1cb474a1d6d46171bc8aa5fc16fc5d806cf913f0307432bb3bd0499675c06",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8485,12 +8485,9 @@
         "independence": "separate_model",
         "checked": [
           "entry_pay",
-          "meta.other_subsectors",
           "parameters.employer_funds",
           "parameters.employer_options.seasonal_business",
           "parameters.health_funds",
-          "parameters.health_funds.fast.apprentices_permanent",
-          "parameters.health_funds.fast.fixed_term_opt_in",
           "parameters.hourly_pay",
           "parameters.seasonal_supplement",
           "work_rules.absence_fine_cap",
@@ -8591,13 +8588,11 @@
           "2026-12-18-ai-turismo-federalberghi-apprentice-end-notice",
           "2026-12-19-ai-turismo-federalberghi-fixed-term-end",
           "2026-12-19-ai-turismo-federalberghi-entry-pay",
-          "2026-12-19-ai-turismo-federalberghi-fast-fixed-term-apprentices",
           "2026-12-19-ai-turismo-federalberghi-elastic-allowance",
           "2026-12-19-ai-turismo-federalberghi-paid-training",
           "2026-12-22-ai-turismo-federalberghi-gender-violence-leave",
           "2026-12-22-ai-turismo-federalberghi-commission-fee-permits",
           "2026-12-22-ai-turismo-federalberghi-seasonal-quadrifor",
-          "2026-12-23-ai-turismo-federalberghi-perimeter-and-gaps",
           "2026-12-23-ai-turismo-federalberghi-supplement-tfr",
           "2026-12-23-ai-turismo-federalberghi-absences-and-early-end",
           "2026-12-23-ai-turismo-federalberghi-inps-indemnity",
@@ -8610,7 +8605,8 @@
           "Corrected after it, no amount: the elements in place of the bilateral fee and of FAST start on 1 July 2024; art. 23 c. 1 of 2010 is legible on p. 66, against the note on EBNT; the note on the permits of a partial month.",
           "Not taken, declared in the file with their amounts: art. 114 bis still in force; the twelve months of FAST counted on the fund's year; the four hours of an extra as a rate and not a minimum; the 20% of the annexed beaches; the elastic allowance out of the TFR; the indemnity for a fixed term ended early out of the INPS base.",
           "4 October left out of the holidays in an absence: a difference only for staff paid by the hour (L. 90/1954 art. 3). The staff under the rule is paid by the month (arts. 150 and 151 of 2010) and the extras have a rate that takes in every institute (art. 155 c. 3).",
-          "Not verifiable by the model: the start of Quadrifor, the regulation of FAST, the agreement of art. 23 c. 5 on the joint commissions."
+          "Not verifiable by the model: the start of Quadrifor, the regulation of FAST, the agreement of art. 23 c. 5 on the joint commissions.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 30 to 27, out go what the packets of this file read in part or not at all and what is no value of a source (meta.other_subsectors, parameters.health_funds.fast.apprentices_permanent, parameters.health_funds.fast.fixed_term_opt_in). With them go 2 of the 20 ids of rechecks, whose list the entry no longer covers: 2026-12-19-ai-turismo-federalberghi-fast-fixed-term-apprentices, 2026-12-23-ai-turismo-federalberghi-perimeter-and-gaps."
         ]
       },
       {
@@ -9204,6 +9200,142 @@
         ],
         "findings": [
           "Confirmed, arts. 23 c. 3 and 163 c. 10: the 0.60%, 9.96 at level 4, and the 14.00 are in every institute: 131.27 and 131.57 for ten hours of overtime, the 13th and the 14th once, the ferie, the notice, the sickness and the TFR; 3.50 and 10.50 of ratei at the end of March."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-turismo-federalberghi-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: turismo-recheck and its second round (11 packets, 53 questions; questions first); QuAS and single clauses (4 packets, 46 questions; blind). Blind: the pages and the questions, without our values. Questions first: the answers were written before the values of the file were opened. The pay tables were read again blind on 26 December. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.2.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.22.text",
+          "coverage.notes.23.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "entry_pay",
+          "meta.other_subsectors",
+          "parameters.accrual_rule",
+          "parameters.employer_funds",
+          "parameters.employer_options.seasonal_business",
+          "parameters.equalisation_element",
+          "parameters.fourteenth_accrual",
+          "parameters.health_funds",
+          "parameters.health_funds.fast.apprentices_permanent",
+          "parameters.health_funds.fast.fixed_term_opt_in",
+          "parameters.health_funds[quas]",
+          "parameters.hourly_pay",
+          "parameters.seasonal_supplement",
+          "parameters.seniority_increments",
+          "work_rules.absence_fine_cap",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.hours",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.insured_absence.maternity",
+          "work_rules.leave_rules.ferie_accrual",
+          "work_rules.leave_rules.permits",
+          "work_rules.notice",
+          "work_rules.notice.apprentice_end_days",
+          "work_rules.notice.fixed_term_end",
+          "work_rules.paid_training",
+          "work_rules.sickness_rules",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.elastic_allowance",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bands.OT_CLAUSOLA_ELASTICA",
+          "work_rules.time_supplements.overtime_bands.OT_CLAUSOLA_FLESSIBILE",
+          "work_rules.time_supplements.overtime_bands.OT_SUPPLEMENTARE_PT",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.union_dues"
+        ],
+        "rechecks": [
+          "2026-12-18-ai-turismo-federalberghi-fast-enrolment-fee",
+          "2026-12-18-ai-turismo-federalberghi-sunday",
+          "2026-12-18-ai-turismo-federalberghi-part-time-clauses",
+          "2026-12-18-ai-turismo-federalberghi-leave-twenty-sixths",
+          "2026-12-18-ai-turismo-federalberghi-seasonal-notice",
+          "2026-12-18-ai-turismo-federalberghi-apprentice-end-notice",
+          "2026-12-19-ai-turismo-federalberghi-fixed-term-end",
+          "2026-12-19-ai-turismo-federalberghi-entry-pay",
+          "2026-12-19-ai-turismo-federalberghi-fast-fixed-term-apprentices",
+          "2026-12-19-ai-turismo-federalberghi-elastic-allowance",
+          "2026-12-19-ai-turismo-federalberghi-paid-training",
+          "2026-12-22-ai-turismo-federalberghi-gender-violence-leave",
+          "2026-12-22-ai-turismo-federalberghi-commission-fee-permits",
+          "2026-12-22-ai-turismo-federalberghi-seasonal-quadrifor",
+          "2026-12-23-ai-turismo-federalberghi-perimeter-and-gaps",
+          "2026-12-23-ai-turismo-federalberghi-supplement-tfr",
+          "2026-12-23-ai-turismo-federalberghi-absences-and-early-end",
+          "2026-12-23-ai-turismo-federalberghi-inps-indemnity",
+          "2026-12-23-ai-turismo-federalberghi-average-hours-expired",
+          "2026-12-23-ai-turismo-federalberghi-readings-not-taken",
+          "2026-12-23-ai-turismo-federalberghi-independent-recheck",
+          "2026-12-23-ai-turismo-federalberghi-rest-day-overtime-superminimo",
+          "2026-12-23-ai-turismo-federalberghi-quota-per-absent-day",
+          "2026-12-24-ai-turismo-federalberghi-part-time-day",
+          "2026-12-24-ai-turismo-federalberghi-quas-first-year",
+          "2026-12-24-ai-turismo-federalberghi-permits-unpaid-absence",
+          "2026-12-24-ai-turismo-federalberghi-unpaid-periods",
+          "2026-12-24-ai-turismo-federalberghi-fourteenth-accrual",
+          "2026-12-24-ai-turismo-federalberghi-absence-hour",
+          "2026-12-25-ai-turismo-federalberghi-element-in-pay"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          },
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          {
+            "url": "https://www.federalberghi.it/ccnl/ccnl-turismo-20-febbraio-2010.aspx",
+            "sha256": "efa7c43d517ca4be8d13c5ec48cd48cb4106a88262231dbabdd92cc54adfb0a5"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          {
+            "url": "https://www.lavoro.gov.it/temi-e-priorita/orientamento-e-formazione/focus-on/Apprendistato/Documents/turismo-assoturismo.pdf",
+            "sha256": "9785d1f8ad113da809ed760ddb4339fbfbe61e368c77307c15bc8be18f8db4ac"
+          }
+        ],
+        "findings": [
+          "parameters.health_funds, QuAS 2026: one of the readers gave 389 a year. The page image, read again at 300 dpi, has 380, as in the file.",
+          "The second model contradicts these notes; read again on the page, the file is right: note 13: the caller declares the hours; for night workers 23:30 to 6:30 as art. 218 says.",
+          "Words corrected on 26 December 2026, no value changed: meta.other_subsectors: the 2010 scope has eight points, not seven.",
+          "Names of earlier entries that the file no longer has, listed here under the current one: work_rules.time_supplements (was work_rules.time_supplements.overtime_bank_fixed_term_only, work_rules.time_supplements.overtime_bank_share, work_rules.time_supplements.rest_extension_ratei_only).",
+          "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it."
         ]
       }
     ],
