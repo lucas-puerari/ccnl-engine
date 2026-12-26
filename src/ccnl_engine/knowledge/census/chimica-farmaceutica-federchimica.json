@@ -2099,7 +2099,9 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[holiday]",
         "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[sunday]",
-        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[sunday-3x7]"
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[sunday-3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_ordinary_hours[day-worker-sunday-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_ordinary_hours[day-worker-holiday-night]"
       ],
       "remediation": "Recheck art. 9 A 3 and 6 (PDF p. 49)."
     },

@@ -8,8 +8,9 @@ the hour too (art. 11, p. 55).
 
 How a cell is sent: overtime is one event, whose figure holds the premium of the
 shift (84% is 34 + 50); an ordinary Sunday or holiday on a shift is the shift and
-the holiday, two events; the hours of a night shift have 13.50 EUR every eight
-besides (art. 9 H, p. 50), taken off here.
+the holiday, two events, and the night of a Sunday or a holiday out of shifts one
+event of its own kind, 50% once (art. 9 D, p. 50); the hours of a night shift have
+13.50 EUR every eight besides (art. 9 H, p. 50), taken off here.
 
 READING: point 5 c (p. 49) gives the 46% of the night shift to the 3x7; the table
 builds the 96% of the 2x7 on it too, and the night shift of the 2x7 is paid 46%.
@@ -222,13 +223,26 @@ _SATURDAY = _worked(_H.SATURDAY_SIXTH_DAY)
         pytest.param(None, (_NIGHT,), 50, id="day-worker-saturday-night"),
         pytest.param(None, (_worked(_H.SUNDAY),), 50, id="day-worker-sunday"),
         pytest.param(None, (_worked(_H.HOLIDAY),), 150, id="day-worker-holiday"),
+        pytest.param(
+            None, (_worked(_H.NIGHT_SUNDAY),), 50, id="day-worker-sunday-night"
+        ),
+        pytest.param(
+            None, (_worked(_H.NIGHT_HOLIDAY),), 150, id="day-worker-holiday-night"
+        ),
+        pytest.param(
+            None,
+            (_worked(_H.NIGHT_HOLIDAY_COMPENSATORY_REST),),
+            50,
+            id="day-worker-holiday-night-with-a-rest",
+        ),
+        pytest.param(_PLURI, (_NIGHT,), 50, id="programme-past-8-or-saturday-night"),
         *(
             pytest.param(role, events, figure, id=f"{role}-{name}")
             for role in _SHIFTS
             for name, events, figure in (
                 ("day", (_BY_DAY,), 4),
                 ("saturday", (_SATURDAY,), 10),
-                ("saturday-night", (_AT_NIGHT,), 34),
+                ("saturday-or-programme-night", (_AT_NIGHT,), 34),
                 ("sunday", (_BY_DAY, _worked(_H.SUNDAY)), 54),
                 ("sunday-night", (_AT_NIGHT, _worked(_H.SUNDAY)), 84),
                 ("holiday", (_BY_DAY, _worked(_H.HOLIDAY)), 154),
