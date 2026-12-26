@@ -392,6 +392,11 @@
         "kind": "info",
         "capability": "leave",
         "text": "FURTHER FERIE OF THE 3x7 OF THE LUBRIFICANTI E GPL (chapter XVII, artt. 9-10 F, p. 261): who was on the 3x7 on 12 February 2002 has 1 day a year past 15 years on shifts (role turno_3x7_oltre_15_anni, 28 days) or 2 past 22 (role turno_3x7_oltre_22_anni, 29 days), by art. 22 of the CCNL of 3 June 1994. Nobody hired from 13 February 2002 holds the roles."
+      },
+      {
+        "kind": "info",
+        "capability": "variable_pay",
+        "text": "OPERATORI DI VENDITA (role operatore_vendita): the monthly average of the incentives of the 12 months before is in the 13th and in the ferie (Appendix 3, art. 31 point 1, p. 364; not in the Lubrificanti e GPL): with 300.00 a month, 300.00 and 13.71 a day of ferie. The diaria is the agreed one, two fifths for a day not travelled, half of it pay 'ad ogni effetto' (art. 19 point 2, p. 74), in the TFR too. A run without the role reads neither, and refuses a stated average."
       }
     ]
   },
@@ -15911,7 +15916,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "4978eaf397a1ec92f21aa84568beff126113c91cfa92557245be2748f4e13a8a",
+    "source_hash": "9419f4fad581ff18392d3bc5c000d81df723bbf834402fd37ec22b9c4b87aa76",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20272,6 +20277,126 @@
             "alone": "0.5",
             "family": "1",
             "superminimi": true
+          },
+          "agreed_diaria": {
+            "levels": [
+              "F",
+              "E4",
+              "E3",
+              "E2",
+              "E1",
+              "D3",
+              "D2",
+              "D1",
+              "C2",
+              "C1",
+              "B2",
+              "B1",
+              "A3",
+              "A2",
+              "A1",
+              "C3",
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "G",
+              "H",
+              "I",
+              "Q1",
+              "Q2"
+            ],
+            "role": "operatore_vendita",
+            "not_travelled_share": "0.4",
+            "pay_share": "0.5",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "74",
+                "section": "Art. 19 punto 2 - Disposizioni specifiche per gli Operatori di Vendita",
+                "quote": "La diaria fissa, escluse le spese di trasporto, costituirà ad ogni effetto per il 50% parte integrante della retribuzione. [...] Qualora, però, durante l'anno non sia stato mandato in viaggio per tutto il periodo convenuto contrattualmente, gli sarà corrisposta un'indennità per i giorni di mancato viaggio nella misura seguente: a) se ha residenza nella stessa sede dell'impresa, avrà un'indennità nella misura di 2/5 della diaria"
+              },
+              "transformation": "For the role operatore_vendita, 'in luogo della normativa sopra prevista', of every sector: the diaria is the one agreed (TravelAllowanceEvent.daily_amount), two fifths of it for a day not travelled; half is pay for the TFR, the 13th, the ferie and the paid absences, on the average the caller states (PeriodFacts.agreed_diaria_average). The further costs of who lives elsewhere (letter b) are refunds.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T14:00:00Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T14:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-sales-operators"
+              }
+            }
+          }
+        }
+      },
+      "agreed_diaria": {
+        "levels": [
+          "F",
+          "E4",
+          "E3",
+          "E2",
+          "E1",
+          "D3",
+          "D2",
+          "D1",
+          "C2",
+          "C1",
+          "B2",
+          "B1",
+          "A3",
+          "A2",
+          "A1",
+          "C3",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "G",
+          "H",
+          "I",
+          "Q1",
+          "Q2"
+        ],
+        "role": "operatore_vendita",
+        "not_travelled_share": "0.4",
+        "pay_share": "0.5",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+              "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+              "kind": "associazione",
+              "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+              "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+              "published_on": "2018-07-19"
+            },
+            "page": "74",
+            "section": "Art. 19 punto 2 - Disposizioni specifiche per gli Operatori di Vendita",
+            "quote": "La diaria fissa, escluse le spese di trasporto, costituirà ad ogni effetto per il 50% parte integrante della retribuzione. [...] Qualora, però, durante l'anno non sia stato mandato in viaggio per tutto il periodo convenuto contrattualmente, gli sarà corrisposta un'indennità per i giorni di mancato viaggio nella misura seguente: a) se ha residenza nella stessa sede dell'impresa, avrà un'indennità nella misura di 2/5 della diaria"
+          },
+          "transformation": "For the role operatore_vendita, 'in luogo della normativa sopra prevista', of every sector: the diaria is the one agreed (TravelAllowanceEvent.daily_amount), two fifths of it for a day not travelled; half is pay for the TFR, the 13th, the ferie and the paid absences, on the average the caller states (PeriodFacts.agreed_diaria_average). The further costs of who lives elsewhere (letter b) are refunds.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T14:00:00Z",
+            "effective_from": "2019-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T14:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-chimica-sales-operators"
           }
         }
       }
@@ -36239,7 +36364,55 @@
           }
         }
       }
-    ]
+    ],
+    "commission_levels": {
+      "levels": [
+        "E4",
+        "E3",
+        "E2",
+        "E1",
+        "D3",
+        "D2",
+        "D1",
+        "C2",
+        "C1",
+        "B2",
+        "B1",
+        "C3"
+      ],
+      "role": "operatore_vendita",
+      "runs": [
+        "thirteenth",
+        "leave"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+            "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+            "kind": "associazione",
+            "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+            "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+            "published_on": "2018-07-19"
+          },
+          "page": "364",
+          "section": "Appendice 3, art. 31 punto 1 - Operatori di vendita, CCNL 20 luglio 1990",
+          "quote": "Per l'Operatore di Vendita, retribuito anche con elementi incentivanti, la determinazione del trattamento retributivo per ferie e 13a mensilità terrà conto della media mensile di tali elementi percepiti nei 12 mesi precedenti la data di scadenza dell'ultima liquidazione periodica. Nel caso in cui il rapporto abbia una durata inferiore ad un anno, la media è computata con riferimento al periodo di servizio prestato."
+        },
+        "transformation": "The monthly average the caller states (CommissionFacts.twelve_month_average, of the months served under a year) in the tredicesima, whole or in its ratei, and in each day of ferie taken or left at the end: a 21.875th of it, as the day of an operatore di vendita is 8/175 of the month (art. 16 point 2, p. 72). The clause names no other institute: the sickness, the holidays and the notice hold the fixed pay. The TFR of a suspension of art. 2110 c.c. holds the average (art. 2120 c. 3 c.c.).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T14:00:00Z",
+          "effective_from": "2019-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T14:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-chimica-sales-operators"
+        }
+      }
+    }
   },
   "verification": {
     "confidence": "verified",
@@ -37481,6 +37654,30 @@
           "CORRECTED: a qualifica speciale dismissed in the probation past the first month is paid to the half or to the end of the month, as the quadri and the impiegati.",
           "CORRECTED: the EAR the firm absorbs in the superminimo, the 6% of the money handling of the operatori di vendita, the third of the notice at a change of owner and the further ferie of the 3x7 of 2002 were not computed.",
           "FOUND: the CCNL of the petrolio privato, lubrificanti e GPL of 1994 and its renewal of 1998 are in the CNEL archive under the code B251."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-chimica-sales-operators",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The incentives and the diaria of the operatori di vendita, read on the text of 19 July 2018 (PDF pp. 72, 74, 364).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.commission_levels",
+          "work_rules.travel_allowance.agreed_diaria",
+          "work_rules.travel_allowance.by_subsector.lubrificanti.agreed_diaria",
+          "coverage.notes.37.text"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+            "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519"
+          }
+        ],
+        "findings": [
+          "CORRECTED: the ferie and the 13th of an operatore di vendita left out the average of the incentives; his diaria was priced as the trasferta of the others, and a day not travelled was refused."
         ]
       }
     ],

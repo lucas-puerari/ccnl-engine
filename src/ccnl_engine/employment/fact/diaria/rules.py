@@ -112,7 +112,7 @@ def diaria_issue(ctx: RunContext) -> CalculationIssue | None:
         the days without the diaria (:func:`_days_issue`); else ``None``.
     """
     request = ctx.request
-    clause = clause_of(ctx.contract.ccnl, request.level_code)
+    clause = clause_of(ctx.contract.ccnl, request.level_code, request.held_roles)
     if clause is None:
         return None
     if request.agreed_diaria_average is not None:

@@ -221,7 +221,8 @@ class TravelTerms:
                 categories or roles and the employer's or worker's is unknown.
         """
         level = None if self.hourly is None else self.hourly.level_code
-        agreed = at_level(rules.agreed_diaria, level) is not None
+        held = self.roles or frozenset()
+        agreed = at_level(rules.agreed_diaria, level, held) is not None
         if not self.in_subsector(rules, day) or agreed or self._left_out(rules):
             return False
         if rules.categories and self.category is None:
@@ -231,7 +232,6 @@ class TravelTerms:
             msg = "the CCNL pays the trasferta to some roles only: state them"
             raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
         by_category = not rules.categories or self.category in rules.categories
-        held = self.roles or frozenset()
         by_role = not rules.roles or any(role in held for role in rules.roles)
         absorbed = any(role in held for role in rules.absorbing_roles)
         return by_category and by_role and not absorbed

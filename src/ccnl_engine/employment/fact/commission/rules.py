@@ -18,6 +18,7 @@ from ccnl_engine.run.models import RunKind
 from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
 from ccnl_engine.variable_pay.commission.window.rules import (
     Window,
+    commission_worker,
     field_of,
     suspension_average,
     window_amount,
@@ -80,6 +81,9 @@ def _windows(ctx: RunContext) -> Iterator[Window]:
         window = _of_event(event)
         if window is not None:
             yield window
+    ccnl, request = ctx.contract.ccnl, ctx.request
+    if ctx.closes_employment and not commission_worker(ccnl, request):
+        yield Window.LEAVE
     if ctx.closes_employment or pays_lapsed_permits(ctx) or sunday_holiday(ctx).items:
         yield Window.OTHER
 

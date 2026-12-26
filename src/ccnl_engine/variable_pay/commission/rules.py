@@ -23,6 +23,7 @@ from ccnl_engine.variable_pay.commission.window.rules import (
     Window,
     commission_worker,
     reads_average_only,
+    role_leave_average,
     window_amount,
 )
 from ccnl_engine.variable_pay.day_off.rules import day_off_pay
@@ -120,10 +121,13 @@ def leave_commission(
 
     Returns:
         The average for each day or hour off; the ferie of a level that does
-        not read the average only are the amount stated for them.  Rounded.
+        not read the average only are the amount stated for them, and those of a
+        role of ``commission_levels`` the average alone.  Rounded.
     """
     if not commission_worker(ccnl, request):
-        return _ZERO
+        taken = tuple(e for e in request.events if _ferie(e))
+        own = role_leave_average(ccnl, request)
+        return money(day_off_pay(ccnl, request, competence, own, taken))
     average = monthly_commission(ccnl, request, Window.OTHER)
     if reads_average_only(ccnl, request.level_code):
         return money(day_off_pay(ccnl, request, competence, average, request.events))

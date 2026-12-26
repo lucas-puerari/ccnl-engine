@@ -161,11 +161,19 @@
         "section": "Appendice 3 art.31"
       },
       "discriminant": "sales_operator_variable_pay_12_month_average",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.commission_levels",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Appendix 3, art. 31 point 1 (p. 364). Engine work: the monthly average of the incentives of 12 months in the pay of the ferie: with 300.00 a month, 13.71 a day of ferie."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_the_incentives_in_the_ferie[chimica]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_the_incentives_in_the_ferie[fibre]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_the_incentives_in_the_ferie[abrasivi]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_the_incentives_in_the_ferie_left",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_the_average_must_be_stated",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_who_is_no_sales_operator[no-role]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_who_is_no_sales_operator[lubrificanti]"
+      ],
+      "remediation": "Recheck Appendix 3, art. 31 point 1 (PDF p. 364) and art. 16 point 2 (p. 72). The caller states the average (CommissionFacts.twelve_month_average)."
     },
     {
       "id": "annual_leave_termination_fraction_15_days",
@@ -2447,11 +2455,13 @@
         "section": "Appendice 3 art.31"
       },
       "discriminant": "sales_operator_variable_pay_12_month_average",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:thirteenth_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.commission_levels",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Appendix 3, art. 31 point 1 (p. 364). Engine work: the monthly average of the incentives of 12 months in the thirteenth: with 300.00 a month, 300.00."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_the_incentives_in_the_tredicesima"
+      ],
+      "remediation": "Recheck Appendix 3, art. 31 point 1 (PDF p. 364)."
     },
     {
       "id": "travel_allowance_long_stay_35_20_percent",
@@ -2499,11 +2509,17 @@
         "section": "Art.19(2)"
       },
       "discriminant": "sales_diaria_2_5_not_travelled",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:travel_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.travel_allowance.agreed_diaria",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 19 point 2 (p. 74): two fifths of the agreed diaria, half of which is pay. Engine work: working_time.travel.agreed names levels, and here the operatori di vendita share theirs with the others: a role is needed. With a diaria of 40.00, 16.00 a day."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_the_diaria[travelled]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_the_diaria[not-travelled]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_the_diaria[lubrificanti]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_a_day_not_travelled_needs_the_role",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_sales_operator_text.py::test_half_of_the_diaria_in_the_tredicesima"
+      ],
+      "remediation": "Recheck art. 19 point 2 (PDF p. 74). The role is operatore_vendita, the diaria the agreed one."
     },
     {
       "id": "wage_withholding_damages_max_10_percent",

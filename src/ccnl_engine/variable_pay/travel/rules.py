@@ -123,13 +123,15 @@ def tfr_part(
 
     Returns:
         The event's choice; else, of an agreed diaria, the larger of its pay
-        share and the taxable part; else the CCNL's.  The event is rejected
-        when neither states it.
+        share and the taxable part, the pay share alone where the CCNL keeps the
+        trasferta out of the TFR (Chimica art. 42, a closed list); else the CCNL's.
+        The event is rejected when neither states it.
     """
     clause = agreed_clause(event, terms)
     if event.tfr_base is None and clause is not None and not event.relocation:
         share = money(gross * clause.pay_share)
-        if share > taxable:
+        rules = None if terms is None else terms.resolved(event.event_date)
+        if share > taxable or (rules is not None and rules.tfr_base == "none"):
             return "agreed_share", share
         return "above_exempt", taxable
     base = event.tfr_base or _ccnl_tfr_base(event, terms)

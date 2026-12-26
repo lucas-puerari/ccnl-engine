@@ -25,6 +25,7 @@ from ccnl_engine.variable_pay.commission.rules import (
 )
 from ccnl_engine.variable_pay.commission.window.rules import (
     Window,
+    role_leave_average,
     suspension_average,
 )
 from ccnl_engine.variable_pay.day_off.rules import day_off_pay
@@ -148,15 +149,15 @@ def ferie_day_extra(ctx: RunContext) -> Decimal:
     Justice, C-350/06, par. 61; art. 7 Directive 2003/88).
 
     Returns:
-        The daily allowances the CCNL puts in the ferie and the average shift
-        premium of a day.
+        The daily allowances the CCNL puts in the ferie, the average shift
+        premium and the average commissions of a role whose ferie hold them.
     """
     ccnl, request = ctx.contract.ccnl, ctx.request
     competence = ctx.contract.tctx.competence
     daily = ferie_day_rate(
         ccnl.parameters.daily_presence_allowances, competence, request.held_roles
     )
-    average = run_shift_average(ctx)
+    average = run_shift_average(ctx) + role_leave_average(ccnl, request)
     return daily + day_off_pay(ccnl, request, competence, average, (), Decimal(1))
 
 
