@@ -122,6 +122,21 @@ def test_the_hours_of_a_union_body_are_ordinary() -> None:
     assert permit.period_gross == Decimal("2410.91")
 
 
+@pytest.mark.parametrize(
+    ("hours", "pay"),
+    [(8, "111.51"), (6, "83.62"), (2, "27.88")],
+    ids=["first_entry", "safety_update", "short_stop"],
+)
+def test_paid_hours_move_the_pay(hours: int, pay: str) -> None:
+    """Arts. 83, 40 and 11: 11.3000 an hour, with the 23.45% of 11.2403: 13.936.
+
+    The month rounds each of the three on its own, a cent or two apart.
+    """
+    whole = building_payslip(_THIRD, hours=173)
+    without = building_payslip(_THIRD, hours=173 - hours)
+    assert whole.period_gross - without.period_gross == Decimal(pay)
+
+
 @pytest.mark.parametrize("role", ["", " armamento_ferroviario"], ids=["site", "rail"])
 def test_a_night_away_pays_the_expenses_alone(role: str) -> None:
     """90.00 of board and lodging refunded, no diaria."""

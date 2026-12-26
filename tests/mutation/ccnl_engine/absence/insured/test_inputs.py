@@ -74,3 +74,14 @@ def test_an_event_ending_before_it_starts_is_rejected(
         build()  # type: ignore[operator]
 
     assert info.value.field == field
+
+
+@pytest.mark.parametrize("days", [-1, "3", 1.5], ids=["negative", "text", "float"])
+def test_the_days_of_a_disease_before_are_counted(days: object) -> None:
+    """A whole number from zero, or nothing for an injury."""
+    first, last = _MARCH
+    with pytest.raises(InvalidInputError) as info:
+        WorkInjuryEvent(first, last, disease_days_before=days)  # type: ignore[arg-type]
+    assert info.value.field == "WorkInjuryEvent.disease_days_before"
+    assert WorkInjuryEvent(first, last).disease_days_before is None
+    assert WorkInjuryEvent(first, last, disease_days_before=0).disease_days_before == 0

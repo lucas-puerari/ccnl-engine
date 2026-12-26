@@ -1,8 +1,9 @@
 """Construction: the operaio dismissed in a month without hours (art. 19 c. 2 TUIR).
 
 The notice indemnity is all the pay of the month.  The INPS is one amount, on
-the base rounded to the euro (CNA level 3: 751.88, 9.44% of 752 = 70.99), and
-the indemnity is taxed net of the whole of it: 680.89.  No cent is left on the
+the base rounded to the euro (CNA level 3: 751.88, 9.49% of 752 = 71.36, 0.30% of
+it for the CIGS of a building firm of 20 employees), and
+the indemnity is taxed net of the whole of it: 680.52.  No cent is left on the
 ordinary taxable, which was -0.05, -0.01, -0.01 and -0.04 at levels 2, 3, 4
 and 6 of CNA: the run stopped on a negative year-to-date taxable.
 """
@@ -23,11 +24,11 @@ _CONFAPI, _ANCPL = "edilizia-pmi-confapi-aniem", "edilizia-cooperative-ancpl"
 @pytest.mark.parametrize(
     ("ccnl", "level", "indemnity", "inps", "net"),
     [
-        pytest.param(_CNA, "1", "623.16", "58.81", "564.35", id="cna-1"),
-        pytest.param(_CNA, "2", "694.52", "65.61", "628.91", id="cna-2"),
-        pytest.param(_CNA, "3", "751.88", "70.99", "680.89", id="cna-3"),
-        pytest.param(_CNA, "4", "793.97", "74.96", "719.01", id="cna-4"),
-        pytest.param(_CNA, "5", "838.18", "79.11", "759.07", id="cna-5"),
+        pytest.param(_CNA, "1", "623.16", "59.12", "564.04", id="cna-1"),
+        pytest.param(_CNA, "2", "694.52", "65.96", "628.56", id="cna-2"),
+        pytest.param(_CNA, "3", "751.88", "71.36", "680.52", id="cna-3"),
+        pytest.param(_CNA, "4", "793.97", "75.35", "718.62", id="cna-4"),
+        pytest.param(_CNA, "5", "838.18", "79.53", "758.65", id="cna-5"),
         pytest.param(_ANCE, "3", "762.33", "72.31", "690.02", id="ance-3"),
         pytest.param(_CONFAPI, "1", "537.26", "50.96", "486.30", id="confapi-1"),
         pytest.param(_ANCPL, "3", "658.39", "62.44", "595.95", id="ancpl-3"),

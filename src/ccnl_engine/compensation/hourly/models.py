@@ -71,7 +71,7 @@ class HourlyPercentage(BaseModel):
             consortile (Cooperative agricole OTD, art. 60: "Sul salario
             integrativo si applica il terzo elemento").
         excluded: Codes of stated elements that never join the base (Edilizia
-            artigianato art. 15: the EVR "non avrà incidenza sui singoli istituti").
+            art. 12: the EVR "non avrà incidenza sui singoli istituti").
         whole_pay: Whether its base is the whole cash pay of the hours, the
             seniority and every cash allowance included (Studi art. 58: the
             ratei of the pay itself); the other base fields are then unused.

@@ -400,11 +400,18 @@
         "section": "Artt. 8 A e 14 B"
       },
       "discriminant": "letter_b_custodians",
-      "rule": "ccnl/edilizia-artigianato-cna:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No signed text after 2004 prints the lettera b) of the table for custodi, guardiani, portinai, fattorini, uscieri and inservienti (read: CNEL archive 91, 436, 557, 986, 117325, 151275, 224212 and the print of 20 May 2025). They are paid the lettera a) of level 1, 9.31 an hour in 2026. DECLARED READING, for the worker: 90% of it on 208 hours, the measure of the text of 1 October 2004 (CNEL archive 656, allegato A), would be about 8.17, 1.13 an hour less."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#coverage.notes",
+      "calculation": "The run of a custodian is not payable.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_edilizia_cna_custodians_text.py::test_the_minimi_of_the_custodians_are_not_held[custode]",
+        "tests/knowledge/ccnl_engine/employment/test_edilizia_cna_custodians_text.py::test_the_minimi_of_the_custodians_are_not_held[fattorino]",
+        "tests/knowledge/ccnl_engine/employment/test_edilizia_cna_custodians_text.py::test_the_minimi_of_the_custodians_are_not_held[guardiano]",
+        "tests/knowledge/ccnl_engine/employment/test_edilizia_cna_custodians_text.py::test_the_minimi_of_the_custodians_are_not_held[inserviente]",
+        "tests/knowledge/ccnl_engine/employment/test_edilizia_cna_custodians_text.py::test_the_minimi_of_the_custodians_are_not_held[portinaio]",
+        "tests/knowledge/ccnl_engine/employment/test_edilizia_cna_custodians_text.py::test_the_minimi_of_the_custodians_are_not_held[usciere]"
+      ],
+      "remediation": "DECLARED RESIDUAL edilizia-artigianato-cna/minimi_letter_b_custodians: the clause is applied by a blocker, not by an amount. No signed text after 2004 prints the minimi; level 1 is 9.31 an hour, the measure of 2004 would be about 8.17."
     },
     {
       "id": "base_salary_levels_1_7_2026_2027",
@@ -1720,7 +1727,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_night[8%_guard]"
       ],
-      "remediation": "No remediation for the tested clause."
+      "remediation": "Recheck Art. 22 n. 7 when the text changes. The 8% is computed, and the run of the role guardiano is not payable: his minimo is one of the lettera b) (row base_salary_letter_b_custodians)."
     },
     {
       "id": "night_work_operai",
@@ -2379,7 +2386,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_other_clauses_text.py::test_the_end_after_a_long_suspension"
       ],
-      "remediation": "Recheck Art. 12 (PDF p. 35) when the text changes. The caller marks the resignation with just_cause to have the notice paid. The run then charges the firm the NASpI contribution too: whether this resignation gives the NASpI is not said by the text."
+      "remediation": "Recheck Art. 12 (PDF p. 35) when the text changes. The caller marks the resignation with just_cause to have the notice paid. The NASpI contribution the run then charges the firm follows from the INPS rule on the resignations for just cause (L. 92/2012 art. 2 c. 31, INPS circ. 44/2013 par. 1), not from the CCNL."
     },
     {
       "id": "termination_notice_operai",
@@ -2654,7 +2661,7 @@
       "calculation": "training_paid",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The hours are hours of work (row training_paid_first_entry_8_hours); the refund is a claim of the firm on the Cassa Edile, by the rules of the territorial agreements, outside the payslip."
+      "remediation": "The hours attended after the hiring are a cost of labour of the firm (Art. 40 b, PDF p. 68: 'il costo del lavoro, eventualmente sostenuto dall’impresa') and hold the eight of Art. 83: the caller counts them in ordinary_hours_worked, as in the row training_paid_first_entry_8_hours. The refund is a claim of the firm on the Cassa Edile, by the rules of the territorial agreements, outside the payslip."
     },
     {
       "id": "training_paid_first_entry_8_hours",
@@ -2665,11 +2672,13 @@
         "section": "Art. 83"
       },
       "discriminant": "first_entry_8_hours",
-      "rule": "ccnl/edilizia-artigianato-cna:training_paid",
-      "calculation": "src/ccnl_engine: training_paid",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 83 (PDF p. 127): 'di otto ore retribuite': hours of work, which the caller counts in ordinary_hours_worked of an operaio and which leave the month of an impiegato unchanged. No item of its own."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#parameters.hourly_pay",
+      "calculation": "The hours at the pay of the operaio, with the 4.95% and the 18.5%.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_other_clauses_text.py::test_paid_hours_move_the_pay[first_entry]"
+      ],
+      "remediation": "Art. 83 (PDF p. 127): 'di otto ore retribuite', 111.51 at level 3. The caller counts the hours in ordinary_hours_worked of an operaio, who is paid by the hour; the month of an impiegato is unchanged. DECLARED READING, in favour of the worker: these hours count as worked for the 4.95% and the 18.5% too, 2.64 an hour at level 3; the text says only 'retribuite'."
     },
     {
       "id": "training_paid_professional_project_48_hours",
@@ -2695,11 +2704,13 @@
         "section": "Art. 40"
       },
       "discriminant": "safety_update_6_hours",
-      "rule": "ccnl/edilizia-artigianato-cna:training_paid",
-      "calculation": "training_paid",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Every three years, in the working hours by law (D.Lgs. 81/2008 art. 37 c. 12): hours of work of an operaio, which the caller counts, and an unchanged month of an impiegato."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#parameters.hourly_pay",
+      "calculation": "The hours at the pay of the operaio, with the 4.95% and the 18.5%.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_other_clauses_text.py::test_paid_hours_move_the_pay[safety_update]"
+      ],
+      "remediation": "Art. 40 (PDF p. 70): six hours every three years, in the working hours by law (D.Lgs. 81/2008 art. 37 c. 12): 83.62 at level 3. The caller counts the hours in ordinary_hours_worked of an operaio, who is paid by the hour; the month of an impiegato is unchanged. DECLARED READING, in favour of the worker: these hours count as worked for the 4.95% and the 18.5% too, 2.64 an hour at level 3; the text says only that the update lasts six hours."
     },
     {
       "id": "training_paid_saturday_no_overtime",
@@ -2995,7 +3006,7 @@
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 91 (PDF pp. 136-137): the firm pays through the Cassa Edile 'gli importi di cui al punto 5) dell’Accordo' of 21 July 1988. That accord, Allegato G of the CCNL of 15 June 2000 (CNEL archive 4845), sets 7,500 + 1,500 lire a year for each employee, 4.65 euro, 'per l'attuale vigenza contrattuale'. The amount in force is in no signed text read: the firm states it with a BilateralFundEvent. Needed: the accord or the Cassa Edile circular that updates it."
+      "remediation": "Art. 91 B (PDF p. 135) rests on the accord of 23 November 2016, Allegato G, and the last lines (pp. 136-137) still pay 'gli importi di cui al punto 5) dell’Accordo medesimo' through the Cassa Edile: Allegato G (pp. 180-185) has no point 5 and no amount. The words were written for the accord of 21 July 1988, whose point 5 sets 7,500 + 1,500 lire a year for each employee, 4.65 euro (Allegato G of the CCNL of 15 June 2000, CNEL archive 4845). Whether that sum is still owed, and to whom, is open: a firm that pays it states it with a BilateralFundEvent."
     },
     {
       "id": "unpaid_leave_aspettativa",
@@ -3088,11 +3099,13 @@
         "section": "Art. 11"
       },
       "discriminant": "short_stop_operai",
-      "rule": "ccnl/edilizia-artigianato-cna:wage_guarantee",
-      "calculation": "src/ccnl_engine: wage_guarantee",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 11 (PDF p. 35): stops of up to 30 minutes a day are not counted, and past them a worker kept on the site has 'la retribuzione per tutte le ore di presenza': hours the caller counts in ordinary_hours_worked, no item of its own. The weather stops are the row of Art. 11 tested on a day of rain."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#parameters.hourly_pay",
+      "calculation": "The hours at the pay of the operaio, with the 4.95% and the 18.5%.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_other_clauses_text.py::test_paid_hours_move_the_pay[short_stop]"
+      ],
+      "remediation": "Art. 11 (PDF p. 35): stops of up to 30 minutes are not counted, and past them a worker kept on the site has 'la retribuzione per tutte le ore di presenza': two hours at level 3 are 27.88. The caller counts the hours in ordinary_hours_worked of an operaio, who is paid by the hour; the month of an impiegato is unchanged. DECLARED READING, in favour of the worker: these hours count as worked for the 4.95% and the 18.5% too, 2.64 an hour at level 3; the text says only 'la retribuzione per tutte le ore di presenza'."
     },
     {
       "id": "working_time_discontinuous_operai",
@@ -3211,11 +3224,16 @@
         "section": "Art. 28"
       },
       "discriminant": "occupational_disease_retention_operai",
-      "rule": "ccnl/edilizia-artigianato-cna:workplace_injury",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 28 (PDF pp. 56-57): nine months, also in twelve for several illnesses, and the pay of the firm lasts 'entro i limiti della conservazione del posto'. No event says that an injury is an occupational disease, so the run pays 0.0574 of the hour past the nine months, about 3.69 a day at level 3 on 40 hours, for the worker. Needed: an optional fact on the event and the comporto of Art. 27 on it."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.insured_absence.injury",
+      "calculation": "The 274th day is the last one paid.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_an_occupational_disease_is_paid_nine_months[first]",
+        "tests/knowledge/ccnl_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_an_occupational_disease_is_paid_nine_months[after_100_days]",
+        "tests/knowledge/ccnl_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_an_occupational_disease_is_paid_nine_months[injury]",
+        "tests/knowledge/ccnl_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_an_occupational_disease_is_paid_nine_months[used_up]"
+      ],
+      "remediation": "Recheck Art. 28 (PDF pp. 56-57) when the text changes. DECLARED READING: nine months are 274 days, as for the sickness."
     },
     {
       "id": "workplace_injury_operai_coefficients",

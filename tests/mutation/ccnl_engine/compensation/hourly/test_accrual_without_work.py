@@ -121,7 +121,7 @@ def _accrual_decisions(result: PeriodResult) -> list[dict[str, Decimal | str]]:
 @pytest.mark.parametrize(
     ("ccnl", "gross", "contributions", "irpef", "accrual", "net"),
     [
-        (_CNA, "332.71", "31.08", "26.69", "274.94", "1455.55"),
+        (_CNA, "332.71", "30.58", "26.82", "275.31", "1455.99"),
         (_ANCPL, "325.32", "29.90", "25.11", "270.31", "1450.14"),
     ],
     ids=["cna", "ancpl"],
@@ -134,11 +134,11 @@ def test_a_sick_month_accrues_the_gross_less_its_real_withholdings(
     CNA: 160 x 11.240289 = 1,798.45, 18.5% = 332.71.  INPS base 976.96
     (integration 486.96, carenza 157.29, the 332.71; the INPS indemnity of
     1,012.77 is not contributory), 977 in whole euro; employee
-    contributions 89.79 + 1.47 = 91.26: 332.71 x 91.26 / 977 = 31.08.
-    Taxable 1,989.73 - 91.26 = 1,898.47, IRPEF of the period 167.98:
-    (332.71 - 31.08) x 167.98 / 1,898.47 = 26.69.  Accrual 332.71 - 31.08
-    - 26.69 = 274.94, not the conventional 1,798.45 x 14.2% = 255.38.  Net
-    1,989.73 - 91.26 - 167.98 - 274.94 = 1,455.55.
+    contributions 89.79, no FSBA for a building firm: 332.71 x 89.79 / 977
+    = 30.58.  Taxable 1,989.73 - 89.79 = 1,899.94, IRPEF of the period 168.64:
+    (332.71 - 30.58) x 168.64 / 1,899.94 = 26.82.  Accrual 332.71 - 30.58
+    - 26.82 = 275.31, not the conventional 1,798.45 x 14.2% = 255.38.  Net
+    1,989.73 - 89.79 - 168.64 - 275.31 = 1,455.99.
 
     ANCPL: 160 hours at the hourly base of January, 1,758.47, 18.5% =
     325.32; base 955, employee contributions 87.76 at 9.19%:
@@ -178,21 +178,21 @@ def test_injury_bands_each_bear_their_share() -> None:
 
     Band 0 (days 0-3, Friday 2 only a working day): 8 hours, 89.92, 18.5%
     = 16.64.  Band 1 (days 4-30): 19 days, 152 hours, 1,708.52, 7.4% =
-    126.43.  INPS base 200 (199.99), employee 18.38 + 0.30 = 18.68:
-    16.64 x 18.68 / 200 = 1.55 and 126.43 x 18.68 / 200 = 11.81.  No IRPEF
-    on the taxable of the month: accruals 15.09 and 114.62.  The 2.97%
+    126.43.  INPS base 200 (199.99), employee 18.38:
+    16.64 x 18.38 / 200 = 1.53 and 126.43 x 18.38 / 200 = 11.62.  No IRPEF
+    on the taxable of the month: accruals 15.11 and 114.81.  The 2.97%
     riposi of the carenza days stay in cash, without an accrual.
     """
     result = _january(_CNA, WorkInjuryEvent(date(2026, 1, 1), date(2026, 1, 31)))
     items = _items(result)
 
-    assert items["cassa_edile_injury0_accrual"] == Decimal("15.09")
-    assert items["cassa_edile_injury1_accrual"] == Decimal("114.62")
+    assert items["cassa_edile_injury0_accrual"] == Decimal("15.11")
+    assert items["cassa_edile_injury1_accrual"] == Decimal("114.81")
     assert items["riposi_annui_injury1"] == Decimal("2.67")
     assert "riposi_annui_injury1_accrual" not in items
     assert [d["employee_contributions"] for d in _accrual_decisions(result)] == [
-        Decimal("1.55"),
-        Decimal("11.81"),
+        Decimal("1.53"),
+        Decimal("11.62"),
     ]
 
 
@@ -231,7 +231,7 @@ def test_a_sick_february_of_a_worker_paid_by_the_hour_has_no_quota_mismatch() ->
 
 
 def test_irpef_carried_in_unwithheld_is_not_a_tax_on_the_accrual() -> None:
-    """50 of IRPEF an earlier run left: the accrual still bears 26.69."""
+    """50 of IRPEF an earlier run left: the accrual still bears 26.82."""
     zero = PeriodState.zero()
     opening = replace(
         zero, cash=replace(zero.cash, shortfall=WithholdingShortfall(irpef=Decimal(50)))
@@ -239,5 +239,5 @@ def test_irpef_carried_in_unwithheld_is_not_a_tax_on_the_accrual() -> None:
     result = _january(_CNA, _sick_month(), opening=opening)
     (decision,) = _accrual_decisions(result)
 
-    assert result.tax_computation.ordinary_tax == Decimal("217.98")
-    assert decision["irpef"] == Decimal("26.69")
+    assert result.tax_computation.ordinary_tax == Decimal("218.64")
+    assert decision["irpef"] == Decimal("26.82")

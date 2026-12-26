@@ -62,6 +62,7 @@ def limitation_facts(
         subsector=request.employer.subsector,
         hired_on=None if period is None else period.started_on,
         legacy_pay_element=request.legacy_pay_element,
+        roles=request.held_roles,
     )
 
 

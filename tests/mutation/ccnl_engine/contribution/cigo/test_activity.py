@@ -10,7 +10,9 @@ import pytest
 
 from ccnl_engine.agreement.facade import TaxSector
 from ccnl_engine.balance.models import PeriodState
-from ccnl_engine.contribution.cigo.activity import with_activity_cigo
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.contribution.cigo.activity import cigo_activity, with_activity_cigo
+from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.inputs import ContributableHours
@@ -26,6 +28,7 @@ from ccnl_engine.sector.loaders import load_year_rules
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
+    from ccnl_engine.decision.models import CalculationIssue
     from ccnl_engine.period.results import PeriodResult
 
 
@@ -259,19 +262,67 @@ def test_unsupported_sector_or_activity_does_not_change_rates() -> None:
     assert adjusted.inps.employer_rate - industry.inps.employer_rate == Decimal("0.016")
 
 
+def _unknown(result: PeriodResult) -> CalculationIssue:
+    (found,) = (i for i in result.issues if i.code == "cigo_activity_unknown")
+    return found
+
+
 def test_missing_activity_only_when_cigo_clause_can_apply() -> None:
     """An unknown activity blocks the covered employer, not unrelated artisans."""
-    covered = _run("edilizia-artigianato-cna", "1", None)
+    covered = _unknown(_run("legno-lapidei-artigianato-confartigianato", "AS", None))
     unrelated = _run("metalmeccanico-artigianato", "5", None)
-    assert any(
-        i.code == "cigo_activity_unknown" and i.fact == "activity"
-        for i in covered.issues
+    assert covered.fact == "activity"
+    assert covered.capability == "inps_employer"
+    assert covered.status is CalculationStatus.PROVISIONAL
+    assert covered.blocks
+    assert covered.message == (
+        "the employer may owe an activity-dependent CIGO contribution; the sector "
+        "rate shown does not include that difference: state EmployerProfile.activity"
     )
     assert all(i.code != "cigo_activity_unknown" for i in unrelated.issues)
     assert all(
         i.code != "cigo_activity_unknown"
         for i in _run("edilizia-artigianato-cna", "1", EmployerActivity.OTHER).issues
     )
+
+
+def test_the_firm_of_a_building_ccnl_is_a_building_firm() -> None:
+    """With no activity stated: the CIGO, no FSBA and a notice that stops nothing."""
+    slug = "edilizia-artigianato-cna"
+    unstated = _run(slug, "1", None)
+    stated = _run(slug, "1", EmployerActivity.CONSTRUCTION)
+    notice = _unknown(unstated)
+
+    assert unstated.contribution_breakdown == stated.contribution_breakdown
+    assert unstated.contribution_breakdown.employer == Decimal("632.92")
+    assert not notice.blocks
+    assert notice.message == (
+        "the employer states no activity and is charged the CIGO of construction, "
+        "that of the firms of the CCNL; state EmployerProfile.activity when it "
+        "carries out another one"
+    )
+
+
+@pytest.mark.parametrize(
+    ("slug", "stated", "expected"),
+    [
+        ("edilizia-artigianato-cna", None, EmployerActivity.CONSTRUCTION),
+        ("edilizia-artigianato-cna", EmployerActivity.OTHER, None),
+        ("lapidei-industria", None, None),
+        (
+            "lapidei-industria",
+            EmployerActivity.STONE_WORKING,
+            EmployerActivity.STONE_WORKING,
+        ),
+        ("metalmeccanico-artigianato", EmployerActivity.CONSTRUCTION, None),
+    ],
+    ids=["default", "stated-wins", "no-default", "stated", "not-concerned"],
+)
+def test_the_activity_that_puts_a_firm_under_the_cigo(
+    slug: str, stated: EmployerActivity | None, expected: EmployerActivity | None
+) -> None:
+    """What is stated wins over the default; it must be one of the CCNL."""
+    assert cigo_activity(load_ccnl(slug), stated) is expected
 
 
 @pytest.mark.parametrize(

@@ -15,7 +15,7 @@ from ccnl_engine.compensation.entry.term.comporto.rules import with_term_comport
 from ccnl_engine.compensation.entry.transition import require_effective_salary
 from ccnl_engine.compensation.fixed_term.rules import with_fixed_term_tfr
 from ccnl_engine.compensation.payment_day.rules import with_pay_day
-from ccnl_engine.contribution.cigo.activity import with_activity_cigo
+from ccnl_engine.contribution.cigo.activity import cigo_activity, with_activity_cigo
 from ccnl_engine.contribution.fpls.rules import with_fpls_discontinuity
 from ccnl_engine.contribution.insured_group.models import with_insured_group
 from ccnl_engine.contribution.rate.rules import with_employer_facts
@@ -39,7 +39,6 @@ from ccnl_engine.period.context.agreement.week.services import (
 from ccnl_engine.period.context.agreement.worker.rules import with_worker_pay
 from ccnl_engine.sickness.counting.rules import with_window_counting
 from ccnl_engine.sickness.variant import rules as sickness_variant
-from ccnl_engine.types import present
 from ccnl_engine.working_time.subsector.rules import with_subsector
 
 if TYPE_CHECKING:
@@ -186,7 +185,8 @@ def load_contract(
     )
     ccnl = category_step(elements.ccnl, _category(ccnl, request), request.contract_type)
     ccnl = select_solidarity_fund(ccnl, tctx.competence)
-    ccnl = outside_cigo(ccnl, request.employer.activity)
+    activity = cigo_activity(ccnl, request.employer.activity)
+    ccnl = outside_cigo(ccnl, activity)
     ccnl = with_solidarity_headcount(ccnl, request.employer.headcount.value)
     level = ccnl.level_by_code(request.level_code)
     level = require_effective_salary(
@@ -217,10 +217,7 @@ def load_contract(
         headcount,
         covered=fund_covers(ccnl.parameters.solidarity_fund, request),
     )
-    if request.employer.activity in ccnl.meta.cigo_activities:
-        year_rules = with_activity_cigo(
-            year_rules, sector, present(request.employer.activity), headcount
-        )
+    year_rules = with_activity_cigo(year_rules, sector, activity, headcount)
     year_rules = with_fixed_term_tfr(
         year_rules,
         ccnl,

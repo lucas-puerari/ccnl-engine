@@ -15,13 +15,14 @@ def cigo_activity_issue(ctx: RunContext) -> CalculationIssue | None:
 
     Returns:
         A provisional issue when a covered employer has not stated its
-        activity; otherwise ``None``. The sector-only amount remains shown.
+        activity; otherwise ``None``. The sector-only amount remains shown, or
+        that of ``meta.cigo_activity_default``, with a notice that does not
+        block the run.
     """
-    if (
-        ctx.request.employer.activity is not None
-        or not ctx.contract.ccnl.meta.cigo_activities
-    ):
+    meta = ctx.contract.ccnl.meta
+    if ctx.request.employer.activity is not None or not meta.cigo_activities:
         return None
+    default = meta.cigo_activity_default
     return CalculationIssue(
         code="cigo_activity_unknown",
         capability="inps_employer",
@@ -29,7 +30,14 @@ def cigo_activity_issue(ctx: RunContext) -> CalculationIssue | None:
             "the employer may owe an activity-dependent CIGO contribution; "
             "the sector rate shown does not include that difference: "
             "state EmployerProfile.activity"
+        )
+        if default is None
+        else (
+            f"the employer states no activity and is charged the CIGO of {default}, "
+            "that of the firms of the CCNL; state EmployerProfile.activity when it "
+            "carries out another one"
         ),
         status=CalculationStatus.PROVISIONAL,
         fact="activity",
+        blocks=default is None,
     )

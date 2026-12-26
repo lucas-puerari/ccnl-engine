@@ -28,7 +28,7 @@
         "section": "3. Ordinary wage integration (CIGO); D.Lgs. 148/2015 art. 13(1)(c,e–f)",
         "quote": "c) 4,70%della retribuzione imponibile ai fini previdenziali per gli operai delle imprese dell'industria e artigianato edile; e) 1,70% della retribuzione imponibile ai fini previdenziali per gli impiegati e quadri delle imprese dell'industria e artigianato edile e lapidei che occupano fino a 50 dipendenti; f) 2,00% della retribuzione imponibile ai fini previdenziali per gli impiegati e quadri delle imprese dell'industria e artigianato edile e lapidei che occupano oltre 50 dipendenti."
       },
-      "transformation": "Add the construction CIGO share to artisan sector employer rates by category and headcount, including apprentices, without changing IVS.",
+      "transformation": "Add the construction CIGO share to artisan sector employer rates by category and headcount, including apprentices, without changing IVS. An employer that states no activity is taken for a building firm (cigo_activity_default), with a notice: the CCNL is that 'per i dipendenti delle imprese artigiane [...] dell'edilizia e affini' and D.Lgs. 148/2015 art. 10 c. 1 lett. m puts the 'imprese industriali e artigiane dell'edilizia e affini' under the CIGO. A stated activity wins.",
       "extraction": {
         "method": "ai",
         "model": "claude-opus-5-5",
@@ -39,6 +39,7 @@
         "review_id": "2026-11-09-ai-cigo-activity"
       }
     },
+    "cigo_activity_default": "construction",
     "validity": {
       "valid_from": "2025-05-01",
       "valid_until": "2028-09-30"
@@ -121,7 +122,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of a firm of the building activity is the CIGO (D.Lgs. 148/2015 art. 10 c. 1 lett. m: 'imprese industriali e artigiane dell'edilizia e affini'), charged when EmployerProfile.activity says so; without that fact the run charges the FSBA of the other crafts (paid outside INPS, F24, code EBNA) and says so with the issue cigo_activity_unknown."
+        "text": "APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of a firm of the building activity is the CIGO (D.Lgs. 148/2015 art. 10 c. 1 lett. m: 'imprese industriali e artigiane dell'edilizia e affini'), charged also when EmployerProfile.activity is not stated, with the notice cigo_activity_unknown (meta.cigo_activity_default); an employer that states another activity is charged the FSBA of the other crafts (paid outside INPS, F24, code EBNA)."
       },
       {
         "kind": "info",
@@ -145,11 +146,79 @@
       },
       {
         "kind": "info",
-        "text": "STATED BY THE EMPLOYER: the hours of union bodies and of assembly of an operaio (Art. 91, PDF pp. 134-135: eight a month and ten a year), counted in PeriodFacts.ordinary_hours_worked; the damages withheld (Arts. 32, 60 and 88 F, pp. 61, 90 and 133; at most a tenth of the stipendio minimo a month for an impiegato) and an advance of the wage guarantee refused by INPS (Art. 12, p. 35), as a PersonalWithholding of kind EMPLOYER_ADVANCE; the EVR and the allowances of the local agreement (Art. 42, pp. 72-75), as second-level elements; the integration up to the pay of the province of the works (Art. 24 A, p. 48), as the ITS of that province. The engine checks none of these limits."
+        "text": "STATED BY THE EMPLOYER: the hours of union bodies and of assembly of an operaio (Art. 91, PDF pp. 134-135: eight a month and ten a year), counted in PeriodFacts.ordinary_hours_worked; the damages withheld (Arts. 32, 60 and 88 F, pp. 61, 90 and 133; at most a tenth of the stipendio minimo a month for an impiegato) and an advance of the wage guarantee refused by INPS (Art. 12, p. 35), as a PersonalWithholding of kind EMPLOYER_ADVANCE; the EVR and the allowances of the local agreement (Art. 42, pp. 72-75), as second-level elements; the integration up to the pay of the province of the works (Art. 24 A, p. 48), as the ITS of that province. The resignation after a suspension of more than two weeks (Art. 12, p. 35) has the notice indemnity with EmploymentPeriod.just_cause true; the run then charges the firm the NASpI contribution, which follows from the INPS rule on the resignations for just cause (L. 92/2012 art. 2 c. 31, INPS circ. 44/2013 par. 1), not from the CCNL. The engine checks none of these limits."
       },
       {
-        "kind": "info",
-        "text": "CUSTODI, GUARDIANI, PORTINAI, FATTORINI, USCIERI, INSERVIENTI (Art. 8 A, PDF p. 33): their minimi are those of the lettera b) of the table, which no signed text after the one of 1 October 2004 prints. The engine pays them as the operaio comune of level 1, which in 2026 is about 1.13 an hour more than 90% of it on 208 hours, the measure of 2004."
+        "kind": "simplification",
+        "capability": "base_salary",
+        "text": "CUSTODI, GUARDIANI, PORTINAI, FATTORINI, USCIERI, INSERVIENTI (Art. 8 A, PDF p. 33: 'per i quali valgono i minimi di paga base oraria di cui alla lettera b) della medesima tabella'): no signed text after the one of 1 October 2004 prints those minimi. Employment.roles names them (custode, guardiano, portinaio, fattorino, usciere, inserviente) and the run is then not payable. The amounts shown are those of the level stated: at level 1 9.31 an hour in 2026, about 1.13 more than the 8.17 that the measure of 2004 (90% on 208 hours) would give, about 235 a month on 208 hours; neither is a signed minimo of theirs. A custodian given as a plain level 1, without the role, is paid as level 1. The guardiano is one of them in the words of Art. 8 A, so the role that has the 8% of the night (Art. 22 n. 7) stops the run too.",
+        "monetary_impact": "unknown",
+        "limitation": {
+          "variant": "minimi_letter_b_custodians",
+          "applies_when": {
+            "trigger": "run",
+            "worker_categories": [
+              "operaio"
+            ],
+            "roles": [
+              "custode",
+              "fattorino",
+              "guardiano",
+              "inserviente",
+              "portinaio",
+              "usciere"
+            ]
+          },
+          "remediation": "Find the minimi of the lettera b) in force in a signed text (allegato A of the CCNL, or a Cassa Edile table that cites it) and pay them to these roles.",
+          "status": "unsourced",
+          "searched": [
+            {
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94",
+              "title": "CCNL of 20 May 2025: Art. 8 A (PDF p. 33) sends to the lettera b) of the table; Allegato A (p. 156) prints one table alone."
+            },
+            {
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224212",
+              "sha256": "2f0ed6307013f33074f2febb7bebb48911882c1d026590cdf1384c0b8bf0ee95",
+              "title": "Definitive text of 15 October 2025: the same, one table alone."
+            },
+            {
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151275",
+              "sha256": "21151e293fff26d8f37af92507556700a49402f0eb307431b34deab87e74229c",
+              "title": "Renewal of 4 May 2022: the minimi by level, no lettera b)."
+            },
+            {
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
+              "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf",
+              "title": "Renewal of 30 January 2020: the minimi, contingenza and EDR by level, no lettera b)."
+            },
+            {
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/436",
+              "sha256": "3409a54142ba97f5d48b3e07c56c7accb34b737ffe2e20f243426668c6d5c826",
+              "title": "Renewal of 24 January 2014: no lettera b)."
+            },
+            {
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/557",
+              "sha256": "b903ed6507a0f87c59eb89296ec012bd56589346bf1ede17131186d09583a20d",
+              "title": "Accord of 16 December 2010: no lettera b)."
+            },
+            {
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/91",
+              "sha256": "8f43e1b6ec71025a97f049344a5ecd6ae4e24fec2363ad26958a923013319606",
+              "title": "Renewal of 23 July 2008: names the lettera b) for the sickness of these workers and prints no such table."
+            },
+            {
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/986",
+              "sha256": "bc97117209fc2bfd329bc1495cd7732fd5a1ea898719dab8232fd4fe1c093682",
+              "title": "Accord of 5 July 2006: the minimi of 2006 and 2007 by level, no lettera b)."
+            },
+            {
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/656",
+              "sha256": "23376fa653cb048e50226ede92079d17cd9bc8417ba6bc809a0e4e7151d1dc5c",
+              "title": "CCNL of 1 October 2004, allegato A: the last text that prints the lettera b), with the minimi of 2004."
+            }
+          ]
+        }
       }
     ]
   },
@@ -6450,7 +6519,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
     "verification_status": "unverified",
-    "source_hash": "b3bc5596c86b71ba400e977136f17d5f9da7ec89d10f700350e1894ed01ec6f1",
+    "source_hash": "f5610dc0506717b4e7630923ea65ef04e9dc4a8c30fc520b493f457033683afe",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8379,7 +8448,8 @@
               "coefficient": "0.0574"
             }
           ],
-          "absence_reduction": true
+          "absence_reduction": true,
+          "disease_days": 274
         },
         "provenance": {
           "status": "verified",
@@ -8395,7 +8465,7 @@
             "section": "Art. 28 Trattamento in caso di infortunio sul lavoro o malattia professionale",
             "quote": "Durante l’assenza dal lavoro per infortunio o malattia professionale, l’impresa, entro i limiti della conservazione del posto di cui al presente articolo, è tenuta ad erogare mensilmente all’operaio non in prova un trattamento economico giornaliero pari all’importo che risulta moltiplicando le quote orarie sotto indicate della retribuzione costituita dal minimo di paga base, dalla indennità territoriale di settore e dall’indennità di contingenza, per il numero di ore corrispondente alla divisione per sette dell’orario contrattuale settimanale in vigore nella circoscrizione durante l’assenza per infortunio o malattia professionale. A partire dal 1° novembre 2004 è introdotta una prestazione collaterale, integrativa di quanto dovuto per legge dal datore di lavoro. [...] a) dal 1° giorno successivo al giorno di infortunio o dalla data di inizio della malattia professionale e fino al 90° giorno di assenza: 0,2538 b) dal 91° giorno in poi: 0,0574 [...] Il trattamento economico giornaliero come sopra determinato è corrisposto dall’impresa all’operaio per tutte le giornate indennizzate dall’I.N. A.I.L. comprese le domeniche. In caso di contratto di lavoro a tempo parziale, il trattamento economico giornaliero si ottiene moltiplicando le quote orarie di cui al settimo comma per il numero delle ore di lavoro giornaliere risultanti dalla divisione per sette dell’orario settimanale convenuto."
           },
-          "transformation": "Each calendar day of the inability, Sundays and holidays included, from day 1 after the injury (the injury day is 0) to day 90 at 0.2538 and from day 91 at 0.0574 of the hourly base (minimo and contingenza over the hourly divisor) times the weekly hours over seven: the contracted weekly hours of a part-time worker, else 40. Paid to the operai paid by the hour, beside the statutory waiting period and the INAIL indemnity, which INAIL pays to the worker. The indennità territoriale di settore is provincial and the bundle holds no table of it for this CCNL: the base takes the minimo and the contingenza. The impiegati and the quadri have their own treatment (injury_rules_by_category). The indennità territoriale di settore is among the elements the article names. An unjustified absence in the calendar month before the start takes 1/173 off the treatment for each hour (PDF pp. 56, 58).",
+          "transformation": "Each calendar day of the inability, Sundays and holidays included, from day 1 after the injury (the injury day is 0) to day 90 at 0.2538 and from day 91 at 0.0574 of the hourly base (minimo and contingenza over the hourly divisor) times the weekly hours over seven: the contracted weekly hours of a part-time worker, else 40. Paid to the operai paid by the hour, beside the statutory waiting period and the INAIL indemnity, which INAIL pays to the worker. The indennità territoriale di settore is provincial and the bundle holds no table of it for this CCNL: the base takes the minimo and the contingenza. The impiegati and the quadri have their own treatment (injury_rules_by_category). The indennità territoriale di settore is among the elements the article names. An unjustified absence in the calendar month before the start takes 1/173 off the treatment for each hour (PDF pp. 56, 58). An occupational disease (WorkInjuryEvent.disease_days_before) keeps the job, and the treatment and the accrual of the percentages with it (Art. 21, p. 42: 'nei limiti della conservazione del posto'), nine months, also in all within twelve (pp. 56-57): 274 days as for the sickness, the days stated before taken off. Without that fact an absence is paid as an injury, with a notice past the 274th day.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -11066,7 +11136,7 @@
           },
           {
             "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/4845",
-            "sha256": "97ddb72ba60f1982d2fb249d1cc7afc55aaf57eae74887e58ee0b2aba8bb59a3"
+            "sha256": "4d1e5efe57df18529d948cbe743c5fc8407134911459e5b662fde327969723bf"
           }
         ],
         "findings": [
@@ -11076,6 +11146,38 @@
           "OPEN: the minimi of the lettera b) of the table are in no signed text after 2004.",
           "OPEN: the contribution for the union representatives of the territory (Art. 91) has no amount in force: 9,000 lire a year (4.65 euro) in the accord of 21 July 1988.",
           "OPEN: the job retention of nine months of an occupational disease (Art. 28) is not counted."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-edilizia-artigianato-cna-custodians-and-cigo",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The minimi of the lettera b), the nine months of an occupational disease, the activity of the employer for the CIGO, the contribution for the union representatives (Art. 91) and the paid hours of the operai among the clauses with no amount.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "meta.cigo_provenance",
+          "coverage.notes.9.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/4845",
+            "sha256": "4d1e5efe57df18529d948cbe743c5fc8407134911459e5b662fde327969723bf"
+          }
+        ],
+        "findings": [
+          "A custodian was paid the level 1 as if it were his minimo: the run of these roles is now not payable.",
+          "The treatment of an occupational disease went on after the nine months of Art. 28.",
+          "A firm that stated no activity was charged the FSBA and stopped: it is now a building firm, 102.63 a month more at level 3 (661.23 to 763.86, up to 15 employees).",
+          "OPEN: Art. 91 B now rests on the accord of 23 November 2016 (Allegato G), which has no amount; the 7,500 and 1,500 lire a year are in point 5 of the accord of 21 July 1988, attached to the CCNL of 15 June 2000 and to that of 2004."
         ]
       }
     ]

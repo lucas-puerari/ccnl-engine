@@ -12,6 +12,9 @@ sixth of 40 hours, 74.935260 a day (81.601927 with the indennità):
 Art. 28 (pp. 57-58), injured on the 9th, unable until the 29th: twenty days at
 0.2538 of a seventh of the week: 11.240289 x 40 / 7 x 5.076 = 326.03, 310.96 after
 the same absence.
+Art. 28 (pp. 56-57), an occupational disease: "nove mesi consecutivi", also in all in
+twelve months: 274 days; past the 90th day 11.240289 x 40 / 7 x 0.0574 = 3.686815 a
+day: fifteen days 55.30, the 31 of March 114.29.
 Art. 87 (p. 132), a missed check: ten days lost, then half: eight payable days
 from the 12th at 0.3795, 227.50, are 113.75.
 """
@@ -86,6 +89,29 @@ def test_the_injury(absent: Decimal | None, weekly: int | None, pay: str) -> Non
         unjustified_absence_hours_before=absent,
     )
     assert _paid(event, weekly)["intg"] == Decimal(pay)
+
+
+@pytest.mark.parametrize(
+    ("started", "before", "pay"),
+    [
+        (date(2025, 6, 15), 0, "55.30"),
+        (date(2025, 9, 23), 100, "55.30"),
+        (date(2025, 6, 15), None, "114.29"),
+        (date(2025, 9, 23), 274, None),
+    ],
+    ids=["first", "after_100_days", "injury", "used_up"],
+)
+def test_an_occupational_disease_is_paid_nine_months(
+    started: date, before: int | None, pay: str | None
+) -> None:
+    """The 274th day is Sunday 15 March; an injury goes on to the recovery."""
+    event = WorkInjuryEvent(
+        injury_on=started,
+        ended_on=date(2026, 4, 30),
+        inail_ferie_pay=Decimal(0),
+        disease_days_before=before,
+    )
+    assert _paid(event).get("intg") == (None if pay is None else Decimal(pay))
 
 
 def test_a_missed_medical_check() -> None:

@@ -23,7 +23,8 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         _REPORTED,
         "unknown activity: the regime that excludes some activities is "
         "undetermined, with a blocker; a CCNL covering construction or "
-        "stone-working may also have an incomplete CIGO employer rate",
+        "stone-working takes its own default for the CIGO, with a notice (Edilizia "
+        "Artigianato: construction), or has an incomplete CIGO employer rate",
     ),
     "EmployerProfile.public_life_insurance": requires_fact(
         "inps_employee",
