@@ -335,7 +335,7 @@ agricoli is a floor is not settled (limitation
 The minimum of the month is the daily one times the days to pay (INAIL circ.
 25/2026 p. 7). INPS counts six days for a week whatever the days worked
 (UniEmens technical document pp. 55-56) and gives no example of a month paid
-in part. Our reading, for a worker paid by the month:
+in part. Our reading:
 
 | Month | Days or hours of the minimum |
 |---|---|
@@ -343,6 +343,7 @@ in part. Our reading, for a worker paid by the month:
 | With unpaid days | 26 less one for each day, less six for a week absent on all its working days |
 | With no day to pay | None: no minimum |
 | Part time with unpaid hours | Its hours of the month less the unpaid ones |
+| Paid by the hour, counted from the calendar | The Mondays to Saturdays of the month, 24 to 27; part time, the hours paid |
 | With a benefit of INPS or INAIL | None: the base is the pay (`insurer_benefit_paid`, circ. 6/2026 par. 1), also with a hire or an unpaid day in the month |
 
 A sickness or a leave the employer pays alone, in whole or in part, is time
@@ -372,7 +373,8 @@ The minimum also stays open, below the highest one the month can have, when:
 
 - nobody pays some days of a sickness or a leave (`days_paid_by_nobody`);
 - a part-timer is hired or leaves inside the month (`partial_month`);
-- the worker is paid by the hour (`paid_by_the_hour`);
+- the worker is paid by the hour (`paid_by_the_hour`), unless the hours are
+  counted from the calendar or are not fewer than those;
 - the CCNL gives no rule for the pay of the month (`month_pay_unknown`);
 - the run adds pay to a month another run posted (`pay_added_to_month`);
 - the contributions of the worker on the minimum are more than the pay left

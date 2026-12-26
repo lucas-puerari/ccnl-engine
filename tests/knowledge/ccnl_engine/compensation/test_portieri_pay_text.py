@@ -34,21 +34,14 @@ pytestmark = pytest.mark.census("portieri-fabbricati-confedilizia")
 @pytest.mark.parametrize(
     ("level", "base", "scatti"),
     [
-        ("B1", "1519.10", "34.60"),
-        ("B2", "1444.24", "31.14"),
-        ("B3", "1441.76", "31.14"),
-        ("B4", "1342.34", "27.68"),
-        ("B5", "1264.51", "20.76"),
         ("C3", "1795.94", "33.34"),
         ("C4", "1512.61", "26.66"),
         ("D1", "1439.90", "20.00"),
-        ("D2", "1438.58", "20.00"),
         ("D3", "1438.58", "20.00"),
-        ("D4", "1438.58", "20.00"),
     ],
 )
 def test_the_tables_of_2026(level: str, base: str, scatti: str) -> None:
-    """Tables B, C and D for 2026 and two increments of the profile."""
+    """Tables C and D for 2026 and two increments of the profile."""
     result = month(level, 4)
 
     assert item(result, "base_salary") == Decimal(base)
@@ -67,12 +60,12 @@ def test_the_first_job_of_an_office_clerk() -> None:
 @pytest.mark.parametrize(
     ("level", "months", "pay"),
     [
-        ("B1", 0, "1215.28"),
-        ("B1", 12, "1291.24"),
-        ("B1", 24, "1367.19"),
+        ("B1", 0, "1273.69"),
+        ("B1", 12, "1353.29"),
+        ("B1", 24, "1432.90"),
         ("C3", 0, "1436.75"),
-        ("B2", 8, "1227.60"),
-        ("B4", 0, "1073.87"),
+        ("B2", 8, "1286.56"),
+        ("B4", 0, "1125.54"),
         ("C4", 0, "1210.09"),
         ("C4", 8, "1285.72"),
         ("C4", 16, "1361.35"),
@@ -81,7 +74,11 @@ def test_the_first_job_of_an_office_clerk() -> None:
     ],
 )
 def test_the_thirds_of_the_apprenticeship(level: str, months: int, pay: str) -> None:
-    """80%, 85% and 90% of the month of the profile, from month 12 or 8 on."""
+    """80%, 85% and 90% of the month of the profile, from month 12 or 8 on.
+
+    The profiles B are paid the 181.33 hours of April, at the hour of that
+    percentage: 1,291.24 / 173 = 7.463 for a B1 in the second year.
+    """
     result = month(
         level,
         4,
@@ -101,6 +98,10 @@ def test_the_thirds_of_the_apprenticeship(level: str, months: int, pay: str) -> 
         ("B2", date(1984, 1, 1), "166.08"),
         ("B5", date(1998, 1, 1), "91.69"),
         ("A3", date(2000, 1, 1), "77.75"),
+        ("A3", date(1980, 1, 1), "104.25"),
+        ("A3", date(1979, 12, 1), "102.00"),
+        ("A4", date(1975, 1, 1), "102.00"),
+        ("A3", date(1970, 12, 1), "95.28"),
         ("A6", date(1999, 1, 1), "70.00"),
         ("D3", date(2005, 1, 1), "60.00"),
         ("D4", date(2010, 1, 1), "40.00"),
@@ -113,7 +114,7 @@ def test_the_old_and_the_new_increments(
 ) -> None:
     """Each increment at the amount of its day, on the service of art. 129.
 
-    In April 2026:
+    In April 2026, or on the thirteenth, a whole month, for B and D4:
 
     - C4 of 1998: nine, one of January 2001 at 10.33 and eight at 13.33;
     - C3 of 1985, counted from 1995: ten, 1998 and 2001 at 12.91, one of
@@ -122,17 +123,28 @@ def test_the_old_and_the_new_increments(
     - B2 of 1984: twelve, six up to 2002 at 12.11 and six at 15.57;
     - B5 of 1998: nine, one at 8.65 and eight at 10.38;
     - A3 of 2000: eight, one at 7.75 and seven at 10.00;
+    - A3 of January 1980: the eighth matures on 1 January 2004, seven at 7.75 and
+      five at 10.00, 104.25; of December 1979: the eighth on 1 December 2003, 62.00
+      and four at 10.00, as for who came in 1975;
+    - A3 of December 1970: one of December 1973 at 1.03, seven at 7.75, four at
+      10.00;
     - A6 of 1999, counted from December 2003: seven at 10.00;
     - D3 of 2005 from April 2008: six; D4 of 2010 from January 2013: four;
     - D1: 36 months are complete on 1 April 2026 for who was hired on the 1st.
     """
-    result = month(level, 4, employment_period=EmploymentPeriod(hired))
+    run = PayrollRun.thirteenth(2026, 12) if level[0] == "B" or level == "D4" else None
+    result = month(
+        level, 12 if run else 4, run=run, employment_period=EmploymentPeriod(hired)
+    )
 
     assert item(result, "seniority") == (None if paid is None else Decimal(paid))
 
 
 def test_a_cleaner_of_a_few_hours() -> None:
-    """A B5 of 6 hours: 15% of 189.68 and of 3.11 of increments, 28.92."""
+    """A B5 of 6 hours in April: 21 x 1.2 hours and two of holiday, 27.2.
+
+    15% of 1,264.51 and of 20.76 of increments, 192.79 / 173 x 27.2 = 30.31.
+    """
     result = month(
         "B5",
         4,
@@ -140,7 +152,7 @@ def test_a_cleaner_of_a_few_hours() -> None:
         full_time_weekly_hours=WeeklyHours(Decimal(40)),
     )
 
-    assert item(result, "allowance_B5_ORARIO_RIDOTTO") == Decimal("28.92")
+    assert item(result, "allowance_B5_ORARIO_RIDOTTO") == Decimal("30.31")
 
 
 def test_the_third_element_of_the_old_agreements() -> None:

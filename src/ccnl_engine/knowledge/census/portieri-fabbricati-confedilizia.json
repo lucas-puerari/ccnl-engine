@@ -140,12 +140,12 @@
       "calculation": "src/ccnl_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B1-0-1215.28]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B1-12-1291.24]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B1-24-1367.19]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B1-0-1273.69]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B1-12-1353.29]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B1-24-1432.90]",
         "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[C3-0-1436.75]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B2-8-1227.60]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B4-0-1073.87]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B2-8-1286.56]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B4-0-1125.54]",
         "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[C4-0-1210.09]",
         "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[C4-8-1285.72]",
         "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[C4-16-1361.35]",
@@ -165,9 +165,22 @@
       "discriminant": "b1_b5",
       "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The pay by the hour of B, D2 and D4 (arts. 122 and 124) is still paid as a month: the month of the table is right for 173 hours, not for the hours of each month."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B1]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B2]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B3]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B4]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B5]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B1-1592.11-36.27]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B2-1513.77-32.64]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B3-1511.05-32.64]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B4-1406.97-29.01]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B5-1325.37-21.76]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_month_follows_its_days[february]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_month_follows_its_days[march]"
+      ],
+      "remediation": "Recheck Table B and its hourly values (PDF p. 10) and art. 122 (p. 74) when the text changes."
     },
     {
       "id": "base_salary_b5_under_eight_hours",
@@ -250,9 +263,15 @@
       "discriminant": "d1_d4",
       "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The pay by the hour of B, D2 and D4 (arts. 122 and 124) is still paid as a month: D1 and D3 are right (tests of Table D); D2 and D4 are paid by the hour."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[D2]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[D2-1507.79-20.96]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[D4-1507.79-20.96]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_tables_of_2026[D1-1439.90-20.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_tables_of_2026[D3-1438.58-20.00]"
+      ],
+      "remediation": "Recheck Table D and its hourly values (PDF p. 12) and art. 124 (p. 75) when the text changes. D1 and D3 are paid by the month."
     },
     {
       "id": "base_salary_hourly_divisors_by_profile",
@@ -396,9 +415,9 @@
       "discriminant": "housing_release",
       "rule": "ccnl/portieri-fabbricati-confedilizia:death_benefit",
       "calculation": "death_benefit",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 142 c. 3 (PDF p. 83): EUR 1,600 gross, in equal parts to who lived with the porter who died, when they leave the lodging within four months. It is due to them, not to the worker, after the last run of the worker: to be decided whether the run holds it."
+      "remediation": "Art. 142 c. 3 (PDF p. 83): EUR 1,600 gross from the employer, in equal parts to who lived with the porter who died, when they leave the lodging within four months. The Cassa refunds it to an employer in order with its contributions (art. 106 c. 8). It is not pay of the worker and is due to them after his last run: the page of the agreement says it."
     },
     {
       "id": "fixed_allowances_a1_a2_a5_extra_stairs",
@@ -902,9 +921,9 @@
       "discriminant": "fifteen_days",
       "rule": "ccnl/portieri-fabbricati-confedilizia:marriage_leave",
       "calculation": "marriage_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The pay by the hour of B, D2 and D4 (arts. 122 and 124) is still paid as a month: the fifteen days cost nothing to who is paid by the month; by the hour they are to be paid."
+      "remediation": "Art. 87: fifteen calendar days: a paid leave of a worker paid by the month: the pay runs on unchanged and no line is due. By the hour (B, D2, D4) its hours stay among those the engine counts from the calendar, and are in the hours the caller states, as the notice of the run says. The marriage allowance of INPS is of the operai of industry and craft alone."
     },
     {
       "id": "maternity_prenatal_visits",
@@ -917,9 +936,9 @@
       "discriminant": "prenatal_visits",
       "rule": "ccnl/portieri-fabbricati-confedilizia:maternity",
       "calculation": "maternity",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The pay by the hour of B, D2 and D4 (arts. 122 and 124) is still paid as a month: the hours cost nothing to who is paid by the month; by the hour they are to be paid."
+      "remediation": "Art. 92: the hours of the prenatal visits: a paid leave of a worker paid by the month: the pay runs on unchanged and no line is due. By the hour (B, D2, D4) its hours stay among those the engine counts from the calendar, and are in the hours the caller states, as the notice of the run says."
     },
     {
       "id": "night_work_ordinary_22_06",
@@ -1160,9 +1179,9 @@
       "discriminant": "bereavement",
       "rule": "ccnl/portieri-fabbricati-confedilizia:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The pay by the hour of B, D2 and D4 (arts. 122 and 124) is still paid as a month: the three days cost nothing to who is paid by the month; by the hour they are to be paid."
+      "remediation": "Art. 85: three days: a paid leave of a worker paid by the month: the pay runs on unchanged and no line is due. By the hour (B, D2, D4) its hours stay among those the engine counts from the calendar, and are in the hours the caller states, as the notice of the run says."
     },
     {
       "id": "paid_leave_medical_prevention_2026",
@@ -1175,9 +1194,9 @@
       "discriminant": "medical_prevention_2026",
       "rule": "ccnl/portieri-fabbricati-confedilizia:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The pay by the hour of B, D2 and D4 (arts. 122 and 124) is still paid as a month: the day costs nothing to who is paid by the month; by the hour it is to be paid."
+      "remediation": "Art. 84 c. 8: one day a year for the medical prevention: a paid leave of a worker paid by the month: the pay runs on unchanged and no line is due. By the hour (B, D2, D4) its hours stay among those the engine counts from the calendar, and are in the hours the caller states, as the notice of the run says."
     },
     {
       "id": "parental_leave_hourly",
@@ -1211,7 +1230,11 @@
       "scenarios": [
         "tests/mutation/ccnl_engine/compensation/test_portieri_a_profiles.py::test_a_profile_post_2004_seniority_increment[A1]",
         "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A3-hired5-77.75]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A6-hired6-70.00]"
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A6-hired10-70.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A3-hired6-104.25]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A3-hired7-102.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A4-hired8-102.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A3-hired9-95.28]"
       ],
       "remediation": "Recheck the linked test against Art. 125 when the text changes"
     },
@@ -1233,10 +1256,10 @@
         "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[B1-hired2-134.94]",
         "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[B2-hired3-166.08]",
         "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[B5-hired4-91.69]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D3-hired7-60.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D4-hired8-40.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D1-hired9-None]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D1-hired10-10.00]"
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D3-hired11-60.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D4-hired12-40.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D1-hired13-None]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D1-hired14-10.00]"
       ],
       "remediation": "Recheck arts. 126 to 129 (PDF pp. 76-78) when the text changes."
     },
@@ -1346,7 +1369,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_a_holiday_on_the_weekly_rest",
         "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_a_holiday_in_a_sickness[A3-106.10]",
         "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_a_holiday_in_a_sickness[C4-118.41]",
-        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_a_holiday_in_a_sickness[B1-119.52]"
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_a_holiday_in_a_sickness[B1-119.75]"
       ],
       "remediation": "Recheck art. 79 c. 4 (PDF p. 56) when the text changes."
     },
@@ -1361,9 +1384,13 @@
       "discriminant": "hourly_paid_holiday",
       "rule": "ccnl/portieri-fabbricati-confedilizia:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The pay by the hour of B, D2 and D4 (arts. 122 and 124) is still paid as a month: art. 79 c. 3 b pays a holiday of theirs 1/6 of the week."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B4-1406.97-29.01]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_holidays_on_a_sunday_and_in_a_sickness",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_a_week_of_six_days"
+      ],
+      "remediation": "Recheck art. 79 c. 3 b and c. 4 (PDF p. 56) when the text changes."
     },
     {
       "id": "sunday_holiday_worked_40pct",

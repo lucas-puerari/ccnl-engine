@@ -57,6 +57,6 @@ def test_the_former_festivities_of_june(
 
 def test_no_day_without_a_daily_quota(monkeypatch: pytest.MonkeyPatch) -> None:
     """A CCNL whose divisor the engine does not apply pays none of them."""
-    monkeypatch.setattr(services, "divisor", lambda *_: None)
+    monkeypatch.setattr(services, "day_divisor", lambda *_: None)
 
     assert _FURTHER not in {i.item_id for i in _june().pay_items}

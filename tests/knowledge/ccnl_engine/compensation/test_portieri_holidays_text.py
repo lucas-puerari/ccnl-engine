@@ -10,7 +10,7 @@ Corpus Domini e S. Pietro e Paolo)" is due "la normale paga in denaro (1/26
 [...])"; or a rest day in its place.
 
 A day of an A3 with two scatti is 1,379.32 / 26 = 53.05; of a C4, 1,539.27 / 26 =
-59.20; of a B1, 1,553.70 / 26 = 59.76.
+59.20.
 """
 
 from __future__ import annotations
@@ -60,12 +60,13 @@ def test_a_holiday_on_the_weekly_rest() -> None:
 
 
 @pytest.mark.parametrize(
-    ("level", "paid"), [("A3", "106.10"), ("C4", "118.41"), ("B1", "119.52")]
+    ("level", "paid"), [("A3", "106.10"), ("C4", "118.41"), ("B1", "119.75")]
 )
 def test_a_holiday_in_a_sickness(level: str, paid: str) -> None:
     """Sick from 1 to 10 June: 2 June is paid whole, Corpus Domini is not worked.
 
-    With 29 June the month pays two days.
+    With 29 June the month pays two days: a B1, paid by the hour, a sixth of 40
+    hours for each, 2 x 1,553.70 / 173 x 6.67 = 119.75.
     """
     assert item(month(level, 6, _SICK), "further_holiday") == Decimal(paid)
 

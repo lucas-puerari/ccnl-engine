@@ -189,7 +189,7 @@ def test_an_hourly_pay_is_of_somebody() -> None:
     """Without categories, rates or every worker the clause pays nobody."""
     record = RuleProvenance.model_validate({"status": "missing"})
     assert HourlyPay(every_worker=True, provenance=record).every_worker
-    with pytest.raises(ValueError, match="categories, every_worker or rates"):
+    with pytest.raises(ValueError, match="categories, levels, every_worker or rates"):
         HourlyPay(provenance=record)
 
 

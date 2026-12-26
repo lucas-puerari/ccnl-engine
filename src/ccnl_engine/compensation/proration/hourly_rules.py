@@ -13,7 +13,8 @@ from ccnl_engine.types import present
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.capability.rule.services import Rule
-    from ccnl_engine.compensation.hourly.models import HourlyPay, HourlyRate
+    from ccnl_engine.compensation.hourly.models import HourlyPay
+    from ccnl_engine.compensation.hourly.rate.models import HourlyRate
     from ccnl_engine.employment.fact.inputs import WeeklyHours
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
