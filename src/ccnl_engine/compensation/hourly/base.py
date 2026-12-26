@@ -25,9 +25,9 @@ def eligible(percentage: HourlyPercentage, allowance: Allowance) -> bool:
 
     Returns:
         ``True`` for a named allowance, or an individual, territorial or
-        company element the clause includes.
+        company element the clause includes and does not name as excluded.
     """
-    return (
+    return allowance.code not in percentage.excluded and (
         allowance.code in percentage.base_allowances
         or (percentage.include_individual and allowance.individual)
         or (percentage.include_territorial and allowance.territorial)
