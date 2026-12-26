@@ -59,8 +59,8 @@ def test_a_sum_of_the_ccnl_has_no_incidence(amount: Decimal) -> None:
     """Paid whole, out of the 4.95%, the 18.5% and the TFR."""
     plain, paid = _items(), _items(BonusEvent(_DAY, amount))
     assert paid["2026-03-regular_evt0"] == amount
-    assert paid["riposi_annui"] == plain["riposi_annui"] == Decimal("99.29")
-    assert paid["cassa_edile"] == plain["cassa_edile"] == Decimal("371.09")
+    assert paid["riposi_annui"] == plain["riposi_annui"] == Decimal("99.32")
+    assert paid["cassa_edile"] == plain["cassa_edile"] == Decimal("371.18")
     # the TFR loses the 0.50% of the higher INPS base and gains nothing
     assert Decimal(0) <= plain["tfr"] - paid["tfr"] <= Decimal("0.50")
 
@@ -101,10 +101,9 @@ def test_the_local_rate_of_a_place(condition: str, rate: str, pay: str) -> None:
 def test_eight_paid_hours_of_leave() -> None:
     """168 worked and 8 of assembly are 176: minimo and contingenza of 8 more.
 
-    1,452.56 x 8 / 173 = 67.17 and 519.16 x 8 / 173 = 24.01, 24.00 between the
-    two months, each rounded: 528.16 less 504.16.
+    8.40 x 8 = 67.20 and 3.00 x 8 = 24.00.
 
-    The 4.95% goes from 94.78 to 99.29 and the 18.5% from 354.22 to 371.09.
+    The 4.95% goes from 94.80 to 99.32 and the 18.5% from 354.31 to 371.18.
     """
     worked, paid = _items(hours=168), _items(hours=168 + 8)
     gained = {
@@ -112,16 +111,16 @@ def test_eight_paid_hours_of_leave() -> None:
         for code in ("base_salary", "allowance_CONTINGENZA")
     }
     assert gained == {
-        "base_salary": Decimal("67.17"),
+        "base_salary": Decimal("67.20"),
         "allowance_CONTINGENZA": Decimal("24.00"),
     }
     assert (worked["riposi_annui"], paid["riposi_annui"]) == (
-        Decimal("94.78"),
-        Decimal("99.29"),
+        Decimal("94.80"),
+        Decimal("99.32"),
     )
     assert (worked["cassa_edile"], paid["cassa_edile"]) == (
-        Decimal("354.23"),
-        Decimal("371.09"),
+        Decimal("354.31"),
+        Decimal("371.18"),
     )
 
 
@@ -136,10 +135,10 @@ def test_a_course_on_a_saturday() -> None:
 @pytest.mark.parametrize(
     ("monthly", "profit", "leave", "cassa", "overtime"),
     [
-        # 116.20 x 176 / 173 = 118.22, on 2,005.91 + 118.22 = 2,124.13
-        ("116.20", "118.22", "105.14", "392.96", "130.34"),
-        # 72.63 x 176 / 173 = 73.89, on 2,079.80
-        ("72.63", "73.89", "102.95", "384.76", "127.62"),
+        # 116.20 x 176 / 173 = 118.22, on 2,006.40 + 118.22 = 2,124.62
+        ("116.20", "118.22", "105.17", "393.05", "130.34"),
+        # 72.63 x 176 / 173 = 73.89, on 2,080.29
+        ("72.63", "73.89", "102.97", "384.85", "127.62"),
     ],
     ids=["piece_worker_8", "helper_5"],
 )
@@ -169,9 +168,9 @@ def test_the_profit_of_the_piecework(
 def test_the_percentages_of_a_half_time() -> None:
     """Art. 78 (p. 69): 88 hours of 20 a week, half of the 176 of 40.
 
-    11.397225 x 88 = 1,002.96: 4.95% is 49.65 and 18.5% is 185.55.
+    11.40 x 88 = 1,003.20: 4.95% is 49.66 and 18.5% is 185.59.
     """
     result = building_payslip("edilizia-ance 3 operaio", hours=88, weekly=20)
     paid = {i.item_id.split("_2026")[0]: i.amount for i in result.pay_items}
-    assert paid["riposi_annui"] == Decimal("49.65")
-    assert paid["cassa_edile"] == Decimal("185.55")
+    assert paid["riposi_annui"] == Decimal("49.66")
+    assert paid["cassa_edile"] == Decimal("185.59")

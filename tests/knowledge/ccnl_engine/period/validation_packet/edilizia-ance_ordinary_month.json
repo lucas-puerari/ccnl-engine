@@ -48,75 +48,74 @@
   "outputs": [
     {
       "output": "base_salary",
-      "value": "1329.98",
+      "value": "1330.56",
       "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "explained_difference",
-      "explanation": "PagheOpen 1330.56 = 176 hours at 7.56, a row of its own table, against 1329.98 = 1307.31 / 173 x 176. The program holds the amounts of an hour cut to two decimals; Allegato A (coordinated text of 2025, PDF p. 110) divides the monthly minimo by 173 ('dividendo per 173 i minimi tabellari della classificazione. L’ammontare così ottenuto verrà moltiplicato per le ore lavorate'), and its own table of the hourly minimi prints two decimals, 7,56. The 0.58 is that rounding."
+      "result": "match"
     },
     {
       "output": "gross",
-      "value": "2566.04",
+      "value": "2567.85",
       "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "PagheOpen 2082.08 = 176 x 11.83, from its own table (7.56, 2.99, 0.06 and 1.22 an hour), against 2566.04. The program pays the hours alone. The engine adds the two percentages of art. 24 point 4 on 2070.09, the pay without the EDR as the Cassa Edile of Catania reckons them: 102.47 of riposi annui (4.95%, art. 5 B, PDF p. 11) and 382.97 of ferie and gratifica natalizia (18.50%, art. 18). The hourly amounts of the program at two decimals are 1.48 more. 102.47 + 382.97 - 1.48 = 483.96."
+      "explanation": "PagheOpen 2082.08 = 176 x 11.83, from its own table (7.56, 2.99, 0.06 and 1.22 an hour), against 2567.85. The four elements are the same to the cent. The program pays the hours alone; the engine adds the two percentages of art. 24 point 4 on 2071.52, the pay without the EDR as the Cassa Edile of Catania reckons them: 102.54 of riposi annui (4.95%, art. 5 B, PDF p. 11) and 383.23 of ferie and gratifica natalizia (18.50%, art. 18). 102.54 + 383.23 = 485.77."
     },
     {
       "output": "employee_contributions",
-      "value": "244.08",
+      "value": "244.27",
       "perimeter": "INPS contributions withheld from the worker in the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "PagheOpen 197.58 = 9.49% of 2082, against 244.08 = 9.49% of 2572: the same rate, its own row of 'Industria edile', more than 15 and up to 50 employees. The 490 of base are the 483.96 of the gross and 15% of the 38.50 of A.P.E. paid to the Cassa Edile (L. 153/1969 art. 12, 'nella misura pari al 15 per cento del loro ammontare'), rounded to the euro. 490 x 9.49% = 46.50."
+      "explanation": "PagheOpen 197.58 = 9.49% of 2082, against 244.27 = 9.49% of 2574: the same rate, its own row of 'Industria edile', more than 15 and up to 50 employees. The 492 of base are the 485.77 of the gross and 15% of the 38.53 of A.P.E. paid to the Cassa Edile (L. 153/1969 art. 12, 'nella misura pari al 15 per cento del loro ammontare'), rounded to the euro. 492 x 9.49% = 46.69."
     },
     {
       "output": "employer_contributions",
-      "value": "883.08",
+      "value": "883.77",
       "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "PagheOpen 713.71 = 34.28% of 2082, against 883.08 = 34.28% of 2572 + 1.40: the same rate, which the cost table of the Cassa Edile of Matera from 1 March 2026 prints too, by component (23.81, 1.61, 0.60, 4.70, 0.68, 0.20, 2.22 and 0.46). 490 x 34.28% = 167.97 on the base explained above, and the 1.40 of the 10% INPS solidarity contribution on the 14.00 of Prevedi, which the provider does not know."
+      "explanation": "PagheOpen 713.71 = 34.28% of 2082, against 883.77 = 34.28% of 2574 + 1.40: the same rate, which the cost table of the Cassa Edile of Matera from 1 March 2026 prints too, by component (23.81, 1.61, 0.60, 4.70, 0.68, 0.20, 2.22 and 0.46). 492 x 34.28% = 168.66 on the base explained above, and the 1.40 of the 10% INPS solidarity contribution on the 14.00 of Prevedi, which the provider does not know."
     },
     {
       "output": "tax",
-      "value": "221.92",
+      "value": "222.31",
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "PagheOpen 141.42 against 221.92 (214.18 + substitute tax 7.74). The taxable of the month is 437.46 more (483.96 of gross less 46.50 of INPS): 100.62 at 23%. The work deduction of art. 13 TUIR goes from 207.08 to 199.35, on the higher income of the year (23,223.58): 7.73. The renewal of 21 February 2025 pays 154.74 of the month: with 30,000 of employment income in 2025 it leaves the IRPEF base, 35.59 less, and pays 5%, 7.74 (L. 199/2025 art. 1 c. 7), which the program does not apply. 100.62 + 7.73 - 35.59 + 7.74 = 80.50."
+      "explanation": "PagheOpen 141.42 against 222.31 (214.57 + substitute tax 7.74). The renewal of 21 February 2025 pays 154.81 of the month: with 30,000 of employment income in 2025 it leaves the IRPEF base and pays 5%, 7.74 (L. 199/2025 art. 1 c. 7), which the program does not apply. The gross tax is 498.82, 23% of 2567.85 - 244.27 - 154.81, against 433.43, 23% of 2082.08 - 197.5818: 65.39 more. The work deduction of art. 13 TUIR goes from 207.08 to 199.32, on the higher income of the year (23,227.50): 7.76. 65.39 + 7.76 + 7.74 = 80.89."
     },
     {
       "output": "net",
-      "value": "1806.09",
+      "value": "1807.11",
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "PagheOpen 1743.08 against 1806.09: 483.96 of gross, less 46.50 of INPS, 80.50 of tax and the 293.95 (14.20%) of the 18.50% that the firm withholds and pays to the Cassa Edile (art. 18, Allegato D)."
+      "explanation": "PagheOpen 1743.08 against 1807.11: 485.77 of gross, less 46.69 of INPS, 80.89 of tax and the 294.16 (14.20%) of the 18.50% that the firm withholds and pays to the Cassa Edile (art. 18, Allegato D)."
     },
     {
       "output": "tfr",
-      "value": "176.44",
+      "value": "176.56",
       "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "PagheOpen 143.82 = 2082.08 / 13.5 - 0.5% of 2082, against 176.44 = 2555.53 / 13.5 - 0.5% of 2572. Art. 33 (PDF p. 35) puts in the base 'esclusivamente' the listed elements, 'trattamento economico di cui all’art. 18' and 'percentuale per i riposi annui' among them, and not the EDR (10.51). 473.45 / 13.5 = 35.07, less 2.45 of the 0.5%: 32.62."
+      "explanation": "PagheOpen 143.82 = 2082.08 / 13.5 - 0.5% of 2082, against 176.56 = 2557.29 / 13.5 - 0.5% of 2574. Art. 33 (PDF p. 35) puts in the base 'esclusivamente' the listed elements, 'trattamento economico di cui all’art. 18' and 'percentuale per i riposi annui' among them, and not the EDR (10.56). 475.21 / 13.5 = 35.20, less 2.46 of the 0.5%: 32.74."
     },
     {
       "output": "employer_cost",
-      "value": "3678.06",
+      "value": "3680.71",
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "Provider total by components 2939.61 = gross 2082.08 + INPS 713.71 + TFR 143.82: the sum is ours, as the program stores no employer cost, and it computed neither the Cassa Edile nor Prevedi nor INAIL. Engine 3678.06 = 2566.04 + 883.08 + 176.44 + 14.00 of Prevedi + 38.50 of A.P.E. The 738.45 is 483.96 of gross, 169.37 of INPS, 32.62 of TFR and 52.50 of the two funds. INAIL is outside both: the inputs give no premium rate."
+      "explanation": "Provider total by components 2939.61 = gross 2082.08 + INPS 713.71 + TFR 143.82: the sum is ours, as the program stores no employer cost, and it computed neither the Cassa Edile nor Prevedi nor INAIL. Engine 3680.71 = 2567.85 + 883.77 + 176.56 + 14.00 of Prevedi + 38.53 of A.P.E. The 741.10 is 485.77 of gross, 170.06 of INPS, 32.74 of TFR and 52.53 of the two funds. INAIL is outside both: the inputs give no premium rate."
     }
   ],
   "review": {
@@ -170,7 +169,7 @@
     },
     "date": "2026-12-26",
     "reason": "Same synthetic inputs computed by an independent payroll program on its own pay table",
-    "closure_evidence": "INPS rates of the worker and of the employer equal on the rows of the program; the gross differs by the 4.95% and the 18.50% the program does not pay and by its hourly amounts at two decimals; the contributions by the base that follows, 15% of the A.P.E. and the solidarity contribution on Prevedi; tax by the taxable, the work deduction and the 5% on the renewal increment; the TFR by the base of art. 33; net and cost by those and by the sums for the Cassa Edile",
+    "closure_evidence": "INPS rates of the worker and of the employer equal on the rows of the program; the pay of the hours is equal to the cent, and the gross differs by the 4.95% and the 18.50% the program does not pay; the contributions by the base that follows, 15% of the A.P.E. and the solidarity contribution on Prevedi; tax by the taxable, the work deduction and the 5% on the renewal increment; the TFR by the base of art. 33; net and cost by those and by the sums for the Cassa Edile",
     "artifact_sha256": "738391cf97def72b9df2fa26bfe2cc3c474c32ab1a529f7178e87b4e2e4aad75",
     "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
   }

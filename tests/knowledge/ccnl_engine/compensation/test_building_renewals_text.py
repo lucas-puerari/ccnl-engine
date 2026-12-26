@@ -84,12 +84,12 @@ def test_the_increment_of_a_clerk_is_the_sum_of_the_tranches(
 @pytest.mark.parametrize(
     ("worker", "increment", "tax"),
     [
-        pytest.param("edilizia-ance 1 operaio", "126.24", "6.31", id="ance-1"),
-        pytest.param("edilizia-ance 2 operaio", "147.70", "7.39", id="ance-2"),
-        pytest.param("edilizia-ance 3 operaio", "164.12", "8.21", id="ance-3"),
-        pytest.param("edilizia-ance 4 operaio", "176.74", "8.84", id="ance-4"),
+        pytest.param("edilizia-ance 1 operaio", "126.27", "6.31", id="ance-1"),
+        pytest.param("edilizia-ance 2 operaio", "147.77", "7.39", id="ance-2"),
+        pytest.param("edilizia-ance 3 operaio", "164.19", "8.21", id="ance-3"),
+        pytest.param("edilizia-ance 4 operaio", "176.70", "8.84", id="ance-4"),
         pytest.param(
-            "edilizia-ance 4 operaio caposquadra", "194.41", "9.72", id="caposquadra"
+            "edilizia-ance 4 operaio caposquadra", "194.38", "9.72", id="caposquadra"
         ),
         pytest.param("edilizia-artigianato-cna 4 operaio", "148.48", "7.42", id="cna"),
         pytest.param(

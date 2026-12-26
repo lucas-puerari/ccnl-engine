@@ -20,7 +20,11 @@ from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.compensation.hardship.models import HardshipAllowances
 from ccnl_engine.compensation.hourly.absence.models import AbsencePercentage
 from ccnl_engine.compensation.hourly.month.models import MonthHours
-from ccnl_engine.compensation.hourly.rate.models import HourlyRate, SubsectorRise
+from ccnl_engine.compensation.hourly.rate.models import (
+    HourlyRate,
+    PrintedHour,
+    SubsectorRise,
+)
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
@@ -190,6 +194,8 @@ class HourlyPay(BaseModel):
             higher level at the pay of that level (Edilizia ANCE Art. 3), as
             ``ContributableHours.at_levels`` states them; ``None`` when the
             data hold none.
+        printed_hour: Elements whose hour the CCNL prints in cents, ``None``
+            to pay the hours on the monthly amounts, rounded once.
         provenance: Source of the clause.
 
     Raises:
@@ -215,6 +221,7 @@ class HourlyPay(BaseModel):
     supplementary_provenance: RuleProvenance | None = None
     hardship: HardshipAllowances | None = None
     higher_duties: RuleProvenance | None = None
+    printed_hour: PrintedHour | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -268,13 +275,15 @@ class HourlyPay(BaseModel):
         if unknown:
             msg = f"hourly_pay names unknown levels {unknown}"
             raise ValueError(msg)
-        for percentage in self.percentages:
-            unknown = sorted(set(percentage.base_allowances) - allowances)
+        named = [
+            (f"percentage {p.code!r}", p.base_allowances) for p in self.percentages
+        ]
+        if self.printed_hour is not None:
+            named.append(("printed_hour", self.printed_hour.allowances))
+        for name, codes in named:
+            unknown = sorted(set(codes) - allowances)
             if unknown:
-                msg = (
-                    f"hourly_pay percentage {percentage.code!r} names unknown "
-                    f"allowances {unknown}"
-                )
+                msg = f"hourly_pay {name} names unknown allowances {unknown}"
                 raise ValueError(msg)
 
     def holiday_hours_of(self, level_code: str | None) -> Decimal | None:

@@ -46,15 +46,15 @@ def _ape(
 @pytest.mark.parametrize(
     ("province", "expected"),
     [
-        # 1,971.72 / 173 x 176 = 2,005.91, x 2.63% and x 2.52%
-        ("IT-MO", "52.76"),
-        ("IT-AN", "50.55"),
+        # (8.40 + 3.00) x 176 = 2,006.40, x 2.63% and x 2.52%
+        ("IT-MO", "52.77"),
+        ("IT-AN", "50.56"),
         # no ITS of Firenze is known for March 2026; x 2.75%
-        ("IT-FI", "55.16"),
+        ("IT-FI", "55.18"),
         # plus an ITS of 1.48, 1.37 and 1.35 an hour; x 3.16%, 2.18%, 3.02%
-        ("IT-UD", "71.62"),
-        ("IT-CA", "48.99"),
-        ("IT-PG", "67.75"),
+        ("IT-UD", "71.63"),
+        ("IT-CA", "49.00"),
+        ("IT-PG", "67.77"),
     ],
     ids=["IT-MO", "IT-AN", "IT-FI", "IT-UD", "IT-CA", "IT-PG"],
 )
@@ -72,9 +72,9 @@ def test_a_month_of_a_province_without_a_cassa_table(
         (120, None, "49"),
         # a half time of 88 hours: no reduction
         (88, 20, "49"),
-        # 173.33 - 112 = 61.33 hours of absence: 1,971.72 and the EDR 10.33 over
-        # 173 and the ITS 1.49, x 112 = 1,450.06, x 3.04%
-        (112, None, "44.08"),
+        # 173.33 - 112 = 61.33 hours of absence: 8.40, 3.00, the EDR 0.06
+        # and the ITS 1.49, x 112 = 1,450.40, x 3.04%
+        (112, None, "44.09"),
     ],
     ids=["short_month", "half_time", "sixty_hours_away"],
 )

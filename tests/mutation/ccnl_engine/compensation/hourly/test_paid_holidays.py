@@ -60,22 +60,22 @@ def _run(holidays: int | None, *, part_time: bool = False) -> PeriodResult:
 
 
 def test_one_weekday_holiday_is_paid_in_addition_to_worked_hours() -> None:
-    """160 worked + one January holiday x 8 = 168 paid: 1,904.44 gross.
+    """160 worked + one January holiday x 8 = 168 paid: 1,903.61 gross.
 
-    Base 1,036.51, contingenza 498.05, EDR 10.03; 4.95% of 1,534.56
-    is 75.96 and 18.5% is 283.89, with 217.91 remitted net and the
-    quota nazionale of 0.22221%, 3.41: 221.32.
-    The holiday adds 90.70 gross over 160 worked hours without a holiday.
+    Base 1,036.56, contingenza 497.28, EDR 10.08; 4.95% of 1,533.84
+    is 75.93 and 18.5% is 283.76, with 217.81 remitted net and the
+    quota nazionale of 0.22221%, 3.41: 221.22.
+    The holiday adds 90.65 gross over 160 worked hours without a holiday.
     """
     result = _run(1)
-    assert result.period_gross == Decimal("1904.44")
+    assert result.period_gross == Decimal("1903.61")
     assert {
         i.kind: i.amount for i in result.pay_items if i.kind == "base_salary_earning"
-    }["base_salary_earning"] == Decimal("1036.51")
+    }["base_salary_earning"] == Decimal("1036.56")
     assert sum(
         (i.amount for i in result.pay_items if i.kind == "hourly_percentage_earning"),
         Decimal(0),
-    ) == Decimal("359.85")
+    ) == Decimal("359.69")
     assert sum(
         (
             e.amount
@@ -83,7 +83,7 @@ def test_one_weekday_holiday_is_paid_in_addition_to_worked_hours() -> None:
             if e.account == "bilateral_fund_employee"
         ),
         Decimal(0),
-    ) == Decimal("221.32")
+    ) == Decimal("221.22")
     assert any(
         d.inputs.get("paid_holiday_hours") == Decimal(8) for d in result.decisions
     )
@@ -98,17 +98,17 @@ def test_one_weekday_holiday_is_paid_in_addition_to_worked_hours() -> None:
 
 
 def test_month_without_eligible_holidays_pays_worked_hours_only() -> None:
-    """160 worked + zero holidays: base 987.15 and gross 1,813.74.
+    """160 worked + zero holidays: base 987.20 and gross 1,812.96.
 
-    Base of both percentages: 987.15 + 474.33 = 1,461.48;
-    riposi 72.34, Cassa Edile 270.37, net accrual 207.53, quota nazionale 3.25.
+    Base of both percentages: 987.20 + 473.60 = 1,460.80;
+    riposi 72.31, Cassa Edile 270.25, net accrual 207.43, quota nazionale 3.25.
     """
     result = _run(0)
-    assert result.period_gross == Decimal("1813.74")
+    assert result.period_gross == Decimal("1812.96")
     assert sum(
         (i.amount for i in result.pay_items if i.kind == "hourly_percentage_earning"),
         Decimal(0),
-    ) == Decimal("342.71")
+    ) == Decimal("342.56")
     assert sum(
         (
             e.amount
@@ -116,7 +116,7 @@ def test_month_without_eligible_holidays_pays_worked_hours_only() -> None:
             if e.account == "bilateral_fund_employee"
         ),
         Decimal(0),
-    ) == Decimal("210.78")
+    ) == Decimal("210.68")
     assert any(
         d.inputs.get("paid_holiday_hours") == Decimal(0) for d in result.decisions
     )
@@ -133,25 +133,25 @@ def test_month_without_eligible_holidays_pays_worked_hours_only() -> None:
 def test_horizontal_part_time_holiday_is_proportional() -> None:
     """20/40 hours: 80 worked + 4 holiday, half the 160+8 full-time pay.
 
-    At 84/86.5 of half-month pay: minimo 518.26, contingenza 249.03,
-    EDR 5.02; 4.95% and 18.5% of 767.29 are 37.98 and 141.95.
-    Gross is 952.24; without the holiday 906.89 (increment 45.35).
+    At 84/86.5 of half-month pay: minimo 518.28, contingenza 248.64,
+    EDR 5.04; 4.95% and 18.5% of 766.92 are 37.96 and 141.88.
+    Gross is 951.80; without the holiday 906.47 (increment 45.33).
     """
     result = _run(1, part_time=True)
-    assert result.period_gross == Decimal("952.24")
+    assert result.period_gross == Decimal("951.80")
     assert any(
         d.inputs.get("paid_holiday_hours") == Decimal(4) for d in result.decisions
     )
-    assert _run(0, part_time=True).period_gross == Decimal("906.89")
+    assert _run(0, part_time=True).period_gross == Decimal("906.47")
 
 
 def test_missing_holiday_count_is_reported_not_treated_as_zero() -> None:
-    """160 worked without a holiday count: 1,813.74 shown, not payable.
+    """160 worked without a holiday count: 1,812.96 shown, not payable.
 
-    Stating zero confirms the same 1,813.74 with no missing holiday issue.
+    Stating zero confirms the same 1,812.96 with no missing holiday issue.
     """
     result = _run(None)
-    assert result.period_gross == Decimal("1813.74")
+    assert result.period_gross == Decimal("1812.96")
     assert any(issue.fact == "paid_holiday_days" for issue in result.issues)
     assert not any(issue.fact == "paid_holiday_days" for issue in _run(0).issues)
 

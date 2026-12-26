@@ -8,8 +8,8 @@ indennità territoriale di settore" and, by piecework, "utile minimo contrattual
 di cottimo (8% di cui all'art. 13)".  Sanedil is on "minimo; contingenza; edr;
 its" (verbale of 18 July 2018, p. 10).
 
-March 2026, 176 hours, level 3: 1,971.72 / 173 x 176 = 2,005.91, plus the
-Napoli ITS 1.439 x 176 = 253.26: 2,259.18.
+March 2026, 176 hours, level 3: (8.40 + 3.00) x 176 = 2,006.40, plus the
+Napoli ITS 1.439 x 176 = 253.26: 2,259.66.
 """
 
 from __future__ import annotations
@@ -37,12 +37,12 @@ def _element(code: str, monthly: str) -> tuple[IndividualElement, ...]:
 @pytest.mark.parametrize(
     ("code", "monthly", "province", "expected"),
     [
-        # 200 x 176 / 173 = 203.47 more: 2,462.65 x 1.875%, 0.375%, 0.22221%
-        ("superminimo", "200", "IT-NA", ("46.17", "9.23", "5.47")),
-        # 8% of 1,477.75 = 118.22, not the 203.47 paid: 2,377.40
-        ("utile_cottimo", "200", "IT-NA", ("44.58", "8.92", "5.28")),
-        # under the 8%, what is paid: 100 x 176 / 173 = 101.73: 2,360.91
-        ("utile_cottimo", "100", "IT-NA", ("44.27", "8.85", "5.25")),
+        # 200 x 176 / 173 = 203.47 more: 2,463.13 x 1.875%, 0.375%, 0.22221%
+        ("superminimo", "200", "IT-NA", ("46.18", "9.24", "5.47")),
+        # 8% of 1,478.40 = 118.27, not the 203.47 paid: 2,377.93
+        ("utile_cottimo", "200", "IT-NA", ("44.59", "8.92", "5.28")),
+        # under the 8%, what is paid: 100 x 176 / 173 = 101.73: 2,361.39
+        ("utile_cottimo", "100", "IT-NA", ("44.28", "8.86", "5.25")),
     ],
     ids=["superminimo", "profit_over_the_minimum", "profit_under_the_minimum"],
 )
@@ -62,7 +62,7 @@ def test_the_funds_read_the_actual_pay(
         "quota_nazionale_emp",
     )
     assert tuple(paid[c] for c in codes) == tuple(map(Decimal, expected))
-    # Sanedil: (2,259.18 + EDR 10.33 x 176 / 173) x 0.60%
+    # Sanedil: (2,259.66 + EDR 0.06 x 176) x 0.60%
     assert paid["sanedil_er"] == Decimal("13.62")
 
 

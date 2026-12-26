@@ -7,7 +7,8 @@ Padova prints 0,64 and 2,40 on 12,95, the total with the EDR of 0,06; Como
 says it of the ferie and gratifica natalizia alone; Napoli prints 2,55, the
 18.5% of the pay and festività without it.
 
-Level 3 from 1 March 2026: 1,452.56 + 519.16 a month, EDR 10.33, all over 173.
+Level 3 from 1 March 2026: 1,452.56 + 519.16 a month, EDR 10.33, each over 173
+in cents: 8.40, 3.00 and 0.06.
 """
 
 from __future__ import annotations
@@ -29,14 +30,14 @@ pytestmark = pytest.mark.census("edilizia-ance")
 @pytest.mark.parametrize(
     ("province", "riposi", "cassa"),
     [
-        # (1,982.05 / 173 + 1.49) x 176 = 2,278.66
-        ("IT-PD", "112.79", "421.55"),
+        # (8.40 + 3.00 + 0.06 + 1.49) x 176 = 2,279.20
+        ("IT-PD", "112.82", "421.65"),
         # 18.5% with the EDR, 4.95% without: the ITS of 1.52
-        ("IT-CO", "112.53", "422.53"),
-        # (1,982.05 / 173 + 1.45) x 176 = 2,271.62, Matera: 12.91 an hour
-        ("IT-MT", "112.45", "420.25"),
-        # (1,971.72 / 173 + 1.439) x 176 = 2,259.17, the EDR out
-        ("IT-NA", "111.83", "417.95"),
+        ("IT-CO", "112.56", "422.63"),
+        # (8.40 + 3.00 + 0.06 + 1.45) x 176 = 2,272.16, Matera: 12.91 an hour
+        ("IT-MT", "112.47", "420.35"),
+        # (8.40 + 3.00 + 1.439) x 176 = 2,259.66, the EDR out
+        ("IT-NA", "111.85", "418.04"),
     ],
     ids=["both", "cassa_alone", "matera", "neither"],
 )

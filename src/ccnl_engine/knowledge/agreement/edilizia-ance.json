@@ -1314,6 +1314,39 @@
           "review_id": "2026-12-24-ai-edilizia-ance-higher-duties"
         }
       },
+      "printed_hour": {
+        "allowances": [
+          "CONTINGENZA",
+          "EDR"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-edilizia-industria-2025-coordinato",
+              "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+              "kind": "associazione",
+              "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+              "published_on": "2026-04-01",
+              "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+            },
+            "page": "110",
+            "section": "Allegato A, Tabella dei minimi di paga base oraria",
+            "quote": "TABELLA DEI MINIMI DI PAGA BASE ORARIA"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T10:06:25Z",
+            "verification_status": "verified",
+            "effective_from": "2025-02-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T10:06:25Z",
+            "review_id": "2026-12-26-ai-edilizia-hour-in-cents"
+          },
+          "transformation": "Allegato A divides the monthly minimi by 173 and prints the hour in cents (level 2 from 1 March 2026: 1,307.31 / 173 = 7.5567, printed 7,56): the hours are paid at that hour. READING: the ex contingenza and the EDR, monthly amounts too, take the same step, as the tables of the Casse Edili and the worked payslip of CEVI Vicenza print them (2,99 and 0,06). A superminimo, the 10% of a caposquadra and every other monthly amount are printed by the hour nowhere: they stay unrounded. On 176 hours level 2 has 1.48 a month more than on the unrounded amounts, level 3 0.54 more, level 1 0.53 less and level 4 0.88 less. The total of the worked payslip of CEVI Vicenza, 2,598.58, comes out to the cent."
+        }
+      },
       "provenance": {
         "status": "verified",
         "location": {
@@ -3396,7 +3429,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "70c8b531a32084813a7078295c9788d4a468f715181c3c73b8129cf3bcf45c3f",
+    "source_hash": "374b370f3ba81dce969bf8582788591f1c8db04e7750d204f08221621b239808",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7408,6 +7441,27 @@
         "findings": [
           "In Basilicata the A.P.E. of the firm is 1.80% and not the regional 2.11%: 0.31% comes from the reserves of the Casse, with a least contribution of 34 euro all the same (accord of 17 October 2025).",
           "The other rates equal Allegato 49: 2.99% Aosta, 3.06% Trento, 2.63% Abruzzo, 2.33% Molise, 1.66% Calabria."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-edilizia-hour-in-cents",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the operai are paid the hour of the printed table, in cents, or the monthly amounts over 173 without rounding: Allegato A of the text of 2025, a payslip of an independent program and the worked payslips of CEVI Vicenza.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.hourly_pay.printed_hour"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "The hours were paid on the unrounded amounts: 1,329.98 of minimo for 176 hours of level 2 in March 2026, where the table gives 7.56 an hour, 1,330.56."
         ]
       }
     ],

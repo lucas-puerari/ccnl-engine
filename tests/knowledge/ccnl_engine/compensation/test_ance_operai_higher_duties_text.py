@@ -6,7 +6,8 @@ normalmente percepisce deve essere corrisposta la retribuzione propria delle
 nuove mansioni durante il periodo per il quale vi resta adibito."
 
 The minimi are those of 1 March 2026 and every hour is a 173rd of the month
-(Art. 11), a 208th for the custodi.  Amounts worked out by hand.
+(Art. 11), a 208th for the custodi, in cents as Allegato A prints it.  Amounts
+worked out by hand.
 """
 
 from __future__ import annotations
@@ -36,16 +37,16 @@ def _paid(result: PeriodResult, *names: str) -> tuple[Decimal, ...]:
 def test_forty_hours_at_the_fourth_level_are_paid_at_it() -> None:
     """Level 3, 176 hours, 40 of them on duties of level 4.
 
-    1,452.56 x 136 / 173 = 1,141.90 and 1,564.31 x 40 / 173 = 361.69; the ex
-    contingenza 408.13 + 120.52.  The 4.95% and the 18.5% follow, on 2,032.24.
+    8.40 x 136 = 1,142.40 and 9.04 x 40 = 361.60; the ex
+    contingenza 408.00 + 120.40.  The 4.95% and the 18.5% follow, on 2,032.40.
     """
     result = building_payslip(_THIRD, hours=176, at_levels=_AT_4)
     assert _paid(
         result, "base_salary", "allowance_CONTINGENZA", "riposi_annui", "cassa_edile"
-    ) == (Decimal("1503.59"), Decimal("528.65"), Decimal("100.60"), Decimal("375.96"))
+    ) == (Decimal("1504.00"), Decimal("528.40"), Decimal("100.60"), Decimal("375.99"))
     plain = building_payslip(_THIRD, hours=176)
-    # 26.33 of pay (26.32 on the whole hour), 1.31 of riposi, 4.87 of the Cassa.
-    assert result.period_gross - plain.period_gross == Decimal("32.51")
+    # 26.00 of pay, 1.28 of riposi, 4.81 of the Cassa.
+    assert result.period_gross - plain.period_gross == Decimal("32.09")
 
 
 def test_the_territorial_allowance_is_the_one_of_the_level() -> None:
@@ -55,19 +56,19 @@ def test_the_territorial_allowance_is_the_one_of_the_level() -> None:
 
 
 def test_a_holiday_stays_at_the_level_of_the_employment() -> None:
-    """8 paid hours of 2 June are at level 3: 1,452.56 x (120 + 8) / 173."""
+    """8 paid hours of 2 June are at level 3: 8.40 x (120 + 8)."""
     result = building_payslip(_THIRD, 6, hours=160, at_levels=_AT_4, holidays=1)
-    assert _paid(result, "base_salary") == (Decimal("1074.73") + Decimal("361.69"),)
+    assert _paid(result, "base_salary") == (Decimal("1075.20") + Decimal("361.60"),)
 
 
 def test_a_custode_at_the_second_level_changes_divisor() -> None:
-    """5.81 x 168 hours of a 208th, 1,307.31 x 40 / 173 on the others."""
+    """5.81 x 168 hours of a 208th, 7.56 x 40 on the others."""
     result = building_payslip(
         "edilizia-ance D1 operaio",
         hours=208,
         at_levels=(LevelHours("2", Decimal(40)),),
     )
-    assert _paid(result, "base_salary") == (Decimal("976.08") + Decimal("302.27"),)
+    assert _paid(result, "base_salary") == (Decimal("976.08") + Decimal("302.40"),)
 
 
 def test_the_rail_site_allowance_is_on_the_pay_of_the_duties() -> None:
@@ -81,7 +82,7 @@ def test_the_rail_site_allowance_is_on_the_pay_of_the_duties() -> None:
 def test_part_time_hours_at_a_higher_level() -> None:
     """20 hours a week: 48 hours at level 3 and 40 at level 4."""
     result = building_payslip(_THIRD, hours=88, at_levels=_AT_4, weekly=20)
-    assert _paid(result, "base_salary") == (Decimal("403.02") + Decimal("361.69"),)
+    assert _paid(result, "base_salary") == (Decimal("403.20") + Decimal("361.60"),)
 
 
 def test_the_decision_names_the_hours() -> None:

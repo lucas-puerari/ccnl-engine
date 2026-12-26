@@ -349,9 +349,10 @@
           "level": "2",
           "period": "2026-03",
           "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
-          "matched": [],
+          "matched": [
+            "base_salary"
+          ],
           "explained": [
-            "base_salary",
             "gross",
             "employee_contributions",
             "employer_contributions",

@@ -27,12 +27,14 @@ class LevelPay:
         chain: Monthly pay chain of the level, at the hours of the contract.
         divisor: Hours that chain is of: the divisor of the level (Edilizia
             ANCE: 173, 208 for the discontinui), times the part-time ratio.
+        in_cents: Allowances whose hour, with that of the base, is in cents.
     """
 
     level_code: str
     hours: Decimal
     chain: MonthlyPayChain
     divisor: Decimal
+    in_cents: tuple[str, ...] | None = None
 
     def added_to(self, own: MonthlyPayChain, day: date) -> MonthlyPayChain:
         """Return ``own``, the pay of the other hours, with these hours added.
@@ -44,7 +46,9 @@ class LevelPay:
             The chain of all the hours.
         """
         paid = pay_hourly_allowances(
-            self.chain.prorated(self.hours, self.divisor), self.hours, day
+            self.chain.prorated(self.hours, self.divisor, in_cents=self.in_cents),
+            self.hours,
+            day,
         )
         found: dict[str, tuple[Allowance, Decimal]] = {}
         for allowance, value in (*own.allowances, *paid.allowances):

@@ -7,12 +7,12 @@ Prevedi, a mutualisation fund, owes no 10% solidarity (L. 166/1991 art. 9-bis
 c. 4).
 
 Level 2 operaio, Como, March 2026, 160 hours.  The Cassa sums that take the
-15% (Cassa Edile 35.88 + 7.18, APE 54.16, addestramento 14.93, CPT 4.21,
-RLST 4.67, prepensionamento 3.83, qualificazione 3.83) are 128.69; 15% is
-19.3035, and the worker's 7.18 leaves the base: 12.1235, 12.12; the
+15% (Cassa Edile 35.91 + 7.18, APE 54.20, addestramento 14.94, CPT 4.21,
+RLST 4.67, prepensionamento 3.83, qualificazione 3.83) are 128.77; 15% is
+19.3155, and the worker's 7.18 leaves the base: 12.1355, 12.14; the
 vestiario 10.53 and the Fondo Prevedi 2.30 add nothing.  The INPS base
-without any share is 2,360.39, 2,360 to the euro; with it 2,372.51, 2,373,
-and the worker IVS 9.19% of it 218.08.
+without any share is 2,363.84, 2,364 to the euro; with it 2,375.98, 2,376,
+and the worker IVS 9.19% of it 218.35.
 """
 
 from __future__ import annotations
@@ -188,7 +188,7 @@ def _amount(result: PeriodResult, item_id: str) -> Decimal:
 
 
 def test_como_vestiario_and_fondo_prevedi_take_no_share() -> None:
-    """12.12 more in the base; no solidarity on the Fondo Prevedi.
+    """12.14 more in the base; no solidarity on the Fondo Prevedi.
 
     The 18.5% of Como is on the EDR too.
     """
@@ -199,8 +199,8 @@ def test_como_vestiario_and_fondo_prevedi_take_no_share() -> None:
     assert _amount(with_share, "fondo_prevedi_2026-03-regular_er") == Decimal("2.30")
     assert _amount(with_share, "vestiario_2026-03-regular_er") == Decimal("10.53")
     assert "fondo_prevedi_2026-03-regular_solidarity" not in items
-    assert _ivs_employee(without) == (Decimal("2362.00"), Decimal("217.07"))
-    assert _ivs_employee(with_share) == (Decimal("2374.00"), Decimal("218.17"))
+    assert _ivs_employee(without) == (Decimal("2364.00"), Decimal("217.25"))
+    assert _ivs_employee(with_share) == (Decimal("2376.00"), Decimal("218.35"))
 
 
 def test_the_bundled_como_element() -> None:
