@@ -1169,9 +1169,10 @@ def _shift_months(months: int | None) -> PeriodInput:
     Returns:
         The December run, the months on shifts given.
     """
-    run = _operatore(PeriodFacts(thirteenth_shift_months=months))
+    run = _operatore(PeriodFacts())
     return replace(
         run,
+        facts=PeriodFacts(thirteenth_shift_months=months),
         run=PayrollRun.thirteenth(2026, 12),
         payment_date=date(2026, 12, 18),
         employment=replace(
