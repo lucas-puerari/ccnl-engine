@@ -101,4 +101,5 @@ def test_every_level_has_its_table_before() -> None:
     for level in load_ccnl(_CCNL).levels:
         before = renewal.minimum_before[level.code]
         after = level.base_salary.periods[0].value
+        assert after is not None, level.code
         assert abs(after / before - Decimal("1.128")) < Decimal("0.0001"), level.code
