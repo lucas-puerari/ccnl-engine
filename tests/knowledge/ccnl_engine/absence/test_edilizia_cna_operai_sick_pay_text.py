@@ -205,3 +205,10 @@ def test_an_injury_in_the_probation_keeps_the_percentage_alone() -> None:
     assert "intg" not in on_trial
     assert _percentages(on_trial) == _percentages(after)
     assert _percentages(on_trial)["cassa_edile_injury0"] == Decimal("66.54")
+
+
+def test_the_waiting_days_of_a_short_illness_are_paid_in_the_probation() -> None:
+    """Art. 27 (p. 56): the 4.95% is given "all'operaio": 24 hours, 269.77 x 0.0495."""
+    short = _illness(4)
+    on_trial = _on_trial(short, date(2026, 3, 31))
+    assert _percentages(on_trial) == {"riposi_annui_sickness0": Decimal("13.35")}

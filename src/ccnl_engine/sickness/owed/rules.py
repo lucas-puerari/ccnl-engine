@@ -95,10 +95,9 @@ def hourly_share(
 ) -> Decimal:
     """Return the share of the pay by the hour the CCNL owes on ``day``.
 
-    The coefficients and the percentages of an operaio paid by the hour are
-    apart from the rates of :func:`owed_treatment`: in the probation the CCNL
-    pays neither (Edilizia artigianato art. 27: "all'operaio e all'apprendista
-    non in prova").
+    The coefficients of an operaio paid by the hour are apart from the rates
+    of :func:`owed_treatment`: in the probation the CCNL pays none (Edilizia
+    artigianato art. 27: "all'operaio e all'apprendista non in prova").
 
     Returns:
         Zero in a probation the CCNL pays after, else :func:`kept_share`.

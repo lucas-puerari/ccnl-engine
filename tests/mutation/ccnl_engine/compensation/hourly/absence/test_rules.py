@@ -11,6 +11,7 @@ three days after it.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 
@@ -269,3 +270,15 @@ def test_percentage_rejects_a_net_against_its_settlement(
 
     with pytest.raises(ValidationError, match="net_rate is set for cassa_edile"):
         HourlyPercentage.model_validate(data)
+
+
+def test_a_day_on_trial_is_held_by_the_bands_owed_in_the_probation() -> None:
+    """Three waiting days, the first two on trial: 24 hours of 4.95%, 8 of 18.5%."""
+    days = span_days(_MONDAY, _MONDAY + timedelta(days=2), _MONDAY, 1)
+    terms = replace(
+        _terms(), on_trial=frozenset({_MONDAY, _MONDAY + timedelta(days=1)})
+    )
+    riposi, cassa = absence_amounts(terms, "sickness", days, 3)
+    assert (riposi.hours, riposi.amount) == (Decimal(24), Decimal("11.88"))
+    assert (cassa.hours, cassa.amount) == (Decimal(8), Decimal("14.80"))
+    assert not AbsenceBand(day_from=1, rate=Decimal(1)).in_probation

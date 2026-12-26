@@ -762,7 +762,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance",
       "ruleset_version": "2026.2",
-      "source_hash": "753379b32d16a424b93ed7de2d2e0c045f0e34625d7a326672dafa246b6777c4",
+      "source_hash": "8a985d1c59bad0bfadf708b8ad241b92914b4bc514148aaa33377c604e1d58d1",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance.json.gz"
@@ -779,7 +779,7 @@
       "valid_to": "2028-09-30",
       "ruleset_id": "ccnl/edilizia-artigianato-cna",
       "ruleset_version": "2026.2",
-      "source_hash": "7ec6a5faee4f07077bec362f94104ff1b1db97430d5050f8823c449cc9ff1297",
+      "source_hash": "f18f0a692f166876a2a902b35e64a49d4f88951887a3a0ce999617cf2eb68ce2",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/edilizia-artigianato-cna.json.gz"

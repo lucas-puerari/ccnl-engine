@@ -965,7 +965,8 @@
                 "day_from": 1,
                 "day_until": 4,
                 "rate": "0.0495",
-                "max_episode_days": 6
+                "max_episode_days": 6,
+                "in_probation": true
               }
             ],
             "injury": [
@@ -996,7 +997,7 @@
                 "section": "Art. 27 Trattamento in caso di malattia; Art. 28 Trattamento in caso di infortunio sul lavoro o malattia professionale",
                 "quote": "Per i giorni di carenza in caso di assenza per malattia di durata inferiore a 7 gg. la percentuale per i riposi annui del 4,95% è erogata per intero direttamente dall’impresa all’operaio. [...] Per il giorno dell’infortunio, la percentuale del 4,95% per i riposi annui di cui all’Art. 7, è erogata per intero direttamente dall’impresa all’operaio. Per il 1°, il 2° ed il 3° giorno successivi al giorno dell’infortunio o alla data di inizio della malattia professionale, tale percentuale è erogata nella misura del 60% (2,97%)."
               },
-              "transformation": "The 4.95% of the Art. 7 base on the normal hours of the three carenza days of an illness of at most six days, and of the injury day; 2.97% on the three days after the injury; in cash with the pay.",
+              "transformation": "The 4.95% of the Art. 7 base on the normal hours of the three carenza days of an illness of at most six days, and of the injury day; 2.97% on the three days after the injury; in cash with the pay. Of an illness it is owed to an operaio on trial too (in_probation): the clause says 'all’operaio', where the pay of the illness is 'all’operaio [...] non in prova'. DECLARED READING, in favour of the worker: read with the rest of the article it would not be due.",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -6523,7 +6524,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
     "verification_status": "unverified",
-    "source_hash": "7ec6a5faee4f07077bec362f94104ff1b1db97430d5050f8823c449cc9ff1297",
+    "source_hash": "f18f0a692f166876a2a902b35e64a49d4f88951887a3a0ce999617cf2eb68ce2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7956,7 +7957,7 @@
             "section": "Art. 27 Trattamento in caso di malattia (operai)",
             "quote": "In caso di malattia l’operaio non in prova ha diritto alla conservazione del posto per un periodo di nove mesi consecutivi, senza interruzione dell’anzianità. L’operaio con un’anzianità superiore a tre anni e mezzo ha diritto alla conservazione del posto per un periodo di dodici mesi consecutivi, senza interruzione dell’anzianità. [...] a) per il 1°, 2°, 3° giorno nel caso la malattia superi 6 giorni:............................ 0,5495; b) per il 1°, 2°, 3° giorno nel caso la malattia superi 12 giorni:.......................... 1,0495; c) dal 4° al 20° giorno, per le giornate indennizzate, dall’I.N.P.S.:................... 0,3795; d) dal 21° al 180° giorno, per le giornate indennizzate dall’I.N.P.S.:................ 0,1565; e) dal 181° al 365° giorno, per le sole giornate non indennizzate dall’I.N.P.S.:.......0,5495; [...] Il trattamento economico giornaliero come sopra determinato è corrisposto dall’impresa all’operaio per sei giorni la settimana escluse le festività."
           },
-          "transformation": "The operai paid by the hour: the employer pays, six days a week without the holidays, the hourly minimo, ex contingenza and indennità territoriale di settore times one sixth of the weekly hours, times 0.5495 or 1.0495 for the first three days of an illness of more than 6 or 12 days, 0.3795 for days 4-20 and 0.1565 for days 21-180 the INPS pays, 0.5495 for days 181-365; the INPS indemnity is apart. A regional agreement may set other coefficients for the first three days (p. 56): not held. Job kept 9 consecutive months (274 days, our count of the months in days, as 365 of twelve), 12 above three and a half years; several illnesses 274 days in 20 months, 365 in 24 (comporto_windows). The relapse the INPS recognises follows the INPS for the coefficients (the chain of the episode). The indennità territoriale di settore is among the elements the article names. An unjustified absence that calls for a disciplinary measure, in the calendar month before the start takes 1/173 off the treatment for each hour (PDF pp. 56, 58). A medical check missed without a justified reason loses the treatment whole for the first ten days and by half after them (Art. 87, PDF p. 132). In the probation the CCNL pays nothing: the treatment is of 'all’operaio e all’apprendista non in prova', the 18.5% runs within a job kept to the operaio 'non in prova', and the illness 'sospende il rapporto di lavoro' (p. 56). DECLARED READING: the 4.95% of the waiting days of a short illness stops too; paid, it would be about 4.45 for a day of eight hours at level 3.",
+          "transformation": "The operai paid by the hour: the employer pays, six days a week without the holidays, the hourly minimo, ex contingenza and indennità territoriale di settore times one sixth of the weekly hours, times 0.5495 or 1.0495 for the first three days of an illness of more than 6 or 12 days, 0.3795 for days 4-20 and 0.1565 for days 21-180 the INPS pays, 0.5495 for days 181-365; the INPS indemnity is apart. A regional agreement may set other coefficients for the first three days (p. 56): not held. Job kept 9 consecutive months (274 days, our count of the months in days, as 365 of twelve), 12 above three and a half years; several illnesses 274 days in 20 months, 365 in 24 (comporto_windows). The relapse the INPS recognises follows the INPS for the coefficients (the chain of the episode). The indennità territoriale di settore is among the elements the article names. An unjustified absence that calls for a disciplinary measure, in the calendar month before the start takes 1/173 off the treatment for each hour (PDF pp. 56, 58). A medical check missed without a justified reason loses the treatment whole for the first ten days and by half after them (Art. 87, PDF p. 132). In the probation the CCNL pays nothing: the treatment is of 'all’operaio e all’apprendista non in prova', the 18.5% runs within a job kept to the operaio 'non in prova', and the illness 'sospende il rapporto di lavoro' (p. 56). The 4.95% of the waiting days of a short illness stays, being given 'all’operaio' without 'non in prova' (p. 56): declared reading, about 4.45 for a day of eight hours at level 3.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -11308,6 +11309,27 @@
           "The readings that move money, with the size of the other one, are in the notes 1, 2, 3, 4, 6, 8, 9, 11, 14, 15 and 16 and in the provenance of the rules checked.",
           "Allegato C-2025: for the first three periods of a transfer the A.P.E. of the home Cassa is stated with a BilateralFundEvent of fund ape; the province stays that of the works, which gives the extra column of Art. 23 (25.18 and not 14.39 at Ravenna for eight hours in water).",
           "Art. 28: in the probation the 4.95% and the 2.97% of the first four days of an injury stay, a reading declared with its size (12.46 for the case above); readings of the notice, of the end of the probation, of the maternity, of the ferie paid at the end and of the funds have their size too."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-edilizia-artigianato-cna-short-illness-on-trial",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 4.95% of the waiting days of a short illness in the probation (Art. 27, PDF p. 56), after the reading of the same clause of Edilizia ANCE by another model. Written at 20:14.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.hourly_pay.percentages.0.absence.sickness.0.in_probation"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "The clause gives the 4.95% 'all’operaio', without 'non in prova': it is paid in the probation too, 13.35 for three days at level 3, nothing before."
         ]
       }
     ]
