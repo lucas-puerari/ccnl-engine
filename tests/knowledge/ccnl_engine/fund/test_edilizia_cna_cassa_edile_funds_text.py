@@ -11,7 +11,8 @@ a month "per ogni dipendente in forza a decorrere dal 1 ottobre 2025".
 
 March 2026, 173 hours, level 3: 1,426.72 + 517.85 = 1,944.57.
 - 0.375% = 7.29 and 1.875% = 36.46; 0.18% x 1.2345 = 0.22221% = 4.32 each;
-- 1% = 19.45; 0.20% = 3.89 twice; 0.10% of 1,954.90 with the EDR = 1.95.
+- 1% = 19.45; 0.20% = 3.89 twice; the 0.10% of the FIO is suspended for 2026 and 2027
+  (accord of 8 October 2025, point 10).
 """
 
 from __future__ import annotations
@@ -60,7 +61,7 @@ def test_the_operaio_pays_two_contributions() -> None:
     }
 
 
-def test_the_firm_pays_seven() -> None:
+def test_the_firm_pays_six() -> None:
     """The rates the national text fixes, on their own elements."""
     assert _shares(_OPERAIO, "er", hours=173) == {
         "cassa_edile_contributi": "36.46",
@@ -68,17 +69,15 @@ def test_the_firm_pays_seven() -> None:
         "formazione_sicurezza": "19.45",
         "fondo_qualificazione_settore": "3.89",
         "fondo_prepensionamenti": "3.89",
-        "fondo_incentivo_occupazione": "1.95",
         "faqs": "2.00",
     }
 
 
 def test_a_superminimo_is_in_the_paga_base_di_fatto() -> None:
-    """100.00 more: 2,044.57 for the point 3, but not for the FIO of Art. 103."""
+    """100.00 more: 2,044.57 for the elements of the point 3."""
     merit = IndividualElement("merito", Decimal(100))
     paid = _shares(_OPERAIO, "er", hours=173, individual=(merit,))
     assert paid["cassa_edile_contributi"] == "38.34"
-    assert paid["fondo_incentivo_occupazione"] == "1.95"
 
 
 def test_the_impiegati_have_the_faqs_alone() -> None:

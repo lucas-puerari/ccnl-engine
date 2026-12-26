@@ -37,6 +37,7 @@ if TYPE_CHECKING:
     from ccnl_engine.compensation.individual.inputs import IndividualElement
     from ccnl_engine.compensation.second_level.inputs import SecondLevelElement
     from ccnl_engine.events import WorkEvent
+    from ccnl_engine.inputs import PersonalWithholding
 
 __all__ = ["building_payslip"]
 
@@ -63,6 +64,7 @@ def building_payslip(
     ended: date | None = None,
     apprentice: Apprentice | None = None,
     dues: str | None = None,
+    withholdings: tuple[PersonalWithholding, ...] = (),
 ) -> PeriodResult:
     """Return the payslip of ``worker``: CCNL, level, category, then any role.
 
@@ -73,7 +75,8 @@ def building_payslip(
     differ, and ``holidays`` the ones paid to him, ``province``
     that of the work; ``weekly`` the hours of a week, on a full time of ``full_week``;
     ``individual`` the elements of the worker alone; ``apprentice`` the contract
-    of one, else a permanent one; ``dues`` those of a union a month.
+    of one, else a permanent one; ``dues`` those of a union a month;
+    ``withholdings`` the sums taken off the net.
 
     Returns:
         The result of the run.
@@ -95,6 +98,7 @@ def building_payslip(
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
                 roles=frozenset(roles),
+                personal_withholdings=withholdings,
                 union_dues_from=None if dues is None else hired,
                 union_dues_amount=None if dues is None else Decimal(dues),
                 full_time_week_days=5,

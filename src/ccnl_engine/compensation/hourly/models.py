@@ -62,8 +62,7 @@ class HourlyPercentage(BaseModel):
         rate: Share of the base it pays.
         base_allowances: Codes of the fixed allowances that join the base
             salary in its base, as the run pays them by the hour.
-        include_individual: Whether individual ordinary-pay elements (including
-            superminimum) join the named allowances in the percentage base.
+        include_individual: Whether the individual elements (a superminimo) join.
         include_territorial: Whether the elements of a territorial agreement
             join the base: the salario contrattuale of the contratto
             provinciale (operai agricoli OTD, art. 50).
@@ -71,6 +70,8 @@ class HourlyPercentage(BaseModel):
             the base: the salario integrativo of a contratto aziendale or
             consortile (Cooperative agricole OTD, art. 60: "Sul salario
             integrativo si applica il terzo elemento").
+        excluded: Codes of stated elements that never join the base (Edilizia
+            artigianato art. 15: the EVR "non avrà incidenza sui singoli istituti").
         whole_pay: Whether its base is the whole cash pay of the hours, the
             seniority and every cash allowance included (Studi art. 58: the
             ratei of the pay itself); the other base fields are then unused.
@@ -83,12 +84,10 @@ class HourlyPercentage(BaseModel):
             fixed-term worker needs to be paid it
             (``FixedTerm.qualifying_years``; operai agricoli art. 54-bis);
             ``None`` pays it to every worker of the rule.
-        role: Role code (``Employment.roles``) a worker must hold to be
-            paid it (Edilizia Art. 21 B: the operaio "addetto ai lavori di
-            armamento ferroviario"); ``None`` pays every worker of the rule.
-        worked_hours_only: Whether it is paid on the hours actually worked,
-            the overtime hours included and the paid holidays left out
-            (Art. 21 B: "per ogni ora di effettivo lavoro").
+        role: Role code (``Employment.roles``) a worker must hold to be paid it
+            (Edilizia Art. 21 B: armamento ferroviario); ``None`` for all.
+        worked_hours_only: Whether it is paid on the hours worked, the overtime
+            in and the holidays out (Art. 21 B: "di effettivo lavoro").
         absence: Its rates on the normal hours of the sick and injury
             days (:mod:`~ccnl_engine.compensation.hourly.absence.models`);
             ``None`` when it is paid on the hours worked alone.
@@ -109,6 +108,7 @@ class HourlyPercentage(BaseModel):
     include_individual: bool = False
     include_territorial: bool = False
     include_company: bool = False
+    excluded: tuple[str, ...] = ()
     whole_pay: bool = False
     settlement: PercentageSettlement
     net_rate: TimeSeries | None = None

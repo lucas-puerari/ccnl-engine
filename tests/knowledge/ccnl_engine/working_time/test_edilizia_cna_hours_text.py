@@ -148,6 +148,14 @@ def test_the_sunday_with_a_rest_on_another_day(*, shift: bool, pay: str) -> None
     assert _paid(_OPERAIO, event) == Decimal(pay)
 
 
+def test_the_rest_moved_without_a_day_of_notice() -> None:
+    """Art. 10 (p. 34): 45% of the eight hours worked on the rest day set before."""
+    event = HolidayWorkEvent(
+        date(2026, 3, 18), hours=_EIGHT, kind=HolidayWorkKind.REST_DAY
+    )
+    assert _paid(_OPERAIO, event) == Decimal("40.47")
+
+
 @pytest.mark.parametrize(("worker", "pay"), [(_OPERAIO, "7.19"), (_CLERK, "8.02")])
 def test_the_saturday_of_a_six_day_week(worker: str, pay: str) -> None:
     """Arts. 6 and 47: 8% of the hours of the Saturday."""

@@ -76,7 +76,8 @@
         "published_on": "2020-01-30"
       }
     ],
-    "workers_estimate": "~350k"
+    "workers_estimate": "~350k",
+    "territorial_family": "edilizia-artigianato"
   },
   "coverage": {
     "notes": [
@@ -865,7 +866,7 @@
               "section": "Art. 7 Riposi annui; Art. 25 points 2-4",
               "quote": "La percentuale per i riposi annui pari al 4,95% calcolata sugli elementi della retribuzione di cui al punto 4 dell’Art. 25 è corrisposta alla scadenza di ciascun periodo di paga direttamente dall’impresa al lavoratore per tutte le ore di lavoro normale contrattuale di cui agli articoli 6 e 8 effettivamente prestate e sul trattamento economico delle festività di cui al punto 3 dell’Art. 20. [...] a) per gli operai che lavorano ad economia: – paga base di fatto; – indennità di contingenza; – indennità territoriale di settore; [...] Si intende la paga attribuita all’operaio ad personam (minimo contrattuale più eventuale superminimo). [...] 4) Ai fini dell’applicazione degli artt. 21 e 22 oltre gli elementi retributivi di cui al punto 3) del presente articolo deve essere assunta a base di calcolo, per i capisquadra, anche la speciale maggiorazione riconosciuta per tale particolare incarico."
             },
-            "transformation": "4.95% of the paga base di fatto (minimo plus superminimo), the ex contingenza and the indennità territoriale di settore (Art. 25 point 3 a, point 4) on the ordinary hours worked and the holiday treatment, paid with the pay of the period. Not on the EDR, which Art. 25 does not list (chiarimento a verbale: the EDR is ruled by the Protocol of 31 July 1992). The 88 hours of permits are covered by it and not paid as hours.",
+            "transformation": "4.95% of the paga base di fatto (minimo plus superminimo), the ex contingenza and the indennità territoriale di settore (Art. 25 point 3 a, point 4) on the ordinary hours worked and the holiday treatment, paid with the pay of the period. Not on the EDR, which Art. 25 does not list (chiarimento a verbale: the EDR is ruled by the Protocol of 31 July 1992). The 88 hours of permits are covered by it and not paid as hours. The EVR of a local agreement (arts. 15 and 42) and its allowances for meals, transport, availability, own tools, moves and driving are out of the base, stated under those codes: they are not among the elements of art. 25 point 3.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -926,7 +927,16 @@
                 "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sickness-accrual"
               }
             }
-          }
+          },
+          "excluded": [
+            "evr",
+            "mensa",
+            "trasporto",
+            "reperibilita",
+            "attrezzi",
+            "spostamenti",
+            "guida_pulmini"
+          ]
         },
         {
           "code": "CASSA_EDILE",
@@ -971,7 +981,7 @@
               "section": "Art. 21 Accantonamenti presso la cassa edile artigiana; Allegato B point 2",
               "quote": "Il trattamento economico spettante agli operai per le ferie (Art. 18) e per la gratifica natalizia (Art. 19) è assolto dall’impresa con la corresponsione di una percentuale complessiva del 18,5% calcolata sugli elementi della retribuzione di cui al punto 3) dell’Art. 25 per tutte le ore di lavoro normale contrattuale di cui agli artt. 6 e 8 effettivamente prestate e sul trattamento economico per le festività di cui al punto 3 dell’Art. 20. [...] La percentuale complessiva va imputata per l’8,50% al trattamento economico per ferie e per il 10% alla gratifica natalizia. [...] L’importo che deve essere accantonato presso la Cassa Edile è pari al 14,20%, computato sulla stessa retribuzione lorda su cui si calcola la maggiorazione di cui all’Art. 21."
             },
-            "transformation": "18.5% (8.50% ferie, 10% gratifica natalizia) of the Art. 25 point 3 elements on the ordinary hours worked and the holiday treatment: a gross earning in the INPS, IRPEF and TFR bases, not paid to the worker; 14.20% of the same base is withheld from the net pay and accrued with the Cassa Edile. Not on the EDR.",
+            "transformation": "18.5% (8.50% ferie, 10% gratifica natalizia) of the Art. 25 point 3 elements on the ordinary hours worked and the holiday treatment: a gross earning in the INPS, IRPEF and TFR bases, not paid to the worker; 14.20% of the same base is withheld from the net pay and accrued with the Cassa Edile. Not on the EDR. The EVR of a local agreement (arts. 15 and 42) and its allowances for meals, transport, availability, own tools, moves and driving are out of the base, stated under those codes: they are not among the elements of art. 25 point 3.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1039,7 +1049,16 @@
                 "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sickness-accrual"
               }
             }
-          }
+          },
+          "excluded": [
+            "evr",
+            "mensa",
+            "trasporto",
+            "reperibilita",
+            "attrezzi",
+            "spostamenti",
+            "guida_pulmini"
+          ]
         },
         {
           "code": "CANTIERE_FERROVIARIO",
@@ -1075,7 +1094,7 @@
               "section": "Art. 24 B Norme per gli addetti ai lavori dell’armamento ferroviario; Art. 38",
               "quote": "all’operaio addetto ai lavori di armamento ferroviario [...] è corrisposta una indennità di cantiere ferroviario del 15%, da calcolarsi sugli elementi della retribuzione di cui al punto 3) dell’Art. 25 per ogni ora di effettivo lavoro. La predetta indennità s’intende comprensiva, in via convenzionale, delle spese di trasporto degli attrezzi [...] nonché sostitutiva ed assorbente della diaria prevista dalle norme generali del presente articolo"
             },
-            "transformation": "15% of the elements of Art. 25 point 3 on the hours worked, for the role armamento_ferroviario; in the TFR (Art. 38 names it), out of the 4.95% and of the 18.5% (Arts. 7 and 21: not on 'le indennità di cui all’articolo 24'). It absorbs the 10% diaria. The final note sends the indennità of the article to art. 51 c. 5 TUIR; DECLARED READING: paid wherever the site is, it is ordinary pay, taxed whole, as in edilizia-ance.",
+            "transformation": "15% of the elements of Art. 25 point 3 on the hours worked, for the role armamento_ferroviario; in the TFR (Art. 38 names it), out of the 4.95% and of the 18.5% (Arts. 7 and 21: not on 'le indennità di cui all’articolo 24'). It absorbs the 10% diaria. The final note sends the indennità of the article to art. 51 c. 5 TUIR; DECLARED READING: paid wherever the site is, it is ordinary pay, taxed whole, as in edilizia-ance. The EVR of a local agreement (arts. 15 and 42) and its allowances for meals, transport, availability, own tools, moves and driving are out of the base, stated under those codes: they are not among the elements of art. 25 point 3.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1086,7 +1105,16 @@
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-edilizia-artigianato-cna-operai-occasional"
             }
-          }
+          },
+          "excluded": [
+            "evr",
+            "mensa",
+            "trasporto",
+            "reperibilita",
+            "attrezzi",
+            "spostamenti",
+            "guida_pulmini"
+          ]
         }
       ],
       "provenance": {
@@ -1848,6 +1876,43 @@
             "periods": [
               {
                 "valid_from": "2025-05-01",
+                "valid_until": "2026-01-01",
+                "value": "0.0010"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2028-01-01",
+                "value": "0",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-edilizia-industria-2025-coordinato",
+                      "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+                      "kind": "associazione",
+                      "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+                      "published_on": "2026-04-01",
+                      "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+                    },
+                    "page": "330-332",
+                    "section": "Allegato 49, accordo nazionale 8 ottobre 2025, punto 10",
+                    "quote": "a decorrere dal 1° gennaio 2026 e fino al 31 dicembre 2027 è sospeso il versamento del contributo dello 0,10%, a carico dei datori di lavoro, al Fondo Incentivo Occupazione"
+                  },
+                  "transformation": "No contribution for two years. ANAEPA, CNA Costruzioni, FIAE and CLAAI signed the accord (p. 330), for the firms 'che applicano i CCNL sottoscritti dalle Parti nazionali firmatarie' (p. 331).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-26T16:03:18Z",
+                    "effective_from": "2026-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-26T16:03:18Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-26-ai-edilizia-crafts-fnape"
+                  }
+                }
+              },
+              {
+                "valid_from": "2028-01-01",
                 "valid_until": null,
                 "value": "0.0010"
               }
@@ -6349,7 +6414,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
     "verification_status": "unverified",
-    "source_hash": "35f20f10ba95e620c50cc3d6c9e96017b78c6bea5c10e3c34b87223873bb03ff",
+    "source_hash": "7f37ff98dde4de4582a51f0e694251b4593ffa6a1778896e72781c8fe108a74b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9491,7 +9556,89 @@
           "review_id": "2026-12-26-ai-edilizia-artigianato-cna-impiegati-allowances"
         }
       }
-    }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "7Q"
+        ],
+        "hours": "3",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "132",
+            "section": "Art. 88 Provvedimenti disciplinari, A c)",
+            "quote": "c) con una multa fino al massimo di 3 ore di retribuzione;"
+          },
+          "transformation": "Three hours of the hourly base of the CCNL. Lett. B (p. 133) sends the fine to the Cassa Edile: it is off the net pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T16:05:35Z",
+            "effective_from": "2025-05-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T16:05:35Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-open-rows"
+          }
+        }
+      },
+      {
+        "levels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "7Q"
+        ],
+        "hours": "3",
+        "of_minimum": true,
+        "unjustified_absence": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "132",
+            "section": "Art. 87 Assenze e permessi",
+            "quote": "L’importo della multa non potrà mai superare 3 ore della retribuzione base."
+          },
+          "transformation": "DECLARED READING, for the worker: 'retribuzione base' is the minimo alone, 24.74 at level 3 in 2026 against 33.72 with the contingenza. The 5 to 20% of the pay of the hours not worked is chosen by the employer, who states the amount.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T16:05:35Z",
+            "effective_from": "2025-05-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T16:05:35Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-open-rows"
+          }
+        }
+      }
+    ]
   },
   "verification": {
     "confidence": "unverified",
