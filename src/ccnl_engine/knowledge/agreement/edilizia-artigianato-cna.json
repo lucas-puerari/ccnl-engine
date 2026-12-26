@@ -95,7 +95,7 @@
       {
         "kind": "info",
         "capability": "bilateral_funds",
-        "text": "CASSA EDILE: the operai are paid by the hour (Art. 25 point 1 and Art. 14: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 7 in cash and the 18.5% of Art. 21 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Cassa Edile, 14.20% of the base withheld from the net pay (Allegato B); both on the Art. 25 point 3 elements of the ordinary hours and of the 8 hours of each holiday of Art. 20 point 3. The impiegati are paid 14 months (Art. 63 and 64), the operai 12. The Cassa Edile contribution of Art. 43 and the APE contribution of Art. 31 are set by the territorial agreements: the employer states them with BilateralFundEvent."
+        "text": "CASSA EDILE: the operai are paid by the hour (Art. 25 point 1 and Art. 14: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 7 in cash and the 18.5% of Art. 21 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Cassa Edile, 14.20% of the base withheld from the net pay (Allegato B); both on the Art. 25 point 3 elements of the ordinary hours and of the 8 hours of each holiday of Art. 20 point 3. The impiegati are paid 14 months (Art. 63 and 64), the operai 12. The run pays the contributions the national text fixes (parameters.health_funds): 2.25% of Art. 43 (1.875% of the firm, 0.375% of the operaio), the quota nazionale of Allegato E, formazione e sicurezza 1%, qualificazione del settore 0.20%, prepensionamenti 0.20%, FIO 0.10%, FAQS 2.00 a month, Sanedil. An employer that names its funds in EmployerProfile.contractual_funds pays those alone. The A.P.E. contribution of Art. 31 (on 160 hours at least since 1 October 2024), the RLST, the territorial quota di adesione and the lower rates of the virtuous firms are of each territory: the caller states them with a BilateralFundEvent that names the fund."
       },
       {
         "kind": "info",
@@ -1198,6 +1198,426 @@
             "verified_at": "2026-12-24T06:02:38Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-edilizia-artigianato-cna-sanedil"
+          }
+        }
+      },
+      {
+        "code": "quota_nazionale",
+        "description": "Quota nazionale di adesione contrattuale (Allegato E), versata alla Cassa Edile",
+        "categories": [
+          "operaio"
+        ],
+        "rate_allowances": [
+          "CONTINGENZA",
+          "its"
+        ],
+        "rate_individual": true,
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "0.00222210"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "0.00222210"
+              }
+            ]
+          }
+        },
+        "default_paid": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "174-175",
+            "section": "Allegato E, quote di adesione contrattuale",
+            "quote": "Con l’iscrizione alle Casse edili le imprese ed i lavoratori sono vincolati al versamento delle quote di adesione contrattuale di cui ai commi seguenti. È posta a carico dei datori di lavoro e dei lavoratori che applicano il presente contratto una quota nazionale di adesione contrattuale in misura pari allo 0,18% degli elementi della retribuzione di cui al punto 3 dell’art.25 maggiorati del 23,45% a titolo di gratifica natalizia, ferie e riposi annui. [...] L’importo della quota nazionale a carico dei lavoratori è trattenuto dal datore di lavoro sulla retribuzione di ogni singolo periodo di paga"
+          },
+          "transformation": "0.18% x 1.2345 = 0.22221% from the firm and as much withheld from the operaio. Art. 25 point 3 (PDF p. 53): the paga base di fatto (the minimo with the superminimo), the ex contingenza and the indennità territoriale di settore of the hours paid, the paid holidays included; neither the EDR nor the 10% of a caposquadra. DECLARED READING: 'a carico dei datori di lavoro e dei lavoratori' is read as 0.18% each, as in the twin text of the industry ('ed in egual misura'); the other reading, 0.09% each, would halve the 4.32 a month of a level 3. Out of the 15% of the INPS base, as the Casse Edili leave the quote di adesione out of it. Bound to the registration with the Cassa Edile: paid by default with a notice.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T15:00:00Z",
+            "effective_from": "2025-05-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T15:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-cassa-edile-funds"
+          }
+        }
+      },
+      {
+        "code": "cassa_edile_contributi",
+        "description": "Contributo Cassa Edile Artigiana (art. 43)",
+        "categories": [
+          "operaio"
+        ],
+        "rate_allowances": [
+          "CONTINGENZA",
+          "its"
+        ],
+        "rate_individual": true,
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "0.01875"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "0.00375"
+              }
+            ]
+          }
+        },
+        "inps_base_share": "0.15",
+        "default_paid": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "76, 209",
+            "section": "Art. 43 Casse edili; Allegato O",
+            "quote": "La misura del contributo è stabilita al 2,25% sugli elementi della retribuzione di cui al punto 3 dell’Art. 25. Il contributo complessivo di cui sopra è ripartito per 5/6 a carico dei datori di lavoro e per 1/6 a carico dei lavoratori. La quota di contribuzione a carico dell’operaio deve essere trattenuta dal datore di lavoro sulla retribuzione di ogni singolo periodo di paga"
+          },
+          "transformation": "5/6 of 2.25%, 1.875%, from the firm and 1/6, 0.375%, withheld from the operaio. Art. 25 point 3 (PDF p. 53): the paga base di fatto (the minimo with the superminimo), the ex contingenza and the indennità territoriale di settore of the hours paid, the paid holidays included; neither the EDR nor the 10% of a caposquadra. The 2.85% of Allegato O (p. 209) is the same contribution before Sanedil: 0.25% went to the health services, now in the 0.60% of Sanedil, and 'la restante aliquota dello 2,25%' is what is left. 15% of the sum joins the INPS base (L. 153/1969 art. 12 c. 6, parameters.cassa_edile_inps_base_share), with the reading of edilizia-ance.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T15:00:00Z",
+            "effective_from": "2025-05-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T15:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-cassa-edile-funds"
+          }
+        }
+      },
+      {
+        "code": "formazione_sicurezza",
+        "description": "Ente unico territoriale formazione e sicurezza (artt. 24 e 39)",
+        "categories": [
+          "operaio"
+        ],
+        "rate_allowances": [
+          "CONTINGENZA",
+          "its"
+        ],
+        "rate_individual": true,
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "0.01"
+              }
+            ]
+          }
+        },
+        "inps_base_share": "0.15",
+        "default_paid": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "53, 65",
+            "section": "Tabella of the contributions; Formazione e sicurezza",
+            "quote": "A decorrere dall’1/10/2022, la contribuzione destinata all’Ente territoriale formazione e sicurezza sarà pari all’1%. [...] Ente Unico Formazione e Sicurezza (1%) (aliquota fissata da CCNL)"
+          },
+          "transformation": "1% from the firm. The clause does not print the base: DECLARED READING, the elements of Art. 25 point 3, the base of the Cassa Edile contribution and of the other funds the same table lists (PDF p. 53). 15% of the sum joins the INPS base (L. 153/1969 art. 12 c. 6, parameters.cassa_edile_inps_base_share), with the reading of edilizia-ance.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T15:00:00Z",
+            "effective_from": "2025-05-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T15:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-cassa-edile-funds"
+          }
+        }
+      },
+      {
+        "code": "fondo_qualificazione_settore",
+        "description": "Fondo territoriale per la qualificazione del settore (Allegato R)",
+        "categories": [
+          "operaio"
+        ],
+        "rate_allowances": [
+          "CONTINGENZA",
+          "its"
+        ],
+        "rate_individual": true,
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "0.0020"
+              }
+            ]
+          }
+        },
+        "inps_base_share": "0.15",
+        "default_paid": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "70, 222",
+            "section": "Art. 40; Allegato R art. 1",
+            "quote": "alimentato da un’aliquota contributiva a carico dei datori di lavoro pari allo 0,20% della retribuzione imponibile, ai sensi di quanto sottoscritto nei predetti contratti collettivi nazionali"
+          },
+          "transformation": "0.20% from the firm. DECLARED READING: the 'retribuzione imponibile' is the one of the Cassa Edile, the elements of Art. 25 point 3; read as the one of the INPS it would be 0.96 a month more at level 3, all of the firm. 15% of the sum joins the INPS base (L. 153/1969 art. 12 c. 6, parameters.cassa_edile_inps_base_share), with the reading of edilizia-ance.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T15:00:00Z",
+            "effective_from": "2025-05-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T15:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-cassa-edile-funds"
+          }
+        }
+      },
+      {
+        "code": "fondo_prepensionamenti",
+        "description": "Fondo prepensionamenti (art. 102)",
+        "categories": [
+          "operaio"
+        ],
+        "rate_allowances": [
+          "CONTINGENZA",
+          "its"
+        ],
+        "rate_individual": true,
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "0.0020"
+              }
+            ]
+          }
+        },
+        "inps_base_share": "0.15",
+        "default_paid": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "148",
+            "section": "Art. 102 Fondo Prepensionamenti",
+            "quote": "prevedendo una nuova aliquota dello 0.20 %, a carico del datore di lavoro, a partire del mese di gennaio 2019 calcolato sugli elementi previsti al punto 3 dell’Art. 25 del CCNL"
+          },
+          "transformation": "0.20% from the firm. Art. 25 point 3 (PDF p. 53): the paga base di fatto (the minimo with the superminimo), the ex contingenza and the indennità territoriale di settore of the hours paid, the paid holidays included; neither the EDR nor the 10% of a caposquadra. 15% of the sum joins the INPS base (L. 153/1969 art. 12 c. 6, parameters.cassa_edile_inps_base_share), with the reading of edilizia-ance.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T15:00:00Z",
+            "effective_from": "2025-05-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T15:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-cassa-edile-funds"
+          }
+        }
+      },
+      {
+        "code": "fondo_incentivo_occupazione",
+        "description": "FIO, fondo incentivo occupazione (art. 103)",
+        "categories": [
+          "operaio"
+        ],
+        "rate_allowances": [
+          "CONTINGENZA",
+          "EDR",
+          "its"
+        ],
+        "rate_individual": false,
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-05-01",
+                "valid_until": null,
+                "value": "0.0010"
+              }
+            ]
+          }
+        },
+        "inps_base_share": "0.15",
+        "default_paid": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "148",
+            "section": "Art. 103 FIO: Fondo incentivo Occupazione",
+            "quote": "A decorrere dal 1° gennaio 2019 le parti concordano che le imprese verseranno presso le Casse Edili/ Edilcasse un contributo, pari allo 0,10% della retribuzione calcolato sui seguenti elementi della retribuzione: • Minimo; • Contingenza; • Edr; • Its."
+          },
+          "transformation": "0.10% from the firm on the four elements named: the EDR is in, the superminimo is not. 15% of the sum joins the INPS base (L. 153/1969 art. 12 c. 6, parameters.cassa_edile_inps_base_share), with the reading of edilizia-ance.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T15:00:00Z",
+            "effective_from": "2025-05-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T15:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-cassa-edile-funds"
+          }
+        }
+      },
+      {
+        "code": "faqs",
+        "description": "FAQS, fondo artigianato qualificazione e sviluppo (Allegato G-2025)",
+        "categories": [
+          "operaio"
+        ],
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-10-01",
+                "valid_until": null,
+                "value": "2.00"
+              }
+            ]
+          }
+        },
+        "inps_base_share": "0.15",
+        "default_paid": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "251",
+            "section": "Allegato G-2025, Fondo artigianato qualificazione e sviluppo",
+            "quote": "Il Fondo, che sarà alimentato da un versamento mensile a carico delle Imprese di € 2,00 (due) per ogni dipendente in forza a decorrere dal 1° ottobre 2025"
+          },
+          "transformation": "2.00 a month from the firm for each employee in force, the impiegati included ('per ogni dipendente'), whole for a part time and for a part of a month. 15% of the sum joins the INPS base (L. 153/1969 art. 12 c. 6, parameters.cassa_edile_inps_base_share), with the reading of edilizia-ance.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T15:00:00Z",
+            "effective_from": "2025-10-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T15:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-cassa-edile-funds"
+          }
+        }
+      },
+      {
+        "code": "faqs",
+        "description": "FAQS, fondo artigianato qualificazione e sviluppo: impiegati (Allegato G-2025)",
+        "categories": [
+          "impiegato",
+          "quadro"
+        ],
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-10-01",
+                "valid_until": null,
+                "value": "2.00"
+              }
+            ]
+          }
+        },
+        "default_paid": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "251",
+            "section": "Allegato G-2025, Fondo artigianato qualificazione e sviluppo",
+            "quote": "Il Fondo, che sarà alimentato da un versamento mensile a carico delle Imprese di € 2,00 (due) per ogni dipendente in forza a decorrere dal 1° ottobre 2025"
+          },
+          "transformation": "2.00 a month from the firm for each employee in force, the impiegati included ('per ogni dipendente'), whole for a part time and for a part of a month. An impiegato is not registered with the Cassa Edile: no share of it in his INPS base.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T15:00:00Z",
+            "effective_from": "2025-10-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T15:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-edilizia-artigianato-cna-cassa-edile-funds"
           }
         }
       }
@@ -4047,7 +4467,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
     "verification_status": "unverified",
-    "source_hash": "c6958bb9fc1f9c986c28274e3d565a93bd0a8e03ea3aeacc79abc2096be63f70",
+    "source_hash": "bde531f2346203ccfb9660e4b5fa1b1ce19ea88a808b373bb4da006a4ed777dc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5443,7 +5863,7 @@
           "section": "Art. 61 Giorni festivi e riposo settimanale (impiegati)",
           "quote": "b) le festività nazionali del 25 aprile, 1° maggio e 2 giugno; [...] In caso di coincidenza con la domenica di una delle festività di cui alle lettere B) e C), agli impiegati è dovuto in aggiunta alla normale retribuzione l’importo di una quota giornaliera della retribuzione di fatto. Detto importo sarà determinato dividendo la retribuzione mensile per venticinque."
         },
-        "transformation": "Impiegati and quadri: every holiday of lett. b) and c) of Art. 61 falling on a Sunday, the patron saint of the site or of the place of work included, pays a further 1/25 of the monthly retribuzione di fatto. The operai are paid by the hour: each holiday of Art. 20 point 3, on a Sunday too, is the 8 hours of the holiday treatment the run states (PeriodFacts.paid_holiday_days), with the 4.95% and the 18.5% on it; the 4 November of the operai (Art. 20, last comma: 8 hours) is stated the same way.",
+        "transformation": "Impiegati and quadri: every holiday of lett. b) and c) of Art. 61 falling on a Sunday, the patron saint of the site or of the place of work included, pays a further 1/25 of the monthly retribuzione di fatto. The operai are paid by the hour: each holiday of Art. 20 point 3, on a Sunday too, is the 8 hours of the holiday treatment the run states (PeriodFacts.paid_holiday_days), with the 4.95% and the 18.5% on it; the 4 November of the operai (Art. 20, last comma: 8 hours) is stated the same way. OPERAI (Art. 20, PDF p. 42: 'per la festività soppressa del 4 novembre agli operai è corrisposto dall’impresa un trattamento economico nella misura di 8 ore della retribuzione calcolata sugli elementi di cui al punto 3) dell’Art. 25'): the run of November pays the eight hours by itself (former_days_by_hour), out of the 4.95% of Art. 7 and of the 18.5% of Art. 21, which are on the festività of point 3 alone. Art. 25 point 4 does not list Art. 20, so the 10% of a caposquadra is not in those hours.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -5455,7 +5875,10 @@
           "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sunday-holidays"
         },
         "note": "4 October searched on 23 December 2026: the print of December 2025 (PDF p. 41, sha256 df6317b0...) has a closed list of holidays without it. Art. 20 pays the operaio the holidays 'a norma di legge': the caller counts 4 October among PeriodFacts.paid_holiday_days."
-      }
+      },
+      "former_days_by_hour": [
+        "11-04"
+      ]
     },
     "travel_allowance": {
       "expense_share": "0.15",
@@ -7640,6 +8063,58 @@
         "findings": [
           "The ex contingenza came from a commercial site: level 5 was 522.92 and level 6 529.12. The signed table of 30 January 2020 and the text of 2004 print 522.91 and 529.11.",
           "The superminimo now takes off up to half of the indennità di funzione of a quadro (Art. 78): with 100.00 of superminimo 70.00 less a month."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-edilizia-artigianato-cna-cassa-edile-funds",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The contributions of the Cassa Edile the national text fixes, for the firm and for the operaio.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds.2",
+          "parameters.health_funds.3",
+          "parameters.health_funds.4",
+          "parameters.health_funds.5",
+          "parameters.health_funds.6",
+          "parameters.health_funds.7",
+          "parameters.health_funds.8",
+          "parameters.health_funds.9"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "The run paid none of them. An operaio of level 3 with 173 hours in 2026 (base 1,944.57) has 7.29 of Cassa Edile and 4.32 of quota nazionale withheld from the net; the firm pays 36.46 + 4.32 + 19.45 + 3.89 + 3.89 + 1.95 + 2.00.",
+          "DECLARED READING: the quota nazionale is 0.18% from each side.",
+          "DECLARED READING: formazione e sicurezza and qualificazione del settore on the elements of Art. 25 point 3.",
+          "OPEN, not encoded: the A.P.E. rate of each region, not in this text."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-edilizia-artigianato-cna-fourth-november",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 4 November of the operai, Art. 20 and Art. 25.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays.former_days_by_hour"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "The run paid the 4 November to the impiegati alone. Eight hours in 2026: level 1 74.44, level 2 83.03, level 3 89.93, level 4 94.98, level 5 100.30."
         ]
       }
     ]

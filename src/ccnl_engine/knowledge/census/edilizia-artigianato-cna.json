@@ -133,11 +133,14 @@
         "section": "Allegato G-2025"
       },
       "discriminant": "employer_2_per_head",
-      "rule": "No encoded Allegato G-2025 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
-      "calculation": "src/ccnl_engine: artisan_development_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply €2 monthly per employee FAQS employer contribution starting October 2025. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/parameters/health_funds",
+      "calculation": "2.00 a month from the firm for each employee from October 2025.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_firm_pays_seven",
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_impiegati_have_the_faqs_alone"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "base_salary_classification_1",
@@ -428,11 +431,15 @@
         "section": "Art. 43"
       },
       "discriminant": "cassa_edile_225_split_5_6_1_6",
-      "rule": "No encoded Art. 43 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
-      "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply 2.25% fund contribution on Art.25(3) with employer 5/6 and worker 1/6; reconcile with Allegato O 2.85% aggregate. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/parameters/health_funds",
+      "calculation": "1.875% from the firm and 0.375% from the operaio on the elements of Art. 25 point 3: level 3, 173 hours in 2026: 36.46 and 7.29.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_operaio_pays_two_contributions",
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_firm_pays_seven",
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_a_superminimo_is_in_the_paga_base_di_fatto"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "bilateral_funds_cassa_edile_285_and_225",
@@ -443,11 +450,15 @@
         "section": "Allegato O"
       },
       "discriminant": "cassa_edile_285_and_225",
-      "rule": "No encoded Allegato O rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
-      "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Allegato O (bilateral_funds_cassa_edile_285_and_225) values/conditions in the bundle and add an engine path and exact-CCNL test. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/parameters/health_funds",
+      "calculation": "Allegato O states 2.85% of which 0.60% now goes to Sanedil: the 2.25% left is the contribution of Art. 43, 36.46 + 7.29 at level 3.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_operaio_pays_two_contributions",
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_firm_pays_seven",
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_a_superminimo_is_in_the_paga_base_di_fatto"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "bilateral_funds_cassa_edile_operai",
@@ -458,11 +469,15 @@
         "section": "Art. 43"
       },
       "discriminant": "cassa_edile_operai",
-      "rule": "No encoded Art. 43 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
-      "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify 2.25% fund contribution, 5/6 employer and 1/6 worker. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/parameters/health_funds",
+      "calculation": "1.875% from the firm and 0.375% from the operaio on the elements of Art. 25 point 3: level 3, 173 hours in 2026: 36.46 and 7.29.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_operaio_pays_two_contributions",
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_firm_pays_seven",
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_a_superminimo_is_in_the_paga_base_di_fatto"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "bilateral_funds_foreign_worker_training_discount",
@@ -488,11 +503,13 @@
         "section": "Art. 39"
       },
       "discriminant": "formedil_1pct",
-      "rule": "No encoded Art. 39 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
-      "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 1% training and safety contribution. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/parameters/health_funds",
+      "calculation": "1% from the firm on the elements of Art. 25 point 3 (declared base): 19.45 at level 3.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_firm_pays_seven"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "bilateral_funds_rlst_territorial",
@@ -518,11 +535,13 @@
         "section": "Art. 40"
       },
       "discriminant": "territorial_training_0_20",
-      "rule": "No encoded Art. 40 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
-      "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 0.20% territorial qualification fund contribution. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/parameters/health_funds",
+      "calculation": "0.20% from the firm: 3.89 at level 3.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_firm_pays_seven"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "bilateral_funds_transfer_contributions",
@@ -835,11 +854,14 @@
         "section": "Allegato E"
       },
       "discriminant": "national_018_with_2345",
-      "rule": "No encoded Allegato E rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
-      "calculation": "src/ccnl_engine: contractual_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Allegato E (contractual_dues_national_018_with_2345) values/conditions in the bundle and add an engine path and exact-CCNL test. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/parameters/health_funds",
+      "calculation": "0.18% x 1.2345 = 0.22221% of the elements of Art. 25 point 3 from each side: 4.32 + 4.32 at level 3, 173 hours in 2026.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_operaio_pays_two_contributions",
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_firm_pays_seven"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "contractual_dues_national_both_018",
@@ -850,11 +872,14 @@
         "section": "Allegato E"
       },
       "discriminant": "national_both_018",
-      "rule": "No encoded Allegato E rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
-      "calculation": "src/ccnl_engine: contractual_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Allegato E (contractual_dues_national_both_018) values/conditions in the bundle and add an engine path and exact-CCNL test. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/parameters/health_funds",
+      "calculation": "0.18% x 1.2345 = 0.22221% of the elements of Art. 25 point 3 from each side: 4.32 + 4.32 at level 3, 173 hours in 2026.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_operaio_pays_two_contributions",
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_firm_pays_seven"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "death_benefit_impiegati",
@@ -895,11 +920,14 @@
         "section": "Art. 102"
       },
       "discriminant": "employer_020",
-      "rule": "No encoded Art. 102 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
-      "calculation": "src/ccnl_engine: early_retirement_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 102 (early_retirement_fund_employer_020) values/conditions in the bundle and add an engine path and exact-CCNL test. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/parameters/health_funds",
+      "calculation": "0.20% from the firm on the elements of Art. 25 point 3: 3.89 at level 3.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_firm_pays_seven",
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_a_superminimo_is_in_the_paga_base_di_fatto"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "education_allowance_diploma_impiegati",
@@ -940,11 +968,14 @@
         "section": "Art. 103"
       },
       "discriminant": "employer_010",
-      "rule": "No encoded Art. 103 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
-      "calculation": "src/ccnl_engine: employment_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 103 (employment_fund_employer_010) values/conditions in the bundle and add an engine path and exact-CCNL test. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/parameters/health_funds",
+      "calculation": "0.10% from the firm on minimo, contingenza, EDR and ITS: 1.95 at level 3.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_firm_pays_seven",
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_a_superminimo_is_in_the_paga_base_di_fatto"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "fourteenth_month_impiegati",
@@ -1858,11 +1889,13 @@
         "section": "Allegato R Art. 1"
       },
       "discriminant": "employer_020",
-      "rule": "No encoded Allegato R Art. 1 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
-      "calculation": "src/ccnl_engine: training_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Allegato R Art. 1 (training_fund_employer_020) values/conditions in the bundle and add an engine path and exact-CCNL test. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/parameters/health_funds",
+      "calculation": "0.20% from the firm: 3.89 at level 3.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_firm_pays_seven"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "training_fund_mastro_50_percent_reduction",
@@ -1918,11 +1951,13 @@
         "section": "Allegato S, Formazione e Inquadramento"
       },
       "discriminant": "employer_1_percent",
-      "rule": "No encoded Allegato S, Formazione e Inquadramento rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
-      "calculation": "src/ccnl_engine: training_safety_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Allegato S, Formazione e Inquadramento (training_safety_fund_employer_1_percent) values/conditions in the bundle and add an engine path and exact-CCNL test. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/parameters/health_funds",
+      "calculation": "1% from the firm on the elements of Art. 25 point 3 (declared base): 19.45 at level 3.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_edilizia_cna_cassa_edile_funds_text.py::test_the_firm_pays_seven"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "training_safety_fund_migrant_course_local_discount",

@@ -88,11 +88,11 @@ def _run(
             "edilizia-artigianato-cna",
             "1",
             EmployerActivity.CONSTRUCTION,
-            Decimal("547.05"),
-            Decimal("631.96"),
-            Decimal("1998.00"),
+            Decimal("547.87"),
+            Decimal("632.92"),
+            Decimal("2001.00"),
             Decimal("0.047"),
-            (Decimal("8.99"), Decimal("3.00")),
+            (Decimal("9.00"), Decimal("3.00")),
         ),
     ],
 )
@@ -106,16 +106,17 @@ def test_operai_activity_contributions(
     delta: Decimal,
     fund: tuple[Decimal, Decimal],
 ) -> None:
-    """Hand-computed CIGO: 1695 x 1.60% = 27.12; 1998 x 4.70% = 93.91.
+    """Hand-computed CIGO: 1695 x 1.60% = 27.12; 2001 x 4.70% = 94.05.
 
     The other bases: 1631 x 1.60% = 26.10 and 2231 x 3.30% = 73.62.  The
     edile operaio of 173 hours: 1097.30 + 512.58 + 10.33 + 4.95% and 18.5% of
-    1609.88 (79.69 and 297.83) = 1997.73.  Sector-only employer totals are
-    520.03, 500.39, 610.85, 547.05.  An artisan under the CIGO leaves the
+    1609.88 (79.69 and 297.83) = 1997.73; 15% of the 62.39 due to the Cassa
+    Edile, 9.36, and the 6.04 withheld out: 2001.05.  Sector-only employer
+    totals are 520.03, 500.39, 610.85, 547.87.  An artisan under the CIGO leaves the
     FSBA (D.Lgs. 148/2015 art. 10 c. 1 lett. m and o, art. 26-27): 0.45%
-    employer and 0.15% worker of the base, 2231 -> 10.04 and 3.35, 1998 ->
-    8.99 and 3.00.  The activity totals are 547.15, 526.49, 610.85 - 10.04 +
-    73.62 = 674.43, and 475.72 + 1998 x 7.82% (156.24) = 631.96, the rates
+    employer and 0.15% worker of the base, 2231 -> 10.04 and 3.35, 2001 ->
+    9.00 and 3.00.  The activity totals are 547.15, 526.49, 610.85 - 10.04 +
+    73.62 = 674.43, and 476.44 + 2001 x 7.82% (156.48) = 632.92, the rates
     rounded by component (a cent off the difference).
     """
     generic = _run(slug, level, EmployerActivity.OTHER)
