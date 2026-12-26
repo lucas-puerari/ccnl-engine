@@ -270,6 +270,16 @@ _PROVIDED = {
         "tax",
         "tfr",
     ),
+    "edilizia-ance_ordinary_month": (
+        "base_salary",
+        "employee_contributions",
+        "employer_contributions",
+        "employer_cost",
+        "gross",
+        "net",
+        "tax",
+        "tfr",
+    ),
     "metalmeccanico-federmeccanica_ordinary_month": (
         "base_salary",
         "employee_contributions",
@@ -401,7 +411,7 @@ def test_packet_rejects_invalid_inail_position(rate: object) -> None:
 
 def test_a_rewrite_needs_a_reason_and_records_it(tmp_path: Path) -> None:
     """A moved value is accepted only with a reason, dated in the review."""
-    name = "edilizia-ance_ordinary_month"
+    name = "edilizia-ance_employer_cost"
     packet = dict(_PACKETS[name])
     packet["outputs"] = [{**o, "value": "0.00"} for o in packet["outputs"]]
     (tmp_path / f"{name}.json").write_text(json.dumps(packet), encoding="utf-8")
