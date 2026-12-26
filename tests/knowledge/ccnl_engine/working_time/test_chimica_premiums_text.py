@@ -15,11 +15,10 @@ overtime; the hour is the monthly pay over 175 (PDF p. 71), 173 for the Abrasivi
 - Abrasivi (pp. 211-213): over 40 hours 26% 31.56; operai over 48 and impiegati
   over 44 30% 32.56; night 55, 70, 70%: 38.82, 42.58, 42.58; festive 55 and 70%;
   Sunday with rest 12% 12.02, on the day shifts 20% 20.04; holiday, 100.18
-  and 50%, 150.27;
-  "la maggiore assorbe la minore" (p. 212): Sunday at night 45%, holiday at night
-  150%, or 50% alone with a rest 50.09, on shifts too; night 45% 45.08; night
-  shift 35% 35.06, of two
-  shifts 20% 20.04, of the 3x7 45% 45.08; day hours of two shifts 1.5% 1.50.
+  and 50%, 150.27; "la maggiore assorbe la minore" (p. 212): Sunday at night 45%
+  (12% for a night watchman, whose night is 10%), holiday at night 150%, or 50%
+  alone with a rest 50.09, on shifts too; night 45% 45.08; night shift 35% 35.06,
+  of two shifts 20% 20.04, of the 3x7 45% 45.08; day hours of two shifts 1.5% 1.50.
 - Lubrificanti e GPL (pp. 258-261): 5% 29.82, 30% 36.92; festive 60% 45.44,
   night 65% 46.86, both 70% 48.28; holiday 150% 170.40, at night 160% 181.76, on
   the 3x7 the 60% alone 68.16; night 50% 56.80; shift
@@ -234,6 +233,12 @@ def test_the_overtime_of_the_abrasivi(
             frozenset(),
             "50.09",
             id="holiday-night-with-a-rest",
+        ),
+        pytest.param(
+            _holiday(_H.NIGHT_SUNDAY),
+            frozenset({"guardiano"}),
+            "12.02",
+            id="sunday-night-of-a-watchman",
         ),
     ],
 )

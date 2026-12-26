@@ -35,7 +35,12 @@ from tests.knowledge.ccnl_engine.chimica_cases import month
 
 pytestmark = pytest.mark.census("chimica-farmaceutica-federchimica")
 
+_RESTED = HolidayWorkKind.NIGHT_HOLIDAY_COMPENSATORY_REST
 _ROLES = {"roles": frozenset({"part_time_fine_settimana"})}
+
+
+def _at_night(day: date, kind: HolidayWorkKind) -> HolidayWorkEvent:
+    return HolidayWorkEvent(day, hours=Decimal(8), kind=kind)
 
 
 def _facts(weekly: int) -> dict[str, object]:
@@ -85,15 +90,31 @@ def test_the_month(
         ),
         (8, HolidayWorkEvent(date(2026, 8, 15), hours=Decimal(8)), "38.72"),
         (11, HolidayWorkEvent(date(2026, 11, 1), hours=Decimal(8)), "110.64"),
+        (9, _at_night(date(2026, 9, 6), HolidayWorkKind.NIGHT_SUNDAY), "16.60"),
+        (8, _at_night(date(2026, 8, 15), HolidayWorkKind.NIGHT_HOLIDAY), "55.32"),
+        (11, _at_night(date(2026, 11, 1), HolidayWorkKind.NIGHT_HOLIDAY), "127.24"),
+        (11, _at_night(date(2026, 11, 1), _RESTED), "127.24"),
     ],
-    ids=["night", "sunday", "holiday-saturday", "holiday-sunday"],
+    ids=[
+        "night",
+        "sunday",
+        "holiday-saturday",
+        "holiday-sunday",
+        "sunday-night",
+        "holiday-saturday-night",
+        "holiday-sunday-night",
+        "holiday-sunday-night-with-a-rest",
+    ],
 )
 def test_the_ordinary_hours(
     number: int,
     event: NightShiftEvent | HolidayWorkEvent,
     amount: str,
 ) -> None:
-    """Eight hours: 15% to reach the 50%, nothing, 35% and 100%."""
+    """Eight hours: 15% to reach the 50%, nothing, 35% and 100%.
+
+    The night of a holiday adds the two: 50% of a Saturday, 115% of a Sunday.
+    """
     result = month(number, events=(event,), employment=_facts(16))
     paid = sum(
         (i.amount for i in result.pay_items if i.item_id.endswith("_evt0")), Decimal(0)

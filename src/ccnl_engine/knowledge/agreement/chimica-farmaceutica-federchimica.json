@@ -15933,7 +15933,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "eb1d283aa528ada57e8d7f8c07f62f8274cd7659314f0a211ee19ce21b422742",
+    "source_hash": "377a68ccde73241cc4159e6449e7099a73b07eabaf340e531ddf472f6972001d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -23078,6 +23078,63 @@
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
                   "verified_at": "2026-12-26T14:17:56Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-chimica-second-reading"
+                }
+              }
+            },
+            {
+              "code": "ABR_GUARDIANO_NOTTE_DOMENICA",
+              "description": "Guardiani notturni, notte di domenica (Abrasivi)",
+              "work": "night_sunday",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0.12"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "levels": [
+                "F",
+                "E3",
+                "E2",
+                "E1",
+                "D3",
+                "D2",
+                "D1",
+                "C3",
+                "C2",
+                "C1",
+                "B2",
+                "B1"
+              ],
+              "role": "guardiano",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "211-212",
+                  "section": "Settore Abrasivi, art. 9 A and B",
+                  "quote": "6) lavoro domenicale, non in turni, con riposo compensativo 12% 7) lavoro notturno non compreso in turni 45% [...] Tutte le percentuali di maggiorazione sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+                },
+                "transformation": "The night watchman has 10% for the night in place of the 45% (art. 22, p. 78): the 12% of the Sunday absorbs it.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T14:21:37Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T14:21:37Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -39502,6 +39559,134 @@
                 "review_id": "2026-12-26-ai-chimica-part-time"
               }
             }
+          },
+          {
+            "code": "FINE_SETTIMANA_NOTTE_DOMENICA",
+            "description": "Part-time di fine settimana, notte di domenica",
+            "work": "night_sunday",
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2019-01-01",
+                  "valid_until": null,
+                  "value": "0.15"
+                }
+              ]
+            },
+            "hours_paid_apart": false,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "24-25",
+                "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punto 17",
+                "quote": "andrà applicata la maggiorazione del 35%. Nel caso di prestazione in orario di lavoro notturno la maggiorazione sarà elevata al 50%. Sulle quote orarie relative a prestazioni eccedenti le 20 ore sarà applicata una maggiorazione aggiuntiva pari al 30%. Per le prestazioni di lavoro in giornata festiva coincidente con il sabato e con la domenica verrà riconosciuta una maggiorazione aggiuntiva pari, rispettivamente, al 35% e al 100% delle quote ordinarie di retribuzione sopra richiamate."
+              },
+              "transformation": "15% more on the monthly 35%, the 50% of the text: the Sunday is in the 35%.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T14:21:37Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T14:21:37Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-second-reading"
+              }
+            }
+          },
+          {
+            "code": "FINE_SETTIMANA_NOTTE_FESTIVO",
+            "description": "Part-time di fine settimana, notte di un festivo di sabato o di domenica",
+            "work": "night_holiday",
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2019-01-01",
+                  "valid_until": null,
+                  "value": "0.50"
+                }
+              ]
+            },
+            "sunday_rate": "1.15",
+            "hours_paid_apart": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "24-25",
+                "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punto 17",
+                "quote": "andrà applicata la maggiorazione del 35%. Nel caso di prestazione in orario di lavoro notturno la maggiorazione sarà elevata al 50%. Sulle quote orarie relative a prestazioni eccedenti le 20 ore sarà applicata una maggiorazione aggiuntiva pari al 30%. Per le prestazioni di lavoro in giornata festiva coincidente con il sabato e con la domenica verrà riconosciuta una maggiorazione aggiuntiva pari, rispettivamente, al 35% e al 100% delle quote ordinarie di retribuzione sopra richiamate."
+              },
+              "transformation": "On the monthly 35%, 15% for the night and the 'maggiorazione aggiuntiva' of the public holiday, 35% on a Saturday and 100% on a Sunday: 50 and 115%.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T14:21:37Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T14:21:37Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-second-reading"
+              }
+            }
+          },
+          {
+            "code": "FINE_SETTIMANA_NOTTE_FESTIVO_RIPOSO",
+            "description": "Part-time di fine settimana, notte di un festivo con riposo compensativo",
+            "work": "night_holiday_compensatory_rest",
+            "rate": {
+              "periods": [
+                {
+                  "valid_from": "2019-01-01",
+                  "valid_until": null,
+                  "value": "0.50"
+                }
+              ]
+            },
+            "sunday_rate": "1.15",
+            "hours_paid_apart": false,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "24-25",
+                "section": "Art. 3 D - Rapporto di lavoro a tempo parziale, punto 17",
+                "quote": "andrà applicata la maggiorazione del 35%. Nel caso di prestazione in orario di lavoro notturno la maggiorazione sarà elevata al 50%. Sulle quote orarie relative a prestazioni eccedenti le 20 ore sarà applicata una maggiorazione aggiuntiva pari al 30%. Per le prestazioni di lavoro in giornata festiva coincidente con il sabato e con la domenica verrà riconosciuta una maggiorazione aggiuntiva pari, rispettivamente, al 35% e al 100% delle quote ordinarie di retribuzione sopra richiamate."
+              },
+              "transformation": "On the monthly 35%, 15% for the night and the 'maggiorazione aggiuntiva' of the public holiday, 35% on a Saturday and 100% on a Sunday: 50 and 115%.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T14:21:37Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T14:21:37Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-second-reading"
+              }
+            }
           }
         ],
         "provenance": {
@@ -40837,7 +41022,7 @@
         "date": "2026-12-26",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The points of a second reading, settled on the text of 19 July 2018 (PDF pp. 14, 16-17, 23, 49-53, 55, 70, 73-75, 79, 156-157, 211-214, 258-261, 364, 367) and on the Intesa of 8 January 2024 (pp. 2-4).",
+        "scope": "The points of a second reading, settled on the text of 19 July 2018 (PDF pp. 14, 16-17, 23-25, 49-53, 55, 70, 73-75, 78-79, 156-157, 211-214, 258-261, 364, 367) and on the Intesa of 8 January 2024 (pp. 2-4).",
         "independence": "same_process",
         "checked": [
           "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7_FESTIVO",
@@ -40899,6 +41084,10 @@
           "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_NOTTE_DOMENICA",
           "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_NOTTE_FESTIVO",
           "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_NOTTE_FESTIVO_RIPOSO",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_GUARDIANO_NOTTE_DOMENICA",
+          "work_rules.part_time_pay.weekend.supplement_bands.FINE_SETTIMANA_NOTTE_DOMENICA",
+          "work_rules.part_time_pay.weekend.supplement_bands.FINE_SETTIMANA_NOTTE_FESTIVO",
+          "work_rules.part_time_pay.weekend.supplement_bands.FINE_SETTIMANA_NOTTE_FESTIVO_RIPOSO",
           "work_rules.travel_allowance.by_subsector.lubrificanti",
           "apprenticeship.professionalizzante",
           "apprenticeship.professionalizzante_fibre",
