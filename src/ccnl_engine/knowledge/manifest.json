@@ -1190,7 +1190,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/industria-turistica-federturismo",
       "ruleset_version": "2026.2",
-      "source_hash": "121a57746fee509c7be10680751f483ef20b3988a7d843a63939049e8ae938d5",
+      "source_hash": "558e7918267aef94a85dcf17b1ce075b28e214cfa04357026b52d198bc5c64c8",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/industria-turistica-federturismo.json.gz"
@@ -2091,7 +2091,7 @@
       "valid_to": "2027-03-31",
       "ruleset_id": "ccnl/terziario-confesercenti",
       "ruleset_version": "2026.2",
-      "source_hash": "512301a64bad3868bb14be019d562c1a6e3344a6ed6e4522155c4fa1726853a2",
+      "source_hash": "181e84bb768bbc2085d8bbfd190dc2c46a5fb8f472a32fe28d6f4b2d88d64326",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/terziario-confesercenti.json.gz"

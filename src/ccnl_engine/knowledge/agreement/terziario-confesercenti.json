@@ -5911,7 +5911,7 @@
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
     "verification_status": "unverified",
-    "source_hash": "512301a64bad3868bb14be019d562c1a6e3344a6ed6e4522155c4fa1726853a2",
+    "source_hash": "181e84bb768bbc2085d8bbfd190dc2c46a5fb8f472a32fe28d6f4b2d88d64326",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12835,7 +12835,8 @@
           "Names of earlier entries that the file no longer has, listed here under the current one: work_rules.leave_rules.permits (was work_rules.leave_rules.permits.ex_festivita.month_credit, work_rules.leave_rules.permits.rol.month_credit).",
           "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it.",
           "Note 21: the 60% of a hospital stay on top of the INPS indemnity is a reading; the words do not say whether 60% is the whole. OPEN: 50 points of the gross daily pay on days 4 to 20.",
-          "meta.sources[1].title: the page has the base salaries under the date of 1 August 2017 and gives new totals alone from 1 January 2020; January 2020 as their first day is a choice of the file."
+          "meta.sources[1].title: the page has the base salaries under the date of 1 August 2017 and gives new totals alone from 1 January 2020; January 2020 as their first day is a choice of the file.",
+          "'parameters' and 'work_rules' are listed whole: the packets of 24 December gave the reader every encoded clause, part by part. One value was not among them, work_rules.parental_hourly: the reader had art. 202 and reports no rule by the hour in it; the half day of the law that the file takes was not given to it for this contract. Not settled."
         ]
       }
     ]
