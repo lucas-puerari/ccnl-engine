@@ -62,7 +62,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "CCNL FISM signed 28/05/2025 (sede ASI). Validity 01/01/2024-31/12/2027, normative part included (art. 2, PDF p. 2). The file starts there; the contracts of 2006, 2016 and 2021 (CNEL archive) are read for the sums they left to the staff in service. Economic accord for 2026-2027 signed 07/07/2026."
+        "text": "CCNL FISM signed 28/05/2025. Validity 01/01/2024-31/12/2027 for the normative part, to 31/12/2025 for the first economic biennium (art. 2, PDF p. 2). The file starts there; the contracts of 2006, 2016 and 2021 (CNEL archive) are read for the sums they left to the staff in service. Accord for the second biennium 2026-2027 signed 07/07/2026, after the pre-accord of 21/05/2026."
       },
       {
         "kind": "info",
@@ -78,11 +78,11 @@
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS (Art. 49): tredicesima only, paid by 20 December."
+        "text": "ADDITIONAL MONTHS (Art. 49): tredicesima only, paid by 20 December, or on the next day when that is a holiday; by twelfths for who is hired or leaves in the year, and on the weighted hours of the year when they change."
       },
       {
         "kind": "info",
-        "text": "SENIORITY (Arts. 40, 44-46). The salario di anzianità is paid by the day of the hire, thirteen months: 27.00 euro to who was hired before 31 December 2018, 15.00 to who was hired by 31 August 2023 (CCNL 2021-2023, art. 46, table) and, from 1 September 2025, 15.00 at levels I-IV or 20.00 at levels V-VIII to who was hired by 1 September 2023: 62.00 a month for a teacher hired before 2019. The service is of the same Ente without breaks: for a broken one state the last hire as EmploymentPeriod.started_on. The amount is of the level held on 1 September 2025: who has changed group since (I-IV, V-VIII) states the role of that day, 'salario_anzianita_2025_i_iv' or 'salario_anzianita_2025_v_viii'. The scatti were frozen at 31 December 2015 and the amount of each worker is on the payslip alone ('scatti di anzianità consolidati'): a worker in service since then states it as SeniorityFact.earned, and the run asks for it."
+        "text": "SENIORITY (Arts. 40, 44-46). The salario di anzianità is paid by the day of the hire, thirteen months: 27.00 euro to who was hired before 31 December 2018, 15.00 to who was hired by 31 August 2023 (CCNL 2021-2023, art. 46, table) and, from 1 September 2025, 15.00 at levels I-IV or 20.00 at levels V-VIII to who was hired by 1 September 2023: 62.00 a month for a teacher hired before 31 December 2018. READING: each clause asks two years of service without breaks on its own day; the tables of 2021-2023 give the sums by the day of the hire alone, and are followed for the worker. The service is of the same Ente without breaks: for a broken one state the last hire as EmploymentPeriod.started_on. The amount is of the level held on 1 September 2025: who has changed group since (I-IV, V-VIII) states the role of that day, 'salario_anzianita_2025_i_iv' or 'salario_anzianita_2025_v_viii'. The scatti were frozen at 31 December 2015 and the amount of each worker is on the payslip alone ('scatti di anzianità consolidati'): a worker in service since then states it as SeniorityFact.earned, and the run asks for it."
       },
       {
         "kind": "info",
@@ -90,7 +90,7 @@
       },
       {
         "kind": "source",
-        "text": "SICKNESS (Art. 69): 100% of the net monthly pay ('retribuzione mensile netta') from the first day for 180 days of the calendar year, apprentices included. The text does not say how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the gross daily quota; IRPEF is left out, as it falls on both (maintainer decision of 2026-12-05). The continuous illness of more than 180 days that runs over two calendar years keeps the top-up in the second: the text counts such an illness 'secondo le indicazioni INPS'. The run says when the 180 days in a row which keep the job are over."
+        "text": "SICKNESS (Art. 69): 100% of the net monthly pay ('retribuzione mensile netta') from the first day for 180 days of the calendar year, apprentices included, for the days INPS recognises. The text does not say how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the gross daily quota; IRPEF is left out, as it falls on both (maintainer decision of 2026-12-05). The continuous illness of more than 180 days that runs over two calendar years keeps the top-up in the second: the text counts such an illness 'secondo le indicazioni INPS'. The run says when the 180 days in a row which keep the job are over."
       },
       {
         "kind": "info",
@@ -98,11 +98,11 @@
       },
       {
         "kind": "info",
-        "text": "COORDINATION (Art. 48): a role of Employment.roles, 'coordinatore_nido' at level V (20.00), 'coordinatore_N_sezioni' at level VI (25.00 for each of 1 to 4 sections) and at level VII (12.00 for each of 1 to 10 sections and nuclei), 'coordinatore' at level VIII (30.00). Roles not stated: the run names the allowance and pays none. An apprentice has it at the percentage of the pay: art. 27.8 gives '90% della retribuzione globale in atto' and art. 40 (p. 32) counts the 'eventuali indennità aggiuntive e/o accessorie' among the elements of the monthly pay; art. 48 has it 'in aggiunta alla normale retribuzione mensile'. Paid whole it would be 2.00 to 12.00 a month more in the months at 90%."
+        "text": "COORDINATION (Art. 48): a role of Employment.roles, 'coordinatore_nido' at level V (20.00), 'coordinatore_N_sezioni' at level VI (25.00 for each of 1 to 4 sections) and at level VII (12.00 for each of 1 to 10 sections and nuclei: a school of at least five sections, or fewer with nuclei of nido, or a nido of at least three nuclei; the run does not check it), 'coordinatore' at level VIII (30.00). Roles not stated: the run names the allowance and pays none. An apprentice has it at the percentage of the pay: art. 27.8 gives '90% della retribuzione globale in atto' and art. 40 (p. 32) counts the 'eventuali indennità aggiuntive e/o accessorie' among the elements of the monthly pay; art. 48 has it 'in aggiunta alla normale retribuzione mensile'. Paid whole it would be 2.00 to 12.00 a month more in the months at 90%."
       },
       {
         "kind": "info",
-        "text": "THE HOURS THE SCHOOL KEEPS: the 100 hours a year more of a teacher (art. 57) are rested as 22 or 26 days in proportion, and up to 40 hours of training out of the shift (art. 58) as permits. The monthly pay does not change: the run posts nothing for them, and an hour never rested is overtime the caller states."
+        "text": "THE HOURS THE SCHOOL KEEPS: the 100 hours a year more of a teacher (art. 57) at level VI are rested as 22 or 26 days in proportion to the hours done, and up to 40 hours of training out of the shift (art. 58) as permits agreed with the worker. The monthly pay does not change: the run posts nothing for them, and an hour never rested is overtime the caller states."
       },
       {
         "kind": "info",
@@ -110,17 +110,17 @@
       },
       {
         "kind": "info",
-        "text": "HEALTH FUND (art. 45 bis; from 30 June 2026 art. 6 of the accord of 7 July 2026, p. 6): 7.00 and then 7.042 a month, all of the employer, and the INPS solidarity of 10%, taken on top of it. A fixed term enters by the length first agreed: 'nel caso in cui la durata originaria sia inferiore a tre mesi, anche se seguita da proroga di qualsiasi durata, rimane escluso'. The run reads the whole term, extensions included: for a term of two months made longer it posts 7.74 a month of employer cost that is not due. The pay and the net of the worker do not change."
+        "text": "HEALTH FUND (art. 45 bis; from 30 June 2026 art. 6 of the accord of 7 July 2026, p. 6): 7.00 and then 7.042 a month, all of the employer, and the INPS solidarity of 10%, taken on top of it. READING: the clause has the sum 'inclusi i relativi oneri sociali' and also 'assoggettato al solo contributo di solidarietà pari al 10%'; the whole sum goes to the fund and the 10% is added, 0.70 a month more for the school than if it were inside; nothing changes for the worker. A fixed term enters by the length first agreed: 'nel caso in cui la durata originaria sia inferiore a tre mesi, anche se seguita da proroga di qualsiasi durata, rimane escluso'. For a term made longer the caller states the last day first agreed (FixedTerm.first_term_ends_on): without it the run takes the term as never extended, and for one of two months made longer it posts 7.74 a month of employer cost that is not due."
       },
       {
         "kind": "info",
-        "text": "UNPAID LEAVE AFTER THE COMPORTO (art. 69 b, p. 46): 'aspettativa non retribuita con diritto alla sola conservazione del posto di lavoro': our reading, no 13th, ferie nor TFR. Art. 93 counts the pay of who is ill in the TFR and does not name this leave: read so, the TFR would be 114.63 a month more at level VI."
+        "text": "UNPAID LEAVE AFTER THE COMPORTO (art. 69 b, p. 46), asked by the worker within ten days of the end of the comporto, for six months or twelve in a strongly disabling illness: 'aspettativa non retribuita con diritto alla sola conservazione del posto di lavoro': our reading, no 13th, ferie nor TFR. Art. 93 counts the pay of who is ill in the TFR and does not name this leave: read so, the TFR would be 114.63 a month more at level VI."
       }
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "confidence": "verified",
+    "readiness": "production",
     "verified_cases": 0,
     "generated_cases": 1,
     "reviews": [
@@ -225,6 +225,13 @@
             "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
             "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
           }
+        ],
+        "checked": [
+          "coverage.notes",
+          "levels[].fixed_allowances"
+        ],
+        "findings": [
+          "Added on 26 December 2026: this entry had no list of what it checked; the list is taken from its scope and from the change it was recorded with (the note on the seniority and the allowances of art. 46)."
         ]
       },
       {
@@ -709,8 +716,100 @@
           "The unpaid leave after the comporto accrues no TFR in the file; the text gives 'la sola conservazione del posto' and art. 93 does not name it. Declared in the coverage notes: 114.63 a month at level VI.",
           "A term first agreed for less than three months and made longer is out of the health fund and the run has it in: 7.74 a month of employer cost, now in the coverage notes."
         ]
+      },
+      {
+        "id": "2026-12-26-gpt-fism-whole-recheck",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Reading by a separate model on the text of the pages (OCR; names and signatures left out), in three packets. The first, of fifteen questions, and the second, of nine, had neither the values nor the readings of the file. The third had four more questions, answered first, and then the notes of the file one by one against the pages: that last part is not blind. The answers were compared with the file by claude-opus-5-6.",
+        "outcome": "corrected",
+        "independence": "separate_model",
+        "sources": [
+          {
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+          },
+          {
+            "url": "https://fism.net/wp-content/uploads/2026/07/CCNL-FISM-ACCORDO-ECONOMICO-2026-2027.pdf",
+            "sha256": "860148c95c1a4133983bf0d706f645a4895301fc99b4a4bd8aa05afef7d2da26"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/164809",
+            "sha256": "2a558172e9683cfb183593ddf8626cf224c7900cd0d444c1d0c0f205ae1b71ef"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84969",
+            "sha256": "196c9678414f6596dfc4a0ed856c2dadb2709d5f005c0c3de038b503e2d5201e"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/4418",
+            "sha256": "e24133f3f485300a5d860c85693656cb388b9f4b44b16f2410361c079a5c6bc7"
+          }
+        ],
+        "checked": [
+          "apprenticeship",
+          "coverage.notes",
+          "levels",
+          "levels[*].base_salary",
+          "levels[].fixed_allowances",
+          "parameters",
+          "parameters.accrual_rule",
+          "parameters.additional_months",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "parameters.hourly_divisor",
+          "parameters.intermittent_pay",
+          "parameters.renewals",
+          "parameters.seniority_increments",
+          "parameters.welfare_credit",
+          "renewals",
+          "work_rules",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.reasons",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence",
+          "work_rules.leave_rules",
+          "work_rules.notice",
+          "work_rules.parental_hourly",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.continuous_comporto_days",
+          "work_rules.study_permits",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.travel_allowance",
+          "work_rules.union_dues"
+        ],
+        "rechecks": [
+          "2026-11-08-ai-fism-salario-anzianita",
+          "2026-11-13-ai-scuole-materne-fism-apprenticeship",
+          "2026-11-09-ai-fism-personal-seniority",
+          "2026-11-28-ai-fism-salario-anzianita-roles",
+          "2026-11-28-ai-fism-travel",
+          "2026-12-11-ai-fism-notice",
+          "2026-12-23-ai-scuole-materne-fism-hourly-divisors",
+          "2026-12-23-ai-scuole-materne-fism-usual-weeks",
+          "2026-12-23-ai-scuole-materne-fism-renewal-increase",
+          "2026-12-26-ai-fism-leave-absences",
+          "2026-12-26-ai-fism-funds-welfare",
+          "2026-12-26-ai-fism-end-of-employment",
+          "2026-12-26-ai-fism-seniority-coordination",
+          "2026-12-26-ai-fism-quotes-leaves-levels",
+          "2026-12-26-ai-fism-after-recheck"
+        ],
+        "findings": [
+          "No wrong amount of pay found. The same as the file: the minimi of the eight levels at the five dates, the weeks and the divisors, the percentages of the overtime, of the nights and holidays and of the part time, the 13th, the ferie and the four days of permit, the strike, the fine, the notice, the coordination allowances, the apprentices, the comporto, the injury, the maternity, the travel, Espero, the welfare, the study permits (75 hours at half time), the pay in the TFR when it is not occasional, the union dues on thirteen payments.",
+          "Corrected: the health fund counts the length of a fixed term first agreed, without its extension; the file counted the whole, 7.74 a month of cost of the school that was not due.",
+          "OPEN, seniority: the reader puts the two years of service of each clause before the tables of 2021-2023. For who was hired from 2 September 2021 to 31 August 2023 it is 15.00 a month less than the file; for who was hired in 2017 and 2018 the 27.00 can be denied, though it prefers to pay them; the hire of 31 December 2018 is in no row of the table (15.00 in the file, 27.00 by the older clause).",
+          "OPEN: a fixed term of exactly three months in the health fund (the reader leaves it out, the file has it in); the 10% of solidarity inside the 7.042 ('inclusi i relativi oneri sociali') or on top of it, as in the file, 0.70 a month of cost of the school; an illness over two calendar years, left by the text to the indications of INPS; the TFR in the unpaid leave after the comporto; the month of an apprentice's allowance at 90%.",
+          "OPEN, death: the text gives two monthly pays at every level; the file has three at VII and VIII by art. 2122 c.c., which the reader did not have. 4 October is on no page: the file has it by the law of 2025. The computation of the net pay in sickness is on no page either: it is a decision of the project, said in the note.",
+          "Notes put right after this reading: the end of the first economic biennium, the day of the 13th, the two years of service, the days INPS recognises, the schools of level VII, the terms of the leave after the comporto, the 10% of the health fund."
+        ]
       }
-    ]
+    ],
+    "owner": "maintainer",
+    "review_due": "2027-01-31"
   },
   "parameters": {
     "hourly_divisor": {
@@ -1043,6 +1142,7 @@
           }
         },
         "minimum_fixed_term_months": 3,
+        "first_term_alone": true,
         "solidarity_rate": "0.1",
         "provenance": {
           "status": "verified",
@@ -1059,7 +1159,7 @@
             "section": "Art. 45 bis, as rewritten from 30 June 2026",
             "quote": "A tutti i dipendenti con rapporto di lavoro a tempo indeterminato, compresi gli apprendisti, e a tempo determinato con contratti di durata iniziale superiore a tre mesi, è garantito l'istituto dell'Assistenza Sanitaria Integrativa (ASI). [...] Il contributo di cui al presente articolo non costituisce reddito imponibile [...] ed è assoggettato al solo contributo di solidarietà pari al 10%."
           },
-          "transformation": "Paid by the employer alone, for every permanent worker, apprentice and fixed term of three months or more at the start: the clause gives it to a term 'superiore a tre mesi' and takes it from one 'inferiore a tre mesi', so exactly three months is DECLARED in, more favourable to the worker (21.13 euro); the 10% solidarity contribution on it. A part-timer has it whole: the clause gives one amount 'per ciascun dipendente'.",
+          "transformation": "Paid by the employer alone, for every permanent worker, apprentice and fixed term of three months or more at the start: the clause gives it to a term 'superiore a tre mesi' and takes it from one 'inferiore a tre mesi', so exactly three months is DECLARED in, more favourable to the worker (21.13 euro); the 10% solidarity contribution on it. The length is the one first agreed, an extension apart ('durata iniziale' in art. 45 bis, p. 35, of 2025 too): FixedTerm.first_term_ends_on. A part-timer has it whole: the clause gives one amount 'per ciascun dipendente'.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -6859,7 +6959,7 @@
     "effective_until": null,
     "source": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
     "verification_status": "verified",
-    "source_hash": "24655c5a771eaf15da1bbe0eb220fbdf3626b9c08c2641ed254addd9241a2b53",
+    "source_hash": "f526794c52a1d133b27e8d17d4d1c845bedd26cdd9d19de103396a728f3dbab3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -88,6 +88,17 @@ def excluded(fund: ContractualFund, ctx: RunContext) -> bool:
     return _excluded(fund, ctx.request, ctx.contract.tctx.competence)
 
 
+@pytest.mark.parametrize("alone", [True, False])
+def test_the_length_first_agreed_binds_only_where_the_fund_says_so(alone: bool) -> None:
+    """Two months made twelve: short for a fund of the first term alone."""
+    contract = FixedTerm(renewals=0, first_term_ends_on=date(2026, 3, 14))
+    fund = _fund(minimum_fixed_term_months=12, first_term_alone=alone)
+
+    assert excluded(fund, _ctx(contract, date(2027, 1, 14))) is alone
+    assert excluded(fund, _ctx(contract)) is alone
+    assert excluded(fund, _ctx(FixedTerm(renewals=0), date(2027, 1, 14))) is False
+
+
 def test_the_length_binds_only_a_fixed_term() -> None:
     """A permanent contract with a stated end is not measured."""
     fund = _fund(minimum_fixed_term_months=12)

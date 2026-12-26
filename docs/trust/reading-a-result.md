@@ -291,7 +291,7 @@ blocks the runs after it and the conguaglio of its year
 ## Model limitations
 
 A known simplification of the model is data, not a comment. The registry has
-<!-- trust:limitations-total -->215<!-- /trust:limitations-total --> `ModelLimitation`
+<!-- trust:limitations-total -->214<!-- /trust:limitations-total --> `ModelLimitation`
 entries: one per `simplification` note of a CCNL file that can move an
 amount, and <!-- trust:limitations-engine -->36<!-- /trust:limitations-engine -->
 engine limitations of code paths several CCNLs share
@@ -308,10 +308,10 @@ limits, the `rulesets` and dates it affects, a `monetary_impact` (`yes`,
 `no`, `unknown`), a `status` (`open`, `resolved`), its `source` and a
 `remediation`.
 
-The <!-- trust:simplification-notes -->228<!-- /trust:simplification-notes -->
+The <!-- trust:simplification-notes -->227<!-- /trust:simplification-notes -->
 simplification notes of the bundle each state their impact on what the engine
 computes from the bundle:
-<!-- trust:simplification-yes -->118<!-- /trust:simplification-yes --> `yes`,
+<!-- trust:simplification-yes -->117<!-- /trust:simplification-yes --> `yes`,
 <!-- trust:simplification-unknown -->61<!-- /trust:simplification-unknown --> `unknown`
 and <!-- trust:simplification-no -->49<!-- /trust:simplification-no --> `no` (the
 engine refuses the case, or takes the value from the caller). A file whose
@@ -480,7 +480,7 @@ Both modes compute the same amounts.
 
 An operational engine returns the result with its blockers instead of
 refusing before the calculation, so the amounts and every other blocker stay
-inspectable. With <!-- trust:readiness-production -->26<!-- /trust:readiness-production -->
+inspectable. With <!-- trust:readiness-production -->27<!-- /trust:readiness-production -->
 `production` rulesets, only those CCNLs are payable in operational mode: the
 gate opens one CCNL at a time, as each is promoted.
 

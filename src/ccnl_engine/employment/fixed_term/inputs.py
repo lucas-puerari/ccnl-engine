@@ -113,7 +113,9 @@ class FixedTerm:
             ``None`` means not known: the run of such an end has a
             ``missing_fact`` blocker, a run of such a raise raises
             ``MissingRequiredFactError``.
-
+        first_term_ends_on: Last day of the term first agreed, when it was
+            extended after, for a fund that reads the first length alone
+            (FISM, accord of 2026, art. 6).  ``None``: never extended.
         entry_pay: Whether the contract is one of reinsertion the CCNL places
             below the level of its duties (Comunicazione artigianato art. 38
             bis: two levels in the first half, one in the second).  The caller
@@ -122,7 +124,7 @@ class FixedTerm:
     Raises:
         InvalidInputError: When ``renewals`` or ``qualifying_years`` is not
             a non-negative int, ``planned_months`` not a positive int,
-            ``term_ends_on`` not a date,
+            ``term_ends_on`` or ``first_term_ends_on`` not a date,
             ``naspi_exclusion`` names no exclusion or ``peak_period`` or
             ``entry_pay`` is not a bool.
     """
@@ -133,6 +135,7 @@ class FixedTerm:
     peak_period: bool | None = None
     planned_months: int | None = None
     term_ends_on: date | None = None
+    first_term_ends_on: date | None = None
     entry_pay: bool = False
     type: Literal["fixed_term"] = field(default="fixed_term", init=False)
 
@@ -156,6 +159,12 @@ class FixedTerm:
             self.term_ends_on,
             "FixedTerm.term_ends_on",
             feature="termination_notice",
+            optional=True,
+        )
+        require_date(
+            self.first_term_ends_on,
+            "FixedTerm.first_term_ends_on",
+            feature="health_fund",
             optional=True,
         )
         if self.naspi_exclusion is not None:
