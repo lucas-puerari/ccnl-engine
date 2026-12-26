@@ -105,7 +105,7 @@ OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
         "overtime",
         "event.weekly_supplementary_hours_before",
         FactEnforcement.REPORTED,
-        "no supplementary hours of the week in an earlier run: where a CCNL "
+        "no extra hours of the week in an earlier run: where a CCNL "
         "pays the premium from a later hour of the week, a week that starts in "
         "the month before has the notice overtime_supplementary_week_unknown",
     ),

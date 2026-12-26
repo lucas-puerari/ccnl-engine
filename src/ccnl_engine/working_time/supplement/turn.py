@@ -26,7 +26,24 @@ if TYPE_CHECKING:
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
     from ccnl_engine.working_time.supplement.models import SupplementBand
 
+_HALF = Decimal("0.5")
+
 __all__ = ["shift_pay"]
+
+
+def _turns(
+    event: NightShiftEvent | HolidayWorkEvent | ShiftWorkEvent, band: SupplementBand
+) -> Decimal | int | None:
+    """Return the turns of ``event`` as ``band`` counts them.
+
+    Returns:
+        The turns stated, ``None`` without; for a band with ``half_day_hours``
+        one, or half of one for fewer hours.
+    """
+    if band.half_day_hours is None:
+        return getattr(event, "shifts", None)
+    # The event validation requires the hours when the amount is not stated.
+    return _HALF if (event.hours or 0) < band.half_day_hours else 1
 
 
 def shift_pay(
@@ -53,7 +70,7 @@ def shift_pay(
     """
     field, feature = where
     day = event.event_date
-    shifts = getattr(event, "shifts", None)
+    shifts = _turns(event, band)
     if shifts is None:
         name = f"{type(event).__name__}.shifts"
         why = f"the CCNL band {band.code} pays the turn and {name} is not stated"

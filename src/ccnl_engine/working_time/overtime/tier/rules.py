@@ -4,7 +4,8 @@ Three scales place an hour among the tiers:
 
 - the week: the hours already worked in it
   (``OvertimeEvent.weekly_hours_before``); for the part-time supplementary
-  hours, those of the week alone, from the events of the run
+  hours, and for a band that counts the overtime of the week alone
+  (``OvertimeBand.weekly_count``), those of the week from the events of the run
   (:mod:`~ccnl_engine.working_time.overtime.week.rules`);
 - the year: the overtime hours already worked in it
   (``OvertimeEvent.yearly_overtime_hours_before``, Igiene ambientale art. 19
@@ -35,7 +36,7 @@ from ccnl_engine.working_time.overtime.day.rules import (
     daily_hours_before,
     daily_overtime_before,
 )
-from ccnl_engine.working_time.overtime.week.rules import supplementary_before
+from ccnl_engine.working_time.overtime.week.rules import extra_hours_before
 
 if TYPE_CHECKING:
     from ccnl_engine.event.facade import OvertimeEvent
@@ -148,9 +149,11 @@ def tier_position(
     ):
         return TierPosition(yearly, yearly=True, daily=daily, worked=worked)
     start = event.weekly_hours_before
-    if event.kind is OvertimeKind.SUPPLEMENTARY:
-        weekly = any(b.hour_threshold_per_week is not None for b, _ in matching)
-        start = supplementary_before(event, placed_in) if weekly else None
+    weekly = [b for b, _ in matching if b.hour_threshold_per_week is not None]
+    if event.kind is OvertimeKind.SUPPLEMENTARY or any(
+        b.weekly_count is DailyCount.OVERTIME for b in weekly
+    ):
+        start = extra_hours_before(event, placed_in) if weekly else None
     position = TierPosition(start, daily=daily, worked=worked)
     if position.start is not None:
         return position

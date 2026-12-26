@@ -28,7 +28,7 @@ from ccnl_engine.decision.models import (
 )
 from ccnl_engine.working_time.event_kinds import OvertimeKind
 from ccnl_engine.working_time.models import WorkKind
-from ccnl_engine.working_time.overtime.day.rules import shift_known
+from ccnl_engine.working_time.overtime.day.rules import DailyCount, shift_known
 from ccnl_engine.working_time.overtime.week.rules import earlier_hours_unknown
 
 if TYPE_CHECKING:
@@ -101,7 +101,7 @@ def _rate_on(band: OvertimeBand, event: OvertimeEvent) -> Decimal | None:
 def _week_notice(
     event: OvertimeEvent, rate: OvertimeRate, bands: CCNLOvertimeBands
 ) -> tuple[CalculationIssue, ...]:
-    """Return the notice of supplementary hours whose week began in another run.
+    """Return the notice of extra hours whose week began in another run.
 
     Returns:
         A provisional, non-blocking issue when the first hours of the event
@@ -112,15 +112,18 @@ def _week_notice(
         (
             band
             for band in bands.bands
-            if WorkKind.SUPPLEMENTARE in band.applies_to_kinds
+            if WorkKind(event.kind.value) in band.applies_to_kinds
             and band.hour_threshold_per_week is not None
+            and (
+                event.kind is OvertimeKind.SUPPLEMENTARY
+                or band.weekly_count is DailyCount.OVERTIME
+            )
             and _rate_on(band, event) is not None
         ),
         None,
     )
     if (
-        event.kind is not OvertimeKind.SUPPLEMENTARY
-        or later is None
+        later is None
         or not rate.slices
         or rate.slices[0][0].hour_threshold_per_week is not None
         or not earlier_hours_unknown(event, bands.day)
@@ -129,9 +132,9 @@ def _week_notice(
     return (
         CalculationIssue(
             WEEK_UNKNOWN,
-            f"supplementary hours on {event.event_date.isoformat()}: the week "
+            f"extra hours on {event.event_date.isoformat()}: the week "
             "starts in the month before, and the premium of the CCNL starts "
-            f"after {later.hour_threshold_per_week} supplementary hours of the "
+            f"after {later.hour_threshold_per_week} extra hours of the "
             "week; the hours are counted from those of this run: state "
             "OvertimeEvent.weekly_supplementary_hours_before",
             CalculationStatus.PROVISIONAL,

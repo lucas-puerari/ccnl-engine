@@ -211,6 +211,10 @@ hours, and the overtime has the `long_week_overtime_bands`. In a sub-sector of i
 `lower` clause the bands begin sooner for a shorter week (the tanneries: up to 45
 hours, the 10% from the 46th and not from the 49th).
 
+A role with its own overtime rates has them in `role_overtime_bands`: they take the
+place of the general bands of the same kinds. `weekly_count: overtime` counts the
+extra hours of the week alone.
+
 A supplement band (`SupplementBand`) pays one work (`night`, `holiday`,
 `holiday_compensatory_rest`, `sunday`, `rest_day`, `day_shift`,
 `night_shift`), may be reserved to levels or to a role of

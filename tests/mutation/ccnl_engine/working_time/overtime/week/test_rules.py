@@ -15,7 +15,7 @@ from ccnl_engine.event.facade import OvertimeEvent, OvertimeKind
 from ccnl_engine.working_time.overtime.day.rules import DayEvents
 from ccnl_engine.working_time.overtime.week.rules import (
     earlier_hours_unknown,
-    supplementary_before,
+    extra_hours_before,
 )
 
 _MONDAY = date(2026, 6, 8)
@@ -40,7 +40,7 @@ def _event(
 def _before(*events: OvertimeEvent, limit: str | None = "10") -> list[Decimal | None]:
     week = None if limit is None else Decimal(limit)
     day = DayEvents(events, supplementary_week=week)
-    return [supplementary_before(e, day) for e in events]
+    return [extra_hours_before(e, day) for e in events]
 
 
 def test_the_events_count_by_date_then_in_their_order() -> None:
@@ -58,6 +58,18 @@ def test_other_kinds_do_not_count() -> None:
     """An elastic hour of Monday is no supplementary hour."""
     elastic = _event(_MONDAY, "4", kind=OvertimeKind.ELASTIC_INCREASE)
     assert _before(elastic, _event(_SUNDAY))[1] == Decimal(0)
+
+
+def test_the_overtime_counts_apart_from_the_supplementary_hours() -> None:
+    """Day and night together, past what a part time leaves to the full time."""
+    events = (
+        _event(_MONDAY, "8", kind=OvertimeKind.WEEKDAY),
+        _event(_MONDAY, "5"),
+        _event(_MONDAY, "4", kind=OvertimeKind.MULTIWEEK),
+        _event(_SUNDAY, "6", kind=OvertimeKind.NIGHT),
+    )
+    assert _before(*events, limit="10")[0::3] == [Decimal(0), Decimal(8)]
+    assert _before(*events, limit="10")[1] == Decimal(0)
 
 
 def test_the_stated_hours_place_the_later_events_too() -> None:
