@@ -207,9 +207,9 @@ class ApprenticeshipUnderClassification(BaseModel):
     Chimica, stesura of 22/9/2012 art. 3 A, "Minimo contrattuale senza
     I.P.O." of the category, the IPO of the position left out; empty pays
     the base salary.  ``midpoint_month_second`` pays the month that holds
-    the midpoint of an odd programme by halves as the second half, the
-    better paid (Chimica "due periodi di uguale durata": maintainer decision
-    of 2026-12-07, worker-favourable reading); else the first.
+    the midpoint of an odd programme by halves as the second half (Chimica:
+    decision of 2026-12-07, worker-favourable reading), and with
+    ``term_months`` the month a period starts within as that period.
 
     ``valuation_months`` is the month of the first period from which a
     positive valuation brings the second one (Lavanderie industriali art.

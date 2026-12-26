@@ -67,3 +67,38 @@ def test_a_track_without_a_term_ignores_the_programme() -> None:
     plain = track.model_copy(update={"term_months": None})
     apprentice = Apprentice(months_elapsed=15, programme_months=30)
     assert period_index(_CCNL, plain, apprentice) == 0
+
+
+@pytest.mark.parametrize(
+    ("elapsed", "programme", "period"),
+    [
+        (0, 20, 0),
+        (12, 20, 0),
+        (13, 20, 1),
+        (15, 25, 0),
+        (16, 25, 1),
+        (19, 30, 0),
+        (20, 30, 1),
+        (19, 20, 1),
+        (23, 36, 0),
+        (24, 36, 1),
+        (3, 6, 0),
+        (4, 6, 1),
+        (23, None, 0),
+        (24, None, 1),
+    ],
+)
+def test_the_month_two_thirds_fall_in_is_of_the_second_period(
+    elapsed: int, programme: int | None, period: int
+) -> None:
+    """Chimica, level H: 24 of 36; 13.33 of 20 is the 14th month, 16.67 of 25 the 17th.
+
+    With 6 months two thirds are 4: the fifth month opens the second period.
+    """
+    ccnl = load_ccnl("chimica-farmaceutica-federchimica")
+    (track,) = (
+        t for t in ccnl.apprenticeship if t.name == "professionalizzante_lubrificanti_h"
+    )
+    apprentice = Apprentice(months_elapsed=elapsed, programme_months=programme)
+
+    assert period_index(ccnl, track, apprentice) == period

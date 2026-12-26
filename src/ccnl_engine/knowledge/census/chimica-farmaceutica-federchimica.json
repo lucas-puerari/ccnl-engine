@@ -247,7 +247,9 @@
         "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_destination_h[24-of-36]",
         "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_destination_h[19-of-30]",
         "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_destination_h[20-of-30]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_no_apprentice_is_destined_to_the_lowest_level"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_no_apprentice_is_destined_to_the_lowest_level",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_destination_h[12-of-20]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_destination_h[13-of-20]"
       ],
       "remediation": "Recheck art. 3 A 7, Lubrificanti e GPL (PDF p. 17). The amounts are the minimi of July 2026."
     },
@@ -606,7 +608,15 @@
         "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_the_sales_operator[C1]",
         "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_the_sales_operator[fibre]",
         "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_the_sales_operator[abrasivi]",
-        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_in_the_tredicesima"
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_in_the_tredicesima",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_2024[E1-None-103.07]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_2024[D1-None-114.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_2024[C1-None-123.26]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_2024[B1-None-138.25]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_2024[D1-fibre-111.36]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_2024[E1-fibre-101.75]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_2024[C1-abrasivi-113.52]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_2024[B1-abrasivi-129.92]"
       ],
       "remediation": "Recheck Appendix 3, art. 31 point 2 (PDF p. 364) against Appendix 4 (p. 365), which ends the like 6% of art. 20 of 2012: our reading keeps the special clause."
     },
@@ -1066,7 +1076,10 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[day-shift]",
         "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[night-shift]",
-        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[night-shift-3x7]"
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_ordinary_hours_of_the_general_table[night-shift-3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_ordinary_hours[turno_2x7-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_ordinary_hours[turno_2x7-sunday-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_ordinary_hours[turno_2x7-holiday-night]"
       ],
       "remediation": "Recheck art. 9 A 5 and H (PDF pp. 49-50); the amount in cifra is 15.50 EUR from 1 July 2027."
     },
@@ -1162,7 +1175,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[past-8-35-turno_3x7]",
         "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[night-50-60-turno_3x7]",
         "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[night-75-turno_3x7]",
-        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[festive-50-70-turno_3x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[festive-54-70-turno_3x7]",
         "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[festive-night-turno_3x7]",
         "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[day-and-night-turno_3x7]",
         "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[another-week-turno_3x7]",
@@ -1171,7 +1184,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[past-8-35-turno_2x7]",
         "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[night-50-60-turno_2x7]",
         "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[night-75-turno_2x7]",
-        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[festive-50-70-turno_2x7]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[festive-54-70-turno_2x7]",
         "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[festive-night-turno_2x7]",
         "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[day-and-night-turno_2x7]",
         "tests/knowledge/ccnl_engine/working_time/test_chimica_hours_by_role_text.py::test_the_hours_added_to_the_continuous_cycle[another-week-turno_2x7]",
@@ -1361,7 +1374,25 @@
         "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[night-75]",
         "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[festive-night-50]",
         "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[festive-night-70]",
-        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[festive-night-75]"
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premiums_text.py::test_the_overtime_of_the_general_table[festive-night-75]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night-37.75-due_turni]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night-40-due_turni]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night-44-due_turni]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night-48-due_turni]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night_holiday-40-due_turni]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night_holiday-44-due_turni]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night_holiday-48-due_turni]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[holiday-40-due_turni]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[holiday-44-due_turni]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night-37.75-turno_semicontinuo]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night-40-turno_semicontinuo]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night-44-turno_semicontinuo]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night-48-turno_semicontinuo]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night_holiday-40-turno_semicontinuo]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night_holiday-44-turno_semicontinuo]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[night_holiday-48-turno_semicontinuo]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[holiday-40-turno_semicontinuo]",
+        "tests/knowledge/ccnl_engine/working_time/test_chimica_premium_tables_text.py::test_the_overtime_of_the_shifts[holiday-44-turno_semicontinuo]"
       ],
       "remediation": "Recheck art. 9 A 7-8 and the summary table (PDF pp. 49 and 52)."
     },
@@ -2535,7 +2566,9 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_trasferta_of_a_day[first-month]",
         "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_trasferta_of_a_day[frequent]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_trasferta_of_a_day[no-night]"
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_trasferta_of_a_day[no-night]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_last_part_of_a_trasferta[last-12-of-60]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_travel_text.py::test_the_last_part_of_a_trasferta[last-11-of-59]"
       ],
       "remediation": "Recheck art. 19 point 1 d) (PDF pp. 73-74); Lubrificanti e GPL 25 and 10%."
     },

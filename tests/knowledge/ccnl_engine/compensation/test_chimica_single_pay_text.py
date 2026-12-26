@@ -23,12 +23,14 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
     TerminationCause,
     WorkerCategory,
 )
+from ccnl_engine.working_time.subsector.rules import with_subsector
 from tests.knowledge.ccnl_engine.chimica_cases import CCNL, month
 from tests.knowledge.ccnl_engine.turismo_cases import run
 
@@ -155,3 +157,41 @@ def test_the_money_handling_in_the_tredicesima() -> None:
     result = month(12, kind="thirteenth", employment={"roles": _CASH})
 
     assert result.period_gross == Decimal("2540.74")
+
+
+@pytest.mark.parametrize(
+    ("level", "sector", "amount"),
+    [
+        ("E1", None, "103.07"),
+        ("D1", None, "114.00"),
+        ("C1", None, "123.26"),
+        ("B1", None, "138.25"),
+        ("E1", "fibre", "101.75"),
+        ("D1", "fibre", "111.36"),
+        ("C1", "fibre", "122.72"),
+        ("B1", "fibre", "135.25"),
+        ("E1", "abrasivi", "96.41"),
+        ("D1", "abrasivi", "101.79"),
+        ("C1", "abrasivi", "113.52"),
+        ("B1", "abrasivi", "129.92"),
+    ],
+)
+def test_the_money_handling_of_2024(
+    level: str, sector: str | None, amount: str
+) -> None:
+    """6% of the minimi "Dal 1° gennaio 2024" (Intesa of 8 January 2024, pp. 2-4).
+
+    1,717.87, 1,900.03, 2,054.25, 2,304.22; Fibre 1,695.87, 1,856.03, 2,045.25,
+    2,254.22; Abrasivi 1,606.79, 1,696.44, 1,892.05, 2,165.38.  No tax year 2024 is
+    in the bundle: the table is read as the engine reads it.
+    """
+    ccnl = load_ccnl(CCNL)
+    if sector is not None:
+        ccnl, _ = with_subsector(ccnl, sector, None, level_code=level)
+    (owed,) = (
+        a.monthly.value_at(date(2024, 9, 1))
+        for a in ccnl.level_by_code(level).fixed_allowances
+        if a.code == "INDENNITA_MANEGGIO_DENARO_VENDITA"
+    )
+
+    assert owed == Decimal(amount)

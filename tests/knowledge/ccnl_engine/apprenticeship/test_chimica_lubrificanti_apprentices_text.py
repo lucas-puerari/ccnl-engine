@@ -76,11 +76,33 @@ def test_the_level_of_each_half(level: str, elapsed: int, pay: int) -> None:
 
 @pytest.mark.parametrize(
     ("elapsed", "programme", "pay"),
-    [(23, 36, 1799), (24, 36, 1964), (19, 30, 1799), (20, 30, 1964)],
-    ids=["23-of-36", "24-of-36", "19-of-30", "20-of-30"],
+    [
+        (23, 36, 1799),
+        (24, 36, 1964),
+        (19, 30, 1799),
+        (20, 30, 1964),
+        (12, 20, 1799),
+        (13, 20, 1964),
+        (15, 25, 1799),
+        (16, 25, 1964),
+    ],
+    ids=[
+        "23-of-36",
+        "24-of-36",
+        "19-of-30",
+        "20-of-30",
+        "12-of-20",
+        "13-of-20",
+        "15-of-25",
+        "16-of-25",
+    ],
 )
 def test_the_destination_h(elapsed: int, programme: int, pay: int) -> None:
-    """The level I for two thirds of the contract, then the H."""
+    """The level I for two thirds of the contract, then the H.
+
+    Two thirds of 20 months are 13.33 and of 25 16.67: the month they fall in, the
+    14th and the 17th, is paid at the H (declared reading).
+    """
     assert _pay("H", elapsed, programme) == pay
 
 
