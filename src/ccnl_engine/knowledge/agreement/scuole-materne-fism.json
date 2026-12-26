@@ -111,6 +111,10 @@
       {
         "kind": "info",
         "text": "HEALTH FUND (art. 45 bis; from 30 June 2026 art. 6 of the accord of 7 July 2026, p. 6): 7.00 and then 7.042 a month, all of the employer, and the INPS solidarity of 10%, taken on top of it. A fixed term enters by the length first agreed: 'nel caso in cui la durata originaria sia inferiore a tre mesi, anche se seguita da proroga di qualsiasi durata, rimane escluso'. The run reads the whole term, extensions included: for a term of two months made longer it posts 7.74 a month of employer cost that is not due. The pay and the net of the worker do not change."
+      },
+      {
+        "kind": "info",
+        "text": "UNPAID LEAVE AFTER THE COMPORTO (art. 69 b, p. 46): 'aspettativa non retribuita con diritto alla sola conservazione del posto di lavoro': our reading, no 13th, ferie nor TFR. Art. 93 counts the pay of who is ill in the TFR and does not name this leave: read so, the TFR would be 114.63 a month more at level VI."
       }
     ]
   },
@@ -668,7 +672,7 @@
         "date": "2026-12-26",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The points on which the blind reading differs, on the images of the pages (arts. 68 to 71, 88 to 90; art. 46 of 2021-2023; art. 6 of the accord of 7 July 2026), and the articles no row cites.",
+        "scope": "The points on which the blind reading differs, on the images of the pages (arts. 68 to 71, p. 45 to 47; 88 to 90, pp. 54 and 55; 93, p. 56; art. 46 of 2021-2023, p. 32; art. 6 of the accord of 7 July 2026, p. 6). The articles no row cites, on the OCR and four of them on the page.",
         "independence": "same_process",
         "checked": [
           "coverage.notes",
@@ -702,6 +706,7 @@
         "findings": [
           "No amount changed.",
           "Arts. 62, 68, 71 and 89 were in no row: a rest day, the leave of the polling stations left to the law, the right to a part time and the lower duties of who is unfit; none sets a sum.",
+          "The unpaid leave after the comporto accrues no TFR in the file; the text gives 'la sola conservazione del posto' and art. 93 does not name it. Declared in the coverage notes: 114.63 a month at level VI.",
           "A term first agreed for less than three months and made longer is out of the health fund and the run has it in: 7.74 a month of employer cost, now in the coverage notes."
         ]
       }
@@ -1846,10 +1851,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T05:20:00Z",
+          "extraction_timestamp": "2026-12-26T05:02:00Z",
           "effective_from": "2024-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T05:20:00Z",
+          "verified_at": "2026-12-26T05:02:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-fism-quotes-leaves-levels"
         },
@@ -2387,10 +2392,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T05:20:00Z",
+          "extraction_timestamp": "2026-12-26T05:02:00Z",
           "effective_from": "2024-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T05:20:00Z",
+          "verified_at": "2026-12-26T05:02:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-fism-quotes-leaves-levels"
         },
@@ -2928,10 +2933,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T05:20:00Z",
+          "extraction_timestamp": "2026-12-26T05:02:00Z",
           "effective_from": "2024-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T05:20:00Z",
+          "verified_at": "2026-12-26T05:02:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-fism-quotes-leaves-levels"
         },
@@ -3469,10 +3474,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T05:20:00Z",
+          "extraction_timestamp": "2026-12-26T05:02:00Z",
           "effective_from": "2024-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T05:20:00Z",
+          "verified_at": "2026-12-26T05:02:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-fism-quotes-leaves-levels"
         },
@@ -4082,10 +4087,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T05:20:00Z",
+          "extraction_timestamp": "2026-12-26T05:02:00Z",
           "effective_from": "2024-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T05:20:00Z",
+          "verified_at": "2026-12-26T05:02:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-fism-quotes-leaves-levels"
         },
@@ -4911,10 +4916,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T05:20:00Z",
+          "extraction_timestamp": "2026-12-26T05:02:00Z",
           "effective_from": "2024-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T05:20:00Z",
+          "verified_at": "2026-12-26T05:02:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-fism-quotes-leaves-levels"
         },
@@ -6172,10 +6177,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T05:20:00Z",
+          "extraction_timestamp": "2026-12-26T05:02:00Z",
           "effective_from": "2024-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T05:20:00Z",
+          "verified_at": "2026-12-26T05:02:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-fism-quotes-leaves-levels"
         },
@@ -6785,10 +6790,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T05:20:00Z",
+          "extraction_timestamp": "2026-12-26T05:02:00Z",
           "effective_from": "2024-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T05:20:00Z",
+          "verified_at": "2026-12-26T05:02:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-fism-quotes-leaves-levels"
         },
@@ -6854,7 +6859,7 @@
     "effective_until": null,
     "source": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
     "verification_status": "verified",
-    "source_hash": "62ad823ac721febe0a63436f446e6fbca86b4e34412e02e8af9511e4b1132d61",
+    "source_hash": "d9b4077126965db00856769ebc121349913ee1f4f3090a50256928f1cd6f7a0e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

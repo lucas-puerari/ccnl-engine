@@ -1802,7 +1802,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_a_month_out_of_the_seniority[leave_after_comporto]"
       ],
-      "remediation": "Recheck art. 69 (p. 46) on a renewal"
+      "remediation": "Recheck art. 69 (p. 46) on a renewal. Our reading: 'sola conservazione del posto di lavoro' leaves the TFR out too; art. 93 does not name this leave, and the other reading is 114.63 a month more at level VI"
     },
     {
       "id": "unpaid_leave_personal_ten_days",
