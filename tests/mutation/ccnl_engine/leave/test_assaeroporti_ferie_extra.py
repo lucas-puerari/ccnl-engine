@@ -46,6 +46,7 @@ def _ctx(
 ) -> RunContext:
     request = SimpleNamespace(
         held_roles=roles or frozenset(),
+        roles=roles,
         hourly_pay_elements=Decimal("1.50"),
         weekly_hours=None,
         full_time_weekly_hours=None,
