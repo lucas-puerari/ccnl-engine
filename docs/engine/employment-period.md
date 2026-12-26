@@ -280,3 +280,30 @@ The refusal reads the run and the calendar alone: a caller who states
 
 Where the CCNL names no accrual period, a `CalendarOverride` with the reason
 `PAYMENT_MONTH` can move the run itself, and the twelve months with it.
+
+## Average shift premium
+
+The premium of a shift is paid by its event. A CCNL may also put the average
+of the cycle in the pay of the days not worked (`work_rules.shift_averages`;
+Chimica art. 10): the monthly pay at the rate of the role in
+`Employment.roles`, 18% for `turno_3x7`, enters the tredicesima, each day of
+ferie taken, each holiday of Monday to Friday without a `HolidayWorkEvent`, the
+holidays on a Sunday, the sickness, the injury, the maternity, the ferie left at
+the end and the notice indemnity of a worker on shifts when the employment ends.
+D1 at 2,420.26 has 435.65 in the tredicesima and 19.92 a day of ferie. The
+permits by the hour do not hold it; the TFR of a sickness, an injury or a
+maternity does. The cycle rotates evenly. A worker on shifts for part of the year
+states `PeriodFacts.thirteenth_shift_months`; without it every matured month counts, with a `thirteenth_shift_months_unknown` notice
+that does not block. No event says that a holiday was a rest day of the cycle:
+without a `HolidayWorkEvent` it is paid as a holiday not worked. The average is
+paid for the holidays from Monday to Friday: a worker whose cycle holds Saturdays
+has none for a holiday on a Saturday.
+
+A clause may state one part alone: `rates` for the days not worked,
+`thirteenth_rates` for the tredicesima. A CCNL that pays the shifts by the
+month (Chimica, Lubrificanti e GPL artt. 9/10: 18.5, 11.5, 10.5 or 4.5% by role)
+has an allowance on the level; `monthly_allowances` lists it, and its part of the
+13th and 14th is a twelfth for each month on shifts, `thirteenth_shift_months`
+and `fourteenth_shift_months`. In that sector only the months wholly on shifts
+count ("dodicesimi interi"); in the chemical one a fraction above 15 days is a
+month.

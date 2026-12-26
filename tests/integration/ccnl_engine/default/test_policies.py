@@ -465,6 +465,14 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
         "honoured by the non-blocking agreed_diaria_days_unknown notice, not a "
         "blocker; test_diaria_issue shows the notice"
     ),
+    "PeriodFacts.thirteenth_shift_months": (
+        "honoured by the non-blocking thirteenth_shift_months_unknown notice, not a "
+        "blocker; test_shift_months_issue shows the notice"
+    ),
+    "PeriodFacts.fourteenth_shift_months": (
+        "honoured by the non-blocking fourteenth_shift_months_unknown notice, not a "
+        "blocker; test_shift_months_issue shows the notice"
+    ),
     "InpsBaseYtd.other_employers_additional_ivs": (
         "read by the December run settling the additional 1% IVS with a base "
         "of other employers; test_opening_balances_import shows its blocker"

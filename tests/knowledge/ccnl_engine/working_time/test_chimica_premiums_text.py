@@ -28,7 +28,7 @@ for the 3x7 night shift of D1 (2,420.26 + 50.89) / 13.5 - 2,485 x 0.5% = 170.62;
 with the day shift 2,424.69 / 13.5 - 12.125 = 167.48; with two hours of overtime
 2,420.26 / 13.5 - 2,451 x 0.5% = 167.02; with a night out of shifts 179.279 -
 12.38 = 166.90; Abrasivi 2,211.58 / 13.5 - 11.06 = 152.76; Lubrificanti e GPL
-2,485 / 13.5 - 2,502 x 0.5% = 171.56.
+2,944.73, with the 18.5% of the 3x7, / 13.5 - 2,962 x 0.5% = 203.32.
 """
 
 from __future__ import annotations
@@ -218,6 +218,17 @@ def test_the_ordinary_hours_of_the_abrasivi(
     assert _paid(event, sector="abrasivi", roles=roles) == Decimal(paid)
 
 
+@pytest.mark.parametrize("category", ["impiegato", "operaio"])
+def test_the_sunday_of_the_qualifiche_speciali_of_the_abrasivi(category: str) -> None:
+    """Point 7 of p. 212, "solo per le qualifiche speciali": 12% by the role."""
+    roles = frozenset({"qualifica_speciale"})
+    event = _holiday(_H.SUNDAY)
+
+    paid = _paid(event, sector="abrasivi", category=category, roles=roles)
+
+    assert paid == Decimal("12.02")
+
+
 @pytest.mark.parametrize(
     ("kind", "before", "paid"),
     [
@@ -269,7 +280,7 @@ def test_the_ordinary_hours_of_the_lubrificanti(
             _shift(ShiftKind.NIGHT), "abrasivi", "D1", _CYCLE, "152.76", id="abrasivi"
         ),
         pytest.param(
-            _shift(ShiftKind.NIGHT), "lubrificanti", "D", _CYCLE, "171.56", id="lub"
+            _shift(ShiftKind.NIGHT), "lubrificanti", "D", _CYCLE, "203.32", id="lub"
         ),
     ],
 )

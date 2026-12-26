@@ -21,6 +21,7 @@ from ccnl_engine.variable_pay.commission.rules import (
     extra_month_commission,
     with_commission,
 )
+from ccnl_engine.variable_pay.shift_average.rules import extra_month_average
 from ccnl_engine.variable_pay.shift_premium.rules import (
     thirteenth_shift_average,
     with_shift_average,
@@ -45,16 +46,20 @@ def window_chains(ctx: RunContext) -> tuple[MonthlyPayChain, ...]:
     """
     chains = _level_chains(ctx)
     ccnl, request = ctx.contract.ccnl, ctx.request
-    kinds = [s.kind.value for s in ctx.settlements]
-    paid = [extra_month_commission(ccnl, request, kind) for kind in kinds]
-    shifts = [thirteenth_shift_average(ccnl, request, kind) for kind in kinds]
-    if not any(paid) and not any(shifts):
-        return chains
-    chains = chains or (ctx.ratei_chain,) * len(paid)
-    held = (
-        with_shift_average(chain, average, ccnl)
-        for chain, average in zip(chains, shifts, strict=True)
+    paid = [
+        extra_month_commission(ccnl, request, s.kind.value) for s in ctx.settlements
+    ]
+    whole = chains or (ctx.ratei_chain,) * len(paid)
+    held = tuple(
+        with_shift_average(
+            extra_month_average(chain, ccnl, request, s.kind.value, s.fraction),
+            thirteenth_shift_average(ccnl, request, s.kind.value),
+            ccnl,
+        )
+        for chain, s in zip(whole, ctx.settlements, strict=True)
     )
+    if not any(paid) and held == whole:
+        return chains
     return tuple(map(with_commission, held, paid))
 
 

@@ -20,7 +20,11 @@ from ccnl_engine.employment.full_time.rules import is_vertical, part_time_ratio
 from ccnl_engine.employment.inputs import Apprentice, Permanent
 from ccnl_engine.sickness.seasonal.rules import paid_by_inps, payer_notice
 from ccnl_engine.sickness.services import sickness_terms
-from ccnl_engine.variable_pay.reflection.services import suspension_share
+from ccnl_engine.variable_pay.reflection.services import (
+    run_pay_share,
+    run_shift_average,
+    suspension_share,
+)
 from ccnl_engine.variable_pay.tfr.rules import piecework_in_tfr
 
 if TYPE_CHECKING:
@@ -77,8 +81,7 @@ class InsuredTerms:
         injury_source: Location of the CCNL injury clause, if recorded.
         category: Category of the worker, which selects the maternity base.
         monthly_payments: Monthly payments a year of the CCNL, by date.
-        vertical: Whether the employment is a vertical or mixed part time
-            (``Employment.work_pattern``).
+        vertical: Whether it is a vertical or mixed part time (``work_pattern``).
         hourly_clause: The CCNL rule on the parental leave by the hour,
             ``None`` when the bundle does not record one.
         part_time: Part-time ratio of the worker, ``None`` full time.
@@ -101,6 +104,7 @@ class InsuredTerms:
         weather: What a weather stop is paid with, ``None`` without the clause.
         injury_by_category: Whether the CCNL pays an injury by category.
         sector: INPS sector the run reads for the employer.
+        shift_average: Monthly average shift premium in the injury and maternity.
         public: A public administration, which pays the leaves itself.
         qualified: Pay an apprentice's injury is measured on (:mod:`.qualified`).
     """
@@ -136,6 +140,7 @@ class InsuredTerms:
     weather: WeatherTerms | None = None
     injury_by_category: bool = False
     sector: TaxSector | None = None
+    shift_average: Decimal = Decimal(0)
     public: PublicPayer | None = None
     qualified: MonthPay | None = None
 
@@ -218,7 +223,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
             quota=sick.quota,
             extra_months=months - _MONTHS,
             employee_rate=sick.employee_rate,
-            agreed_share=sick.agreed_share,
+            agreed_share=run_pay_share(ctx),
             tfr_share=suspension_share(ctx),
             piecework=sick.piecework,
             piecework_in_tfr=piecework_in_tfr(ccnl),
@@ -269,6 +274,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         week_days=ctx.request.full_time_week_days,
         contract_hours=contract_week(ctx),
         sunday_holidays=injury_sundays(ctx, rules),
+        shift_average=run_shift_average(ctx),
         weather=weather_terms(ctx),
         qualified=qualified_pay(ctx, pay),
     )

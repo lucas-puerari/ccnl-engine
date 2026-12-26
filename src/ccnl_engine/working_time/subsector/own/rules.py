@@ -37,19 +37,22 @@ def own_parameters(
     """Return the CCNL parameters the sub-sector sets in their place.
 
     Returns:
-        The hourly divisor of ``category``, the extra months, the gratifica
-        feriale and the ratei by the hour, those that are set alone.
+        The hourly divisor of ``category``, the extra months and their month
+        rule, the gratifica feriale and the ratei by the hour, those set alone.
     """
     own = {
         "hourly_divisor": rules.hourly_divisor_by_category.get(category)
         if category
         else None,
         "additional_months": rules.additional_months,
+        "accrual_rule": rules.accrual_rule,
         "holiday_bonus": rules.holiday_bonus,
     }
     return {
         **{k: v for k, v in own.items() if v is not None},
-        **ratei_update(parameters.accrual_rule, rules.accrual_by_hour),
+        **ratei_update(
+            rules.accrual_rule or parameters.accrual_rule, rules.accrual_by_hour
+        ),
     }
 
 

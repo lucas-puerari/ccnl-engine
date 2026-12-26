@@ -14,6 +14,7 @@ from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from ccnl_engine.apprenticeship.models import ApprenticeshipUnderClassification
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.accrual_comparison.models import AccrualComparison
+from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.leave.types import MonthCredit
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
@@ -212,3 +213,20 @@ def test_a_track_of_every_sector_that_is_not_named_leaves() -> None:
     outside, _ = with_subsector(ccnl, None, _OPERAIO)
     assert inside.apprenticeship == (mill,)
     assert outside.apprenticeship == (general,)
+
+
+def test_the_ratei_count_the_fraction_of_a_month_by_the_sub_sector() -> None:
+    """Its own rule, which is also the one before a clause by the hour."""
+    own = ExtraMonthAccrualRule(
+        min_days=15, comparison=AccrualComparison.AT_LEAST, provenance=_CLAUSE
+    )
+
+    def found(rules: SubsectorRules) -> ExtraMonthAccrualRule | None:
+        work = CCNLWorkRules(subsector_rules={"a": rules})
+        return _in(work, "a").parameters.accrual_rule
+
+    by_hour = found(SubsectorRules(accrual_rule=own, accrual_by_hour=_CLAUSE))
+    assert found(SubsectorRules(accrual_rule=own)) == own
+    assert found(SubsectorRules()) == _LOGISTICA.parameters.accrual_rule
+    assert by_hour is not None
+    assert by_hour.previous == own

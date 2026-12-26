@@ -17,7 +17,6 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.element.indemnity import indemnity_allowances, outside_tfr
 from ccnl_engine.compensation.intermittent.rules import intermittent_clause
-from ccnl_engine.compensation.presence.rules import ferie_day_rate
 from ccnl_engine.compensation.service_percentage.policies import service_percentage
 from ccnl_engine.decision.models import (
     CalculationDecision,
@@ -58,7 +57,10 @@ from ccnl_engine.leave.settlement.services import settle_leave
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
-from ccnl_engine.variable_pay.reflection.services import run_pay_share
+from ccnl_engine.variable_pay.reflection.services import (
+    ferie_day_extra,
+    run_pay_share,
+)
 from ccnl_engine.variable_pay.shift_premium.rules import shift_average_outside_tfr
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
 
@@ -139,11 +141,7 @@ def _settlement_terms(
         resolver=ctx.resolver,
         context=ctx.policy_context,
         premiums=flexibility_premiums(ccnl, terms.rules, competence),
-        ferie_day_extra=ferie_day_rate(
-            ccnl.parameters.daily_presence_allowances,
-            competence,
-            ctx.request.held_roles,
-        ),
+        ferie_day_extra=ferie_day_extra(ctx),
         recover_excess=None if period is None else period.recover_excess_ferie,
         outside_tfr=outside_tfr(chains.closing)
         + shift_average_outside_tfr(ccnl, ctx.request),
