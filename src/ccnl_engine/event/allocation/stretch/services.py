@@ -247,14 +247,15 @@ def changed_absences(
     """Return what the unpaid absences deduct, each at the terms of its days.
 
     Returns:
-        :func:`~ccnl_engine.absence.month.services.month_deductions` of the
-        run, or after the other suspensions, with their ``room``,
-        :func:`~ccnl_engine.absence.month.room.services.rest_deductions`.
+        :func:`.month_deductions` of the run, or after the other suspensions,
+        with their ``room``, :func:`.rest_deductions`.
     """
 
     def own(event: AbsenceEvent) -> HourlyTerms:
         return on_its_days(ctx, event, None).hourly
 
+    if ctx.insured is not None and ctx.insured.week is not None:
+        return {}
     if room is None:
         # The limit of a month whose level alone changes is all at the last one.
         dated = own if ctx.hourly.hours_changes else lambda _: ctx.hourly

@@ -134,3 +134,20 @@ def test_the_bands_of_the_contract(
 def test_no_notice_in_the_ccnl_stays_none() -> None:
     """Nothing to choose from."""
     assert apprentice_notice(None, Apprentice(8)) is None
+
+
+@pytest.mark.parametrize(
+    ("contract", "days"),
+    [(Apprentice(months_elapsed=0), 3), (Permanent(), None), (FixedTerm(), None)],
+)
+def test_the_notice_within_the_probation_of_an_apprentice(
+    contract: Apprentice | Permanent | FixedTerm, days: int | None
+) -> None:
+    """FISM art. 27.5: three days, for the apprentices alone."""
+    work = load_ccnl("scuole-materne-fism").work_rules
+    assert work is not None
+    rules = apprentice_notice(work.notice, contract)
+
+    assert rules is not None
+    own = rules.probation_notice
+    assert (None if own is None else own.days) == days

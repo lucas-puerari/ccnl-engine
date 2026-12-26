@@ -18,24 +18,16 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import (
-    CalculationDecision,
-    CalculationStatus,
-)
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.event.handlers import EventEffect
-from ccnl_engine.ledger.models import AccountKind, PostingIntent
-from ccnl_engine.pay_item.models import NoticeIndemnityItem
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.pay_item.services import (
-    _require_resolution,
-    _treatment_from_resolution,
-)
 from ccnl_engine.termination.notice.debt.rules import worker_debt_effect
 from ccnl_engine.termination.notice.early_end.rules import owed_period
 from ccnl_engine.termination.notice.end.validators import checked_end
 from ccnl_engine.termination.notice.fixed_term.handlers import handle_fixed_term_end
+from ccnl_engine.termination.notice.intermittent.rules import intermittent_notice
 from ccnl_engine.termination.notice.ownership.handlers import ownership_change_effect
+from ccnl_engine.termination.notice.posting.services import decided, post
 from ccnl_engine.termination.notice.protection.rules import (
     nil_reason,
     protected_reading,
@@ -44,8 +36,8 @@ from ccnl_engine.termination.notice.selection import (
     NOTICE,
     _issue,
     _unstated,
-    _week_issues,
 )
+from ccnl_engine.termination.notice.week.rules import week_issues
 from ccnl_engine.termination.notice.workdays import period_months
 from ccnl_engine.termination.notice.worker import resignation_period
 from ccnl_engine.types import present
@@ -55,29 +47,13 @@ if TYPE_CHECKING:
 
     from ccnl_engine.event.handlers import _EventHandlerCtx
     from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
+    from ccnl_engine.termination.notice.posting.services import Inputs
     from ccnl_engine.termination.notice.services import NoticeTerms
 
 __all__ = ["NOTICE", "_handle_notice_indemnity"]
 
-_KIND = "notice_indemnity_item"
 _ZERO = Decimal(0)
 _WITH_JUST_CAUSE = frozenset({TerminationCause.DISMISSAL, TerminationCause.RESIGNATION})
-type _Inputs = dict[str, Decimal | str]
-
-
-def _decision(
-    terms: NoticeTerms, reason: str, amount: Decimal, inputs: _Inputs
-) -> CalculationDecision:
-    return CalculationDecision(
-        capability=NOTICE,
-        status=CalculationStatus.FINAL,
-        reason_code=reason,
-        rule=terms.rule,
-        rule_version=terms.rule_version,
-        inputs=inputs,
-        source=terms.source,
-        amount=amount,
-    )
 
 
 def _cause(terms: NoticeTerms) -> tuple[TerminationCause, bool | None] | EventEffect:
@@ -112,7 +88,7 @@ def _cause(terms: NoticeTerms) -> tuple[TerminationCause, bool | None] | EventEf
 
 
 def _not_owed(
-    cause: TerminationCause, terms: NoticeTerms, inputs: _Inputs, unworked: int | None
+    cause: TerminationCause, terms: NoticeTerms, inputs: Inputs, unworked: int | None
 ) -> EventEffect:
     """Return the effect of a termination whose notice the employer does not owe.
 
@@ -127,13 +103,13 @@ def _not_owed(
             "whether the worker owes an indemnity is not computed",
         )
     reason = "notice_worked" if unworked == 0 else "notice_not_owed"
-    return EventEffect(decisions=[_decision(terms, reason, _ZERO, inputs)])
+    return EventEffect(decisions=[decided(terms, reason, _ZERO, inputs)])
 
 
 def _resignation(
     event: NoticeIndemnityEvent,
     terms: NoticeTerms,
-    inputs: _Inputs,
+    inputs: Inputs,
     ended: date,
     cause: TerminationCause,
 ) -> EventEffect:
@@ -159,7 +135,7 @@ def _resignation(
         unworked = None if period is None else period.unworked_days(ended)
         effect = _not_owed(cause, terms, inputs, unworked)
     if period is not None:
-        effect.issues = [*effect.issues, *_week_issues(period.band, terms)]
+        effect.issues = [*effect.issues, *week_issues(period.band, terms)]
     return effect
 
 
@@ -187,7 +163,7 @@ def _handle_notice_indemnity(
     if isinstance(stated, EventEffect):
         return stated
     cause, just_cause = stated
-    inputs: _Inputs = {
+    inputs: Inputs = {
         "cause": cause.value,
         "just_cause": str(terms.just_cause).lower(),
         "received_on": event.received_on.isoformat(),
@@ -197,9 +173,11 @@ def _handle_notice_indemnity(
         inputs["protected_period"] = "true"
     nil = nil_reason(event, terms, cause)
     if nil is not None:
-        return EventEffect(decisions=[_decision(terms, nil, _ZERO, inputs)])
-    found = ownership_change_effect(event, terms, ended, cause, ctx) or owed_period(
-        event, terms, (cause, just_cause), ended
+        return EventEffect(decisions=[decided(terms, nil, _ZERO, inputs)])
+    found = (
+        intermittent_notice(event, terms, stated, inputs, ctx)
+        or ownership_change_effect(event, terms, ended, cause, ctx)
+        or owed_period(event, terms, (cause, just_cause), ended)
     )
     if found is None:
         return _resignation(event, terms, inputs, ended, cause)
@@ -220,50 +198,10 @@ def _handle_notice_indemnity(
         "monthly_pay": monthly,
     }
     if not unworked:
-        effect = EventEffect(
-            decisions=[_decision(terms, "notice_worked", _ZERO, inputs)]
-        )
+        effect = EventEffect(decisions=[decided(terms, "notice_worked", _ZERO, inputs)])
     else:
         amount = money(monthly * pays * unworked / Decimal(period.counted))
-        effect = _post(amount, terms, inputs, ctx, (), tfr=rules.in_tfr_base(band))
+        effect = post(amount, terms, inputs, ctx, (), tfr=rules.in_tfr_base(band))
         effect.issues = protected_reading(terms, amount)
-    effect.issues = [*effect.issues, *_week_issues(band, terms)]
+    effect.issues = [*effect.issues, *week_issues(band, terms)]
     return effect
-
-
-def _post(
-    amount: Decimal,
-    terms: NoticeTerms,
-    inputs: _Inputs,
-    ctx: _EventHandlerCtx,
-    limitations: tuple[str, ...],
-    *,
-    tfr: bool,
-) -> EventEffect:
-    resolution = _require_resolution(ctx.resolver, _KIND, ctx.context)
-    treatment = _treatment_from_resolution(resolution)
-    item = NoticeIndemnityItem(
-        item_id=ctx.evt_id,
-        competence_period=ctx.cp,
-        payment_date=ctx.payment_date,
-        quantity=Decimal(1),
-        amount=amount,
-    )
-    intent = PostingIntent(
-        entry_id=f"notice_{ctx.evt_id}",
-        source_item_id=ctx.evt_id,
-        pay_item_kind=_KIND,
-        account=AccountKind.CASH_EARNINGS,
-        amount=amount,
-        policy_decision_id=resolution.policy_id,
-    )
-    inps = amount if treatment.inps else _ZERO
-    return EventEffect(
-        items=[item],
-        intents=[intent],
-        inps_delta=inps,
-        tfr_delta=terms.in_tfr(amount) if treatment.tfr and tfr else _ZERO,
-        apart_inps_delta=inps,
-        decisions=[_decision(terms, "notice_indemnity_due", amount, inputs)],
-        limitations=limitations,
-    )

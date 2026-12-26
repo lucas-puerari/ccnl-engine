@@ -17,11 +17,17 @@ employer states whether it withholds it from the final pay
 from __future__ import annotations
 
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_bool, require_date, require_int
+from ccnl_engine.validators import (
+    require_bool,
+    require_date,
+    require_decimal,
+    require_int,
+)
 
 if TYPE_CHECKING:
     from datetime import date
@@ -61,15 +67,21 @@ class NoticeIndemnityEvent:
             the worker's request: the days left are then the employer's debt
             (Commercio art. 256, Turismo art. 189 c. 2); ``None`` reads the
             days left as not worked by the worker.
+        hours_worked_last_year: Hours an intermittent worker worked in the
+            year up to the dismissal, for a CCNL that measures his notice on
+            them (FISM, Allegato 4 art. 13); ``None`` when not stated.
         ownership_changed_on: Legal day the firm changed owner, for a CCNL
             that pays who resigns without notice soon after it (Unionchimica
-            art. 49: the quadri, within 90 days); ``None`` for no change.
+            art. 49: the quadri, within 90 days) or doubles the notice of the
+            employer (Portieri art. 143 c. 4: the property of the building, or
+            the condominium formed on it, within a year); ``None`` for no change.
 
     Raises:
         InvalidInputError: When a day is not a date,
             ``withheld_from_worker`` or ``ended_by_employer`` is neither a
             bool nor ``None``, both are ``True``, the months are not a
-            whole number from 0 or the change of owner follows the act.
+            whole number from 0, the hours not a ``Decimal`` from 0 or the
+            change of owner follows the act.
     """
 
     received_on: date
@@ -77,6 +89,7 @@ class NoticeIndemnityEvent:
     maternity_leave_ended_on: date | None = None
     conventional_seniority_months: int | None = None
     ended_by_employer: bool | None = None
+    hours_worked_last_year: Decimal | None = None
     ownership_changed_on: date | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
@@ -117,6 +130,13 @@ class NoticeIndemnityEvent:
                 feature=_NOTICE,
                 minimum=0,
             )
+        require_decimal(
+            self.hours_worked_last_year,
+            "NoticeIndemnityEvent.hours_worked_last_year",
+            feature=_NOTICE,
+            minimum=Decimal(0),
+            optional=True,
+        )
         changed = self.ownership_changed_on
         if changed is not None:
             field = "NoticeIndemnityEvent.ownership_changed_on"

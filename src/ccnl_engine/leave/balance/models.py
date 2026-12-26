@@ -44,7 +44,9 @@ class LeaveBalance:
 
     Attributes:
         bucket: The bucket of leave.
-        year: Calendar year the leave accrued in.
+        year: Calendar year the leave accrued in; where the leave year starts
+            in another month (``FerieAccrual.first_month``), the year it ends
+            in, opening balances too: 2027 for September 2026 to August 2027.
         accrued_twelfths: Twelve times the days or hours accrued: the
             yearly entitlement of each month credited, summed.
         taken_twelfths: Twelve times the days or hours taken against the
@@ -54,8 +56,7 @@ class LeaveBalance:
         exact: Whether every month credited was computed from known facts
             and sourced rules; ``False`` when a month rests on an estimate
             (a month fraction the CCNL text does not rule on, an unknown
-            seniority or hire date, an absence whose effect on the accrual
-            is not stated).
+            seniority or hire date, an absence of unstated effect).
         fraction_days: Days of the fractions of month of the year summed,
             under a CCNL that cumulates them (``MonthCredit.CUMULATED``).
         hours_twelfths: Twelve times the days left, each at the part-time ratio

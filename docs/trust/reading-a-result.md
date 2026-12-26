@@ -162,7 +162,7 @@ does not report its gap as well.
 
 A `derived` rule (taken from a cited document location, with no recorded
 human check) lowers the evidence axis but does not block on its own. Only
-<!-- trust:rules-verified -->9872<!-- /trust:rules-verified --> payable rules of
+<!-- trust:rules-verified -->9937<!-- /trust:rules-verified --> payable rules of
 the bundle are `verified`, so requiring `verified` would block almost every
 result; the evidence axis keeps the difference visible instead.
 
@@ -291,7 +291,7 @@ blocks the runs after it and the conguaglio of its year
 ## Model limitations
 
 A known simplification of the model is data, not a comment. The registry has
-<!-- trust:limitations-total -->215<!-- /trust:limitations-total --> `ModelLimitation`
+<!-- trust:limitations-total -->214<!-- /trust:limitations-total --> `ModelLimitation`
 entries: one per `simplification` note of a CCNL file that can move an
 amount, and <!-- trust:limitations-engine -->36<!-- /trust:limitations-engine -->
 engine limitations of code paths several CCNLs share
@@ -308,10 +308,10 @@ limits, the `rulesets` and dates it affects, a `monetary_impact` (`yes`,
 `no`, `unknown`), a `status` (`open`, `resolved`), its `source` and a
 `remediation`.
 
-The <!-- trust:simplification-notes -->227<!-- /trust:simplification-notes -->
+The <!-- trust:simplification-notes -->226<!-- /trust:simplification-notes -->
 simplification notes of the bundle each state their impact on what the engine
 computes from the bundle:
-<!-- trust:simplification-yes -->120<!-- /trust:simplification-yes --> `yes`,
+<!-- trust:simplification-yes -->119<!-- /trust:simplification-yes --> `yes`,
 <!-- trust:simplification-unknown -->59<!-- /trust:simplification-unknown --> `unknown`
 and <!-- trust:simplification-no -->48<!-- /trust:simplification-no --> `no` (the
 engine refuses the case, or takes the value from the caller). A file whose
@@ -335,7 +335,7 @@ classifies it by obligation:
 - an engine limitation applies only when the run takes its code path, and the
   run records the traversal (an apprentice in a midpoint period of a CCNL
   whose midpoint components are unsourced);
-- <!-- trust:limitations-outside-input -->90<!-- /trust:limitations-outside-input -->
+- <!-- trust:limitations-outside-input -->89<!-- /trust:limitations-outside-input -->
   limitations depend on a fact the request cannot express (a hire date before
   a transitional regime, a fund the worker joins, a sector section): they are
   documented on the contract page and never recorded on a run. An amount
@@ -384,7 +384,8 @@ Issues that lower the calculation axis include:
 | `pay_category_unknown` | `incomplete` | The CCNL pays the operai by the hour and the impiegati by the month (construction), the level fixes no category and none was declared: the amounts are those of a worker paid by the month. It stands for every other issue that asks for the category |
 | `premium_category_unknown` | `incomplete` | The CCNL sets the premium of some work of the run by worker category, the level fixes no category and none was declared: the hours are paid without the premium. A run without that work has no such issue |
 | `seniority_category_unknown` | `incomplete` | The CCNL sets the seniority increments of the level by worker category (Servizi postali, Multiservizi, Cooperative e consorzi agricoli), the seniority is stated, the level fixes no category and none was declared: the increments are left out of the pay. When operai and impiegati have the same amount it is paid and there is no such issue |
-| `frozen_increments_unknown` | `incomplete` | The worker was in service when the CCNL froze the increments already matured and set a maximum of its own for that staff (Aziende termali art. 36: 31 December 1979), and `SeniorityFact.earned` is not stated: the amount shown is the one of the later staff. The message names the category too when it is not known |
+| `allowance_hire_date_unknown` | `incomplete` | The level has allowances of the workers in service on a day (FISM art. 46, Autoscuole, Logistica) and `Employment.employment_period` is not stated: the amounts shown leave them out |
+| `frozen_increments_unknown` | `incomplete` | The worker was in service when the CCNL froze the increments already matured, which that staff keeps (Aziende termali art. 36: 31 December 1979; FISM: 31 December 2015), and `SeniorityFact.earned` is not stated: the amount shown is the one of the later staff. The message names the category too when it is not known |
 | `seniority_kept_from_higher_level` | `final` | The CCNL keeps the matured increments at the amounts of the level left (Turismo, Commercio, Multiservizi) and the last change recorded left a higher level: the increments are paid at its amounts. Right for a move down for good; on a return to the level of the contract state the first day of the higher duties as `SeniorityFact.promotion` |
 | `absence_holiday_category_unknown` | `incomplete` | The CCNL tops up a holiday in a sickness or a maternity leave for some categories only (Aziende termali art. 30: the operai, on the patron saint's day), the day falls in the absence, is not paid in full otherwise, and the category is not known: it is paid without the top-up |
 | `employer_rate_category_assumed` | `provisional` | The sector sets INPS employer rates by worker category (artigianato: impiegati and quadri 24.71%), the level fixes no category and none was declared, so the general rate (26.93%, the operai rate) applied |
@@ -481,7 +482,7 @@ Both modes compute the same amounts.
 
 An operational engine returns the result with its blockers instead of
 refusing before the calculation, so the amounts and every other blocker stay
-inspectable. With <!-- trust:readiness-production -->24<!-- /trust:readiness-production -->
+inspectable. With <!-- trust:readiness-production -->27<!-- /trust:readiness-production -->
 `production` rulesets, only those CCNLs are payable in operational mode: the
 gate opens one CCNL at a time, as each is promoted.
 

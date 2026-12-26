@@ -147,7 +147,8 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "industria-turistica-federturismo": frozenset(),
     "pubblici-esercizi-fipe-angem": frozenset(),
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva": frozenset(),
-    "terziario-confesercenti": _not_production("terziario-confesercenti"),
+    "terziario-confesercenti": frozenset(),
+    "dmo-federdistribuzione": frozenset(),
     "metalmeccanico-confapi": frozenset(),
     "metalmeccanico-federmeccanica": frozenset(),
     "studi-professionali-confprofessioni": frozenset(),
@@ -162,6 +163,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "logistica-trasporto-confetra": frozenset(),
     "logistica-trasporto-confetra-viaggiante": frozenset(),
     "edilizia-ance-impiegati": frozenset(),
+    "portieri-fabbricati-confedilizia": frozenset(),
 }
 #: Pilots whose renewal increment cannot be measured at the middle level:
 #: the CCNL does not list its renewal (``parameters.renewals``) or the
@@ -190,6 +192,7 @@ _UNDER_MILAN_THRESHOLD: Final = frozenset({
     "pubblici-esercizi-fipe-angem",
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
     "studi-professionali-confprofessioni",
+    "portieri-fabbricati-confedilizia",
     "pulizia-artigianato-confartigianato",
     "acconciatura-estetica-confartigianato",
     "multiservizi-cooperative-confapi",
@@ -200,6 +203,7 @@ _UNDER_MILAN_THRESHOLD_TAXED: Final = frozenset({
     "comunicazione-artigianato-confartigianato",
     "informatica-pmi-unimatica",
     "terziario-confesercenti",
+    "dmo-federdistribuzione",
     "commercio-confcommercio",
     "logistica-trasporto-confetra",
     "logistica-trasporto-confetra-viaggiante",

@@ -38,10 +38,18 @@ PERIOD_DEFAULTS: Mapping[str, FieldDefault] = {
         "withheld_from_worker blocker",
     ),
     "NoticeIndemnityEvent.ownership_changed_on": absence_is_fact(
-        "no change of ownership of the firm before the resignation"
+        "no change of ownership of the firm before the end of the employment"
     ),
     "NoticeIndemnityEvent.ended_by_employer": absence_is_fact(
         "the worker did not work the days left of the notice of a resignation"
+    ),
+    "NoticeIndemnityEvent.hours_worked_last_year": requires_fact(
+        "termination_notice",
+        "event.hours_worked_last_year",
+        _REPORTED,
+        "a dismissed intermittent worker under a CCNL that measures his notice "
+        "on the hours of the last year (FISM): the notice indemnity has a "
+        "missing_fact hours_worked_last_year blocker",
     ),
     "NoticeIndemnityEvent.maternity_leave_ended_on": absence_is_fact(
         "no maternity leave ended shortly before the dismissal"

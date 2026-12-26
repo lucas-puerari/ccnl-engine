@@ -24,8 +24,10 @@ from decimal import Decimal
 from pydantic import BaseModel, ConfigDict, Field
 
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.termination.notice.band.models import NoticeBand
+from ccnl_engine.termination.notice.training.models import TrainingExtension
 
-__all__ = ["FixedTermEnd"]
+__all__ = ["FixedTermEnd", "FixedTermResignation"]
 
 
 class FixedTermEnd(BaseModel):
@@ -54,4 +56,34 @@ class FixedTermEnd(BaseModel):
     closure_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     closure_subsectors: tuple[str, ...] = ()
     worker_owes: RuleProvenance | None = None
+    provenance: RuleProvenance
+
+
+class FixedTermResignation(BaseModel):
+    """The notice of a fixed-term worker who resigns before the term.
+
+    Pelli art. 31 (definitive text of 22 December 2023, PDF p. 55): "In
+    caso di risoluzione anticipata del contratto a termine [...] ad opera
+    del lavoratore, trovano applicazione gli Artt. 81, 89 e 98 [...] in
+    materia di preavviso. Per i lavoratori con qualifica di operaio è
+    confermato il preavviso di una settimana lavorativa".
+
+    Attributes:
+        bands: Bands taken before those of the CCNL (the operai week);
+            empty when the CCNL bands hold for every worker.
+        within_term: Whether the notice never runs past the term of the
+            contract (Alimentari PMI art. 58: the terms "comunque non
+            potranno superare il periodo intercorrente tra la data delle
+            dimissioni e la scadenza del contratto").
+        training_extensions: The extensions of this notice in place of
+            those of the CCNL (Tessile PMI art. 30: "sono ridotte alla
+            metà"); ``None`` when the clause leaves them as they are.
+        provenance: Source of the clause.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    bands: tuple[NoticeBand, ...] = ()
+    within_term: bool = False
+    training_extensions: tuple[TrainingExtension, ...] | None = None
     provenance: RuleProvenance

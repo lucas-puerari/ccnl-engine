@@ -199,9 +199,8 @@ class ComportoWindow(ComportoBand):
             121: "un periodo di 365 giorni partendo a ritroso dell'ultimo
             evento morboso"); ``None`` uses the months.
         serious_window_months: Months of the window of a serious illness,
-            when the CCNL counts it over its own (Legno-lapidei artigianato
-            art. 49, renewal 2022: "12 mesi in un periodo di 24 mesi
-            consecutivi" against 18); ``None`` uses ``window_months``.
+            when the CCNL counts it over its own (Legno-lapidei art. 49: "12
+            mesi in un periodo di 24" against 18); ``None`` uses the other.
         anchored: Whether the window opens on the first day of the first
             episode and the next one on the first sick day after it ends (ANAS
             art. 48 c. 2: "entro l'arco massimo di 48 mesi consecutivi. I
@@ -210,6 +209,8 @@ class ComportoWindow(ComportoBand):
             when an illness runs over it, its earlier days left in the arc
             before (maintainer decision of 2026-12-06, general criterion:
             worker-favourable reading; the texts are silent).
+        calendar_years: Whether the window is of whole calendar years, the last
+            that of the day (FISM art. 69: "nel periodo di 3 anni solari").
         cases_left_out: Whole cases left out of the sum, if any.
         exclusions: Days left out of the sum up to a maximum each
             (Igiene ambientale art. 43 B cc. 3-4), if any.
@@ -226,6 +227,7 @@ class ComportoWindow(ComportoBand):
     window_days: int | None = Field(default=None, ge=1)
     serious_window_months: int | None = Field(default=None, ge=1)
     anchored: bool = False
+    calendar_years: bool = False
     cases_left_out: ComportoCases | None = None
     exclusions: ComportoExclusions | None = None
     apprentice: ApprenticeWindow | None = None
@@ -242,8 +244,8 @@ class ComportoWindow(ComportoBand):
         Returns:
             For an anchored window with ``spans``, the first sick day of the
             arc that holds ``day``; else ``window_days - 1`` days before
-            ``day`` when the window counts days, else the start of the
-            ``window_months`` ending on it.
+            ``day`` when the window counts days, or 1 January of its first
+            calendar year, else the start of the ``window_months`` ending on it.
         """
         known = sorted(span for span in spans if span[0] <= day)
         if self.anchored and known:
@@ -252,6 +254,8 @@ class ComportoWindow(ComportoBand):
                 later = (max(start, end) for start, last in known if last >= end)
                 first = min(later, default=day)
             return first
+        if self.calendar_years:
+            return date(day.year + 1 - self.window_months // 12, 1, 1)
         if self.window_days is not None:
             return day - timedelta(days=self.window_days - 1)
         return window_start(day, 0, self.window_months)

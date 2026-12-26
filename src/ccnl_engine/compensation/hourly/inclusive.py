@@ -99,16 +99,22 @@ def without_indirect_pay(ccnl: CCNL, source: RuleProvenance | None) -> CCNL:
     )
 
 
-def inclusive_tfr_excluded(chain: MonthlyPayChain, proration: RunProration) -> Decimal:
+def inclusive_tfr_excluded(
+    chain: MonthlyPayChain, proration: RunProration, regular: MonthlyPayChain
+) -> Decimal:
     """Return the pay of the chain the TFR leaves out.
 
     Returns:
         The allowances the CCNL leaves out of the TFR, plus the base of a
         run paid by an all-inclusive hourly rate, which already pays it; the
-        whole pay of a home worker, who accrues a percentage of its own.
+        whole pay of a home worker, who accrues a percentage of its own.  The
+        pay a sickness takes off the hours of a month, on the ``regular`` chain,
+        stays in the TFR (art. 2120 c. 3 c.c.): it is taken off what is left out,
+        below zero when more.
     """
     hourly = proration.hourly
     if hourly is not None and hourly.by_piece:
         return chain.base + chain.seniority + chain.allowances_total
     inclusive = hourly is not None and hourly.rate is not None
-    return chain.tfr_excluded_total + (chain.base if inclusive else Decimal(0))
+    kept = Decimal(0) if hourly is None else hourly.pay_kept_in_tfr(regular)
+    return chain.tfr_excluded_total + (chain.base if inclusive else Decimal(0)) - kept

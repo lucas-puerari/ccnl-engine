@@ -11,11 +11,18 @@
         "section": "Art. 64"
       },
       "discriminant": "thirty_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.leave_rules.default_annual_days",
-      "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected FISM-specific engine-result test asserting the quoted clause and bundle value; verify eligibility, date and calculation."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine/leave/accrual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_leave_year_starts_in_september",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[october]",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[sixteen-days]",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[fifteen-days]",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_what_is_left_to_who_leaves_in_july",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_a_week_of_ferie_takes_six_days"
+      ],
+      "remediation": "Recheck art. 64 (p. 43) on a renewal. The leave year is 1 September to 31 August and the balances are named by the year it ends in. Our reading: days of a six-day week (art. 60), a twelfth for a month of more than fifteen days, the ferie left at the end paid in 26ths"
     },
     {
       "id": "apprenticeship_levels_1_3",
@@ -27,12 +34,14 @@
       },
       "discriminant": "levels_1_3",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#apprenticeship[0]",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "calculation": "src/ccnl_engine/apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_3_2.py::test_scuole_materne_fism_apprenticeship_by_duration"
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_an_apprentice[I-livelli_1_3-5-1303.16]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_an_apprentice[I-livelli_1_3-6-1375.55]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_an_apprentice[I-livelli_1_3-12-1447.95]"
       ],
-      "remediation": "Collected loader test checks the FISM 90/95/100% track; add an engine-pay scenario for the three semesters."
+      "remediation": "Recheck art. 27.8 (p. 23) on a renewal"
     },
     {
       "id": "apprenticeship_levels_4_8",
@@ -44,12 +53,13 @@
       },
       "discriminant": "levels_4_8",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#apprenticeship[1]",
-      "calculation": "src/ccnl_engine: apprenticeship",
+      "calculation": "src/ccnl_engine/apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_b_3_2.py::test_scuole_materne_fism_apprenticeship_by_duration"
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_an_apprentice[VI-livelli_4_8-11-1493.60]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_an_apprentice[VI-livelli_4_8-12-1659.55]"
       ],
-      "remediation": "Collected loader test checks the FISM 90/100% track; add an engine-pay scenario for both years."
+      "remediation": "Recheck art. 27.8 (p. 23) on a renewal"
     },
     {
       "id": "base_salary_daily_divisor",
@@ -60,11 +70,17 @@
         "section": "Art. 51"
       },
       "discriminant": "daily_divisor",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules.daily_divisor_method",
-      "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected FISM-specific engine-result test asserting the quoted clause and bundle value; verify eligibility, date and calculation."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine/absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_a_strike[6.4-63.83]",
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_an_injury",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[10-65.37]",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[11-130.73]",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[12-None]"
+      ],
+      "remediation": "Recheck art. 51 (p. 37) on a renewal: the day is a twenty-sixth, whatever the days of the week"
     },
     {
       "id": "base_salary_harmonisation_2025_cohort",
@@ -76,10 +92,10 @@
       },
       "discriminant": "harmonisation_2025_cohort",
       "rule": "ccnl/scuole-materne-fism:base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
-      "state": "absent",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "remediation": "Annex 7 (pp. 91-92): a school that leaves another CCNL and signs the annex may pay for six school years its old table and 15% a year of the difference to this one. The old table is of another contract and changes by school: the engine pays the whole table of this CCNL, which is more, and the coverage notes say so"
     },
     {
       "id": "base_salary_harmonisation_2026_cohort",
@@ -91,10 +107,10 @@
       },
       "discriminant": "harmonisation_2026_cohort",
       "rule": "ccnl/scuole-materne-fism:base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
-      "state": "absent",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "remediation": "Annex 7 (p. 92): the same path from the school year 2026/2027, 20% a year for four years. The old table is of another contract and changes by school: the engine pays the whole table of this CCNL, which is more, and the coverage notes say so"
     },
     {
       "id": "base_salary_hourly_divisors",
@@ -125,10 +141,19 @@
       },
       "discriminant": "levels_1_8_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Only level V 2026 has an exact collected loader test; add engine-result tests covering all eight 2026 minima."
+      "calculation": "src/ccnl_engine/compensation/element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[I-1447.95-1482.85-1517.75]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[II-1504.68-1540.94-1577.20]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[III-1506.86-1543.18-1579.50]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[IV-1555.07-1592.55-1630.03]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[V-1639.76-1679.76-1719.76]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[VI-1659.55-1699.55-1739.55]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[VII-1824.19-1868.15-1912.11]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[VIII-1865.46-1910.42-1955.38]"
+      ],
+      "remediation": "Recheck the table of art. 2 of the accord of 7 July 2026 (p. 2) on a renewal"
     },
     {
       "id": "base_salary_levels_1_8_2027",
@@ -140,10 +165,19 @@
       },
       "discriminant": "levels_1_8_2027",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].base_salary",
-      "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add engine-result tests for all eight 2027 minima; no 2027 clause-specific test collected."
+      "calculation": "src/ccnl_engine/compensation/element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[I-1447.95-1482.85-1517.75]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[II-1504.68-1540.94-1577.20]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[III-1506.86-1543.18-1579.50]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[IV-1555.07-1592.55-1630.03]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[V-1639.76-1679.76-1719.76]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[VI-1659.55-1699.55-1739.55]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[VII-1824.19-1868.15-1912.11]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[VIII-1865.46-1910.42-1955.38]"
+      ],
+      "remediation": "Recheck the table of art. 2 of the accord of 7 July 2026 (p. 2) on a renewal"
     },
     {
       "id": "board_lodging_supervised_meal",
@@ -155,10 +189,10 @@
       },
       "discriminant": "supervised_meal",
       "rule": "ccnl/scuole-materne-fism:board_lodging",
-      "calculation": "src/ccnl_engine: board_lodging",
-      "state": "absent",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "remediation": "Art. 63 (p. 42): the meal eaten while watching the children 'deve essere gratuita' and its time is working time, in the hours the worker is paid for. No sum of the payslip. Board or lodging a worker asks for is 'pagato a parte dagli interessati'"
     },
     {
       "id": "bonus_pdr_regional",
@@ -170,10 +204,10 @@
       },
       "discriminant": "regional",
       "rule": "ccnl/scuole-materne-fism:bonus_pdr",
-      "calculation": "src/ccnl_engine: bonus_pdr",
-      "state": "absent",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "remediation": "Art. 13 B (p. 10): a regional agreement may set 'erogazioni economiche strettamente correlate ai risultati': the national text sets no amount. One agreed there is a BonusEvent the caller states"
     },
     {
       "id": "breastfeeding_leave_daily",
@@ -184,11 +218,13 @@
         "section": "Annex 6, section E"
       },
       "discriminant": "daily",
-      "rule": "ccnl/scuole-materne-fism:breastfeeding_leave",
-      "calculation": "src/ccnl_engine: breastfeeding_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.insured_absence",
+      "calculation": "src/ccnl_engine/absence/insured",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_nursing_rests"
+      ],
+      "remediation": "Recheck annex 6 E (p. 86) on a renewal: the whole pay of the hours, borne by INPS"
     },
     {
       "id": "child_sickness_leave_unpaid",
@@ -199,11 +235,13 @@
         "section": "Annex 6, section F"
       },
       "discriminant": "unpaid",
-      "rule": "ccnl/scuole-materne-fism:child_sickness_leave",
-      "calculation": "src/ccnl_engine: child_sickness_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine/absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_an_unpaid_leave[child_sickness]"
+      ],
+      "remediation": "Recheck annex 6 F (p. 87) on a renewal"
     },
     {
       "id": "company_supplement_public_funding",
@@ -215,10 +253,10 @@
       },
       "discriminant": "public_funding",
       "rule": "ccnl/scuole-materne-fism:company_supplement",
-      "calculation": "src/ccnl_engine: company_supplement",
-      "state": "absent",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "remediation": "Art. 14 (pp. 10-11): with public funds up to 70% of the costs the staff has 'una integrazione dello stipendio', whose amount the territorial or company agreement sets. The caller states it"
     },
     {
       "id": "coordination_allowance_level_viii",
@@ -229,11 +267,14 @@
         "section": "Art. 48"
       },
       "discriminant": "level_viii",
-      "rule": "ccnl/scuole-materne-fism:coordination_allowance",
-      "calculation": "src/ccnl_engine: coordination_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine/compensation/element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination[VIII-coordinatore-30.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_a_coordination_not_stated_is_named"
+      ],
+      "remediation": "Recheck art. 48 (pp. 36-37) on a renewal. The caller states the role (Employment.roles)"
     },
     {
       "id": "coordination_allowance_nursery_v",
@@ -244,11 +285,13 @@
         "section": "Art. 48"
       },
       "discriminant": "nursery_v",
-      "rule": "ccnl/scuole-materne-fism:coordination_allowance",
-      "calculation": "src/ccnl_engine: coordination_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine/compensation/element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination[V-coordinatore_nido-20.00]"
+      ],
+      "remediation": "Recheck art. 48 (pp. 36-37) on a renewal. The caller states the role (Employment.roles)"
     },
     {
       "id": "coordination_allowance_nursery_vii",
@@ -259,11 +302,14 @@
         "section": "Art. 48"
       },
       "discriminant": "nursery_vii",
-      "rule": "ccnl/scuole-materne-fism:coordination_allowance",
-      "calculation": "src/ccnl_engine: coordination_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine/compensation/element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination[VII-coordinatore_1_sezioni-12.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination[VII-coordinatore_10_sezioni-120.00]"
+      ],
+      "remediation": "Recheck art. 48 (pp. 36-37) on a renewal. The caller states the role (Employment.roles)"
     },
     {
       "id": "coordination_allowance_school_nursery_vii",
@@ -274,11 +320,13 @@
         "section": "Art. 48"
       },
       "discriminant": "school_nursery_vii",
-      "rule": "ccnl/scuole-materne-fism:coordination_allowance",
-      "calculation": "src/ccnl_engine: coordination_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine/compensation/element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination[VII-coordinatore_5_sezioni-60.00]"
+      ],
+      "remediation": "Recheck art. 48 (pp. 36-37) on a renewal. The caller states the role (Employment.roles)"
     },
     {
       "id": "coordination_allowance_school_vii",
@@ -289,11 +337,14 @@
         "section": "Art. 48"
       },
       "discriminant": "school_vii",
-      "rule": "ccnl/scuole-materne-fism:coordination_allowance",
-      "calculation": "src/ccnl_engine: coordination_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine/compensation/element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination[VII-coordinatore_4_sezioni-48.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_a_coordination_not_stated_is_named"
+      ],
+      "remediation": "Recheck art. 48 (pp. 36-37) on a renewal. The caller states the role (Employment.roles)"
     },
     {
       "id": "coordination_allowance_teacher_vi",
@@ -304,11 +355,15 @@
         "section": "Art. 48"
       },
       "discriminant": "teacher_vi",
-      "rule": "ccnl/scuole-materne-fism:coordination_allowance",
-      "calculation": "src/ccnl_engine: coordination_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine/compensation/element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination[VI-coordinatore_1_sezioni-25.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination[VI-coordinatore_4_sezioni-100.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_coordination_of_an_apprentice"
+      ],
+      "remediation": "Recheck art. 48 (pp. 36-37) on a renewal. An apprentice has it at the percentage of the pay (arts. 27.8 and 40). The caller states the role (Employment.roles)"
     },
     {
       "id": "death_indemnity_two_months",
@@ -319,11 +374,16 @@
         "section": "Art. 90"
       },
       "discriminant": "two_months",
-      "rule": "ccnl/scuole-materne-fism:death_indemnity",
-      "calculation": "src/ccnl_engine: death_indemnity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine/termination/notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_a_death[I-3137.23]",
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_a_death[VI-3595.69]",
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_a_death[VII-5928.62]",
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_a_death[VIII-6062.75]"
+      ],
+      "remediation": "Recheck art. 90 (p. 55) on a renewal. Our reading, for the worker: the levels VII and VIII keep the three months of their notice, which art. 2122 c.c. gives, more than the two of the clause"
     },
     {
       "id": "disciplinary_deduction_fine",
@@ -334,11 +394,30 @@
         "section": "Art. 82"
       },
       "discriminant": "fine",
-      "rule": "ccnl/scuole-materne-fism:disciplinary_deduction",
-      "calculation": "src/ccnl_engine: disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.fine_caps",
+      "calculation": "src/ccnl_engine/absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_fine_stops_at_four_hours_of_the_paga_base"
+      ],
+      "remediation": "Recheck art. 82 (p. 51) on a renewal"
+    },
+    {
+      "id": "disciplinary_deduction_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension",
+      "source": {
+        "document_id": "fism-ccnl-2024-2027-firmato",
+        "section": "Art. 82 d"
+      },
+      "discriminant": "suspension",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine/absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_a_suspension_of_three_days"
+      ],
+      "remediation": "Recheck art. 82 (p. 51) on a renewal"
     },
     {
       "id": "fixed_term_accrual_equal_treatment",
@@ -349,11 +428,17 @@
         "section": "Art. 21.10"
       },
       "discriminant": "equal_treatment",
-      "rule": "ccnl/scuole-materne-fism:fixed_term_accrual",
-      "calculation": "src/ccnl_engine: fixed_term_accrual",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules",
+      "calculation": "src/ccnl_engine/period",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_clause_covers_every_contract[fixed-term]",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[october]",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[sixteen-days]",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_year_of_who_is_hired_in_october[fifteen-days]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_a_fixed_term_is_paid_like_the_others"
+      ],
+      "remediation": "Recheck art. 21.10 (p. 18) on a renewal: the ferie, the 13th and the TFR have no other rule for a fixed term"
     },
     {
       "id": "fixed_term_overrun_first_ten_days",
@@ -364,11 +449,13 @@
         "section": "Art. 21.6"
       },
       "discriminant": "first_ten_days",
-      "rule": "ccnl/scuole-materne-fism:fixed_term_overrun",
-      "calculation": "src/ccnl_engine: fixed_term_overrun",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "ccnl/scuole-materne-fism:fixed-term",
+      "calculation": "src/ccnl_engine/employment/fixed_term",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_a_fixed_term_that_goes_on"
+      ],
+      "remediation": "Recheck art. 21.6 (p. 17) on a renewal: the clause repeats art. 22 c. 1 of D.Lgs. 81/2015"
     },
     {
       "id": "fixed_term_overrun_later_days",
@@ -379,11 +466,13 @@
         "section": "Art. 21.6"
       },
       "discriminant": "later_days",
-      "rule": "ccnl/scuole-materne-fism:fixed_term_overrun",
-      "calculation": "src/ccnl_engine: fixed_term_overrun",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "ccnl/scuole-materne-fism:fixed-term",
+      "calculation": "src/ccnl_engine/employment/fixed_term",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_a_fixed_term_that_goes_on"
+      ],
+      "remediation": "Recheck art. 21.6 (p. 17) on a renewal: the clause repeats art. 22 c. 1 of D.Lgs. 81/2015"
     },
     {
       "id": "health_fund_fixed_term_eligibility",
@@ -394,11 +483,16 @@
         "section": "Art. 6"
       },
       "discriminant": "fixed_term_eligibility",
-      "rule": "ccnl/scuole-materne-fism:health_fund",
-      "calculation": "src/ccnl_engine: health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine/fund/health/coverage",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_who_has_the_health_cover[permanent]",
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_who_has_the_health_cover[apprentice]",
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_who_has_the_health_cover[three-months]",
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_who_has_the_health_cover[a-day-less]"
+      ],
+      "remediation": "Recheck art. 45 bis (p. 35) and art. 6 of the accord of 7 July 2026 (p. 6) on a renewal. Our reading: a term of exactly three months, neither \"superiore\" nor \"inferiore a tre mesi\", is in"
     },
     {
       "id": "health_fund_monthly_2026",
@@ -409,11 +503,15 @@
         "section": "Art. 6"
       },
       "discriminant": "monthly_2026",
-      "rule": "ccnl/scuole-materne-fism:health_fund",
-      "calculation": "src/ccnl_engine: health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine/fund/health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_health_cover[3-7.00]",
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_health_cover[6-7.00]",
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_health_cover[7-7.04]"
+      ],
+      "remediation": "Recheck art. 45 bis (p. 35) and art. 6 of the accord of 7 July 2026 (p. 6) on a renewal"
     },
     {
       "id": "higher_duties_mixed_roles",
@@ -424,11 +522,13 @@
         "section": "Art. 38"
       },
       "discriminant": "mixed_roles",
-      "rule": "ccnl/scuole-materne-fism:higher_duties",
-      "calculation": "src/ccnl_engine: higher_duties",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine/compensation/element",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_minimum_of_the_level[IV-1555.07-1592.55-1630.03]"
+      ],
+      "remediation": "Art. 38 (p. 31): the level of the main duties, which the caller states as the level of the worker"
     },
     {
       "id": "higher_duties_temporary",
@@ -439,11 +539,13 @@
         "section": "Art. 37"
       },
       "discriminant": "temporary",
-      "rule": "ccnl/scuole-materne-fism:higher_duties",
-      "calculation": "src/ccnl_engine: higher_duties",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#ruleset",
+      "calculation": "src/ccnl_engine/employment/assignment",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_higher_duties_of_nine_days"
+      ],
+      "remediation": "Recheck art. 37 (p. 31) on a renewal: from six working days in a row, for the whole time"
     },
     {
       "id": "holidays_abolished_four_days",
@@ -454,11 +556,16 @@
         "section": "Art. 65"
       },
       "discriminant": "abolished_four_days",
-      "rule": "ccnl/scuole-materne-fism:holidays",
-      "calculation": "src/ccnl_engine: holidays",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.leave_rules.permits",
+      "calculation": "src/ccnl_engine/leave/deadline/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_days_of_art_65_left_in_august[full-time]",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_days_of_art_65_left_in_august[half-time]",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_days_of_art_65_left_in_august[one-taken]",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_days_of_art_65_of_who_works_from_january"
+      ],
+      "remediation": "Recheck art. 65 (pp. 43-44) on a renewal. Our reading: a twelfth of the four days a month of the school year, as the ferie"
     },
     {
       "id": "holidays_fourth_november_unworked",
@@ -469,11 +576,13 @@
         "section": "Art. 65"
       },
       "discriminant": "fourth_november_unworked",
-      "rule": "ccnl/scuole-materne-fism:holidays",
-      "calculation": "src/ccnl_engine: holidays",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine/holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[11-130.73]"
+      ],
+      "remediation": "Recheck art. 65 (pp. 43-44) on a renewal"
     },
     {
       "id": "holidays_november_fourth",
@@ -485,10 +594,12 @@
       },
       "discriminant": "november_fourth",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: holidays",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected FISM-specific engine-result test asserting the quoted clause and bundle value; verify eligibility, date and calculation."
+      "calculation": "src/ccnl_engine/holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[11-130.73]"
+      ],
+      "remediation": "Recheck art. 65 (pp. 43-44) on a renewal"
     },
     {
       "id": "holidays_patron",
@@ -500,10 +611,12 @@
       },
       "discriminant": "patron",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: holidays",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected FISM-specific engine-result test asserting the quoted clause and bundle value; verify eligibility, date and calculation."
+      "calculation": "src/ccnl_engine/holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_patron_saint_on_a_sunday"
+      ],
+      "remediation": "Recheck art. 65 (pp. 43-44) on a renewal. The caller states the day (Employment.patron_saint_day)"
     },
     {
       "id": "holidays_sunday_overlap",
@@ -515,10 +628,14 @@
       },
       "discriminant": "sunday_overlap",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sunday_holidays",
-      "calculation": "src/ccnl_engine: holidays",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected FISM-specific engine-result test asserting the quoted clause and bundle value; verify eligibility, date and calculation."
+      "calculation": "src/ccnl_engine/holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[10-65.37]",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[11-130.73]",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_holidays_on_a_sunday[12-None]"
+      ],
+      "remediation": "Recheck art. 65 (pp. 43-44) on a renewal. 4 October is a holiday by law from 2026 and the clause has no closed list"
     },
     {
       "id": "intermittent_work_no_pay_between_calls",
@@ -529,11 +646,13 @@
         "section": "Annex 4, item 5"
       },
       "discriminant": "no_pay_between_calls",
-      "rule": "ccnl/scuole-materne-fism:intermittent_work",
-      "calculation": "src/ccnl_engine: intermittent_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.intermittent_pay",
+      "calculation": "src/ccnl_engine/compensation/intermittent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_an_intermittent_worker[0-paid1]"
+      ],
+      "remediation": "Recheck annex 4 item 5 (p. 74) on a renewal"
     },
     {
       "id": "intermittent_work_proportional",
@@ -544,11 +663,13 @@
         "section": "Annex 4, item 11"
       },
       "discriminant": "proportional",
-      "rule": "ccnl/scuole-materne-fism:intermittent_work",
-      "calculation": "src/ccnl_engine: intermittent_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.intermittent_pay",
+      "calculation": "src/ccnl_engine/compensation/intermittent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_an_intermittent_worker[40-paid0]"
+      ],
+      "remediation": "Recheck annex 4 (pp. 74-75) on a renewal. Our reading: the 13th, the ferie and the four days of art. 65 are paid with each hour"
     },
     {
       "id": "maternity_leave_accrual",
@@ -559,11 +680,13 @@
         "section": "Annex 6, section B(6)"
       },
       "discriminant": "accrual",
-      "rule": "ccnl/scuole-materne-fism:maternity_leave",
-      "calculation": "src/ccnl_engine: maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine/leave/accrual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_maternity_reaches_90_percent[None-1486.22-topped0]"
+      ],
+      "remediation": "Recheck annex 6 B 6 (pp. 83-84) on a renewal: the months of the leave count for the ferie and the 13th"
     },
     {
       "id": "maternity_leave_adoption",
@@ -574,11 +697,14 @@
         "section": "Annex 6, section H"
       },
       "discriminant": "adoption",
-      "rule": "ccnl/scuole-materne-fism:maternity_leave",
-      "calculation": "src/ccnl_engine: maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.insured_absence",
+      "calculation": "src/ccnl_engine/absence/insured",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_maternity_reaches_90_percent[None-1486.22-topped0]",
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_maternity_reaches_90_percent[1200.00-1076.73-topped1]"
+      ],
+      "remediation": "Annex 6 H (pp. 87-88): the adoptive parents have the leave of the others, which the caller states with the same events"
     },
     {
       "id": "maternity_leave_net_90_percent",
@@ -589,11 +715,14 @@
         "section": "Art. 74"
       },
       "discriminant": "net_90_percent",
-      "rule": "ccnl/scuole-materne-fism:maternity_leave",
-      "calculation": "src/ccnl_engine: maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.insured_absence",
+      "calculation": "src/ccnl_engine/absence/insured",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_maternity_reaches_90_percent[None-1486.22-topped0]",
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_maternity_reaches_90_percent[1200.00-1076.73-topped1]"
+      ],
+      "remediation": "Recheck art. 74 (p. 48) on a renewal: 90% of the net of the contributions, INPS deducted"
     },
     {
       "id": "maternity_leave_protected_resignation_notice",
@@ -604,11 +733,13 @@
         "section": "Annex 6, section A(3)"
       },
       "discriminant": "protected_resignation_notice",
-      "rule": "ccnl/scuole-materne-fism:maternity_leave",
-      "calculation": "src/ccnl_engine: maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.bands",
+      "calculation": "src/ccnl_engine/termination/notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_a_resignation_in_the_protected_period"
+      ],
+      "remediation": "Recheck annex 6 A 3 (p. 82) on a renewal"
     },
     {
       "id": "military_leave_callup",
@@ -619,11 +750,13 @@
         "section": "Art. 75"
       },
       "discriminant": "callup",
-      "rule": "ccnl/scuole-materne-fism:military_leave",
-      "calculation": "src/ccnl_engine: military_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "ccnl/scuole-materne-fism:military-recall",
+      "calculation": "src/ccnl_engine/absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_a_month_of_recall"
+      ],
+      "remediation": "Recheck art. 75 (p. 49) on a renewal: the indemnity of L. 88/1989 art. 24, borne by INPS"
     },
     {
       "id": "night_work_ordinary",
@@ -651,11 +784,34 @@
         "section": "Art. 88"
       },
       "discriminant": "unserved_period",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.bands",
-      "calculation": "src/ccnl_engine: notice_indemnity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The notice engine reads the bands and calculates gross indemnity; add a collected FISM test for the gross pay due for an unserved notice period."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice",
+      "calculation": "src/ccnl_engine/termination/notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_the_notice_not_served",
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_a_dismissal_in_a_sickness"
+      ],
+      "remediation": "Recheck art. 88 (p. 54) on a renewal"
+    },
+    {
+      "id": "overtime_bank_staff",
+      "institute": "overtime",
+      "variant": "bank_staff",
+      "source": {
+        "document_id": "fism-ccnl-2024-2027-firmato",
+        "section": "Art. 61 d"
+      },
+      "discriminant": "bank_staff",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.leave_rules.banked_overtime",
+      "calculation": "src/ccnl_engine/leave/bank",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_bank_of_overtime[weekday-5-59.70]",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_bank_of_overtime[night-5.6-66.86]",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_bank_of_overtime[holiday-7-83.57]",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_bank_of_overtime[night_holiday-8-95.51]"
+      ],
+      "remediation": "Recheck art. 61 d (p. 42) on a renewal. The caller states the hours to be rested (OvertimeEvent.banked); those left on 31 August are paid with August"
     },
     {
       "id": "overtime_holiday",
@@ -717,11 +873,13 @@
         "section": "Art. 25"
       },
       "discriminant": "supplemental_part_time",
-      "rule": "ccnl/scuole-materne-fism:overtime",
-      "calculation": "src/ccnl_engine: overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine/working_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_supplementary_hours"
+      ],
+      "remediation": "Recheck art. 25 (p. 21) on a renewal. Our reading: 15% settles every other institute, so the hours are out of the TFR base"
     },
     {
       "id": "overtime_weekday",
@@ -750,10 +908,10 @@
       },
       "discriminant": "blood_donation",
       "rule": "ccnl/scuole-materne-fism:paid_leave",
-      "calculation": "src/ccnl_engine: paid_leave",
-      "state": "absent",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "remediation": "Art. 66 (p. 45): the donors have the day 'retribuito per l'intera giornata lavorativa': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. The employer has it back from INPS, out of the payslip"
     },
     {
       "id": "paid_leave_invalidity_treatment",
@@ -765,10 +923,10 @@
       },
       "discriminant": "invalidity_treatment",
       "rule": "ccnl/scuole-materne-fism:paid_leave",
-      "calculation": "src/ccnl_engine: paid_leave",
-      "state": "absent",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "remediation": "Art. 72 (p. 48): 'fino a 30 giorni ad anno scolastico [...] di congedo retribuito per cure mediche', out of the days of sickness: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "paid_leave_marriage",
@@ -780,10 +938,10 @@
       },
       "discriminant": "marriage",
       "rule": "ccnl/scuole-materne-fism:paid_leave",
-      "calculation": "src/ccnl_engine: paid_leave",
-      "state": "absent",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "remediation": "Art. 73 (p. 48): 'un permesso retribuito di 15 giorni di calendario': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "paid_leave_personal_family",
@@ -795,10 +953,10 @@
       },
       "discriminant": "personal_family",
       "rule": "ccnl/scuole-materne-fism:paid_leave",
-      "calculation": "src/ccnl_engine: paid_leave",
-      "state": "absent",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "remediation": "Art. 66 (p. 44): 'fino ad un massimo di 10 (dieci) giorni lavorativi [...] di permessi retribuiti', and ten hours more: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "paid_school_closure_force_majeure",
@@ -810,10 +968,10 @@
       },
       "discriminant": "force_majeure",
       "rule": "ccnl/scuole-materne-fism:paid_school_closure",
-      "calculation": "src/ccnl_engine: paid_school_closure",
-      "state": "absent",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "remediation": "Art. 59 (p. 41): 'il personale non è tenuto al recupero delle ore e/o dei giorni non prestati, mantenendo il diritto alla retribuzione': a paid closure of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "parental_leave_statutory",
@@ -824,11 +982,13 @@
         "section": "Annex 6, section C(5)"
       },
       "discriminant": "statutory",
-      "rule": "ccnl/scuole-materne-fism:parental_leave",
-      "calculation": "src/ccnl_engine: parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.insured_absence",
+      "calculation": "src/ccnl_engine/absence/insured/parental",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_parental_leave"
+      ],
+      "remediation": "Recheck annex 6 C (pp. 84-85) on a renewal: the indemnity of D.Lgs. 151/2001, no top-up"
     },
     {
       "id": "part_time_proportional",
@@ -839,11 +999,16 @@
         "section": "Art. 23"
       },
       "discriminant": "proportional",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].base_salary; src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.hourly_divisor",
-      "calculation": "src/ccnl_engine: part_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The engine prorates salary using the level salary and hourly divisor; add a collected FISM part-time test of proportional pay and entitlements; check 35/32-hour schedules (only 160 encoded)."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine/employment/full_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_a_part_timer_is_paid_in_proportion[16-829.78]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_a_part_timer_is_paid_in_proportion[24-1244.66]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_thirteenth_and_the_part_time",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_days_of_art_65_left_in_august[half-time]"
+      ],
+      "remediation": "Recheck art. 23 (p. 20) on a renewal. The caller states the week (Employment.full_time_weekly_hours)"
     },
     {
       "id": "part_time_substitution",
@@ -854,11 +1019,13 @@
         "section": "Art. 52"
       },
       "discriminant": "substitution",
-      "rule": "ccnl/scuole-materne-fism:part_time",
-      "calculation": "src/ccnl_engine: part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine/employment/full_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_a_part_timer_who_replaces_a_colleague"
+      ],
+      "remediation": "Recheck art. 52 (p. 38) on a renewal: the normal hours, with no premium, up to the full time"
     },
     {
       "id": "paternity_leave_ten_twenty_days",
@@ -869,11 +1036,13 @@
         "section": "Annex 6, section D"
       },
       "discriminant": "ten_twenty_days",
-      "rule": "ccnl/scuole-materne-fism:paternity_leave",
-      "calculation": "src/ccnl_engine: paternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.insured_absence",
+      "calculation": "src/ccnl_engine/absence/insured/paternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_paternity_leave"
+      ],
+      "remediation": "Recheck annex 6 D (pp. 85-86) on a renewal"
     },
     {
       "id": "pension_fund_minimum_contributions",
@@ -884,11 +1053,15 @@
         "section": "Annex 5, Art. 4"
       },
       "discriminant": "minimum_contributions",
-      "rule": "ccnl/scuole-materne-fism:pension_fund",
-      "calculation": "src/ccnl_engine: pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine/pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_espero[1-1]",
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_espero[0.5-0.5]",
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_espero_takes_no_less_than_one_percent"
+      ],
+      "remediation": "Recheck annex 5 art. 4 (p. 79) on a renewal"
     },
     {
       "id": "pension_fund_tfr_pre_1993",
@@ -899,11 +1072,13 @@
         "section": "Annex 5, Art. 4"
       },
       "discriminant": "tfr_pre_1993",
-      "rule": "ccnl/scuole-materne-fism:pension_fund",
-      "calculation": "src/ccnl_engine: pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine/pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_espero[0.5-0.5]"
+      ],
+      "remediation": "Recheck annex 5 art. 4 (p. 79) on a renewal. The caller states the share (PensionFundEnrolment.tfr_share)"
     },
     {
       "id": "pension_fund_tfr_transfer",
@@ -914,11 +1089,13 @@
         "section": "Annex 5, Art. 4"
       },
       "discriminant": "tfr_transfer",
-      "rule": "ccnl/scuole-materne-fism:pension_fund",
-      "calculation": "src/ccnl_engine: pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine/pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_espero[1-1]"
+      ],
+      "remediation": "Recheck annex 5 art. 4 (p. 79) on a renewal"
     },
     {
       "id": "pension_fund_worker_and_employer",
@@ -929,11 +1106,14 @@
         "section": "Art. 54"
       },
       "discriminant": "worker_and_employer",
-      "rule": "ccnl/scuole-materne-fism:pension_fund",
-      "calculation": "src/ccnl_engine: pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine/pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_espero[1-1]",
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_espero[0.5-0.5]"
+      ],
+      "remediation": "Recheck art. 54 (p. 39) on a renewal: 1% from each on the TFR base"
     },
     {
       "id": "prenatal_leave_paid",
@@ -945,10 +1125,10 @@
       },
       "discriminant": "paid",
       "rule": "ccnl/scuole-materne-fism:prenatal_leave",
-      "calculation": "src/ccnl_engine: prenatal_leave",
-      "state": "absent",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "remediation": "Annex 6 G (p. 87): 'I permessi sono interamente retribuiti, a carico del datore di lavoro': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "probation_accrual_thirteenth_leave_tfr",
@@ -959,11 +1139,30 @@
         "section": "Art. 18"
       },
       "discriminant": "thirteenth_leave_tfr",
-      "rule": "ccnl/scuole-materne-fism:probation_accrual",
-      "calculation": "src/ccnl_engine: probation_accrual",
-      "state": "absent",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine/leave/settlement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_the_probation_of_an_apprentice[dismissal-notice_indemnity_due]",
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_the_probation_of_an_apprentice[resignation-notice_withheld_from_worker]",
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_a_probation_owes_no_notice_to_the_others"
+      ],
+      "remediation": "Recheck art. 18 (p. 13) on a renewal"
+    },
+    {
+      "id": "safety_leave_over_fifteen",
+      "institute": "safety_leave",
+      "variant": "over_fifteen",
+      "source": {
+        "document_id": "fism-ccnl-2024-2027-firmato",
+        "section": "Annex 1, section B"
+      },
+      "discriminant": "over_fifteen",
+      "rule": "ccnl/scuole-materne-fism:safety_leave",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "remediation": "Annex 1 item 3 (p. 60): '18 ore annue per le scuole con numero di dipendenti da 16 a 60; pari a 24 ore annue per le scuole con più di 60 dipendenti': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "safety_leave_representatives",
@@ -975,10 +1174,10 @@
       },
       "discriminant": "representatives",
       "rule": "ccnl/scuole-materne-fism:safety_leave",
-      "calculation": "src/ccnl_engine: safety_leave",
-      "state": "absent",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "remediation": "Annex 1 item 3 (p. 60): 'permessi retribuiti pari a 12 ore annue' up to 15 employees: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "seasonal_salary_voluntary_extra",
@@ -990,10 +1189,48 @@
       },
       "discriminant": "voluntary_extra",
       "rule": "ccnl/scuole-materne-fism:seasonal_salary",
-      "calculation": "src/ccnl_engine: seasonal_salary",
-      "state": "absent",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "remediation": "Art. 21.12 (p. 18): 'La contrattazione di secondo livello può prevedere un salario aggiuntivo' for the summer centres: the national text sets no amount"
+    },
+    {
+      "id": "seniority_cohort_2018",
+      "institute": "seniority",
+      "variant": "cohort_2018",
+      "source": {
+        "document_id": "fism-ccnl-2021-2023-cnel",
+        "section": "Art. 46, CCNL 2021-2023"
+      },
+      "discriminant": "cohort_2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine/compensation/cohort",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[before-2019]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[31-december-2018]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_run_asks_the_day_of_the_hire"
+      ],
+      "remediation": "Recheck art. 46 on a renewal: 27.00 for the hires before 31 December 2018, by the table of the CCNL 2021-2023, which the last one keeps ('si aggiunge a quanto già maturato'). Our reading, for the worker: art. 46 of the CCNL 2016-2018 asks two years of service on 31 December 2018, the table does not, so a hire from 1 January 2017 to 30 December 2018 would have nothing by the older text, 351.00 a year less"
+    },
+    {
+      "id": "seniority_cohort_2023",
+      "institute": "seniority",
+      "variant": "cohort_2023",
+      "source": {
+        "document_id": "fism-ccnl-2021-2023-cnel",
+        "section": "Art. 46, CCNL 2021-2023"
+      },
+      "discriminant": "cohort_2023",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
+      "calculation": "src/ccnl_engine/compensation/cohort",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[31-august-2023]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[two-years]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[later]"
+      ],
+      "remediation": "Recheck art. 46 on a renewal. Our reading, for the worker: 15.00 for the hires to 31 August 2023, as the table of the CCNL 2021-2023 has it; its text asks two years of service on 1 September 2023, so a hire from 2 September 2021 would have nothing, 195.00 a year less"
     },
     {
       "id": "seniority_cohort_2025_levels_1_4",
@@ -1005,12 +1242,13 @@
       },
       "discriminant": "cohort_2025_levels_1_4",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: seniority",
+      "calculation": "src/ccnl_engine/compensation/cohort",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_salario_di_anzianita_by_the_level_held_on_the_day[level-iii]"
+        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sum_of_2025_is_of_the_level_held_on_the_day[iv]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sum_of_2025_is_of_the_level_held_on_the_day[raised-since]"
       ],
-      "remediation": "Recheck the linked test against Art. 46"
+      "remediation": "Recheck art. 46 (pp. 35-36) on a renewal. The hire date decides (Employment.employment_period); a role states the group of a worker who changed it since 1 September 2025. An interrupted service is a fact of the caller, who states the start of the last one"
     },
     {
       "id": "seniority_cohort_2025_levels_5_8",
@@ -1022,12 +1260,19 @@
       },
       "discriminant": "cohort_2025_levels_5_8",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].fixed_allowances",
-      "calculation": "src/ccnl_engine: seniority",
+      "calculation": "src/ccnl_engine/compensation/cohort",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_salario_di_anzianita_by_the_level_held_on_the_day[two-years-exactly]"
+        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[before-2019]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[31-december-2018]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[31-august-2023]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[two-years]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sums_of_the_three_renewals[later]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sum_of_2025_is_of_the_level_held_on_the_day[v]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_sum_of_2025_is_of_the_level_held_on_the_day[lowered-since]",
+        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_run_asks_the_day_of_the_hire"
       ],
-      "remediation": "Recheck the linked test against Art. 46"
+      "remediation": "Recheck art. 46 (pp. 35-36) on a renewal. The hire date decides (Employment.employment_period); a role states the group of a worker who changed it since 1 September 2025. An interrupted service is a fact of the caller, who states the start of the last one"
     },
     {
       "id": "seniority_legacy_scatti",
@@ -1038,11 +1283,13 @@
         "section": "Arts. 40, 44"
       },
       "discriminant": "legacy_scatti",
-      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#coverage.notes",
-      "calculation": "src/ccnl_engine: seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Coverage notes describe worker-supplied historical balances; test a FISM worker with preserved scatti traced to the earlier CCNL, not merely an arbitrary individual element."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.seniority_increments.frozen_cohort",
+      "calculation": "src/ccnl_engine/seniority/cohort",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_salario_anzianita.py::test_the_frozen_scatti_are_those_of_the_payslip"
+      ],
+      "remediation": "Arts. 40 and 44 (pp. 32, 34): the scatti matured to 31 December 2015 stay as each payslip prints them. Who was in service on that day states them (SeniorityFact.earned), or the run is not payable"
     },
     {
       "id": "sickness_annual_180_days",
@@ -1054,10 +1301,16 @@
       },
       "discriminant": "annual_180_days",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected FISM-specific engine-result test asserting the quoted clause and bundle value; verify eligibility, date and calculation."
+      "calculation": "src/ccnl_engine/sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_two_weeks_of_sickness",
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_180_days_are_of_the_calendar_year[4-437.75]",
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_180_days_are_of_the_calendar_year[6-420.91]",
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_180_days_are_of_the_calendar_year[7-None]",
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_what_inps_refuses_is_not_topped_up"
+      ],
+      "remediation": "Recheck art. 69 (pp. 45-47) on a renewal. Our reading: the 180 paid days are of the calendar year (\"a cavallo di due anni solari\"); in an illness from 1 October to 31 July, April is paid, 433.69 at level VI, where a year from the first day would not"
     },
     {
       "id": "sickness_apprentice",
@@ -1069,10 +1322,30 @@
       },
       "discriminant": "apprentice",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sickness_rules",
-      "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Apprentices fall back to the general sickness_rules via the sickness variant engine; add a collected FISM apprentice sickness test including the 180-day cap; correct the contradictory coverage note claiming apprentices are excluded."
+      "calculation": "src/ccnl_engine/sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_clause_covers_every_contract[apprentice]"
+      ],
+      "remediation": "Recheck art. 69 (pp. 45-47) on a renewal"
+    },
+    {
+      "id": "sickness_comporto",
+      "institute": "sickness",
+      "variant": "comporto",
+      "source": {
+        "document_id": "fism-ccnl-2024-2027-firmato",
+        "section": "Art. 69"
+      },
+      "discriminant": "comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sickness_rules.comporto_windows",
+      "calculation": "src/ccnl_engine/sickness/comporto",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_comporto_of_365_days[9-False]",
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_comporto_of_365_days[10-True]"
+      ],
+      "remediation": "Recheck art. 69 (p. 46) on a renewal. The run says when the 365 days of three calendar years are over. The text has a second limit, 180 days in a row, which the run does not name: it ends no pay, it lets the employer end the employment (in an illness from 1 October 2025, from 30 March 2026). The unpaid months a worker may ask for after them are an AbsenceEvent the caller states. Our reading: calendar years, as for the 180 paid days; three years back from the day would count the end of 2023 too: with 184 days of sickness from July to December 2023, 90 in 2024 and an illness from 1 January 2026, the 365th day is 1 April 2026 on that reading and 2 October on ours. The clause frees the employer of the notice after the comporto, less than art. 2110 c. 2 c.c. gives: the notice is computed"
     },
     {
       "id": "sickness_lifesaving_therapies",
@@ -1083,11 +1356,13 @@
         "section": "Art. 69"
       },
       "discriminant": "lifesaving_therapies",
-      "rule": "ccnl/scuole-materne-fism:sickness",
-      "calculation": "src/ccnl_engine: sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sickness_rules.excluded_treatment_days",
+      "calculation": "src/ccnl_engine/sickness/cumulation/year",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_the_days_of_a_life_saving_therapy"
+      ],
+      "remediation": "Recheck art. 69 (p. 46) on a renewal. The caller states the days (SicknessEpisode.excluded_comporto_days)"
     },
     {
       "id": "strike_deduction_daily",
@@ -1098,11 +1373,13 @@
         "section": "Art. 12"
       },
       "discriminant": "daily",
-      "rule": "ccnl/scuole-materne-fism:strike_deduction",
-      "calculation": "src/ccnl_engine: strike_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine/absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_a_strike[6.4-63.83]"
+      ],
+      "remediation": "Recheck art. 12 (p. 9) on a renewal"
     },
     {
       "id": "strike_deduction_hourly",
@@ -1113,11 +1390,13 @@
         "section": "Art. 12"
       },
       "discriminant": "hourly",
-      "rule": "ccnl/scuole-materne-fism:strike_deduction",
-      "calculation": "src/ccnl_engine: strike_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine/absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_a_strike[2-23.88]"
+      ],
+      "remediation": "Recheck art. 12 (p. 9) on a renewal"
     },
     {
       "id": "study_leave_annual_150_hours",
@@ -1128,11 +1407,14 @@
         "section": "Art. 78"
       },
       "discriminant": "annual_150_hours",
-      "rule": "ccnl/scuole-materne-fism:study_leave",
-      "calculation": "src/ccnl_engine: study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.study_permits",
+      "calculation": "src/ccnl_engine/leave/study",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_hours_to_study[32-150]",
+        "tests/knowledge/ccnl_engine/leave/test_fism_leave_text.py::test_the_hours_to_study[16-75]"
+      ],
+      "remediation": "Recheck art. 78 (pp. 49-50) on a renewal"
     },
     {
       "id": "teacher_extra_hours_compensatory_leave",
@@ -1144,10 +1426,28 @@
       },
       "discriminant": "compensatory_leave",
       "rule": "ccnl/scuole-materne-fism:teacher_extra_hours",
-      "calculation": "src/ccnl_engine: teacher_extra_hours",
-      "state": "absent",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "remediation": "Art. 57 (p. 40): up to 100 more hours a school year of a level VI teacher are rested as 22 paid days, 26 on a six-day week, in the weeks without lessons: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. The text does not price the hours never rested: 100 of them, as overtime at 25%, are 1,492.40 at level VI, and the caller states them as such"
+    },
+    {
+      "id": "termination_notice_apprentice_probation",
+      "institute": "termination_notice",
+      "variant": "apprentice_probation",
+      "source": {
+        "document_id": "fism-ccnl-2024-2027-firmato",
+        "section": "Art. 27.5"
+      },
+      "discriminant": "apprentice_probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.apprentice_probation_notice",
+      "calculation": "src/ccnl_engine/termination/notice/protection",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_the_probation_of_an_apprentice[dismissal-notice_indemnity_due]",
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_the_probation_of_an_apprentice[resignation-notice_withheld_from_worker]"
+      ],
+      "remediation": "Recheck art. 27.5 (p. 23) on a renewal. The probation is of 60 days worked: the caller states its last day (EmploymentPeriod.probation_until)"
     },
     {
       "id": "termination_notice_fixed_term_resignation",
@@ -1158,11 +1458,14 @@
         "section": "Art. 88"
       },
       "discriminant": "fixed_term_resignation",
-      "rule": "ccnl/scuole-materne-fism:termination_notice",
-      "calculation": "src/ccnl_engine: termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.fixed_term_resignation",
+      "calculation": "src/ccnl_engine/termination/notice/fixed_term",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_who_resigns_from_a_fixed_term[a-month]",
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_who_resigns_from_a_fixed_term[to-the-term]"
+      ],
+      "remediation": "Recheck art. 88 (p. 54) on a renewal"
     },
     {
       "id": "termination_notice_intermittent",
@@ -1173,11 +1476,13 @@
         "section": "Annex 4, item 13"
       },
       "discriminant": "intermittent",
-      "rule": "ccnl/scuole-materne-fism:termination_notice",
-      "calculation": "src/ccnl_engine: termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.intermittent",
+      "calculation": "src/ccnl_engine/termination/notice/intermittent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_the_notice_of_an_intermittent_worker"
+      ],
+      "remediation": "Recheck annex 4 item 13 (p. 76) on a renewal. The caller states the hours of the last year (NoticeIndemnityEvent.hours_worked_last_year). The clause is of the dismissal: the notice of a resignation is an issue"
     },
     {
       "id": "termination_notice_levels_1_3",
@@ -1231,6 +1536,23 @@
       "remediation": "Recheck the linked test against Art. 88"
     },
     {
+      "id": "termination_notice_resignation_waived",
+      "institute": "termination_notice",
+      "variant": "resignation_waived",
+      "source": {
+        "document_id": "fism-ccnl-2024-2027-firmato",
+        "section": "Art. 88"
+      },
+      "discriminant": "resignation_waived",
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.notice.early_end_indemnity",
+      "calculation": "src/ccnl_engine/termination/notice/early_end",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_fism_end_text.py::test_an_employer_who_lets_go_who_has_resigned"
+      ],
+      "remediation": "Recheck art. 88 (p. 54) on a renewal: the employer who lets go who has resigned owes nothing"
+    },
+    {
       "id": "termination_notice_school_closure",
       "institute": "termination_notice",
       "variant": "school_closure",
@@ -1256,11 +1578,15 @@
         "section": "Art. 93"
       },
       "discriminant": "absence_imputed_pay",
-      "rule": "ccnl/scuole-materne-fism:termination_tfr",
-      "calculation": "src/ccnl_engine: termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "ccnl/scuole-materne-fism:tfr",
+      "calculation": "src/ccnl_engine/severance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_fism_tfr_text.py::test_a_month_of_absence_counts_the_pay_due[sickness]",
+        "tests/knowledge/ccnl_engine/severance/test_fism_tfr_text.py::test_a_month_of_absence_counts_the_pay_due[injury]",
+        "tests/knowledge/ccnl_engine/severance/test_fism_tfr_text.py::test_a_month_of_absence_counts_the_pay_due[maternity]"
+      ],
+      "remediation": "Recheck art. 93 (pp. 56-57) on a renewal"
     },
     {
       "id": "termination_tfr_advance",
@@ -1271,11 +1597,13 @@
         "section": "Art. 93"
       },
       "discriminant": "advance",
-      "rule": "ccnl/scuole-materne-fism:termination_tfr",
-      "calculation": "src/ccnl_engine: termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "ccnl/scuole-materne-fism:tfr",
+      "calculation": "src/ccnl_engine/severance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_fism_tfr_text.py::test_the_fund_grows_and_is_paid_less_the_advance"
+      ],
+      "remediation": "Recheck art. 93 (pp. 56-57) on a renewal: 70% after eight years, paid out of the run and stated in the fund (TfrFundBalance.advances)"
     },
     {
       "id": "termination_tfr_annual_accrual",
@@ -1286,11 +1614,13 @@
         "section": "Art. 93"
       },
       "discriminant": "annual_accrual",
-      "rule": "ccnl/scuole-materne-fism:termination_tfr",
-      "calculation": "src/ccnl_engine: termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "ccnl/scuole-materne-fism:tfr",
+      "calculation": "src/ccnl_engine/severance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_fism_tfr_text.py::test_the_fund_grows_and_is_paid_less_the_advance"
+      ],
+      "remediation": "Recheck art. 93 (pp. 56-57) on a renewal"
     },
     {
       "id": "termination_tfr_revaluation",
@@ -1301,11 +1631,13 @@
         "section": "Art. 93"
       },
       "discriminant": "revaluation",
-      "rule": "ccnl/scuole-materne-fism:termination_tfr",
-      "calculation": "src/ccnl_engine: termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "ccnl/scuole-materne-fism:tfr",
+      "calculation": "src/ccnl_engine/severance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_fism_tfr_text.py::test_the_fund_grows_and_is_paid_less_the_advance"
+      ],
+      "remediation": "Recheck art. 93 (pp. 56-57) on a renewal"
     },
     {
       "id": "thirteenth_month_full_time",
@@ -1317,10 +1649,12 @@
       },
       "discriminant": "full_time",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.additional_months",
-      "calculation": "src/ccnl_engine: thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a collected FISM-specific engine-result test asserting the quoted clause and bundle value; verify eligibility, date and calculation."
+      "calculation": "src/ccnl_engine/extra_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_thirteenth"
+      ],
+      "remediation": "Recheck art. 49 (p. 37) on a renewal"
     },
     {
       "id": "thirteenth_month_varying_part_time",
@@ -1331,11 +1665,13 @@
         "section": "Art. 49"
       },
       "discriminant": "varying_part_time",
-      "rule": "ccnl/scuole-materne-fism:thirteenth_month",
-      "calculation": "src/ccnl_engine: thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.additional_months",
+      "calculation": "src/ccnl_engine/extra_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_thirteenth_of_who_changes_the_hours"
+      ],
+      "remediation": "Recheck art. 49 (p. 37) on a renewal"
     },
     {
       "id": "training_leave_outside_hours",
@@ -1347,10 +1683,10 @@
       },
       "discriminant": "outside_hours",
       "rule": "ccnl/scuole-materne-fism:training_leave",
-      "calculation": "src/ccnl_engine: training_leave",
-      "state": "absent",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "remediation": "Art. 58 (p. 40): up to 40 hours a year of training out of the working time are rested 'come permessi retribuiti anche conglobati o in aggiunta alle ferie': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "travel_allowance_eight_to_twentyfour_hours",
@@ -1395,11 +1731,13 @@
         "section": "Art. 11"
       },
       "discriminant": "delegated",
-      "rule": "ccnl/scuole-materne-fism:union_dues",
-      "calculation": "src/ccnl_engine: union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.union_dues",
+      "calculation": "src/ccnl_engine/withholding",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_union_dues"
+      ],
+      "remediation": "Art. 11 (p. 9): the delegation sets the amount, which the caller states"
     },
     {
       "id": "union_leave_assembly",
@@ -1411,10 +1749,10 @@
       },
       "discriminant": "assembly",
       "rule": "ccnl/scuole-materne-fism:union_leave",
-      "calculation": "src/ccnl_engine: union_leave",
-      "state": "absent",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "remediation": "Art. 8 (p. 8): '10 ore per ciascun lavoratore, per anno scolastico, in orario di lavoro, con corresponsione della normale retribuzione': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "union_leave_officers",
@@ -1426,10 +1764,10 @@
       },
       "discriminant": "officers",
       "rule": "ccnl/scuole-materne-fism:union_leave",
-      "calculation": "src/ccnl_engine: union_leave",
-      "state": "absent",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "remediation": "Art. 9 (pp. 8-9): paid permits of the officers of the unions: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "union_leave_rsa",
@@ -1441,10 +1779,10 @@
       },
       "discriminant": "rsa",
       "rule": "ccnl/scuole-materne-fism:union_leave",
-      "calculation": "src/ccnl_engine: union_leave",
-      "state": "absent",
+      "calculation": "not applicable",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "remediation": "Art. 7 (p. 7): 'permessi retribuiti pari a 75 ore per anno scolastico' for each representation: a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own"
     },
     {
       "id": "unpaid_leave_personal_ten_days",
@@ -1455,11 +1793,13 @@
         "section": "Art. 67"
       },
       "discriminant": "personal_ten_days",
-      "rule": "ccnl/scuole-materne-fism:unpaid_leave",
-      "calculation": "src/ccnl_engine: unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine/absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_an_unpaid_leave[personal]"
+      ],
+      "remediation": "Recheck art. 67 (p. 45) on a renewal"
     },
     {
       "id": "welfare_annual_2026_2027",
@@ -1470,11 +1810,22 @@
         "section": "Art. 5"
       },
       "discriminant": "annual_2026_2027",
-      "rule": "ccnl/scuole-materne-fism:welfare",
-      "calculation": "src/ccnl_engine: welfare",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.welfare_credit",
+      "calculation": "src/ccnl_engine/compensation/welfare",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare[december]",
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare[half-time]",
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare[november]",
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare[january]",
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare[leaves-in-september]",
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare[leaves-in-august]",
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare[hired-in-december]",
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare[given]",
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare_of_a_fixed_term[three-months]",
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare_of_a_fixed_term[a-day-less]"
+      ],
+      "remediation": "Recheck art. 45 as changed by art. 5 of the accord of 7 July 2026 (pp. 4-5) on a renewal. It is given in kind by 24 December: the run names it to the employer and pays no sum"
     },
     {
       "id": "welfare_part_time",
@@ -1485,11 +1836,13 @@
         "section": "Art. 5"
       },
       "discriminant": "part_time",
-      "rule": "ccnl/scuole-materne-fism:welfare",
-      "calculation": "src/ccnl_engine: welfare",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#parameters.welfare_credit",
+      "calculation": "src/ccnl_engine/compensation/welfare",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_fism_funds_text.py::test_the_welfare[half-time]"
+      ],
+      "remediation": "Recheck art. 5 of the accord of 7 July 2026 (p. 5) on a renewal"
     },
     {
       "id": "work_hours_educators_35",
@@ -1534,11 +1887,13 @@
         "section": "Art. 34, dichiarazione congiunta"
       },
       "discriminant": "spring_section_vi",
-      "rule": "ccnl/scuole-materne-fism:worker_category",
-      "calculation": "src/ccnl_engine: worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#levels[*].base_salary",
+      "calculation": "src/ccnl_engine/working_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_fism_pay_text.py::test_the_educators_of_the_spring_sections"
+      ],
+      "remediation": "Art. 34, joint declaration (p. 29) and art. 56 b (p. 39): level VI on a week of 35 hours, which the caller states"
     },
     {
       "id": "workplace_injury_first_180_days",
@@ -1549,11 +1904,15 @@
         "section": "Art. 70"
       },
       "discriminant": "first_180_days",
-      "rule": "ccnl/scuole-materne-fism:workplace_injury",
-      "calculation": "src/ccnl_engine: workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted clause value/conditions in the FISM bundle, add a consuming engine path and worker/event inputs, then collect a FISM-specific calculation test."
+      "rule": "src/ccnl_engine/knowledge/agreement/scuole-materne-fism.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine/sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_an_injury",
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_an_injury_past_the_180th_day[3-43.62]",
+        "tests/knowledge/ccnl_engine/absence/test_fism_absence_text.py::test_an_injury_past_the_180th_day[4-None]"
+      ],
+      "remediation": "Recheck art. 70 (p. 47) on a renewal"
     }
   ]
 }

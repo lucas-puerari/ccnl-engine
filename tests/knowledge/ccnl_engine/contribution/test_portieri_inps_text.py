@@ -60,8 +60,9 @@ def test_each_group_pays_its_column(
     worker: str,
     employer: str,
 ) -> None:
-    """The month of March 2026, by profile and size of the employer."""
+    """The month of April 2026, by profile and size of the employer."""
     result = commercio_run(
+        month=4,
         ccnl_id="portieri-fabbricati-confedilizia",
         level_code=level,
         category=category,

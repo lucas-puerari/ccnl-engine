@@ -9,7 +9,11 @@ from pydantic import ValidationError
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.seniority.freeze.models import SeniorityFreeze
-from ccnl_engine.seniority.freeze.rules import frozen_training, months_without_freeze
+from ccnl_engine.seniority.freeze.rules import (
+    freezes_at,
+    frozen_training,
+    months_without_freeze,
+)
 from ccnl_engine.seniority.models import SeniorityIncrements
 
 _ABI = SeniorityFreeze(valid_from=date(2013, 1, 1), valid_until=date(2014, 8, 1))
@@ -136,3 +140,39 @@ def test_a_ccnl_without_the_clause_keeps_its_freezes() -> None:
     rules = load_ccnl("bancari-abi").parameters.seniority_increments
 
     assert frozen_training(rules, date(2020, 1, 1), None) is rules
+
+
+@pytest.mark.parametrize(
+    ("counted_on", "months", "counted"),
+    [
+        (date(2010, 1, 1), 192, 156),
+        (date(2012, 12, 1), 157, 156),
+        (date(2013, 1, 1), 156, 156),
+        (date(2014, 1, 1), 144, 144),
+    ],
+    ids=["years-before", "month-before", "on-the-day", "after"],
+)
+def test_the_service_before_the_first_day_of_the_level(
+    counted_on: date, months: int, counted: int
+) -> None:
+    """Portieri art. 129 j): a D4 counts from 1 January 2013, to January 2026."""
+    rules = load_ccnl(
+        "portieri-fabbricati-confedilizia"
+    ).parameters.seniority_increments
+    freezes = freezes_at(rules, "D4")
+
+    assert months_without_freeze(months, freezes, counted_on, date(2026, 1, 1)) == (
+        counted
+    )
+
+
+def test_the_first_day_of_the_level_adds_to_the_freezes() -> None:
+    """The freezes of the CCNL stay; a level without a day has those alone."""
+    abi = load_ccnl("bancari-abi").parameters.seniority_increments
+    rules = abi.model_copy(update={"counted_from_by_level": {"X": date(2013, 1, 1)}})
+
+    first, own = freezes_at(rules, "X")
+
+    assert first == _ABI
+    assert (own.valid_from, own.valid_until) == (date.min, date(2013, 1, 1))
+    assert freezes_at(rules, "Y") == (_ABI,)

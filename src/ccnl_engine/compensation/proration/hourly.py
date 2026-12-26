@@ -11,6 +11,8 @@ from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from ccnl_engine.compensation.proration.duties.models import LevelPay
 
 __all__ = ["HOURS_UNKNOWN", "PAID_BY_THE_HOUR", "HourlyBasis"]
@@ -90,6 +92,29 @@ class HourlyBasis:
     def by_piece(self) -> bool:
         """Whether the tariffs of the home work pay the worker, not the table."""
         return False
+
+    @property
+    def of_week(self) -> Mapping[int, Decimal] | None:
+        """Hours by weekday the calendar counts the month on, if it does."""
+        return None
+
+    @property
+    def day_divisor(self) -> Decimal | None:
+        """What the monthly pay is divided by for one holiday, if by the week."""
+        return None
+
+    def pay_kept_in_tfr(self, chain: MonthlyPayChain) -> Decimal:  # noqa: ARG002, PLR6301
+        """Return the pay of the time away the TFR counts and the run does not pay.
+
+        Returns:
+            Zero: the hours paid are all the engine knows of the month.
+        """
+        return Decimal(0)
+
+    @property
+    def counted_hours(self) -> Decimal | None:
+        """Hours paid, holidays included, when the calendar gives them all."""
+        return None
 
     @property
     def nothing_due(self) -> bool:

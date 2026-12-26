@@ -585,7 +585,26 @@
           "page": "2",
           "section": "Table 'Paga base dal 2024-04-01', row Q, column 'Totale mensile'",
           "quote": "Quadro 2070,25 260,76 540,37 2871,38"
-        }
+        },
+        "allowances": [
+          {
+            "code": "IND_CASSA",
+            "source": {
+              "source_document": {
+                "document_id": "confesercenti-terziario-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi (Confesercenti), 27 febbraio 2026, testo definitivo (CNEL H012, 246163)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163",
+                "published_on": "2026-10-19",
+                "sha256": "e5d819cc8a79fdc74aa284891b9305be0a5572837777f7d156a80aa61f79015c"
+              },
+              "page": "152",
+              "section": "Art. 222 - Indennità di cassa e maneggio denaro",
+              "quote": "compete un'indennità di cassa e di maneggio di denaro nella misura del 5% (cinque per cento) della paga base nazionale conglobata di cui all'art. 216 del presente contratto"
+            },
+            "reading": "Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5: the 5% is for the 'soli incrementi retributivi, previsti dai rinnovi contrattuali interessati, che confluiscono nella retribuzione diretta, vale a dire le dodici mensilità della retribuzione, la tredicesima e la quattordicesima mensilità'; 'Rimangono sempre esclusi gli scatti di anzianità e le somme corrisposte per prestazioni aggiuntive all’ordinaria attività'. Paid in the twelve months, the 13th and the 14th. The circular does not name an allowance measured on the minimo: it is monthly pay for the ordinary work, not on its list of exclusions, and the renewal raises it by raising the minimo. The other reading keeps it under the ordinary IRPEF because the renewal does not state its amount: at level IV from November 2026 8.50 a month would not be taxed at 5%."
+          }
+        ]
       }
     ],
     "health_funds": [
@@ -864,7 +883,7 @@
             "quote": "A decorrere dal 1° giugno 2011 il contributo obbligatorio annuo a favore della Cassa è pari a euro 350,00 a carico del datore di lavoro e di euro 56,00 a carico del lavoratore appartenente alla categoria dei Quadri. A decorrere dal 1° gennaio 2025 il contributo obbligatorio annuo a favore della Cassa è incrementato di euro 20,00 a carico del datore di lavoro a favore della categoria dei Quadri. A decorrere dal 1° gennaio 2026 il contributo obbligatorio annuo a favore della Cassa è incrementato di euro 20,00 a carico del datore di lavoro a favore della categoria dei Quadri. [...] un elemento distinto della retribuzione non assorbibile di importo pari ad euro 37,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione di fatto, di cui all'art. 212."
           },
           "transformation": "Employer 350,00 a year, 370,00 from 2025 and 390,00 from 2026; quadro 56,00; the employer that omits them owes 37,00 for 14 months. Earlier texts with the same amounts: Testo Unico of 12 December 2019 and ipotesi of 22 March 2024 (CNEL 20260). The element 'rientra nella retribuzione di fatto, di cui all'art. 212': it is pay of the month like an allowance (alternative_in_pay), in the retribuzione di fatto the absences, the ferie and the notice are paid on.",
-          "note": "Art. 107 (p. 70) names 'Hygeia mutua sanitaria' as the provider pending harmonisation; the quadri 'potranno' be enrolled in Qu.A.S. The code 'quas' is a modelling label: the payee may be Hygeia.",
+          "note": "Art. 107 (p. 70) names 'Hygeia mutua sanitaria' as the provider pending harmonisation; the quadri 'potranno' be enrolled in Qu.A.S. The code 'quas' is a modelling label: the payee may be Hygeia. NOT COMPUTED: the fee 'da corrispondere una sola volta all'atto dell'iscrizione' (art. 108, p. 71), a cost of the employer alone: the text raises it by 38.00 and prints no amount to raise; the Commercio text has 285.90.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -5892,7 +5911,7 @@
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
     "verification_status": "unverified",
-    "source_hash": "25abaaf72dc2912ecacb78f66fd23b19a57f21b0aa539dfb4ea795e32960456b",
+    "source_hash": "32204d065f8db6d842697885ac6adbbc7a22e81e6990c29996dd075be84c3ef8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6583,6 +6602,52 @@
               "verified_at": "2026-12-23T11:55:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-23-ai-terziario-confesercenti-2026-text"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_FESTIVO",
+          "description": "Straordinario notturno festivo o domenicale",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "value": "0.50",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "confesercenti-terziario-2026",
+                "title": "CCNL Terziario Distribuzione e Servizi (Confesercenti), 27 febbraio 2026, testo definitivo (CNEL H012, 246163)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163",
+                "published_on": "2026-10-19",
+                "sha256": "e5d819cc8a79fdc74aa284891b9305be0a5572837777f7d156a80aa61f79015c"
+              },
+              "page": "117",
+              "section": "Art. 152 - Maggiorazione lavoro straordinario",
+              "quote": "Le varie maggiorazioni previste dal presente articolo non sono cumulabili tra loro."
+            },
+            "transformation": "No clause sets a rate for the overtime at night of a holiday or a Sunday: the 30% of the holidays and Sundays and the 50% of the night do not cumulate, so the higher one alone is due, on the quota oraria of the normale retribuzione. DECLARED READING: that of the two the higher is due is our reading, the one more favourable to the worker, as for the DMO agreement, whose art. 132 says the same. Level IV, 1,823.00 a month: 16.28 the hour, 14.11 at the 30%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T00:09:52Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T00:09:52Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-terziario-confesercenti-production"
             }
           }
         },
@@ -7985,7 +8050,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-terziario-confesercenti-sickness-year"
         },
-        "note": "DECLARED READINGS, amounts at level IV, 1,823.00 a month, 70.12 a day. (1) The first three days of an illness INPS denies: taken, they stay due at 100%, the worker-favourable side (general criterion of 2026-12-06): INPS pays nothing on them in a recognised illness either. The other reading takes them off, because art. 191 lists them among the measures of the 'integrazione dell'indennità a carico dell'INPS': ill from 2 to 13 March 2026, 210.35 less. (2) A holiday in that illness: taken, the employer owes the whole day, because it rests on art. 195 (p. 139) and the exclusion of art. 191 is on its own indemnities. The other reading owes nothing, because art. 195 too names 'un'indennità integrativa di quella a carico' of INPS: ill from 3 to 8 April 2026, Easter Monday, 70.12 less. (3) 'In un anno solare' (art. 190) is 365 days and not the year from 1 January. The ruling is not on this CCNL: Cass. 20 February 2023 n. 5288, point 29 (https://www.bollettinoadapt.it/wp-content/uploads/2023/03/Cass.-sent.-n.-5288-2023.pdf, sha256 e1a4f38f2eb107378d0e849f3fb7a9efd4716f6a0227be50eeee0be0d822155d), is on art. 175 of the CCNL Terziario of Confcommercio of 2008. It is applied here because the clause is word for word the same: 'conservazione del posto per un periodo massimo di 180 giorni in un anno solare'. The point takes from Cass. 1973/1984 'l'anno solare (trecentosessantacinque giorni) - il cui inizio deve farsi coincidere con il giorno in cui si sia verificata una qualsiasi assenza per malattia': a day is past the comporto when the 365 days that end on it hold more than 180 days of illness. The other reading starts again on 1 January: ill without a break from 1 September 2025, 1,925.86 more from 28 February to 29 June 2026. A third one opens a new year only when the one before has ended: ill on 1 March 2025 and again without a break from 1 November 2025, the top-up would go on after 29 April 2026, 962.93 more to 29 June, when the INPS days end. Art. 191 writes 'anno di calendario (1 gennaio - 31 dicembre)' for the first three days, which start again on 1 January, and so do the 180 days INPS pays, a rule of its own. Sickness and injury are two counts (dichiarazione a verbale of art. 192, p. 138). (4) Art. 89, p. 64, has the words 'in un anno solare' too and the ruling does not speak of it: taken, the same 365 days. From 1 January, a vertical part time of 24 hours of 40 on Monday, Wednesday and Friday, 1,093.80 a month, ill from 1 September 2025, keeps 1,208.56 more to June 2026. Half of the agreed days of all the 365 days is taken for a worker hired during them too, as the 180 days are not reduced. (5) National holidays are no 'giornate lavorative' and are left out of both counts. (6) The extension of a serious illness is counted in calendar days, as art. 197 writes it. The CCNL may go to production with a reading declared here (maintainer decision of 2026-12-23, which does not choose the reading)."
+        "note": "DECLARED READINGS, amounts at level IV, 1,823.00 a month, 70.12 a day. (1) The first three days of an illness INPS denies: taken, they stay due at 100%, the worker-favourable side (general criterion of 2026-12-06): INPS pays nothing on them in a recognised illness either. The other reading takes them off, because art. 191 lists them among the measures of the 'integrazione dell'indennità a carico dell'INPS': ill from 2 to 13 March 2026, 210.35 less. (2) A holiday in that illness: taken, the employer owes the whole day, because it rests on art. 195 (p. 139) and the exclusion of art. 191 is on its own indemnities. The other reading owes nothing, because art. 195 too names 'un'indennità integrativa di quella a carico' of INPS: ill from 3 to 8 April 2026, Easter Monday, 70.12 less. (3) 'In un anno solare' (art. 190) is 365 days and not the year from 1 January. The ruling is not on this CCNL: Cass. 20 February 2023 n. 5288, point 29 (https://www.bollettinoadapt.it/wp-content/uploads/2023/03/Cass.-sent.-n.-5288-2023.pdf, sha256 e1a4f38f2eb107378d0e849f3fb7a9efd4716f6a0227be50eeee0be0d822155d), is on art. 175 of the CCNL Terziario of Confcommercio of 2008. It is applied here because the clause is word for word the same: 'conservazione del posto per un periodo massimo di 180 giorni in un anno solare'. The point takes from Cass. 1973/1984 'l'anno solare (trecentosessantacinque giorni) - il cui inizio deve farsi coincidere con il giorno in cui si sia verificata una qualsiasi assenza per malattia': a day is past the comporto when the 365 days that end on it hold more than 180 days of illness. The other reading starts again on 1 January: ill without a break from 1 September 2025, 1,925.86 more from 28 February to 29 June 2026. A third one opens a new year only when the one before has ended: ill on 1 March 2025 and again without a break from 1 November 2025, the top-up would go on after 29 April 2026, 962.93 more to 29 June, when the INPS days end. Art. 191 writes 'anno di calendario (1 gennaio - 31 dicembre)' for the first three days, which start again on 1 January, and so do the 180 days INPS pays, a rule of its own. Sickness and injury are two counts (dichiarazione a verbale of art. 192, p. 138). (4) Art. 89, p. 64, has the words 'in un anno solare' too and the ruling does not speak of it: taken, the same 365 days. From 1 January, a vertical part time of 24 hours of 40 on Monday, Wednesday and Friday, 1,093.80 a month, ill from 1 September 2025, keeps 1,208.56 more to June 2026. Half of the agreed days of all the 365 days is taken for a worker hired during them too, as the 180 days are not reduced. (5) National holidays are no 'giornate lavorative' and are left out of both counts. (6) The extension of a serious illness is counted in calendar days, as art. 197 writes it. The CCNL may go to production with a reading declared here (maintainer decision of 2026-12-23, which does not choose the reading). READING, vertical part time by the week (Employment.work_pattern): of the waiting days the CCNL does not pay whole only those agreed as days of work are taken off, at the quota of the CCNL, since a day without work due has no pay to lose. Three days a week, Monday to Wednesday, 24 hours of 40, level V, third illness of the year, from Thursday to Sunday: nothing off, against a loss of 39.98 on the days of the calendar; an apprentice in the first illness, 39.74. From the fourth day the indemnity stands on every day INPS counts, worked or not (circular INPS 182 of 4 August 1997, par. 1: a week with 'giornate di totale inattivita'' is 'equiparabile [...] al part time orizzontale'). OPEN: circular INPS 41 of 13 March 2006, par. 6-2, on the part time 'verticale e misto', pays 'in misura ridotta' an illness that starts in a pause; it does not name the week, nor the circular of 1997. Taken, the first: an illness that starts on a day off of the week has the whole rate; other reading, the lower rate of who is out of work."
       },
       "day_bands": [
         {
@@ -8542,10 +8607,11 @@
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-terziario-confesercenti-2026-text"
           },
-          "note": "DECLARED READING (general criterion of 2026-12-06, the law prevails and the worker-favourable reading): the clause also excludes the institutes 'di legge'; the engine keeps the four weeks of ferie (art. 10 D.Lgs. 66/2003) and the TFR (art. 2120 c. 3 c.c.), which a contract cannot take away. The literal reading accrues neither: a level IV of 1,823.00 a month loses 157.54 of TFR a month (1,823.00 x 14 / 12 / 13.5 = 157.54). Not modelled: the ferie of the CCNL beyond four weeks, which the clause excludes, and the seniority, which counts when the employment goes on ('In caso di prosecuzione del rapporto il periodo stesso è considerato utile'). An injury INAIL denies (art. 193, last comma, p. 138): 'L'indennità a carico del datore di lavoro non è dovuta se l'INAIL non corrisponde per qualsiasi motivo l'indennità prevista dalla legge'. It is not a WorkInjuryEvent, which always counts the INAIL indemnity. The caller states what the days are: an illness of arts. 190 and 191 (SicknessEpisode, with inps_recognized) when INPS takes them, or an AbsenceEvent from the day after the injury when nobody pays them; the day of the injury is a whole day of pay in both."
+          "note": "DECLARED READING (general criterion of 2026-12-06, the law prevails and the worker-favourable reading): the clause also excludes the institutes 'di legge'; the engine keeps the four weeks of ferie (art. 10 D.Lgs. 66/2003) and the TFR (art. 2120 c. 3 c.c.), which a contract cannot take away. The literal reading accrues neither: a level IV of 1,823.00 a month loses 157.54 of TFR a month (1,823.00 x 14 / 12 / 13.5 = 157.54). Not modelled: the ferie of the CCNL beyond four weeks, which the clause excludes, and the seniority, which counts when the employment goes on ('In caso di prosecuzione del rapporto il periodo stesso è considerato utile'). An injury INAIL denies (art. 193, last comma, p. 138): 'L'indennità a carico del datore di lavoro non è dovuta se l'INAIL non corrisponde per qualsiasi motivo l'indennità prevista dalla legge'. It is not a WorkInjuryEvent, which always counts the INAIL indemnity. The caller states what the days are: an illness of arts. 190 and 191 (SicknessEpisode, with inps_recognized) when INPS takes them, or an AbsenceEvent from the day after the injury when nobody pays them; the day of the injury is a whole day of pay in both. READING, vertical part time by the week (Employment.work_pattern): of the three waiting days one without work due is neither taken off nor paid. D.P.R. 1124/1965 art. 73 owes the 60% 'per i giorni successivi fino a quando sussiste la carenza' and adds that the duty 'compete, altresì, per le giornate Festive' (Normattiva, read on 2026-12-25): the monthly pay, left whole, already holds that day at more than the 60%, as it holds the Sunday. Level V, Monday to Wednesday, 24 hours of 40, hurt on Wednesday 10 June 2026 and away to Saturday: nothing off. OTHER READINGS: the day taken off and paid 60%, 47.04 lost with no day of work missed; the 60% on top of the whole month, 70.55 more. A holiday in those days keeps its own rule. LIMIT: from the fourth day a day off is still taken off and paid by INAIL."
         },
         "holiday": {
           "rate": "1",
+          "gross_basis": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -8565,11 +8631,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:55:00Z",
+              "extraction_timestamp": "2026-12-26T00:09:52Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:55:00Z",
+              "verified_at": "2026-12-26T00:09:52Z",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-terziario-confesercenti-2026-text"
+              "review_id": "2026-12-26-ai-terziario-confesercenti-production"
             }
           },
           "includes_patron_saint": true
@@ -9221,6 +9287,7 @@
       "OV1": {
         "holiday": {
           "rate": "1",
+          "gross_basis": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -9240,11 +9307,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:55:00Z",
+              "extraction_timestamp": "2026-12-26T00:09:52Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:55:00Z",
+              "verified_at": "2026-12-26T00:09:52Z",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-terziario-confesercenti-2026-text"
+              "review_id": "2026-12-26-ai-terziario-confesercenti-production"
             }
           },
           "includes_patron_saint": true
@@ -9318,6 +9385,7 @@
       "OV2": {
         "holiday": {
           "rate": "1",
+          "gross_basis": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -9337,11 +9405,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T11:55:00Z",
+              "extraction_timestamp": "2026-12-26T00:09:52Z",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T11:55:00Z",
+              "verified_at": "2026-12-26T00:09:52Z",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-terziario-confesercenti-2026-text"
+              "review_id": "2026-12-26-ai-terziario-confesercenti-production"
             }
           },
           "includes_patron_saint": true
@@ -10969,8 +11037,10 @@
   },
   "verification": {
     "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "production",
     "generated_cases": 1,
+    "owner": "maintainer",
+    "review_due": "2027-03-31",
     "reviews": [
       {
         "id": "2026-10-13-ai-production",
@@ -12540,10 +12610,75 @@
           "OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay.",
           "OPEN: the reader sees a second measure for the 13th and the 14th, less supported where a rule on the month is written: a share of the days, 1,150 of 1,200 for a leave from the 1st to the 15th of April and 1,196.67 for a day. The file counts by month, as the clauses of these texts on the fractions of the month say."
         ]
+      },
+      {
+        "id": "2026-12-26-ai-terziario-confesercenti-production",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clauses where the agreement differs from Commercio Confcommercio with no difference in the text, read on the page images before the agreement goes to production.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.renewals",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.sickness_rules",
+          "work_rules.insured_absence.injury",
+          "work_rules.injury_rules_by_level"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163",
+            "sha256": "e5d819cc8a79fdc74aa284891b9305be0a5572837777f7d156a80aa61f79015c"
+          }
+        ],
+        "findings": [
+          "The cash allowance is 5% of the paga base (art. 222, p. 152), so the renewal raises it with the minimo: its share joins the increment taxed at 5% (Agenzia delle Entrate circ. 2/E of 24 February 2026, p. 5). Level IV, cashier, prior-year income of 25,000 EUR: net of January 2026 from 1,604.35 to 1,606.29, of November from 1,726.36 to 1,728.77, of the thirteenth from 1,337.89 to 1,339.42.",
+          "Declared, with no change of the pay: in a vertical part time by the week a waiting day of sickness or injury without work due is neither taken off nor paid.",
+          "Overtime at night on a holiday was refused. Art. 152 (p. 117): the 30% and the 50% 'non sono cumulabili tra loro'; the higher is taken, 16.28 an hour at level IV with two increments, a declared reading. At night on a Sunday the file already paid the 50%: the amount is the same, and now has the band it cites.",
+          "The holiday in an injury is on the gross pay as in a sickness (art. 195, p. 139): the file now says it, the amounts were already so."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-terziario-confesercenti-production-recheck",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading by a separate model of the clauses changed since the last recheck (cash allowance and increases, hours and days of absence, holidays in a sickness or an injury, sickness, injury, TFR base), on the page images alone, initials cut away. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "rechecks": [
+          "2026-12-23-ai-terziario-confesercenti-cash-role",
+          "2026-12-24-ai-terziario-confesercenti-absence-hour",
+          "2026-12-26-ai-terziario-confesercenti-production"
+        ],
+        "checked": [
+          "parameters.renewals",
+          "levels[*].fixed_allowances[IND_CASSA]",
+          "work_rules.absence_rules.hours",
+          "work_rules.sickness_rules",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.insured_absence.injury",
+          "work_rules.injury_rules_by_level"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163",
+            "sha256": "e5d819cc8a79fdc74aa284891b9305be0a5572837777f7d156a80aa61f79015c"
+          }
+        ],
+        "findings": [
+          "MATCH: the cash allowance, 5% of the paga base alone, without contingenza, third element and increments; 1.75 more at level IV with each increase of 35.00, 8.50 from before 1 April 2024 to 1 November 2026; no exclusion from the thirteenth and the fourteenth is printed. High confidence.",
+          "MATCH: an hour late is 1/168 of the month, a day of absence 1/26: 10.24 and 66.15 on 1,720.00. That three or eight hours of absence follow the hour is our reading (medium), and that they stop at the price of the day too: no clause caps them, eight hours are 81.90 or 66.15. Both are declared in the file.",
+          "MATCH: a holiday in a sickness or in an injury reaches 100% of the retribuzione di fatto, the same words for the two causes and no 'netta', which the integration of the injury has instead. High confidence.",
+          "MATCH: sickness at 100%, 66% and 50% by the event for the first three days, 75% to the 20th, 100% from the 21st, of the net daily pay, the apprentices left out. High confidence. NOT STATED for the reader: the waiting days with no work due of a vertical part-timer. It leaves open 66% of a day for each, which it calls the reading for the worker; nothing for a day with no work due; a share by the schedule. The file keeps the monthly pay whole and pays nothing more: at the 66% on top a third illness of a level V, Thursday to Sunday, would have three days more.",
+          "MATCH: injury at 60%, 90% from the 5th to the 20th day, 100% from the 21st, 80% and 90% for the apprentices, nothing matured after the 180th. OPEN for the reader: the 60% of the apprentices in the first three days, which the file pays (art. 73 D.P.R. 1124/1965 owes it to every worker), and which of the three days count for who works some days of the week, declared in the file.",
+          "MATCH: the sums out of the TFR base, and the pay of the normal work in place of the indemnities of INPS and INAIL. OPEN for the reader (medium): that the commissions of the days away are in it; the file takes them in, the reading for the worker, since they are part of the pay the worker 'avrebbe avuto diritto' to.",
+          "OPEN for the reader (moderate): which premium is due at night on a holiday, the two not being cumulable; 13.15 or 15.18 an hour on 1,700.00. The file takes the 50%, the reading for the worker. It was asked about a holiday that is not a Sunday; the clause names the two together ('nei giorni festivi o la domenica').",
+          "The payslip of March 2026 at level VI was computed by another payroll program on its Commercio Confcommercio table, equal to this agreement at that level and date: base salary, gross and TFR are the same to the cent, the other differences are in the validation packet."
+        ]
       }
-    ],
-    "owner": "maintainer",
-    "review_due": "2027-03-31"
+    ]
   },
   "dual_apprenticeship": [
     {

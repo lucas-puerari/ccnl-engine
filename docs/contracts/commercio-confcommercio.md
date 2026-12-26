@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 105 verified / 12 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 105 verified / 13 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🏁 Production | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -50,7 +50,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-03-22 |
-| **Last review** | 2026-12-24 |
+| **Last review** | 2026-12-26 |
 | **Latest salary tranche** | 2027-02-01 |
 
 ## Review history
@@ -178,6 +178,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-24 | gpt-6-sol (ai) | Blind reading of the clause by a separate model on the text layer of p. 201 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading. | confirmed | MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.<br>MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.<br>A second reading it gives: 'suddetta data' may be the 30 June of the pay instead of the 1 July of the payment, and the twelve months are July to June on both.<br>Difference on the count, outside the months checked: from this page alone ('mesi interi di servizio prestato') it leaves March out and gives 3/12 to the worker hired on 17 March 2026; the file counts March, 4/12, on the rule of the fractions of 15 days (p. 192), which it was not shown. |
 | 2026-12-24 | claude-opus-5-6 (ai) | What an unpaid absence of some hours deducts, read on the page of the signed text: the price of the hour, and whether a clause stops the hours of a date at the day. | corrected | An absence of eight hours of one date without AbsenceEvent.working_days stops at the 1/26: 70.12 at level 4 in April 2026, not 86.81.<br>Declared as our reading: no clause stops the hours of a date at the day; the other reading and its amount are in the note of the rule. |
 | 2026-12-24 | gpt-6-sol (ai) | Blind reading of the price of an hour and of a day of unpaid absence by a separate model, on the page images alone, with open questions. It saw neither our data nor our reading. | confirmed | MATCH: the hour is the monthly pay over 168 for the 40-hour week (art. 215, p. 227): on 1,720.00 it finds 10.24 for one hour, 30.71 for three and 81.90 for eight at the hourly quota.<br>MATCH: art. 240 deducts 'spettanze corrispondenti al ritardo' and does not print the quota: that it is the hour of art. 215 is our reading, declared. A whole day is the 1/26 of arts. 214 and 239, 66.15.<br>MATCH: no clause it read prices an unpaid absence of some hours, and none stops the hours of a date at the day or says which of the two amounts applies: both are declared in the file as our reading. |
+| 2026-12-26 | claude-opus-5-6 (ai) | Overtime at night on a holiday, art. 152 of the text of 2026 (PDF pp. 181-182), read on the page images. | corrected | Overtime at night on a holiday that is not a Sunday was refused. The 30% of the holiday and the 50% of the night 'non sono cumulabili tra loro'; the higher is taken, a declared reading: 15.91 an hour at level 4 without increments, 13.79 at the 30%.<br>At night on a Sunday the 50% was already paid: the amount is the same, and now has the band it cites. |
+| 2026-12-26 | gpt-6-sol (ai) | Blind reading of art. 152 by a separate model on the images of the two pages alone: the premium of an hour of overtime at night on a holiday and on a Sunday. It saw neither our data nor our reading. | confirmed | MATCH: 30% on a holiday or a Sunday, 50% at night, not cumulable, with no difference by level; 80% is not supported. High confidence.<br>OPEN for the reader (moderate): which of the two is due, 13.15 or 15.18 an hour on 1,700.00; it calls the 50% the reading for the worker, which the file takes. Art. 159, on the weekly rest, was not on its pages. |
 
 ## Salary table
 

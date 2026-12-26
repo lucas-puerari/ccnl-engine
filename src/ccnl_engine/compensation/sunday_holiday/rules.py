@@ -45,6 +45,7 @@ __all__ = [
     "FOURTH_NOVEMBER",
     "STATUTORY",
     "clause_of",
+    "day_divisor",
     "divisor",
     "employed",
     "hours_divisor",
@@ -219,6 +220,20 @@ def divisor(
     if absence is None:
         return _DIVISORS[DailyDivisorMethod.BY_26]
     return _DIVISORS.get(absence.daily_divisor_method)
+
+
+def day_divisor(ctx: RunContext, clause: SundayHolidayPay | None) -> Decimal | None:
+    """Return the divisor of the monthly pay of one holiday of the run.
+
+    Returns:
+        That of a worker paid by the hour whose holiday is a share of his week
+        (Portieri art. 79 c. 4: "1/26 della retribuzione mensile ovvero 1/6 di
+        quella settimanale"); else :func:`divisor`.
+    """
+    hourly = ctx.proration.hourly
+    if hourly is not None and hourly.day_divisor is not None:
+        return hourly.day_divisor
+    return divisor(ctx.contract.ccnl.work_rules, clause)
 
 
 def monthly_pay(chain: MonthlyPayChain, excluded: frozenset[str]) -> Decimal:

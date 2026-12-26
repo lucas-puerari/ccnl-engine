@@ -40,6 +40,7 @@ __all__ = [
     "hourly_month",
     "in_tfr",
     "indemnity_allowances",
+    "lodging_in_kind",
     "outside_tfr",
 ]
 
@@ -60,6 +61,20 @@ def _read(allowance: Allowance) -> bool:
     return allowance.indemnity_relevant and (
         not allowance.in_kind or allowance.in_global_pay
     )
+
+
+def lodging_in_kind(chain: MonthlyPayChain) -> Decimal:
+    """Return the monthly value of the service lodging ``chain`` gives in kind.
+
+    The notice of the porters is "calcolata secondo il disposto dell'art. 2121
+    cod. civ." (Portieri art. 132 c. 3), whose c. 3 counts the lodging.
+    READING: at the values the CCNL prints for the TFR, the only ones it has.
+
+    Returns:
+        The lodging, its energy and its heating; zero without a lodging.
+    """
+    kept = (v for a, v in chain.allowances if a.in_kind and a.lodging is not None)
+    return sum(kept, Decimal(0))
 
 
 def hourly_month(chain: MonthlyPayChain, day: date, hours: Decimal) -> Decimal:

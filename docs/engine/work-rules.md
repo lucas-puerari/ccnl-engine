@@ -499,7 +499,9 @@ never payable.
 
 A CCNL whose leave clauses were read states, in `work_rules.leave_rules`,
 each bucket with its provenance: `ferie_accrual` (the twelfths of the
-yearly days of `entitlement_tiers` and how a month fraction counts),
+yearly days of `entitlement_tiers`, how a month fraction counts and, with
+`first_month`, a leave year of its own: from September in FISM, its balances
+named by the year it ends in),
 `permits` (the yearly hours of `rol` and `ex_festivita` by employer size,
 a single `rol` pool with `includes_ex_festivita` when the CCNL pools them,
 a new-hire `ramp`, limited to the hires up to `hired_until` or to the

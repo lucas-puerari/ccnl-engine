@@ -221,7 +221,9 @@ def amounts_input(
         substitute_pay=totals.renewal_taxed + totals.work_time_cap_used,
         monthly_gross=ctx.monthly_gross,
         in_kind=ctx.chain.in_kind_total,
-        tfr_excluded=inclusive_tfr_excluded(ctx.chain, ctx.proration),
+        tfr_excluded=inclusive_tfr_excluded(
+            ctx.chain, ctx.proration, ctx.regular_chain
+        ),
         event_inps_base=totals.inps_base - exempt,
         event_tfr_base=totals.tfr_base,
         event_irpef_base=totals.irpef_base - exempt,

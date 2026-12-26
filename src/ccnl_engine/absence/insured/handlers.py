@@ -243,7 +243,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     )
     pay = injury_month(event, span, terms, terms.pay, rules, holidays)
     pay, rules = with_hourly_injury(pay, rules, terms, event, span)
-    advanced = employer_advances(rules, terms)
+    advanced = employer_advances(rules, terms, event.injury_on)
     effect = post_lines(
         (
             ("abs", -pay.deduction, _INTEGRATION, pay.units),

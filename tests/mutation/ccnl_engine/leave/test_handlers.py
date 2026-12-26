@@ -9,9 +9,10 @@ from typing import TYPE_CHECKING, cast
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.decision.models import CalculationStatus
+from ccnl_engine.leave.accrual.ferie.models import FerieAccrual
 from ccnl_engine.leave.handlers import LeaveTerms, _handle_leave_taken
 from ccnl_engine.leave.inputs import LeaveTakenEvent
-from ccnl_engine.leave.models import FerieAccrual, LeaveRules
+from ccnl_engine.leave.models import LeaveRules
 from ccnl_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:

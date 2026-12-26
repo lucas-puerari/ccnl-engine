@@ -25,6 +25,7 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
 )
 from ccnl_engine.employment.full_time.rules import part_time_ratio
+from ccnl_engine.leave.accrual.ferie.rules import leave_year
 from ccnl_engine.leave.accrual.rules import accrue_month
 from ccnl_engine.leave.accrual.services import accrual_facts
 from ccnl_engine.leave.balance.models import LeaveAccount
@@ -155,13 +156,13 @@ def _taken(
     """Take the leave of the run from the account.
 
     Returns:
-        The account after it, and the difference of the days that matured at
-        other hours under a CCNL that pays it.
+        The account after it, and the difference of days matured at other hours.
     """
     after = [(account, Decimal(1))]
     for event in ctx.request.events:
         if isinstance(event, LeaveTakenEvent) and terms.counts(event.bucket):
-            account = account.taken(event.bucket, event.event_date.year, event.quantity)
+            year = leave_year(terms.rules, event.event_date)
+            account = account.taken(event.bucket, year, event.quantity)
             after.append((account, day_ratio(ctx.request, event.event_date)))
     clause = terms.period_hours
     if clause is None:

@@ -29,14 +29,18 @@ _ZERO = Decimal(0)
 _ONE = Decimal(1)
 
 
-def employer_advances(rules: InjuryRules | None, terms: InsuredTerms) -> bool:
+def employer_advances(
+    rules: InjuryRules | None, terms: InsuredTerms, injury_on: date
+) -> bool:
     """Return whether the employer advances the INAIL indemnity, or part of it.
 
     Returns:
         What the CCNL says for the contract of the worker, ``False`` without
-        a clause.
+        a clause and for an injury before the clause.
     """
     if rules is None or not rules.advanced:
+        return False
+    if rules.advanced_from is not None and injury_on < rules.advanced_from:
         return False
     return terms.permanent or not rules.advanced_permanent_only
 

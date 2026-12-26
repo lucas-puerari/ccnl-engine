@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.policies import RULE_PATH, stated_rules
@@ -9,16 +10,22 @@ from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.working_time.hourly.policies import BASE_PATH
 
 if TYPE_CHECKING:
-    from decimal import Decimal
-
+    from ccnl_engine.absence.inputs import AbsenceEvent
     from ccnl_engine.absence.policies import AbsenceQuota
     from ccnl_engine.provenance.source.models import SourceLocation
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
-__all__ = ["ABSENCE_QUOTA_APPLIED", "absence_decision"]
+__all__ = [
+    "ABSENCE_QUOTA_APPLIED",
+    "HOURS_LEFT_OUT",
+    "absence_decision",
+    "left_out_decision",
+]
 
 #: Reason of the decision of an absence deducted at the CCNL quota.
 ABSENCE_QUOTA_APPLIED = "ccnl_absence_quota_applied"
+#: Reason of the decision of an absence whose hours a pay by the hour leaves out.
+HOURS_LEFT_OUT = "absent_hours_left_out_of_the_hours_paid"
 #: Path of the pay an absence divides, when its clause names it.
 _OWN_BASE = f"{RULE_PATH}.base_excluded"
 _FEATURE = "absence"
@@ -78,4 +85,22 @@ def absence_decision(
         },
         source=source,
         amount=gross,
+    )
+
+
+def left_out_decision(event: AbsenceEvent, terms: HourlyTerms) -> CalculationDecision:
+    """Return the decision of an absence of a worker paid the hours of the month.
+
+    Returns:
+        An ``absence`` decision at zero: the hours of the absence are not among
+        those the run pays.
+    """
+    return CalculationDecision(
+        capability=_FEATURE,
+        status=CalculationStatus.FINAL,
+        reason_code=HOURS_LEFT_OUT,
+        rule=terms.rule_of("parameters.hourly_pay"),
+        rule_version=terms.version,
+        inputs={"hours": event.hours},
+        amount=Decimal(0),
     )

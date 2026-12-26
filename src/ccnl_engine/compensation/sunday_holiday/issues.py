@@ -28,6 +28,7 @@ from ccnl_engine.compensation.sunday_holiday.coincidence import (
     patron_day,
     unworked_weekdays,
 )
+from ccnl_engine.compensation.sunday_holiday.further.rules import former_day_issue
 from ccnl_engine.compensation.sunday_holiday.models import STATUTORY
 from ccnl_engine.compensation.sunday_holiday.rules import (
     clause_of,
@@ -270,15 +271,15 @@ def sunday_holiday_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...
 
     Returns:
         The patron option and day, the section, the weekdays worked, the
-        shifts, the reason of an absence, each ``None`` where absent.
+        shifts, the reason of an absence, the former festivities, each
+        ``None`` where absent.
     """
-    suspension = (
-        None
-        if no_quota(ctx)
-        else suspension_issue(
-            clause_of(ctx), sundays(ctx), ctx.request.events, CAPABILITY
-        )
-    )
+    suspension = former = None
+    if not no_quota(ctx):
+        clause = clause_of(ctx)
+        events = ctx.request.events
+        suspension = suspension_issue(clause, sundays(ctx), events, CAPABILITY)
+        former = former_day_issue(ctx, clause, CAPABILITY)
     return (
         patron_option_issue(ctx),
         _patron_day_issue(ctx),
@@ -286,4 +287,5 @@ def sunday_holiday_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...
         _weekdays_issue(ctx),
         _shift_issue(ctx),
         suspension,
+        former,
     )

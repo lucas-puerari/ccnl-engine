@@ -24,6 +24,7 @@ from ccnl_engine.variable_pay.reflection.services import suspension_share
 from ccnl_engine.variable_pay.tfr.rules import piecework_in_tfr
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
     from datetime import date
 
     from ccnl_engine.absence.insured.models import (
@@ -81,6 +82,8 @@ class InsuredTerms:
         hourly_clause: The CCNL rule on the parental leave by the hour,
             ``None`` when the bundle does not record one.
         part_time: Part-time ratio of the worker, ``None`` full time.
+        week: Hours by weekday of a worker paid the hours of the calendar, which
+            leave out every absence: none deducts anything; else ``None``.
         paid_by_the_hour: Whether the run pays the worker by the hour
             worked: the absent hours are not among them, so the days
             deduct nothing from the pay.
@@ -122,6 +125,7 @@ class InsuredTerms:
     hourly_clause: ParentalHourlyClause | None = None
     part_time: Decimal | None = None
     paid_by_the_hour: bool = False
+    week: Mapping[int, Decimal] | None = None
     absence: AbsenceTerms | None = None
     seniority: SeniorityFact | None = None
     hourly_chain: MonthlyPayChain | None = None
@@ -258,6 +262,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         vertical=is_vertical(ctx.request.work_pattern, ctx.request.full_time_week_days),
         employer=ctx.request.employer,
         paid_by_the_hour=sick.paid_by_the_hour,
+        week=None if ctx.proration.hourly is None else ctx.proration.hourly.of_week,
         absence=absence_terms(ctx),
         seniority=ctx.request.seniority,
         hourly_chain=ctx.full_time_chain,

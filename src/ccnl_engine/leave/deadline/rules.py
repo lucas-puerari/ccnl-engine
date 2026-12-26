@@ -51,9 +51,13 @@ def carries_permits(deadline: PermitDeadline, employer: EmployerProfile) -> bool
 
     Returns:
         ``True`` when the CCNL itself carries them, else the choice of the
-        employer, ``None`` when not stated.
+        employer; not stated, ``False`` where the parties must agree on the
+        carry and ``None`` elsewhere.
     """
-    return True if deadline.carry_fixed else employer.permit_carryover
+    if deadline.carry_fixed:
+        return True
+    stated = employer.permit_carryover
+    return False if stated is None and deadline.carry_by_agreement else stated
 
 
 def lapsing_year(

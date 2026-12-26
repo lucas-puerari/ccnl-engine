@@ -29,15 +29,15 @@ def frozen_unstated(
     Returns:
         ``True`` for a worker in service on the day of the frozen cohort, of
         one of its categories or of an unknown one, whose
-        ``SeniorityFact.earned`` is not stated.
+        ``SeniorityFact.earned`` is not stated.  Without a seniority the issue
+        is that of the increments to count, unless the CCNL has none left.
     """
-    cohort = increments.frozen_cohort
+    cohort, fact = increments.frozen_cohort, request.seniority
     return (
         cohort is not None
         and (category is None or category in cohort.categories)
         and in_service_on(request.employment_period, cohort.in_service_on)
-        and request.seniority is not None
-        and request.seniority.earned is None
+        and (not increments.maximum_count if fact is None else fact.earned is None)
     )
 
 
@@ -55,8 +55,8 @@ def frozen_increments_issue(
         capability=capability,
         message=(
             "the worker was in service when the CCNL froze the increments "
-            "already matured and gave that staff a maximum of its own, by "
-            "category: the amount shown is the one of the later staff; state the "
+            "already matured, which that staff keeps apart from what the later "
+            "staff has: the amount shown is the one of the later staff; state the "
             "increments and their amount as the payslip prints them "
             f"(SeniorityFact.earned){known}"
         ),

@@ -9,8 +9,9 @@ import pytest
 from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import SeniorityFact, SenioritySource
+from ccnl_engine.leave.accrual.ferie.models import FerieAccrual
 from ccnl_engine.leave.accrual.models import AccrualFacts, MonthService
-from ccnl_engine.leave.models import FerieAccrual, LeaveEntitlementTier, LeaveRules
+from ccnl_engine.leave.models import LeaveEntitlementTier, LeaveRules
 from ccnl_engine.leave.qualification.rules import (
     OPERAIO_SERVICE,
     ferie_months,

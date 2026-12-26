@@ -11,6 +11,7 @@ without work due has no pay to lose.
 - Terme art. 44 and Commercio art. 187: 66% in the third illness of the year;
   in Terme a contract of up to four months has nothing for the first two days and
   half for the third.  Commercio art. 54: 60% to the apprentice from the first.
+  Confesercenti art. 191 and DMO art. 170 say the same as Commercio.
 - Federmeccanica, Sez. Quarta Titolo VI art. 2: 66% in the fourth illness of up to
   five days of the year.  Logistica art. 63: 75% in the fourth illness.
 - Autoscuole art. 23 D: half pay after the months of whole pay.
@@ -157,6 +158,22 @@ _CASES = {
     ),
     "commercio-confcommercio-apprentice": (
         _Work("commercio-confcommercio", "5", contract=Apprentice(6)),
+        ("198.68 109.27", "99.34 59.60", "33.11 19.87", "0 0", "0 0"),
+    ),
+    "terziario-confesercenti": (
+        _Work("terziario-confesercenti", "V", _in_january(2)),
+        ("235.19 159.45", "117.59 77.61", "39.20 25.87", "0 0", "0 0"),
+    ),
+    "terziario-confesercenti-apprentice": (
+        _Work("terziario-confesercenti", "V", contract=Apprentice(6)),
+        ("198.68 109.27", "99.34 59.60", "33.11 19.87", "0 0", "0 0"),
+    ),
+    "dmo-federdistribuzione": (
+        _Work("dmo-federdistribuzione", "V", _in_january(2)),
+        ("235.19 159.45", "117.59 77.61", "39.20 25.87", "0 0", "0 0"),
+    ),
+    "dmo-federdistribuzione-apprentice": (
+        _Work("dmo-federdistribuzione", "V", contract=Apprentice(6)),
         ("198.68 109.27", "99.34 59.60", "33.11 19.87", "0 0", "0 0"),
     ),
     "metalmeccanico-federmeccanica": (

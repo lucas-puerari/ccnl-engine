@@ -258,6 +258,28 @@
       ]
     },
     {
+      "id": "disciplinary_deduction",
+      "variant": "fine_four_hours",
+      "clause": "Art. 144, comma 3",
+      "text": 0,
+      "page": 84,
+      "quote": "La multa non può eccedere l'ammontare di 4 ore di salario",
+      "requirement_ids": [
+        "disciplinary_deduction_fine_four_hours"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "suspension_five_days",
+      "clause": "Art. 144, comma 1 d)",
+      "text": 0,
+      "page": 84,
+      "quote": "sospensione dal servizio e dalla retribuzione fino a 5 giorni",
+      "requirement_ids": [
+        "disciplinary_deduction_suspension_five_days"
+      ]
+    },
+    {
       "id": "fixed_allowances",
       "variant": "a1_a2_a5_extra_stairs",
       "clause": "Tabella A-bis",
@@ -940,6 +962,17 @@
       ]
     },
     {
+      "id": "termination_notice",
+      "variant": "resignation_of_a_new_parent",
+      "clause": "Art. 99, comma 1",
+      "text": 0,
+      "page": 64,
+      "quote": "compete alla lavoratrice una indennità pari a quella spettante in caso di",
+      "requirement_ids": [
+        "termination_notice_resignation_of_a_new_parent"
+      ]
+    },
+    {
       "id": "termination_tfr",
       "variant": "advance_50pct",
       "clause": "Art. 134, comma 6",
@@ -1142,8 +1175,40 @@
       "page": 87,
       "quote": "Oggetto: ordine di servizio",
       "reason": "Order-of-service template, not additional pay beyond mail allowances."
+    },
+    {
+      "institute": "agency_work_outside_the_cases",
+      "clause": "Art. 40, comma 6",
+      "text": 0,
+      "page": 39,
+      "quote": "un incremento retributivo pari al 30% della",
+      "reason": "Owed to an agency worker supplied outside the cases of the agreement: a claim against an irregular contract, not the pay of an employee of the owner."
+    },
+    {
+      "institute": "other_activity_before_1974",
+      "clause": "Art. 26, comma 2",
+      "text": 0,
+      "page": 31,
+      "quote": "può essere ridotta fino alla misura del 20%",
+      "reason": "A reduction agreed one by one with who was already in service, with another activity, on 1 January 1974: no run applies it by itself."
+    },
+    {
+      "institute": "shared_job",
+      "clause": "Artt. 38–39",
+      "text": 0,
+      "page": 39,
+      "quote": "La retribuzione verrà corrisposta a ciascun lavoratore in proporzione",
+      "reason": "Each of the two is paid as a part time, for the hours worked: no amount of its own."
+    },
+    {
+      "institute": "union_dues",
+      "clause": "Art. 7",
+      "text": 0,
+      "page": 17,
+      "quote": "Trattenute sindacali",
+      "reason": "The amount is that of the authorisation the worker signs, which the caller states; the agreement prints none."
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "All 173 pages of the two signed 2025 copies read; earlier agreements that still govern clauses (26 July 1963, 30 June 1988, 12 May 1995, 15 March 1995, 17 April 1997) are not yet read."
+  "perimeter_verified": true,
+  "perimeter_reason": "All the 87 pages of the ipotesi of 30 October 2025 read again on 26 December 2026 for a pay clause with no row: its text by OCR, and the pages with a figure on their images, by claude-opus-5-6 and, without our values, by gpt-6-sol. That reading added the fine and the suspension of art. 144, the indemnity of art. 99 and four exclusions (arts. 7, 26, 38-39 and 40). The CNEL copy of the same agreement (deposit 238224, 86 pages) was read at the first survey. The agreement of 30 June 1988 (CNEL archive, id 6387) was read for the clause on the four former festivities; the agreements of 26 July 1963, 15 March and 12 May 1995 and 17 April 1997 are not in the CNEL archive: the text of 2025 restates what it takes from them (arts. 23 c. 3, 125 and 129) and no value of the file rests on them alone. The table of 2022 (CNEL, deposit 147902) and the correction of 31 March 2022 (deposit 150812) are read too."
 }

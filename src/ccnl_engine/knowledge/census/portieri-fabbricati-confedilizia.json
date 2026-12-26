@@ -11,11 +11,14 @@
         "section": "Art. 81, comma 2"
       },
       "discriminant": "b_intermittent_30_calendar",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.leave_rules_by_level",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 30 calendar days for B employees not working every weekday."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_the_ferie_of_a_shorter_week[B1-2.5000]",
+        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_what_is_left_at_the_end[b-five-days]"
+      ],
+      "remediation": "Recheck art. 81 c. 2 (PDF p. 57) when the text changes. The caller states a week of five days or fewer (Employment.full_time_week_days)."
     },
     {
       "id": "annual_leave_standard_26_days",
@@ -28,9 +31,14 @@
       "discriminant": "standard_26_days",
       "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.leave_rules",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an annual leave scenario applying 26 workdays."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[A3-5.0000]",
+        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[B1-1.6667]",
+        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[C4-2.3333]",
+        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[D1-2.3333]"
+      ],
+      "remediation": "Recheck art. 81 c. 1 (PDF p. 57) when the text changes."
     },
     {
       "id": "annual_leave_termination_unused",
@@ -41,11 +49,15 @@
         "section": "Art. 81, comma 6"
       },
       "discriminant": "termination_unused",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.leave_rules.termination",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement unused leave payment on termination."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_what_is_left_at_the_end[half-april]",
+        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_what_is_left_at_the_end[divisor-208]",
+        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_what_is_left_at_the_end[b-six-days]"
+      ],
+      "remediation": "Recheck art. 81 c. 6 and art. 117 c. 4 (PDF pp. 57 and 72) when the text changes."
     },
     {
       "id": "base_salary_a1_a2_a5",
@@ -126,9 +138,21 @@
       "discriminant": "apprentice_80_85_90",
       "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#apprenticeship",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect exact staged apprentice payroll tests for seven eligible profiles."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B1-0-1273.69]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B1-12-1353.29]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B1-24-1432.90]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[C3-0-1436.75]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B2-8-1286.56]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[B4-0-1125.54]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[C4-0-1210.09]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[C4-8-1285.72]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[C4-16-1361.35]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[D1-7-1151.92]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_thirds_of_the_apprenticeship[D3-16-1294.72]"
+      ],
+      "remediation": "Recheck art. 36 c. 6 (PDF p. 36) when the text changes."
     },
     {
       "id": "base_salary_b1_b5",
@@ -141,9 +165,22 @@
       "discriminant": "b1_b5",
       "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect specific B-profile salary scenarios for 2026 and 2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B1]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B2]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B3]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B4]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[B5]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B1-1592.11-36.27]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B2-1513.77-32.64]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B3-1511.05-32.64]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B4-1406.97-29.01]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B5-1325.37-21.76]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_month_follows_its_days[february]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_month_follows_its_days[march]"
+      ],
+      "remediation": "Recheck Table B and its hourly values (PDF p. 10) and art. 122 (p. 74) when the text changes."
     },
     {
       "id": "base_salary_b5_under_eight_hours",
@@ -190,9 +227,13 @@
       "discriminant": "c3_c4",
       "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect specific C3/C4 salary scenarios."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_tables_of_2026[C3-1795.94-33.34]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_tables_of_2026[C4-1512.61-26.66]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_first_job_of_an_office_clerk"
+      ],
+      "remediation": "Recheck Table C (PDF p. 11) when the text changes."
     },
     {
       "id": "base_salary_c4_first_employment",
@@ -222,9 +263,15 @@
       "discriminant": "d1_d4",
       "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect D1–D4 monthly and hourly tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_printed_hours_are_cut_to_the_third_decimal[D2]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[D2-1507.79-20.96]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[D4-1507.79-20.96]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_tables_of_2026[D1-1439.90-20.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_tables_of_2026[D3-1438.58-20.00]"
+      ],
+      "remediation": "Recheck Table D and its hourly values (PDF p. 12) and art. 124 (p. 75) when the text changes. D1 and D3 are paid by the month."
     },
     {
       "id": "base_salary_hourly_divisors_by_profile",
@@ -256,9 +303,11 @@
       "discriminant": "third_element_legacy",
       "rule": "ccnl/portieri-fabbricati-confedilizia:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement surviving individual third element less €5.16."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_third_element_of_the_old_agreements"
+      ],
+      "remediation": "Recheck art. 116 (PDF p. 72) when the text changes. The amount is of the worker: Employment.individual_elements, already less EUR 5.16."
     },
     {
       "id": "board_lodging_autonomous_heat_reimbursement",
@@ -271,9 +320,12 @@
       "discriminant": "autonomous_heat_reimbursement",
       "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#coverage.notes; #work_rules.time_supplements.hourly_base_excluded",
       "calculation": "board_lodging",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Engine employment/lodging/chain.py pays the input autonomous_heating_refund; the existing test pays €40 but does not check the documented expense, accommodation volume or local heating season. Add an exact CCNL scenario covering those conditions and source the rule as a structured bundle field."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_heating_of_the_lodging[refund-at-work]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_heating_of_the_lodging[refund-unpaid-month]"
+      ],
+      "remediation": "Recheck art. 119 c. 3 (PDF p. 74) when the text changes. The caller states the refund of the month, which the clause measures on the documented expense, the volume and the local heating season."
     },
     {
       "id": "board_lodging_free_housing_electricity",
@@ -284,11 +336,14 @@
         "section": "Art. 119"
       },
       "discriminant": "free_housing_electricity",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:board_lodging",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
       "calculation": "board_lodging",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model free lodging, 40 kWh monthly electricity, 120 cubic metres annual water and heating."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_a_lodging_with_central_heating",
+        "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_the_notice_in_lieu[lodging]"
+      ],
+      "remediation": "Recheck art. 119 c. 1 (PDF p. 73) when the text changes. What is given in kind pays no cash: its conventional values are in the TFR base and in the notice, its fringe in the tax and INPS base."
     },
     {
       "id": "board_lodging_heat_in_unpaid_leave",
@@ -301,9 +356,12 @@
       "discriminant": "heat_in_unpaid_leave",
       "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
       "calculation": "src/ccnl_engine: board_lodging",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Read the clause on the lodging during an unpaid leave. The heating substitute (33.96) and the refund of the autonomous heating stay in a month wholly without pay, on the reading that the porter still lives in the lodging; if the lodging is not kept, neither is owed."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_heating_of_the_lodging[substitute-unpaid-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_heating_of_the_lodging[refund-unpaid-month]"
+      ],
+      "remediation": "Table A (PDF p. 3) gives the substitutes \"in caso di mancato godimento\" of the heating and no clause stops them in an unpaid leave. DECLARED READING: they stay due, the porter living in the lodging still. Recheck when the text changes."
     },
     {
       "id": "board_lodging_substitute_housing_heat",
@@ -357,9 +415,44 @@
       "discriminant": "housing_release",
       "rule": "ccnl/portieri-fabbricati-confedilizia:death_benefit",
       "calculation": "death_benefit",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement €1,600 for cohabiting survivors releasing service housing within four months."
+      "remediation": "Art. 142 c. 3 (PDF p. 83): EUR 1,600 gross from the employer, in equal parts to who lived with the porter who died, when they leave the lodging within four months. The Cassa refunds it to an employer in order with its contributions (art. 106 c. 8). It is not pay of the worker and is due to them after his last run: the page of the agreement says it."
+    },
+    {
+      "id": "disciplinary_deduction_fine_four_hours",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_four_hours",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 144, comma 3"
+      },
+      "discriminant": "fine_four_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.fine_caps",
+      "calculation": "disciplinary_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_portieri_fine_text.py::test_the_fine_stops_at_four_hours_of_salary[above]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_portieri_fine_text.py::test_the_fine_stops_at_four_hours_of_salary[below]"
+      ],
+      "remediation": "Recheck art. 144 (PDF p. 84) at the next renewal."
+    },
+    {
+      "id": "disciplinary_deduction_suspension_five_days",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension_five_days",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 144, comma 1 d)"
+      },
+      "discriminant": "suspension_five_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.absence_rules",
+      "calculation": "disciplinary_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_portieri_fine_text.py::test_a_suspension_of_five_days"
+      ],
+      "remediation": "Recheck art. 144 (PDF p. 84) at the next renewal: five days at most, which binds the employer and is not checked."
     },
     {
       "id": "fixed_allowances_a1_a2_a5_extra_stairs",
@@ -806,11 +899,15 @@
         "section": "Art. 58, comma 5"
       },
       "discriminant": "part_time_five_percent",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:flexible_clause_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#levels[*].fixed_allowances",
       "calculation": "flexible_clause_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 5% monthly pay while elastic clause active."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_the_elastic_clause[A3-68.97]",
+        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_the_elastic_clause[C1-121.89]",
+        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_the_elastic_clause[B1-None]"
+      ],
+      "remediation": "Recheck arts. 58, 68 and 77 c. 5 (PDF pp. 47, 51 and 54) when the text changes. The caller states the clause as the role clausola_elastica."
     },
     {
       "id": "function_allowance_c1_quadri",
@@ -859,9 +956,9 @@
       "discriminant": "fifteen_days",
       "rule": "ccnl/portieri-fabbricati-confedilizia:marriage_leave",
       "calculation": "marriage_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement fifteen paid calendar days."
+      "remediation": "Art. 87: fifteen calendar days: a paid leave of a worker paid by the month: the pay runs on unchanged and no line is due. By the hour (B, D2, D4) its hours stay among those the engine counts from the calendar, and are in the hours the caller states, as the notice of the run says. The marriage allowance of INPS is of the operai of industry and craft alone."
     },
     {
       "id": "maternity_prenatal_visits",
@@ -874,9 +971,9 @@
       "discriminant": "prenatal_visits",
       "rule": "ccnl/portieri-fabbricati-confedilizia:maternity",
       "calculation": "maternity",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid prenatal appointments under Art. 92."
+      "remediation": "Art. 92: the hours of the prenatal visits: a paid leave of a worker paid by the month: the pay runs on unchanged and no line is due. By the hour (B, D2, D4) its hours stay among those the engine counts from the calendar, and are in the hours the caller states, as the notice of the run says."
     },
     {
       "id": "night_work_ordinary_22_06",
@@ -889,9 +986,12 @@
       "discriminant": "ordinary_22_06",
       "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements",
       "calculation": "src/ccnl_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect ordinary night work test showing 30%, distinct from overtime."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_the_ordinary_hours_with_a_premium[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_supplementary_hours[night]"
+      ],
+      "remediation": "Recheck art. 53 c. 4 (PDF p. 44) when the text changes."
     },
     {
       "id": "night_work_overtime_22_06",
@@ -976,9 +1076,11 @@
       "discriminant": "a_with_housing_daytime",
       "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 48 does not state a housed porter overtime rate; bundle borrows Art. 53 rate; verify interpretation by negotiated clarification."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_the_overtime_of_a_porter_with_lodging"
+      ],
+      "remediation": "Arts. 44 c. 4 and 57 c. 6 (PDF pp. 41 and 46) send the overtime of the porters with lodging to art. 53. Recheck when the text changes."
     },
     {
       "id": "overtime_a_without_housing_daytime",
@@ -1044,11 +1146,15 @@
         "section": "Art. 57, comma 5"
       },
       "discriminant": "part_time_supplementary",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement +27% supplementary hours and deferred-payment exclusions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_supplementary_hours[sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_supplementary_hours[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_a_cleaner_has_overtime_beyond_the_agreed_hours"
+      ],
+      "remediation": "Recheck arts. 57, 67 and 76 (PDF pp. 46, 50 and 54) when the text changes."
     },
     {
       "id": "paid_holidays_former_four_days",
@@ -1059,11 +1165,18 @@
         "section": "Art. 79, nota"
       },
       "discriminant": "former_four_days",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:paid_holidays",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sunday_holidays.former_days",
       "calculation": "paid_holidays",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement regular daily pay or compensatory rest for these former holidays, except Rome patron."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_the_former_festivities[san-giuseppe]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_the_former_festivities[san-giuseppe-c4]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_the_former_festivities[corpus-domini-and-peter]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_the_former_festivities[none]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_a_rest_day_in_place_of_the_pay",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_the_patron_saint_of_rome"
+      ],
+      "remediation": "Recheck the note of art. 79 (PDF p. 56) when the text changes."
     },
     {
       "id": "paid_leave_a_60_b_20_c_d_28_hours",
@@ -1074,11 +1187,21 @@
         "section": "Art. 84, comma 2"
       },
       "discriminant": "a_60_b_20_c_d_28_hours",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:paid_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement category-specific 60/20/28 annual paid leave hours, part-time prorating and unused-hour payout."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[A3-5.0000]",
+        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[B1-1.6667]",
+        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[C4-2.3333]",
+        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_a_month_of_ferie_and_permits[D1-2.3333]",
+        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_the_permits_of_a_half_time",
+        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_the_permits_left_in_december[unstated]",
+        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_the_permits_left_in_december[not-carried]",
+        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_the_permits_left_in_december[carried]",
+        "tests/knowledge/ccnl_engine/leave/test_portieri_leave_text.py::test_the_permits_left_in_december[carried-from-2025]"
+      ],
+      "remediation": "Recheck art. 84 cc. 2-6 (PDF p. 58) when the text changes."
     },
     {
       "id": "paid_leave_bereavement",
@@ -1091,9 +1214,9 @@
       "discriminant": "bereavement",
       "rule": "ccnl/portieri-fabbricati-confedilizia:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement three paid calendar days for qualifying family death."
+      "remediation": "Art. 85: three days: a paid leave of a worker paid by the month: the pay runs on unchanged and no line is due. By the hour (B, D2, D4) its hours stay among those the engine counts from the calendar, and are in the hours the caller states, as the notice of the run says."
     },
     {
       "id": "paid_leave_medical_prevention_2026",
@@ -1106,9 +1229,9 @@
       "discriminant": "medical_prevention_2026",
       "rule": "ccnl/portieri-fabbricati-confedilizia:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid medical prevention day per calendar year."
+      "remediation": "Art. 84 c. 8: one day a year for the medical prevention: a paid leave of a worker paid by the month: the pay runs on unchanged and no line is due. By the hour (B, D2, D4) its hours stay among those the engine counts from the calendar, and are in the hours the caller states, as the notice of the run says."
     },
     {
       "id": "parental_leave_hourly",
@@ -1121,9 +1244,11 @@
       "discriminant": "hourly",
       "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.parental_hourly",
       "calculation": "src/ccnl_engine: parental_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect paid parental hourly leave scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_portieri_insured_leaves_text.py::test_two_half_days_of_parental_leave"
+      ],
+      "remediation": "Recheck art. 100 (PDF pp. 64-65) when the text changes. It names no hours equal to a day, so a day of the leave by the hour is half the average day of the worker, as the law has it."
     },
     {
       "id": "seniority_a_post_2004",
@@ -1138,7 +1263,13 @@
       "calculation": "src/ccnl_engine: seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/test_portieri_a_profiles.py::test_a_profile_post_2004_seniority_increment[A1]"
+        "tests/mutation/ccnl_engine/compensation/test_portieri_a_profiles.py::test_a_profile_post_2004_seniority_increment[A1]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A3-hired5-77.75]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A6-hired10-70.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A3-hired6-104.25]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A3-hired7-102.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A4-hired8-102.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[A3-hired9-95.28]"
       ],
       "remediation": "Recheck the linked test against Art. 125 when the text changes"
     },
@@ -1153,9 +1284,19 @@
       "discriminant": "b_c_d_cohorts",
       "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.seniority_increments",
       "calculation": "src/ccnl_engine: seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare and test all B/C/D historical frozen steps, entry dates and exclusions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[C4-hired0-116.97]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[C3-hired1-159.18]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[B1-hired2-134.94]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[B2-hired3-166.08]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[B5-hired4-91.69]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D3-hired11-60.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D4-hired12-40.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D1-hired13-None]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_old_and_the_new_increments[D1-hired14-10.00]"
+      ],
+      "remediation": "Recheck arts. 126 to 129 (PDF pp. 76-78) when the text changes."
     },
     {
       "id": "seniority_c1_c2_post_2004",
@@ -1258,9 +1399,14 @@
       "discriminant": "holiday_on_rest_day",
       "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.sunday_holidays",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect payment 1/26 monthly or 1/6 weekly when holiday falls on weekly rest."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_a_holiday_on_the_weekly_rest",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_a_holiday_in_a_sickness[A3-106.10]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_a_holiday_in_a_sickness[C4-118.41]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_holidays_text.py::test_a_holiday_in_a_sickness[B1-119.75]"
+      ],
+      "remediation": "Recheck art. 79 c. 4 (PDF p. 56) when the text changes."
     },
     {
       "id": "sunday_holiday_hourly_paid_holiday",
@@ -1273,9 +1419,13 @@
       "discriminant": "hourly_paid_holiday",
       "rule": "ccnl/portieri-fabbricati-confedilizia:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 1/6 weekly holiday compensation for B, D2, D4 hourly workers."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_hours_of_april[B4-1406.97-29.01]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_the_holidays_on_a_sunday_and_in_a_sickness",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_hourly_text.py::test_a_week_of_six_days"
+      ],
+      "remediation": "Recheck art. 79 c. 3 b and c. 4 (PDF p. 56) when the text changes."
     },
     {
       "id": "sunday_holiday_worked_40pct",
@@ -1288,9 +1438,12 @@
       "discriminant": "worked_40pct",
       "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a specific holiday work payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_the_ordinary_hours_with_a_premium[sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_portieri_part_time_text.py::test_the_ordinary_hours_with_a_premium[holiday]"
+      ],
+      "remediation": "Recheck arts. 48 c. 1 and 53 c. 3 (PDF pp. 43 and 44) when the text changes."
     },
     {
       "id": "supplementary_pension_fonte_opt_in",
@@ -1301,11 +1454,14 @@
         "section": "Art. 111"
       },
       "discriminant": "fonte_opt_in",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:supplementary_pension",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement voluntary €15.50 registration, 0.55% employee and 2.05% employer, 50% or 100% TFR transfer."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_pension_fund[3-12.09-43.44]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_pension_fund[4-8.47-31.56]"
+      ],
+      "remediation": "Recheck art. 111 (PDF p. 70) when the text changes. The share of the TFR is the choice of the worker, in PensionFundEnrolment."
     },
     {
       "id": "termination_notice_b5",
@@ -1401,11 +1557,34 @@
         "section": "Art. 143"
       },
       "discriminant": "property_transfer_doubled",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice.ownership_doubling",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement doubled notice when terminated within one year of property transfer, preserving longer service-closure notice."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_the_notice_in_lieu[lodging-new-owner]",
+        "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_the_notice_in_lieu[porterage-eliminated]",
+        "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_the_notice_in_lieu[no-lodging-new-owner]",
+        "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_the_notice_in_lieu[owner-of-over-a-year]",
+        "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_a_porter_who_leaves_owes_the_plain_notice"
+      ],
+      "remediation": "Recheck art. 143 c. 4 (PDF p. 83) when the text changes. The caller states the day of the change (NoticeIndemnityEvent.ownership_changed_on)."
+    },
+    {
+      "id": "termination_notice_resignation_of_a_new_parent",
+      "institute": "termination_notice",
+      "variant": "resignation_of_a_new_parent",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 99, comma 1"
+      },
+      "discriminant": "resignation_of_a_new_parent",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_a_new_parent_who_resigns_has_the_indemnity"
+      ],
+      "remediation": "Recheck art. 99 (PDF p. 64) at the next renewal."
     },
     {
       "id": "termination_notice_service_abolished",
@@ -1435,9 +1614,12 @@
       "discriminant": "advance_50pct",
       "rule": "ccnl/portieri-fabbricati-confedilizia:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement once-yearly 50% advance of post-2013 TFR net of pension transfers."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_the_advance_comes_off_the_tfr[half]",
+        "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_the_advance_comes_off_the_tfr[none]"
+      ],
+      "remediation": "Recheck art. 134 c. 6 (PDF p. 80) when the text changes. The advance is paid out of the run and stated in TfrFundBalance; the end of the employment takes it off and settles its tax."
     },
     {
       "id": "termination_tfr_porter_in_kind",
@@ -1466,11 +1648,15 @@
         "section": "Art. 130"
       },
       "discriminant": "pro_rata_december",
-      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.additional_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#parameters.thirteenth_payment_day",
       "calculation": "src/ccnl_engine: thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test December 23 deadline and partial-year accrual including >=15 day rounding."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_christmas_bonus[hired0-1379.32]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_christmas_bonus[hired1-1132.77]",
+        "tests/knowledge/ccnl_engine/compensation/test_portieri_pay_text.py::test_the_christmas_bonus[hired2-1019.49]"
+      ],
+      "remediation": "Recheck art. 130 (PDF p. 78) when the text changes."
     },
     {
       "id": "violence_leave_inps_advance",
@@ -1481,11 +1667,14 @@
         "section": "Art. 91, comma 5"
       },
       "discriminant": "inps_advance",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:violence_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.absence_rules.reasons",
       "calculation": "violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement employer advance of last fixed/continuous pay and INPS offset."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_portieri_insured_leaves_text.py::test_the_leave_of_the_victims_of_violence",
+        "tests/knowledge/ccnl_engine/absence/test_portieri_insured_leaves_text.py::test_the_three_further_months_mature_nothing"
+      ],
+      "remediation": "Recheck art. 91 (PDF pp. 61-62) when the text changes."
     },
     {
       "id": "waste_allowance_a_b_d3_four_services",
@@ -1516,11 +1705,14 @@
         "section": "Art. 112, comma 2"
       },
       "discriminant": "inail_advance_2026",
-      "rule": "ccnl/portieri-fabbricati-confedilizia:workplace_injury",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement employer advance of INAIL temporary-disability pay for accidents from 2026-01-01."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_portieri_insured_leaves_text.py::test_an_injury_of_2026",
+        "tests/knowledge/ccnl_engine/absence/test_portieri_insured_leaves_text.py::test_an_injury_of_2025"
+      ],
+      "remediation": "Recheck art. 112 (PDF p. 70) when the text changes."
     }
   ]
 }

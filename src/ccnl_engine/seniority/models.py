@@ -15,7 +15,11 @@ from ccnl_engine.seniority.age.models import SeniorityAge
 from ccnl_engine.seniority.cadence.models import CadenceChange
 from ccnl_engine.seniority.cohort.apprentice import ApprenticeCohort
 from ccnl_engine.seniority.cohort.models import FrozenCohort, InServiceCohort
-from ccnl_engine.seniority.definitions import PromotionRepricing, SeniorityTier
+from ccnl_engine.seniority.definitions import (
+    PromotionRepricing,
+    RaisedMaximum,
+    SeniorityTier,
+)
 from ccnl_engine.seniority.freeze.models import SeniorityFreeze
 from ccnl_engine.seniority.validators import (
     check_cadence_change,
@@ -64,6 +68,8 @@ class SeniorityIncrements(BaseModel):
     ``counted_from_age`` counts the service only after an age; ``freezes``
     leave periods out of it (Bancari ABI art. 103 c. 3); ``hired_until``
     keeps the increments to the staff in service on that day (CED art. 166).
+    ``counted_from_by_level`` counts no service before a day set by level
+    (Portieri art. 129), but what the caller states as already recognised.
     ``cadence_change`` keeps an older cadence for the increments matured
     before a date and the one in progress on its eve (Turismo
     Confesercenti from 1 January 2018), flat mode only.
@@ -96,6 +102,8 @@ class SeniorityIncrements(BaseModel):
     art. 22: "calcolata sulla retribuzione tabellare del livello di
     appartenenza in vigore al momento della maturazione dello scatto"); an
     increment matured before the series starts takes its first amount.
+    ``raised_maximum`` keeps the increments past an older maximum from starting,
+    and so from taking an amount, before the day it was raised.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -129,6 +137,7 @@ class SeniorityIncrements(BaseModel):
     on_promotion: PromotionRepricing | None = None
     counted_from_age: SeniorityAge | None = None
     freezes: tuple[SeniorityFreeze, ...] = ()
+    counted_from_by_level: Mapping[str, date] = Field(default_factory=dict)
     cadence_change: CadenceChange | None = None
     hired_until: date | None = None
     in_service_cohort: InServiceCohort | None = None
@@ -139,6 +148,7 @@ class SeniorityIncrements(BaseModel):
     counted_after: Mapping[str, int] = Field(default_factory=dict)
     mid_month_days: int | None = Field(default=None, ge=1, le=27)
     priced_at_maturation: bool = False
+    raised_maximum: RaisedMaximum | None = None
     provenance: RuleProvenance | None = None
 
     def requires_category(self, level_code: str) -> bool:

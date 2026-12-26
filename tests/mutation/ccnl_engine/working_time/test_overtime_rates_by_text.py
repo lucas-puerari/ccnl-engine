@@ -218,5 +218,5 @@ def test_portieri_night_overtime_at_forty(level: str) -> None:
 
 @pytest.mark.parametrize("level", ["C1", "C2"])
 def test_portieri_c1_c2_have_no_overtime_band(level: str) -> None:
-    """Art. 62 c. 2: no hours limit for the quadri and C2, no band."""
-    assert not _bands(_PORTIERI, level).bands
+    """Art. 62 c. 2: no hours limit, so the supplementary hours alone (art. 67)."""
+    assert [b.code for b in _bands(_PORTIERI, level).bands] == ["OT_SUPPLEMENTARE"]

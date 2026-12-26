@@ -230,7 +230,7 @@ def run_seniority(ctx: RunContext) -> RunSeniority:
         source=None if rules.provenance is None else rules.provenance.location,
         category_missing=ctx.regular_chain.seniority_by_category,
         category=ctx.worker_category,
-        frozen_missing=increments
+        frozen_missing=(increments or not rules.maximum_count)
         and frozen_unstated(rules, request, ctx.worker_category),
         apprenticeship_missing=(
             months is not None
