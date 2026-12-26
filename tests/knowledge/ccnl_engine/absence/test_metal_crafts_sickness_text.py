@@ -202,3 +202,11 @@ def test_an_illness_on_the_power_lines() -> None:
     paid = _paid(ill)
 
     assert (paid["abs"], paid["inps"]) == (Decimal("513.12"), Decimal("102.63"))
+
+
+@pytest.mark.parametrize("category", [WorkerCategory.OPERAIO, _IMPIEGATO])
+def test_the_thirteenth_goes_on_in_an_illness(category: WorkerCategory) -> None:
+    """Arts. 29 bis (p. 155) and 65 (p. 200): the third twelfth, all March ill."""
+    ill = _ill(date(2026, 3, 1), date(2026, 3, 31), month=3, category=category)
+
+    assert [m.months for m in ill.extra_months] == [Decimal(3)]

@@ -1749,14 +1749,14 @@
       ]
     },
     {
-      "id": "unpaid_absence",
+      "id": "paid_leave",
       "variant": "suspension_impiegati",
       "clause": "Art. 83",
       "text": 2,
       "page": 224,
       "quote": "lo stipendio mensile e l’indennità di contingenza non subiranno riduzioni",
       "requirement_ids": [
-        "unpaid_absence_suspension_impiegati"
+        "paid_leave_suspension_impiegati"
       ]
     },
     {
@@ -2066,6 +2066,193 @@
       "requirement_ids": [
         "workplace_injury_operai_comporto"
       ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "holiday_inside",
+      "clause": "Art. 18 ter",
+      "text": 2,
+      "page": 111,
+      "quote": "non sono computabili come ferie, per cui si farà luogo ad un corrispondente prolungamento feriale",
+      "requirement_ids": [
+        "annual_leave_holiday_inside"
+      ]
+    },
+    {
+      "id": "paid_training",
+      "variant": "apprentice_80h",
+      "clause": "Art. 27 point 11",
+      "text": 2,
+      "page": 143,
+      "quote": "non meno di 80 ore medie annue di formazione",
+      "requirement_ids": [
+        "paid_training_apprentice_80h"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "operai_patron_coincident",
+      "clause": "Art. 18 bis d)",
+      "text": 2,
+      "page": 109,
+      "quote": "le parti stabiliranno lo spostamento delle festività ad altra data od il pagamento della stessa",
+      "requirement_ids": [
+        "sunday_holiday_operai_patron_coincident"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "refunds_to_the_firm",
+      "clause": "Art. 11 point 12 and accord of 7 February 2018, point 1",
+      "text": 2,
+      "page": 40,
+      "quote": "l'importo relativo sarà riaccreditato all'azienda",
+      "requirement_ids": [
+        "bilateral_funds_refunds_to_the_firm"
+      ]
+    },
+    {
+      "id": "unpaid_absence",
+      "variant": "disciplinary_suspension_3d",
+      "clause": "Art. 34",
+      "text": 2,
+      "page": 169,
+      "quote": "con la sospensione fino ad un massimo di 3 giorni",
+      "requirement_ids": [
+        "unpaid_absence_disciplinary_suspension_3d"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "frozen_before_1981",
+      "clause": "Arts. 57, 70, 85 and 94",
+      "text": 2,
+      "page": 186,
+      "quote": "Gli aumenti periodici maturati fino al 31 dicembre 1980 saranno congelati in cifra e costituiranno apposito elemento retributivo non assorbibile",
+      "requirement_ids": [
+        "seniority_frozen_before_1981"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "early_end_by_the_receiver",
+      "clause": "Arts. 67, 80, 81 and 99",
+      "text": 2,
+      "page": 202,
+      "quote": "senza che da ciò derivi alcun obbligo di indennizzo per il periodo di preavviso non compiuto",
+      "requirement_ids": [
+        "termination_notice_early_end_by_the_receiver"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "counts_in_the_tfr_of_the_impiegati",
+      "clause": "Arts. 67, 80 and 99",
+      "text": 2,
+      "page": 202,
+      "quote": "è computato nell’anzianità agli effetti del trattamento di fine rapporto",
+      "requirement_ids": [
+        "termination_notice_counts_in_the_tfr_of_the_impiegati"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "after_the_comporto",
+      "clause": "Arts. 58, 65, 78 and 97",
+      "text": 2,
+      "page": 200,
+      "quote": "ivi compresa l’indennità sostitutiva del preavviso",
+      "requirement_ids": [
+        "termination_notice_after_the_comporto"
+      ]
+    },
+    {
+      "id": "worker_category",
+      "variant": "dental_clerk_certificate",
+      "clause": "Art. 17 quater, 5th category",
+      "text": 2,
+      "page": 95,
+      "quote": "passano automaticamente alla categoria superiore dopo 6 mesi",
+      "requirement_ids": [
+        "worker_category_dental_clerk_certificate"
+      ]
+    },
+    {
+      "id": "unpaid_absence",
+      "variant": "permit_in_trasferta",
+      "clause": "Art. 30 point VIII",
+      "text": 2,
+      "page": 159,
+      "quote": "dei permessi durante i quali cesserà ogni forma di retribuzione e di trattamento economico di trasferta",
+      "requirement_ids": [
+        "unpaid_absence_permit_in_trasferta"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "uneven_weeks",
+      "clause": "Art. 18",
+      "text": 2,
+      "page": 107,
+      "quote": "sarà considerato lavoro straordinario solamente il superamento dell’orario di lavoro ordinario pattuito tra le parti",
+      "requirement_ids": [
+        "overtime_uneven_weeks"
+      ]
+    },
+    {
+      "id": "travel_time",
+      "variant": "odontotecnica_85",
+      "clause": "Art. 30 bis point 3",
+      "text": 2,
+      "page": 165,
+      "quote": "corresponsione di un importo pari all’ 85% per le ore eccedenti il normale lavoro",
+      "requirement_ids": [
+        "travel_time_odontotecnica_85"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "linked_contribution",
+      "clause": "Accords of 10 December 2015, art. 6, and 7 February 2018, point 6",
+      "text": 2,
+      "page": 355,
+      "quote": "con la possibilità di rivalsa dello stesso datore sul Fondo",
+      "requirement_ids": [
+        "bilateral_funds_linked_contribution"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "additional_4_acigs",
+      "clause": "Annex 11, accord of 2 September 2022 point 3",
+      "text": 2,
+      "page": 366,
+      "quote": "A carico del datore di",
+      "requirement_ids": [
+        "bilateral_funds_additional_4_acigs"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "arrears_2019_2021",
+      "clause": "Annex 11, accord of 2 September 2022 point 5",
+      "text": 2,
+      "page": 366,
+      "quote": "una tantum per anno di euro 100,00",
+      "requirement_ids": [
+        "bilateral_funds_arrears_2019_2021"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "firms_outside_fsba",
+      "clause": "Art. 11 and accord of 7 February 2018, point 3",
+      "text": 2,
+      "page": 41,
+      "quote": "le imprese rientranti nel campo di applicazione del titolo I del D. lgs n. 148/2015",
+      "requirement_ids": [
+        "bilateral_funds_firms_outside_fsba"
+      ]
     }
   ],
   "exclusions": [
@@ -2083,7 +2270,7 @@
       "text": 1,
       "page": 21,
       "quote": "le aziende effettueranno una ritenuta di Euro 30.00 sulla retribuzione del mese di aprile 2025",
-      "reason": "Esaurita ad aprile 2025: non dovuta nel 2026–2027."
+      "reason": "Ritenuta una volta sola, sulla retribuzione di aprile 2025 di chi non è iscritto e non ha rifiutato (stampa EBNA 2026, p. 154): 30,00 euro, mese passato; nessuna trattenuta nel 2026–2027."
     },
     {
       "institute": "una_tantum",
@@ -2111,5 +2298,5 @@
     }
   ],
   "perimeter_verified": true,
-  "perimeter_reason": "All 385 PDF pages of the print of EBNA of 2026 gone through on 26 December 2026: the articles on pay, hours, absences and end of the employment (pp. 33-46, 107-257) read; the classification (pp. 47-104) and the training profiles (pp. 278-335) skimmed and searched for amounts, hours and allowances; the annexes that are images read by OCR (pp. 258-280, 337, 343-383) or searched by keyword on their OCR (pp. 281-297, the forms and profiles of the apprentices), the table of the FSBA of 2022 (p. 366) checked. The signed scan of 2024 was compared for the tables of the minimi and the points the print leaves in doubt. The first survey had read all the pages of the text of 2021. Regional agreements are outside this survey."
+  "perimeter_reason": "All 385 PDF pages of the print of EBNA of 2026 gone through on 26 December 2026: the articles on pay, hours, absences and end of the employment (pp. 33-46, 107-257) and the classification (pp. 47-104) read; the training profiles (pp. 278-335) skimmed and searched for amounts, hours and allowances; the annexes that are images read by OCR (pp. 258-280, 337, 343-383) or searched by keyword on their OCR (pp. 281-297, the forms and profiles of the apprentices), the table of the FSBA of 2022 (p. 366) checked. The signed scan of 2024 was compared for the tables of the minimi and the points the print leaves in doubt. The first survey had read all the pages of the text of 2021. Regional agreements are outside this survey."
 }

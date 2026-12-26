@@ -16,7 +16,7 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.events import TravelAllowanceEvent
+from ccnl_engine.events import AbsenceEvent, TravelAllowanceEvent
 from ccnl_engine.inputs import WorkerCategory
 from tests.knowledge.ccnl_engine.employment.metal_builders import crafts_run, posted
 
@@ -70,3 +70,23 @@ def test_the_third_of_the_days_in_hospital() -> None:
     third = _away(days=5, meals=1, overnight=False)
 
     assert posted(crafts_run(third))["evt0"] == Decimal("61.25")
+
+
+def test_an_unpaid_permit_in_a_trasferta() -> None:
+    """Point VIII (p. 159): no pay and no trasferta on the day of the permit.
+
+    Two days away of three, 73.50; the day at home, 8 x 9.954566, comes off.
+    """
+    permit = AbsenceEvent(
+        date(2026, 3, 13), Decimal(8), suspends_accrual=False, no_pay_due=True
+    )
+    found = posted(crafts_run(_away(days=2, meals=2), permit))
+
+    assert (found["evt0"], found["evt1"]) == (Decimal("73.50"), Decimal("79.64"))
+
+
+def test_the_hours_of_travel_of_a_dental_technician() -> None:
+    """Art. 30 bis point 3 (p. 165): 4 x 85% of 1,643.52 / 173, 32.30, and the day."""
+    found = posted(crafts_run(_away(travel_hours=Decimal(4)), sector="odontotecnica"))
+
+    assert found["evt0"] == Decimal("36.75") + Decimal("32.30")

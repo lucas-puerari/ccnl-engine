@@ -250,3 +250,39 @@ def test_an_absence_comes_off_by_its_hours(hours: int, deducted: str) -> None:
     )
 
     assert posted(crafts_run(absence))["evt0"] == Decimal(deducted)
+
+
+def test_a_disciplinary_suspension_takes_its_days_off() -> None:
+    """Art. 34 (p. 169), three days at most: 24 x 9.954566; the thirteenth goes on."""
+    suspension = AbsenceEvent(
+        date(2026, 3, 9),
+        Decimal(24),
+        end_date=date(2026, 3, 11),
+        working_days=3,
+        suspends_accrual=False,
+        no_pay_due=True,
+        reason="disciplinary_suspension",
+    )
+    result = crafts_run(suspension)
+
+    assert posted(result)["evt0"] == Decimal("238.91")
+    assert result.extra_months == crafts_run().extra_months
+
+
+@pytest.mark.parametrize(
+    ("sector", "month", "hour"),
+    [("orafi", "1727.57", "9.99"), ("restauro", "1888.71", "10.92")],
+)
+def test_a_suspension_the_firm_wants(sector: str, month: str, hour: str) -> None:
+    """Art. 83 (p. 224): the month of the impiegati "non subiranno riduzioni".
+
+    1,660.64 + 66.93 and 1,823.55 + 65.16, with no absence stated; an agreement that
+    reduces it is stated as one, an hour at a 173rd.
+    """
+    worker: dict[str, Any] = {"sector": sector, "category": _IMPIEGATO}
+    agreed = AbsenceEvent(
+        date(2026, 3, 9), Decimal(1), suspends_accrual=False, no_pay_due=True
+    )
+
+    assert crafts_run(**worker).period_gross == Decimal(month)
+    assert posted(crafts_run(agreed, **worker))["evt0"] == Decimal(hour)

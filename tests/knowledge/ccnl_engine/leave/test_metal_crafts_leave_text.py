@@ -29,7 +29,7 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.events import LeaveBucket
+from ccnl_engine.events import LeaveBucket, LeaveTakenEvent
 from ccnl_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
@@ -204,3 +204,27 @@ def test_the_leave_left_at_the_end(week_days: int, category: WorkerCategory) -> 
     assert [amounts(result, f"leave_{b}")[0] for b in ("ferie", _ROL, _EX)] == [
         Decimal(p) for p in ("132.73", "13.27", "26.55")
     ]
+
+
+@pytest.mark.parametrize("category", [WorkerCategory.OPERAIO, _IMPIEGATO])
+@pytest.mark.parametrize(
+    ("first", "month", "days"),
+    [(date(2026, 12, 7), 12, 4), (date(2026, 11, 9), 11, 5)],
+    ids=["with-the-immacolata", "no-holiday"],
+)
+def test_a_holiday_in_a_week_of_leave(
+    first: date, month: int, days: int, category: WorkerCategory
+) -> None:
+    """Pp. 110-111: the holidays in the leave "non sono computabili come ferie".
+
+    The caller states the days without it, four in the week of 8 December: the fifth
+    stays in the balance and the month does not move.
+    """
+    taken = LeaveTakenEvent(first, LeaveBucket.FERIE, Decimal(days))
+    result = crafts_run(taken, month=month, category=category)
+    (ferie,) = [b for b in result.leave_balances if b.bucket is LeaveBucket.FERIE]
+
+    assert ferie.taken_twelfths == 12 * days
+    assert (
+        result.period_gross == crafts_run(month=month, category=category).period_gross
+    )

@@ -20,6 +20,26 @@
       "remediation": "Recheck Art. 27 point 15 (EBNA 2026, p. 144) when the text changes."
     },
     {
+      "id": "annual_leave_holiday_inside",
+      "institute": "annual_leave",
+      "variant": "holiday_inside",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 ter (EBNA 2026, pp. 110-111)"
+      },
+      "discriminant": "holiday_inside",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_a_holiday_in_a_week_of_leave[no-holiday-impiegato]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_a_holiday_in_a_week_of_leave[no-holiday-operaio]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_a_holiday_in_a_week_of_leave[with-the-immacolata-impiegato]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_a_holiday_in_a_week_of_leave[with-the-immacolata-operaio]"
+      ],
+      "remediation": "Recheck Art. 18 ter (EBNA 2026, pp. 110-111) when the text changes. The caller states the days of leave without the holiday, so its day stays in the balance; the 'relativa indennità' in its place is the pay of a day left at the end or a day stated as not taken. A holiday on a Sunday is paid by its own clause."
+    },
+    {
       "id": "annual_leave_impiegati_payout",
       "institute": "annual_leave",
       "variant": "impiegati_payout",
@@ -344,6 +364,36 @@
       "remediation": "Recheck Art. 29, tables of the sector (EBNA 2026, p. 152) when the text changes."
     },
     {
+      "id": "bilateral_funds_additional_4_acigs",
+      "institute": "bilateral_funds",
+      "variant": "additional_4_acigs",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Annex 11, accord of 2 September 2022 point 3 (EBNA 2026, p. 366)"
+      },
+      "discriminant": "additional_4_acigs",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Annex 11, accord of 2 September 2022 point 3 (EBNA 2026, p. 366): 4% of the pay lost, of a firm above fifteen workers that asks for the ACIGS: a cost of the firm alone, 0.40 for an hour of level 4, on a suspension the run has no event for. Nothing in the payslip of the worker; the firm adds it."
+    },
+    {
+      "id": "bilateral_funds_arrears_2019_2021",
+      "institute": "bilateral_funds",
+      "variant": "arrears_2019_2021",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Annex 11, accord of 2 September 2022 point 5 (EBNA 2026, p. 366)"
+      },
+      "discriminant": "arrears_2019_2021",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Annex 11, accord of 2 September 2022 point 5 (EBNA 2026, p. 366): 100.00 a worker and a year, 'al fine di regolarizzare eventuali inadempimenti contributivi relativi agli anni 2019, 2020, 2021': arrears of a firm that had not paid, outside a payslip of 2026."
+    },
+    {
       "id": "bilateral_funds_ear_25",
       "institute": "bilateral_funds",
       "variant": "ear_25",
@@ -404,6 +454,26 @@
       "remediation": "Recheck Art. 11 (EBNA 2026, p. 41) when the text changes."
     },
     {
+      "id": "bilateral_funds_firms_outside_fsba",
+      "institute": "bilateral_funds",
+      "variant": "firms_outside_fsba",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 11 and accord of 7 February 2018, point 3 (EBNA 2026, pp. 41 and 360)"
+      },
+      "discriminant": "firms_outside_fsba",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_the_firms_outside_the_fsba[None-160.83-471.49-fsba0]",
+        "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_the_firms_outside_the_fsba[artigianato-160.83-471.49-fsba1]",
+        "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_the_firms_outside_the_fsba[industria-158.25-528.31-fsba2]",
+        "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_the_firms_outside_the_fsba[terziario-162.84-508.22-fsba3]"
+      ],
+      "remediation": "Recheck Art. 11 and accord of 7 February 2018, point 3 (EBNA 2026, pp. 41 and 360) when the text changes. A firm of Title I or of the FIS states EmployerProfile.inps_sector, industria or terziario: the 11.65 are owed, the FSBA is not, 10.33 a month in March 2026 at level 4 up to fifteen workers, and the rates are those of its sector. Two things are not told apart: the 10% to INPS is on the 43.84 of the artisans (0.37) and not on the 67.66 of p. 42 (0.56), and an artisan firm of the edilizia, under Title I with the classification of the artigianato, is still charged the FSBA."
+    },
+    {
       "id": "bilateral_funds_fsba_2023_headcount_rates",
       "institute": "bilateral_funds",
       "variant": "fsba_2023_headcount_rates",
@@ -440,6 +510,21 @@
       "remediation": "Recheck Art. 11 and annex 11 (EBNA 2026, pp. 41 and 366) when the text changes."
     },
     {
+      "id": "bilateral_funds_linked_contribution",
+      "institute": "bilateral_funds",
+      "variant": "linked_contribution",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Accords of 10 December 2015, art. 6, and 7 February 2018, point 6 (EBNA 2026, pp. 355 and 360)"
+      },
+      "discriminant": "linked_contribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Accords of 10 December 2015, art. 6, and 7 February 2018, point 6 (EBNA 2026, pp. 355 and 360): The contribution to INPS on the benefits of FSBA, which the firm advances and the fund refunds ('con la possibilità di rivalsa dello stesso datore sul Fondo'): it is on the benefit of the fund and not on the pay, and in the end not of the firm. The run has no event of the benefit."
+    },
+    {
       "id": "bilateral_funds_part_time_under_20h",
       "institute": "bilateral_funds",
       "variant": "part_time_under_20h",
@@ -454,7 +539,22 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_the_quotas_of_a_part_time_are_whole"
       ],
-      "remediation": "Recheck Art. 11 (EBNA 2026, p. 41) when the text changes. The half quota of 2010 (p. 38) ended: the 11.65 are 'dovuta per intero anche per i lavoratori con contratto part-time'."
+      "remediation": "Recheck Art. 11 (EBNA 2026, p. 41) when the text changes. The 11.65 are whole whatever the hours, 'dovuta per intero anche per i lavoratori con contratto part-time': the half quota of 2010 (p. 38) ended."
+    },
+    {
+      "id": "bilateral_funds_refunds_to_the_firm",
+      "institute": "bilateral_funds",
+      "variant": "refunds_to_the_firm",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 11 point 12 and accord of 7 February 2018, point 1 (EBNA 2026, pp. 40 and 359)"
+      },
+      "discriminant": "refunds_to_the_firm",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 11 point 12 and accord of 7 February 2018, point 1 (EBNA 2026, pp. 40 and 359): Sums the bilateral body gives back to the firm on request: the share b) of p. 41 to who has an internal safety representative (29.81 a year, 20.97 for a firm of Title I), and the fixed share to who pays the worker the 30.00 instead (p. 359). They pass between the firm and EBNA: the run posts the 11.65 due each month."
     },
     {
       "id": "cash_handling_all",
@@ -558,7 +658,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_ten_hours_past_the_schedule[flexible-week]"
       ],
-      "remediation": "Recheck Art. 19 (EBNA 2026, p. 113) when the text changes. The month is unchanged and the caller states the hours past the week: the 120 hours a year and the six months are not checked."
+      "remediation": "Recheck Art. 19 (EBNA 2026, p. 113) when the text changes. The month is unchanged and the caller states the hours past the week. The limits are not checked: 120 hours a year (152 for Orafi and Odontotecnica), rests within six months (twelve in Odontotecnica)."
     },
     {
       "id": "flexible_hours_premium_10",
@@ -1055,6 +1155,23 @@
       "remediation": "Recheck Art. 22 (EBNA 2026, p. 118) when the text changes."
     },
     {
+      "id": "overtime_uneven_weeks",
+      "institute": "overtime",
+      "variant": "uneven_weeks",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 (EBNA 2026, p. 107)"
+      },
+      "discriminant": "uneven_weeks",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_the_overtime_of_uneven_weeks"
+      ],
+      "remediation": "Recheck Art. 18 (EBNA 2026, p. 107) when the text changes. The hours agreed for the day, nine at most, are in the month: the caller states the hours past them alone."
+    },
+    {
       "id": "paid_leave_assembly",
       "institute": "paid_leave",
       "variant": "assembly",
@@ -1101,7 +1218,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 18 bis, dichiarazione a verbale 2 (EBNA 2026, p. 109): 1 hour and 20 minutes at the end of the year to the workers 'retribuiti non in misura fissa'. The run pays every worker the minimum of the month (art. 28, p. 147), a fixed pay that holds the Epiphany: no hour is owed. To a worker paid by the hours worked, whom the engine does not model, they would be 13.43 a year at level 4 in December 2026."
+      "remediation": "Art. 18 bis, dichiarazione a verbale 2 (EBNA 2026, p. 109): The text pays 1 hour and 20 minutes at the end of the year to the operai 'retribuiti non in misura fissa'. The run pays every worker the minimum of the month (art. 28, p. 147), a fixed pay that holds the Epiphany: to them nothing is owed. To an operaio paid by the hours worked, whom the engine does not model, they would be 13.43 a year at level 4 in December 2026."
     },
     {
       "id": "paid_leave_ex_holidays_32h",
@@ -1264,7 +1381,7 @@
         "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[return-or-exam]",
         "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_the_hours_of_study[20-hours-a-year]"
       ],
-      "remediation": "Recheck Art. 44 (EBNA 2026, p. 174) when the text changes."
+      "remediation": "Recheck Art. 44 (EBNA 2026, p. 174) when the text changes. The days of the exams are paid beside the 20 hours: the caller states no absence for them."
     },
     {
       "id": "paid_leave_study_150h",
@@ -1285,21 +1402,41 @@
       "remediation": "Recheck Art. 45 (EBNA 2026, pp. 174-175) when the text changes. The hours of the firm and the number of workers are not checked."
     },
     {
+      "id": "paid_leave_suspension_impiegati",
+      "institute": "paid_leave",
+      "variant": "suspension_impiegati",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 83 (EBNA 2026, p. 224)"
+      },
+      "discriminant": "suspension_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_suspension_the_firm_wants[orafi-1727.57-9.99]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_suspension_the_firm_wants[restauro-1888.71-10.92]"
+      ],
+      "remediation": "Recheck Art. 83 (EBNA 2026, p. 224) when the text changes. Orafi and Restauro: a suspension or a shorter time the firm wants leaves the month of the impiegati whole and the caller states no absence. An agreement that reduces it is stated as one."
+    },
+    {
       "id": "paid_leave_travel_return_day",
       "institute": "paid_leave",
       "variant": "travel_return_day",
       "source": {
         "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
-        "section": "Art. 30 point VIII (EBNA 2026, p. 159)"
+        "section": "Arts. 30 point VIII and 30 bis (EBNA 2026, pp. 159-160 and 163)"
       },
       "discriminant": "travel_return_day",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[return-or-exam]"
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[return-or-exam]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_travel_text.py::test_the_days_away[a-meal]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_travel_text.py::test_the_days_away[two-meals]"
       ],
-      "remediation": "Recheck Art. 30 point VIII (EBNA 2026, p. 159) when the text changes. One of the three days is paid and leaves the month whole; the caller states the other two as an absence. The fares are refunded on a receipt, apart."
+      "remediation": "Recheck Arts. 30 point VIII and 30 bis (EBNA 2026, pp. 159-160 and 163) when the text changes. After four months away three days at home: one is paid and leaves the month whole, the caller states the other two as an absence. For the meals of the journey a third or two thirds of the trasferta, 12.25 or 24.50, stated as a day with one or two meals and no night. The fares are refunded, apart."
     },
     {
       "id": "paid_leave_union_officer_5h",
@@ -1316,7 +1453,25 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[union-officer]"
       ],
-      "remediation": "Recheck Arts. 9 and 9 bis (EBNA 2026, p. 36) when the text changes. The month is paid whole: the caller states no absence."
+      "remediation": "Recheck Arts. 9 and 9 bis (EBNA 2026, p. 36) when the text changes. The month is paid whole: the caller states no absence. Three hours for each employee, sixteen a year at least, in Odontotecnica: the number is not checked."
+    },
+    {
+      "id": "paid_training_apprentice_80h",
+      "institute": "paid_training",
+      "variant": "apprentice_80h",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 27 point 11 (EBNA 2026, p. 143)"
+      },
+      "discriminant": "apprentice_80h",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: paid_training",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[operai-4-0-1159.89]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[operai-4-12-1242.74]"
+      ],
+      "remediation": "Recheck Art. 27 point 11 (EBNA 2026, p. 143) when the text changes. The hours of the course are hours of work, in the month of the apprentice: no amount of their own and no absence. The number of hours is not checked."
     },
     {
       "id": "paid_training_continuous_16h_triennium",
@@ -1350,7 +1505,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[training]"
       ],
-      "remediation": "Recheck Art. 5 (EBNA 2026, p. 33) when the text changes. The month is paid whole: the caller states no absence."
+      "remediation": "Recheck Art. 5 (EBNA 2026, p. 33) when the text changes. The month is paid whole: the caller states no absence. The course has to last at least the double; on public money all its hours are paid. Neither is checked: the hours past the right are an absence the caller states."
     },
     {
       "id": "part_time_elastic_10",
@@ -1368,7 +1523,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_ten_hours_past_the_schedule[added]",
         "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_ten_hours_past_the_schedule[moved]"
       ],
-      "remediation": "Recheck Art. 24 (EBNA 2026, p. 123) when the text changes."
+      "remediation": "Recheck Art. 24 (EBNA 2026, p. 123) when the text changes. The 10% is owed on the hours added and on the hours only moved to another time."
     },
     {
       "id": "part_time_proportional_pay",
@@ -1630,6 +1785,23 @@
         "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_increments_of_two_years[two-years-operaio]"
       ],
       "remediation": "Recheck Art. 25 (EBNA 2026, p. 128) when the text changes. The caller states the start of the seniority (SeniorityFact), the earlier terms with gaps up to twelve months inside it."
+    },
+    {
+      "id": "seniority_frozen_before_1981",
+      "institute": "seniority",
+      "variant": "frozen_before_1981",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 57, 70, 85 and 94 (EBNA 2026, pp. 186, 206, 226 and 236)"
+      },
+      "discriminant": "frozen_before_1981",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_increments_of_who_was_there_in_1997"
+      ],
+      "remediation": "Recheck Arts. 57, 70, 85 and 94 (EBNA 2026, pp. 186, 206, 226 and 236) when the text changes. An amount of each worker (in Odontotecnica of the increments to 31 December 1984): inside the sum the firm states (SeniorityFact.earned), which the run asks for from who was there in the nineties."
     },
     {
       "id": "seniority_max_5",
@@ -2037,10 +2209,9 @@
       "calculation": "src/ccnl_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_holidays_on_a_sunday[impiegato-patron]",
         "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_holidays_on_a_sunday[impiegato]"
       ],
-      "remediation": "Recheck Art. 18 bis (EBNA 2026, pp. 109-110) when the text changes."
+      "remediation": "Recheck Art. 18 bis (EBNA 2026, pp. 109-110) when the text changes. 4 November is in the list, kept on the first Sunday of the month: 67.01 of the 134.01 of November 2026 at level 4."
     },
     {
       "id": "sunday_holiday_operai_1_6",
@@ -2061,6 +2232,26 @@
       "remediation": "Recheck Art. 18 bis (EBNA 2026, p. 109) when the text changes."
     },
     {
+      "id": "sunday_holiday_operai_patron_coincident",
+      "institute": "sunday_holiday",
+      "variant": "operai_patron_coincident",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 bis d) (EBNA 2026, p. 109)"
+      },
+      "discriminant": "operai_patron_coincident",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_holidays_on_a_sunday[impiegato-patron-on-another-holiday]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_holidays_on_a_sunday[operaio-patron-on-a-monday]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_holidays_on_a_sunday[operaio-patron-on-another-holiday]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_holidays_on_a_sunday[operaio-patron-on-the-same-sunday]"
+      ],
+      "remediation": "Recheck Art. 18 bis d) (EBNA 2026, p. 109) when the text changes. No rate is printed: the sixth of the week of the Sundays is taken, 67.13 at level 4 in December 2026; eight hours would be 13.43 more. A holiday moved by the parties is stated as the day of the patron. The impiegati (p. 109) agree another holiday at the start of the year and have no pay."
+    },
+    {
       "id": "sunday_holiday_operai_sunday",
       "institute": "sunday_holiday",
       "variant": "operai_sunday",
@@ -2076,7 +2267,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_holidays_on_a_sunday[operaio]",
         "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_holidays_on_a_sunday[san-francesco-is-not-in-the-list]"
       ],
-      "remediation": "Recheck Art. 18 bis (EBNA 2026, p. 109) when the text changes."
+      "remediation": "Recheck Art. 18 bis (EBNA 2026, p. 109) when the text changes. 4 November is in the list, kept on the first Sunday of the month: 67.13 of the 134.27 of November 2026 at level 4."
     },
     {
       "id": "sunday_holiday_work_metalmeccanica",
@@ -2162,6 +2353,24 @@
       "remediation": "Recheck Arts. 18 bis and 22 (EBNA 2026, pp. 110 and 118) when the text changes. The rates of the Orafi are taken."
     },
     {
+      "id": "termination_notice_after_the_comporto",
+      "institute": "termination_notice",
+      "variant": "after_the_comporto",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 58, 65, 78 and 97 (EBNA 2026, pp. 189, 200, 220 and 240)"
+      },
+      "discriminant": "after_the_comporto",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_notice_after_the_place_is_no_longer_kept[impiegato-2798.48]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_notice_after_the_place_is_no_longer_kept[operaio-1865.65]"
+      ],
+      "remediation": "Recheck Arts. 58, 65, 78 and 97 (EBNA 2026, pp. 189, 200, 220 and 240) when the text changes. 2,798.48 to an impiegato of level 4 with six years. For the operai pp. 189, 209 and 229 name the TFR alone: art. 2110 of the civil code sends to the notice of art. 2118, so theirs is paid too, 1,865.65. A worker who leaves after the comporto has 'diritto al solo trattamento di fine rapporto': a resignation, withheld_from_worker False."
+    },
+    {
       "id": "termination_notice_bankruptcy",
       "institute": "termination_notice",
       "variant": "bankruptcy",
@@ -2179,6 +2388,24 @@
       "remediation": "Art. 40; recheck at the next renewal."
     },
     {
+      "id": "termination_notice_counts_in_the_tfr_of_the_impiegati",
+      "institute": "termination_notice",
+      "variant": "counts_in_the_tfr_of_the_impiegati",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 67, 80 and 99 (EBNA 2026, pp. 202, 223 and 243)"
+      },
+      "discriminant": "counts_in_the_tfr_of_the_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_metalmeccanico_artigianato_notice_text.py::test_the_notice_of_the_impiegati_alone_counts_in_the_tfr[impiegato]",
+        "tests/knowledge/ccnl_engine/termination/test_metalmeccanico_artigianato_notice_text.py::test_the_notice_of_the_impiegati_alone_counts_in_the_tfr[operaio]"
+      ],
+      "remediation": "Recheck Arts. 67, 80 and 99 (EBNA 2026, pp. 202, 223 and 243) when the text changes."
+    },
+    {
       "id": "termination_notice_dismissal_for_cause_zero",
       "institute": "termination_notice",
       "variant": "dismissal_for_cause_zero",
@@ -2194,6 +2421,30 @@
         "tests/knowledge/ccnl_engine/termination/test_metalmeccanico_artigianato_notice_text.py::test_a_dismissal_for_the_faults_of_art_36_owes_none"
       ],
       "remediation": "Art. 36; recheck at the next renewal."
+    },
+    {
+      "id": "termination_notice_early_end_by_the_receiver",
+      "institute": "termination_notice",
+      "variant": "early_end_by_the_receiver",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 67, 80, 81 and 99 (EBNA 2026, pp. 202, 222-223 and 242-243)"
+      },
+      "discriminant": "early_end_by_the_receiver",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_firm_that_ends_the_notice_of_a_resignation[metalmeccanica-impiegato]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_firm_that_ends_the_notice_of_a_resignation[metalmeccanica-operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_firm_that_ends_the_notice_of_a_resignation[odontotecnica-impiegato]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_firm_that_ends_the_notice_of_a_resignation[odontotecnica-operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_firm_that_ends_the_notice_of_a_resignation[orafi-impiegato]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_firm_that_ends_the_notice_of_a_resignation[orafi-operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_firm_that_ends_the_notice_of_a_resignation[restauro-impiegato]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_firm_that_ends_the_notice_of_a_resignation[restauro-operaio]"
+      ],
+      "remediation": "Recheck Arts. 67, 80, 81 and 99 (EBNA 2026, pp. 202, 222-223 and 242-243) when the text changes. A firm that ends the notice of a resignation states NoticeIndemnityEvent.ended_by_employer and owes nothing; a dismissed worker who leaves at once states no notice event. Arts. 62, 75 and 91 of the operai put the indemnity on 'la parte che risolve il rapporto' and are read alike: 1,865.65 at level 4 with six years on the other reading. The terms from the middle or the end of the month are in the notice rows."
     },
     {
       "id": "termination_notice_end_of_training",
@@ -2365,7 +2616,7 @@
         "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_notice_not_worked[death-impiegato-2798.48]",
         "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_notice_not_worked[death-operaio-1865.65]"
       ],
-      "remediation": "Recheck Art. 41 (EBNA 2026, p. 173) when the text changes. The run does not split the sums among the heirs."
+      "remediation": "Recheck Art. 41 (EBNA 2026, p. 173) when the text changes. The heirs have the indemnity of the notice and the TFR, both posted. The run does not split the sums among them."
     },
     {
       "id": "termination_tfr_exclude_overtime",
@@ -2472,17 +2723,18 @@
       "variant": "impiegati_prorata",
       "source": {
         "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
-        "section": "Art. 29 ter (EBNA 2026, p. 155)"
+        "section": "Arts. 29 ter and 65 (EBNA 2026, pp. 155 and 200)"
       },
       "discriminant": "impiegati_prorata",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.accrual_rule",
       "calculation": "src/ccnl_engine: thirteenth_month",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_the_thirteenth_goes_on_in_an_illness[impiegato]",
         "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[15-days-of-june-impiegato]",
         "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[16-days-of-june-impiegato]"
       ],
-      "remediation": "Recheck Art. 29 ter (EBNA 2026, p. 155) when the text changes."
+      "remediation": "Recheck Arts. 29 ter and 65 (EBNA 2026, pp. 155 and 200) when the text changes. An illness, an injury and a maternity count in it."
     },
     {
       "id": "thirteenth_month_operai",
@@ -2532,10 +2784,11 @@
       "calculation": "src/ccnl_engine: thirteenth_month",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_the_thirteenth_goes_on_in_an_illness[operaio]",
         "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[15-days-of-june-operaio]",
         "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[16-days-of-june-operaio]"
       ],
-      "remediation": "Recheck Art. 29 bis (EBNA 2026, p. 155) when the text changes."
+      "remediation": "Recheck Art. 29 bis (EBNA 2026, p. 155) when the text changes. An illness, an injury, a maternity and a marriage leave count in it."
     },
     {
       "id": "time_bank_bonus_5",
@@ -2704,14 +2957,14 @@
       "variant": "reimbursed_expenses",
       "source": {
         "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
-        "section": "Art. 30 point VI (EBNA 2026, p. 159)"
+        "section": "Arts. 18 ter, 30 and 30 bis (EBNA 2026, pp. 112, 157, 159-160 and 165)"
       },
       "discriminant": "reimbursed_expenses",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 30 point VI (EBNA 2026, p. 159): The fares and the other costs are refunded on their documents: a sum given back to the worker, with no amount in the contract, not pay. The run posts the trasferta and the hours of travel."
+      "remediation": "Arts. 18 ter, 30 and 30 bis (EBNA 2026, pp. 112, 157, 159-160 and 165): Sums given back to the worker on their documents, not pay, with no amount in the contract: the fares and the other costs of a trasferta (p. 159), the journey for a family emergency (p. 160), a dearer meal in the canteen of another firm (p. 157), the journey of who is called back from the ferie (p. 112), the kilometres of the delivery workers of Odontotecnica 'secondo le tabelle A.C.I.' (p. 165). The run posts the trasferta and the hours of travel."
     },
     {
       "id": "travel_allowance_travel_home",
@@ -2723,10 +2976,29 @@
       },
       "discriminant": "travel_home",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
-      "calculation": "No amount passes through the payslip",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 30 point XII (EBNA 2026, p. 161): The fares home for the collective ferie are refunded: a sum given back to the worker, not pay. The hours of the journey, 'il tempo di viaggio', are stated as hours of travel."
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_travel_text.py::test_the_days_away[four-hours-of-travel]"
+      ],
+      "remediation": "Recheck Art. 30 point XII (EBNA 2026, p. 161) when the text changes. 'Il trattamento relativo al tempo di viaggio di cui al punto III' for the journey home at the collective ferie: the hours past the normal ones are stated as travel_hours, 33.85 for four at level 4; those inside the normal ones are in the month. The fares are refunded, apart."
+    },
+    {
+      "id": "travel_time_odontotecnica_85",
+      "institute": "travel_time",
+      "variant": "odontotecnica_85",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 30 bis point 3 (EBNA 2026, p. 165)"
+      },
+      "discriminant": "odontotecnica_85",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: travel_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_travel_text.py::test_the_hours_of_travel_of_a_dental_technician"
+      ],
+      "remediation": "Recheck Art. 30 bis point 3 (EBNA 2026, p. 165) when the text changes."
     },
     {
       "id": "travel_time_outside_hours_85",
@@ -2813,6 +3085,23 @@
       "remediation": "Recheck Art. 58 (EBNA 2026, p. 190) when the text changes."
     },
     {
+      "id": "unpaid_absence_disciplinary_suspension_3d",
+      "institute": "unpaid_absence",
+      "variant": "disciplinary_suspension_3d",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 34 (EBNA 2026, p. 169)"
+      },
+      "discriminant": "disciplinary_suspension_3d",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: unpaid_absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_disciplinary_suspension_takes_its_days_off"
+      ],
+      "remediation": "Recheck Art. 34 (EBNA 2026, p. 169) when the text changes. At most three days, 238.91 at level 4: the caller states them as an AbsenceEvent of reason disciplinary_suspension, and the number is not checked."
+    },
+    {
       "id": "unpaid_absence_irregular_resignation",
       "institute": "unpaid_absence",
       "variant": "irregular_resignation",
@@ -2843,27 +3132,21 @@
       "remediation": "Art. 37 (EBNA 2026, p. 171): Art. 37 of 2024 has no rule of its own any more: 'trova applicazione quanto previsto dalla normativa vigente in materia di assenza ingiustificata protratta nel tempo' (art. 26 c. 7-bis D.Lgs. 151/2015). The six months of suspension of the text of 2021 are gone. The days not worked are an unpaid absence and the end is a resignation, both stated by the caller."
     },
     {
-      "id": "unpaid_absence_suspension_impiegati",
+      "id": "unpaid_absence_permit_in_trasferta",
       "institute": "unpaid_absence",
-      "variant": "suspension_impiegati",
+      "variant": "permit_in_trasferta",
       "source": {
         "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
-        "section": "Art. 83 (EBNA 2026, p. 224)"
+        "section": "Art. 30 point VIII (EBNA 2026, p. 159)"
       },
-      "discriminant": "suspension_impiegati",
+      "discriminant": "permit_in_trasferta",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: unpaid_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[assembly]",
-        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[bereavement]",
-        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[return-or-exam]",
-        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[safety-representative]",
-        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[shift-meal]",
-        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[training]",
-        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[union-officer]"
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_travel_text.py::test_an_unpaid_permit_in_a_trasferta"
       ],
-      "remediation": "Recheck Art. 83 (EBNA 2026, p. 224) when the text changes. Orafi and Restauro: a suspension the firm wants, or a shorter time, leaves the month of the impiegati whole unless an agreement says otherwise. The caller states no absence; one stated is taken off."
+      "remediation": "Recheck Art. 30 point VIII (EBNA 2026, p. 159) when the text changes. The caller states the day as an absence and leaves it out of the days of the trasferta."
     },
     {
       "id": "unpaid_absence_territorial_safety_representative",
@@ -3021,7 +3304,7 @@
       "variant": "apprentice_education_reduction",
       "source": {
         "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
-        "section": "Art. 27 point 7 (EBNA 2026, pp. 139-140)"
+        "section": "Art. 27 points 6 and 7 (EBNA 2026, pp. 138-140)"
       },
       "discriminant": "apprentice_education_reduction",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
@@ -3031,7 +3314,7 @@
         "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_shorter_training_of_who_has_a_title[a-year-less]",
         "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_shorter_training_of_who_has_a_title[six-months-less]"
       ],
-      "remediation": "Recheck Art. 27 point 7 (EBNA 2026, pp. 139-140) when the text changes."
+      "remediation": "Recheck Art. 27 points 6 and 7 (EBNA 2026, pp. 138-140) when the text changes. Six or twelve months less for a title, up to twelve for the dual apprenticeship before (p. 138), six for a stage of six months in the firm (p. 140): the caller states the end of the training (training_ends_on), and the half years keep their share until then. The service of the dual apprenticeship counts for who stays (p. 138): the caller starts the seniority there."
     },
     {
       "id": "worker_category_apprentice_odontotecnica",
@@ -3125,6 +3408,26 @@
         "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_shorter_training_of_who_has_a_title[six-months-less]"
       ],
       "remediation": "Recheck Art. 27 point 5 (EBNA 2026, pp. 137-138) when the text changes. The caller states the end of the training, six months earlier."
+    },
+    {
+      "id": "worker_category_dental_clerk_certificate",
+      "institute": "worker_category",
+      "variant": "dental_clerk_certificate",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 17 quater, 5th category (EBNA 2026, p. 95)"
+      },
+      "discriminant": "dental_clerk_certificate",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_dental_clerk_with_a_certificate[another-sector]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_dental_clerk_with_a_certificate[ends-on-1-april]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_dental_clerk_with_a_certificate[operaio]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_dental_clerk_with_a_certificate[six-months]"
+      ],
+      "remediation": "Recheck Art. 17 quater, 5th category (EBNA 2026, p. 95) when the text changes. A notice from the month the six months end, 66.98 a month: the certificate of L. 845/1978 is not a fact of the run, so the level stays the caller's."
     },
     {
       "id": "worker_category_dual_advancement_held",
@@ -3283,7 +3586,7 @@
       "variant": "sixth_level_other_sectors",
       "source": {
         "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
-        "section": "Arts. 17 and 17 bis (EBNA 2026, pp. 75 and 91)"
+        "section": "Arts. 17 bis, 17 ter and 17 quater (EBNA 2026, pp. 75, 91 and 103)"
       },
       "discriminant": "sixth_level_other_sectors",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
@@ -3299,7 +3602,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_from_the_sixth_level_to_the_fifth[restauro-impiegato-23]",
         "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_from_the_sixth_level_to_the_fifth[restauro-impiegato-24]"
       ],
-      "remediation": "Recheck Arts. 17 and 17 bis (EBNA 2026, pp. 75 and 91) when the text changes."
+      "remediation": "Recheck Arts. 17 bis, 17 ter and 17 quater (EBNA 2026, pp. 75, 91 and 103) when the text changes. Orafi 24 months, 12 the ex impiegati; Odontotecnica 10, the operai alone; Restauro 24 for all, 1,632.04 to 1,709.27 in March 2026. 'Per gli operai senza specifica qualifica la progressione avverrà in base all'anzianità acquisita' (p. 103) sets no other term: they pass at 24 months too, 77.23 a month more than a level never left."
     },
     {
       "id": "worker_category_sixth_to_fifth",

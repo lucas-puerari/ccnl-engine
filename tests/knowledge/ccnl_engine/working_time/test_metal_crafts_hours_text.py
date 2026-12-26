@@ -161,3 +161,15 @@ def test_the_tfr_leaves_the_overtime_out() -> None:
     overtime = OvertimeEvent(_DAY, Decimal(8), non_occasional=True)
 
     assert _tfr(crafts_run(overtime)) == _tfr(crafts_run()) == Decimal("1722.14")
+
+
+def test_the_overtime_of_uneven_weeks() -> None:
+    """Art. 18 (p. 107): overtime is "il superamento dell'orario ... pattuito" alone.
+
+    Days of nine hours agreed in the firm: the ninth is in the month and the caller
+    states the two past the nine, 2 x 9.954566 x 1.25.
+    """
+    past = OvertimeEvent(_DAY, Decimal(2))
+
+    assert crafts_run().period_gross == Decimal("1722.14")
+    assert posted(crafts_run(past))["evt0"] == Decimal("24.89")
