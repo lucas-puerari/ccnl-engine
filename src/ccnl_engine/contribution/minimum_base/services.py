@@ -146,27 +146,29 @@ def _position(ctx: RunContext, totals: _EventTotals) -> MonthPosition:
     request, proration = ctx.request, ctx.proration
     suspensions = sum(isinstance(e, _SUSPENSIONS) for e in request.events)
     span = _month_span(ctx)
+    hourly = proration.hourly
+    counted = None if hourly is None else hourly.counted_hours
     return MonthPosition(
         month_pay=ctx.regular_gross,
         adds_to_month=(
             ctx.run_kind not in _PAYING_KINDS or proration.posted_by is not None
         ),
         extra_month=ctx.run_kind in _EXTRA_MONTHS,
-        span=None if proration.span is None else span,
+        span=None if proration.span is None and counted is None else span,
         absent=run_absent_time(ctx, span),
         suspended=bool(suspensions),
         benefit=DayCover.INSURER in totals.covers,
         unread=_unread(ctx, suspensions, totals.covers),
         end_pay=totals.end_inps_base,
-        hourly=proration.hourly is not None,
-        by_days=proration.hourly is not None and proration.hourly.by_piece,
+        hourly=hourly is not None and counted is None,
+        counted_hours=counted,
+        by_days=hourly is not None and hourly.by_piece,
         presence_days=request.presence_days,
         apprentice=isinstance(request.contract_type, Apprentice),
         category=ctx.worker_category,
         weekly_hours=_hours(request.weekly_hours),
         full_time_weekly_hours=_hours(request.full_time_weekly_hours),
-        worked=not proration.idle
-        and not (proration.hourly is not None and proration.hourly.nothing_due),
+        worked=not proration.idle and not (hourly is not None and hourly.nothing_due),
         indemnified=_indemnified(ctx),
     )
 

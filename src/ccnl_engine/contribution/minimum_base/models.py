@@ -183,6 +183,9 @@ class MonthPosition:
             leave left and the pay taxed apart (the notice).
         hourly: The worker is paid the hours worked, so the hours not
             worked may be absences of any kind.
+        counted_hours: Hours paid of the month, the holidays included, when the
+            calendar gives those of a worker paid by the hour; ``span`` is then
+            that of the days employed in every month.
         by_days: The minimum is on the days the run states, whatever the
             category (home workers: UniEmens <GiorniRetribuiti>).
         presence_days: Days the worker was present at work in the month,
@@ -208,6 +211,7 @@ class MonthPosition:
     unread: MinimumBaseReason | None = None
     end_pay: Decimal = Decimal(0)
     hourly: bool = False
+    counted_hours: Decimal | None = None
     by_days: bool = False
     presence_days: int | None = None
     apprentice: bool = False
@@ -216,6 +220,11 @@ class MonthPosition:
     full_time_weekly_hours: Decimal | None = None
     worked: bool = True
     indemnified: bool = False
+
+    @property
+    def part_unknown(self) -> bool:
+        """Whether the hours of a month employed in part are not known."""
+        return self.span is not None and self.counted_hours is None
 
     @property
     def part_time(self) -> tuple[Decimal, Decimal] | None:

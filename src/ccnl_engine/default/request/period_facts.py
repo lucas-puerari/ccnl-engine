@@ -18,7 +18,9 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "unknown hours: the pay of a worker a CCNL pays by the hour "
         "(hourly_pay) and the Prevedi contractual contribution of an operaio "
         "of the building CCNLs are left out, with a missing_fact "
-        "ordinary_hours_worked blocker; other CCNLs do not read it",
+        "ordinary_hours_worked blocker; a CCNL that counts the month from the "
+        "calendar (hourly_pay.month) pays those hours, with a notice; other "
+        "CCNLs do not read it",
     ),
     "PeriodFacts.earlier_ordinary_hours": requires_fact(
         "pension_fund_contribution",

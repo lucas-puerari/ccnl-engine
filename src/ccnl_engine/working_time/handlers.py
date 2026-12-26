@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from decimal import Decimal
 
+from ccnl_engine.absence.decision.rules import left_out_decision
 from ccnl_engine.absence.month.services import nothing_left
 from ccnl_engine.absence.named.rules import tfr_goes_on
 from ccnl_engine.absence.tfr.rules import tfr_beside_deduction
@@ -233,8 +234,11 @@ def _handle_absence(event: AbsenceEvent, ctx: _EventHandlerCtx) -> EventEffect:
 
     Returns:
         The decision alone when the other suspensions of the month deduct all
-        of its pay, the effect of :func:`_handle_standard` otherwise.
+        of its pay or the run pays the hours without the absence, the effect of
+        :func:`_handle_standard` otherwise.
     """
+    if ctx.insured is not None and ctx.insured.week is not None:
+        return EventEffect(decisions=[left_out_decision(event, ctx.hourly)])
     nothing = nothing_left(event, ctx.hourly)
     if nothing is not None:
         return EventEffect(decisions=[nothing])

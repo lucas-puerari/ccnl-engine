@@ -27,6 +27,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.days.rules import deducted_days
 from ccnl_engine.absence.insured.handlers import _INTEGRATION, _decision, _span
+from ccnl_engine.absence.insured.hours.inputs import LeaveHours
 from ccnl_engine.absence.insured.hours.rules import hours_pay
 from ccnl_engine.absence.insured.issue.rules import no_quota
 from ccnl_engine.absence.insured.permit.allowance.handlers import (
@@ -38,9 +39,12 @@ from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
 from ccnl_engine.absence.payer.rules import day_cover
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
     from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
 
@@ -55,6 +59,33 @@ PERMITS = "disability_permits"
 #: Hours of permit whose CCNL hourly base the engine cannot derive.
 HOURS_UNDERIVED = "disability_permit_hours_underived"
 _ZERO = Decimal(0)
+
+
+def _in_hours(
+    event: DisabilityPermitEvent, week: Mapping[int, Decimal]
+) -> DisabilityPermitEvent:
+    """Return the permits of a worker paid the hours of the calendar, in hours.
+
+    The indemnity is "l'intero ammontare della retribuzione" (D.Lgs. 151/2001 art.
+    43 c. 1): that of the hours the day has, not a share of the month.
+
+    Returns:
+        ``event`` with the hours of each whole day.
+
+    Raises:
+        InvalidInputError: When a whole day is one the worker does not work.
+    """
+    free = [day for day in event.days if day.weekday() not in week]
+    if free:
+        field = "DisabilityPermitEvent.days"
+        msg = (
+            f"{field}: the worker has no hours on {free[0]}; state the days of his "
+            "week in Employment.full_time_week_days or work_pattern"
+        )
+        raise InvalidInputError(msg, field=field, feature=PERMITS)
+    whole = tuple(LeaveHours(day, week[day.weekday()]) for day in event.days)
+    hours = tuple(sorted((*event.hours, *whole), key=lambda item: item.day))
+    return replace(event, days=(), hours=hours)
 
 
 def _handle_disability_permit(
@@ -74,6 +105,8 @@ def _handle_disability_permit(
         return handle_medical_permit(event, ctx, terms, terms.pay, span)
     if event.kind is InsuredPermitKind.MARRIAGE:
         return handle_marriage_leave(event, ctx, terms, terms.pay, span)
+    if terms.week is not None:
+        event = _in_hours(event, terms.week)
     days = event.days_within(*span)
     units, deduction = deducted_days(terms.pay, days)
     rate = terms.rates.disability_permit.indemnity_rate

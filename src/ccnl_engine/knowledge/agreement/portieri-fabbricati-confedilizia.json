@@ -2743,7 +2743,103 @@
           }
         }
       }
-    ]
+    ],
+    "hourly_pay": {
+      "levels": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "D2",
+        "D4"
+      ],
+      "month": {
+        "holiday_week_days": 6,
+        "base_places": 3,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-ipotesi-2025",
+              "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+              "kind": "altro",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "published_on": "2025-10-30",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "10, 12, 74-75",
+            "section": "Artt. 122 cc. 1 e 3, 124 cc. 3-4 e note alle tabelle B e D",
+            "quote": "1. Ai lavoratori con profili professionali B), di cui all'art. 18, è dovuta una retribuzione oraria proporzionata alle ore di lavoro effettivo. [...] 3. Per il calcolo della retribuzione gli importi di cui sopra saranno riportati al valore orario, utilizzando il coefficiente 173, di cui all'art. 117, comma 3, e moltiplicati per le ore da retribuire. [...] 3. Ai lavoratori con profili professionali D2) e D4), di cui all'art. 18, è dovuta una retribuzione oraria proporzionata alle ore di lavoro effettivo. [...] I valori orari sono quelli indicati nella tabella sottostante."
+          },
+          "transformation": "The profiles B, D2 and D4 are paid by the hour. The salario conglobato takes the hourly values printed under tables B and D, which are the monthly amount over 173 cut to the third decimal (1342.34 / 173 = 7.7592, printed 7,759); the scatti and the other monthly elements, of which no hourly value is printed, the exact quotient. \"Le ore da retribuire\" are the hours of the week of the worker on the days of the month, the ferie and the paid permits included (art. 81 c. 3: \"una retribuzione corrispondente a quella che percepirebbe se prestasse servizio\"), less the holidays and the time without pay; the hours the caller states win.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T01:57:04Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T01:57:04Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
+            "effective_from": "2025-11-01"
+          }
+        },
+        "holiday_provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "portieri-ipotesi-2025",
+              "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+              "kind": "altro",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+              "published_on": "2025-10-30",
+              "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+            },
+            "page": "56",
+            "section": "Art. 79 c. 3 b - Festività",
+            "quote": "b) per i lavoratori retribuiti in misura oraria (profili professionali B), D2) e D4), dell'art. 18, verrà corrisposto un compenso pari ad 1/6 della normale retribuzione settimanale, rapportata all'orario medio effettuato."
+          },
+          "transformation": "A holiday pays a sixth of the hours of the week, 6.67 of 40, in place of the hours of its day. DECLARED READING: also a holiday on the free Saturday of a week of five days. The comma speaks of the \"riposo festivo\" and not of the day; L. 260/1949 art. 5 c. 1, which it repeats, owes a sixth of the week to who is paid by the hour for each holiday of the law. The other reading pays no Saturday: 51.73 less for 25 April 2026 on a B4. A holiday on the weekly rest or in a sickness is paid a sixth of the week too (c. 4: \"1/26 della retribuzione mensile ovvero 1/6 di quella settimanale\").",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T01:57:04Z",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T01:57:04Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
+            "effective_from": "2025-11-01"
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "portieri-ipotesi-2025",
+            "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+            "kind": "altro",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "published_on": "2025-10-30",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          },
+          "page": "10, 12, 74-75",
+          "section": "Artt. 122 cc. 1 e 3, 124 cc. 3-4 e note alle tabelle B e D",
+          "quote": "1. Ai lavoratori con profili professionali B), di cui all'art. 18, è dovuta una retribuzione oraria proporzionata alle ore di lavoro effettivo. [...] 3. Per il calcolo della retribuzione gli importi di cui sopra saranno riportati al valore orario, utilizzando il coefficiente 173, di cui all'art. 117, comma 3, e moltiplicati per le ore da retribuire. [...] 3. Ai lavoratori con profili professionali D2) e D4), di cui all'art. 18, è dovuta una retribuzione oraria proporzionata alle ore di lavoro effettivo. [...] I valori orari sono quelli indicati nella tabella sottostante."
+        },
+        "transformation": "The profiles B, D2 and D4 are paid by the hour. The salario conglobato takes the hourly values printed under tables B and D, which are the monthly amount over 173 cut to the third decimal (1342.34 / 173 = 7.7592, printed 7,759); the scatti and the other monthly elements, of which no hourly value is printed, the exact quotient. \"Le ore da retribuire\" are the hours of the week of the worker on the days of the month, the ferie and the paid permits included (art. 81 c. 3: \"una retribuzione corrispondente a quella che percepirebbe se prestasse servizio\"), less the holidays and the time without pay; the hours the caller states win.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T01:57:04Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T01:57:04Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
+          "effective_from": "2025-11-01"
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -7876,7 +7972,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "8edffb1bb1c1c459f836f37429105558e7124e66d079de43c7e79ac861c8eae9",
+    "source_hash": "1a601e7a15f64c33eac92966f44c52ade44721af62bfad1a0c59eb31c307936c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

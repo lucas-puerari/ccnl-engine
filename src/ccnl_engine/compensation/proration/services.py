@@ -60,6 +60,7 @@ from ccnl_engine.compensation.proration.hourly_rules import (
 from ccnl_engine.compensation.proration.hourly_rules import (
     hourly_rule as _hourly_rule,
 )
+from ccnl_engine.compensation.proration.month.services import counted_month
 from ccnl_engine.compensation.proration.policies import (
     PAYING_KINDS,
     partial_span,
@@ -104,9 +105,10 @@ def _hourly_basis(
         if spec.rates
         else None
     )
-    by_hour = spec.every_worker or worker_category in spec.categories
-    if selected is None and not by_hour:
+    if selected is None and not spec.pays_by_hour(worker_category, request.level_code):
         return None
+    if selected is None and spec.month is not None:
+        return counted_month(request, ccnl, spec.month, span)
     reject_deducted_absences(request, "PeriodFacts.ordinary_hours_worked")
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     month = request.period_id
