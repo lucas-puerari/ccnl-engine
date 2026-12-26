@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["HourlyRate", "SubsectorRise"]
+__all__ = ["HourlyRate", "PrintedHour", "SubsectorRise"]
 
 _ZERO = Decimal(0)
 _ONE = Decimal(1)
@@ -47,4 +47,21 @@ class SubsectorRise(BaseModel):
 
     subsectors: tuple[str, ...] = Field(min_length=1)
     rate: Decimal = Field(gt=_ZERO, le=_ONE)
+    provenance: RuleProvenance
+
+
+class PrintedHour(BaseModel):
+    """The hour a CCNL prints in cents, paid as printed on the hours.
+
+    Edilizia ANCE, Allegato A: beside the monthly minimi a "tabella dei minimi
+    di paga base oraria", 7,56 for 1.307,31 / 173.
+
+    Attributes:
+        allowances: Codes of the allowances printed so beside the base salary.
+        provenance: Source of the table.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    allowances: tuple[str, ...] = ()
     provenance: RuleProvenance

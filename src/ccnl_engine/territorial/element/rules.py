@@ -117,6 +117,7 @@ def allowance_of(
         description=f"{element.description} ({table})",
         monthly=zero if hourly else series,
         hourly=series if hourly else None,
+        month_hours_cap=element.month_hours_cap,
         months_per_year=None if element.extra_months else _MONTHS,
         tfr_relevant=element.tfr_relevant,
         territorial=element.percentage_base,

@@ -1256,8 +1256,9 @@
     },
     {
       "code": "evr",
-      "description": "Operai: EVR storico/condizionato, non valorizzato come paga fissa. Il CCPL 30 luglio 2026 conferma l'EVR al 4% dei minimi di paga base in vigore dal 1 marzo 2026, con verifica dei parametri entro il 31 gennaio di ogni anno; per gli operai è versato tramite la denuncia Cassa Edile con le modalità della GNF. La tabella di settembre 2026 stampa i valori 2024 'invariati' fino alla verifica sui valori 2026: misura e decorrenza correnti non determinabili, dato mancante.",
+      "description": "Operai: EVR storico/condizionato, non valorizzato come paga fissa. Il CCPL 30 luglio 2026 conferma l'EVR al 4% dei minimi di paga base in vigore dal 1 marzo 2026, con verifica dei parametri entro il 31 gennaio di ogni anno; per gli operai è versato tramite la denuncia Cassa Edile con le modalità della GNF. La tabella di settembre 2026 stampa i valori 2024 'invariati' fino alla verifica sui valori 2026: misura e decorrenza correnti non determinabili, dato mancante. At most 173 hours a month (CCNL art. 38, coordinated text of 2025, PDF p. 39).",
       "kind": "hourly_allowance",
+      "month_hours_cap": 173,
       "categories": [
         "operaio"
       ],

@@ -12,8 +12,8 @@ January 2026, 168 hours, level 2:
 - Milano (Cassa Edile paghe gennaio 2026): ITS 1.35 x 0.72 = 0.972 an hour,
   x 168 = 163.296 -> 163.30 (226.80 for a qualified worker); EVR 0.29 x
   0.72 x 168 = 35.0784 -> 35.08 (48.72).  Riposi annui 4.95% and Cassa
-  Edile 18.5% of minimo 873.15 + contingenza 361.08 + ITS 163.30 =
-  1397.53: 69.18 and 258.54.  Mensa 10.00 and trasporto 4.82 a day on 21
+  Edile 18.5% of minimo 5.20 x 168 = 873.60 + contingenza 361.20 + ITS 163.30 =
+  1398.10: 69.21 and 258.65.  Mensa 10.00 and trasporto 4.82 a day on 21
   days: 210.00 and 101.22, as before.
 - Napoli: ITS 1.29 x 0.72 x 168 = 156.0384 -> 156.04 (216.72).
 - Roma: the hourly mensa 1.00 and trasporto 0.39 are not reduced: 168.00
@@ -97,13 +97,13 @@ def _run(
 
 @pytest.mark.census("edilizia-ance")
 def test_the_apprentice_takes_the_percentage_on_the_hourly_its_and_evr() -> None:
-    """Milano at 72%: ITS 163.30, EVR 35.08, riposi and Cassa on 1397.53."""
+    """Milano at 72%: ITS 163.30, EVR 35.08, riposi and Cassa on 1398.10."""
     pay = _run(_APPRENTICE)
     assert pay["allowance_its"] == Decimal("163.30")
     assert pay["allowance_evr"] == Decimal("35.08")
-    assert pay["base_salary"] == Decimal("873.15")
-    assert pay["riposi_annui"] == Decimal("69.18")
-    assert pay["cassa_edile"] == Decimal("258.54")
+    assert pay["base_salary"] == Decimal("873.60")
+    assert pay["riposi_annui"] == Decimal("69.21")
+    assert pay["cassa_edile"] == Decimal("258.65")
     assert pay["allowance_mensa"] == Decimal("210.00")
     assert pay["allowance_trasporto"] == Decimal("101.22")
 

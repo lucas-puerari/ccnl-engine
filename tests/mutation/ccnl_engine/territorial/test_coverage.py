@@ -127,3 +127,12 @@ def test_a_monthly_allowance_may_lose_days_of_absence() -> None:
     assert flagged.absence_day_divisor == 26
     with pytest.raises(ValidationError):
         TerritorialElement.model_validate({**data, "absence_day_divisor": 0})
+
+
+@pytest.mark.parametrize("kind", ["monthly_allowance", "daily_allowance"])
+def test_only_an_hourly_allowance_has_a_cap_of_hours(kind: str) -> None:
+    """A month and a day are not paid by the hour."""
+    with pytest.raises(ValidationError, match="only an hourly allowance has a cap"):
+        TerritorialElement.model_validate(
+            element("evr", kind, value=series("1.00"), month_hours_cap=173)
+        )

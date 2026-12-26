@@ -444,15 +444,15 @@ def test_small_terziario_employer_pays_the_cut_fis(
 @pytest.mark.parametrize(
     ("category", "ccnl_id", "level", "gross", "employer"),
     [
-        # Operai file, level 1, 173 hours: the chain 1,590.56 with the
-        # riposi annui 78.22 and the Cassa Edile 292.34 (4.95% and 18.5% of
-        # 1,580.23, minimo and contingenza), base 1,961 x 33.68% = 660.46.
+        # Operai file, level 1, 173 hours: the chain 1,589.87 with the
+        # riposi annui 78.18 and the Cassa Edile 292.21 (4.95% and 18.5% of
+        # 1,579.49, minimo and contingenza), base 1,960 x 33.68% = 660.13.
         (
             WorkerCategory.OPERAIO,
             "edilizia-ance",
             "1",
-            Decimal("1961.12"),
-            Decimal("660.46"),
+            Decimal("1960.26"),
+            Decimal("660.13"),
         ),
         # Impiegati file, level 1: base 1,591 x 28.46% = 452.80.
         (

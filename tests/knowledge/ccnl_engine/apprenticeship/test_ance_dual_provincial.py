@@ -12,9 +12,9 @@ January 2026, 168 hours, Milano table (Cassa Edile paghe gennaio 2026):
 
 - diploma_ifts, conventional level 2 whatever the destination: ITS 1.35 x
   168 x 0.414375 = 93.98, EVR 0.29 x 168 x 0.414375 = 20.19; minimo
-  1248.81 x 168 / 173 x 0.414375 = 502.52, contingenza 207.82, EDR 4.16.
-  Riposi annui 4.95% and Cassa Edile 18.5% of 502.52 + 207.82 + 93.98 =
-  804.32: 39.81 and 148.80.  The apprentice to level 3 and the one to
+  2.99 x 168 = 502.32, contingenza 1.24 x 168 = 208.32, EDR 3.36.
+  Riposi annui 4.95% and Cassa Edile 18.5% of 502.32 + 208.32 + 93.98 =
+  804.62: 39.83 and 148.85.  The apprentice to level 3 and the one to
   level 2 are paid the same.
 - qualifica_altri, conventional level 1: ITS 1.16 x 168 x 0.414375 =
   80.75, EVR 0.25 x 168 x 0.414375 = 17.40.
@@ -103,21 +103,21 @@ def _run(level: str, track: str, province: str = "IT-MI") -> dict[str, Decimal]:
 @pytest.mark.census("edilizia-ance")
 @pytest.mark.parametrize("level", ["2", "3"])
 def test_the_diploma_apprentice_weighs_its_and_evr(level: str) -> None:
-    """Level 2 amounts at the share: ITS 93.98, EVR 20.19, Cassa on 804.32."""
+    """Level 2 amounts at the share: ITS 93.98, EVR 20.19, Cassa on 804.62."""
     pay = _run(level, "diploma_ifts")
     assert pay["allowance_its"] == Decimal("93.98")
     assert pay["allowance_evr"] == Decimal("20.19")
-    assert pay["base_salary"] == Decimal("502.52")
-    assert pay["riposi_annui"] == Decimal("39.81")
-    assert pay["cassa_edile"] == Decimal("148.80")
+    assert pay["base_salary"] == Decimal("502.32")
+    assert pay["riposi_annui"] == Decimal("39.83")
+    assert pay["cassa_edile"] == Decimal("148.85")
     assert pay["allowance_mensa"] == Decimal("210.00")
     assert pay["allowance_trasporto"] == Decimal("101.22")
 
 
 def test_the_destination_does_not_change_the_pay() -> None:
-    """Conventional level 2 for both: the same gross, 1328.50."""
-    assert _run("3", "diploma_ifts")["gross"] == Decimal("1328.50")
-    assert _run("2", "diploma_ifts")["gross"] == Decimal("1328.50")
+    """Conventional level 2 for both: the same gross, 1328.07."""
+    assert _run("3", "diploma_ifts")["gross"] == Decimal("1328.07")
+    assert _run("2", "diploma_ifts")["gross"] == Decimal("1328.07")
 
 
 @pytest.mark.census("edilizia-ance")
@@ -132,11 +132,11 @@ def test_the_qualifica_apprentice_takes_the_level_one_amounts() -> None:
 def test_the_higher_apprentice_of_the_first_semester() -> None:
     """Art. 92: 70% of the level, the training at the employer a tenth of it.
 
-    (100 x 0.70 + 20 x 0.07) / 160 = 0.44625.  Level 3: 1,387.56 x 168 / 173 x
-    0.44625 = 601.30, ITS 1.50 x 168 x 0.44625 = 112.46.
+    (100 x 0.70 + 20 x 0.07) / 160 = 0.44625.  Level 3: 1,387.56 x 0.44625 / 173
+    = 3.58, x 168 = 601.44, ITS 1.50 x 168 x 0.44625 = 112.46.
     """
     pay = _run("3", "alta_formazione_ricerca")
-    assert pay["base_salary"] == Decimal("601.30")
+    assert pay["base_salary"] == Decimal("601.44")
     assert pay["allowance_its"] == Decimal("112.46")
 
 

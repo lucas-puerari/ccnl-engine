@@ -69,6 +69,9 @@ class HourlyBasis:
             a better condition.
         levels: Hours of ``hours`` worked on the duties of a higher level,
             paid apart at the pay of that level.
+        in_cents: Allowances whose hour, with that of the base salary, is
+            rounded to the cent before it is paid on the hours; ``None`` when
+            the CCNL prints no hour.
     """
 
     hours: Decimal | None
@@ -77,6 +80,7 @@ class HourlyBasis:
     rate: Decimal | None = None
     elements_unknown: bool = False
     levels: tuple[LevelPay, ...] = ()
+    in_cents: tuple[str, ...] | None = None
 
     @property
     def level_hours(self) -> Decimal:
@@ -171,10 +175,11 @@ class HourlyBasis:
         """Return the chain paid on the hours worked.
 
         Returns:
-            Every component times ``hours / divisor``, rounded once; a zero
-            chain without the hours. Paid holiday hours are added separately
-            to the hours worked before applying the divisor.  The hours of
-            :attr:`levels` are left out: :meth:`LevelPay.added_to` pays them.
+            Every component times ``hours / divisor``, rounded once, or its
+            printed hour times the hours; a zero chain without the hours.  Paid
+            holiday hours are added separately to the hours worked before the
+            divisor.  The hours of :attr:`levels` are left out:
+            :meth:`LevelPay.added_to` pays them.
         """
         if self.hours is None:
             return chain.scaled(Decimal(0))
@@ -189,4 +194,5 @@ class HourlyBasis:
         return chain.prorated(
             self.hours - self.level_hours + (self.holiday_hours or Decimal(0)),
             self.divisor,
+            in_cents=self.in_cents,
         )

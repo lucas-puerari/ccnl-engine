@@ -85,6 +85,14 @@ def test_table_for_picks_the_table_of_the_province() -> None:
     assert table_for((modena, milano), "IT-RG") is None
 
 
+@pytest.mark.parametrize("cap", [None, 173])
+def test_the_cap_of_hours_goes_with_the_allowance(cap: int | None) -> None:
+    """EVR, art. 38: "per un massimo di 173"."""
+    outcome = _apply(its(month_hours_cap=cap))
+    added = outcome.ccnl.level_by_code("1").fixed_allowances[-1]
+    assert added.month_hours_cap == cap
+
+
 def test_an_hourly_allowance_is_an_allowance_of_the_level() -> None:
     """The ITS of level 1: paid per hour, a zero monthly placeholder."""
     outcome = _apply(its())

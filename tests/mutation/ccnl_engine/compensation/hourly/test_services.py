@@ -10,8 +10,8 @@ and the ex contingenza (Art. 24 point 3-4), and in the TFR base (Art. 33).
 
 Operaio comune, level 1, January 2026: minimo 1,067.36, contingenza 512.87,
 EDR 10.33.  A full month of 173 hours pays them in full; the base of the
-percentages is 1,067.36 + 512.87 = 1,580.23: riposi 78.22, Cassa Edile
-292.34, accrual 224.39.  The quota nazionale of the worker (Art. 36 c) is
+percentages is 1,067.36 + 512.87 = 1,579.49: riposi 78.18, Cassa Edile
+292.21, accrual 224.29.  The quota nazionale of the worker (Art. 36 c) is
 0.22221% of the same base, 3.51, and of the employer as much.
 """
 
@@ -90,14 +90,14 @@ def _account(result: PeriodResult, account: str) -> Decimal:
 
 
 def test_full_month_pays_the_monthly_elements_and_both_percentages() -> None:
-    """173 hours: the table in full, riposi 78.22 and Cassa Edile 292.34."""
+    """173 hours: the table in full, riposi 78.18 and Cassa Edile 292.21."""
     result = _january(Decimal(173))
 
-    assert _kind(result, "base_salary_earning") == Decimal("1067.36")
-    assert _kind(result, "fixed_allowance_earning") == Decimal("523.20")
-    assert _item(result, "riposi_annui_") == Decimal("78.22")
-    assert _item(result, "cassa_edile_2") == Decimal("292.34")
-    assert result.period_gross == Decimal("1961.12")
+    assert _kind(result, "base_salary_earning") == Decimal("1067.41")
+    assert _kind(result, "fixed_allowance_earning") == Decimal("522.46")
+    assert _item(result, "riposi_annui_") == Decimal("78.18")
+    assert _item(result, "cassa_edile_2") == Decimal("292.21")
+    assert result.period_gross == Decimal("1960.26")
 
 
 def test_cassa_edile_is_withheld_net_of_contributions_and_taxes() -> None:
@@ -111,8 +111,8 @@ def test_cassa_edile_is_withheld_net_of_contributions_and_taxes() -> None:
         - _account(result, "credits")
     )
 
-    assert _item(result, "cassa_edile_accrual_") == Decimal("224.39")
-    assert withheld == Decimal("224.39") + Decimal("3.51")
+    assert _item(result, "cassa_edile_accrual_") == Decimal("224.29")
+    assert withheld == Decimal("224.29") + Decimal("3.51")
     assert result.period_net == (
         result.period_gross
         - _account(result, "employee_contributions")
@@ -120,14 +120,14 @@ def test_cassa_edile_is_withheld_net_of_contributions_and_taxes() -> None:
         - withheld
     )
     # Of the 18.5% the pay keeps only the 4.3% that covers its withholdings.
-    assert _item(result, "cassa_edile_2") - Decimal("224.39") == Decimal("67.95")
+    assert _item(result, "cassa_edile_2") - Decimal("224.29") == Decimal("67.92")
 
 
 def test_employer_cost_keeps_the_accrual() -> None:
     """The employer pays the 18.5% to the worker's account at the Cassa.
 
     Beside the gross: INPS, TFR, the Prevedi 0.0685 x 173 -> 12 and
-    Sanedil, 0.60% of (1,067.36 + 512.87 + 10.33) = 9.54, with the quota nazionale 3.51.
+    Sanedil, 0.60% of (1,067.41 + 512.08 + 10.38) = 9.54, with the quota nazionale 3.51.
     """
     result = _january(Decimal(173))
 
@@ -143,26 +143,26 @@ def test_employer_cost_keeps_the_accrual() -> None:
 
 
 def test_percentages_enter_the_tfr_base() -> None:
-    """Art. 33: 1,580.23 (the EDR is out) + 78.22 + 292.34 = 1,950.79."""
+    """Art. 33: 1,579.49 (the EDR is out) + 78.18 + 292.21 = 1,949.88."""
     result = _january(Decimal(173))
     (tfr,) = [d for d in result.decisions if d.capability == "tfr"]
 
-    assert tfr.inputs["base"] == Decimal("1950.79")
+    assert tfr.inputs["base"] == Decimal("1949.88")
 
 
 def test_a_month_with_ferie_pays_only_the_hours_worked() -> None:
     """40 hours of ferie, 133 worked: the ferie are the Cassa Edile's.
 
-    Minimo 1,067.36 x 133 / 173 = 820.57, contingenza 394.29, EDR 7.94;
-    riposi 4.95% and Cassa Edile 18.5% of 1,214.86: 60.14 and 224.75.
+    Minimo 6.17 x 133 = 820.61, contingenza 393.68, EDR 7.98;
+    riposi 4.95% and Cassa Edile 18.5% of 1,214.29: 60.11 and 224.64.
     """
     result = _january(Decimal(133))
 
-    assert _kind(result, "base_salary_earning") == Decimal("820.57")
-    assert _kind(result, "fixed_allowance_earning") == Decimal("402.23")
-    assert _kind(result, "hourly_percentage_earning") == Decimal("284.89")
+    assert _kind(result, "base_salary_earning") == Decimal("820.61")
+    assert _kind(result, "fixed_allowance_earning") == Decimal("401.66")
+    assert _kind(result, "hourly_percentage_earning") == Decimal("284.75")
     assert _kind(result, "leave_settlement_item") == 0
-    assert result.period_gross == Decimal("1507.69")
+    assert result.period_gross == Decimal("1507.02")
 
 
 def test_hours_unknown_leave_the_pay_out_with_a_missing_fact() -> None:
@@ -190,9 +190,9 @@ def test_percentage_decisions_name_their_clause() -> None:
         d.reason_code: d for d in result.decisions if ".percentages[" in d.rule
     }
 
-    assert decisions["hourly_percentage_paid"].amount == Decimal("78.22")
+    assert decisions["hourly_percentage_paid"].amount == Decimal("78.18")
     accrued = decisions["cassa_edile_accrued"]
-    assert accrued.inputs["accrual"] == Decimal("224.39")
+    assert accrued.inputs["accrual"] == Decimal("224.29")
     assert accrued.rule == "ccnl/edilizia-ance:hourly_pay.percentages[CASSA_EDILE]"
     assert accrued.source is not None
 
@@ -206,13 +206,13 @@ def test_part_time_is_paid_the_full_rate_on_its_hours() -> None:
     )
     result = _january(Decimal("86.5"), employment)
 
-    assert _kind(result, "base_salary_earning") == Decimal("533.68")
+    assert _kind(result, "base_salary_earning") == Decimal("533.71")
 
 
 def test_apprentice_is_paid_the_reduced_hourly_elements() -> None:
-    """Level 2 at 72%: minimo 899.14 and contingenza 371.83 a full month.
+    """Level 2 at 72%: minimo 899.60 and contingenza 371.95 a full month.
 
-    Riposi 4.95% of 1,270.97 = 62.91.
+    Riposi 4.95% of 1,271.55 = 62.94.
     """
     employment = replace(
         _OPERAIO,
@@ -221,8 +221,8 @@ def test_apprentice_is_paid_the_reduced_hourly_elements() -> None:
     )
     result = _january(Decimal(173), employment)
 
-    assert _kind(result, "base_salary_earning") == Decimal("899.14")
-    assert _item(result, "riposi_annui_") == Decimal("62.91")
+    assert _kind(result, "base_salary_earning") == Decimal("899.60")
+    assert _item(result, "riposi_annui_") == Decimal("62.94")
 
 
 def test_sick_days_are_not_deducted_from_the_hours() -> None:
@@ -260,10 +260,10 @@ def test_no_hours_worked_pay_no_percentage() -> None:
 
 
 def test_projection_counts_the_percentages_of_the_months_to_come() -> None:
-    """The tax year is projected on 1,961.12 a month, not on 1,590.56.
+    """The tax year is projected on 1,960.26 a month, not on 1,589.87.
 
-    January 1,961.12 and eleven months of the chain 1,590.56 with the 370.56
-    of percentages: a gross of 23,533.44, above the 20,000 of the somma
+    January 1,960.26 and eleven months of the chain 1,589.87 with the 370.39
+    of percentages: a gross of 23,523.12, above the 20,000 of the somma
     esente (L. 207/2024 art. 1 c. 4), which the run does not pay.
     """
     result = _january(Decimal(173))
@@ -278,11 +278,11 @@ def test_projection_counts_the_percentages_of_the_months_to_come() -> None:
 @pytest.mark.parametrize(
     ("level", "individual", "salary", "integration", "supplement", "riposi"),
     [
-        ("1", "0", "1067.36", "185.01", "158.02", "86.04"),
-        ("1", "100", "1067.36", "85.01", "168.02", "91.49"),
-        ("1", "300", "1067.36", "0", "188.02", "102.38"),
-        ("2", "0", "1248.81", "0", "176.52", "96.12"),
-        ("3", "0", "1387.56", "0", "190.67", "103.82"),
+        ("1", "0", "1067.41", "185.01", "158.02", "86.01"),
+        ("1", "100", "1067.41", "85.01", "168.02", "91.45"),
+        ("1", "300", "1067.41", "0", "188.02", "102.34"),
+        ("2", "0", "1249.06", "0", "176.52", "96.17"),
+        ("3", "0", "1387.46", "0", "190.67", "103.81"),
     ],
 )
 def test_caposquadra_base_and_qualified_worker_floor(
@@ -300,7 +300,7 @@ def test_caposquadra_base_and_qualified_worker_floor(
     10% of 1580.23 plus individual pay: 158.02/168.02/188.02.
     L3 ordinary 1387.56+519.16=1906.72, supplement 190.67.
     Riposi: 4.95% of own ordinary elements plus the supplement, not
-    the distinct integration (Art. 24(4)); L1 without individual 86.04.
+    the distinct integration (Art. 24(4)); L1 without individual 86.01.
     """
     capo = replace(
         _OPERAIO,

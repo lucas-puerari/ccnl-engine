@@ -140,12 +140,12 @@ def _blockers(result: PeriodResult) -> set[tuple[str, str]]:
 
 
 def test_the_table_of_the_province_is_paid() -> None:
-    """ITS 1.00 x 100 h, mensa 5.00 x 20 days, Cassa 2% and 0.5% of 645.87 + 100."""
+    """ITS 1.00 x 100 h, mensa 5.00 x 20 days, Cassa 2% and 0.5% of 646.00 + 100."""
     result = _run()
     amounts = _amounts(result)
     assert amounts["allowance_its_2026-03-regular"] == Decimal("100.00")
     assert amounts["allowance_mensa_2026-03-regular"] == Decimal("100.00")
-    assert amounts["base_salary_2026-03-regular"] == Decimal("645.87")
+    assert amounts["base_salary_2026-03-regular"] == Decimal("646.00")
     assert amounts["cassa_contributi_2026-03-regular_er"] == Decimal("14.92")
     assert amounts["cassa_contributi_2026-03-regular_emp"] == Decimal("3.73")
     assert "allowance_evr_2026-03-regular" not in amounts

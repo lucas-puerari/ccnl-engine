@@ -369,8 +369,9 @@
     },
     {
       "code": "evr",
-      "description": "EVR operai of the accordo territoriale 15 luglio 2025 (competence years 2025-2027; the EVR 2024 of the CCPL with the pay of March 2025, circolare 1/2025): paid once, with the April pay, on the ordinary hours worked in the year before at the hourly amount of the level, so outside a monthly amount; the amount of the payment month is a gap, the other months owe none; a company with one negative indicator pays 50%. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "description": "EVR operai of the accordo territoriale 15 luglio 2025 (competence years 2025-2027; the EVR 2024 of the CCPL with the pay of March 2025, circolare 1/2025): paid once, with the April pay, on the ordinary hours worked in the year before at the hourly amount of the level, so outside a monthly amount; the amount of the payment month is a gap, the other months owe none; a company with one negative indicator pays 50%. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included. At most 173 hours a month (CCNL art. 38, coordinated text of 2025, PDF p. 39).",
       "kind": "hourly_allowance",
+      "month_hours_cap": 173,
       "categories": [
         "operaio"
       ],

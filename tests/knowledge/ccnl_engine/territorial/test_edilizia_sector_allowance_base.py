@@ -18,13 +18,13 @@ pytestmark = pytest.mark.census("edilizia-ance")
 
 
 def test_the_allowance_of_firenze_is_in_the_percentages() -> None:
-    """October 2026: (1,971.72 / 173 + 1.46) x 176 = 2,262.87 at 4.95% and 18.5%."""
+    """October 2026: (8.40 + 3.00 + 1.46) x 176 = 2,263.36 at 4.95% and 18.5%."""
     result = building_payslip(
         "edilizia-ance 3 operaio", month=10, hours=176, province="IT-FI"
     )
     paid = {i.item_id.split("_2026")[0]: i.amount for i in result.pay_items}
-    assert paid["riposi_annui"] == Decimal("112.01")
-    assert paid["cassa_edile"] == Decimal("418.63")
+    assert paid["riposi_annui"] == Decimal("112.04")
+    assert paid["cassa_edile"] == Decimal("418.72")
 
 
 def test_every_table_counts_the_allowance() -> None:

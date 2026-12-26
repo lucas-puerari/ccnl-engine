@@ -875,8 +875,9 @@
     },
     {
       "code": "evr",
-      "description": "EVR operai of the full measure (4% of the minimi of 3 March 2022) the verbali di verifica of 15 January 2025 and 9 January 2026 found owed for 2025 and 2026, paid per ordinary hour from January (contratto integrativo 29 dicembre 2022); no amount from 2027. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "description": "EVR operai of the full measure (4% of the minimi of 3 March 2022) the verbali di verifica of 15 January 2025 and 9 January 2026 found owed for 2025 and 2026, paid per ordinary hour from January (contratto integrativo 29 dicembre 2022); no amount from 2027. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included. At most 173 hours a month (CCNL art. 38, coordinated text of 2025, PDF p. 39).",
       "kind": "hourly_allowance",
+      "month_hours_cap": 173,
       "categories": [
         "operaio"
       ],

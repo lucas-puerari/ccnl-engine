@@ -3,9 +3,9 @@
 Milan, April 2026, 192 hours worked and one paid holiday.  The rows D1
 (5.81 an hour) and D2 (5.17) are monthly 1,208.48 and 1,075.36 over the
 divisor 208 of art. 11; the holiday pays 9.6 hours (art. 17), so 201.6
-hours: D1 5.81 x 201.6 = 1,171.30, the ex contingenza 512.87 / 208 x 201.6
-= 497.09, the EDR 10.33 / 208 x 201.6 = 10.01; D2 5.17 x 201.6 = 1,042.27,
-its EDR 8.26 / 208 x 201.6 = 8.01.  Prevedi takes 0.0570 an hour of the
+hours: D1 5.81 x 201.6 = 1,171.30, the ex contingenza 512.87 / 208 = 2.47
+x 201.6 = 497.95, the EDR 0.05 x 201.6 = 10.08; D2 5.17 x 201.6 = 1,042.27,
+its EDR 0.04 x 201.6 = 8.06.  Prevedi takes 0.0570 an hour of the
 row b): 192 x 0.0570 = 10.94, 11 to the euro.  The Milan table of March
 2026 prices the ITS of the "guardiano, fattorino" at 1.04 and the EVR at
 0.22 an hour, on the 192 hours worked: 199.68 and 42.24.
@@ -98,11 +98,12 @@ def test_the_row_b_pays_208ths_and_96_holiday_hours() -> None:
     items, issues = _run("D1", 192)
 
     assert items["base_salary_"] == Decimal("1171.30")
-    assert items["allowance_CONTINGENZA_"] == Decimal("497.09")
-    assert items["allowance_EDR_"] == Decimal("10.01")
+    assert items["allowance_CONTINGENZA_"] == Decimal("497.95")
+    assert items["allowance_EDR_"] == Decimal("10.08")
     assert items["pension_fund_employer_"] == Decimal(11)
     assert items["allowance_its_"] == Decimal("199.68")
-    assert items["allowance_evr_"] == Decimal("42.24")
+    # Art. 38: "per un massimo di 173": 0.22 x 173
+    assert items["allowance_evr_"] == Decimal("38.06")
     assert "territorial_value_missing" not in issues
 
 
@@ -112,8 +113,8 @@ def test_the_row_c_pays_its_own_minimum_and_edr() -> None:
     items, _ = _run("D2", 192)
 
     assert items["base_salary_"] == Decimal("1042.27")
-    assert items["allowance_CONTINGENZA_"] == Decimal("497.09")
-    assert items["allowance_EDR_"] == Decimal("8.01")
+    assert items["allowance_CONTINGENZA_"] == Decimal("497.95")
+    assert items["allowance_EDR_"] == Decimal("8.06")
 
 
 def test_a_short_illness_pays_the_riposi_on_208ths() -> None:

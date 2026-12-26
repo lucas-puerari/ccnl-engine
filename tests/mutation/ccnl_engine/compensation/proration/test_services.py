@@ -302,7 +302,7 @@ def _hourly_request(
 
 
 def test_operaio_is_paid_the_hours_worked() -> None:
-    """Edilizia operaio, 160 hours: 2,158.26 x 160 / 173 = 1,996.08."""
+    """Edilizia operaio, 160 hours: 2,158.26 / 173 = 12.48, x 160 = 1,996.80."""
     proration = run_proration(
         _hourly_request(date(2020, 1, 1), Decimal(160)),
         load_ccnl(_EDILIZIA),
@@ -321,7 +321,7 @@ def test_operaio_is_paid_the_hours_worked() -> None:
         "ccnl/edilizia-ance:hourly_pay",
         "ccnl/edilizia-ance:hourly_divisor[2025-02-01]",
     ]
-    assert proration.apply(_CHAIN).base == Decimal("1996.08")
+    assert proration.apply(_CHAIN).base == Decimal("1996.80")
 
 
 def test_hours_replace_the_days_of_a_partial_month() -> None:
@@ -334,7 +334,7 @@ def test_hours_replace_the_days_of_a_partial_month() -> None:
     )
 
     assert proration.partial
-    assert proration.apply(_CHAIN).base == Decimal("998.04")
+    assert proration.apply(_CHAIN).base == Decimal("998.40")
 
 
 def test_hours_unknown_pay_nothing_and_name_the_fact() -> None:
@@ -369,7 +369,7 @@ def test_part_time_divides_by_the_part_time_hours() -> None:
     )
 
     assert proration.inputs()["hourly_divisor"] == Decimal("86.5")
-    assert proration.apply(half).base == Decimal("1079.13")
+    assert proration.apply(half).base == Decimal("1079.52")
 
 
 @pytest.mark.parametrize(

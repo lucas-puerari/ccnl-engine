@@ -972,8 +972,9 @@
     },
     {
       "code": "evr",
-      "description": "EVR operai of 3% (75% of the 4%) of the minimi in force on 30 September 2024, set from 1 October 2024 by the CIPL 6 dicembre 2024, art. 4, and printed by the Confindustria tables of 2025 and 2026; paid per ordinary hour; no amount from 2027; a company that proves the conditions of art. 38 pays less after the procedure. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "description": "EVR operai of 3% (75% of the 4%) of the minimi in force on 30 September 2024, set from 1 October 2024 by the CIPL 6 dicembre 2024, art. 4, and printed by the Confindustria tables of 2025 and 2026; paid per ordinary hour; no amount from 2027; a company that proves the conditions of art. 38 pays less after the procedure. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included. At most 173 hours a month (CCNL art. 38, coordinated text of 2025, PDF p. 39).",
       "kind": "hourly_allowance",
+      "month_hours_cap": 173,
       "categories": [
         "operaio"
       ],
@@ -2171,6 +2172,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "floor": {
         "base": "1600",
         "started_after": 13,
@@ -2276,6 +2278,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2347,6 +2350,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2418,6 +2422,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2489,6 +2494,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {

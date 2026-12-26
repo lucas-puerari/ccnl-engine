@@ -868,8 +868,9 @@
     },
     {
       "code": "evr",
-      "description": "EVR operai of the Reggio Emilia agreements (EVR unitario of the provincial accordi, circolari of the Cassa of 4 December 2024, 2025 and 2026), owed per ordinary hour worked, at most 173 a month, for the months of actual work from April to December of 2025, 2026 and 2027 (100% in 2025 and 2026, 75% in 2027 of the territorial base) in full when at least two company indicators are positive, 50% with one, none with none; January to March owe none; no amount from 2028. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "description": "EVR operai of the Reggio Emilia agreements (EVR unitario of the provincial accordi, circolari of the Cassa of 4 December 2024, 2025 and 2026), owed per ordinary hour worked, at most 173 a month, for the months of actual work from April to December of 2025, 2026 and 2027 (100% in 2025 and 2026, 75% in 2027 of the territorial base) in full when at least two company indicators are positive, 50% with one, none with none; January to March owe none; no amount from 2028. Elemento variabile della retribuzione (CCNL artt. 12 and 46): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included. At most 173 hours a month (CCNL art. 38, coordinated text of 2025, PDF p. 39).",
       "kind": "hourly_allowance",
+      "month_hours_cap": 173,
       "categories": [
         "operaio"
       ],

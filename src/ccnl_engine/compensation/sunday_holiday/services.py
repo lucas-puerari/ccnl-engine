@@ -26,6 +26,9 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.element.indemnity import in_tfr, outside_tfr
 from ccnl_engine.compensation.hourly.base import holidays_by_the_hour
 from ccnl_engine.compensation.sunday_holiday.ccnl_days import clause_days
+from ccnl_engine.compensation.sunday_holiday.former.services import (
+    former_holidays_by_the_hour,
+)
 from ccnl_engine.compensation.sunday_holiday.further.rules import further_days
 from ccnl_engine.compensation.sunday_holiday.permit.rules import permit_days
 from ccnl_engine.compensation.sunday_holiday.posting import (
@@ -246,16 +249,16 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
         "in aggiunta alla retribuzione mensile", with the payslip of the
         month, once), without such a holiday, when the CCNL pays none of
         them in the month, or for a worker whose holidays are paid as hours
-        (``holidays_by_the_hour``); the limitation of a holiday the CCNL
-        clause is not sourced for (and of a CCNL without a daily divisor the engine
-        applies), with a nil decision when nothing is paid; the
+        (``holidays_by_the_hour``), but its former holidays; the limitation of a
+        holiday the CCNL clause is not sourced for (and of a CCNL without a daily
+        divisor the engine applies), with a nil decision when nothing is paid; the
         earning, entry and decision of the paid holidays at the CCNL daily
         quota; with the pay of 4 November of a CCNL that carries it in a
         month of its own and of the days the clause pays once more; a nil
         decision of the holidays the worker takes as a permit.
     """
     if no_quota(ctx):
-        return SundayHoliday()
+        return former_holidays_by_the_hour(ctx)
     clause = clause_of(ctx)
     further = further_days(ctx, clause)
     owed = owed_days(clause, sundays(ctx), ctx.request.events) + further
