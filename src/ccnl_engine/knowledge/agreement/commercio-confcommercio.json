@@ -74,7 +74,7 @@
     "notes": [
       {
         "kind": "source",
-        "text": "Salary tables: five tranches of the rinnovo 22/03/2024 (paga base dal 1/4/2024, 1/3/2025, 1/11/2025, 1/11/2026, 1/2/2027) taken from the official tabelle retributive as perfected by the Accordo integrativo 28/03/2024 (rounding fixes on Q, I, II, VI vs the 22/03 ipotesi), read in the signed text published by Uiltucs (pp. 63-65 of the 2024 PDF)."
+        "text": "Salary tables: five tranches of the rinnovo 22/03/2024 (paga base dal 1/4/2024, 1/3/2025, 1/11/2025, 1/11/2026, 1/2/2027) taken from the official tabelle retributive of the Accordo integrativo 28/03/2024 (pp. 63-65 of the signed text of 2024)."
       },
       {
         "kind": "source",
@@ -82,11 +82,11 @@
       },
       {
         "kind": "info",
-        "text": "'contingenza_edr' is the tables' 'Contingenza + EDR' column (contingenza frozen since November 1993 per L. 438/1992 plus EDR 10,33); 'terzo_elemento_nazionale' is the 2,07 EUR element of Art. 215."
+        "text": "'contingenza_edr' is the 'Contingenza + EDR' column of the tables; 'terzo_elemento_nazionale' is the 2,07 EUR element of Art. 215, for the provinces that have no terzo elemento of their own."
       },
       {
         "kind": "info",
-        "text": "Indennità di funzione Quadri 260,76 EUR (Art. 129, 14 mensilità; the literal sum of the increments is 260,77, the tables carry 260,76); VII livello 'altri elementi' 5,16 EUR."
+        "text": "Indennità di funzione Quadri 260,76 EUR (Art. 129 of the text of 2019, 132 of that of 2026, 14 mensilità; the literal sum of the increments is 260,77, the tables carry 260,76); VII livello 'altri elementi' 5,16 EUR."
       },
       {
         "kind": "simplification",
@@ -104,11 +104,11 @@
       },
       {
         "kind": "info",
-        "text": "INPS: see the terziario sector rules (knowledge/sector/2026/terziario.json, knowledge/contribution/2026/terziario.json) (review of 2026-10-30)."
+        "text": "INPS: the rates of the terziario (contribution/2026/terziario.json), the sector of the commercial activities (art. 49 c. 1 d L. 88/1989)."
       },
       {
         "kind": "info",
-        "text": "CNEL code H011 confirmed by Il Sole 24 Ore / INPS UNIEMENS reference."
+        "text": "CNEL CODE: H011, archive of the CNEL, deposit 246574 (text of 2026)."
       },
       {
         "kind": "info",
@@ -142,15 +142,15 @@
       },
       {
         "kind": "info",
-        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 69): modelled in dual_apprenticeship (first level 50/50/65/70% of the qualified worker's pay by year of the contract, third level two then one level below the destination by half of the programme; training at the employer 10%, school hours unpaid). The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer rate of INPS circ. 108/2018 par. 3.4 (5%, or the 1.5% and 3% of a firm with up to nine employees in the first two years), without NASpI, the 0.30% and the dismissal contribution."
+        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 70 of the text of 2026): modelled in dual_apprenticeship (first level 50/50/65/70% of the qualified worker's pay by year of the contract, on the hours at the employer beyond those of the training plan, third level two then one level below the destination by half of the programme; training at the employer 10%, school hours unpaid). The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer rate of INPS circ. 108/2018 par. 3.4 (5%, or the 1.5% and 3% of a firm with up to nine employees in the first two years), without NASpI, the 0.30% and the dismissal contribution."
       },
       {
         "kind": "source",
-        "text": "Art. 54 b): the employer pays 60% of the gross pay on the days of a hospital stay, read as added to the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente'); the text does not say whether the 60% is instead the whole treatment the employer tops the INPS share up to, which would pay 50 points of the gross daily pay less on days 4-20 (60% in all against 50% + 60%). The INPS indemnity during the stay is not reduced to 2/5 for a worker without family dependants. The 60% of the gross pay on the days of a hospital stay is paid on top of the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente', maintainer decision of 2026-12-05)."
+        "text": "Art. 54 b): the employer pays 60% of the gross pay on the days of a hospital stay, read as added to the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente'); the text does not say whether the 60% is instead the whole treatment the employer tops the INPS share up to, which would pay 50 points of the gross daily pay less on days 4-20 (60% in all against 50% + 60%). INPS pays its indemnity at 2/5 during the stay, but for the day of the discharge, to a worker without dependants: the caller states has_dependants. The 60% of the gross pay on the days of a hospital stay is paid on top of the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente', maintainer decision of 2026-12-05)."
       },
       {
         "kind": "info",
-        "text": "OPERATORI DI VENDITA (protocollo aggiuntivo, TU 2019 printed p. 460): 'il personale con qualifica di Operatore di Vendita ha diritto a dieci scatti triennali', 15,50 (I categoria) and 14,46 (II categoria) from 1 October 1986, the cadence and count of the other levels; levels OV1 and OV2, ladder operatori_vendita, from the tables of the accordo integrativo of 28 March 2024 (scan pp. 64-65)."
+        "text": "OPERATORI DI VENDITA (protocollo aggiuntivo, text of 2019, PDF p. 461; text of 2026, PDF p. 501): 'il personale con qualifica di Operatore di Vendita ha diritto a dieci scatti triennali', 15,50 (I categoria) and 14,46 (II categoria) from 1 October 1986, the cadence and count of the other levels; levels OV1 and OV2, ladder operatori_vendita, from the tables of the accordo integrativo of 28 March 2024 (scan pp. 64-65)."
       },
       {
         "kind": "simplification",
@@ -186,7 +186,7 @@
       },
       {
         "kind": "source",
-        "text": "Protocollo operatori di vendita art. 27: in firms with more than seven operatori di vendita a company premium of 10% of the \"minimi garantiti previsti dall’art. 38 CCNL 5 marzo 1975\" is due. Those minimi are not in the Testo Unico 2019 nor in the accordo integrativo of 28 March 2024, so the premium is not paid. The premium is not paid: its base, the minimi of art. 38 CCNL 5 March 1975, no longer exists in the texts in force; a firm that pays it states it as an individual element (maintainer decision of 2026-12-05)."
+        "text": "Protocollo operatori di vendita art. 27: in firms with more than seven operatori di vendita a company premium of 10% of the \"minimi garantiti previsti dall’art. 38 CCNL 5 marzo 1975\" is due. Those minimi are not in the Testo Unico 2019 nor in the accordo integrativo of 28 March 2024, so its amount cannot be worked out and the engine does not pay it, though the text sets it up: a firm that owes it states it as an individual element (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "simplification",
@@ -216,7 +216,7 @@
         "kind": "simplification",
         "capability": "base_salary",
         "monetary_impact": "yes",
-        "text": "INDENNITÀ DI VACANZA CONTRATTUALE (art. 4, PDF pp. 26-27): the CCNL expires on 31 March 2027. Without a renewal, 'dopo un periodo di sei mesi dalla data di scadenza', or from the platform when later, the worker is owed for fourteen months 'un elemento provvisorio della retribuzione', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The forecast of 2027 is not published and the renewal is not known: the runs from 1 October 2027 do not hold it.",
+        "text": "INDENNITÀ DI VACANZA CONTRATTUALE (art. 4, PDF pp. 26-27): the CCNL expires on 31 March 2027. Without a renewal, 'dopo un periodo di sei mesi dalla data di scadenza', or from the platform when later, the worker is owed for fourteen months 'un elemento provvisorio della retribuzione', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The file holds neither a forecast for 2027 nor a renewal: the runs from 1 October 2027 do not have this element.",
         "limitation": {
           "variant": "vacancy_allowance_2027",
           "applies_when": {
@@ -5148,7 +5148,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "59210d83479e9c959a78646f5b1be25bbd27c8cb2c90d70624c86672bbbeae13",
+    "source_hash": "b5b5881532503ebf016264c083a6401eaa3354d83800d56cbede022255789fd9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12579,7 +12579,6 @@
         "independence": "separate_model",
         "checked": [
           "apprenticeship",
-          "coverage.notes",
           "parameters.employer_funds",
           "parameters.fourteenth_prior_extra_offset",
           "parameters.health_funds",
@@ -12624,7 +12623,6 @@
           "2026-12-23-ai-commercio-confcommercio-quota-per-absent-day",
           "2026-12-23-ai-commercio-operators-renewal",
           "2026-12-23-ai-commercio-fondo-est-joining-fee",
-          "2026-12-23-ai-commercio-reduced-week",
           "2026-12-23-ai-commercio-end-of-employment",
           "2026-12-23-ai-commercio-flexibility",
           "2026-12-24-ai-commercio-denied-sickness-suspension",
@@ -12667,7 +12665,8 @@
           "Part 7: no value differs. The parking protocol prints the two amounts of a day of availability and no weekly one: the weekly amounts of the file are their sums. The estate agents have 15%, 30%, 30% and 50% on the hour with the superminimi, no step past 48 hours and no premium of their own for ordinary night work. Fon.Te. asks 15.50 once, 11.88 of the firm and 3.62 of the worker.",
           "Part 7 finds ambiguous whether every Sunday is a 'giorno festivo' for the overtime of the estate agents: 30%, or 15% if not. The file takes 30%, because L. 260/1949 art. 2 counts the Sundays among the giorni festivi.",
           "Part 8: 'in un anno solare' of art. 190 is 365 days and not the year from 1 January; an illness from 1 September 2025 reaches the 180th day on 27 February 2026, and after 180 days from 16 June 2025 a sick day on 15 June 2026 is the 181st. It leaves open how a later year opens, and whether the ruling reaches art. 89: both declared in the note.",
-          "The holiday in a suspension: confirms nothing is owed in an unjustified absence or in another absence imputable to the worker; leans against the exclusion of the 4 November, declared in the note with 71.46."
+          "The holiday in a suspension: confirms nothing is owed in an unjustified absence or in another absence imputable to the worker; leans against the exclusion of the 4 November, declared in the note with 71.46.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 31 to 30, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes). With them go 1 of the 21 ids of rechecks, whose list the entry no longer covers: 2026-12-23-ai-commercio-reduced-week."
         ]
       },
       {
@@ -13167,6 +13166,182 @@
         "findings": [
           "MATCH: 30% on a holiday or a Sunday, 50% at night, not cumulable, with no difference by level; 80% is not supported. High confidence.",
           "OPEN for the reader (moderate): which of the two is due, 13.15 or 15.18 an hour on 1,700.00; it calls the 50% the reading for the worker, which the file takes. Art. 159, on the weekly rest, was not on its pages."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-commercio-confcommercio-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: comblind (9 packets, 102 questions; blind); commercio night on a holiday, QuAS, cash role, fourteenth, renewal allowances (7 packets, 56 questions; blind). Blind: the pages and the questions, without our values. The pay tables were read again blind on 26 December. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "coverage.notes",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.2.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.22.text",
+          "coverage.notes.23.text",
+          "coverage.notes.24.text",
+          "coverage.notes.25.text",
+          "coverage.notes.26.text",
+          "coverage.notes.27.text",
+          "coverage.notes.28.text",
+          "coverage.notes.29.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "levels[*].fixed_allowances[IND_CASSA]",
+          "parameters.accrual_rule",
+          "parameters.employer_funds",
+          "parameters.fourteenth_accrual",
+          "parameters.fourteenth_prior_extra_offset",
+          "parameters.health_funds",
+          "parameters.health_funds fondo_est",
+          "parameters.health_funds[ebt]",
+          "parameters.health_funds[fondo_est]",
+          "parameters.health_funds[quadrifor]",
+          "parameters.health_funds[quas]",
+          "parameters.health_funds[sanimpresa]",
+          "parameters.renewals[*].allowances",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.hours",
+          "work_rules.apprentice_sickness_rules",
+          "work_rules.commission_guarantee",
+          "work_rules.commission_pay",
+          "work_rules.fine_caps",
+          "work_rules.hire_cohorts",
+          "work_rules.injury_rules_by_level",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.injury.extra_months_until",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.military_recall",
+          "work_rules.late_tfr_interest",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules.flexibility",
+          "work_rules.leave_rules.period_hours",
+          "work_rules.leave_rules.permits",
+          "work_rules.leave_rules_by_level",
+          "work_rules.leave_rules_by_level[*].period_hours",
+          "work_rules.live_in_board",
+          "work_rules.notice",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_level",
+          "work_rules.study_permits",
+          "work_rules.subsector_rules",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.travel_allowance.agreed_diaria",
+          "work_rules.travel_allowance.relocation_child_share",
+          "work_rules.travel_allowance.relocation_days",
+          "work_rules.union_dues"
+        ],
+        "rechecks": [
+          "2026-12-17-ai-commercio-confcommercio-sales-operators-injury",
+          "2026-12-18-ai-commercio-confcommercio-sales-operators-leave",
+          "2026-12-18-ai-commercio-confcommercio-late-arrival",
+          "2026-12-18-ai-commercio-confcommercio-fimaa-sunday",
+          "2026-12-19-ai-commercio-confcommercio-scommesse-cohort",
+          "2026-12-19-ai-commercio-confcommercio-trieste-gorizia",
+          "2026-12-19-ai-commercio-confcommercio-fimaa-flexibility",
+          "2026-12-19-ai-commercio-injury-ratei",
+          "2026-12-19-ai-commercio-relocation-diaria",
+          "2026-12-19-ai-commercio-ov-transfer-days",
+          "2026-12-19-ai-commercio-fonte-enrolment-fee",
+          "2026-12-22-ai-commercio-gender-violence-leave",
+          "2026-12-22-ai-commercio-live-in-board",
+          "2026-12-22-ai-commercio-assistance-contribution",
+          "2026-12-22-ai-commercio-military-recall",
+          "2026-12-22-ai-commercio-study-permits",
+          "2026-12-22-ai-commercio-fimaa-programme",
+          "2026-12-22-ai-commercio-sales-operators-fine-diaria",
+          "2026-12-22-ai-commercio-sales-operators-diaria-absences",
+          "2026-12-23-ai-commercio-early-end",
+          "2026-12-23-ai-commercio-whole-text",
+          "2026-12-23-ai-commercio-commission-averages",
+          "2026-12-23-ai-commercio-confcommercio-supplement-tfr",
+          "2026-12-23-ai-commercio-confcommercio-fondo-est-unpaid-leave",
+          "2026-12-23-ai-commercio-audit-consulting-apprentices",
+          "2026-12-23-ai-commercio-omitted-fund",
+          "2026-12-23-ai-commercio-declared-readings",
+          "2026-12-23-ai-commercio-confcommercio-quota-per-absent-day",
+          "2026-12-23-ai-commercio-fondo-est-joining-fee",
+          "2026-12-23-ai-commercio-reduced-week",
+          "2026-12-23-ai-commercio-end-of-employment",
+          "2026-12-23-ai-commercio-flexibility",
+          "2026-12-23-ai-commercio-confcommercio-managers-overtime",
+          "2026-12-23-ai-commercio-confcommercio-union-dues",
+          "2026-12-23-ai-commercio-confcommercio-cash-role",
+          "2026-12-24-ai-commercio-denied-sickness-suspension",
+          "2026-12-24-ai-commercio-assistance-contribution-rate",
+          "2026-12-24-ai-commercio-live-in-board-notice",
+          "2026-12-24-ai-commercio-unjustified-absence",
+          "2026-12-24-ai-commercio-rolling-year",
+          "2026-12-24-ai-commercio-managers-dues-fine",
+          "2026-12-24-ai-commercio-confcommercio-renewal-allowances",
+          "2026-12-24-ai-commercio-confcommercio-leave-hours-of-accrual",
+          "2026-12-24-ai-commercio-confcommercio-quas-first-year",
+          "2026-12-24-ai-commercio-confcommercio-permits-unpaid-absence",
+          "2026-12-24-ai-commercio-confcommercio-unpaid-periods",
+          "2026-12-24-ai-commercio-confcommercio-fourteenth-accrual",
+          "2026-12-24-ai-commercio-confcommercio-absence-hour",
+          "2026-12-26-ai-commercio-confcommercio-night-holiday"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
+            "sha256": "76420e3a21e002e2cb37b71db515356ee260a239c7cf38e7df94f68b8f730016"
+          },
+          {
+            "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+            "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+          },
+          {
+            "url": "https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1",
+            "sha256": "5701a97dd70639aa718f949c7899aff33d313cb04e18b073649399a46dc6eb51"
+          },
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2024/07/Ccnl_Tds_Confcommercio_2023-2027_e_accordo_integrativo.pdf",
+            "sha256": "980356a766c5fad7450dd234052a9f311a2b66d732cb72b6632b354ffaf18001"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2025-04-10/Circolare%20n.%201-25.pdf",
+            "sha256": "cb3ecdc5d8254b24a2d8e853b7a015389fc69d2cbc4faa37a0de98faa6a94f45"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20152%20del%2018-08-2015.pdf",
+            "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
+          }
+        ],
+        "findings": [
+          "parameters.employer_funds, Fon.Te: 1.55% of the firm, 0.55% of the worker and 1.05% for an apprentice, read again blind on 26 December on the text of 2019, and on that of 2026 with the values in view.",
+          "work_rules.insured_absence, injury bands: one report counts days 4, 20 and 180 and the file 5, 21 and 181. It is a way of counting, from the day after the injury: no money moves.",
+          "Readings that the second model contradicts and the file keeps, declared; open: note 4: apprentice to level VI, second half: VI in the file ('per la prima meta' only), VII by the general rule of one level below. The file pays 147.89 a month more, full time, November 2026; note 18: the 5% over the base is an average of up to a year; month by month the text asks the base only, with a final settlement; the file pays 105% each month; note 19: average of the fixed part not computed; declared, 11.67 in its example.",
+          "Names of earlier entries that the file no longer has, listed here under the current one: parameters.renewals (was renewals).",
+          "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it."
         ]
       }
     ],

@@ -33,7 +33,7 @@
       },
       {
         "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "title": "Testo Unico 12 dicembre 2019 (sha256 18a2f10c...), the text before the one of 27 February 2026: Tabella I (p. 347), the base salaries from 1 January 2020.",
+        "title": "Testo Unico 12 dicembre 2019 (sha256 18a2f10c...), the text before the one of 27 February 2026: Tabella I (p. 347), the base salaries in force from 1 August 2017, here from 1 January 2020.",
         "kind": "altro",
         "url": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
         "pages": [],
@@ -5743,15 +5743,15 @@
     "notes": [
       {
         "kind": "source",
-        "text": "Base salary table effective from 01.01.2020 (Table I, CCNL 12.12.2019, confesercenti.it PDF)."
+        "text": "Base salary: Tabella I of the CCNL of 12 December 2019 (p. 347), printed as 'vigente dal 1° agosto 2017'. The file starts on 1 January 2020."
       },
       {
         "kind": "source",
-        "text": "Salary tables 2023-2027: the official tabelle retributive of the Accordo integrativo 28/03/2024 (CNEL 20279, pp. 2-3), which perfected the Art. 213 increases of the ipotesi 22/03/2024 (CNEL 20260) 'con la sistemazione degli arrotondamenti' (Q, I, II and VI differ by 1-5 cents from the ipotesi). Tranches 01/04/2023 (the acconto of the Protocollo 12/12/2022, CNEL 19967), 01/04/2024, 01/03/2025, 01/11/2025, 01/11/2026, 01/02/2027. base_salary is the 'Paga base' column; 'Contingenza + EDR' and 'Altri el.' (Q 260.76 indennità di funzione, VII 5.16) are fixed allowances."
+        "text": "Salary tables 2023-2027: the official tabelle retributive of the Accordo integrativo 28/03/2024 (CNEL 20279, pp. 2-3), which perfected the Art. 213 increases of the ipotesi 22/03/2024 (CNEL 20260) 'con la sistemazione degli arrotondamenti' (p. 1). Tranches 01/04/2023 (the acconto of the Protocollo 12/12/2022, CNEL 19967), 01/04/2024, 01/03/2025, 01/11/2025, 01/11/2026, 01/02/2027. base_salary is the 'Paga base' column; 'Contingenza + EDR' and 'Altri el.' (Q 260.76 indennità di funzione, VII 5.16) are fixed allowances."
       },
       {
         "kind": "source",
-        "text": "Seniority increment amounts from Art. 209 of the text of 2026, effective from 01.01.1990 (triennial, max 10)."
+        "text": "Seniority increment amounts from Art. 209 of the text of 2026, whose amounts are those in force from 1 January 1990: ten at most, one every three years, paid from the first day of the month after."
       },
       {
         "kind": "source",
@@ -5837,7 +5837,7 @@
       },
       {
         "kind": "info",
-        "text": "The una tantum of the Protocollo 12/12/2022 (EUR 200 + 150 at level IV with the January and March 2023 pay) is historic."
+        "text": "The una tantum of the Protocollo 12/12/2022 (CNEL 19967, p. 2: EUR 200 + 150 at level IV with the January and March 2023 pay) is not in the file: both dates are past."
       },
       {
         "kind": "info",
@@ -5859,11 +5859,11 @@
       },
       {
         "kind": "info",
-        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 70): modelled in dual_apprenticeship (first level 50/50/65/70% of the qualified worker's pay by year of the contract, third level two then one level below the destination by half of the programme; training at the employer 10%, school hours unpaid). The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer rate of INPS circ. 108/2018 par. 3.4 (5%, or the 1.5% and 3% of a firm with up to nine employees in the first two years), without NASpI, the 0.30% and the dismissal contribution."
+        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 70): modelled in dual_apprenticeship (first level 50/50/65/70% of the qualified worker's pay by year of the contract, on the hours at the employer beyond those of the training plan, third level two then one level below the destination by half of the programme; training at the employer 10%, school hours unpaid). The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer rate of INPS circ. 108/2018 par. 3.4 (5%, or the 1.5% and 3% of a firm with up to nine employees in the first two years), without NASpI, the 0.30% and the dismissal contribution."
       },
       {
         "kind": "source",
-        "text": "Art. 55 b): the employer pays 60% of the gross pay on the days of a hospital stay, read as added to the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente'); the text does not say whether the 60% is instead the whole treatment the employer tops the INPS share up to, which would pay 50 points of the gross daily pay less on days 4-20 (60% in all against 50% + 60%). The INPS indemnity during the stay is not reduced to 2/5 for a worker without family dependants. The 60% of the gross pay on the days of a hospital stay is paid on top of the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente', maintainer decision of 2026-12-05)."
+        "text": "Art. 55 b): the employer pays 60% of the gross pay on the days of a hospital stay, read as added to the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente'); the text does not say whether the 60% is instead the whole treatment the employer tops the INPS share up to, which would pay 50 points of the gross daily pay less on days 4-20 (60% in all against 50% + 60%). INPS pays its indemnity at 2/5 during the stay, but for the day of the discharge, to a worker without dependants: the caller states has_dependants. The 60% of the gross pay on the days of a hospital stay is paid on top of the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente', maintainer decision of 2026-12-05)."
       },
       {
         "kind": "info",
@@ -5873,7 +5873,7 @@
         "kind": "simplification",
         "capability": "base_salary",
         "monetary_impact": "yes",
-        "text": "INDENNITÀ DI VACANZA CONTRATTUALE (art. 4, pp. 17-18): the CCNL expires on 31 March 2027 (art. 261). Without a renewal, 'dopo un periodo di sei mesi dalla data di scadenza del CCNL', or from the platform when later, the worker is owed 'un elemento provvisorio della retribuzione (c.d. indennità di vacanza contrattuale), per quattordici mensilità', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The forecast of 2027 is not published and the renewal is not known: the runs from 1 October 2027 do not hold it.",
+        "text": "INDENNITÀ DI VACANZA CONTRATTUALE (art. 4, pp. 17-18): the economic part of the CCNL expires on 31 March 2027 (art. 261), and the contract renews itself 'se non disdetto' six months before. Without a renewal, 'dopo un periodo di sei mesi dalla data di scadenza del CCNL', or from the platform when later, the worker is owed 'un elemento provvisorio della retribuzione (c.d. indennità di vacanza contrattuale), per quattordici mensilità', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The file holds neither a forecast for 2027 nor a renewal: the runs from 1 October 2027 do not have this element.",
         "limitation": {
           "variant": "vacancy_allowance_2027",
           "applies_when": {
@@ -5895,7 +5895,7 @@
       {
         "kind": "info",
         "capability": "termination_notice",
-        "text": "CONVENTIONAL SENIORITY (Allegato 6, art. 108 of the CCNL of 1994, p. 206): 'agli effetti del preavviso o della relativa indennità sostitutiva', one year for the war disabled, six months for each decoration or wound of war, six months for each year of campaign (three for a part of more than six months), together up to thirty-six months. The caller states the sum as NoticeIndemnityEvent.conventional_seniority_months: the titles, declared at the hire on pain of loss, and their use once in a career are facts of the worker. DECLARED READING: they lengthen the notice the employer owes; the text does not say whether they lengthen that of a resignation too, which stays as it is (the reading more favourable to the worker)."
+        "text": "CONVENTIONAL SENIORITY (Allegato 6, art. 108 of the CCNL of 1994, p. 206): 'agli effetti del preavviso o della relativa indennità sostitutiva', one year for the war disabled, six months for each decoration or wound of war, six months for each year of campaign (three for a part 'superiori ad almeno sei mesi'), together up to thirty-six months. The caller states the sum as NoticeIndemnityEvent.conventional_seniority_months: the titles, declared at the hire on pain of loss, and their use once in a career are facts of the worker. DECLARED READING: they lengthen the notice the employer owes; the text does not say whether they lengthen that of a resignation too, which stays as it is (the reading more favourable to the worker)."
       },
       {
         "kind": "info",
@@ -5911,7 +5911,7 @@
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
     "verification_status": "unverified",
-    "source_hash": "32204d065f8db6d842697885ac6adbbc7a22e81e6990c29996dd075be84c3ef8",
+    "source_hash": "9c07194817a7038d5095d8d6043220a21dfb152dea3f8b9190fa89d94225b930",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11707,7 +11707,8 @@
         ],
         "findings": [
           "- R1 — MATCH: 5% base-pay cash allowances; OV absence not proof of disqualification. - R2 — MATCH: 42h/182 and 45h/195. - R3 — UNVERIFIABLE in part: apprentice-level payment and promotion interpretation not explicit; other seniority values MATCH. - R4 — MATCH for 100% less INPS; weekday/Sunday and comporto restrictions UNVERIFIABLE. - R5 — MATCH for 100% less INAIL/ordinary payment; weekday/Sunday and 4 October extension UNVERIFIABLE. - R6 — MATCH for 60/90/100 and day offsets; injury-day pay and INAIL condition not encoded in checked fields. - R7 — MATCH: apprentice 80% from day 5, 90% from day 21. - R8 — MATCH: workplace patron is an art. 154 holiday under art. 191. - R9 — MATCH for patron; 4 October statutory and Sunday restrictions UNVERIFIABLE here. - R10 — MATCH for express apprentice sickness amounts, duration/probation; INPS stacking, year interpretation, holiday exclusion UNVERIFIABLE. - R11 — MATCH: both operator pay series and €15.50/€14.46 increments; model start not original effective date. - R12 — MATCH for provincial/national third-element rules; actual provincial figures UNVERIFIABLE. - R13 — MATCH: beyond weekly hour 48 → 20%, hours 41–48 → 15%. - R14 — MATCH for renewal's table/installments, contractual reductions and diaria; apprentice timing and separate-taxation legal claim UNVERIFIABLE. - R15 — MATCH for corrected provenance of renewal and sickness; INPS-l",
-          "Corrected: note 18 said the 182 and 195 divisors were not derived; they are (week_divisors). Unverifiable items concern statute details outside the CCNL, not its values."
+          "Corrected: note 18 said the 182 and 195 divisors were not derived; they are (week_divisors). Unverifiable items concern statute details outside the CCNL, not its values.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 19 to 14, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes, coverage.notes.21.text, meta.sources.1.title, work_rules.notice.provenance.note, work_rules.sickness_rules.provenance.transformation). With them go 4 of the 15 ids of rechecks, whose list the entry no longer covers: 2026-11-08-ai-terziario-confesercenti-injury-integration, 2026-11-14-ai-provincial-elements, 2026-11-28-ai-confesercenti-close, 2026-12-10-ai-terziario-confesercenti-stale-notes."
         ],
         "independence": "separate_model",
         "checked": [
@@ -11717,7 +11718,6 @@
           "work_rules.sickness_rules.holiday",
           "work_rules.insured_absence.injury.holiday",
           "work_rules.insured_absence.injury",
-          "coverage.notes",
           "work_rules.insured_absence.injury.apprentice_bands",
           "work_rules.apprentice_sickness_rules",
           "levels.OV1",
@@ -11725,11 +11725,7 @@
           "parameters.seniority_increments.amount_by_level",
           "work_rules.time_supplements.overtime_bands",
           "parameters.una_tantum",
-          "work_rules.travel_allowance",
-          "coverage.notes.21.text",
-          "meta.sources.1.title",
-          "work_rules.notice.provenance.note",
-          "work_rules.sickness_rules.provenance.transformation"
+          "work_rules.travel_allowance"
         ],
         "rechecks": [
           "2026-11-01-ai-cashier-allowance",
@@ -11737,16 +11733,12 @@
           "2026-11-06-ai-terziario-confesercenti-apprentice-seniority",
           "2026-11-08-ai-terziario-confesercenti-holiday-in-sickness",
           "2026-11-08-ai-terziario-confesercenti-injury-holiday",
-          "2026-11-08-ai-terziario-confesercenti-injury-integration",
           "2026-11-08-ai-terziario-confesercenti-injury-apprentice-bands",
           "2026-11-08-ai-terziario-confesercenti-patron-holiday",
           "2026-11-09-ai-commerce-local-absence",
           "2026-11-13-ai-terziario-confesercenti-apprentice-sickness",
           "2026-11-13-ai-terziario-confesercenti-sales-operators",
-          "2026-11-14-ai-provincial-elements",
-          "2026-11-14-ai-48th-hour",
-          "2026-11-28-ai-confesercenti-close",
-          "2026-12-10-ai-terziario-confesercenti-stale-notes"
+          "2026-11-14-ai-48th-hour"
         ]
       },
       {
@@ -12346,14 +12338,11 @@
         "independence": "separate_model",
         "checked": [
           "apprenticeship",
-          "coverage.notes",
-          "dual_apprenticeship",
           "levels",
           "levels.fixed_allowances",
           "parameters",
           "parameters.employer_funds",
           "parameters.fourteenth_prior_extra_offset",
-          "parameters.health_funds",
           "parameters.una_tantum",
           "work_rules",
           "work_rules.absence_rules",
@@ -12391,23 +12380,17 @@
           "2026-12-23-ai-month-of-leave",
           "2026-12-23-ai-terziario-confesercenti-sickness-holiday-gross",
           "2026-12-23-ai-fourth-of-october",
-          "2026-12-23-ai-terziario-confesercenti-2026-text",
           "2026-12-23-ai-terziario-confesercenti-quota-per-absent-day",
           "2026-12-23-ai-terziario-confesercenti-categories",
-          "2026-12-23-ai-terziario-confesercenti-operators-tfr",
-          "2026-12-23-ai-terziario-confesercenti-paga-base",
           "2026-12-23-ai-terziario-confesercenti-sector-protocols",
           "2026-12-23-ai-terziario-confesercenti-commission-pay",
           "2026-12-23-ai-terziario-confesercenti-travel",
           "2026-12-23-ai-terziario-confesercenti-absences",
-          "2026-12-23-ai-terziario-confesercenti-frequent-events",
           "2026-12-23-ai-terziario-confesercenti-managers-overtime",
           "2026-12-23-ai-terziario-confesercenti-union-dues",
           "2026-12-23-ai-terziario-confesercenti-end-of-employment",
           "2026-12-23-ai-terziario-confesercenti-trieste-gorizia",
-          "2026-12-23-ai-terziario-confesercenti-annexed-apprentices",
-          "2026-12-24-ai-terziario-confesercenti-sickness-year",
-          "2026-12-24-ai-terziario-confesercenti-whole-text"
+          "2026-12-23-ai-terziario-confesercenti-annexed-apprentices"
         ],
         "outcome": "corrected",
         "sources": [
@@ -12433,7 +12416,8 @@
           "Corrected, no amount moves: two notes of the coverage still said that the base salary is the 'Totale mensile' column and that the second half of an apprenticeship to level VI is paid at level VII; the data already had the 'Paga base' column and level VI.",
           "A quote of the first reading, art. 106 'o con contratto a tempo determinato', is not on the page (p. 69, image): the enrolment in ASTER is of the permanent workers.",
           "The text is silent or ambiguous where the file declares its reading: the 180 days of 'un anno solare' (art. 190), the top-up when INPS pays nothing in the carenza (art. 191), the workers of Trieste and Gorizia hired again (Allegato 4), the use of the value of the board and lodging (art. 233), the commissions in the day of pay of a fine (protocol 1 arts. 7, 15 and 22), the overtime of an estate agent on a Sunday, which art. 8 of protocol 4 does not name (30% as a festivo, L. 260/1949).",
-          "Not in the text: the amount of the contribution of the quadri due once at the enrolment (art. 108 only raises it by 38 euro), the rate of the employer for CO.RE.SI. (art. 46)."
+          "Not in the text: the amount of the contribution of the quadri due once at the enrolment (art. 108 only raises it by 38 euro), the rate of the employer for CO.RE.SI. (art. 46).",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 39 to 36, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes, dual_apprenticeship, parameters.health_funds). With them go 6 of the 22 ids of rechecks, whose list the entry no longer covers: 2026-12-23-ai-terziario-confesercenti-2026-text, 2026-12-23-ai-terziario-confesercenti-operators-tfr, 2026-12-23-ai-terziario-confesercenti-paga-base, 2026-12-23-ai-terziario-confesercenti-frequent-events, 2026-12-24-ai-terziario-confesercenti-sickness-year, 2026-12-24-ai-terziario-confesercenti-whole-text."
         ]
       },
       {
@@ -12676,6 +12660,186 @@
           "MATCH: the sums out of the TFR base, and the pay of the normal work in place of the indemnities of INPS and INAIL. OPEN for the reader (medium): that the commissions of the days away are in it; the file takes them in, the reading for the worker, since they are part of the pay the worker 'avrebbe avuto diritto' to.",
           "OPEN for the reader (moderate): which premium is due at night on a holiday, the two not being cumulable; 13.15 or 15.18 an hour on 1,700.00. The file takes the 50%, the reading for the worker. It was asked about a holiday that is not a Sunday; the clause names the two together ('nei giorni festivi o la domenica').",
           "The payslip of March 2026 at level VI was computed by another payroll program on its Commercio Confcommercio table, equal to this agreement at that level and date: base salary, gross and TFR are the same to the cent, the other differences are in the validation packet."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-terziario-confesercenti-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: confesercenti parts 1 to 5 (5 packets, 59 questions; blind); confesercenti-recheck, 23 December (8 packets, 48 questions; the pages first and the clauses written down, then our values in view, to compare); confesercenti with dmo (overtime, sickness) (3 packets, 10 questions; blind); sickness of the tourism firms (5 packets, 32 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries. Added at 11:29: a blind reading on the parental leave by the hour.",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "coverage.notes",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.2.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.22.text",
+          "coverage.notes.23.text",
+          "coverage.notes.24.text",
+          "coverage.notes.25.text",
+          "coverage.notes.26.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "dual_apprenticeship",
+          "levels",
+          "levels.OV1",
+          "levels.OV2",
+          "levels.fixed_allowances",
+          "levels[*].fixed_allowances[IND_CASSA]",
+          "meta.sources.1.title",
+          "parameters",
+          "parameters.accrual_rule",
+          "parameters.employer_funds",
+          "parameters.fourteenth_accrual",
+          "parameters.fourteenth_prior_extra_offset",
+          "parameters.health_funds",
+          "parameters.renewals",
+          "parameters.seniority_increments",
+          "parameters.seniority_increments.amount_by_level",
+          "parameters.una_tantum",
+          "work_rules",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.hours",
+          "work_rules.apprentice_sickness_rules",
+          "work_rules.capability_basis",
+          "work_rules.commission_guarantee",
+          "work_rules.commission_pay",
+          "work_rules.fine_caps",
+          "work_rules.hire_cohorts",
+          "work_rules.injury_rules_by_level",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.injury.apprentice_bands",
+          "work_rules.insured_absence.injury.holiday",
+          "work_rules.insured_absence.maternity",
+          "work_rules.late_tfr_interest",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules.ferie_accrual.month_credit",
+          "work_rules.leave_rules.period_hours",
+          "work_rules.leave_rules.permits",
+          "work_rules.leave_rules_by_level",
+          "work_rules.leave_rules_by_level[*].period_hours",
+          "work_rules.live_in_board",
+          "work_rules.notice",
+          "work_rules.notice.provenance.note",
+          "work_rules.parental_hourly",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.holiday",
+          "work_rules.sickness_rules.provenance.transformation",
+          "work_rules.sickness_rules_by_level",
+          "work_rules.study_permits",
+          "work_rules.subsector_rules",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.week_divisors",
+          "work_rules.travel_allowance",
+          "work_rules.union_dues"
+        ],
+        "rechecks": [
+          "2026-11-01-ai-cashier-allowance",
+          "2026-11-01-ai-week-divisors",
+          "2026-11-06-ai-terziario-confesercenti-apprentice-seniority",
+          "2026-11-08-ai-terziario-confesercenti-holiday-in-sickness",
+          "2026-11-08-ai-terziario-confesercenti-injury-holiday",
+          "2026-11-08-ai-terziario-confesercenti-injury-integration",
+          "2026-11-08-ai-terziario-confesercenti-injury-apprentice-bands",
+          "2026-11-08-ai-terziario-confesercenti-patron-holiday",
+          "2026-11-09-ai-commerce-local-absence",
+          "2026-11-13-ai-terziario-confesercenti-apprentice-sickness",
+          "2026-11-13-ai-terziario-confesercenti-sales-operators",
+          "2026-11-14-ai-provincial-elements",
+          "2026-11-14-ai-48th-hour",
+          "2026-11-28-ai-confesercenti-close",
+          "2026-12-10-ai-terziario-confesercenti-stale-notes",
+          "2026-12-22-ai-terziario-confesercenti-fonte-enrolment-fee",
+          "2026-12-23-ai-patron-saint-holiday",
+          "2026-12-23-ai-terziario-confesercenti-sickness-holiday-gross",
+          "2026-12-23-ai-fourth-of-october",
+          "2026-12-23-ai-terziario-confesercenti-2026-text",
+          "2026-12-23-ai-terziario-confesercenti-quota-per-absent-day",
+          "2026-12-23-ai-terziario-confesercenti-categories",
+          "2026-12-23-ai-terziario-confesercenti-operators-tfr",
+          "2026-12-23-ai-terziario-confesercenti-paga-base",
+          "2026-12-23-ai-terziario-confesercenti-sector-protocols",
+          "2026-12-23-ai-terziario-confesercenti-commission-pay",
+          "2026-12-23-ai-terziario-confesercenti-travel",
+          "2026-12-23-ai-terziario-confesercenti-absences",
+          "2026-12-23-ai-terziario-confesercenti-frequent-events",
+          "2026-12-23-ai-terziario-confesercenti-managers-overtime",
+          "2026-12-23-ai-terziario-confesercenti-union-dues",
+          "2026-12-23-ai-terziario-confesercenti-end-of-employment",
+          "2026-12-23-ai-terziario-confesercenti-trieste-gorizia",
+          "2026-12-23-ai-terziario-confesercenti-annexed-apprentices",
+          "2026-12-23-ai-terziario-confesercenti-cash-role",
+          "2026-12-24-ai-terziario-confesercenti-sickness-year",
+          "2026-12-24-ai-terziario-confesercenti-whole-text",
+          "2026-12-24-ai-terziario-confesercenti-leave-hours-of-accrual",
+          "2026-12-24-ai-terziario-confesercenti-fourteenth-accrual",
+          "2026-12-24-ai-terziario-confesercenti-absence-hour",
+          "2026-12-25-ai-terziario-confesercenti-unpaid-periods",
+          "2026-12-26-ai-terziario-confesercenti-production"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163",
+            "sha256": "e5d819cc8a79fdc74aa284891b9305be0a5572837777f7d156a80aa61f79015c"
+          },
+          {
+            "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+            "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+          },
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2024//20279.pdf",
+            "sha256": "31788db6977a060829e19b5f4a6f2ed5528d774a62c14be677e55cf2076b7870"
+          },
+          {
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2024//20260.pdf",
+            "sha256": "3b40cf4b51935290efb18c1ff22b3d1a51f7cd09720dc204c0f4295d3cf26cd9"
+          },
+          {
+            "url": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
+            "sha256": "18a2f10cf41209a56523473660321348214c1d8d54900257cf805ad8488f7ec0"
+          },
+          {
+            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20152%20del%2018-08-2015.pdf",
+            "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
+          }
+        ],
+        "findings": [
+          "parameters.health_funds, CO.RE.SI., not settled in one part: the 0.10% of the worker was read; the rate of the employer is not printed and is 0 in the file, declared.",
+          "parameters.health_funds, CO.RE.SI.: one report leaves the paid overtime out of the base of the 0.10% (0.12 a month in its example). OPEN.",
+          "work_rules.time_supplements: the reader defines the managers without overtime by their duties and not by levels I and II: at another level an hour of overtime is due for each hour. The rule of the file says so.",
+          "Readings that the second model contradicts and the file keeps, declared; open: note 7: apprentices' one-off 'riproporzionata in base al trattamento economico': the file takes the amount of the level paid at the instalment; note 19: the text says permits 'potranno essere fruiti' by 30 June; that the rest is paid in June is a reading.",
+          "The second model contradicts these notes; read again on the page, the file is right: note 13: art. 212 counts the provincial third elements in the pay; note 24: premium_on_actual_pay is true in the file: both bases are there.",
+          "Words corrected on 26 December 2026, no value changed: note 0: Table I is in force from August 2017; January 2020 changes the totals by cents; meta.sources.1.title: as S1.",
+          "Names of earlier entries that the file no longer has, listed here under the current one: work_rules.leave_rules.permits (was work_rules.leave_rules.permits.ex_festivita.month_credit, work_rules.leave_rules.permits.rol.month_credit).",
+          "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it.",
+          "Note 21: the 60% of a hospital stay on top of the INPS indemnity is a reading; the words do not say whether 60% is the whole. OPEN: 50 points of the gross daily pay on days 4 to 20.",
+          "meta.sources[1].title: the page has the base salaries under the date of 1 August 2017 and gives new totals alone from 1 January 2020; January 2020 as their first day is a choice of the file.",
+          "'parameters' and 'work_rules' are listed whole: on 23 December the reader compared every encoded clause with its page, part by part, and later packets read the rest.",
+          "work_rules.parental_hourly: art. 202 has no rule by the hour, and INPS circular 152/2015 gives then half of the average day, the same as the file. That circular calls the rule experimental for 2015 alone; that it is in force today is on none of the pages read."
         ]
       }
     ]
