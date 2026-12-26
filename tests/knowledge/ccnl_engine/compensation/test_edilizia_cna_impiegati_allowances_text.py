@@ -63,7 +63,7 @@ def test_a_superminimo_absorbs_the_tunnel() -> None:
     ("role", "pay"),
     [
         ("", "169.25"),
-        # n. 9 and n. 5 of art. 48 are not in the list of art. 57
+        # n. 10 of art. 48 in the signed text is not in the list of art. 57
         (" cash_handler_with_error_liability", "169.25"),
         # (2,168.95 + 82.30) / 173 x 10 x 1.35
         (" laureato_tecnico_amministrativo", "175.68"),

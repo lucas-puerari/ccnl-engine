@@ -1862,6 +1862,43 @@
       "remediation": "No remediation for the tested clause."
     },
     {
+      "id": "part_time_elastic_hours",
+      "institute": "part_time",
+      "variant": "elastic_hours",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Art. 97"
+      },
+      "discriminant": "elastic_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules/time_supplements",
+      "calculation": "src/ccnl_engine: working_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_hours_of_a_part_time[3 operaio-elastica_aumento-134.88]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_elements_of_the_part_time_hour[added]"
+      ],
+      "remediation": "No remediation for the tested clause."
+    },
+    {
+      "id": "part_time_flexible_placement",
+      "institute": "part_time",
+      "variant": "flexible_placement",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Art. 97"
+      },
+      "discriminant": "flexible_placement",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules/time_supplements",
+      "calculation": "src/ccnl_engine: working_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_hours_of_a_part_time[3 operaio-elastica_collocazione-11.24]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_hours_of_a_part_time[5 impiegato-elastica_collocazione-12.54]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_elements_of_the_part_time_hour[moved]"
+      ],
+      "remediation": "No remediation for the tested clause."
+    },
+    {
       "id": "part_time_proportional_pay",
       "institute": "part_time",
       "variant": "proportional_pay",
@@ -1874,11 +1911,28 @@
       "calculation": "src/ccnl_engine: part_time",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_pay_of_a_part_time"
+      ],
+      "remediation": "No remediation for the tested clause."
+    },
+    {
+      "id": "part_time_supplementary_hours",
+      "institute": "part_time",
+      "variant": "supplementary_hours",
+      "source": {
+        "document_id": "ccnl-edilizia-artigiani-pmi-2025",
+        "section": "Art. 97"
+      },
+      "discriminant": "supplementary_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules/time_supplements",
+      "calculation": "src/ccnl_engine: working_time",
+      "state": "implemented",
+      "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_hours_of_a_part_time[3 operaio-supplementare-134.88]",
-        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_hours_of_a_part_time[3 operaio-elastica_aumento-134.88]",
-        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_hours_of_a_part_time[3 operaio-elastica_collocazione-11.24]",
         "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_hours_of_a_part_time[5 impiegato-supplementare-150.45]",
-        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_hours_of_a_part_time[5 impiegato-elastica_collocazione-12.54]"
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_elements_of_the_part_time_hour[supplementary]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_elements_of_the_part_time_hour[cash]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_elements_of_the_part_time_hour[direttivo]"
       ],
       "remediation": "No remediation for the tested clause."
     },
@@ -3002,11 +3056,13 @@
         "section": "Art. 91"
       },
       "discriminant": "representatives_contribution",
-      "rule": "ccnl/edilizia-artigianato-cna:union_leave",
-      "calculation": "union_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 91 B (PDF p. 135) rests on the accord of 23 November 2016, Allegato G, and the last lines (pp. 136-137) still pay 'gli importi di cui al punto 5) dell’Accordo medesimo' through the Cassa Edile: Allegato G (pp. 180-185) has no point 5 and no amount. The words were written for the accord of 21 July 1988, whose point 5 sets 7,500 + 1,500 lire a year for each employee, 4.65 euro (Allegato G of the CCNL of 15 June 2000, CNEL archive 4845). Whether that sum is still owed, and to whom, is open: a firm that pays it states it with a BilateralFundEvent."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/coverage/notes/14",
+      "calculation": "src/ccnl_engine: BilateralFundEvent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_other_clauses_text.py::test_the_union_contribution_the_firm_states"
+      ],
+      "remediation": "Art. 91 B (PDF pp. 135-137) and Allegato G (pp. 180-185) set no amount: the engine posts none by itself, a firm that owes it states it with a BilateralFundEvent. The test states 4.65, the last amount found: 7,500 and 1,500 lire a year, point 5 of the accord of 21 July 1988 in the CCNL of 15 June 2000 (CNEL 4845), to which the text in force does not point any more."
     },
     {
       "id": "unpaid_leave_aspettativa",

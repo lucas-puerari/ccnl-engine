@@ -146,7 +146,7 @@
       },
       {
         "kind": "info",
-        "text": "STATED BY THE EMPLOYER: the hours of union bodies and of assembly of an operaio (Art. 91, PDF pp. 134-135: eight a month and ten a year), counted in PeriodFacts.ordinary_hours_worked; the damages withheld (Arts. 32, 60 and 88 F, pp. 61, 90 and 133; at most a tenth of the stipendio minimo a month for an impiegato) and an advance of the wage guarantee refused by INPS (Art. 12, p. 35), as a PersonalWithholding of kind EMPLOYER_ADVANCE; the EVR and the allowances of the local agreement (Art. 42, pp. 72-75), as second-level elements; the integration up to the pay of the province of the works (Art. 24 A, p. 48), as the ITS of that province. The resignation after a suspension of more than two weeks (Art. 12, p. 35) has the notice indemnity with EmploymentPeriod.just_cause true; the run then charges the firm the NASpI contribution, which follows from the INPS rule on the resignations for just cause (L. 92/2012 art. 2 c. 31, INPS circ. 44/2013 par. 1), not from the CCNL. The engine checks none of these limits."
+        "text": "STATED BY THE EMPLOYER: the hours of union bodies and of assembly of an operaio (Art. 91, PDF pp. 134-135: eight a month and ten a year), counted in PeriodFacts.ordinary_hours_worked; the damages withheld (Arts. 32, 60 and 88 F, pp. 61, 90 and 133; at most a tenth of the stipendio minimo a month for an impiegato) and an advance of the wage guarantee refused by INPS (Art. 12, p. 35), as a PersonalWithholding of kind EMPLOYER_ADVANCE; the EVR and the allowances of the local agreement (Art. 42, pp. 72-75), as second-level elements; the integration up to the pay of the province of the works (Art. 24 A, p. 48), as the ITS of that province. The resignation after a suspension of more than two weeks (Art. 12, p. 35) has the notice indemnity with EmploymentPeriod.just_cause true; the run then charges the firm the NASpI contribution, which follows from the INPS rule on the resignations for just cause (L. 92/2012 art. 2 c. 31, INPS circ. 44/2013 par. 1), not from the CCNL. The contribution for the union representatives: Art. 91 B (pp. 135-137) and the accord of 23 November 2016 it recalls (Allegato G, pp. 180-185) set no amount, so the engine posts none; a firm that owes one states it with a BilateralFundEvent. 4.65 a year for each employee (7,500 and 1,500 lire) is the last amount found, point 5 of the accord of 21 July 1988 printed in the CCNL of 15 June 2000 (CNEL 4845); the text in force does not point to that accord any more. The engine checks none of these limits."
       },
       {
         "kind": "simplification",
@@ -219,6 +219,10 @@
             }
           ]
         }
+      },
+      {
+        "kind": "info",
+        "text": "THE NUMBERS OF ART. 48: the text signed on 15 October 2025 (CNEL 224212, sha256 2f0ed6307013..., PDF p. 68) numbers the list of Art. 48 1 to 4 and then from 6 (6 indennità speciale, 7 scatti, 8 continuous premiums, 9 provvigioni, 10 cassa, 11 mensa, 12 gallery, 13 any other allowance); the print (PDF pp. 84-85) numbers it 1 to 15, and the clauses recall the same numbers in both. The overtime, night and holiday premiums (Art. 57) and the Saturday (Art. 47) follow the signed text: the scatti are in. The part time (Art. 97) follows the print, and the elements 1 to 12 of the extra months, the holidays and the premio di fedeltà (Arts. 62 to 65) keep any other allowance as in the print: the readings that favour the worker."
       }
     ]
   },
@@ -2768,7 +2772,7 @@
               "section": "Art. 54 Indennità di cassa e maneggio denaro",
               "quote": "All’impiegato che ha normalmente maneggio di denaro con onere per errori deve essere corrisposta una maggiorazione dell’8% dello stipendio minimo mensile e dell’indennità di contingenza della sua categoria."
             },
-            "transformation": "8% of the monthly minimo and of the ex contingenza. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 9 of Art. 48 (Art. 57).",
+            "transformation": "8% of the monthly minimo and of the ex contingenza. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57, which does not name it (n. 10 of Art. 48 in the signed text, 9 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2815,7 +2819,7 @@
               "section": "Art. 51 Indennità speciale a favore del personale non soggetto a limitazioni di orario",
               "quote": "Il personale di cui sopra ha diritto ad una indennità speciale nella misura del 25% dello stipendio minimo mensile, dell’indennità di contingenza, del premio di produzione. È in facoltà dell’impresa di dedurre l’importo dell’indennità suddetta dall’eventuale superminimo, sempre che questo sia stato fissato in considerazione della particolare natura delle mansioni."
             },
-            "transformation": "25% of the monthly minimo, the ex contingenza and the premio di produzione the caller states (premio_produzione). Paid whole: an employer that deducts it from a superminimo fixed for those duties states the superminimo net of it. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 5 of Art. 48.",
+            "transformation": "25% of the monthly minimo, the ex contingenza and the premio di produzione the caller states (premio_produzione). Paid whole: an employer that deducts it from a superminimo fixed for those duties states the superminimo net of it. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 6 of Art. 48 in the signed text, 5 in the print); in the 8% of the Saturday (Art. 47) and in the hour of the part time (Art. 97).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2858,7 +2862,7 @@
               "section": "Art. 53 b",
               "quote": "per lavori in galleria una indennità di € 7,75 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
             },
-            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 11 of Art. 48.",
+            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3236,7 +3240,7 @@
               "section": "Art. 54 Indennità di cassa e maneggio denaro",
               "quote": "All’impiegato che ha normalmente maneggio di denaro con onere per errori deve essere corrisposta una maggiorazione dell’8% dello stipendio minimo mensile e dell’indennità di contingenza della sua categoria."
             },
-            "transformation": "8% of the monthly minimo and of the ex contingenza. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 9 of Art. 48 (Art. 57).",
+            "transformation": "8% of the monthly minimo and of the ex contingenza. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57, which does not name it (n. 10 of Art. 48 in the signed text, 9 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3283,7 +3287,7 @@
               "section": "Art. 51 Indennità speciale a favore del personale non soggetto a limitazioni di orario",
               "quote": "Il personale di cui sopra ha diritto ad una indennità speciale nella misura del 25% dello stipendio minimo mensile, dell’indennità di contingenza, del premio di produzione. È in facoltà dell’impresa di dedurre l’importo dell’indennità suddetta dall’eventuale superminimo, sempre che questo sia stato fissato in considerazione della particolare natura delle mansioni."
             },
-            "transformation": "25% of the monthly minimo, the ex contingenza and the premio di produzione the caller states (premio_produzione). Paid whole: an employer that deducts it from a superminimo fixed for those duties states the superminimo net of it. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 5 of Art. 48.",
+            "transformation": "25% of the monthly minimo, the ex contingenza and the premio di produzione the caller states (premio_produzione). Paid whole: an employer that deducts it from a superminimo fixed for those duties states the superminimo net of it. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 6 of Art. 48 in the signed text, 5 in the print); in the 8% of the Saturday (Art. 47) and in the hour of the part time (Art. 97).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3326,7 +3330,7 @@
               "section": "Art. 53 b",
               "quote": "per lavori in galleria una indennità di € 7,75 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
             },
-            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 11 of Art. 48.",
+            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3701,7 +3705,7 @@
               "section": "Art. 54 Indennità di cassa e maneggio denaro",
               "quote": "All’impiegato che ha normalmente maneggio di denaro con onere per errori deve essere corrisposta una maggiorazione dell’8% dello stipendio minimo mensile e dell’indennità di contingenza della sua categoria."
             },
-            "transformation": "8% of the monthly minimo and of the ex contingenza. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 9 of Art. 48 (Art. 57).",
+            "transformation": "8% of the monthly minimo and of the ex contingenza. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57, which does not name it (n. 10 of Art. 48 in the signed text, 9 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3748,7 +3752,7 @@
               "section": "Art. 51 Indennità speciale a favore del personale non soggetto a limitazioni di orario",
               "quote": "Il personale di cui sopra ha diritto ad una indennità speciale nella misura del 25% dello stipendio minimo mensile, dell’indennità di contingenza, del premio di produzione. È in facoltà dell’impresa di dedurre l’importo dell’indennità suddetta dall’eventuale superminimo, sempre che questo sia stato fissato in considerazione della particolare natura delle mansioni."
             },
-            "transformation": "25% of the monthly minimo, the ex contingenza and the premio di produzione the caller states (premio_produzione). Paid whole: an employer that deducts it from a superminimo fixed for those duties states the superminimo net of it. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 5 of Art. 48.",
+            "transformation": "25% of the monthly minimo, the ex contingenza and the premio di produzione the caller states (premio_produzione). Paid whole: an employer that deducts it from a superminimo fixed for those duties states the superminimo net of it. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 6 of Art. 48 in the signed text, 5 in the print); in the 8% of the Saturday (Art. 47) and in the hour of the part time (Art. 97).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3791,7 +3795,7 @@
               "section": "Art. 53 b",
               "quote": "per lavori in galleria una indennità di € 7,75 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
             },
-            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 11 of Art. 48.",
+            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -4166,7 +4170,7 @@
               "section": "Art. 54 Indennità di cassa e maneggio denaro",
               "quote": "All’impiegato che ha normalmente maneggio di denaro con onere per errori deve essere corrisposta una maggiorazione dell’8% dello stipendio minimo mensile e dell’indennità di contingenza della sua categoria."
             },
-            "transformation": "8% of the monthly minimo and of the ex contingenza. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 9 of Art. 48 (Art. 57).",
+            "transformation": "8% of the monthly minimo and of the ex contingenza. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57, which does not name it (n. 10 of Art. 48 in the signed text, 9 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -4213,7 +4217,7 @@
               "section": "Art. 51 Indennità speciale a favore del personale non soggetto a limitazioni di orario",
               "quote": "Il personale di cui sopra ha diritto ad una indennità speciale nella misura del 25% dello stipendio minimo mensile, dell’indennità di contingenza, del premio di produzione. È in facoltà dell’impresa di dedurre l’importo dell’indennità suddetta dall’eventuale superminimo, sempre che questo sia stato fissato in considerazione della particolare natura delle mansioni."
             },
-            "transformation": "25% of the monthly minimo, the ex contingenza and the premio di produzione the caller states (premio_produzione). Paid whole: an employer that deducts it from a superminimo fixed for those duties states the superminimo net of it. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 5 of Art. 48.",
+            "transformation": "25% of the monthly minimo, the ex contingenza and the premio di produzione the caller states (premio_produzione). Paid whole: an employer that deducts it from a superminimo fixed for those duties states the superminimo net of it. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 6 of Art. 48 in the signed text, 5 in the print); in the 8% of the Saturday (Art. 47) and in the hour of the part time (Art. 97).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -4256,7 +4260,7 @@
               "section": "Art. 53 b",
               "quote": "per lavori in galleria una indennità di € 7,75 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
             },
-            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 11 of Art. 48.",
+            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -4631,7 +4635,7 @@
               "section": "Art. 54 Indennità di cassa e maneggio denaro",
               "quote": "All’impiegato che ha normalmente maneggio di denaro con onere per errori deve essere corrisposta una maggiorazione dell’8% dello stipendio minimo mensile e dell’indennità di contingenza della sua categoria."
             },
-            "transformation": "8% of the monthly minimo and of the ex contingenza. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 9 of Art. 48 (Art. 57).",
+            "transformation": "8% of the monthly minimo and of the ex contingenza. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57, which does not name it (n. 10 of Art. 48 in the signed text, 9 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -4678,7 +4682,7 @@
               "section": "Art. 51 Indennità speciale a favore del personale non soggetto a limitazioni di orario",
               "quote": "Il personale di cui sopra ha diritto ad una indennità speciale nella misura del 25% dello stipendio minimo mensile, dell’indennità di contingenza, del premio di produzione. È in facoltà dell’impresa di dedurre l’importo dell’indennità suddetta dall’eventuale superminimo, sempre che questo sia stato fissato in considerazione della particolare natura delle mansioni."
             },
-            "transformation": "25% of the monthly minimo, the ex contingenza and the premio di produzione the caller states (premio_produzione). Paid whole: an employer that deducts it from a superminimo fixed for those duties states the superminimo net of it. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 5 of Art. 48.",
+            "transformation": "25% of the monthly minimo, the ex contingenza and the premio di produzione the caller states (premio_produzione). Paid whole: an employer that deducts it from a superminimo fixed for those duties states the superminimo net of it. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 6 of Art. 48 in the signed text, 5 in the print); in the 8% of the Saturday (Art. 47) and in the hour of the part time (Art. 97).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -4721,7 +4725,7 @@
               "section": "Art. 53 b",
               "quote": "per lavori in galleria una indennità di € 7,75 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
             },
-            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 11 of Art. 48.",
+            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5050,7 +5054,7 @@
               "section": "Art. 54 Indennità di cassa e maneggio denaro",
               "quote": "All’impiegato che ha normalmente maneggio di denaro con onere per errori deve essere corrisposta una maggiorazione dell’8% dello stipendio minimo mensile e dell’indennità di contingenza della sua categoria."
             },
-            "transformation": "8% of the monthly minimo and of the ex contingenza. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 9 of Art. 48 (Art. 57).",
+            "transformation": "8% of the monthly minimo and of the ex contingenza. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57, which does not name it (n. 10 of Art. 48 in the signed text, 9 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5097,7 +5101,7 @@
               "section": "Art. 51 Indennità speciale a favore del personale non soggetto a limitazioni di orario",
               "quote": "Il personale di cui sopra ha diritto ad una indennità speciale nella misura del 25% dello stipendio minimo mensile, dell’indennità di contingenza, del premio di produzione. È in facoltà dell’impresa di dedurre l’importo dell’indennità suddetta dall’eventuale superminimo, sempre che questo sia stato fissato in considerazione della particolare natura delle mansioni."
             },
-            "transformation": "25% of the monthly minimo, the ex contingenza and the premio di produzione the caller states (premio_produzione). Paid whole: an employer that deducts it from a superminimo fixed for those duties states the superminimo net of it. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 5 of Art. 48.",
+            "transformation": "25% of the monthly minimo, the ex contingenza and the premio di produzione the caller states (premio_produzione). Paid whole: an employer that deducts it from a superminimo fixed for those duties states the superminimo net of it. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 6 of Art. 48 in the signed text, 5 in the print); in the 8% of the Saturday (Art. 47) and in the hour of the part time (Art. 97).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5140,7 +5144,7 @@
               "section": "Art. 53 b",
               "quote": "per lavori in galleria una indennità di € 7,75 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
             },
-            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 11 of Art. 48.",
+            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5461,7 +5465,7 @@
               "section": "Art. 54 Indennità di cassa e maneggio denaro",
               "quote": "All’impiegato che ha normalmente maneggio di denaro con onere per errori deve essere corrisposta una maggiorazione dell’8% dello stipendio minimo mensile e dell’indennità di contingenza della sua categoria."
             },
-            "transformation": "8% of the monthly minimo and of the ex contingenza. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 9 of Art. 48 (Art. 57).",
+            "transformation": "8% of the monthly minimo and of the ex contingenza. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57, which does not name it (n. 10 of Art. 48 in the signed text, 9 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5508,7 +5512,7 @@
               "section": "Art. 51 Indennità speciale a favore del personale non soggetto a limitazioni di orario",
               "quote": "Il personale di cui sopra ha diritto ad una indennità speciale nella misura del 25% dello stipendio minimo mensile, dell’indennità di contingenza, del premio di produzione. È in facoltà dell’impresa di dedurre l’importo dell’indennità suddetta dall’eventuale superminimo, sempre che questo sia stato fissato in considerazione della particolare natura delle mansioni."
             },
-            "transformation": "25% of the monthly minimo, the ex contingenza and the premio di produzione the caller states (premio_produzione). Paid whole: an employer that deducts it from a superminimo fixed for those duties states the superminimo net of it. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 5 of Art. 48.",
+            "transformation": "25% of the monthly minimo, the ex contingenza and the premio di produzione the caller states (premio_produzione). Paid whole: an employer that deducts it from a superminimo fixed for those duties states the superminimo net of it. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 6 of Art. 48 in the signed text, 5 in the print); in the 8% of the Saturday (Art. 47) and in the hour of the part time (Art. 97).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5551,7 +5555,7 @@
               "section": "Art. 53 b",
               "quote": "per lavori in galleria una indennità di € 7,75 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito o per altri motivi specifici."
             },
-            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums, n. 11 of Art. 48.",
+            "transformation": "7.75 a month to the impiegato working continuously in a tunnel in the conditions of the operai, absorbed by the individual elements the caller states absorbable. In the extra months ('nn. dall’1 al 12') and the TFR (Art. 70). Out of the premiums of Art. 57 (n. 12 of Art. 48 in the signed text, 11 in the print).",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -6519,7 +6523,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
     "verification_status": "unverified",
-    "source_hash": "f5610dc0506717b4e7630923ea65ef04e9dc4a8c30fc520b493f457033683afe",
+    "source_hash": "6d9250b20e1fd4000c5b08bafa49cc87791e4efa7de968da54461edd5963697e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6787,16 +6791,16 @@
               "section": "Art. 97 Lavoro a tempo parziale",
               "quote": "Per il personale operaio, le eventuali ore di lavoro supplementare prestate nel rispetto del limite settimanale di cui sopra saranno compensate con la quota oraria di retribuzione diretta, maggiorata di una percentuale del 20%, calcolata sugli elementi della retribuzione di cui al punto 3 dell’Art. 25, che avrà incidenza su tutti gli istituti retributivi legali e contrattuali, indiretti e differiti, compresi le contribuzioni e gli accantonamenti in Cassa Edile. Per gli impiegati la maggiorazione del 20% per il lavoro supplementare sarà calcolata forfetariamente sugli elementi della retribuzione di cui ai punti 1,2,3,4,5,6,8 e 9 dell’Art. 48 ed il relativo compenso deve intendersi omnicomprensivo dell’incidenza sugli istituti retributivi contrattuali e legali, indiretti e differiti, e non avrà incidenza sul TFR."
             },
-            "transformation": "20% on each supplementary hour, the hour paid too. For an impiegato the clause names the elements 1, 2, 3, 4, 5, 6, 8 and 9 of art. 48: with the scatti, the indennità speciale of art. 51 and the indennità di cassa, which the hour of the overtime (art. 57) leaves out (base_excluded).",
+            "transformation": "20% on each supplementary hour, the hour paid too. For an impiegato the clause names the elements 1, 2, 3, 4, 5, 6, 8 and 9 of art. 48. With the numbers of the print: the scatti, the indennità speciale of art. 51 and the indennità di cassa are in. With those of the signed text (CNEL 224212, PDF p. 68: no n. 5) the scatti and the cassa would be out. Our choice is the reading that favours the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:25:57Z",
+              "extraction_timestamp": "2026-12-26T17:08:43Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:25:57Z",
+              "verified_at": "2026-12-26T17:08:43Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-hours-and-absences"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-numbering-and-perimeter"
             }
           }
         },
@@ -6838,16 +6842,16 @@
               "section": "Art. 97 Lavoro a tempo parziale",
               "quote": "In caso di applicazione di clausole elastiche, per le ore di lavoro prestate in aumento sarà applicata una maggiorazione del 20% calcolata per gli operai sugli elementi della retribuzione di cui al punto 3 dell’Art. 25 e per gli impiegati sugli elementi della retribuzione di cui ai punti 1,2,3,4,5,6,8 e 9 dell’Art. 48. La variazione in aumento della prestazione è comunque consentita per una quantità annua di ore non superiore al 30% della normale prestazione a tempo parziale."
             },
-            "transformation": "20% on each hour added under the clause, the hour paid too. For an impiegato the clause names the elements 1, 2, 3, 4, 5, 6, 8 and 9 of art. 48: with the scatti, the indennità speciale of art. 51 and the indennità di cassa, which the hour of the overtime (art. 57) leaves out (base_excluded).",
+            "transformation": "20% on each hour added under the clause, the hour paid too. For an impiegato the clause names the elements 1, 2, 3, 4, 5, 6, 8 and 9 of art. 48. With the numbers of the print: the scatti, the indennità speciale of art. 51 and the indennità di cassa are in. With those of the signed text (CNEL 224212, PDF p. 68: no n. 5) the scatti and the cassa would be out. Our choice is the reading that favours the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:25:57Z",
+              "extraction_timestamp": "2026-12-26T17:08:43Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:25:57Z",
+              "verified_at": "2026-12-26T17:08:43Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-hours-and-absences"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-numbering-and-perimeter"
             }
           }
         },
@@ -6889,16 +6893,16 @@
               "section": "Art. 97 Lavoro a tempo parziale",
               "quote": "In caso di variazione della collocazione temporale della prestazione per effetto di clausole flessibili, per le ore relative sarà riconosciuta una maggiorazione del 10% con gli stessi criteri di computo previsti per la quantificazione del compenso per lavoro supplementare."
             },
-            "transformation": "10% on the moved hours; they are already in the pay and take the premium only. For an impiegato the clause names the elements 1, 2, 3, 4, 5, 6, 8 and 9 of art. 48: with the scatti, the indennità speciale of art. 51 and the indennità di cassa, which the hour of the overtime (art. 57) leaves out (base_excluded).",
+            "transformation": "10% on the moved hours; they are already in the pay and take the premium only. For an impiegato the clause names the elements 1, 2, 3, 4, 5, 6, 8 and 9 of art. 48. With the numbers of the print: the scatti, the indennità speciale of art. 51 and the indennità di cassa are in. With those of the signed text (CNEL 224212, PDF p. 68: no n. 5) the scatti and the cassa would be out. Our choice is the reading that favours the worker.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:25:57Z",
+              "extraction_timestamp": "2026-12-26T17:08:43Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:25:57Z",
+              "verified_at": "2026-12-26T17:08:43Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-hours-and-absences"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-numbering-and-perimeter"
             }
           }
         }
@@ -7548,7 +7552,6 @@
           ],
           "base_excluded": [
             "EDR",
-            "DIRETTIVO",
             "CASH_HANDLING",
             "GALLERIA",
             "IND_FUN",
@@ -7570,16 +7573,16 @@
               "section": "Art. 47 Orario di lavoro",
               "quote": "ripartisca su sei giorni l’orario normale contrattuale di lavoro, per le ore in tal modo prestate nella giornata di sabato è dovuta una maggiorazione dell’8%, calcolata sulla quota oraria degli elementi di cui ai punti 1, 2, 3, 4, 6, 7, 8, dell’Art. 48"
             },
-            "transformation": "8% of the elements over 173, the scatti (n. 6) in, the EDR out.",
+            "transformation": "8% of the elements 1, 2, 3, 4, 6, 7 and 8 over 173: the text signed on 15 October 2025 (CNEL 224212, sha256 2f0ed6307013..., PDF p. 68) numbers the list of Art. 48 1 to 4 and then from 6, so the indennità speciale of art. 51 (n. 6) and the scatti (n. 7) are in, the EDR out.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T14:25:57Z",
+              "extraction_timestamp": "2026-12-26T17:08:43Z",
               "effective_from": "2025-05-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T14:25:57Z",
+              "verified_at": "2026-12-26T17:08:43Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-hours-and-absences"
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-numbering-and-perimeter"
             }
           }
         }
@@ -7598,21 +7601,20 @@
           "section": "Art. 22 and Art. 25 point 3 a (operai); Art. 57 and Art. 48 (impiegati)",
           "quote": "Le suddette percentuali vengono calcolate, per gli operai che lavorano in economia, sugli elementi della retribuzione di cui al punto 3 lettera a) dell’Art. 25; [...] a) per gli operai che lavorano ad economia: – paga base di fatto; – indennità di contingenza; – indennità territoriale di settore; [...] Si intende la paga attribuita all’operaio ad personam (minimo contrattuale più eventuale superminimo). [...] Le percentuali di cui sopra vanno calcolate sulla quota oraria degli elementi di cui ai punti 1, 2, 3, 4, 7 e 8 dell’Art. 48. [...] 1) stipendio mensile (Art. 49); 2) superminimi; 3) ex indennità di contingenza; 4) premio di produzione territoriale; [...] Per determinare la quota oraria dei singoli elementi del trattamento economico globale assunti a base di calcolo per i vari istituti contrattuali, si divide l’importo mensile degli elementi stessi per 173."
         },
-        "transformation": "Operai: paga base di fatto, ex contingenza and indennità territoriale di settore (Art. 25 point 3 a). Impiegati: Art. 48 items 1-4, 7 and 8 (stipendio, superminimi, ex contingenza, premio di produzione territoriale, continuous premiums), over 173: not the scatti (item 6) and not the EDR, which neither list names (hourly_base_excluded).",
+        "transformation": "Operai: paga base di fatto, ex contingenza and indennità territoriale di settore (Art. 25 point 3 a). Impiegati: the elements 1, 2, 3, 4, 7 and 8 of Art. 48 over 173, with the numbers of the signed text: the text signed on 15 October 2025 (CNEL 224212, sha256 2f0ed6307013..., PDF p. 68) numbers the list of Art. 48 1 to 4 and then from 6, so n. 7 is the scatti and n. 8 the continuous premiums. The print numbers them 6 and 7 without changing the clauses that recall them. Art. 58 of the CCNL of 15 June 2000 (CNEL 4845) has the same list, scatti in. The EDR is in neither list (hourly_base_excluded).",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T17:08:43Z",
           "effective_from": "2025-05-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T12:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T17:08:43Z",
           "verification_status": "verified",
-          "review_id": "2026-12-07-ai-edilizia-artigianato-cna-operai-impiegati"
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-numbering-and-perimeter"
         }
       },
       "hourly_base_excluded": [
         "EDR",
-        "seniority",
         "DIRETTIVO",
         "CASH_HANDLING",
         "GALLERIA",
@@ -7703,7 +7705,7 @@
           "section": "Art. 48 nn. 1-15 and last comma; Art. 14",
           "quote": "1) stipendio mensile (Art. 49); 2) superminimi; 3) ex indennità di contingenza; 4) premio di produzione territoriale; [...] 6) aumenti periodici di anzianità (v. Art. 56); [...] Per determinare la quota oraria dei singoli elementi del trattamento economico globale assunti a base di calcolo per i vari istituti contrattuali, si divide l’importo mensile degli elementi stessi per 173. [...] A. per gli operai di produzione: a 1/173 della contingenza mensile;"
         },
-        "transformation": "The hourly quota is 1/173 of the monthly elements for the impiegati (Art. 48) and the operai of production (Art. 14); a day is 8 hours of the 40-hour week (Art. 6 and 47). The increments are n. 6 of the list, so they are in, although art. 57 leaves them out of the overtime premiums. The EDR is not in the list and is left out (base_excluded): the clarification of art. 48 sends it to the protocol of 31 July 1992. Our reading, the other deducts 0.48 more for a day.",
+        "transformation": "The hourly quota is 1/173 of the monthly elements for the impiegati (Art. 48) and the operai of production (Art. 14); a day is 8 hours of the 40-hour week (Art. 6 and 47). The increments are one of the elements of the list, so they are in. The EDR is not in the list and is left out (base_excluded): the clarification of art. 48 sends it to the protocol of 31 July 1992. Our reading, the other deducts 0.48 more for a day.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -11178,6 +11180,46 @@
           "The treatment of an occupational disease went on after the nine months of Art. 28.",
           "A firm that stated no activity was charged the FSBA and stopped: it is now a building firm, 102.63 a month more at level 3 (661.23 to 763.86, up to 15 employees).",
           "OPEN: Art. 91 B now rests on the accord of 23 November 2016 (Allegato G), which has no amount; the 7,500 and 1,500 lire a year are in point 5 of the accord of 21 July 1988, attached to the CCNL of 15 June 2000 and to that of 2004."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-edilizia-artigianato-cna-numbering-and-perimeter",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The numbers of the elements of Art. 48 in the signed text and in the print, for the clauses that recall them (Arts. 47, 57 and 97), and the contribution for the union representatives (Art. 91).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.hourly_base_excluded",
+          "work_rules.time_supplements.overtime_bands.5",
+          "work_rules.time_supplements.overtime_bands.6",
+          "work_rules.time_supplements.overtime_bands.7",
+          "work_rules.time_supplements.supplement_bands.14",
+          "work_rules.absence_rules.provenance",
+          "coverage.notes.14.text",
+          "coverage.notes.16.text"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224212",
+            "sha256": "2f0ed6307013f33074f2febb7bebb48911882c1d026590cdf1384c0b8bf0ee95"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/4845",
+            "sha256": "4d1e5efe57df18529d948cbe743c5fc8407134911459e5b662fde327969723bf"
+          }
+        ],
+        "findings": [
+          "The overtime, night, shift and holiday premiums of the impiegati and quadri left the scatti out, read as n. 6 in the print. The signed text (CNEL 224212, PDF p. 68, page image) numbers them 7, and Art. 57 names 7: they are in. Level 5 with three scatti, ten hours of overtime by day: 169.25 before, 172.19 now.",
+          "The 8% of the Saturday of an impiegato left out the indennità speciale of Art. 51, n. 6 of the signed text, which Art. 47 names: 8.02 before, 10.03 now for eight hours at level 5.",
+          "DECLARED READING: Art. 97 (part time) names the numbers 1 to 6, 8 and 9. The numbers of the print pay the scatti and the cassa too and are kept; those of the signed text would leave them out.",
+          "DECLARED READING: the elements 1 to 12 of Arts. 62 to 65 keep any other allowance, n. 12 of the print and n. 13 of the signed text.",
+          "The contribution for the union representatives has no amount in the text in force: the firm that owes it states it."
         ]
       }
     ]

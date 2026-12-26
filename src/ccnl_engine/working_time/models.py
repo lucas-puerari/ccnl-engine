@@ -87,7 +87,7 @@ class OvertimeBand(BaseModel):
     ``premium_base``: the monthly elements of the percentage premium, when not
     those of the ordinary hour; ``hour_base``: those of the hour itself (Cooperative
     agricole art. 48); ``base_excluded``: what the hour and its premium leave out, in
-    place of ``hourly_base_excluded`` (Edilizia artigianato art. 97: with the scatti).
+    place of ``hourly_base_excluded`` (Edilizia artigianato art. 97: the cash is in).
     ``shift_workers`` keeps an overtime band to the turnisti
     (``OvertimeEvent.in_periodic_shift``) if ``True``, to the others if ``False``, to
     all if ``None`` (Federmeccanica art. 7); ``after_night_shift`` to that after a night

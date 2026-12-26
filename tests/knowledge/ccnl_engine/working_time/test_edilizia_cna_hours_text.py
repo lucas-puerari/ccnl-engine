@@ -14,10 +14,15 @@ EDR is in neither list of elements (arts. 25 and 57).
 - Art. 57 (p. 88), impiegati.  Ten hours, 125.37: 169.25, night 47% 184.30, 194.33,
   213.13.  Eight hours, 100.30: night 34% 34.10, in shifts 10% 10.03, holiday
   145.43, at night 150.45.  Art. 47 (p. 84): the Saturday 8%, 8.02.
+- Both name the numbers of art. 48 as the text signed on 15 October 2025 gives them
+  (CNEL 224212, p. 68: no n. 5, 6 the allowance of the art. 51, 7 the scatti).
+  Hired on 1 March 2019, three scatti of 12.55: 2,206.60 / 173, ten hours at 135%
+  172.19.  With the 542.24 of the art. 51 the Saturday is 2,711.19 / 173 x 8 x 8%
+  = 10.03.
 - Art. 97 (pp. 145-146), part time: supplementary and added hours 20%, moved 10%,
-  on the elements 1-6, 8 and 9 of art. 48.  Hired on 1 March 2019, three scatti of
-  12.55: 2,206.60 / 173 = 12.754913, ten hours at 120% 153.06 and at 10% 12.75; with
-  the 173.52 of the cash 165.10, with the 542.24 of the art. 51 190.67.
+  on the elements 1-6, 8 and 9 of art. 48, as the print numbers them.
+  With the three scatti 2,206.60 / 173 = 12.754913, ten hours at 120% 153.06 and at
+  10% 12.75; with the 173.52 of the cash 165.10, with the 542.24 of the art. 51 190.67.
 """
 
 from __future__ import annotations
@@ -165,6 +170,21 @@ def test_the_saturday_of_a_six_day_week(worker: str, pay: str) -> None:
     assert _paid(worker, event) == Decimal(pay)
 
 
+def test_the_saturday_counts_the_allowance_of_the_art_51() -> None:
+    """Art. 47 names n. 6 of art. 48: 2,711.19 / 173, eight hours at 8%."""
+    event = HolidayWorkEvent(
+        date(2026, 3, 14), hours=_EIGHT, kind=HolidayWorkKind.SATURDAY_SIXTH_DAY
+    )
+    manager = f"{_CLERK} direttivo_senza_limitazione_orario"
+    assert _paid(manager, event) == Decimal("10.03")
+
+
+def test_the_pay_of_a_part_time() -> None:
+    """Art. 97 (p. 144): half a week, 823.02 + 261.46 + 5.17, cents rounded up."""
+    half = building_payslip(f"edilizia-artigianato-cna {_CLERK}", weekly=20)
+    assert half.period_gross == Decimal("1089.65")
+
+
 @pytest.mark.parametrize(
     ("worker", "kind", "pay"),
     [
@@ -194,14 +214,14 @@ def test_the_hours_of_a_part_time(worker: str, kind: OvertimeKind, pay: str) -> 
             "165.10",
         ),
         (" direttivo_senza_limitazione_orario", OvertimeKind.SUPPLEMENTARY, "190.67"),
-        ("", OvertimeKind.WEEKDAY, "169.25"),
+        ("", OvertimeKind.WEEKDAY, "172.19"),
     ],
     ids=["supplementary", "added", "moved", "cash", "direttivo", "overtime"],
 )
 def test_the_elements_of_the_part_time_hour(
     roles: str, kind: OvertimeKind, pay: str
 ) -> None:
-    """Art. 97 names the scatti and the arts. 51 and 54, the overtime does not."""
+    """Art. 97: the scatti and the arts. 51 and 54; art. 57: the scatti alone."""
     event = OvertimeEvent(event_date=_DAY, hours=_TEN, kind=kind)
     weekly = None if kind is OvertimeKind.WEEKDAY else 20
     served = date(2019, 3, 1)

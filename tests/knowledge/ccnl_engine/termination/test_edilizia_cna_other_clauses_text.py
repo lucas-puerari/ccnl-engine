@@ -182,6 +182,27 @@ def test_the_safety_representative_costs_the_firm_alone() -> None:
     assert paid.period_net == plain.period_net
 
 
+def test_the_union_contribution_the_firm_states() -> None:
+    """4.65 for one employee, 7,500 and 1,500 lire: firm cost, the net is the same.
+
+    The amount is of the accord of 21 July 1988 (CCNL 15 June 2000, CNEL 4845);
+    art. 91 and the Allegato G in force give none, so the engine posts none.
+    """
+    stated = BilateralFundEvent(
+        date(2026, 3, 31),
+        Decimal(0),
+        Decimal("4.65"),
+        in_cassa_edile_share=False,
+        fund="rappresentanza_sindacale",
+    )
+    plain = building_payslip(_THIRD, hours=173)
+    paid = building_payslip(_THIRD, hours=173, events=(stated,))
+    assert paid.period_gross == plain.period_gross
+    assert paid.period_net == plain.period_net
+    cost = paid.period_employer_cost - plain.period_employer_cost
+    assert cost == Decimal("4.65")
+
+
 @pytest.mark.parametrize(
     ("role", "profit", "least"),
     [

@@ -18,6 +18,12 @@
       "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08",
       "version": "Accordo nazionale 8 ottobre 2025, Allegato 49 del testo coordinato ANCE, firmato anche da ANAEPA, CNA Costruzioni, FIAE e CLAAI",
       "signed_on": "2025-10-08"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
+      "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf",
+      "version": "Verbale di accordo 30 gennaio 2020, scansione: tabelle con contingenza ed EDR (PDF pp. 6-7 e 10)",
+      "signed_on": "2020-01-30"
     }
   ],
   "institutes": [
@@ -1177,6 +1183,39 @@
       ]
     },
     {
+      "id": "part_time",
+      "variant": "supplementary_hours",
+      "clause": "Art. 97",
+      "text": 0,
+      "page": 145,
+      "quote": "le eventuali ore di lavoro supplementare prestate nel rispetto del limite settimanale di cui sopra saranno compensate con la quota oraria di retribuzione diretta, maggiorata di una percentuale del 20%",
+      "requirement_ids": [
+        "part_time_supplementary_hours"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "elastic_hours",
+      "clause": "Art. 97",
+      "text": 0,
+      "page": 145,
+      "quote": "per le ore di lavoro prestate in aumento sarà applicata una maggiorazione del 20%",
+      "requirement_ids": [
+        "part_time_elastic_hours"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "flexible_placement",
+      "clause": "Art. 97",
+      "text": 0,
+      "page": 146,
+      "quote": "per le ore relative sarà riconosciuta una maggiorazione del 10%",
+      "requirement_ids": [
+        "part_time_flexible_placement"
+      ]
+    },
+    {
       "id": "piecework",
       "variant": "helper_5_percent",
       "clause": "Art. 16",
@@ -2147,8 +2186,176 @@
       "page": 128,
       "quote": "Rappresentante per la sicurezza",
       "reason": "Appointment and duties of safety representatives; any territorial contribution is separately inventoried."
+    },
+    {
+      "institute": "parties",
+      "clause": "pp. 1-7",
+      "text": 0,
+      "page": 4,
+      "quote": "l’Associazione Nazionale Artigiani dell’Edilizia",
+      "reason": "The covers, the parties and their delegates: no pay."
+    },
+    {
+      "institute": "scope",
+      "clause": "pp. 17-19",
+      "text": 0,
+      "page": 17,
+      "quote": "rivestimenti, applicazione di tappezzerie",
+      "reason": "The list of the works the CCNL covers."
+    },
+    {
+      "institute": "transfer_registration",
+      "clause": "pp. 51-52",
+      "text": 0,
+      "page": 52,
+      "quote": "A prescindere dalla durata della “trasferta”, l’operaio resta iscritto alla Cassa Edile",
+      "reason": "Where a worker on a transfer is registered; the pay of the transfer is under travel_allowance."
+    },
+    {
+      "institute": "fund_governance",
+      "clause": "pp. 77-78",
+      "text": 0,
+      "page": 77,
+      "quote": "Qualsiasi atto concernente il prelievo, l’erogazione ed il movimento dei",
+      "reason": "How the Casse Edili are run; what they pay and are paid has its own entries."
+    },
+    {
+      "institute": "classification",
+      "clause": "pp. 102-119",
+      "text": 0,
+      "page": 102,
+      "quote": "La classificazione dei lavoratori è effettuata secondo i seguenti livelli",
+      "reason": "The levels and their job descriptions: the caller states the level."
+    },
+    {
+      "institute": "hiring_preference",
+      "clause": "p. 123",
+      "text": 0,
+      "page": 123,
+      "quote": "Le imprese edili favoriranno, in ragione delle opportunità lavorative",
+      "reason": "Hiring of disabled workers, no amount."
+    },
+    {
+      "institute": "fixed_term_limits",
+      "clause": "p. 139",
+      "text": 0,
+      "page": 139,
+      "quote": "inoltre essere apposta una durata superiore a 12 mesi",
+      "reason": "Reasons and length of a fixed term, no amount."
+    },
+    {
+      "institute": "fund_governance",
+      "clause": "pp. 142-143",
+      "text": 0,
+      "page": 142,
+      "quote": "Commissione Nazionale delle Casse Edili: CNCE",
+      "reason": "The tasks of the CNCE and the hours declared to be regular."
+    },
+    {
+      "institute": "general_provisions",
+      "clause": "pp. 148-149",
+      "text": 0,
+      "page": 149,
+      "quote": "Decorrenza e durata",
+      "reason": "Validity, inseparability and notice of termination of the CCNL."
+    },
+    {
+      "institute": "contents",
+      "clause": "p. 154",
+      "text": 0,
+      "page": 154,
+      "quote": "I sottoindicati allegati fanno parte integrante del presente contratto",
+      "reason": "The list of the annexes."
+    },
+    {
+      "institute": "bargaining_model",
+      "clause": "pp. 159-164",
+      "text": 0,
+      "page": 159,
+      "quote": "ACCORDO INTERCONFEDERALE 26/11/2020",
+      "reason": "Allegato C: contract areas and how the renewals are bargained."
+    },
+    {
+      "institute": "apprentice_training",
+      "clause": "pp. 166-174",
+      "text": 0,
+      "page": 172,
+      "quote": "Tutore o Referente aziendale",
+      "reason": "Allegato D: training, tutor and profiles of the apprentices; their pay and rights have their own entries."
+    },
+    {
+      "institute": "bargaining_model",
+      "clause": "pp. 180-185",
+      "text": 0,
+      "page": 181,
+      "quote": "puntano al rinnovamento del sistema di contrattazione",
+      "reason": "Allegato G: bargaining and representation, with no amount."
+    },
+    {
+      "institute": "fund_governance",
+      "clause": "pp. 186-187",
+      "text": 0,
+      "page": 187,
+      "quote": "propria iscrizione e quella degli operai in trasferta presso la Cassa Edile di provenienza",
+      "reason": "Allegato H: registration with the Cassa Edile in the public works."
+    },
+    {
+      "institute": "migrant_integration",
+      "clause": "pp. 188-194",
+      "text": 0,
+      "page": 189,
+      "quote": "Il Piano d’Azione per l’integrazione e l’inclusione 2021-2027",
+      "reason": "Allegato I: integration of foreign workers, no amount."
+    },
+    {
+      "institute": "fund_governance",
+      "clause": "pp. 199-206",
+      "text": 0,
+      "page": 203,
+      "quote": "sto nel Comitato di Gestione della Cassa",
+      "reason": "Allegato M: how the crafts firms take part in the Casse Edili."
+    },
+    {
+      "institute": "union_dues_accords",
+      "clause": "pp. 207-208",
+      "text": 0,
+      "page": 208,
+      "quote": "Le parti sottoscritte si riservano di definire con separato accordo la materia relativa alle quote nazionali di adesione contrattuale",
+      "reason": "Allegato N: the shares between the parties of the national dues."
+    },
+    {
+      "institute": "bilateral_incentives",
+      "clause": "pp. 237-240",
+      "text": 0,
+      "page": 239,
+      "quote": "una riduzione del contributo dovuto alla CNCE",
+      "reason": "Allegato B-2025: rewards to the bilateral bodies, not to a worker."
+    },
+    {
+      "institute": "health_surveillance",
+      "clause": "pp. 246-248",
+      "text": 0,
+      "page": 246,
+      "quote": "SORVEGLIANZA SANITARIA",
+      "reason": "Allegato E-2025: how the medical checks are organised."
+    },
+    {
+      "institute": "fund_governance",
+      "clause": "pp. 249-251",
+      "text": 0,
+      "page": 249,
+      "quote": "MODELLO DI DENUNCIA UNICA EDILIZIA",
+      "reason": "Allegato F-2025: the single return to the Casse Edili."
+    },
+    {
+      "institute": "contents",
+      "clause": "pp. 253-259",
+      "text": 0,
+      "page": 258,
+      "quote": "CNCE",
+      "reason": "Blank pages and the address of the CNCE."
     }
   ],
-  "perimeter_verified": true,
-  "perimeter_reason": "All 258 pages of the FENEAL signed CCNL and all 223 pages of the signed definitive agreement were personally read and decided in read.log. Of the coordinated text of the industry only Allegato 49 (PDF pp. 330-336) counts, the accord of 8 October 2025 that the crafts associations signed too. The perimeter is limited to edilizia-artigianato-cna; territorial agreements and sibling CCNLs are outside this survey."
+  "perimeter_verified": false,
+  "perimeter_reason": "The 259 pages of the print of the CCNL gone through article by article; the 223 pages of the signed text compared with it by a word by word diff of the extracted text, with the tables and the articles that differ read on the page images: only the numbers of the elements of Art. 48 differ. Of the coordinated text of the industry only Allegato 49 (PDF pp. 330-336) counts, the accord of 8 October 2025 that the crafts associations signed too. MISSING: the accords of 18 February 2002 and of 2 October 2003 on the temporary agency work, which Art. 95 (PDF p. 140) keeps in force; they are attached to no text of the CNEL archive for this CCNL and were not found on the web, so what they set for the agency workers and their Cassa Edile is not known. Territorial agreements and sibling CCNLs are outside this survey."
 }
