@@ -11,6 +11,11 @@
       "related": []
     },
     "tax_sector": "industria",
+    "inps_sectors": [
+      "industria",
+      "terziario"
+    ],
+    "inps_sector_default": true,
     "signatories": [
       "Unigec Confapi",
       "Unimatica Confapi",
@@ -119,7 +124,7 @@
       },
       {
         "kind": "info",
-        "text": "INPS: reuses 2026-industria.json (Confapi/industria sector). Unimatica-Confapi belongs to industria. CIGO applies (D.Lgs. 148/2015). No Cassa Edile or bilateral fund substituting INPS contributions."
+        "text": "INPS CLASSIFICATION: INPS classifies an employer by the activity it carries out (art. 49 L. 88/1989), not by the CCNL. The Manuale di classificazione of 2021 gives the production of software (ATECO 2007 62.01.00, PDF p. 218) and the processing of data (63.11.11, 63.11.19, p. 219) CSC 10635, industria; the IT consultancy (62.02.00), the management of computer facilities (62.03.00), the other IT services (62.09) and the databases (63.11.20), all on p. 219, CSC 70708, terziario. The rates are those of EmployerProfile.inps_sector; an employer that states none has those of the industria, with a notice that does not stop the run. In the terziario, at level 5 in 2026 with ten employees, the worker pays 5.51 a month more and the firm 21.75 more. A LIMIT: the manual gives the artisan firms of the first group CSC 40635, which is not modelled: an artisan firm that applies this CCNL has other rates."
       },
       {
         "kind": "info",
@@ -803,6 +808,30 @@
           "OPEN, pay: level 1 before 2025, 2,052.95 in the print and 2,057.95 in the signed table of 2025, followed here; the ferie, 173 hours and 15 minutes in the print and 175 hours and 30 minutes in the signed text of 2018, followed here; the apprentice on the whole pay of the level (1,752.42 for level 7) or on its minimo alone (1,222.46); the thirteenth of an impiegato who leaves in probation; two holidays on one day, one 26th (79.43) or two; an unpaid day by the hours (95.32 at level 5) or by the 26th (79.43); the cash allowance in the TFR, 127.86 a year at level 5.",
           "OPEN, absences: the days past the 180th of an apprentice; the 90 days on the quarter of a fixed term; the worker without INPS on a fixed term; how a fraction of a day of a vertical part time is rounded; the notice while the worker is ill; the indemnity in lieu of notice and the overtime of every month in the TFR; the group of the quadri and of the levels 8 and 10 in the notice.",
           "OPEN, hours: the base of the premiums and of the standby, the hour of the month or that of the minimo and the contingenza; the 10% of a short notice added to the premium or in its place; the supplementary hours within the full time; the minimum of a call; the day of the travel allowance, which no text divides; the permits left at the end; the base of FONDAPI and of the union dues; the study hours of a part-timer."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-unimatica-inps-sector",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The INPS sector of the firms that apply the CCNL, against the classification manual of 2021 and art. 49 L. 88/1989 (26 December 2026, 09:54).",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "checked": [
+          "meta.tax_sector",
+          "meta.inps_sectors",
+          "coverage.notes.9.text"
+        ],
+        "sources": [
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/pdf/allegati/3212KEY-manuale_di_classificazione_dei_datori_di_lavoro_maggio_2021.pdf",
+            "sha256": "ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678"
+          }
+        ],
+        "findings": [
+          "Corrected: the file read the industria for every firm. The manual gives the production of software CSC 10635 (PDF p. 218) and the IT consultancy CSC 70708 (p. 219): meta.inps_sectors industria and terziario, with inps_sector_default. For a consultancy firm of ten employees, level 5 in 2026 (2,065.18 a month), the worker paid 5.51 a month less than due and the firm 21.75 less, and no notice said so.",
+          "The funds of the CCNL (ENFEA Salute, the bilateral funds of the Confapi system, Fondapi, the flex benefits) are fixed amounts or rates that do not follow the sector. The CIGO or the FIS is in the rates of each sector."
         ]
       }
     ]
@@ -3789,7 +3818,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
     "verification_status": "unverified",
-    "source_hash": "e1773deb4c44e59ebdc85a655dbad6075c15ec1f06948d6b4afd5aac8d55735e",
+    "source_hash": "3c9e1cf839eaf70d3cba9829b5f1489f6f286b921f7b1476084699a2aed179be",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

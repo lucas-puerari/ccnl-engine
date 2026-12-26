@@ -11,6 +11,11 @@
       "related": []
     },
     "tax_sector": "terziario",
+    "inps_sectors": [
+      "artigianato",
+      "terziario"
+    ],
+    "inps_sector_default": true,
     "agreement_date": "2026-11-18",
     "signatories": [
       "UNASCA — Unione Nazionale Autoscuole Studi Consulenza Automobilistica",
@@ -98,7 +103,7 @@
       },
       {
         "kind": "info",
-        "text": "tax_sector: terziario. Following IC35 (autorimesse) precedent for transport/services CCNL with UNASCA/CONFARCA. Sector uses standard terziario INPS rates."
+        "text": "INPS CLASSIFICATION: INPS classifies an employer by the activity it carries out and by the artisan status (art. 49 L. 88/1989), not by the CCNL. The Manuale di classificazione of 2021 (PDF p. 260) gives the driving schools (ATECO 2007 85.53.00) CSC 70706, terziario, and 41601, artigianato. The rates are those of EmployerProfile.inps_sector; an employer that states none has those of the terziario, with a notice that does not stop the run. An artisan school pays the FSBA in place of the FIS."
       },
       {
         "kind": "info",
@@ -1764,6 +1769,36 @@
           "Confirmed, arts. 13 and 16: a superminimo of 100 is in the hour and in the 15%, 21.41 for two hours. Art. 16 names art. 12 for the pay, a wrong number of article.",
           "OPEN: art. 13 (p. 16) lists the retribuzione globale mensile and does not name the 16.00: on that list alone they are out of the sickness and of the notice. Nor does it name the EDR of 10.33; without it two hours are 0.14 less."
         ]
+      },
+      {
+        "id": "2026-12-26-ai-autoscuole-inps-sector",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The INPS sector of the driving schools, against the classification manual of 2021 and art. 49 L. 88/1989, and the FSBA of the artisan ones, against arts. 1 and 3 of the Regolamento of the fund (26 December 2026, 10:00).",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "checked": [
+          "meta.tax_sector",
+          "meta.inps_sectors",
+          "parameters.solidarity_funds",
+          "coverage.notes.10.text"
+        ],
+        "sources": [
+          {
+            "url": "https://www.inps.it/content/dam/inps-site/pdf/allegati/3212KEY-manuale_di_classificazione_dei_datori_di_lavoro_maggio_2021.pdf",
+            "sha256": "ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678"
+          },
+          {
+            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          }
+        ],
+        "findings": [
+          "Corrected: the file read the terziario for every school. The manual gives the driving schools CSC 70706 and 41601 (PDF p. 260): meta.inps_sectors artigianato and terziario, with inps_sector_default. An artisan school of up to five employees was charged 29.31% on an impiegato against 25.16% with the FSBA, about 72 a month at level 4 from November 2026, and no notice said so.",
+          "Added: the FSBA for the sector artigianato, 0.45% and 0.15% up to 15 workers, 0.75% and 0.25% above.",
+          "Open: the manual does not print the code 7B, by which the Regolamento binds a firm, beside CSC 41601."
+        ]
       }
     ],
     "owner": "maintainer",
@@ -2145,6 +2180,53 @@
           }
         },
         "excludes_probation": true
+      }
+    ],
+    "solidarity_funds": [
+      {
+        "code": "FSBA",
+        "covers_fixed_term": true,
+        "sectors": [
+          "artigianato"
+        ],
+        "top_up_tiers": [
+          {
+            "max_employees": 15,
+            "employer_rate": "0.0045",
+            "employee_rate": "0.0015"
+          },
+          {
+            "max_employees": null,
+            "employer_rate": "0.0075",
+            "employee_rate": "0.0025"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fsba-regolamento-2024",
+              "title": "Regolamento FSBA 11 settembre 2024",
+              "kind": "associazione",
+              "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+              "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+            },
+            "page": "2",
+            "section": "Art. 3 Aliquote contributive",
+            "quote": "Datori di lavoro sino a 15 lavoratori 0,60% in relazione alla RIP – retribuzione imponibile ai fini previdenziali di cui 1/4 per il lavoratore e 3/4 per il datore di lavoro; Datori di lavoro - più di 15 lavoratori 0,60% + 0,40%"
+          },
+          "transformation": "Not a clause of the CCNL: the fund of the law for the artisan firms. Art. 1 c. 1 of the Regolamento binds the employers with at least one worker that are artisan (L. 443/1985) and classified by INPS 'CSC settore 4/Codice autorizzativo 7B', whatever the trade and the CCNL: so a driving school of CSC 41601, for EmployerProfile.inps_sector artigianato alone. A READING: the manual of 2021 does not print the code 7B beside 41601. The size counts for the rate, not for the field: 0.60% up to 15 workers and 1.00% above, three quarters to the employer and one quarter to the worker, fixed terms included. Art. 3 c. 3 measures the headcount on the previous semester: the engine uses the headcount of the run. The additional 4% on the pay lost to ACIGS is not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T09:00:46Z",
+            "effective_from": "2023-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T09:00:46Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-autoscuole-inps-sector"
+          }
+        }
       }
     ],
     "renewals": [
@@ -4795,7 +4877,7 @@
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
     "verification_status": "unverified",
-    "source_hash": "827ee484e8013b67e6b9c3d56598a781d31296dda2f5e6a49ca3cc2c82ec4f2e",
+    "source_hash": "0360084978225bb4797e8b8c8622788bf09111f1f4dbf4e20a8923c40326b0c9",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
