@@ -64,11 +64,11 @@
       },
       {
         "kind": "info",
-        "text": "hourly_divisor: 173 — da sezione PARAMETRI E COEFFICIENTI CONTRATTUALI PDF 2022: 'Divisore orario 173, orario 40 ore su 5 giorni'."
+        "text": "hourly_divisor: 173 (CCNL of 18 September 2014, PDF p. 19: 'La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173'), on 40 hours a week (p. 11)."
       },
       {
         "kind": "info",
-        "text": "additional_months: 13 (tredicesima, entro 20 dicembre). Quattordicesima non prevista: PDF 2022 sezione parametri: 'Altre mensilità aggiuntive: non previste'."
+        "text": "additional_months: 13, the tredicesima of art. 38, paid by 20 December. The CCNL names no quattordicesima."
       },
       {
         "kind": "info",
@@ -76,7 +76,7 @@
       },
       {
         "kind": "info",
-        "text": "Identità CCNL K521: tabella Dec 2024 (PDF direzionelavoro.it 2022) + tranches rinnovo 2025 (Confartigianato) → tabella lug 2026 verificata su tutti e 7 i livelli con kitech CodiceCateg=83 (match al centesimo). Contratto Conflavoro PMI/Fesica Confsal del 26.7.2024 è un CCNL separato non confederale e non corrisponderebbe a questa struttura. FILCAMS dic 2025: livello 1 a regime (dic 2029) = 1884.88 EUR — confermato (ratio Dec2024_L1/Dec2024_L5 a 4 dec = 1.2736)."
+        "text": "CNEL CODE: K521, archive of the CNEL, deposits 435 (2014), 154641 (2022) and 239729 (2025)."
       },
       {
         "kind": "info",
@@ -103,7 +103,7 @@
       },
       {
         "kind": "info",
-        "text": "LEVEL 2 SCATTO: 26.85 EUR, read on the signed table of art. 39 (CCNL 18 settembre 2014, FILCAMS copy, PDF p. 22, scanned: '2° 26,85 EURO', https://www.filcams.cgil.it/media/ccnl_-imprese_artigiane_pulizia_18sett_2014_pdf, sha256 38fcc6d742327034b074737d8293908057611a19bffea503a63a8efebc727691); the 26.86 of a payroll site is wrong."
+        "text": "LEVEL 2 SCATTO: 26.85 EUR, read on the signed table of art. 39 (CCNL 18 settembre 2014, FILCAMS copy, PDF p. 22, scanned: '2° 26,85 EURO')."
       },
       {
         "kind": "source",
@@ -115,15 +115,15 @@
       },
       {
         "kind": "info",
-        "text": "Fonti 2022: the renewal of 27 October 2022 (signed scan, informaimpresa.it, sha256 a6c14f9b...; a retyped copy at ce-mu.it, sha256 037e5a83...) and the verbale integrativo of 2 November 2022 with the pay tables of every level (signed scan, informaimpresa.it, sha256 1a90e1da...)."
+        "text": "TEXTS OF 2022: the renewal of 27 October 2022 and the verbale integrativo of 2 November 2022, with the pay tables of every level."
       },
       {
         "kind": "info",
-        "text": "Fonte accordo rinnovo 2025 (17 dicembre 2025, informaimpresa.it, sha256 4bef34ed...): the tabellare of every level at 31 December 2025 and the tranches from January 2026 to December 2029, read on the scanned pages."
+        "text": "Fonte accordo rinnovo 2025 (17 dicembre 2025): the tabellare of every level at 31 December 2025 and the tranches from January 2026 to December 2029, read on the scanned pages."
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP TRACKS: a level with several candidate tracks (L5: tracks 1 and 3; L4: 3 and 4; L3: 2 and 4) raises OutOfScopeError ambiguous_track unless Apprentice.track names the track: the engine no longer takes the first match (review of 2026-10-30).",
+        "text": "APPRENTICESHIP TRACKS: a level with several candidate tracks (L5: tracks 1 and 3; L4: 3 and 4; L3: 2 and 4) raises OutOfScopeError ambiguous_track unless Apprentice.track names the track.",
         "capability": "base_salary"
       },
       {

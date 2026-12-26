@@ -116,7 +116,7 @@
       },
       {
         "kind": "info",
-        "text": "INPS: industria rates (contribution/2026/industria.json); the CCNL sets no contribution regime of its own. Installation firms classified in another INPS sector are outside this file."
+        "text": "INPS: the rates of the industria (contribution/2026/industria.json), the sector of the manufacturing and installation activities (art. 49 c. 1 a L. 88/1989). A firm INPS classifies elsewhere is outside this file."
       },
       {
         "kind": "info",

@@ -69,7 +69,7 @@
       },
       {
         "kind": "info",
-        "text": "INPS: uses 2026-terziario.json (TaxSector.TERZIARIO). Same classification as H052 turismo-federalberghi."
+        "text": "INPS: the rates of the terziario (contribution/2026/terziario.json), the sector of the tourist activities (art. 49 c. 1 d L. 88/1989: 'commerciali, ivi comprese quelle turistiche')."
       },
       {
         "kind": "info",
@@ -157,10 +157,6 @@
       {
         "kind": "info",
         "text": "SUPPLEMENTARY HOURS (art. 45, pp. 79-80): the 30% settles the 13th, the 14th and the ferie, not the TFR, which accrues on these hours. Art. 168 (p. 155) prints 8.64% for the hotel chains; the engine accrues the pay over 13.5, which is not less."
-      },
-      {
-        "kind": "info",
-        "text": "REVIEWED READINGS: the clauses the independent reader finds silent or open are listed, with the amounts, in the findings marked OPEN of the review 2026-12-24-gpt-industria-turistica-federturismo-recheck."
       },
       {
         "kind": "info",
