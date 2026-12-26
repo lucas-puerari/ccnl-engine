@@ -19,7 +19,7 @@ art. 17 13.60.
 
 Annex 12, TFR.  The list of art. 63 without "aumenti di merito".  Level D with 100.00 of
 merit: 2,267.00 / 13.5 = 167.93 for a tannery, 2,367.00 / 13.5 = 175.33 for the Chimica.
-The worker's 0.5% on 2,267.00 + 100.00 + 12.42 (perequativo) = 2,379 is 11.90: 156.03
+The worker's 0.5% on 2,267.00 + 100.00 + 12.92 (perequativo) = 2,380 is 11.90: 156.03
 and 163.43.
 """
 

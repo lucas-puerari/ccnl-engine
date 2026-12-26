@@ -14,7 +14,7 @@ the tariff settles, 32.00, 85% past two months, 34.00, whole for who goes to wor
 hour, 40.00; at 0.50, 16.00 is under the minimum, 19.97.
 
 The TFR list of art. 63 (p. 266) names no piecework: 2,267.00 / 13.5 = 167.93, less the
-worker's 0.5% on 2,267.00 + 100.00 + 12.42 (perequativo), 11.90, 156.03.
+worker's 0.5% on 2,267.00 + 100.00 + 12.92 (perequativo), 11.90, 156.03.
 """
 
 from __future__ import annotations

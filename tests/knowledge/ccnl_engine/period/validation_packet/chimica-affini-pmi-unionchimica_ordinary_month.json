@@ -65,7 +65,7 @@
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "match",
-      "explanation": "PagheOpen 2267.00, one daily line of 90.68 x 25. The firm of the case has a company premium, so the elemento perequativo of art. 32 (12.42 a month at level D) is not owed; the worker has no seniority amount and the month no other earning."
+      "explanation": "PagheOpen 2267.00, one daily line of 90.68 x 25. The firm of the case has a company premium, so the elemento perequativo of art. 32 (12.92 a month at level D) is not owed; the worker has no seniority amount and the month no other earning."
     },
     {
       "output": "employee_contributions",
@@ -186,7 +186,7 @@
       "text_evidence": "minimi by level: ipotesi of 23 February 2026, p. 18"
     },
     {
-      "limit": "the elemento perequativo, 12.42 a month at level D in a firm without a company premium: the program has none, and the firm of the case has a premium",
+      "limit": "the elemento perequativo, 12.92 a month at level D in a firm without a company premium: the program has none, and the firm of the case has a premium",
       "text_evidence": "art. 32: renewal of 26 July 2016, p. 8, and renewal of 8 March 2019, p. 12"
     },
     {
