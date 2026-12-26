@@ -9,7 +9,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | Group | CCNLs | Workers | Weak | Derived | Verified | Aggregator | Anchor |
 |---|---:|---:|---:|---:|---:|---:|---|
 | pubblica-amministrazione | 14 | 7 548 000 | 0 | 326 | 424 | 0 | `funzioni-centrali-aran` |
-| terziario | 45 | 5 131 055 | 0 | 674 | 2923 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
+| terziario | 45 | 5 131 055 | 0 | 674 | 2924 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | industria | 47 | 5 087 600 | 0 | 1269 | 4451 | 13 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 1 800 000 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 244 505 | 0 | 131 | 565 | 2 | `metalmeccanico-artigianato` |
@@ -82,7 +82,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`recapito-corrispondenza-fise`](../contracts/recapito-corrispondenza-fise.md) | 1 000 | exploratory | 0 | 12 | 44 | party or official | none | none |
 | [`servizi-postali-appalto-fise`](../contracts/servizi-postali-appalto-fise.md) | 1 000 | exploratory | 0 | 26 | 37 | party or official | none | none |
 | [`agenti-immobiliari-fiaip`](../contracts/agenti-immobiliari-fiaip.md) | none | exploratory | 0 | 2 | 45 | party or official | none | none |
-| [`autoscuole-unasca`](../contracts/autoscuole-unasca.md) | none | production | 0 | 9 | 69 | party or official | maintainer | 2027-01-31 |
+| [`autoscuole-unasca`](../contracts/autoscuole-unasca.md) | none | production | 0 | 9 | 70 | party or official | maintainer | 2027-01-31 |
 | [`aziende-termali-federterme`](../contracts/aziende-termali-federterme.md) | none | production | 0 | 0 | 106 | party or official | maintainer | 2027-01-31 |
 | [`multiservizi-cooperative-confapi`](../contracts/multiservizi-cooperative-confapi.md) | none | production | 0 | 24 | 173 | party or official | maintainer | 2027-04-30 |
 | [`turismo-confesercenti`](../contracts/turismo-confesercenti.md) | none | exploratory | 0 | 7 | 63 | aggregator | none | none |
