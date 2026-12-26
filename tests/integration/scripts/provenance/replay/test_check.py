@@ -205,6 +205,9 @@ def test_only_valid_replayable_records_are_credited(tmp_path: Path) -> None:
         ({"ordinary_hours_worked": 173}, "'ordinary_hours_worked' must be"),
         ({"ordinary_hours_worked": "many"}, "'ordinary_hours_worked' must be"),
         ({"contributable_hours": 130}, "'contributable_hours' must be"),
+        ({"territorial_elements": ["premio"]}, "'territorial_elements' states"),
+        ({"territorial_elements": {"premio": 9}}, "'territorial_elements' states"),
+        ({"territorial_elements": {"premio": "0"}}, "'territorial_elements' states"),
     ],
 )
 def test_typed_inputs_are_checked(changes: dict[str, object], error: str) -> None:

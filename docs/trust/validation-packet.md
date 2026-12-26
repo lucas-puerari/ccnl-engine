@@ -24,7 +24,8 @@ one. Packets live in
 
 The inputs also state the facts a payable case needs beyond the payslip:
 `family_composition` (`none`), `employment_sector`, `contractual_funds`,
-`provincial_pay_element`, `tfr_fund` (fund, revaluations and advances at
+`provincial_pay_element`, `territorial_elements` (the monthly amount of each
+element of the local agreement the employer states, by its code), `tfr_fund` (fund, revaluations and advances at
 31 December of the year before), the seniority, the `contributable_hours` of
 a domestic worker (the paid hours of the month INPS is due on), and optional `inail_rate`
 (a non-negative decimal string in per mille from the employer's INAIL position,

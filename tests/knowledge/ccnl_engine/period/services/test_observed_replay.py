@@ -48,6 +48,8 @@ from ccnl_engine.inputs import (
     Permanent,
     PriorYearTaxFacts,
     PublicEndOfService,
+    SecondLevelAgreement,
+    SecondLevelElement,
     SeniorityFact,
     SenioritySource,
     TfrFundBalance,
@@ -324,6 +326,15 @@ def _request(inputs: dict[str, Any]) -> PeriodInput:
             public_life_insurance=inputs.get("public_life_insurance"),
             provincial_pay_element=inputs.get("provincial_pay_element"),
             second_level_premium=inputs.get("second_level_premium"),
+            second_level_elements=tuple(
+                SecondLevelElement(
+                    code=code,
+                    monthly=Decimal(monthly),
+                    agreement=SecondLevelAgreement.TERRITORIAL,
+                    valid_from=date(year, 1, 1),
+                )
+                for code, monthly in inputs.get("territorial_elements", {}).items()
+            ),
             contractual_funds=None
             if inputs.get("contractual_funds") is None
             else frozenset(inputs["contractual_funds"]),
@@ -393,6 +404,7 @@ _EVERY_INPUT: dict[str, Any] = {
     "contractual_funds": ["fon_te"],
     "provincial_pay_element": True,
     "second_level_premium": True,
+    "territorial_elements": {"premio_locale": "120.00"},
     "tfr_fund": {
         "year": 2025,
         "amount": "3000.00",
@@ -550,6 +562,9 @@ def test_every_input_of_the_checker_reaches_the_request() -> None:
     assert request.employer.headcount == Headcount(20)
     assert request.employer.public_life_insurance is False
     assert request.employer.provincial_pay_element is True
+    (element,) = request.employer.second_level_elements
+    assert (element.code, element.monthly) == ("premio_locale", Decimal("120.00"))
+    assert element.agreement is SecondLevelAgreement.TERRITORIAL
     assert request.employer.contractual_funds == frozenset({"fon_te"})
     assert request.facts.family_composition == FamilyComposition()
     assert employment.sector is EmploymentSector.PRIVATE
