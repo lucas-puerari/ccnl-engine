@@ -71,9 +71,9 @@ def test_operaio_agricolo_is_raised_to_51_70() -> None:
 
 
 def test_operaio_agricolo_above_51_70_keeps_the_pay() -> None:
-    """Area1, March 2026: 1,458.61 is above 1,344.20 though below 1,511.38."""
+    """Area1, March 2026: 1,458.61 + 56.10 of San Giuseppe, above 1,344.20."""
     result = _run(_OPERAI, "Area1", category=WorkerCategory.OPERAIO)
-    assert _minimum(result) == (Decimal(1459), "above_minimum")
+    assert _minimum(result) == (Decimal(1515), "above_minimum")
 
 
 def test_part_time_operaio_takes_the_hourly_8_94() -> None:
@@ -91,7 +91,8 @@ def test_part_time_operaio_takes_the_hourly_8_94() -> None:
 def test_apprentice_operaio_keeps_the_pay() -> None:
     """Art. 7 c. 5 excludes apprentices as such, whatever the category.
 
-    The Area1 apprentice is paid the 1,458.61 of its area (Allegato 10).
+    The Area1 apprentice is paid the 1,458.61 of its area (Allegato 10) and the
+    56.10 of San Giuseppe.
     """
     result = _run(
         _OPERAI,
@@ -99,13 +100,16 @@ def test_apprentice_operaio_keeps_the_pay() -> None:
         category=WorkerCategory.OPERAIO,
         contract_type=Apprentice(months_elapsed=6),
     )
-    assert _minimum(result) == (Decimal(1459), "apprentice_excluded")
+    assert _minimum(result) == (Decimal(1515), "apprentice_excluded")
 
 
 def test_unknown_category_of_the_operai_is_undetermined() -> None:
-    """51.70 or 58.13: without the category the minimum cannot be fixed."""
+    """51.70 or 58.13: without the category the minimum cannot be fixed.
+
+    991.85 + 38.15 of San Giuseppe.
+    """
     result = _run(_OPERAI, "Area3")
-    assert _minimum(result) == (Decimal(992), "category_unknown")
+    assert _minimum(result) == (Decimal(1030), "category_unknown")
 
 
 def test_impiegato_agricolo_takes_67_84() -> None:

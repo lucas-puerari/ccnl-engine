@@ -18,14 +18,6 @@ _BASE = HourlyBase(
         ("seniority", Decimal(100)),
     ),
 )
-_DIRECT = HourlyBase(
-    rate=Decimal(9),
-    monthly=Decimal(0),
-    divisor=Decimal(1),
-    method=HourlyBaseMethod.MINIMO_TABELLARE,
-    components=(),
-    direct=True,
-)
 
 
 def test_an_element_leaves_the_rate_and_the_monthly_pay() -> None:
@@ -45,6 +37,5 @@ def test_an_element_leaves_the_rate_and_the_monthly_pay() -> None:
 
 
 def test_a_base_without_the_elements_stays() -> None:
-    """A code it has not, or a printed hourly minimum, changes nothing."""
+    """A code it has not changes nothing."""
     assert _BASE.without({"bonus"}) is _BASE
-    assert _DIRECT.without({"board"}) is _DIRECT

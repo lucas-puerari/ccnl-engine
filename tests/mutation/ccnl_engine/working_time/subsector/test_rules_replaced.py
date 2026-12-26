@@ -23,12 +23,6 @@ from ccnl_engine.variable_pay.commission.models import (
     CommissionPay,
 )
 from ccnl_engine.variable_pay.crew.models import CrewCover
-from ccnl_engine.working_time.models import (
-    OvertimeBand,
-    TimeSupplementKind,
-    TimeSupplements,
-    WorkKind,
-)
 from ccnl_engine.working_time.standby.models import StandbyRules
 from ccnl_engine.working_time.subsector.models import SubsectorRules
 from ccnl_engine.working_time.subsector.rules import subsectors_of, with_subsector
@@ -159,40 +153,6 @@ def test_the_members_of_a_cooperative_mature_by_the_hour() -> None:
     ferie = ccnl.work_rules.leave_rules.ferie_accrual
     assert ferie is not None
     assert ferie.month_credit is MonthCredit.WEEKDAYS_SHARE
-
-
-def test_the_hourly_minimum_of_the_sub_sector() -> None:
-    """The quoted hourly minimum and its source, beside the bands of the category."""
-    times = TimeSupplements(
-        overtime_bands=(
-            OvertimeBand(
-                code="OT_WORKERS",
-                description="workers",
-                kind=TimeSupplementKind.PERCENTAGE,
-                rate=_series("0.30"),
-                applies_to_kinds=(WorkKind.WEEKDAY,),
-                categories=(_OPERAIO,),
-            ),
-        )
-    )
-    minimum = {"1": _series("9.50")}
-    work = CCNLWorkRules(
-        time_supplements=times,
-        subsector_rules={
-            "farm": SubsectorRules(
-                hourly_minimum_by_level=minimum, hourly_minimum_provenance=_CLAUSE
-            ),
-            "shop": SubsectorRules(hourly_minimum_provenance=_CLAUSE),
-        },
-    )
-
-    farm, shop = _in(work, "farm").work_rules, _in(work, "shop").work_rules
-    assert farm is not None
-    assert shop is not None
-    assert farm.time_supplements == times.model_copy(
-        update={"hourly_minimum_by_level": minimum, "hourly_base_provenance": _CLAUSE}
-    )
-    assert shop.time_supplements == times
 
 
 def test_a_track_of_every_sector_that_is_not_named_leaves() -> None:

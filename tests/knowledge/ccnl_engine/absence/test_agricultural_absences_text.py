@@ -1,0 +1,203 @@
+"""Operai agricoli e florovivaisti: sickness, injury and the paid leaves.
+
+R is the renewal of 28 May 2026, C the CCNL of 23 May 2022 (PDF pages).
+
+- Art. 62 (R p. 38-39), florovivaisti: in sickness "il 25% del salario giornaliero
+  contrattuale" on top of INPS; in an injury the wage of the days without INAIL and
+  the difference up to the whole wage.  Art. 61 (R p. 37), agricoli: the place alone;
+  art. 63 (C p. 62-63) leaves the top-up to the provincial Casse.
+- Art. 39 (R p. 23): fifteen days of marriage leave; two days for a birth; three days
+  for each bereavement; eight hours a year for the old parents; four hours a year for
+  the permit of stay.  Art. 40 (R p. 24): 150 hours in three years.
+- Art. 79 (R p. 47): the fine of a florovivaista.
+
+Area 2 hired in January 2020, March 2026: 1,364.33 a month and 1,401.29 for a
+florovivaista, with one more 26th for San Giuseppe.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import Any
+
+import pytest
+
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.events import (
+    AbsenceEvent,
+    DisabilityPermitEvent,
+    DisciplinaryFineEvent,
+    GenderViolenceLeaveEvent,
+    InsuredPermitKind,
+    SicknessEpisode,
+    StudyPermitEvent,
+    StudyPermitKind,
+    WorkInjuryEvent,
+)
+from tests.knowledge.ccnl_engine.employment.agri_builders import (
+    FLOWERS,
+    PART_TIME,
+    agri_run,
+    otd_run,
+    posted,
+)
+from tests.knowledge.ccnl_engine.employment.builders import amounts
+
+pytestmark = pytest.mark.census("operai-agricoli-florovivaisti")
+
+D = Decimal
+_DAY = date(2026, 3, 2)
+
+
+@pytest.mark.parametrize(
+    ("sector", "waiting", "top_up"),
+    [("agricoli", "94.45", "0"), (FLOWERS, "97.01", "204.81")],
+)
+def test_a_month_of_injury(sector: str, waiting: str, top_up: str) -> None:
+    """2 to 31 March: 60% by law on three days, 1,364.33 / 26 x 3 x 60% = 94.45.
+
+    Florovivaisti 1,401.29 / 26 x 3 x 60% = 97.01 and, on 22 days of pay and 26 of
+    INAIL from 6 March, 1,401.29 / 26 x 22 = 1,185.71 less 60% of the average pay,
+    1,401.29 / 169 x 39 / 6 x 14 / 12 x 26 x 60% = 980.90: 204.81.
+    """
+    found = posted(agri_run(WorkInjuryEvent(_DAY, date(2026, 3, 31)), sector=sector))
+
+    assert found["evt0_crnz"] == D(waiting)
+    assert found.get("evt0_intg", D(0)) == D(top_up)
+
+
+def test_the_injury_of_a_fixed_term_florovivaista() -> None:
+    """The same difference, the terzo elemento in the pay INAIL counts.
+
+    1,367.21 / 26 x 22 = 1,156.87 less 1,367.21 / 169 x 39 / 6 x 1.3044 x 26 x 60%
+    = 1,070.03: 86.84.  An agricolo has the three days of the law alone.
+    """
+    injury = WorkInjuryEvent(_DAY, date(2026, 3, 31))
+
+    assert posted(otd_run("20", injury, sector=FLOWERS))["evt0_intg"] == D("86.84")
+    assert "evt0_intg" not in posted(otd_run("20", injury))
+
+
+def test_the_sickness_of_a_florovivaista() -> None:
+    """2 to 15 March: 52.59 x 25% x 14 days = 184.06."""
+    ill = SicknessEpisode(
+        "a",
+        _DAY,
+        date(2026, 3, 15),
+        inps_recognized=True,
+        contractual_daily_wage_by_year={2026: D("52.59")},
+    )
+    found = posted(agri_run(ill, sector=FLOWERS))
+
+    assert found["evt0_intg"] + found["evt0_crnz"] == D("184.06")
+
+
+def test_the_sickness_of_an_agricolo_is_topped_up_by_the_cassa() -> None:
+    """Art. 61: no amount of the firm, INPS alone."""
+    ill = SicknessEpisode("a", _DAY, date(2026, 3, 15), inps_recognized=True)
+
+    assert not {"evt0_intg", "evt0_crnz"} & posted(agri_run(ill)).keys()
+
+
+def test_the_firm_advances_the_indemnity_of_inps() -> None:
+    """Art. 65 (R p. 41): 2 to 15 March, nine working days from the fourth.
+
+    1,364.33 / 26 x 9 = 472.27, half of it 236.14; INPS pays a fixed-term worker.
+    """
+    ill = SicknessEpisode("a", _DAY, date(2026, 3, 15), inps_recognized=True)
+
+    assert posted(agri_run(ill))["evt0_inps"] == D("236.14")
+    assert "evt0_inps" not in posted(otd_run("80", ill))
+
+
+def test_a_day_of_the_leave_of_a_victim_of_violence() -> None:
+    """Art. 70 (R p. 45) sends to the law: the last pay, advanced for INPS.
+
+    A 26th off, 52.47, and 1,364.33 x 14 / 12 / 30 = 53.06 paid.
+    """
+    found = posted(agri_run(GenderViolenceLeaveEvent((date(2026, 3, 10),))))
+
+    assert (found["evt0_abs"], found["evt0_inps"]) == (D("52.47"), D("53.06"))
+
+
+def test_the_marriage_leave() -> None:
+    """Fifteen days of September: the month whole, 1,398.09 + 34.08."""
+    days = tuple(date(2026, 9, day) for day in range(7, 22))
+    wedding = DisabilityPermitEvent(days, kind=InsuredPermitKind.MARRIAGE)
+
+    assert agri_run(wedding, month=9).period_gross == D("1432.17")
+
+
+@pytest.mark.parametrize(
+    ("hours", "days", "last", "deducted"),
+    [
+        ("24", 3, 10, "165.25"),
+        ("16", 2, 9, "110.17"),
+        ("8", 1, 8, "55.08"),
+        ("2", None, 8, "16.95"),
+        ("6.5", None, 8, "55.08"),
+        ("3", None, 8, "25.42"),
+        ("11", None, 9, "93.22"),
+        ("4", None, 8, "33.90"),
+        ("12.5", None, 9, "105.93"),
+    ],
+    ids=[
+        "bereavement",
+        "birth",
+        "old-parents",
+        "permit-of-stay",
+        "training",
+        "assembly",
+        "union-officer",
+        "union-delegate",
+        "safety-representative",
+    ],
+)
+def test_a_paid_leave_keeps_the_month_whole(
+    hours: str, days: int | None, last: int, deducted: str
+) -> None:
+    """September is paid whole; the same time without a right is deducted.
+
+    Of the 200 hours of training in three years (art. 38, C p. 42), the 13 a year of
+    assembly (art. 85, C p. 75), 11 and 4 a month of union permits (art. 86), 3 days
+    a year of the Agrifondo assembly (art. 87, C p. 76: the bereavement's case) and
+    the 6.5, 12.5 or 20.5 a year of the safety representative (Allegato 6, C pp.
+    102-103).
+
+    Days at a 26th of 1,432.17, hours at 1,432.17 / 169 = 8.474379.
+    """
+    unpaid = AbsenceEvent(
+        date(2026, 9, 8),
+        D(hours),
+        end_date=date(2026, 9, last),
+        working_days=days,
+        suspends_accrual=False,
+        no_pay_due=True,
+    )
+
+    assert agri_run(month=9).period_gross == D("1432.17")
+    assert posted(agri_run(unpaid, month=9))["evt0"] == D(deducted)
+
+
+@pytest.mark.parametrize(
+    ("before", "worker"), [(142, {}), (84, PART_TIME)], ids=["whole", "part-time"]
+)
+def test_the_hours_of_study(before: int, worker: dict[str, Any]) -> None:
+    """Eight hours to the last of the 150, or of 150 x 24 / 39 = 92, stay paid."""
+
+    def study(taken: int) -> StudyPermitEvent:
+        return StudyPermitEvent(_DAY, StudyPermitKind.RIGHT_TO_STUDY, D(8), D(taken))
+
+    whole = agri_run(**worker).period_gross
+    assert agri_run(study(before), **worker).period_gross == whole
+    with pytest.raises(InvalidInputError, match="the CCNL pays"):
+        agri_run(study(before + 1), **worker)
+
+
+def test_the_fine_of_a_florovivaista() -> None:
+    """Withheld from the net, the gross the same."""
+    fined = agri_run(DisciplinaryFineEvent(_DAY, D(10)), sector=FLOWERS)
+
+    assert amounts(fined, "disciplinary_fine") == [D(10)]
+    assert fined.period_gross == agri_run(sector=FLOWERS).period_gross

@@ -240,7 +240,7 @@ def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
 
 
 def day_limit(
-    event: AbsenceEvent, terms: HourlyTerms, rules: AbsenceRules, base: HourlyBase
+    event: AbsenceEvent, terms: HourlyTerms, rules: AbsenceRules
 ) -> Decimal | None:
     """Return the daily quota the hours of one date are held to.
 
@@ -248,16 +248,15 @@ def day_limit(
         event: An absence of hours.
         terms: The hourly terms of the run.
         rules: The rule it is deducted by.
-        base: The pay its hours divide.
 
     Returns:
         The quota of a day (:func:`day_base`); ``None`` for a clause that prices
-        each hour, no daily divisor, an hourly minimum printed as such, more hours
-        than the dates hold, and a vertical part time, stated or shown.
+        each hour, no daily divisor, more hours than the dates hold, and a
+        vertical part time, stated or shown.
     """
     divisor = DAILY_DIVISORS.get(rules.daily_divisor_method)
     each = rules.hours is not None and rules.hours.each_hour(event.reason)
-    if divisor is None or each or base.direct or beyond_its_dates(event):
+    if divisor is None or each or beyond_its_dates(event):
         return None
     share = mean_share(event, terms)
     part_time = share < 1 if terms.hours_changes else terms.part_time
@@ -276,7 +275,7 @@ def _by_the_hour(
         daily quota.
     """
     method, hours = rules.daily_divisor_method, event.hours
-    day = day_limit(event, terms, rules, base)
+    day = day_limit(event, terms, rules)
     days = (
         None
         if day is None

@@ -54,6 +54,7 @@ def _paid(subsector: str, event: NightShiftEvent | ShiftWorkEvent) -> Decimal | 
     ("subsector", "night", "shift"),
     [("agricoli", "25.19", "6.30"), ("florovivaisti", "31.07", "6.47")],
 )
+@pytest.mark.census("operai-agricoli-florovivaisti")
 def test_the_shift_pays_ten_percent_instead(
     subsector: str, night: str, shift: str
 ) -> None:

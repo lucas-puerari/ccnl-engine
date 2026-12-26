@@ -167,7 +167,6 @@
   "src/ccnl_engine/working_time/event_kinds.py",
   "src/ccnl_engine/working_time/hourly/base.py",
   "src/ccnl_engine/working_time/hourly/components.py",
-  "src/ccnl_engine/working_time/hourly/direct.py",
   "src/ccnl_engine/working_time/overtime/decisions.py",
   "src/ccnl_engine/working_time/overtime/hourly.py",
   "src/ccnl_engine/working_time/overtime/multiweek.py",

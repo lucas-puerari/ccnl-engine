@@ -29,12 +29,19 @@ def standard_calendar(ccnl: CCNL, year: int, as_of: date) -> WorkCalendar:
 
     Returns:
         :meth:`WorkCalendar.from_additional_months` of the CCNL entitlement,
-        with the default payment months.
+        with the default payment months but the quattordicesima in the last
+        month its clause accrues it over (``parameters.fourteenth_accrual``;
+        Operai agricoli art. 53: 30 April).
     """
     with rule_scope(ruleset=ccnl.meta.ccnl_id, feature="additional_months"):
         months = ccnl.parameters.additional_months.value_at(as_of)
     entitlement = ExtraMonthEntitlement.of(months)
-    return WorkCalendar.from_additional_months(year, entitlement)
+    clause = ccnl.parameters.fourteenth_accrual
+    if clause is None:
+        return WorkCalendar.from_additional_months(year, entitlement)
+    return WorkCalendar.from_additional_months(
+        year, entitlement, fourteenth_payment_month=clause.last_month
+    )
 
 
 def effective_calendar(

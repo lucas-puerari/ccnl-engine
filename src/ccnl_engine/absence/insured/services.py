@@ -14,6 +14,7 @@ from ccnl_engine.absence.insured.clause.rules import (
 from ccnl_engine.absence.insured.public.rules import public_payer
 from ccnl_engine.absence.insured.qualified.services import qualified_pay
 from ccnl_engine.absence.insured.rules import MonthPay
+from ccnl_engine.absence.insured.term.rules import hourly_percentages
 from ccnl_engine.absence.insured.weather.services import weather_terms
 from ccnl_engine.compensation.hourly.absence.rules import absence_terms, contract_week
 from ccnl_engine.employment.full_time.rules import is_vertical, part_time_ratio
@@ -106,6 +107,7 @@ class InsuredTerms:
         sector: INPS sector the run reads for the employer.
         shift_average: Monthly average shift premium in the injury and maternity.
         public: A public administration, which pays the leaves itself.
+        percentages: Sum of the CCNL percentages on the hours, if any.
         qualified: Pay an apprentice's injury is measured on (:mod:`.qualified`).
     """
 
@@ -143,6 +145,7 @@ class InsuredTerms:
     shift_average: Decimal = Decimal(0)
     public: PublicPayer | None = None
     qualified: MonthPay | None = None
+    percentages: Decimal | None = None
 
     @property
     def inps_advanced(self) -> bool:
@@ -277,4 +280,5 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         shift_average=run_shift_average(ctx),
         weather=weather_terms(ctx),
         qualified=qualified_pay(ctx, pay),
+        percentages=hourly_percentages(ccnl, competence),
     )

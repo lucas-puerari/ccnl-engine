@@ -41,6 +41,8 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
+from ccnl_engine.leave.types import LeaveBucket
+from ccnl_engine.working_time.tfr.models import SupplementTfr
 from tests.knowledge.ccnl_engine.irpef.other_income.builders import employment_only
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 from tests.knowledge.ccnl_engine.support import regular_period
@@ -86,11 +88,18 @@ def test_an_oti_keeps_the_monthly_pay() -> None:
 
 
 def test_the_otd_accrues_no_extra_month_and_no_leave() -> None:
-    """Twelve monthly payments and no leave rules for the OTD."""
+    """Twelve monthly payments and no leave for the OTD but the banked hours."""
     ccnl = with_fixed_term_pay(load_ccnl(_CCNL_ID), WorkerCategory.OPERAIO, FixedTerm())
     assert ccnl.parameters.additional_months.value_at(date(2026, 1, 1)) == 12
     assert ccnl.work_rules is not None
-    assert ccnl.work_rules.leave_rules is None
+    assert ccnl.work_rules.leave_rules is not None
+    assert ccnl.work_rules.leave_rules.buckets == {LeaveBucket.BANCA_ORE}
+
+    other = with_fixed_term_pay(
+        load_ccnl("cooperative-consorzi-agricoli"), WorkerCategory.OPERAIO, FixedTerm()
+    )
+    assert other.work_rules is not None
+    assert other.work_rules.leave_rules is None
 
 
 def test_an_impiegato_or_a_permanent_operaio_is_unchanged() -> None:
@@ -166,6 +175,7 @@ def test_a_cooperative_otd_is_paid_the_hours_and_the_terzo_elemento() -> None:
     assert pay["tfr_2026-01"] == (paid * Decimal("0.0863")).quantize(Decimal("0.01"))
 
 
+@pytest.mark.census("operai-agricoli-florovivaisti")
 def test_the_terzo_elemento_is_paid_on_the_overtime_hours() -> None:
     """Art. 44: also on the overtime hours, at the ordinary measure.
 
@@ -252,3 +262,54 @@ def test_a_cooperative_otd_accrues_the_tfr_on_continuous_overtime() -> None:
     events = (OvertimeEvent(day, Decimal(10), non_occasional=True),)
     assert overtime_tfr(ccnl, level, events, day) == expected
     assert expected > 0
+
+
+def test_the_hours_of_an_otd_have_a_tfr_and_supplements_of_their_own() -> None:
+    """The overtime has its 10%, the hours of a holiday are among those worked."""
+    plain = load_ccnl(_CCNL_ID)
+    own = with_fixed_term_pay(plain, WorkerCategory.OPERAIO, FixedTerm())
+    assert plain.work_rules is not None
+    assert own.work_rules is not None
+    assert own.work_rules.supplement_tfr is not None
+    assert plain.work_rules.supplement_tfr is not None
+    assert own.work_rules.supplement_tfr.overtime is SupplementTfr.EXCLUDED
+    assert own.work_rules.supplement_tfr.premiums is SupplementTfr.EXCLUDED
+    assert plain.work_rules.supplement_tfr.overtime is SupplementTfr.IF_REGULAR
+    assert plain.work_rules.time_supplements is not None
+    assert own.work_rules.time_supplements is not None
+    before = plain.work_rules.time_supplements.supplement_bands
+    after = own.work_rules.time_supplements.supplement_bands
+    assert True in {b.paid_apart for b in before}
+    assert {b.paid_apart for b in after} == {False}
+    assert [b.code for b in after] == [b.code for b in before]
+
+
+@pytest.mark.parametrize(
+    ("change", "work", "kept"),
+    [
+        ({"overtime_tfr_rate": None}, {}, "supplement_tfr"),
+        ({}, {"supplement_tfr": None}, "supplement_tfr"),
+        ({"holiday_hours_in_worked": False}, {}, "time_supplements"),
+        ({}, {"time_supplements": None}, "time_supplements"),
+    ],
+    ids=["no-rate", "no-tfr-clause", "hours-apart", "no-supplements"],
+)
+def test_a_clause_the_rule_does_not_touch(
+    change: dict[str, object], work: dict[str, object], kept: str
+) -> None:
+    """Without the 10% or the hours among those worked the clause stays."""
+    ccnl = load_ccnl(_CCNL_ID)
+    rule = ccnl.parameters.fixed_term_pay
+    assert rule is not None
+    assert ccnl.work_rules is not None
+    ccnl = ccnl.model_copy(
+        update={
+            "parameters": ccnl.parameters.model_copy(
+                update={"fixed_term_pay": rule.model_copy(update=change)}
+            ),
+            "work_rules": ccnl.work_rules.model_copy(update=work),
+        }
+    )
+    own = with_fixed_term_pay(ccnl, WorkerCategory.OPERAIO, FixedTerm())
+
+    assert getattr(own.work_rules, kept) == getattr(ccnl.work_rules, kept)

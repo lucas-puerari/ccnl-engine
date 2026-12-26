@@ -24,6 +24,7 @@ from ccnl_engine.compensation.intermittent.models import IntermittentPay
 from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
 from ccnl_engine.compensation.payment_day.models import AccrualYear, PaymentDay
 from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
+from ccnl_engine.compensation.provincial_pay.models import ProvincialPay
 from ccnl_engine.compensation.renewal_minimum.models import RenewalAgreement
 from ccnl_engine.compensation.season_end.models import SeasonEndBonus
 from ccnl_engine.compensation.seasonal.models import SeasonalSupplement
@@ -108,6 +109,7 @@ class CCNLParameters(BaseModel):
     provincial fund rates and ``BilateralFundEvent``; ``None`` without a Cassa Edile.
     ``welfare_credit``: yearly welfare, noticed by the run (Autoscuole art. 51).
     ``task_allowances``: tasks paid by the units of a building (Portieri art. 115).
+    ``provincial_pay``: the pay is of the contratto provinciale (Agricoli art. 50).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -157,6 +159,7 @@ class CCNLParameters(BaseModel):
     una_tantum: tuple[UnaTantum, ...] = ()
     task_allowances: TaskAllowances | None = None
     welfare_credit: WelfareCredit | None = None
+    provincial_pay: ProvincialPay | None = None
     equalisation_element: EqualisationElement | None = None
     equalisation_elements: tuple[EqualisationElement, ...] = ()
     loyalty_premium: LoyaltyPremium | None = None

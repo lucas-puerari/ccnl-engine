@@ -138,14 +138,6 @@ def day_pay(
         excluded=band.base_excluded,
         supplement=not band.premium_on_actual_pay,
     )
-    if base.direct:
-        reject_underived(
-            field,
-            feature,
-            day,
-            f"the CCNL ({terms.ruleset}) prints an hourly minimum and no "
-            f"monthly pay the band {band.code} takes the daily quota of",
-        )
     quota = DailyQuota(method, divisor, base)
     owed = rate * quota.quota
     if band.day_minimum:

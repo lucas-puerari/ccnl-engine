@@ -49,6 +49,10 @@ class FixedTermPay(BaseModel):
             overtime hours (Cooperative agricole art. 66: 'sull'insieme del
             minimo contrattuale nazionale conglobato e del salario
             integrativo').
+        holiday_hours_in_worked: Whether the hours worked on a holiday are among
+            the hours of the month, the percentages and the TFR on them, and
+            the supplement alone is added (OTD art. 41: "la retribuzione per le
+            ore di lavoro effettivamente eseguite, con la maggiorazione").
         provenance: Source of the clause.
     """
 
@@ -62,4 +66,5 @@ class FixedTermPay(BaseModel):
     seasonal_only: bool = False
     percentages_on_overtime: bool = True
     overtime_tfr_second_level: bool = False
+    holiday_hours_in_worked: bool = False
     provenance: RuleProvenance

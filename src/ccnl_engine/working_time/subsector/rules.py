@@ -141,13 +141,6 @@ def with_subsector(
     ):
         return ccnl, False
     stated, main = stated_subsector(bands, subsector)
-    sector_rule = rules.subsector_rules.get(stated or "")
-    hourly_update: dict[str, object] = {}
-    if sector_rule is not None and sector_rule.hourly_minimum_by_level:
-        hourly_update = {
-            "hourly_minimum_by_level": sector_rule.hourly_minimum_by_level,
-            "hourly_base_provenance": sector_rule.hourly_minimum_provenance,
-        }
     overtime = tuple(
         b for b in supplements.overtime_bands if band_applies(b, stated, category)
     )
@@ -156,7 +149,6 @@ def with_subsector(
     )
     supplements = supplements.model_copy(
         update={
-            **hourly_update,
             "overtime_bands": overlap.remaining(overtime, overlap.overtime_terms),
             "supplement_bands": overlap.remaining(ordinary, overlap.supplement_terms),
         }

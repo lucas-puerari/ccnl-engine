@@ -138,7 +138,14 @@ def test_a_clause_not_read_leaves_the_pay_out() -> None:
 
 def test_the_overtime_with_a_tfr_rate_of_its_own_is_not_reported() -> None:
     """Operai agricoli art. 58: 10% on those hours, computed apart."""
-    plain = load_ccnl("operai-agricoli-florovivaisti")
+    agreement = load_ccnl("operai-agricoli-florovivaisti")
+    plain = agreement.model_copy(
+        update={
+            "work_rules": present(agreement.work_rules).model_copy(
+                update={"supplement_tfr": None}
+            )
+        }
+    )
     rule = present(plain.parameters.fixed_term_pay)
     paid = plain.model_copy(
         update={

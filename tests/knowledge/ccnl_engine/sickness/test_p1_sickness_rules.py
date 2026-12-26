@@ -8,8 +8,7 @@ within a comporto of 540 days in a rolling four years; Art. 32 (p. 42) gives
 30 working days of ferie plus 4 for the festività soppresse.  Operai agricoli,
 verbale of 28 May 2026 (sha256
 487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa): 26 days of
-ferie (Art. 36), 180 days of comporto (Art. 61), the florovivaisti
-integration of Art. 62 declared.
+ferie (Art. 36) and 180 days of comporto (Art. 61).
 """
 
 from __future__ import annotations
@@ -62,10 +61,7 @@ def test_operai_agricoli_leave_and_comporto() -> None:
     rules = _rules("operai-agricoli-florovivaisti")
     assert rules.leave_rules is not None
     assert rules.sickness_rules is not None
-    ccnl = load_ccnl("operai-agricoli-florovivaisti")
-    variants = {n.limitation.variant for n in ccnl.coverage.notes if n.limitation}
 
     assert rules.leave_rules.default_annual_days == Decimal(26)
     assert rules.sickness_rules.max_duration_days == 180
     assert rules.sickness_rules.full_pay_integration_rate == Decimal(0)
-    assert "florovivaisti_sickness_integration" in variants

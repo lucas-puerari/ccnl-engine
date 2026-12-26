@@ -80,6 +80,16 @@ def test_2026_pays_the_terzo_elemento_alone() -> None:
     assert _percentages(_run(2026, None)) == ["terzo"]
 
 
+@pytest.mark.census("operai-agricoli-florovivaisti")
+def test_100_hours_of_2027_in_the_fourth_year() -> None:
+    """Art. 54 bis: 1,398.09 / 169 x 100 = 827.27, and 0.4% of it, 3.31."""
+    paid = [
+        i.amount for i in _run(2027, 3).pay_items if "elemento_agg" in i.item_id.lower()
+    ]
+
+    assert paid == [Decimal("3.31")]
+
+
 def _element() -> HourlyPercentage:
     rule = load_ccnl("operai-agricoli-florovivaisti").parameters.fixed_term_pay
     assert rule is not None

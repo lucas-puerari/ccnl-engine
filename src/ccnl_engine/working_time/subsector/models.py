@@ -58,10 +58,6 @@ class SubsectorRules(BaseModel):
             place of the CCNL's and of its legacy section's.
         hourly_divisor_by_category: Hourly divisor of the workers of a
             category, in place of the CCNL's.
-        hourly_minimum_by_level: Directly quoted hourly minimums, not monthly
-            salaries to be divided by the CCNL divisor. Unavailable dates
-            require an explicit caller rate.
-        hourly_minimum_provenance: Source of those hourly minimums.
         sunday_holidays: The holidays the sub-sector pays on a Sunday, in
             place of the CCNL's (operai florovivaisti art. 42).
         travel_allowance: The trasferta of the sub-sector, in place of the
@@ -136,8 +132,6 @@ class SubsectorRules(BaseModel):
     hourly_divisor_by_category: dict[WorkerCategory, TimeSeries] = Field(
         default_factory=dict
     )
-    hourly_minimum_by_level: dict[str, TimeSeries] = Field(default_factory=dict)
-    hourly_minimum_provenance: RuleProvenance | None = None
     sunday_holidays: SundayHolidayPay | None = None
     travel_allowance: CcnlTravelAllowance | None = None
     time_supplements: TimeSupplements | None = None

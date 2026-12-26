@@ -113,8 +113,8 @@ def test_an_element_outside_the_tfr_stays_out_of_the_overtime_tfr() -> None:
     assert _overtime_tfr((company,)) == _overtime_tfr(())
 
 
-def test_the_operai_agricoli_overtime_tfr_keeps_the_minimo() -> None:
-    """Without overtime_tfr_second_level the salario is the minimo alone."""
+def test_the_operai_agricoli_overtime_tfr_takes_the_provincial_wage() -> None:
+    """Art. 58: 10% of the salario contrattuale, 10 hours x 1.00 x 10% = 1.00 more."""
     ccnl = with_fixed_term_pay(
         load_ccnl("operai-agricoli-florovivaisti"), WorkerCategory.OPERAIO, FixedTerm()
     )
@@ -123,7 +123,9 @@ def test_the_operai_agricoli_overtime_tfr_keeps_the_minimo() -> None:
     element = _element(SecondLevelAgreement.TERRITORIAL)
     with_element = with_second_level_elements(ccnl, "Area2", (element,), _DAY)
     level = with_element.level_by_code("Area2")
-    assert overtime_tfr(with_element, level, events, _DAY) == bare
+    paid = overtime_tfr(with_element, level, events, _DAY)
+
+    assert paid - bare == Decimal("1.00")
 
 
 @pytest.mark.parametrize(
