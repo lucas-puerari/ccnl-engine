@@ -85,6 +85,7 @@ def shift_request(
         "PeriodCalculationRequest",
         SimpleNamespace(
             held_roles=frozenset(roles),
+            roles=frozenset(roles),
             employer=SimpleNamespace(subsector=sector, patron_saint_day=patron),
             events=events,
             thirteenth_shift_months=months,
