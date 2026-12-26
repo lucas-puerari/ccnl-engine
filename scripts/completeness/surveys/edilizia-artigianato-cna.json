@@ -1123,6 +1123,17 @@
     },
     {
       "id": "overtime",
+      "variant": "preparatory_works_operai",
+      "clause": "Artt. 6 e 22",
+      "text": 0,
+      "page": 31,
+      "quote": "Agli operai che eseguono i lavori preparatori e complementari di cui all’Art. 6",
+      "requirement_ids": [
+        "overtime_preparatory_works_operai"
+      ]
+    },
+    {
+      "id": "overtime",
       "variant": "remodel_2026_250_hour_cap",
       "clause": "Allegato I-2025",
       "text": 1,
@@ -1984,10 +1995,21 @@
       "variant": "occupational_disease_operai",
       "clause": "Art. 28",
       "text": 0,
+      "page": 57,
+      "quote": "Durante l’assenza dal lavoro per infortunio o malattia professionale",
+      "requirement_ids": [
+        "workplace_injury_occupational_disease_operai"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "occupational_disease_retention_operai",
+      "clause": "Art. 28",
+      "text": 0,
       "page": 56,
       "quote": "per un periodo di nove mesi consecutivi, senza interruzione dell’anzianità.",
       "requirement_ids": [
-        "workplace_injury_occupational_disease_operai"
+        "workplace_injury_occupational_disease_retention_operai"
       ]
     },
     {
@@ -2128,5 +2150,5 @@
     }
   ],
   "perimeter_verified": true,
-  "perimeter_reason": "All 258 pages of the FENEAL signed CCNL and all 223 pages of the signed definitive agreement were personally read and decided in read.log. The perimeter is limited to edilizia-artigianato-cna; territorial agreements and sibling CCNLs are outside this survey."
+  "perimeter_reason": "All 258 pages of the FENEAL signed CCNL and all 223 pages of the signed definitive agreement were personally read and decided in read.log. Of the coordinated text of the industry only Allegato 49 (PDF pp. 330-336) counts, the accord of 8 October 2025 that the crafts associations signed too. The perimeter is limited to edilizia-artigianato-cna; territorial agreements and sibling CCNLs are outside this survey."
 }

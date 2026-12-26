@@ -146,17 +146,25 @@ def test_the_hardship(conditions: tuple[str, ...], province: str, pay: str) -> N
     assert abs(gained - Decimal(pay)) <= Decimal("0.01")
 
 
-def test_the_gallery_is_at_the_local_rate() -> None:
-    """Art. 23 B: 18% at most, set by the territory: 16.19."""
+@pytest.mark.parametrize(
+    ("rates", "pay"),
+    [
+        ({"galleria_manutenzione": "0.18"}, "16.19"),
+        ({"galleria_manutenzione": "0.18", "galleria_eccezionale": "0.20"}, "34.17"),
+    ],
+    ids=["maintenance", "exceptional"],
+)
+def test_the_gallery_is_at_the_local_rate(rates: dict[str, str], pay: str) -> None:
+    """Art. 23 B: at most 18%, and 20% more for the exceptional hardship."""
     work = HardshipWorkEvent(
         _DAY,
         _EIGHT,
-        ("galleria_manutenzione",),
-        local_rates={"galleria_manutenzione": Decimal("0.18")},
+        tuple(rates),
+        local_rates={code: Decimal(rate) for code, rate in rates.items()},
     )
     plain = building_payslip(_THIRD, hours=160)
     paid = building_payslip(_THIRD, hours=160, events=(work,))
-    assert paid.period_gross - plain.period_gross == Decimal("16.19")
+    assert paid.period_gross - plain.period_gross == Decimal(pay)
 
 
 def test_the_hours_at_a_higher_level() -> None:

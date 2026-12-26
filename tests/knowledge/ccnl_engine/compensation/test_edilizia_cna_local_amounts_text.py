@@ -11,6 +11,8 @@ month here, 0.50 an hour of 173.
   loses only the 0.50% of L. 297/1982 on it;
 - art. 42 (pp. 74-75): half of it with one negative indicator of the firm, nothing
   with two; a new firm pays it whole;
+- arts. 48 n. 10, 55 and 63 (pp. 85, 87 and 91-92): the mensa of an impiegato is in
+  the tredicesima;
 - art. 25 point 3 (p. 53): the ITS enters both percentages, 4.28 and 16.00; an
   allowance for meals or transport does not, but art. 38 (p. 63) has it in the TFR.
 """
@@ -39,14 +41,14 @@ _LOCAL = ("reperibilita", "attrezzi", "spostamenti", "guida_pulmini")
 
 
 def _local(
-    code: str, amount: str = "86.50", *, tfr: bool = False
+    code: str, amount: str = "86.50", *, tfr: bool = False, extra: bool = False
 ) -> SecondLevelElement:
     return SecondLevelElement(
         code=code,
         monthly=Decimal(amount),
         agreement=SecondLevelAgreement.TERRITORIAL,
         valid_from=date(2025, 1, 1),
-        extra_months=False,
+        extra_months=extra,
         tfr_relevant=tfr,
     )
 
@@ -89,6 +91,15 @@ def test_the_evr_is_not_in_the_extra_months() -> None:
         return building_payslip(_FIFTH, 12, run=run, elements=elements)
 
     assert paid(_local("evr")).period_gross == paid().period_gross
+
+
+def test_the_meals_of_an_impiegato_are_in_the_tredicesima() -> None:
+    """Art. 48 n. 10 is one of the elements 1 to 12 of Art. 63: 86.50 more."""
+    run = PayrollRun.thirteenth(2026, 12)
+    meals = _local("mensa", tfr=True, extra=True)
+    plain = building_payslip(_FIFTH, 12, run=run)
+    paid = building_payslip(_FIFTH, 12, run=run, elements=(meals,))
+    assert paid.period_gross - plain.period_gross == Decimal("86.50")
 
 
 @pytest.mark.parametrize("code", _LOCAL)

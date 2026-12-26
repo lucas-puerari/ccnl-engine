@@ -139,8 +139,7 @@ def test_a_night_away_pays_the_expenses_alone(role: str) -> None:
     assert paid.period_gross == plain.period_gross
 
 
-@pytest.mark.parametrize(("site", "more"), [("1.10", "64.07"), ("0.80", "0.00")])
-def test_the_pay_of_the_province_of_the_site(site: str, more: str) -> None:
+def test_the_pay_of_the_province_of_the_site() -> None:
     """The employer states the higher ITS: 0.30 x 173 = 51.90, and 23.45% of it."""
 
     def month(hourly: str) -> Decimal:
@@ -152,7 +151,7 @@ def test_the_pay_of_the_province_of_the_site(site: str, more: str) -> None:
         )
         return building_payslip(_THIRD, hours=173, elements=(its,)).period_gross
 
-    assert month(site) - month("0.80") == Decimal(more)
+    assert month("1.10") - month("0.80") == Decimal("64.07")
 
 
 def test_the_safety_representative_costs_the_firm_alone() -> None:
