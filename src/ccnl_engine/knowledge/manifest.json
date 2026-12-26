@@ -1479,7 +1479,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-artigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "8ad744d9f9dbf4be25b8d20fd5677387cf6a9a0faaa7736d8e27151320649879",
+      "source_hash": "884805bd4553dce4851bb25ef25e8269a01b0dd9b1b560c79056f650a38a5e61",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-artigianato.json.gz"
@@ -1632,7 +1632,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/operai-agricoli-florovivaisti",
       "ruleset_version": "2026.2",
-      "source_hash": "a2299cfd3ef92623af82e9c05781004df830cff731d9f854f9fe8e91fca2c7f6",
+      "source_hash": "0e8d5a061d598fe60ac57a4f00d2b214d71a386c7472791a9cbdbf8df9cb1500",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/operai-agricoli-florovivaisti.json.gz"
@@ -4138,7 +4138,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "ea1eb619588356c2675184293c92aef1173622d21c20c17268ddbecb7ccc33c1",
+      "source_hash": "b09161246a70924cf18a562ffb244f1e0d7d3d8657ea5543e82ed6578b4a54eb",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/metalmeccanico-artigianato.json.gz",

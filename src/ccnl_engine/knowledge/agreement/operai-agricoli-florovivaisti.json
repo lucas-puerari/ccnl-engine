@@ -119,7 +119,7 @@
       },
       {
         "kind": "info",
-        "text": "HOLIDAYS of the permanent workers (art. 41, R pp. 25-26, agricoli; art. 42, R pp. 27-28, florovivaisti). San Giuseppe, Ascensione, Corpus Domini and SS. Pietro e Paolo are worked and pay one day more, a 26th: 52.47 in March and May 2026, 110.17 in June. The parties may agree a day of rest instead (PeriodFacts.holidays_as_permit). On a Sunday a holiday pays a 26th: every listed one for the florovivaisti; for the agricoli the national ones, and all of them from 1 January 2027. DECLARED READING: for the agricoli Sunday 4 October 2026 pays nothing, 55.08 at Area 2, because art. 41 closes the national holidays in a bracket (25 April, 1 May, 2 June and 4 November); a footnote calls 4 October a national holiday, and who follows it pays the day. The patron saint on a Sunday moves to a weekday for the florovivaisti.",
+        "text": "HOLIDAYS of the permanent workers (art. 41, R pp. 25-26, agricoli; art. 42, R pp. 27-28, florovivaisti). San Giuseppe, Ascensione, Corpus Domini and SS. Pietro e Paolo are worked and pay one day more, a 26th: 52.47 in March and May 2026, 110.17 in June. The parties may agree a day of rest instead (PeriodFacts.holidays_as_permit). On a Sunday a holiday pays a 26th: every listed one for the florovivaisti; for the agricoli the national ones, and all of them from 1 January 2027. DECLARED READING: for the agricoli Sunday 4 October 2026 is paid, 55.08 at Area 2: the bracket of art. 41 names four national holidays without it, but the note of the same article calls it a national holiday from 2026. The patron saint on a Sunday moves to a weekday for the florovivaisti.",
         "capability": "sunday_holiday"
       },
       {
@@ -188,7 +188,7 @@
       },
       {
         "kind": "info",
-        "text": "END: a probation of 26, 20 and 14 working days by area, two for a fixed-term worker of more than thirty days, ends without notice (art. 15, C p. 20). Then two months of notice of the firm and one of the worker (art. 77, C pp. 69-70): 3,131.25 at Area 2 for an act on 31 March 2026. A fine of a florovivaista is of two hours or half a day at most (art. 79, R p. 47): the run holds the four hours of the law, 33.17 in place of the 26.95 of half a day."
+        "text": "END: a probation of 26, 20 and 14 working days by area, two for a fixed-term worker of more than thirty days, ends without notice (art. 15, C p. 20). Then two months of notice of the firm and one of the worker (art. 77, C pp. 69-70): 3,131.25 at Area 2 for an act on 31 March 2026. A fine of a florovivaista is of two hours or half a day at most (art. 79, R p. 47): the run holds the half day, 26.95, and does not know the lighter cases of the two hours, 16.58."
       },
       {
         "kind": "info",
@@ -1900,7 +1900,7 @@
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "a2299cfd3ef92623af82e9c05781004df830cff731d9f854f9fe8e91fca2c7f6",
+    "source_hash": "0e8d5a061d598fe60ac57a4f00d2b214d71a386c7472791a9cbdbf8df9cb1500",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4699,7 +4699,7 @@
         "date": "2026-12-27",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The pay of the month: the provincial wage, the minimi, the extra months, the holidays, EBAN and the union dues, read clause by clause on the signed renewal of 28 May 2026 and on the CCNL of 23 May 2022. Written at 00:13.",
+        "scope": "The pay of the month: the provincial wage, the minimi, the extra months, the holidays, EBAN and the union dues, read clause by clause on the signed renewal of 28 May 2026 and on the CCNL of 23 May 2022. Written at 00:37.",
         "independence": "same_process",
         "checked": [
           "parameters.provincial_pay",
@@ -4741,7 +4741,7 @@
         "date": "2026-12-27",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The hour of the supplements, the part time, the travel, the TFR of the overtime and the apprentices of first and third level. Written at 00:13.",
+        "scope": "The hour of the supplements, the part time, the travel, the TFR of the overtime and the apprentices of first and third level. Written at 00:37.",
         "independence": "same_process",
         "checked": [
           "work_rules.time_supplements",
@@ -4775,7 +4775,7 @@
         "date": "2026-12-27",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Ferie, injury, fines, maternity, marriage leave, parental leave and study permits. Written at 00:13.",
+        "scope": "Ferie, injury, fines, maternity, marriage leave, parental leave and study permits. Written at 00:37.",
         "independence": "same_process",
         "checked": [
           "work_rules.subsector_rules.florovivaisti.injury_rules",
@@ -4808,7 +4808,7 @@
         "date": "2026-12-27",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The coverage notes, rewritten on the two texts: 24 before, 29 now. Written at 00:13.",
+        "scope": "The coverage notes, rewritten on the two texts: 24 before, 29 now. Written at 00:37.",
         "independence": "same_process",
         "checked": [
           "coverage.notes.0.text",

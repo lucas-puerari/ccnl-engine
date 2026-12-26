@@ -1,6 +1,6 @@
-"""Metalmeccanico artigianato, art. 73: sickness of the impiegati.
+"""Metalmeccanico artigianato, art. 65: sickness of the impiegati.
 
-CCNL 17 December 2021 (PDF p. 147): the whole gross pay for 2 months and
+EBNA print of 2026 (PDF p. 199): the whole gross pay for 2 months and
 half for the next 4 up to 5 years of seniority, the whole for 3 and half
 for the next 5 above; job kept 6 or 8 months for one illness and 10 months
 in the 24 before.  Months of 30 days.
@@ -20,6 +20,8 @@ from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
 from ccnl_engine.sickness.cumulation.rules import CumulativeTreatment, SicknessWorker
 from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.sickness.variant.rules import with_sickness_variant
+
+pytestmark = pytest.mark.census("metalmeccanico-artigianato")
 
 _CCNL = with_sickness_variant(
     load_ccnl("metalmeccanico-artigianato"), WorkerCategory.IMPIEGATO, Permanent()

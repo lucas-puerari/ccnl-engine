@@ -28,7 +28,7 @@ salaries, the minimum each clause sets.
 The worker does the higher duties from the 10th to the 20th of the month.
 The month is paid in three stretches (``month_segments``), each at the CCNL
 daily quota and rounded to the cent. The quota is 1/26 per day from Monday
-to Saturday, and 1/22 per weekday in Chimica, Logistica and Gomma
+to Saturday, and 1/22 per weekday in Chimica, Logistica, the metal crafts and Gomma
 plastica (art. 20 c. 8: the working hours of the month, 22 weekdays in March). For March
 2026 that is 7, 10 and 9 days (6, 9 and 7 by weekday); for September 2026
 (Asstel) 8, 9 and 9.
@@ -147,7 +147,7 @@ def _base(
             "6",
             "5",
             3,
-            ("1521.84", "1595.91", "1550.33"),
+            ("1521.84", "1595.91", "1552.14"),
         ),
         ("metalmeccanico-confapi", _OP, "1", "2", 3, ("1603.45", "1770.79", "1667.81")),
         (

@@ -253,7 +253,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     return NoticeTerms(
         **period_terms(period),
         rules=rules if resigned is None else resigned,
-        level=request.level_code,
+        level=ctx.contract.level.code,
         seniority=request.seniority,
         permanent=isinstance(request.contract_type, Permanent)
         or resigned is not None

@@ -79,7 +79,7 @@ def early_end_period(
     missing = _unstated(terms, TerminationCause.RESIGNATION)
     if missing is not None:
         return missing
-    owed = present(terms.rules).early_end_indemnity
+    owed = _owed(terms)
     if owed is False:
         inputs: Inputs = {
             "cause": TerminationCause.RESIGNATION.value,
@@ -104,6 +104,19 @@ def early_end_period(
             "the indemnity is not computed",
         )
     return period, "resignation"
+
+
+def _owed(terms: NoticeTerms) -> bool | None:
+    """Return what the clause on the early end says for the category.
+
+    Returns:
+        ``None`` when the CCNL says nothing, or says it of other categories.
+    """
+    rules = present(terms.rules)
+    categories = rules.early_end_categories
+    if categories and terms.category not in categories:
+        return None
+    return rules.early_end_indemnity
 
 
 def owed_period(

@@ -7,12 +7,13 @@ Terme, the Studi professionali, the Industria turistica, the Pulizia
 artigianato, the Multiservizi of the cooperatives, the Terziario
 Confesercenti, the Distribuzione moderna, the Informatica Unimatica, the
 Acconciatura ed estetica, the Area comunicazione, the Chimica affini
-Unionchimica, the Chimica farmaceutica of Federchimica, the nursery schools
-of FISM, the porters of Confedilizia and the three of domestic work, has a
-packet for each scenario of the minimum set of the validation review, ready
-to hand to a payroll provider.  Until a provider computes them they are
-``engine_provisional``: valid, covering nothing, and pinned to what the
-engine computes today.  A packet a provider has computed covers the totals it matched.
+Unionchimica, the Chimica farmaceutica of Federchimica, the Area meccanica of
+the crafts, the nursery schools of FISM, the porters of Confedilizia and the
+three of domestic work, has a packet for each scenario of the minimum set of
+the validation review, ready to hand to a payroll provider.  Until a provider
+computes them they are ``engine_provisional``: valid, covering nothing, and
+pinned to what the engine computes today.  A packet a provider has computed
+covers the totals it matched.
 """
 
 from __future__ import annotations
@@ -68,6 +69,7 @@ _PILOTS = (
     "comunicazione-artigianato-confartigianato",
     "chimica-affini-pmi-unionchimica",
     "chimica-farmaceutica-federchimica",
+    "metalmeccanico-artigianato",
     "portieri-fabbricati-confedilizia",
     "multiservizi-cooperative-confapi",
     "scuole-materne-fism",
@@ -125,6 +127,7 @@ _PROVIDED = {
     "comunicazione-artigianato-confartigianato_ordinary_month": tuple(READER_OF),
     "chimica-affini-pmi-unionchimica_ordinary_month": tuple(READER_OF),
     "dmo-federdistribuzione_ordinary_month": tuple(READER_OF),
+    "metalmeccanico-artigianato_ordinary_month": tuple(READER_OF),
     "portieri-fabbricati-confedilizia_ordinary_month": tuple(READER_OF),
     "portieri-fabbricati-confedilizia_ordinary_month_assistant": tuple(READER_OF),
     "portieri-fabbricati-confedilizia_ordinary_month_office": tuple(READER_OF),
