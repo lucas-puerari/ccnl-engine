@@ -106,7 +106,7 @@ class CCNLParameters(BaseModel):
     ``cassa_edile_inps_base_share``: the share of the sums paid to the Cassa Edile
     other than the accrual in the INPS base (L. 153/1969 art. 12 c. 6: 15%), on the
     provincial fund rates and ``BilateralFundEvent``; ``None`` without a Cassa Edile.
-    ``welfare_credit``: yearly welfare, noticed in January (Autoscuole art. 51).
+    ``welfare_credit``: yearly welfare, noticed by the run (Autoscuole art. 51).
     ``task_allowances``: tasks paid by the units of a building (Portieri art. 115).
     """
 

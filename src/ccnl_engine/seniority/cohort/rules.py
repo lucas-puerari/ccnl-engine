@@ -55,8 +55,8 @@ def frozen_increments_issue(
         capability=capability,
         message=(
             "the worker was in service when the CCNL froze the increments "
-            "already matured and gave that staff a maximum of its own, by "
-            "category: the amount shown is the one of the later staff; state the "
+            "already matured, which that staff keeps apart from what the later "
+            "staff has: the amount shown is the one of the later staff; state the "
             "increments and their amount as the payslip prints them "
             f"(SeniorityFact.earned){known}"
         ),

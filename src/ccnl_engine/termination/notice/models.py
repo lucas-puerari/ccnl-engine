@@ -103,6 +103,7 @@ class NoticeRules(BaseModel):
         apprentice_bands: The bands of an apprentice, in place of ``bands``
             (Chimica PMI art. 62: "un mese"); empty for none.
         probation_notice: The notice within the probation of some workers.
+        apprentice_probation_notice: That of the apprentices (FISM art. 27.5).
         worker_debt_without_ratei: Whether the worker who resigns without
             notice owes the monthly pay alone, without the ratei of the
             extra months (Farmacie private art. 75: "una somma corrispondente
@@ -154,6 +155,7 @@ class NoticeRules(BaseModel):
     housed_bands: tuple[NoticeBand, ...] = ()
     apprentice_bands: tuple[NoticeBand, ...] = ()
     probation_notice: ProbationNotice | None = None
+    apprentice_probation_notice: ProbationNotice | None = None
     worker_debt_without_ratei: bool = False
     conventional_seniority_max_months: int | None = Field(default=None, ge=1)
     early_end_indemnity: bool | None = None

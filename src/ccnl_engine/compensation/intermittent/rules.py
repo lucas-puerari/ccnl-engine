@@ -18,13 +18,18 @@ from ccnl_engine.errors import MissingRequiredFactError
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.intermittent.models import IntermittentPay
+    from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.leave.permit.models import PermitRules
+    from ccnl_engine.leave.types import LeaveBucket
 
-__all__ = ["intermittent_clause", "with_intermittent_pay"]
+__all__ = ["intermittent_clause", "with_intermittent_pay", "yearly_payments"]
+
+_RATEI = "RATEI_MENSILITA"
 
 _TWELVE = Decimal(12)
 _ZERO = Decimal(0)
 _PLACES = Decimal("0.000001")
+_CENT = Decimal("0.01")
 
 
 def intermittent_clause(
@@ -38,6 +43,26 @@ def intermittent_clause(
     """
     rule = ccnl.parameters.intermittent_pay
     return rule if rule is not None and rule.role in (roles or ()) else None
+
+
+def yearly_payments(ccnl: CCNL, day: date, *, by_hour: bool) -> Decimal:
+    """Return the monthly payments a year of the worker is worth.
+
+    Args:
+        ccnl: The CCNL, of :func:`with_intermittent_pay` for its worker.
+        day: The competence date.
+        by_hour: Whether to count the extra months paid with the hours.
+
+    Returns:
+        The monthly payments of the CCNL and, when asked, those an hour of
+        intermittent work pays as a percentage: 13 for a tredicesima.
+    """
+    paid = ccnl.parameters.additional_months.value_at(day)
+    pay = ccnl.parameters.hourly_pay
+    if not by_hour or pay is None:
+        return paid
+    ratei = (p.rate.value_at(day) for p in pay.percentages if p.code == _RATEI)
+    return paid + (_TWELVE * sum(ratei, _ZERO)).quantize(_CENT)
 
 
 def _service_months(hired_on: date, month: date) -> int:
@@ -73,6 +98,18 @@ def _permit_hours(
         )
         raise MissingRequiredFactError(msg, feature="base_salary")
     return hours * permit.ramp.share(hired_on, _service_months(hired_on, month))
+
+
+def _month_of(bucket: LeaveBucket, leave: LeaveRules | None, hours: Decimal) -> Decimal:
+    """Return the units of ``bucket`` a monthly pay is worth.
+
+    Returns:
+        The hourly divisor, or the daily one of the ferie for days.
+    """
+    basis = None if leave is None else leave.termination
+    if bucket.unit == "hours" or basis is None or basis.ferie_divisor is None:
+        return hours
+    return basis.ferie_divisor
 
 
 def _percentage(
@@ -125,16 +162,18 @@ def with_intermittent_pay(
     parameters, work = ccnl.parameters, ccnl.work_rules
     paid = parameters.additional_months
     leave = None if work is None else work.leave_rules
+    divisor = parameters.hourly_divisor.value_at(month)
     permits = sum(
         (
             _permit_hours(p, headcount, hired_on, month)
+            / _month_of(p.bucket, leave, divisor)
             for p in (() if leave is None else leave.permits)
         ),
         _ZERO,
     )
     shares = (
         (
-            "RATEI_MENSILITA",
+            _RATEI,
             "Ratei delle mensilita aggiuntive",
             (paid.value_at(month) - _TWELVE) / _TWELVE,
         ),
@@ -142,7 +181,7 @@ def with_intermittent_pay(
         (
             "PERMESSI",
             "Permessi retribuiti",
-            permits / (_TWELVE * parameters.hourly_divisor.value_at(month)),
+            permits / _TWELVE,
         ),
     )
     hourly = HourlyPay(

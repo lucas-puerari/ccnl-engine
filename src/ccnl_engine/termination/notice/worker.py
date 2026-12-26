@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.termination.notice.apprentice.rules import apprentice_end_period
 from ccnl_engine.termination.notice.fixed_term.rules import held_to_term
+from ccnl_engine.termination.notice.protection.rules import probation_period
 from ccnl_engine.termination.notice.service.rules import service_band
 from ccnl_engine.termination.notice.workdays import period_of
 from ccnl_engine.types import present
@@ -40,7 +41,9 @@ def resignation_period(
         CCNL says so; ``None`` when the CCNL or the seniority does not give
         the band.
     """
-    special = apprentice_end_period(
+    special = probation_period(
+        event, terms, TerminationCause.RESIGNATION
+    ) or apprentice_end_period(
         event, terms, TerminationCause.RESIGNATION, terms.ended_on
     )
     if special is not None:
