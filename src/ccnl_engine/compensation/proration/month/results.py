@@ -111,11 +111,11 @@ class CountedHours(HourlyBasis):
             code=HOURS_COUNTED,
             capability="base_salary",
             message=(
-                f"the CCNL pays the worker by the hour: {self.hours} hours are "
-                f"counted from the calendar, on a week of {self.week.total} hours over "
-                f"{days}, less the holidays and the absences of the run; the ferie "
-                "and the paid permits are in them; state "
-                "PeriodFacts.ordinary_hours_worked for other hours"
+                f"the CCNL pays the worker by the hour: {self.hours:.2f} hours are "
+                "counted from the calendar, on a week of "
+                f"{self.week.total:.2f} hours over {days}, less the holidays and the "
+                "absences of the run; the ferie and the paid permits are in them; "
+                "state PeriodFacts.ordinary_hours_worked for other hours"
             ),
             status=CalculationStatus.PROVISIONAL,
             fact="ordinary_hours_worked",

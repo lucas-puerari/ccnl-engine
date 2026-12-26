@@ -105,6 +105,15 @@ def test_the_month_follows_its_days(number: int, base: str, scatti: str) -> None
     assert told.blocks is False
 
 
+@pytest.mark.parametrize("patron", ["12-07", "04-15", None])
+def test_the_patron_saint(patron: str | None) -> None:
+    """On Wednesday 15 April: 160 hours and three holidays, 180 x 7.759."""
+    result = month("B4", 4, patron=patron)
+
+    paid = "1396.62" if patron == "04-15" else "1406.97"
+    assert item(result, "base_salary") == Decimal(paid)
+
+
 def test_a_week_of_six_days() -> None:
     """April has 26 days of 6.67 hours, two of them holidays: 24 x 40/6 = 160.
 

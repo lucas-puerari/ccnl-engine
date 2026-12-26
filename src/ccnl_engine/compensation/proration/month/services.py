@@ -50,24 +50,15 @@ def _holidays(request: PeriodCalculationRequest, ccnl: CCNL) -> frozenset[date]:
     )
 
 
-def _weekly(request: PeriodCalculationRequest, ccnl: CCNL) -> Decimal:
+def _weekly(request: PeriodCalculationRequest) -> Decimal:
     """Return the hours of the week of the worker.
 
     Returns:
-        The contracted ones, else the full time stated, else the normal week of
-        the CCNL, else that of the law (D.Lgs. 66/2003 art. 3).
+        The contracted ones, else the full time the run knows, else the normal
+        week of the law, 40 hours (D.Lgs. 66/2003 art. 3 c. 1).
     """
     stated = request.weekly_hours or request.full_time_weekly_hours
-    if stated is not None:
-        return stated.value
-    work = ccnl.work_rules
-    supplements = None if work is None else work.time_supplements
-    normal = None if supplements is None else supplements.normal_week
-    if normal is None:
-        return _LEGAL_WEEK
-    month = request.period_id
-    found = normal.hours_at(request.level_code, date(month.year, month.month, 1))
-    return _LEGAL_WEEK if found is None else found
+    return _LEGAL_WEEK if stated is None else stated.value
 
 
 def _reject_rate(request: PeriodCalculationRequest) -> None:
@@ -114,7 +105,7 @@ def counted_month(
         divisor = ccnl.parameters.hourly_divisor.value_at(first)
     week = worker_week(
         request.work_pattern,
-        _weekly(request, ccnl),
+        _weekly(request),
         request.full_time_week_days,
         request.weekly_rest_day.number,
     )
