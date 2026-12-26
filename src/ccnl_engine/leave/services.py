@@ -17,6 +17,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.element.indemnity import indemnity_allowances, outside_tfr
+from ccnl_engine.compensation.intermittent.rules import intermittent_clause
 from ccnl_engine.compensation.presence.rules import ferie_day_rate
 from ccnl_engine.compensation.service_percentage.policies import service_percentage
 from ccnl_engine.decision.models import (
@@ -87,11 +88,12 @@ def leave_terms(ctx: RunContext) -> LeaveTerms:
         The terms the leave handler and the settlement read.
     """
     bands = CCNLOvertimeBands.of(ctx.contract.ccnl, ctx.contract.tctx.competence.year)
-    ratio = part_time_ratio(ctx.request)
-    request = ctx.request
-    spec = service_percentage(ctx.contract.ccnl, request.roles, request.level_code)
+    ccnl, request = ctx.contract.ccnl, ctx.request
+    part = part_time_ratio(request)
+    spec = service_percentage(ccnl, request.roles, request.level_code)
     apart = frozenset() if spec is None else frozenset({LeaveBucket.GIORNATE_PERMESSO})
-    return LeaveTerms(leave_rules(ctx), bands.ruleset, bands.version, ratio, apart)
+    paid = intermittent_clause(ccnl, request.roles) is not None
+    return LeaveTerms(leave_rules(ctx), bands.ruleset, bands.version, part, apart, paid)
 
 
 def _monthly_pay(ctx: RunContext, chain: MonthlyPayChain) -> Decimal:

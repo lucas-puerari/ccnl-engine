@@ -244,8 +244,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     board = free_board_value(request.events, HourlyTerms(ccnl=ccnl, pay_chain=chain))
     board += lodging_in_kind(chain)
     day = ctx.contract.tctx.competence
-    by_hour = rules is not None and rules.intermittent is not None
-    payments = yearly_payments(ccnl, day, by_hour=by_hour)
+    payments = yearly_payments(ccnl, day)
     month = ccnl.parameters.hourly_divisor.value_at(day)
     month *= part_time_ratio(request) or 1
     paid_by_hour = Decimal(0)

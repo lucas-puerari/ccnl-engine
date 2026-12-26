@@ -10,6 +10,11 @@ By hand, level 3 with two scatti, 1,750.37 a month: an hour 10.2963, eighty
 823.70. On them 2/12 for the 13th and 14th 137.28, 1/12 for the ferie 68.64,
 and for the permits 72 hours (40 of art. 91, 32 of the abolished festivities)
 over 2,040: 29.07. The lines are rounded apart, a cent more.
+
+At the end, art. 147 (PDF p. 130): the indemnity of the notice is "comprensiva dei
+ratei di tredicesima mensilità e quattordicesima mensilità", whoever the worker is:
+a month of notice at level 3, 1,706.37 x 14 / 12 = 1,990.77.  The text gives no
+measure for the hours of an intermittent worker: the month is the whole one.
 """
 
 from __future__ import annotations
@@ -22,9 +27,14 @@ import pytest
 
 from ccnl_engine import PayrollRun, PeriodFacts
 from ccnl_engine.errors import MissingRequiredFactError, OutOfScopeError
-from ccnl_engine.events import IntermittentAvailabilityEvent
-from ccnl_engine.inputs import ContributableHours, EmploymentPeriod
+from ccnl_engine.events import IntermittentAvailabilityEvent, NoticeIndemnityEvent
+from ccnl_engine.inputs import (
+    ContributableHours,
+    EmploymentPeriod,
+    TerminationCause,
+)
 from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from tests.knowledge.ccnl_engine.termination.builders import decision
 
 if TYPE_CHECKING:
     from ccnl_engine.events import WorkEvent
@@ -133,6 +143,30 @@ def test_the_thirteenth_is_already_paid() -> None:
             level_code="3",
             roles=_ROLE,
         )
+
+
+@pytest.mark.parametrize("roles", [_ROLE, frozenset()], ids=["hours", "month"])
+def test_the_notice_holds_the_ratei(roles: frozenset[str]) -> None:
+    """The same month and its twelfths, paid by the hour or by the month."""
+    period = EmploymentPeriod(
+        date(2024, 1, 1),
+        date(2026, 3, 31),
+        TerminationCause.DISMISSAL,
+        just_cause=False,
+    )
+    result = _run(
+        "80",
+        NoticeIndemnityEvent(date(2026, 3, 31)),
+        roles=roles,
+        employment_period=period,
+    )
+
+    assert decision(result, "notice_indemnity_due").amount == Decimal("1990.77")
+    if roles:
+        (end,) = (
+            d for d in result.decisions if d.reason_code == "leave_paid_with_hours"
+        )
+        assert (end.amount, end.status.value) == (0, "final")
 
 
 def test_another_worker_keeps_the_month() -> None:

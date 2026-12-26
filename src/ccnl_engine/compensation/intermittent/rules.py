@@ -45,21 +45,20 @@ def intermittent_clause(
     return rule if rule is not None and rule.role in (roles or ()) else None
 
 
-def yearly_payments(ccnl: CCNL, day: date, *, by_hour: bool) -> Decimal:
+def yearly_payments(ccnl: CCNL, day: date) -> Decimal:
     """Return the monthly payments a year of the worker is worth.
 
     Args:
         ccnl: The CCNL, of :func:`with_intermittent_pay` for its worker.
         day: The competence date.
-        by_hour: Whether to count the extra months paid with the hours.
 
     Returns:
-        The monthly payments of the CCNL and, when asked, those an hour of
-        intermittent work pays as a percentage: 13 for a tredicesima.
+        The monthly payments of the CCNL and those an hour of intermittent
+        work pays as a percentage: 13 for a tredicesima.
     """
     paid = ccnl.parameters.additional_months.value_at(day)
     pay = ccnl.parameters.hourly_pay
-    if not by_hour or pay is None:
+    if pay is None:
         return paid
     ratei = (p.rate.value_at(day) for p in pay.percentages if p.code == _RATEI)
     return paid + (_TWELVE * sum(ratei, _ZERO)).quantize(_CENT, ROUND_HALF_UP)

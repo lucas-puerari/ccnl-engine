@@ -23,6 +23,7 @@ from ccnl_engine.sickness.day.rules import SickDayKind
 from ccnl_engine.sickness.history import relapse_chain
 from ccnl_engine.sickness.issue import daily_share as share
 from ccnl_engine.sickness.issue.condition import condition_issues
+from ccnl_engine.sickness.issue.continuous.rules import continuous_issues
 from ccnl_engine.sickness.issue.restart.rules import restart_issues
 from ccnl_engine.sickness.issue.rules import fixed_term_fact, payer_issues
 from ccnl_engine.sickness.notice.rules import notice_issues
@@ -194,7 +195,7 @@ def episode_issues(
     year = None if rules is None else rules.year(episode, terms.history)
     if year is not None:
         issues.extend((*year_issues(episode, year), *contract_length_issues(year)))
-    return tuple(issues)
+    return (*issues, *continuous_issues(episode, pay, terms))
 
 
 def _segments(pay: EpisodePay) -> str:

@@ -209,6 +209,10 @@ def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettleme
     inputs: dict[str, Decimal | str] = {
         f"{bucket}_residual": value / _TWELVE for bucket, value in residuals.items()
     }
+    if terms.leave.with_hours and not any(residuals.values()):
+        code = "leave_paid_with_hours"
+        nil = _decision(terms, CalculationStatus.FINAL, code, inputs, _ZERO)
+        return LeaveSettlement(account=account, decision=nil)
     reason = _blocking_reason(rules, account, residuals, terms)
     if reason is not None or rules is None:
         return LeaveSettlement(

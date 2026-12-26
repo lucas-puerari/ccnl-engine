@@ -1977,6 +1977,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_days_of_notice[Q-dismissal0-resignation0]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_intermittent_text.py::test_the_notice_holds_the_ratei[hours]",
+        "tests/knowledge/ccnl_engine/compensation/test_studi_intermittent_text.py::test_the_notice_holds_the_ratei[month]",
         "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_days_of_notice[1-dismissal1-resignation1]",
         "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_days_of_notice[2-dismissal2-resignation2]",
         "tests/knowledge/ccnl_engine/termination/test_studi_end_text.py::test_the_days_of_notice[3S-dismissal3-resignation3]",

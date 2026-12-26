@@ -10,6 +10,7 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.decision.models import (
+    CalculationDecision,
     CalculationIssue,
     CalculationStatus,
     IssueCause,
@@ -105,6 +106,35 @@ def test_the_ccnl_may_leave_the_leave_out_of_the_tfr(
 
     assert settlement.tfr_base == expected
     assert settlement.inps_base == settlement.irpef_base == Decimal("913.65")
+
+
+def _with_hours(account: LeaveAccount, *, paid: bool = True) -> CalculationDecision:
+    leave = LeaveTerms(None, "ccnl/x", "1", with_hours=paid)
+    return settle_leave(account, replace(_terms(), leave=leave)).decision
+
+
+def test_the_leave_paid_with_the_hours_leaves_nothing() -> None:
+    """Studi art. 58, FISM annex 4: no balance, nothing due and no question."""
+    decision = _with_hours(LeaveAccount((), known=True))
+
+    assert (
+        decision.status,
+        decision.reason_code,
+        decision.amount,
+        decision.inputs,
+    ) == (
+        CalculationStatus.FINAL,
+        "leave_paid_with_hours",
+        Decimal(0),
+        {},
+    )
+
+
+def test_a_balance_beside_the_hours_is_still_asked_about() -> None:
+    """Days left from a time paid by the month are not taken as paid."""
+    assert _with_hours(_account()).reason_code == "leave_accrual_not_modelled"
+    empty = _with_hours(LeaveAccount((), known=True), paid=False)
+    assert empty.reason_code == "leave_accrual_not_modelled"
 
 
 @pytest.mark.census("commercio-confcommercio")

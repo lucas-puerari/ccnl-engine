@@ -223,6 +223,23 @@ def test_the_terms_of_a_ccnl_without_rules_or_ruleset() -> None:
 
 
 @pytest.mark.parametrize(
+    ("ccnl_id", "role", "paid"),
+    [
+        ("studi-professionali-confprofessioni", "lavoro_intermittente", True),
+        ("studi-professionali-confprofessioni", "other", False),
+        (_STAFF, "lavoro_intermittente", False),
+    ],
+)
+def test_the_leave_of_an_intermittent_worker_is_in_the_hours(
+    ccnl_id: str, role: str, *, paid: bool
+) -> None:
+    """Only with the role, and in a CCNL that pays the hours with the leave."""
+    terms = _terms(load_ccnl(ccnl_id), "3", frozenset({role}))
+
+    assert terms.with_hours is paid
+
+
+@pytest.mark.parametrize(
     ("level", "apart"),
     [("5", frozenset()), ("1", frozenset({LeaveBucket.GIORNATE_PERMESSO}))],
 )
