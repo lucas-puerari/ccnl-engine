@@ -119,21 +119,21 @@ def _validate_extension(
 class ApprenticeshipPercentage(BaseModel):
     """Percentage-based apprenticeship track.
 
-    ``reference_level`` is the level whose pay the percentages apply to when
-    it is not the destination level itself (e.g. CCNL Edilizia Artigianato
-    pays every group as a percentage of level 2 or 3).  ``objective_one``
-    marks the track of the apprentices working in an Objective 1 area
-    (``Apprentice.objective_one_area``): a CCNL with such a track pays its
-    other tracks outside those areas.  ``named_only`` marks a track paid only
-    when ``Apprentice.track`` names it, kept in every sub-sector when it
-    names none (Tessile-moda artigianato art. 68 p. 6: "Per gli impiegati
-    amministrativi di tutti i settori la durata massima è a fissata in 3
-    anni"); the other tracks are chosen without it.  ``whole_elements``
-    lists the allowances the percentage does not reduce whatever their
-    ``apprenticeship_pct_relevant`` (Edilizia art. 92: the provincial mensa
-    and trasporto, outside the retribuzione the percentages apply to).
+    ``reference_level`` is the level whose pay the percentages apply to when it is not
+    the destination level itself (Edilizia Artigianato: level 2 or 3); a period of
+    100%, after the training, pays the destination level. ``objective_one`` marks the
+    track of the apprentices working in an Objective 1 area
+    (``Apprentice.objective_one_area``): a CCNL with such a track pays its other
+    tracks outside those areas. ``named_only`` marks a track paid only when
+    ``Apprentice.track`` names it, kept in every sub-sector when it names none
+    (Tessile-moda artigianato art. 68 p. 6: "Per gli impiegati amministrativi di tutti
+    i settori la durata massima è a fissata in 3 anni"); the other tracks are chosen
+    without it. ``whole_elements`` lists the allowances the percentage does not reduce
+    whatever their ``apprenticeship_pct_relevant`` (Edilizia art. 92: the provincial
+    mensa and trasporto, outside the retribuzione the percentages apply to).
     ``maximum_months`` records the contractual maximum, not a payroll
     termination date. ``description`` states conditions for named tracks.
+    ``categories`` limits the track to apprentices of those, empty covers all.
     ``training_months`` and ``suspension_extension_over_days`` date the
     qualified pay as in :class:`ApprenticeshipUnderClassification` (Studi
     professionali arts. 28 and 30: 93% to the end of the 30 or 36 months).
@@ -146,6 +146,7 @@ class ApprenticeshipPercentage(BaseModel):
     destination_levels: tuple[str, ...]
     periods: tuple[ApprenticeshipPeriod, ...]
     reference_level: str | None = None
+    categories: tuple[WorkerCategory, ...] = ()
     subsectors: tuple[str, ...] = ()
     objective_one: bool = False
     named_only: bool = False

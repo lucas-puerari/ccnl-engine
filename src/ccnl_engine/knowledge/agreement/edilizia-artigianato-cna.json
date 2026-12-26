@@ -60,36 +60,20 @@
     },
     "sources": [
       {
-        "document_id": "ediltecnico-it-ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classif",
-        "title": "Apprenticeship Allegato D — semester percentages by group, standard professionalizzante and specialistico tracks",
-        "kind": "altro",
-        "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
+        "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+        "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+        "kind": "associazione",
+        "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
         "pages": [],
         "published_on": "2025-05-20"
       },
       {
-        "document_id": "ilccnl-it-ccnl-edilizia-artigianato",
-        "title": "Hourly divisor 173, additional months 13 (tredicesima 173 ore), salary tranches",
-        "kind": "altro",
-        "url": "https://www.ilccnl.it/ccnl-edilizia-artigianato/",
+        "document_id": "cnel-f015-rinnovo-2020",
+        "title": "CCNL edilizia artigianato, rinnovo del 30 gennaio 2020 (archivio CNEL, 117325)",
+        "kind": "associazione",
+        "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
         "pages": [],
-        "published_on": "2025-05-20"
-      },
-      {
-        "document_id": "kitech-it-ccnl-edilizia-artigianato",
-        "title": "January 2026 paga base per level and seniority (scatti) amounts",
-        "kind": "altro",
-        "url": "https://www.kitech.it/ccnl/edilizia-artigianato",
-        "pages": [],
-        "published_on": "2026-01-01"
-      },
-      {
-        "document_id": "lexplain-it-ccnl-edilizia-artigianato-tabelle-retributive",
-        "title": "Contingenza frozen values per level",
-        "kind": "altro",
-        "url": "https://lexplain.it/ccnl-edilizia-artigianato-tabelle-retributive/",
-        "pages": [],
-        "published_on": "2023-07-01"
+        "published_on": "2020-01-30"
       }
     ],
     "workers_estimate": "~350k"
@@ -98,19 +82,11 @@
     "notes": [
       {
         "kind": "info",
-        "text": "Split salary model: paga base (TimeSeries, 4 tranches May 2025/Jan 2026/Jan 2027/Jan 2028) + contingenza (frozen since July 1992 Protocol) + EDR (frozen EUR 10.33 since 1992)."
+        "text": "PAY: the minimi of Allegato A (testo integrale 20 maggio 2025, PDF p. 156; May 2025, January 2026, 2027 and 2028), the ex contingenza and the EDR of the table of the renewal of 30 January 2020 (CNEL archive 117325, pp. 6 and 10), frozen since 1992: the later texts print the minimi alone."
       },
       {
         "kind": "info",
-        "text": "Paga base May 2025 and Jan 2026 verified directly against published salary tables (ilccnl.it, kitech.it). Jan 2026 cross-checked across all 8 levels."
-      },
-      {
-        "kind": "info",
-        "text": "Jan 2027 and Jan 2028 paga base values confirmed from CCNL F015 renewal text (signed 2025-05-20): 4 tranches totalling +178 EUR at parametro 100 — May 2025 +75, Jan 2026 +35, Jan 2027 +35, Jan 2028 +33 (all at parametro 100 / L1). Parametro coefficients (L1=100, L2=115, L3=130, L4=139, L5=150, L6=180, L7=L7Q=205) applied proportionally; all 8 levels for all 4 periods cross-checked against Jan 2026 published figures (ilccnl.it, kitech.it); max deviation < 0.01 EUR. Source: confartigianatomarcatrevigiana.it citing F015 renewal."
-      },
-      {
-        "kind": "info",
-        "text": "Level 7Q has the same paga base as level 7, plus a fixed indennita di funzione of EUR 140.00/month (F015 Art. on Quadri, L. 190/1985). Modelled at order 8 (above level 7 order 7)."
+        "text": "Level 7Q is the quadro of Art. 78 (PDF p. 121): the pay of level 7 and an indennità di funzione of 140.00 a month, of which the individual superminimo takes off at most half."
       },
       {
         "kind": "info",
@@ -123,7 +99,8 @@
       },
       {
         "kind": "info",
-        "text": "Apprenticeship standard professionalizzante Group 4 (Art. 7, Allegato D, renewal May 2025): 36 months / 6 semesters, destination level 4, 74/76/79/86/91/96% per semester, track 'standard_gruppo_4'. Source: ediltecnico.it citing F015 Allegato D."
+        "capability": "apprenticeship",
+        "text": "APPRENTICES (Allegato D, PDF pp. 167-170): each group has its months, its percentages and the level they apply to, 3 for the groups 1 and 2 and 2 for the others, whatever the level reached. Employment.category tells apart the operai and the impiegati of a level. Paid only when Apprentice.track names them: the 3rd group of the operai, which ends at level 2 like the 4th, and the three specialist groups of Art. 9. A prolongation for suspensions of 60 days (Art. 17) is a choice of the employer: he states the months that pass, the suspensions counting for the progression of the pay. The contracts signed before 1 October 2023 pay the same percentages since their first semester after 1 January 2024 (Art. 18)."
       },
       {
         "kind": "info",
@@ -132,10 +109,6 @@
       {
         "kind": "info",
         "text": "Layer 3: overtime is modelled by category (Art. 22 operai, Art. 57 impiegati), with the premiums on ordinary night, shift and holiday hours (work_rules.time_supplements); the operai Cassa Edile accrual is parameters.hourly_pay."
-      },
-      {
-        "kind": "info",
-        "text": "Apprenticeship specialistico tracks (Allegato D, verbale 05/09/2023, Art. 9): 1 Sp (54m, livelli 4-5): 0-12=78%, 12-24=80%, 24-36=86%, 36-42=91%, 42-54=96%. 3 Sp (42m, livello 3): 0-12=78%, 12-24=80%, 24-36=86%, 36-42=91%. SIMPLIFICATION: 2 Sp (45m, livelli 3-4): last 8th sem.=3m (not 6m) to reach 45m (the exact boundary of the last period is not published in textual form by any secondary source; total duration of 45m is confirmed). Source: studiodalmaschio.it; fareapprendistato.it; cdltorino.it."
       },
       {
         "kind": "source",
@@ -207,7 +180,33 @@
         {
           "valid_from": "2025-05-01",
           "valid_until": null,
-          "value": "173"
+          "value": "173",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+              },
+              "page": "36, 85",
+              "section": "Art. 14; Art. 48, last comma",
+              "quote": "a 1/173 della contingenza mensile; [...] Per determinare la quota oraria dei singoli elementi del trattamento economico globale assunti a base di calcolo per i vari istituti contrattuali, si divide l’importo mensile degli elementi stessi per 173."
+            },
+            "transformation": "173 for the impiegati (Art. 48) and for the operai (Art. 14, p. 36).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
+            }
+          }
         }
       ]
     },
@@ -327,27 +326,29 @@
         }
       },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
             "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
             "kind": "associazione",
             "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
-            "published_on": "2025-05-20",
             "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
           },
           "page": "87-88",
-          "section": "Art. 56 - Aumenti periodici di anzianità",
-          "quote": "A decorrere dal 1º gennaio 2009 l’impiegato ha diritto, per ogni biennio di anzianità di servizio presso la stessa impresa [...] ad uno scatto biennale, per un massimo di cinque scatti, secondo i valori mensili sottoindicati per ciascuna categoria: – Impiegato 1ª super (7º livello): € 16,73; – Impiegato 1ª (6º livello): € 15,42; – Impiegato 2ª A (5º livello): € 12,55; – Impiegato 2ª B (4º livello): € 11,54; – Impiegato 3ª (3º livello): € 10,78; – Impiegato 4ª (2º livello): € 9,86"
+          "section": "Art. 56 Aumenti periodici di anzianità",
+          "quote": "ad uno scatto biennale, per un massimo di cinque scatti, secondo i valori mensili sottoindicati per ciascuna categoria: – Impiegato 1ª super (7º livello): [...] € 16,73; – Impiegato 1ª (6º livello): [...] € 15,42; – Impiegato 2ª A (5º livello): [...] € 12,55; – Impiegato 2ª B (4º livello): [...] € 11,54; – Impiegato 3ª (3º livello): [...] € 10,78; – Impiegato 4ª (2º livello): [...] € 9,86; Gli aumenti periodici di anzianità decorrono dal primo giorno del mese immediatamente successivo a quello in cui si compie il biennio di anzianità."
         },
-        "transformation": "Biennial scatti, at most five, of the impiegati of levels 2 to 7 (7Q at the level 7 amount); the operai accrue the APE of Art. 31 instead and are excluded by category.",
+        "transformation": "Five increments of two years for the impiegati and the quadri (level 7Q as 7). The list names no amount for the impiegato of level 1, who has none; the operai have the Anzianità professionale edile of Art. 31 in their place.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-01T23:06:20Z",
-          "verification_status": "unverified",
-          "effective_from": "2025-05-20"
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T15:00:00Z",
+          "effective_from": "2025-05-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T15:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
         }
       },
       "apprentice_level_amount": true
@@ -1385,21 +1386,30 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "edilizia-artigianato-cna",
-                "title": "edilizia-artigianato-cna",
-                "kind": "rivista",
-                "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                "document_id": "cnel-f015-rinnovo-2020",
+                "title": "CCNL edilizia artigianato, rinnovo del 30 gennaio 2020 (archivio CNEL, 117325)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
+                "published_on": "2020-01-30",
+                "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf"
               },
-              "section": "Tabella retributiva"
+              "page": "6, 10",
+              "section": "Aumenti retributivi e minimi di paga base e di stipendio; Tabella A",
+              "quote": "1.804,86 534,28 10,33 2.349,47 [...] 1.611,48 529,11 10,33 2.150,92 [...] 1.343,04 522,91 10,33 1.876,28 [...] 1.253,10 520,12 10,33 1.783,55 [...] 1.163,12 517,85 10,33 1.692,14 [...] 1.027,85 515,27 10,33 1.553,45 [...] 895,30 512,58 10,33 1.418,21"
             },
+            "transformation": "The second column of the table of the levels 7 to 1, the ex contingenza, frozen since 1992; the renewals of 2022 and 2025 print the minimi alone. The text of 1 October 2004 (sha256 23376fa6...) prints the same amounts.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -1417,21 +1427,30 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "edilizia-artigianato-cna",
-                "title": "edilizia-artigianato-cna",
-                "kind": "rivista",
-                "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                "document_id": "cnel-f015-rinnovo-2020",
+                "title": "CCNL edilizia artigianato, rinnovo del 30 gennaio 2020 (archivio CNEL, 117325)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
+                "published_on": "2020-01-30",
+                "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf"
               },
-              "section": "Tabella retributiva"
+              "page": "6, 10",
+              "section": "Aumenti retributivi e minimi di paga base e di stipendio; Tabella A",
+              "quote": "1.163,12 517,85 10,33 1.692,14"
             },
+            "transformation": "The third column of the table: 10.33 at every level (Protocollo 31 luglio 1992). Art. 7 of Allegato D does not name it among the elements the percentages of an apprentice reduce.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -1599,21 +1618,30 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "edilizia-artigianato-cna",
-                "title": "edilizia-artigianato-cna",
-                "kind": "rivista",
-                "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                "document_id": "cnel-f015-rinnovo-2020",
+                "title": "CCNL edilizia artigianato, rinnovo del 30 gennaio 2020 (archivio CNEL, 117325)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
+                "published_on": "2020-01-30",
+                "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf"
               },
-              "section": "Tabella retributiva"
+              "page": "6, 10",
+              "section": "Aumenti retributivi e minimi di paga base e di stipendio; Tabella A",
+              "quote": "1.804,86 534,28 10,33 2.349,47 [...] 1.611,48 529,11 10,33 2.150,92 [...] 1.343,04 522,91 10,33 1.876,28 [...] 1.253,10 520,12 10,33 1.783,55 [...] 1.163,12 517,85 10,33 1.692,14 [...] 1.027,85 515,27 10,33 1.553,45 [...] 895,30 512,58 10,33 1.418,21"
             },
+            "transformation": "The second column of the table of the levels 7 to 1, the ex contingenza, frozen since 1992; the renewals of 2022 and 2025 print the minimi alone. The text of 1 October 2004 (sha256 23376fa6...) prints the same amounts.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -1631,21 +1659,30 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "edilizia-artigianato-cna",
-                "title": "edilizia-artigianato-cna",
-                "kind": "rivista",
-                "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                "document_id": "cnel-f015-rinnovo-2020",
+                "title": "CCNL edilizia artigianato, rinnovo del 30 gennaio 2020 (archivio CNEL, 117325)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
+                "published_on": "2020-01-30",
+                "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf"
               },
-              "section": "Tabella retributiva"
+              "page": "6, 10",
+              "section": "Aumenti retributivi e minimi di paga base e di stipendio; Tabella A",
+              "quote": "1.163,12 517,85 10,33 1.692,14"
             },
+            "transformation": "The third column of the table: 10.33 at every level (Protocollo 31 luglio 1992). Art. 7 of Allegato D does not name it among the elements the percentages of an apprentice reduce.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -1813,21 +1850,30 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "edilizia-artigianato-cna",
-                "title": "edilizia-artigianato-cna",
-                "kind": "rivista",
-                "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                "document_id": "cnel-f015-rinnovo-2020",
+                "title": "CCNL edilizia artigianato, rinnovo del 30 gennaio 2020 (archivio CNEL, 117325)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
+                "published_on": "2020-01-30",
+                "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf"
               },
-              "section": "Tabella retributiva"
+              "page": "6, 10",
+              "section": "Aumenti retributivi e minimi di paga base e di stipendio; Tabella A",
+              "quote": "1.804,86 534,28 10,33 2.349,47 [...] 1.611,48 529,11 10,33 2.150,92 [...] 1.343,04 522,91 10,33 1.876,28 [...] 1.253,10 520,12 10,33 1.783,55 [...] 1.163,12 517,85 10,33 1.692,14 [...] 1.027,85 515,27 10,33 1.553,45 [...] 895,30 512,58 10,33 1.418,21"
             },
+            "transformation": "The second column of the table of the levels 7 to 1, the ex contingenza, frozen since 1992; the renewals of 2022 and 2025 print the minimi alone. The text of 1 October 2004 (sha256 23376fa6...) prints the same amounts.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -1845,21 +1891,30 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "edilizia-artigianato-cna",
-                "title": "edilizia-artigianato-cna",
-                "kind": "rivista",
-                "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                "document_id": "cnel-f015-rinnovo-2020",
+                "title": "CCNL edilizia artigianato, rinnovo del 30 gennaio 2020 (archivio CNEL, 117325)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
+                "published_on": "2020-01-30",
+                "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf"
               },
-              "section": "Tabella retributiva"
+              "page": "6, 10",
+              "section": "Aumenti retributivi e minimi di paga base e di stipendio; Tabella A",
+              "quote": "1.163,12 517,85 10,33 1.692,14"
             },
+            "transformation": "The third column of the table: 10.33 at every level (Protocollo 31 luglio 1992). Art. 7 of Allegato D does not name it among the elements the percentages of an apprentice reduce.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -2027,21 +2082,30 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "edilizia-artigianato-cna",
-                "title": "edilizia-artigianato-cna",
-                "kind": "rivista",
-                "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                "document_id": "cnel-f015-rinnovo-2020",
+                "title": "CCNL edilizia artigianato, rinnovo del 30 gennaio 2020 (archivio CNEL, 117325)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
+                "published_on": "2020-01-30",
+                "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf"
               },
-              "section": "Tabella retributiva"
+              "page": "6, 10",
+              "section": "Aumenti retributivi e minimi di paga base e di stipendio; Tabella A",
+              "quote": "1.804,86 534,28 10,33 2.349,47 [...] 1.611,48 529,11 10,33 2.150,92 [...] 1.343,04 522,91 10,33 1.876,28 [...] 1.253,10 520,12 10,33 1.783,55 [...] 1.163,12 517,85 10,33 1.692,14 [...] 1.027,85 515,27 10,33 1.553,45 [...] 895,30 512,58 10,33 1.418,21"
             },
+            "transformation": "The second column of the table of the levels 7 to 1, the ex contingenza, frozen since 1992; the renewals of 2022 and 2025 print the minimi alone. The text of 1 October 2004 (sha256 23376fa6...) prints the same amounts.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -2059,21 +2123,30 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "edilizia-artigianato-cna",
-                "title": "edilizia-artigianato-cna",
-                "kind": "rivista",
-                "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                "document_id": "cnel-f015-rinnovo-2020",
+                "title": "CCNL edilizia artigianato, rinnovo del 30 gennaio 2020 (archivio CNEL, 117325)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
+                "published_on": "2020-01-30",
+                "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf"
               },
-              "section": "Tabella retributiva"
+              "page": "6, 10",
+              "section": "Aumenti retributivi e minimi di paga base e di stipendio; Tabella A",
+              "quote": "1.163,12 517,85 10,33 1.692,14"
             },
+            "transformation": "The third column of the table: 10.33 at every level (Protocollo 31 luglio 1992). Art. 7 of Allegato D does not name it among the elements the percentages of an apprentice reduce.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -2236,26 +2309,35 @@
               {
                 "valid_from": "2025-05-01",
                 "valid_until": null,
-                "value": "522.92"
+                "value": "522.91"
               }
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "edilizia-artigianato-cna",
-                "title": "edilizia-artigianato-cna",
-                "kind": "rivista",
-                "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                "document_id": "cnel-f015-rinnovo-2020",
+                "title": "CCNL edilizia artigianato, rinnovo del 30 gennaio 2020 (archivio CNEL, 117325)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
+                "published_on": "2020-01-30",
+                "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf"
               },
-              "section": "Tabella retributiva"
+              "page": "6, 10",
+              "section": "Aumenti retributivi e minimi di paga base e di stipendio; Tabella A",
+              "quote": "1.804,86 534,28 10,33 2.349,47 [...] 1.611,48 529,11 10,33 2.150,92 [...] 1.343,04 522,91 10,33 1.876,28 [...] 1.253,10 520,12 10,33 1.783,55 [...] 1.163,12 517,85 10,33 1.692,14 [...] 1.027,85 515,27 10,33 1.553,45 [...] 895,30 512,58 10,33 1.418,21"
             },
+            "transformation": "The second column of the table of the levels 7 to 1, the ex contingenza, frozen since 1992; the renewals of 2022 and 2025 print the minimi alone. The text of 1 October 2004 (sha256 23376fa6...) prints the same amounts.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -2273,21 +2355,30 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "edilizia-artigianato-cna",
-                "title": "edilizia-artigianato-cna",
-                "kind": "rivista",
-                "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                "document_id": "cnel-f015-rinnovo-2020",
+                "title": "CCNL edilizia artigianato, rinnovo del 30 gennaio 2020 (archivio CNEL, 117325)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
+                "published_on": "2020-01-30",
+                "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf"
               },
-              "section": "Tabella retributiva"
+              "page": "6, 10",
+              "section": "Aumenti retributivi e minimi di paga base e di stipendio; Tabella A",
+              "quote": "1.163,12 517,85 10,33 1.692,14"
             },
+            "transformation": "The third column of the table: 10.33 at every level (Protocollo 31 luglio 1992). Art. 7 of Allegato D does not name it among the elements the percentages of an apprentice reduce.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -2450,26 +2541,35 @@
               {
                 "valid_from": "2025-05-01",
                 "valid_until": null,
-                "value": "529.12"
+                "value": "529.11"
               }
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "edilizia-artigianato-cna",
-                "title": "edilizia-artigianato-cna",
-                "kind": "rivista",
-                "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                "document_id": "cnel-f015-rinnovo-2020",
+                "title": "CCNL edilizia artigianato, rinnovo del 30 gennaio 2020 (archivio CNEL, 117325)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
+                "published_on": "2020-01-30",
+                "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf"
               },
-              "section": "Tabella retributiva"
+              "page": "6, 10",
+              "section": "Aumenti retributivi e minimi di paga base e di stipendio; Tabella A",
+              "quote": "1.804,86 534,28 10,33 2.349,47 [...] 1.611,48 529,11 10,33 2.150,92 [...] 1.343,04 522,91 10,33 1.876,28 [...] 1.253,10 520,12 10,33 1.783,55 [...] 1.163,12 517,85 10,33 1.692,14 [...] 1.027,85 515,27 10,33 1.553,45 [...] 895,30 512,58 10,33 1.418,21"
             },
+            "transformation": "The second column of the table of the levels 7 to 1, the ex contingenza, frozen since 1992; the renewals of 2022 and 2025 print the minimi alone. The text of 1 October 2004 (sha256 23376fa6...) prints the same amounts.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -2487,21 +2587,30 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "edilizia-artigianato-cna",
-                "title": "edilizia-artigianato-cna",
-                "kind": "rivista",
-                "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                "document_id": "cnel-f015-rinnovo-2020",
+                "title": "CCNL edilizia artigianato, rinnovo del 30 gennaio 2020 (archivio CNEL, 117325)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
+                "published_on": "2020-01-30",
+                "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf"
               },
-              "section": "Tabella retributiva"
+              "page": "6, 10",
+              "section": "Aumenti retributivi e minimi di paga base e di stipendio; Tabella A",
+              "quote": "1.163,12 517,85 10,33 1.692,14"
             },
+            "transformation": "The third column of the table: 10.33 at every level (Protocollo 31 luglio 1992). Art. 7 of Allegato D does not name it among the elements the percentages of an apprentice reduce.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -2668,21 +2777,30 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "edilizia-artigianato-cna",
-                "title": "edilizia-artigianato-cna",
-                "kind": "rivista",
-                "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                "document_id": "cnel-f015-rinnovo-2020",
+                "title": "CCNL edilizia artigianato, rinnovo del 30 gennaio 2020 (archivio CNEL, 117325)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
+                "published_on": "2020-01-30",
+                "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf"
               },
-              "section": "Tabella retributiva"
+              "page": "6, 10",
+              "section": "Aumenti retributivi e minimi di paga base e di stipendio; Tabella A",
+              "quote": "1.804,86 534,28 10,33 2.349,47 [...] 1.611,48 529,11 10,33 2.150,92 [...] 1.343,04 522,91 10,33 1.876,28 [...] 1.253,10 520,12 10,33 1.783,55 [...] 1.163,12 517,85 10,33 1.692,14 [...] 1.027,85 515,27 10,33 1.553,45 [...] 895,30 512,58 10,33 1.418,21"
             },
+            "transformation": "The second column of the table of the levels 7 to 1, the ex contingenza, frozen since 1992; the renewals of 2022 and 2025 print the minimi alone. The text of 1 October 2004 (sha256 23376fa6...) prints the same amounts.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -2700,21 +2818,30 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "edilizia-artigianato-cna",
-                "title": "edilizia-artigianato-cna",
-                "kind": "rivista",
-                "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                "document_id": "cnel-f015-rinnovo-2020",
+                "title": "CCNL edilizia artigianato, rinnovo del 30 gennaio 2020 (archivio CNEL, 117325)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
+                "published_on": "2020-01-30",
+                "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf"
               },
-              "section": "Tabella retributiva"
+              "page": "6, 10",
+              "section": "Aumenti retributivi e minimi di paga base e di stipendio; Tabella A",
+              "quote": "1.163,12 517,85 10,33 1.692,14"
             },
+            "transformation": "The third column of the table: 10.33 at every level (Protocollo 31 luglio 1992). Art. 7 of Allegato D does not name it among the elements the percentages of an apprentice reduce.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -2854,21 +2981,30 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "edilizia-artigianato-cna",
-                "title": "edilizia-artigianato-cna",
-                "kind": "rivista",
-                "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                "document_id": "cnel-f015-rinnovo-2020",
+                "title": "CCNL edilizia artigianato, rinnovo del 30 gennaio 2020 (archivio CNEL, 117325)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
+                "published_on": "2020-01-30",
+                "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf"
               },
-              "section": "Tabella retributiva"
+              "page": "6, 10",
+              "section": "Aumenti retributivi e minimi di paga base e di stipendio; Tabella A",
+              "quote": "1.804,86 534,28 10,33 2.349,47 [...] 1.611,48 529,11 10,33 2.150,92 [...] 1.343,04 522,91 10,33 1.876,28 [...] 1.253,10 520,12 10,33 1.783,55 [...] 1.163,12 517,85 10,33 1.692,14 [...] 1.027,85 515,27 10,33 1.553,45 [...] 895,30 512,58 10,33 1.418,21"
             },
+            "transformation": "The second column of the table of the levels 7 to 1, the ex contingenza, frozen since 1992; the renewals of 2022 and 2025 print the minimi alone. The text of 1 October 2004 (sha256 23376fa6...) prints the same amounts.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
             }
           },
           "apprenticeship_pct_relevant": true
@@ -2886,21 +3022,30 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "edilizia-artigianato-cna",
-                "title": "edilizia-artigianato-cna",
-                "kind": "rivista",
-                "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                "document_id": "cnel-f015-rinnovo-2020",
+                "title": "CCNL edilizia artigianato, rinnovo del 30 gennaio 2020 (archivio CNEL, 117325)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
+                "published_on": "2020-01-30",
+                "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf"
               },
-              "section": "Tabella retributiva"
+              "page": "6, 10",
+              "section": "Aumenti retributivi e minimi di paga base e di stipendio; Tabella A",
+              "quote": "1.163,12 517,85 10,33 1.692,14"
             },
+            "transformation": "The third column of the table: 10.33 at every level (Protocollo 31 luglio 1992). Art. 7 of Allegato D does not name it among the elements the percentages of an apprentice reduce.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
             }
           },
           "apprenticeship_pct_relevant": false
@@ -2918,24 +3063,34 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "edilizia-artigianato-cna",
-                "title": "edilizia-artigianato-cna",
-                "kind": "rivista",
-                "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
               },
-              "section": "Tabella retributiva"
+              "page": "121",
+              "section": "Art. 78 Quadri, Indennità di funzione",
+              "quote": "A far data dal 1º ottobre 2008, al personale con qualifica di quadro verrà corrisposta una indennità di funzione di importo pari a 140 euro mensili con assorbimento dell’eventuale superminimo individuale fino a concorrenza del 50% dell’importo predetto. Tale indennità è utile ai fini degli artt. 53, 62, 63, 64, 65, 66, 67, 68, 70 e 72."
             },
+            "transformation": "140.00 a month. The superminimo of the worker takes off at most half of it, 70.00.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "effective_from": "2025-05-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T15:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables"
             }
           },
-          "apprenticeship_pct_relevant": false
+          "apprenticeship_pct_relevant": false,
+          "absorbed_by_individual_excess": true,
+          "absorbed_share": "0.5"
         }
       ],
       "category": "quadro",
@@ -2962,53 +3117,8 @@
   "apprenticeship": [
     {
       "type": "percentage",
-      "name": "standard_gruppo_4",
+      "name": "gruppo_1_operai",
       "destination_levels": [
-        "4"
-      ],
-      "periods": [
-        {
-          "months_from": 0,
-          "months_until": 6,
-          "percentage": "0.74"
-        },
-        {
-          "months_from": 6,
-          "months_until": 12,
-          "percentage": "0.76"
-        },
-        {
-          "months_from": 12,
-          "months_until": 18,
-          "percentage": "0.79"
-        },
-        {
-          "months_from": 18,
-          "months_until": 24,
-          "percentage": "0.86"
-        },
-        {
-          "months_from": 24,
-          "months_until": 30,
-          "percentage": "0.91"
-        },
-        {
-          "months_from": 30,
-          "months_until": 36,
-          "percentage": "0.96"
-        },
-        {
-          "months_from": 36,
-          "months_until": null,
-          "percentage": "1.00"
-        }
-      ]
-    },
-    {
-      "type": "percentage",
-      "name": "standard_gruppi_1_3",
-      "destination_levels": [
-        "3",
         "4",
         "5"
       ],
@@ -3055,10 +3165,604 @@
         },
         {
           "months_from": 48,
+          "months_until": 54,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 54,
+          "months_until": 60,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 60,
           "months_until": null,
           "percentage": "1.00"
         }
-      ]
+      ],
+      "reference_level": "3",
+      "categories": [
+        "operaio"
+      ],
+      "whole_elements": [
+        "mensa",
+        "trasporto"
+      ],
+      "maximum_months": 60,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "167-169",
+          "section": "Allegato D, Art. 6 Durata, Art. 7 Retribuzione, Art. 8 Inquadramento",
+          "quote": "1° Gruppo [...] Durata: 60 mesi. 1° 74 76 79 79 86 86 91 91 96 96 gli apprendisti operai del 1° gruppo saranno inquadrati nel 4° e 5° livello; [...] La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al lavoratore inquadrato al 2° livello. Per il gruppo 1° e 2° l’applicazione delle percentuali sottoindicate è effettuata sul lavoratore inquadrato nel 3° livello."
+        },
+        "transformation": "The percentages apply to the minimo, the ex contingenza, the indennità territoriale di settore, the EVR and the 4.95% of the pay of level 3 (Art. 7), not to the EDR, which the list does not name and is paid whole, nor to the mensa and the trasporto. After the 60 months the pay is that of the level reached. Ten semesters, operai of the 1st group.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T15:00:00Z",
+          "effective_from": "2023-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T15:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-apprentices"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_2_operai",
+      "destination_levels": [
+        "3"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.74"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.76"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 30,
+          "months_until": 36,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 36,
+          "months_until": 42,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 42,
+          "months_until": 48,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 48,
+          "months_until": 51,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 51,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "reference_level": "3",
+      "categories": [
+        "operaio"
+      ],
+      "whole_elements": [
+        "mensa",
+        "trasporto"
+      ],
+      "maximum_months": 51,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "167-169",
+          "section": "Allegato D, Art. 6 Durata, Art. 7 Retribuzione, Art. 8 Inquadramento",
+          "quote": "2° Gruppo [...] Durata: 51 mesi. 2° 74 76 79 79 86 86 91 91 96 - gli apprendisti operai del 2° gruppo saranno inquadrati nel 3° livello; [...] La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al lavoratore inquadrato al 2° livello. Per il gruppo 1° e 2° l’applicazione delle percentuali sottoindicate è effettuata sul lavoratore inquadrato nel 3° livello."
+        },
+        "transformation": "The percentages apply to the minimo, the ex contingenza, the indennità territoriale di settore, the EVR and the 4.95% of the pay of level 3 (Art. 7), not to the EDR, which the list does not name and is paid whole, nor to the mensa and the trasporto. After the 51 months the pay is that of the level reached. Nine semesters, the last one of three months.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T15:00:00Z",
+          "effective_from": "2023-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T15:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-apprentices"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_4_operai",
+      "destination_levels": [
+        "2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.74"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.76"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 30,
+          "months_until": 36,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "reference_level": "2",
+      "categories": [
+        "operaio"
+      ],
+      "whole_elements": [
+        "mensa",
+        "trasporto"
+      ],
+      "maximum_months": 36,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "167-169",
+          "section": "Allegato D, Art. 6 Durata, Art. 7 Retribuzione, Art. 8 Inquadramento",
+          "quote": "4° Gruppo [...] Durata: 36 mesi. 4° 74 76 79 86 91 96 - - - - gli apprendisti operai del 3° e 4° gruppo saranno inquadrati nel 2° livello. [...] La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al lavoratore inquadrato al 2° livello. Per il gruppo 1° e 2° l’applicazione delle percentuali sottoindicate è effettuata sul lavoratore inquadrato nel 3° livello."
+        },
+        "transformation": "The percentages apply to the minimo, the ex contingenza, the indennità territoriale di settore, the EVR and the 4.95% of the pay of level 2 (Art. 7), not to the EDR, which the list does not name and is paid whole, nor to the mensa and the trasporto. After the 36 months the pay is that of the level reached. Six semesters. The 3rd and the 4th group both end at level 2: the 4th, better paid from the fourth semester, is paid when no track is named.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T15:00:00Z",
+          "effective_from": "2023-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T15:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-apprentices"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_3_operai",
+      "destination_levels": [
+        "2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.74"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.76"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 30,
+          "months_until": 36,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 36,
+          "months_until": 42,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 42,
+          "months_until": 48,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 48,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "reference_level": "2",
+      "categories": [
+        "operaio"
+      ],
+      "named_only": true,
+      "whole_elements": [
+        "mensa",
+        "trasporto"
+      ],
+      "maximum_months": 48,
+      "description": "Operai of the 3rd group: traditional works of medium professional content (muratore, verniciatore, imbianchino, pavimentatore, piastrellista, ...), 48 months.",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "167-169",
+          "section": "Allegato D, Art. 6 Durata, Art. 7 Retribuzione, Art. 8 Inquadramento",
+          "quote": "3° Gruppo [...] Durata: 48 mesi. 3° 74 76 79 79 86 86 91 96 - - gli apprendisti operai del 3° e 4° gruppo saranno inquadrati nel 2° livello. [...] La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al lavoratore inquadrato al 2° livello. Per il gruppo 1° e 2° l’applicazione delle percentuali sottoindicate è effettuata sul lavoratore inquadrato nel 3° livello."
+        },
+        "transformation": "The percentages apply to the minimo, the ex contingenza, the indennità territoriale di settore, the EVR and the 4.95% of the pay of level 2 (Art. 7), not to the EDR, which the list does not name and is paid whole, nor to the mensa and the trasporto. After the 48 months the pay is that of the level reached. Eight semesters, paid when Apprentice.track names it.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T15:00:00Z",
+          "effective_from": "2023-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T15:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-apprentices"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_3_impiegati",
+      "destination_levels": [
+        "2",
+        "3"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.74"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.76"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 30,
+          "months_until": 36,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 36,
+          "months_until": 42,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 42,
+          "months_until": 48,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 48,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "reference_level": "2",
+      "categories": [
+        "impiegato"
+      ],
+      "whole_elements": [
+        "mensa",
+        "trasporto"
+      ],
+      "maximum_months": 48,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "167-169",
+          "section": "Allegato D, Art. 6 Durata, Art. 7 Retribuzione, Art. 8 Inquadramento",
+          "quote": "Per gli impiegati con qualifiche finali del secondo e terzo livello, l’apprendistato ha la stessa durata del 3 gruppo. 3° 74 76 79 79 86 86 91 96 - - [...] La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al lavoratore inquadrato al 2° livello. Per il gruppo 1° e 2° l’applicazione delle percentuali sottoindicate è effettuata sul lavoratore inquadrato nel 3° livello."
+        },
+        "transformation": "The percentages apply to the minimo, the ex contingenza, the indennità territoriale di settore, the EVR and the 4.95% of the pay of level 2 (Art. 7), not to the EDR, which the list does not name and is paid whole, nor to the mensa and the trasporto. After the 48 months the pay is that of the level reached. The clause gives these impiegati the duration of the 3rd group and says nothing of their percentages: they are those of the same group. The base is level 2, the rule of Art. 7 outside the groups 1 and 2.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T15:00:00Z",
+          "effective_from": "2023-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T15:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-apprentices"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_2_impiegati",
+      "destination_levels": [
+        "4",
+        "5"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.74"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.76"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 30,
+          "months_until": 36,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 36,
+          "months_until": 42,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 42,
+          "months_until": 48,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 48,
+          "months_until": 51,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 51,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "reference_level": "3",
+      "categories": [
+        "impiegato"
+      ],
+      "whole_elements": [
+        "mensa",
+        "trasporto"
+      ],
+      "maximum_months": 51,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "167-169",
+          "section": "Allegato D, Art. 6 Durata, Art. 7 Retribuzione, Art. 8 Inquadramento",
+          "quote": "Per gli impiegati con qualifiche finali del quarto e quinto livello, l’apprendistato ha la stessa durata e progressione retributiva del 2° gruppo. 2° 74 76 79 79 86 86 91 91 96 - [...] La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al lavoratore inquadrato al 2° livello. Per il gruppo 1° e 2° l’applicazione delle percentuali sottoindicate è effettuata sul lavoratore inquadrato nel 3° livello."
+        },
+        "transformation": "The percentages apply to the minimo, the ex contingenza, the indennità territoriale di settore, the EVR and the 4.95% of the pay of level 3 (Art. 7), not to the EDR, which the list does not name and is paid whole, nor to the mensa and the trasporto. After the 51 months the pay is that of the level reached. The pay progression of the 2nd group is its percentages on the pay of level 3.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T15:00:00Z",
+          "effective_from": "2023-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T15:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-apprentices"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_1_impiegati",
+      "destination_levels": [
+        "6",
+        "7"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.74"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.76"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 30,
+          "months_until": 36,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 36,
+          "months_until": 42,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 42,
+          "months_until": 48,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 48,
+          "months_until": 54,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 54,
+          "months_until": 60,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 60,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "reference_level": "3",
+      "categories": [
+        "impiegato"
+      ],
+      "whole_elements": [
+        "mensa",
+        "trasporto"
+      ],
+      "maximum_months": 60,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "167-169",
+          "section": "Allegato D, Art. 6 Durata, Art. 7 Retribuzione, Art. 8 Inquadramento",
+          "quote": "Per gli impiegati con qualifiche finali del sesto e settimo livello, l’apprendistato ha la stessa durata e progressione retributiva del 1° gruppo. 1° 74 76 79 79 86 86 91 91 96 96 [...] La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al lavoratore inquadrato al 2° livello. Per il gruppo 1° e 2° l’applicazione delle percentuali sottoindicate è effettuata sul lavoratore inquadrato nel 3° livello."
+        },
+        "transformation": "The percentages apply to the minimo, the ex contingenza, the indennità territoriale di settore, the EVR and the 4.95% of the pay of level 3 (Art. 7), not to the EDR, which the list does not name and is paid whole, nor to the mensa and the trasporto. After the 60 months the pay is that of the level reached. The pay progression of the 1st group is its percentages on the pay of level 3.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T15:00:00Z",
+          "effective_from": "2023-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T15:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-apprentices"
+        }
+      }
     },
     {
       "type": "percentage",
@@ -3070,16 +3774,31 @@
       "periods": [
         {
           "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.78"
+        },
+        {
+          "months_from": 6,
           "months_until": 12,
           "percentage": "0.78"
         },
         {
           "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 18,
           "months_until": 24,
           "percentage": "0.80"
         },
         {
           "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 30,
           "months_until": 36,
           "percentage": "0.86"
         },
@@ -3103,7 +3822,44 @@
           "months_until": null,
           "percentage": "1.00"
         }
-      ]
+      ],
+      "reference_level": "3",
+      "categories": [
+        "operaio"
+      ],
+      "named_only": true,
+      "whole_elements": [
+        "mensa",
+        "trasporto"
+      ],
+      "maximum_months": 54,
+      "description": "Specialist apprenticeship of Art. 9, group 1 Sp, 54 months, with the training plan agreed with the Scuola Edile.",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "169-170",
+          "section": "Allegato D, Art. 9 Apprendistato professionalizzante specialistico; Art. 7 Retribuzione",
+          "quote": "gli apprendisti operai del 1° gruppo Sp (durata 54 mesi) saranno inquadrati nel 4° o 5° livello, [...] Agli apprendisti assunti in base al presente articolo si applicheranno le percentuali retributive indicate nella tabella sottostante: Gruppi I° anno II° anno III° anno VII° sem. VIII° sem. IX° sem. 1 Sp 78 80 86 91 96 96 [...] La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al lavoratore inquadrato al 2° livello. Per il gruppo 1° e 2° l’applicazione delle percentuali sottoindicate è effettuata sul lavoratore inquadrato nel 3° livello."
+        },
+        "transformation": "The percentages apply to the minimo, the ex contingenza, the indennità territoriale di settore, the EVR and the 4.95% of the pay of level 3 (Art. 7), not to the EDR, which the list does not name and is paid whole, nor to the mensa and the trasporto. After the 54 months the pay is that of the level reached. Art. 9 names no level the percentages apply to: level 3, the one of the 1st group in Art. 7.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T15:00:00Z",
+          "effective_from": "2023-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T15:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-apprentices"
+        }
+      }
     },
     {
       "type": "percentage",
@@ -3115,16 +3871,31 @@
       "periods": [
         {
           "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.78"
+        },
+        {
+          "months_from": 6,
           "months_until": 12,
           "percentage": "0.78"
         },
         {
           "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 18,
           "months_until": 24,
           "percentage": "0.80"
         },
         {
           "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 30,
           "months_until": 36,
           "percentage": "0.86"
         },
@@ -3143,7 +3914,44 @@
           "months_until": null,
           "percentage": "1.00"
         }
-      ]
+      ],
+      "reference_level": "3",
+      "categories": [
+        "operaio"
+      ],
+      "named_only": true,
+      "whole_elements": [
+        "mensa",
+        "trasporto"
+      ],
+      "maximum_months": 45,
+      "description": "Specialist apprenticeship of Art. 9, group 2 Sp, 45 months.",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "169-170",
+          "section": "Allegato D, Art. 9 Apprendistato professionalizzante specialistico; Art. 7 Retribuzione",
+          "quote": "gli apprendisti operai del 2° gruppo Sp (durata 45 mesi) saranno inquadrati nel 3° o 4° livello, [...] Agli apprendisti assunti in base al presente articolo si applicheranno le percentuali retributive indicate nella tabella sottostante: Gruppi I° anno II° anno III° anno VII° sem. VIII° sem. IX° sem. 2 Sp 78 80 86 91 96 -------- [...] La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al lavoratore inquadrato al 2° livello. Per il gruppo 1° e 2° l’applicazione delle percentuali sottoindicate è effettuata sul lavoratore inquadrato nel 3° livello."
+        },
+        "transformation": "The percentages apply to the minimo, the ex contingenza, the indennità territoriale di settore, the EVR and the 4.95% of the pay of level 3 (Art. 7), not to the EDR, which the list does not name and is paid whole, nor to the mensa and the trasporto. After the 45 months the pay is that of the level reached. Art. 9 names no level the percentages apply to: level 3, the one of the 2nd group in Art. 7. The eighth semester is the three months up to the 45th.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T15:00:00Z",
+          "effective_from": "2023-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T15:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-apprentices"
+        }
+      }
     },
     {
       "type": "percentage",
@@ -3154,16 +3962,31 @@
       "periods": [
         {
           "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.78"
+        },
+        {
+          "months_from": 6,
           "months_until": 12,
           "percentage": "0.78"
         },
         {
           "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 18,
           "months_until": 24,
           "percentage": "0.80"
         },
         {
           "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 30,
           "months_until": 36,
           "percentage": "0.86"
         },
@@ -3177,7 +4000,44 @@
           "months_until": null,
           "percentage": "1.00"
         }
-      ]
+      ],
+      "reference_level": "3",
+      "categories": [
+        "operaio"
+      ],
+      "named_only": true,
+      "whole_elements": [
+        "mensa",
+        "trasporto"
+      ],
+      "maximum_months": 42,
+      "description": "Specialist apprenticeship of Art. 9, group 3 Sp, 42 months.",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+            "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          "page": "169-170",
+          "section": "Allegato D, Art. 9 Apprendistato professionalizzante specialistico; Art. 7 Retribuzione",
+          "quote": "gli apprendisti operai del 3° gruppo Sp (durata 42 mesi) saranno inquadrati nel 3° livello. [...] Agli apprendisti assunti in base al presente articolo si applicheranno le percentuali retributive indicate nella tabella sottostante: Gruppi I° anno II° anno III° anno VII° sem. VIII° sem. IX° sem. 3 Sp 78 80 86 91 -------- -------- [...] La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al lavoratore inquadrato al 2° livello. Per il gruppo 1° e 2° l’applicazione delle percentuali sottoindicate è effettuata sul lavoratore inquadrato nel 3° livello."
+        },
+        "transformation": "The percentages apply to the minimo, the ex contingenza, the indennità territoriale di settore, the EVR and the 4.95% of the pay of level 3 (Art. 7), not to the EDR, which the list does not name and is paid whole, nor to the mensa and the trasporto. After the 42 months the pay is that of the level reached. Art. 9 names no level the percentages apply to: the 3rd group of Art. 7 is paid on level 2, but it ends at level 2 and the 3 Sp at level 3 like the 2nd group: level 3 is our reading, the one better for the worker (78% of the 149.15 of minimo and contingenza between the two in 2026, 116.34 a month).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T15:00:00Z",
+          "effective_from": "2023-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T15:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-artigianato-cna-apprentices"
+        }
+      }
     }
   ],
   "ruleset": {
@@ -3185,11 +4045,11 @@
     "version": "2026.2",
     "effective_from": "2025-05-01",
     "effective_until": "2028-09-30",
-    "source": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/",
+    "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
     "verification_status": "unverified",
-    "source_hash": "945f3676848d2d3c4ecbd1fc626b778ce4d89cf8814ec03072a4e87578c2ba3f",
+    "source_hash": "c6958bb9fc1f9c986c28274e3d565a93bd0a8e03ea3aeacc79abc2096be63f70",
     "published_at": "2026-09-07",
-    "source_type": "commercial_secondary"
+    "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
@@ -6679,6 +7539,107 @@
         "findings": [
           "Art. 48 (pp. 84-85, page images) lists the seniority increments among the elements it divides by 173 (n. 6); the overtime premiums of art. 57 leave them out. The quota of an absence took the base of the premiums: the increments are now in. The EDR stays out, being in no number of the list.",
           "Level 5 with increments, one day in March 2026: 100.30 before, 103.20 now."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-edilizia-artigianato-cna-apprentices",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The professional apprentices: groups, months, percentages and the level they apply to, Allegato D read in the FENEAL print and compared word by word with the FILCA one.",
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship.0.destination_levels",
+          "apprenticeship.0.periods",
+          "apprenticeship.0.reference_level",
+          "apprenticeship.1.destination_levels",
+          "apprenticeship.1.periods",
+          "apprenticeship.1.reference_level",
+          "apprenticeship.2.destination_levels",
+          "apprenticeship.2.periods",
+          "apprenticeship.2.reference_level",
+          "apprenticeship.3.destination_levels",
+          "apprenticeship.3.periods",
+          "apprenticeship.3.reference_level",
+          "apprenticeship.4.destination_levels",
+          "apprenticeship.4.periods",
+          "apprenticeship.4.reference_level",
+          "apprenticeship.5.destination_levels",
+          "apprenticeship.5.periods",
+          "apprenticeship.5.reference_level",
+          "apprenticeship.6.destination_levels",
+          "apprenticeship.6.periods",
+          "apprenticeship.6.reference_level",
+          "apprenticeship.7.destination_levels",
+          "apprenticeship.7.periods",
+          "apprenticeship.7.reference_level",
+          "apprenticeship.8.destination_levels",
+          "apprenticeship.8.periods",
+          "apprenticeship.8.reference_level",
+          "apprenticeship.9.destination_levels",
+          "apprenticeship.9.periods",
+          "apprenticeship.9.reference_level"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "Two standard tracks mixed the groups with the levels: the 4th group (36 months) was paid towards level 4, and the percentages applied to the level reached. Allegato D applies them to level 3 for the groups 1 and 2 and to level 2 for the others. Level 3 is reached in 51 months by the operai and in 48 by the impiegati, levels 4 and 5 in 60 and 51, 6 and 7 (without a track before) in 60, level 2 (without a track before) in 36 or 48.",
+          "First semester in 2026, minimo and contingenza, the track named (without a name levels 3 to 5 were refused): level 5 operaio and impiegato 1,605.03 before, 1,438.98 now; level 4 1,519.96 before, 1,438.98 now; level 3 operaio 1,438.98, unchanged; level 3 impiegato 1,438.98 before, 1,328.61 now.",
+          "DECLARED READING: the impiegati take the level of the groups 1 and 2, because Art. 6 gives them their 'progressione retributiva' and Art. 7 defines it on level 3. The other reading, the level reached, would pay an apprentice to level 7 598.42 more a month in the first semester, one to level 5 166.05 more.",
+          "DECLARED READING: the 3 Sp of Art. 9 is on level 3, better for the worker than the level 2 of the 3rd group (116.34 less a month)."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-edilizia-artigianato-cna-pay-tables",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The fixed elements of the pay: ex contingenza, EDR, indennità di funzione, hourly divisor.",
+        "independence": "same_process",
+        "checked": [
+          "levels.0.fixed_allowances.0.monthly",
+          "levels.0.fixed_allowances.1.monthly",
+          "levels.1.fixed_allowances.0.monthly",
+          "levels.1.fixed_allowances.1.monthly",
+          "levels.2.fixed_allowances.0.monthly",
+          "levels.2.fixed_allowances.1.monthly",
+          "levels.3.fixed_allowances.0.monthly",
+          "levels.3.fixed_allowances.1.monthly",
+          "levels.4.fixed_allowances.0.monthly",
+          "levels.4.fixed_allowances.1.monthly",
+          "levels.5.fixed_allowances.0.monthly",
+          "levels.5.fixed_allowances.1.monthly",
+          "levels.6.fixed_allowances.0.monthly",
+          "levels.6.fixed_allowances.1.monthly",
+          "levels.7.fixed_allowances.0.monthly",
+          "levels.7.fixed_allowances.1.monthly",
+          "levels.7.fixed_allowances.2.monthly",
+          "parameters.hourly_divisor",
+          "parameters.seniority_increments"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
+            "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/656",
+            "sha256": "23376fa653cb048e50226ede92079d17cd9bc8417ba6bc809a0e4e7151d1dc5c"
+          }
+        ],
+        "findings": [
+          "The ex contingenza came from a commercial site: level 5 was 522.92 and level 6 529.12. The signed table of 30 January 2020 and the text of 2004 print 522.91 and 529.11.",
+          "The superminimo now takes off up to half of the indennità di funzione of a quadro (Art. 78): with 100.00 of superminimo 70.00 less a month."
         ]
       }
     ]

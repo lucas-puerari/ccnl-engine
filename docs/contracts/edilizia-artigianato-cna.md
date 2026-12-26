@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 53 verified / 40 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 71 verified / 22 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-20 |
-| **Last review** | 2026-12-24 |
+| **Last review** | 2026-12-26 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -106,6 +106,8 @@ territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al la
 | 2026-12-24 | claude-opus-5-6 (ai) | The elements the sick pay of the impiegati and quadri is made of, read on the page images. | corrected | Art. 66 measures it on nn. 1 to 8 of art. 48: the sick pay also held the mensa and the trasporto of a second-level agreement, which the clause leaves out.<br>DECLARED READING: the EDR is not in the list of the elements of pay nor in the one of what is left out; the sick pay keeps it, as the clause owes the 'intero trattamento economico'. The other reading takes 10.33 a month away.<br>OPEN, not encoded: no sick pay in probation, and its loss after a missed medical check (whole for ten days, half after), which this text also provides. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Injury of the impiegati (art. 67), sickness in the probation (art. 66) and after a missed medical check (art. 87), read on the page images. | corrected | The injury of an impiegato was paid at the statutory amounts alone: 60% of the waiting days and no top-up of the INAIL indemnity. Art. 67 gives the pay of the sickness.<br>A sickness in the probation was paid: art. 66 leaves it out.<br>A missed medical check stopped the run: art. 87 says what is lost.<br>OPEN, not encoded: art. 87 is for the operai too, for the pay of the firm and of the fund of the sector. Their sick pay is by hourly coefficients, on which the loss is not computed: a missed check of an operaio still stops the run. |
 | 2026-12-24 | claude-opus-5-6 (ai) | The pay an unpaid absence divides, apart from the base of the overtime premiums. | corrected | Art. 48 (pp. 84-85, page images) lists the seniority increments among the elements it divides by 173 (n. 6); the overtime premiums of art. 57 leave them out. The quota of an absence took the base of the premiums: the increments are now in. The EDR stays out, being in no number of the list.<br>Level 5 with increments, one day in March 2026: 100.30 before, 103.20 now. |
+| 2026-12-26 | claude-opus-5-6 (ai) | The professional apprentices: groups, months, percentages and the level they apply to, Allegato D read in the FENEAL print and compared word by word with the FILCA one. | corrected | Two standard tracks mixed the groups with the levels: the 4th group (36 months) was paid towards level 4, and the percentages applied to the level reached. Allegato D applies them to level 3 for the groups 1 and 2 and to level 2 for the others. Level 3 is reached in 51 months by the operai and in 48 by the impiegati, levels 4 and 5 in 60 and 51, 6 and 7 (without a track before) in 60, level 2 (without a track before) in 36 or 48.<br>First semester in 2026, minimo and contingenza, the track named (without a name levels 3 to 5 were refused): level 5 operaio and impiegato 1,605.03 before, 1,438.98 now; level 4 1,519.96 before, 1,438.98 now; level 3 operaio 1,438.98, unchanged; level 3 impiegato 1,438.98 before, 1,328.61 now.<br>DECLARED READING: the impiegati take the level of the groups 1 and 2, because Art. 6 gives them their 'progressione retributiva' and Art. 7 defines it on level 3. The other reading, the level reached, would pay an apprentice to level 7 598.42 more a month in the first semester, one to level 5 166.05 more.<br>DECLARED READING: the 3 Sp of Art. 9 is on level 3, better for the worker than the level 2 of the 3rd group (116.34 less a month). |
+| 2026-12-26 | claude-opus-5-6 (ai) | The fixed elements of the pay: ex contingenza, EDR, indennità di funzione, hourly divisor. | corrected | The ex contingenza came from a commercial site: level 5 was 522.92 and level 6 529.12. The signed table of 30 January 2020 and the text of 2004 print 522.91 and 529.11.<br>The superminimo now takes off up to half of the indennità di funzione of a quadro (Art. 78): with 100.00 of superminimo 70.00 less a month. |
 
 ## Salary table
 
@@ -140,12 +142,32 @@ Latest effective values per level (monthly gross, EUR).
 
 ## Apprenticeship
 
-**standard_gruppo_4** (type: `percentage`)  
-Destination levels: `4`  
+**gruppo_1_operai** (type: `percentage`)  
+Destination levels: `4`, `5`  
 percentage: 1.00
 
-**standard_gruppi_1_3** (type: `percentage`)  
-Destination levels: `3`, `4`, `5`  
+**gruppo_2_operai** (type: `percentage`)  
+Destination levels: `3`  
+percentage: 1.00
+
+**gruppo_4_operai** (type: `percentage`)  
+Destination levels: `2`  
+percentage: 1.00
+
+**gruppo_3_operai** (type: `percentage`)  
+Destination levels: `2`  
+percentage: 1.00
+
+**gruppo_3_impiegati** (type: `percentage`)  
+Destination levels: `2`, `3`  
+percentage: 1.00
+
+**gruppo_2_impiegati** (type: `percentage`)  
+Destination levels: `4`, `5`  
+percentage: 1.00
+
+**gruppo_1_impiegati** (type: `percentage`)  
+Destination levels: `6`, `7`  
 percentage: 1.00
 
 **specialistico_1sp** (type: `percentage`)  
@@ -336,31 +358,23 @@ Each simplification below is a model limitation of the registry. An open limitat
 
 | Document | Kind | Date | URL |
 |---|---|---|---|
-| Apprenticeship Allegato D — semester percentages by group, standard professionalizzante and specialistico tracks | altro | 2025-05-20 | [↗](https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/) |
-| Hourly divisor 173, additional months 13 (tredicesima 173 ore), salary tranches | altro | 2025-05-20 | [↗](https://www.ilccnl.it/ccnl-edilizia-artigianato/) |
-| January 2026 paga base per level and seniority (scatti) amounts | altro | 2026-01-01 | [↗](https://www.kitech.it/ccnl/edilizia-artigianato) |
-| Contingenza frozen values per level | altro | 2023-07-01 | [↗](https://lexplain.it/ccnl-edilizia-artigianato-tabelle-retributive/) |
+| CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL) | associazione | 2025-05-20 | [↗](https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf) |
+| CCNL edilizia artigianato, rinnovo del 30 gennaio 2020 (archivio CNEL, 117325) | associazione | 2020-01-30 | [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325) |
 
 ??? note "Coverage notes"
-    Split salary model: paga base (TimeSeries, 4 tranches May 2025/Jan 2026/Jan 2027/Jan 2028) + contingenza (frozen since July 1992 Protocol) + EDR (frozen EUR 10.33 since 1992).
+    PAY: the minimi of Allegato A (testo integrale 20 maggio 2025, PDF p. 156; May 2025, January 2026, 2027 and 2028), the ex contingenza and the EDR of the table of the renewal of 30 January 2020 (CNEL archive 117325, pp. 6 and 10), frozen since 1992: the later texts print the minimi alone.
     
-    Paga base May 2025 and Jan 2026 verified directly against published salary tables (ilccnl.it, kitech.it). Jan 2026 cross-checked across all 8 levels.
-    
-    Jan 2027 and Jan 2028 paga base values confirmed from CCNL F015 renewal text (signed 2025-05-20): 4 tranches totalling +178 EUR at parametro 100 — May 2025 +75, Jan 2026 +35, Jan 2027 +35, Jan 2028 +33 (all at parametro 100 / L1). Parametro coefficients (L1=100, L2=115, L3=130, L4=139, L5=150, L6=180, L7=L7Q=205) applied proportionally; all 8 levels for all 4 periods cross-checked against Jan 2026 published figures (ilccnl.it, kitech.it); max deviation < 0.01 EUR. Source: confartigianatomarcatrevigiana.it citing F015 renewal.
-    
-    Level 7Q has the same paga base as level 7, plus a fixed indennita di funzione of EUR 140.00/month (F015 Art. on Quadri, L. 190/1985). Modelled at order 8 (above level 7 order 7).
+    Level 7Q is the quadro of Art. 78 (PDF p. 121): the pay of level 7 and an indennità di funzione of 140.00 a month, of which the individual superminimo takes off at most half.
     
     SENIORITY (Art. 56, testo integrale 20 maggio 2025, pp. 87-88): one scatto per biennio, at most five, for the impiegato only: level 7 16.73, 6 15.42, 5 12.55, 4 11.54, 3 10.78, 2 9.86 (7Q takes level 7). The operai accrue the Anzianità professionale edile of Art. 31 (p. 59) through the Fondo Unico APE, out of a territorial employer contribution: the engine pays them no scatti (excluded_categories operaio); a run that does not state the category is paid the scatti of the level.
     
     CASSA EDILE: the operai are paid by the hour (Art. 25 point 1 and Art. 14: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 7 in cash and the 18.5% of Art. 21 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Cassa Edile, 14.20% of the base withheld from the net pay (Allegato B); both on the Art. 25 point 3 elements of the ordinary hours and of the 8 hours of each holiday of Art. 20 point 3. The impiegati are paid 14 months (Art. 63 and 64), the operai 12. The Cassa Edile contribution of Art. 43 and the APE contribution of Art. 31 are set by the territorial agreements: the employer states them with BilateralFundEvent.
     
-    Apprenticeship standard professionalizzante Group 4 (Art. 7, Allegato D, renewal May 2025): 36 months / 6 semesters, destination level 4, 74/76/79/86/91/96% per semester, track 'standard_gruppo_4'. Source: ediltecnico.it citing F015 Allegato D.
+    APPRENTICES (Allegato D, PDF pp. 167-170): each group has its months, its percentages and the level they apply to, 3 for the groups 1 and 2 and 2 for the others, whatever the level reached. Employment.category tells apart the operai and the impiegati of a level. Paid only when Apprentice.track names them: the 3rd group of the operai, which ends at level 2 like the 4th, and the three specialist groups of Art. 9. A prolongation for suspensions of 60 days (Art. 17) is a choice of the employer: he states the months that pass, the suspensions counting for the progression of the pay. The contracts signed before 1 October 2023 pay the same percentages since their first semester after 1 January 2024 (Art. 18).
     
     INPS contribution rates from 2026-artigianato.json (artigianato sector). The 18.5% Cassa Edile accrual of the operai is in the INPS base (parameters.hourly_pay); the provincial Cassa Edile contributions are stated by the employer.
     
     Layer 3: overtime is modelled by category (Art. 22 operai, Art. 57 impiegati), with the premiums on ordinary night, shift and holiday hours (work_rules.time_supplements); the operai Cassa Edile accrual is parameters.hourly_pay.
-    
-    Apprenticeship specialistico tracks (Allegato D, verbale 05/09/2023, Art. 9): 1 Sp (54m, livelli 4-5): 0-12=78%, 12-24=80%, 24-36=86%, 36-42=91%, 42-54=96%. 3 Sp (42m, livello 3): 0-12=78%, 12-24=80%, 24-36=86%, 36-42=91%. SIMPLIFICATION: 2 Sp (45m, livelli 3-4): last 8th sem.=3m (not 6m) to reach 45m (the exact boundary of the last period is not published in textual form by any secondary source; total duration of 45m is confirmed). Source: studiodalmaschio.it; fareapprendistato.it; cdltorino.it.
     
     APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of the sector is the FSBA, paid outside INPS (F24, code EBNA), not part of the INPS employer rate.
     

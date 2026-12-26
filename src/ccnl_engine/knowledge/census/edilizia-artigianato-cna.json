@@ -75,11 +75,15 @@
         "section": "Allegato D Art. 9"
       },
       "discriminant": "specialist_percentages",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#apprenticeship[2:5].periods",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#apprenticeship[7:10]",
       "calculation": "src/ccnl_engine: apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Allegato D Art. 9 (apprenticeship_specialist_percentages) exercising the quoted rule and values through apprenticeship[2:5].periods; no clause-specific collected test establishes this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_edilizia_cna_apprentices_text.py::test_the_specialist_groups[5 operaio-specialistico_1sp-0-1527.09]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_edilizia_cna_apprentices_text.py::test_the_specialist_groups[4 operaio-specialistico_2sp-44-1877.12]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_edilizia_cna_apprentices_text.py::test_the_specialist_groups[3 operaio-specialistico_3sp-41-1779.89]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato D art. 9 (PDF pp. 169-170) when the text changes. The level of the 3 Sp is a declared reading."
     },
     {
       "id": "apprenticeship_standard_group_semester_percentages",
@@ -90,11 +94,20 @@
         "section": "Allegato D Art. 7"
       },
       "discriminant": "standard_group_semester_percentages",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#apprenticeship[0:2].periods",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#apprenticeship[0:7]",
       "calculation": "src/ccnl_engine: apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Allegato D Art. 7 (apprenticeship_standard_group_semester_percentages) exercising the quoted rule and values through apprenticeship[0:2].periods; no clause-specific collected test establishes this variant. Resolve the bundle’s terminal 100% against the quoted 96% semester before promotion."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_edilizia_cna_apprentices_text.py::test_the_first_and_the_last_semester[5 operaio-0-1449.31]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_edilizia_cna_apprentices_text.py::test_the_first_and_the_last_semester[3 operaio-50-1877.12]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_edilizia_cna_apprentices_text.py::test_the_first_and_the_last_semester[2 operaio-35-1733.93]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_edilizia_cna_apprentices_text.py::test_the_first_and_the_last_semester[3 impiegato-47-1733.93]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_edilizia_cna_apprentices_text.py::test_the_first_and_the_last_semester[4 impiegato-50-1877.12]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_edilizia_cna_apprentices_text.py::test_the_first_and_the_last_semester[7 impiegato-59-1877.12]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_edilizia_cna_apprentices_text.py::test_the_third_group_of_the_operai_is_named",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_edilizia_cna_apprentices_text.py::test_after_the_training_the_pay_is_that_of_the_level[7 impiegato-60-2763.57]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato D arts. 6-8 (PDF pp. 167-169) when the text changes."
     },
     {
       "id": "apprenticeship_suspensions_progression",
@@ -135,11 +148,14 @@
         "section": "Art. 77"
       },
       "discriminant": "classification_1",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#levels[0:8].base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#levels[0].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 77 (base_salary_classification_1) exercising the quoted rule and values through levels[0:8].base_salary; no clause-specific collected test establishes this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_minimi_of_allegato_a[1]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_an_impiegato_is_paid_by_the_month[1]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 77 and Allegato A (PDF pp. 102-119, 156) when the text changes. The level of the worker is a fact of the caller."
     },
     {
       "id": "base_salary_classification_2",
@@ -150,11 +166,14 @@
         "section": "Art. 77"
       },
       "discriminant": "classification_2",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#levels[0:8].base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#levels[1].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 77 (base_salary_classification_2) exercising the quoted rule and values through levels[0:8].base_salary; no clause-specific collected test establishes this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_minimi_of_allegato_a[2]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_an_impiegato_is_paid_by_the_month[2]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 77 and Allegato A (PDF pp. 102-119, 156) when the text changes. The level of the worker is a fact of the caller."
     },
     {
       "id": "base_salary_classification_3",
@@ -165,11 +184,14 @@
         "section": "Art. 77"
       },
       "discriminant": "classification_3",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#levels[0:8].base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#levels[2].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 77 (base_salary_classification_3) exercising the quoted rule and values through levels[0:8].base_salary; no clause-specific collected test establishes this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_minimi_of_allegato_a[3]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_an_impiegato_is_paid_by_the_month[3]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 77 and Allegato A (PDF pp. 102-119, 156) when the text changes. The level of the worker is a fact of the caller."
     },
     {
       "id": "base_salary_classification_4",
@@ -180,11 +202,14 @@
         "section": "Art. 77"
       },
       "discriminant": "classification_4",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#levels[0:8].base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#levels[3].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 77 (base_salary_classification_4) exercising the quoted rule and values through levels[0:8].base_salary; no clause-specific collected test establishes this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_minimi_of_allegato_a[4]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_an_impiegato_is_paid_by_the_month[4]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 77 and Allegato A (PDF pp. 102-119, 156) when the text changes. The level of the worker is a fact of the caller."
     },
     {
       "id": "base_salary_classification_5",
@@ -195,11 +220,14 @@
         "section": "Art. 77"
       },
       "discriminant": "classification_5",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#levels[0:8].base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#levels[4].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 77 (base_salary_classification_5) exercising the quoted rule and values through levels[0:8].base_salary; no clause-specific collected test establishes this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_minimi_of_allegato_a[5]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_an_impiegato_is_paid_by_the_month[5]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 77 and Allegato A (PDF pp. 102-119, 156) when the text changes. The level of the worker is a fact of the caller."
     },
     {
       "id": "base_salary_classification_7_6",
@@ -210,11 +238,14 @@
         "section": "Art. 77"
       },
       "discriminant": "classification_7_6",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#levels[0:8].base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#levels[5:8].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 77 (base_salary_classification_7_6) exercising the quoted rule and values through levels[0:8].base_salary; no clause-specific collected test establishes this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_minimi_of_allegato_a[7]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_minimi_of_allegato_a[6]"
+      ],
+      "remediation": "Recheck the linked tests against Art. 77 and Allegato A (PDF pp. 102-119, 156) when the text changes. The level of the worker is a fact of the caller."
     },
     {
       "id": "base_salary_higher_duties_impiegati",
@@ -272,11 +303,15 @@
       "discriminant": "hourly_operai",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#parameters.hourly_pay",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_cna.py::test_operaio_is_paid_the_riposi_and_the_cassa_edile"
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_an_operaio_is_paid_by_the_hour[5-1522.35-483.62]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_an_operaio_is_paid_by_the_hour[4-1418.62-481.04]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_an_operaio_is_paid_by_the_hour[3-1319.51-478.94]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_an_operaio_is_paid_by_the_hour[2-1183.95-476.55]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_an_operaio_is_paid_by_the_hour[1-1014.84-474.06]"
       ],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 14 (base_salary_hourly_operai) exercising the quoted rule and values through parameters.hourly_pay; the listed test covers only part of this variant."
+      "remediation": "Recheck the linked tests when the text changes. The text prints the month alone: the hour is not rounded (the table of a Cassa Edile, Ravenna, January 2026, prints it with five decimals)."
     },
     {
       "id": "base_salary_levels_1_7_2026_2027",
@@ -289,9 +324,17 @@
       "discriminant": "levels_1_7_2026_2027",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#levels[0:8].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Allegato A (base_salary_levels_1_7_2026_2027) exercising the quoted rule and values through levels[0:8].base_salary; no clause-specific collected test establishes this variant. Check all 2026 and 2027 level/tranche figures against the signed table."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_minimi_of_allegato_a[7]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_minimi_of_allegato_a[6]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_minimi_of_allegato_a[5]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_minimi_of_allegato_a[4]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_minimi_of_allegato_a[3]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_minimi_of_allegato_a[2]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_minimi_of_allegato_a[1]"
+      ],
+      "remediation": "Recheck the linked tests when the text changes."
     },
     {
       "id": "base_salary_mixed_duties_operai",
@@ -319,9 +362,17 @@
       "discriminant": "monthly_impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#levels[0:8].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 49 (base_salary_monthly_impiegati) exercising the quoted rule and values through levels[0:8].base_salary; no clause-specific collected test establishes this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_an_impiegato_is_paid_by_the_month[7]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_an_impiegato_is_paid_by_the_month[6]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_an_impiegato_is_paid_by_the_month[5]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_an_impiegato_is_paid_by_the_month[4]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_an_impiegato_is_paid_by_the_month[3]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_an_impiegato_is_paid_by_the_month[2]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_an_impiegato_is_paid_by_the_month[1]"
+      ],
+      "remediation": "Recheck the linked tests when the text changes."
     },
     {
       "id": "base_salary_operative_components",
@@ -921,9 +972,13 @@
       "discriminant": "quadri",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#levels[7].fixed_allowances",
       "calculation": "src/ccnl_engine: function_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 78 (function_allowance_quadri) exercising the quoted rule and values through levels[7].fixed_allowances; no clause-specific collected test establishes this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_function_allowance_of_a_quadro[None-140.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_function_allowance_of_a_quadro[30.00-110.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_function_allowance_of_a_quadro[100.00-70.00]"
+      ],
+      "remediation": "Recheck the linked tests when the text changes."
     },
     {
       "id": "hardship_allowance_operai_extra_provinces",
@@ -1317,11 +1372,18 @@
       "discriminant": "impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#parameters.seniority_increments",
       "calculation": "src/ccnl_engine: seniority",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_cna.py::test_impiegato_night_base_leaves_out_the_scatti"
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_seniority_of_an_impiegato[7-hired0-83.65]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_seniority_of_an_impiegato[6-hired1-77.10]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_seniority_of_an_impiegato[5-hired2-62.75]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_seniority_of_an_impiegato[4-hired3-57.70]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_seniority_of_an_impiegato[3-hired4-53.90]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_seniority_of_an_impiegato[2-hired5-49.30]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_seniority_of_an_impiegato[3-hired6-10.78]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_tables_text.py::test_the_first_increment_waits_for_the_month_after"
       ],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 56 (seniority_impiegati) exercising the quoted rule and values through parameters.seniority_increments; the listed test covers only part of this variant."
+      "remediation": "Recheck the linked tests when the text changes."
     },
     {
       "id": "sickness_impiegati",

@@ -16,6 +16,7 @@ from ccnl_engine import (
     PeriodInput,
 )
 from ccnl_engine.inputs import (
+    Apprentice,
     ContributableHours,
     EmploymentPeriod,
     EmploymentSector,
@@ -59,6 +60,7 @@ def building_payslip(
     individual: tuple[IndividualElement, ...] = (),
     hired: date = _HIRED,
     ended: date | None = None,
+    apprentice: Apprentice | None = None,
 ) -> PeriodResult:
     """Return the payslip of ``worker``: CCNL, level, category, then any role.
 
@@ -68,7 +70,8 @@ def building_payslip(
     higher level, ``contributable`` those the contributions are on when they
     differ, and ``holidays`` the ones paid to him, ``province``
     that of the work; ``weekly`` the hours of a part time, on a week of 40;
-    ``individual`` the elements of the worker alone.
+    ``individual`` the elements of the worker alone; ``apprentice`` the contract
+    of one, else a permanent one.
 
     Returns:
         The result of the run.
@@ -83,7 +86,7 @@ def building_payslip(
                 individual_elements=individual,
                 level_code=level,
                 category=WorkerCategory(category),
-                contract_type=Permanent(),
+                contract_type=apprentice or Permanent(),
                 employment_period=EmploymentPeriod(hired, ended),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 sector=EmploymentSector.PRIVATE,

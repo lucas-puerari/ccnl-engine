@@ -12,7 +12,7 @@ art. 66, medical check art. 87.  Confapi Aniem (text of 15 April 2025, PDF
 - who is out at a medical check without a reason loses the pay whole for ten
   days and by half after them.
 
-Level 5 without scatti is 2,179.29, 2,166.62 and 2,271.20 a month; an hour is a
+Level 5 without scatti is 2,179.28, 2,166.62 and 2,271.20 a month; an hour is a
 hundred and seventy-third.  INAIL pays 60%, and 75% from the 91st day.
 Its daily base is monthly pay / 173 x 40 / 6 x 14 / 12 for the 13th and 14th.
 The employer pays the target less the whole INAIL indemnity, not below zero.
@@ -128,7 +128,7 @@ def _gross(result: PeriodResult) -> Decimal:
 def test_the_injury_is_paid_whole(ccnl_id: str, paid: tuple[str, str, str]) -> None:
     """Hurt on a Monday: three waiting days whole, 40% of the Friday on top.
 
-    Artisans: 2,179.29 / 173 an hour, the waiting days pay 302.32 and
+    Artisans: 2,179.28 / 173 an hour, the waiting days pay 302.32 and
     8 hours give 100.78. INAIL pays 58.79 on Friday; the top-up is 41.99.
     """
     assert _injury(_payslip(ccnl_id, _WEEK)) == paid
@@ -155,7 +155,7 @@ def test_past_six_months_the_rate_goes_down(
     """April of an injury of 31 December, then May of one of 15 October.
 
     In the fourth month even the whole pay is below INAIL (artisans:
-    2,179.29 - 2,204.48); from the 15th of April, in the seventh, half
+    2,179.28 - 2,204.48); from the 15th of April, in the seventh, half
     of the target is below INAIL too, and the firm owes nothing.
     """
     fourth = WorkInjuryEvent(date(2025, 12, 31), date(2026, 4, 30))
@@ -181,7 +181,7 @@ def test_an_injury_in_the_probation_keeps_the_pay_of_the_law(ccnl_id: str) -> No
 @pytest.mark.parametrize(
     ("ccnl_id", "month", "left"),
     [
-        pytest.param(_CNA, "2179.29", "163.76", id="cna"),
+        pytest.param(_CNA, "2179.28", "163.76", id="cna"),
         pytest.param(_CONFAPI, "2166.62", "162.81", id="confapi"),
         pytest.param(_COOP, "2271.20", "170.68", id="coop"),
     ],
@@ -209,7 +209,7 @@ def test_a_sickness_in_the_probation_is_not_paid(
 def test_a_missed_check_takes_the_pay_away(ccnl_id: str, left: str) -> None:
     """Eight working days to the 13th lost, half of the other twelve.
 
-    Artisans: 2,179.29 less 14 days of 100.777.
+    Artisans: 2,179.28 less 14 days of 100.777.
     """
     missed = SicknessEpisode(
         "may",
