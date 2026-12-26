@@ -243,16 +243,17 @@ def _table_proration(
     provenance = rules.provenance
     absence: Rule = (f"{name}:work_rules.absence_rules", provenance)
     source = None if provenance is None else provenance.location
-    period = request.employment_period
+    period, roles = request.employment_period, request.roles
     exit_pay = owed_clause(
         _exit_clause(work_rules.probation_exit, request),
         period,
         span[1],
         request.level_code,
         worker_category,
+        roles,
     )
-    until = paid_until(exit_pay, period, span[1], worker_category)
-    notice = probation_unknown(exit_pay, period, span[1], worker_category)
+    until = paid_until(exit_pay, period, span[1], worker_category, roles)
+    notice = probation_unknown(exit_pay, period, span[1], worker_category, roles)
     cited = (absence, *_exit_rule(exit_pay, name, until))
     paid = (span[0], until or span[1])
     if rules.daily_divisor_method is not DailyDivisorMethod.BY_HOURLY:

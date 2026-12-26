@@ -24,6 +24,9 @@ class ProbationExitPay(BaseModel):
             within them, without a stated probation, may owe the pay.
         dismissal_only: Whether only a dismissal owes it.
         categories: The worker categories it is for; empty for every one.
+        roles: Roles (``Employment.roles``) it is for beside the categories
+            (Chimica art. 2: "Gruppi 1), 2) e 3)", the last the qualifiche
+            speciali); none when empty.
         apprentices: Whether it is for the apprentices too (Pulizia artigianato
             art. 58 point 4: "saranno retribuite le ore di lavoro
             effettivamente prestate").
@@ -37,6 +40,7 @@ class ProbationExitPay(BaseModel):
     longest_months: int = Field(ge=1)
     dismissal_only: bool = False
     categories: tuple[WorkerCategory, ...] = ()
+    roles: tuple[str, ...] = ()
     apprentices: bool = True
     first_months: int = Field(default=0, ge=0)
     first_months_by_level: dict[str, int] = Field(default_factory=dict)

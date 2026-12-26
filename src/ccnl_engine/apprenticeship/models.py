@@ -218,9 +218,10 @@ class ApprenticeshipUnderClassification(BaseModel):
     ``Apprentice.valuation_passed``.
 
     ``qualified_sickness`` gives the apprentice who names the track the
-    sickness pay of the qualified workers in place of the one of the
-    apprentices (Commercio, annex on the revisione legale, art. 5: "il
-    medesimo trattamento economico previsto per i lavoratori qualificati").
+    sickness pay of the qualified (Commercio, revisione legale, art. 5).
+
+    ``ladder`` lists the levels lowest first, when ``Level.order`` is not theirs
+    (Chimica, Lubrificanti e GPL: the F above the G).
 
     ``excluded_elements`` lists the codes of the allowances of the level an
     apprentice is not paid (Chimica art. 3 A 7: "per gli stessi non è
@@ -236,6 +237,7 @@ class ApprenticeshipUnderClassification(BaseModel):
     subsectors: tuple[str, ...] = ()
     stated_by_contract: bool = False
     skipped_levels: dict[WorkerCategory, tuple[str, ...]] = Field(default_factory=dict)
+    ladder: tuple[str, ...] = ()
     categories: tuple[WorkerCategory, ...] = ()
     seasonal: bool = False
     term_months: int | None = Field(default=None, ge=1)
