@@ -1479,7 +1479,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-artigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "4ca44f2524c8498f533ff358c31d7c42f9e50c6228788c4ab930e00180f873ff",
+      "source_hash": "d66a78baa2be98cbdeeaf3ae2a29f4660a6b9a7a8624b24ab5e8f9d13f6f8d67",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-artigianato.json.gz"

@@ -98,6 +98,16 @@ def test_the_increments_of_who_was_there_in_1997() -> None:
     ] == Decimal("119.82")
 
 
+@pytest.mark.parametrize(("hired", "asked"), [((1995, 11), True), ((1996, 1), False)])
+def test_the_older_table_is_of_who_had_matured_an_increment(
+    hired: tuple[int, int], *, asked: bool
+) -> None:
+    """P. 187: 'non hanno ancora maturato alla data del 27 novembre 1997'."""
+    result = crafts_run(employment_period=_since(*hired))
+
+    assert ("frozen_increments_unknown" in {i.code for i in result.issues}) is asked
+
+
 @pytest.mark.parametrize(
     ("hired", "month", "increments"),
     [
