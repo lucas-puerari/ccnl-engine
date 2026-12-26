@@ -14,7 +14,10 @@ EDR is in neither list of elements (arts. 25 and 57).
 - Art. 57 (p. 88), impiegati.  Ten hours, 125.37: 169.25, night 47% 184.30, 194.33,
   213.13.  Eight hours, 100.30: night 34% 34.10, in shifts 10% 10.03, holiday
   145.43, at night 150.45.  Art. 47 (p. 84): the Saturday 8%, 8.02.
-- Art. 97 (pp. 145-146), part time: supplementary and added hours 20%, moved 10%.
+- Art. 97 (pp. 145-146), part time: supplementary and added hours 20%, moved 10%,
+  on the elements 1-6, 8 and 9 of art. 48.  Hired on 1 March 2019, three scatti of
+  12.55: 2,206.60 / 173 = 12.754913, ten hours at 120% 153.06 and at 10% 12.75; with
+  the 173.52 of the cash 165.10, with the 542.24 of the art. 51 190.67.
 """
 
 from __future__ import annotations
@@ -46,7 +49,13 @@ _EIGHT, _TEN = Decimal(8), Decimal(10)
 _OPERAIO, _CLERK, _QUADRO = "3 operaio", "5 impiegato", "7Q quadro"
 
 
-def _paid(worker: str, event: WorkEvent, weekly: int | None = None) -> Decimal:
+def _paid(
+    worker: str,
+    event: WorkEvent,
+    weekly: int | None = None,
+    *,
+    hired: date = date(2025, 5, 1),
+) -> Decimal:
     """Return what ``event`` adds to the gross of March 2026.
 
     Returns:
@@ -54,8 +63,10 @@ def _paid(worker: str, event: WorkEvent, weekly: int | None = None) -> Decimal:
     """
     who = f"edilizia-artigianato-cna {worker}"
     hours = None if "operaio" not in worker else 80
-    plain = building_payslip(who, hours=hours, weekly=weekly)
-    paid = building_payslip(who, hours=hours, weekly=weekly, events=(event,))
+    plain = building_payslip(who, hours=hours, weekly=weekly, hired=hired)
+    paid = building_payslip(
+        who, hours=hours, weekly=weekly, events=(event,), hired=hired
+    )
     return paid.period_gross - plain.period_gross
 
 
@@ -163,6 +174,32 @@ def test_the_hours_of_a_part_time(worker: str, kind: OvertimeKind, pay: str) -> 
     assert posted - _with_percentages(worker, kind) == Decimal(pay)
 
 
+@pytest.mark.parametrize(
+    ("roles", "kind", "pay"),
+    [
+        ("", OvertimeKind.SUPPLEMENTARY, "153.06"),
+        ("", OvertimeKind.ELASTIC_INCREASE, "153.06"),
+        ("", OvertimeKind.ELASTIC_PLACEMENT, "12.75"),
+        (
+            " cash_handler_with_error_liability",
+            OvertimeKind.SUPPLEMENTARY,
+            "165.10",
+        ),
+        (" direttivo_senza_limitazione_orario", OvertimeKind.SUPPLEMENTARY, "190.67"),
+        ("", OvertimeKind.WEEKDAY, "169.25"),
+    ],
+    ids=["supplementary", "added", "moved", "cash", "direttivo", "overtime"],
+)
+def test_the_elements_of_the_part_time_hour(
+    roles: str, kind: OvertimeKind, pay: str
+) -> None:
+    """Art. 97 names the scatti and the arts. 51 and 54, the overtime does not."""
+    event = OvertimeEvent(event_date=_DAY, hours=_TEN, kind=kind)
+    weekly = None if kind is OvertimeKind.WEEKDAY else 20
+    served = date(2019, 3, 1)
+    assert _paid(f"{_CLERK}{roles}", event, weekly, hired=served) == Decimal(pay)
+
+
 def _with_percentages(worker: str, kind: OvertimeKind) -> Decimal:
     """Return the 4.95% and 18.5% on the 12 hours a supplementary ten count.
 
@@ -174,7 +211,7 @@ def _with_percentages(worker: str, kind: OvertimeKind) -> Decimal:
 
 
 def test_a_quadro_has_the_night_of_the_impiegati() -> None:
-    """Art. 78: the rules of the impiegati; 34% of 2,593.71 over 173, 8 hours."""
+    """Art. 78: 34% on the hour of level 7, 2,753.35, function allowance out."""
     event = NightShiftEvent(event_date=_DAY, hours=_EIGHT)
-    clerk = _paid("7 impiegato", event)
-    assert _paid(_QUADRO, event) >= clerk > 0
+    assert _paid("7 impiegato", event) == Decimal("43.29")
+    assert _paid(_QUADRO, event) == Decimal("43.29")

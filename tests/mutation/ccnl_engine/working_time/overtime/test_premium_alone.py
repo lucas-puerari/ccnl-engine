@@ -7,6 +7,7 @@ of seniority are 10.00 an hour; a superminimo of 168 makes the hour 11.00.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -94,6 +95,32 @@ def test_a_stated_share_of_the_hour_is_the_premium_alone(
 
     _, (decision,) = hourly_paid(
         event, rate, HourlyTerms(ccnl=ccnl, chain=chain, level_code=level)
+    )
+
+    assert decision.amount == Decimal(paid)
+
+
+@pytest.mark.parametrize(
+    ("excluded", "paid"),
+    [(None, "56.00"), ((), "56.00"), (("seniority",), "50.80")],
+    ids=["of_the_ccnl", "nothing", "seniority"],
+)
+def test_a_band_leaves_its_own_elements_out_of_the_hour_and_the_premium(
+    excluded: tuple[str, ...] | None, paid: str
+) -> None:
+    """Without the seniority 4 x (1,680 / 168 + 30% x 1,512 / 168)."""
+    chain = MonthlyPayChain(
+        base=Decimal(1512),
+        seniority=Decimal(168),
+        allowances=((_SUPERMINIMO, Decimal(168)),),
+    )
+    event = OvertimeEvent(date(2026, 3, 8), Decimal(4), None, None, OvertimeKind.SUNDAY)
+    bands = CCNLOvertimeBands.of(_COMMERCIO, 2026, "1")
+    own = tuple(b.model_copy(update={"base_excluded": excluded}) for b in bands.bands)
+    rate = resolve_overtime_rate(event, replace(bands, bands=own))
+
+    _, (decision,) = hourly_paid(
+        event, rate, HourlyTerms(ccnl=_COMMERCIO, chain=chain, level_code="1")
     )
 
     assert decision.amount == Decimal(paid)

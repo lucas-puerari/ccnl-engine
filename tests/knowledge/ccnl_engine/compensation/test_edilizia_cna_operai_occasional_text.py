@@ -77,13 +77,23 @@ def test_the_team_leaders(
 
 
 def test_a_leader_of_the_first_level_has_the_pay_of_the_second() -> None:
-    """Art. 77: "non inferiore a quella dell'operaio qualificato": 185.54 more."""
+    """Art. 77: "non inferiore a quella dell'operaio qualificato", and the 10%.
+
+    1,795.42 less 1,609.88; 10%, 4.95% and 18.5% on 1,609.88 and on 1,770.87.
+    """
     worker = "edilizia-artigianato-cna 1 operaio"
-    plain = building_payslip(worker, hours=173)
-    leader = building_payslip(f"{worker} caposquadra", hours=173)
-    gained = leader.period_gross - plain.period_gross
-    # 185.54 and 160.99, with the 23.45% of what is in the percentages
-    assert gained >= Decimal("346.53")
+    plain = _items(building_payslip(worker, hours=173))
+    paid = _items(building_payslip(f"{worker} caposquadra", hours=173))
+    assert paid["allowance_CAPOSQUADRA_QUALIFIED_INTEGRATION"] == Decimal("185.54")
+    assert paid["allowance_CAPOSQUADRA"] == Decimal("160.99")
+    assert (plain["riposi_annui"], paid["riposi_annui"]) == (
+        Decimal("79.69"),
+        Decimal("87.66"),
+    )
+    assert (plain["cassa_edile"], paid["cassa_edile"]) == (
+        Decimal("297.83"),
+        Decimal("327.61"),
+    )
 
 
 def test_the_rail_site() -> None:

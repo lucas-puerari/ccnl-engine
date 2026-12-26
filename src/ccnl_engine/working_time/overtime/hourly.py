@@ -25,7 +25,12 @@ if TYPE_CHECKING:
     from ccnl_engine.working_time.overtime.policies import OvertimeRate
 
 
-def _restated(multiplier: Decimal, day: date, hourly: HourlyTerms) -> Decimal:
+def _restated(
+    multiplier: Decimal,
+    day: date,
+    hourly: HourlyTerms,
+    excluded: tuple[str, ...] | None,
+) -> Decimal:
     """Return ``multiplier`` restated on the rate of the hour.
 
     Commercio art. 149 pays the hour at the retribuzione di fatto (the
@@ -37,8 +42,8 @@ def _restated(multiplier: Decimal, day: date, hourly: HourlyTerms) -> Decimal:
         :func:`_on_premium_base` of ``normale / fatto``, unrounded.
     """
     field = "OvertimeEvent.hourly_rate"
-    hour = hourly.base(day, field, "overtime", overtime=True)
-    normale = hourly.base(day, field, "overtime", supplement=True)
+    hour = hourly.base(day, field, "overtime", excluded=excluded, overtime=True)
+    normale = hourly.base(day, field, "overtime", excluded=excluded, supplement=True)
     return _on_premium_base(multiplier, normale.rate / hour.rate)
 
 
@@ -87,11 +92,13 @@ def hourly_paid(
     decisions: list[CalculationDecision] = []
     if paid.hourly_rate is None:
         band = rate.derived_band
+        excluded = None if band is None else band.base_excluded
         base = hourly.base(
             event.event_date,
             "OvertimeEvent.hourly_rate",
             "overtime",
             None if band is None else band.hour_base,
+            excluded=excluded,
             overtime=True,
         )
         in_shift = event.in_periodic_shift is True
@@ -120,7 +127,7 @@ def hourly_paid(
             and not by_commission
             and _premium_apart(base, event.event_date, hourly, band)
         ):
-            restated = _restated(multiplier, event.event_date, hourly)
+            restated = _restated(multiplier, event.event_date, hourly, excluded)
             paid = replace(paid, multiplier=restated)
             inputs["multiplier_on_hour"] = restated
         decisions.append(
@@ -135,25 +142,29 @@ def hourly_paid(
                 amount=_standard_event_gross(paid),
             )
         )
-    if (
-        event.hourly_rate is not None
-        and rate.derived_band is not None
-        and rate.derived_band.premium_base is not None
-    ):
-        premium = hourly.base(
-            event.event_date,
-            "OvertimeEvent.hourly_rate",
-            "overtime",
-            rate.derived_band.premium_base,
-            supplement=True,
-        )
-        paid = replace(
-            paid,
-            multiplier=_on_premium_base(
-                rate.multiplier, premium.rate / event.hourly_rate
-            ),
-        )
-    return paid, decisions
+    return _premium_of_stated_hour(event, paid, rate, hourly), decisions
+
+
+def _premium_of_stated_hour(
+    event: OvertimeEvent, paid: OvertimeEvent, rate: OvertimeRate, hourly: HourlyTerms
+) -> OvertimeEvent:
+    """Restate the premium of a band with its own base on the caller's rate.
+
+    Returns:
+        ``paid`` itself without a stated rate or a band with its own base.
+    """
+    band = rate.derived_band
+    if event.hourly_rate is None or band is None or band.premium_base is None:
+        return paid
+    premium = hourly.base(
+        event.event_date,
+        "OvertimeEvent.hourly_rate",
+        "overtime",
+        band.premium_base,
+        supplement=True,
+    )
+    restated = _on_premium_base(rate.multiplier, premium.rate / event.hourly_rate)
+    return replace(paid, multiplier=restated)
 
 
 def _on_premium_base(multiplier: Decimal, ratio: Decimal) -> Decimal:

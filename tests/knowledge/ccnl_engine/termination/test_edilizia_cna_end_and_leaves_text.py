@@ -67,12 +67,13 @@ def test_the_end_in_the_probation(
 
 @pytest.mark.parametrize("cause", [TerminationCause.DISMISSAL, TerminationCause.DEATH])
 def test_an_operaio_in_the_probation_has_no_notice(cause: TerminationCause) -> None:
-    """Nothing in the probation, the notice of art. 33 after it."""
+    """Nothing, then the seven working days of art. 33: 1,954.90 / 22 x 7."""
     worker = Leaver(_ID, "3", date(2026, 4, 1), WorkerCategory.OPERAIO)
     on_trial = terminate(worker, date(2026, 6, 10), cause, probation_until=_PROBATION)
     after = terminate(worker, date(2026, 6, 10), cause)
 
-    assert on_trial.period_gross < after.period_gross
+    assert on_trial.period_gross == Decimal(0)
+    assert after.period_gross == Decimal("622.01")
 
 
 @pytest.mark.parametrize(
