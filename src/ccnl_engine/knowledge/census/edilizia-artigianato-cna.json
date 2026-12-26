@@ -1651,7 +1651,7 @@
       "calculation": "src/ccnl_engine: late_payment_interest",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 60 (PDF p. 90): 'gli interessi di mora nella misura del 2% in più del tasso ufficiale di sconto', when the pay is more than ten days late: a claim that arises after the run is due and is measured on the days of delay; the same as in the metalworking and logistics rows. The right to leave with the notice is the row termination_notice_resignation_impiegati."
+      "remediation": "Art. 60 (PDF p. 90): 'gli interessi di mora nella misura del 2% in più del tasso ufficiale di sconto', when the pay is more than ten days late: a claim that arises after the run is due and is measured on the days of delay; the same as in the metalworking and logistics rows. The right to leave with the notice indemnity is the row termination_notice_overdue_payment_resignation, tested for the impiegato too."
     },
     {
       "id": "leave_riposi_annui_impiegati",
@@ -3652,7 +3652,7 @@
         "section": "Art. 46"
       },
       "discriminant": "probation_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.insured_absence.injury_rules_by_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.injury_rules_by_category",
       "calculation": "src/ccnl_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
