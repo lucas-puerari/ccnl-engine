@@ -53,6 +53,7 @@ def _ctx(
         agreed_diaria_average=None,
         shift_premium_average=None,
         employment_period=period,
+        employer=SimpleNamespace(subsector=None),
     )
     contract = SimpleNamespace(
         ccnl=_CCNL,
@@ -68,6 +69,7 @@ def _ctx(
         SimpleNamespace(
             contract=contract,
             request=request,
+            regular_chain=chain,
             month_chains=MonthChains(chain, chain),
             cp=CompetencePeriod(year=competence.year, month=competence.month),
             run_id="run-x",

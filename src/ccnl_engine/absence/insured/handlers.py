@@ -12,6 +12,7 @@ the CCNL treatment the run pays the statutory amounts only, provisional.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -188,7 +189,7 @@ def _handle_maternity_leave(
     pay = maternity_pay(
         *span,
         since,
-        terms.pay,
+        replace(terms.pay, agreed_share=terms.pay.agreed_share + terms.shift_average),
         terms.rates.maternity,
         rules,
         base.rmgg,
@@ -241,7 +242,8 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
         terms.category,
         terms.sunday_holidays,
     )
-    pay = injury_month(event, span, terms, terms.pay, rules, holidays)
+    held = replace(terms.pay, agreed_share=terms.pay.agreed_share + terms.shift_average)
+    pay = injury_month(event, span, terms, held, rules, holidays)
     pay, rules = with_hourly_injury(pay, rules, terms, event, span)
     advanced = employer_advances(rules, terms, event.injury_on)
     effect = post_lines(

@@ -1163,6 +1163,43 @@ def _diaria_days(days: Decimal | None) -> PeriodInput:
     return _operatore(facts)
 
 
+def _shift_months(months: int | None) -> PeriodInput:
+    """Return the tredicesima of a Chimica D1 on the 3x7.
+
+    Returns:
+        The December run, the months on shifts given.
+    """
+    run = _operatore(PeriodFacts(thirteenth_shift_months=months))
+    return replace(
+        run,
+        run=PayrollRun.thirteenth(2026, 12),
+        payment_date=date(2026, 12, 18),
+        employment=replace(
+            run.employment,
+            ccnl_id="chimica-farmaceutica-federchimica",
+            level_code="D1",
+            roles=frozenset({"turno_3x7"}),
+        ),
+    )
+
+
+def _june_shift_months(months: int | None) -> PeriodInput:
+    """Return the quattordicesima of a D of the Lubrificanti on the 3x7.
+
+    Returns:
+        The June run, the months on shifts given.
+    """
+    run = _shift_months(None)
+    return replace(
+        run,
+        run=PayrollRun.fourteenth(2026, 6),
+        payment_date=date(2026, 6, 30),
+        facts=PeriodFacts(fourteenth_shift_months=months),
+        employment=replace(run.employment, level_code="D"),
+        employer=replace(run.employer, subsector="lubrificanti"),
+    )
+
+
 def _piecework_average(average: Decimal | None) -> PeriodInput:
     """Return the March run of a pieceworker of Federmeccanica, two days ill.
 
@@ -1627,6 +1664,12 @@ def sickness_cases[C](
                 _shift_average(None),
                 "shift_premium_average",
             ),
+        ),
+        "PeriodFacts.thirteenth_shift_months": (
+            case(_shift_months(6), _shift_months(None)),
+        ),
+        "PeriodFacts.fourteenth_shift_months": (
+            case(_june_shift_months(6), _june_shift_months(None)),
         ),
         "BoardTakenEvent.live_in_charged": tuple(
             case(_live_in(charged), _live_in(None), "live_in_charged")

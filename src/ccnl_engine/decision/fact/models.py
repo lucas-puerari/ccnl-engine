@@ -65,6 +65,8 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "agreed_diaria_average": "PeriodFacts.agreed_diaria_average",
     "agreed_diaria_days": "PeriodFacts.agreed_diaria_days",
     "shift_premium_average": "PeriodFacts.shift_premium_average",
+    "thirteenth_shift_months": "PeriodFacts.thirteenth_shift_months",
+    "fourteenth_shift_months": "PeriodFacts.fourteenth_shift_months",
     "piecework_hourly_average": "PeriodFacts.piecework_hourly_average",
     "unjustified_absence": "DisciplinaryFineEvent.unjustified_absence",
     "absence_days": "DisciplinaryFineEvent.absence_days",

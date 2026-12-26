@@ -80,7 +80,7 @@ class MonthPay:
             nor the insurer's base holds it.
         piecework: Average piecework profit of each day away, which neither the
             deduction nor the insurer's base holds.
-        tfr_share: ``agreed_share`` with the commissions a CCNL counts in the
+        tfr_share: ``agreed_share`` with the commissions and the shift average of the
             TFR alone: what a suspension of art. 2120 c. 3 c.c. adds to its base.
         room: The most a leave the employer does not pay deducts, the other
             absences of the month considered; ``None`` without a limit.

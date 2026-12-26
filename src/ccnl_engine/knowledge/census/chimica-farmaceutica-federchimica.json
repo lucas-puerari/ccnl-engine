@@ -756,11 +756,16 @@
         "section": "Settori Lubrificanti e GPL artt. 9-12, p. 260"
       },
       "discriminant": "lub_gpl_shift_exit_retention_age_service",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:fixed_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#coverage.notes",
       "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Chapter XVII, artt. 9-10 (p. 260): 30, 50, 80 or 100% of the shift allowance by age and service. Follows the row on the 18.5%: D 137.92 to 459.73 a month."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_sum_kept_leaving_the_shifts[over-50]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_sum_kept_leaving_the_shifts[over-53]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_sum_kept_leaving_the_shifts[over-55]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_sum_kept_leaving_the_shifts[over-55-25-years]"
+      ],
+      "remediation": "Recheck artt. 9/10 C (PDF p. 260). The sum is stated in Employment.individual_elements: the caller works out the share by age and years on shifts."
     },
     {
       "id": "fixed_allowance_polyvalence_company_agreement",
@@ -801,11 +806,18 @@
         "section": "Art.10"
       },
       "discriminant": "shift_exit_55_or_28_contribution_years",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:fixed_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#coverage.notes",
       "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 10 (p. 54): fifteenths of the last average shift allowance. The amount can be stated as an individual element; the fifteenths need the average of the row on art. 10. At fifteen years on 3x7, D1 435.65 a month."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_exit_text.py::test_the_sum_kept_is_pay_of_the_month[fifteen-years]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_exit_text.py::test_the_sum_kept_is_pay_of_the_month[ten-years]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_exit_text.py::test_the_sum_kept_is_pay_of_the_month[contributions]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_exit_text.py::test_the_sum_kept_is_in_the_tredicesima[fifteen-years]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_exit_text.py::test_the_sum_kept_is_in_the_tredicesima[ten-years]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_exit_text.py::test_the_sum_kept_is_in_the_tredicesima[contributions]"
+      ],
+      "remediation": "Recheck art. 10 cc. 3-5 (PDF p. 54): 55 years, or at any age 28 years of contributions with 25% less. The sum is stated in Employment.individual_elements: the caller works out the fifteenths and the 25%, and lowers the element on a return to the shifts."
     },
     {
       "id": "holiday_bonus_abrasivi_22_percent_tem_july",
@@ -1002,11 +1014,22 @@
         "section": "Art.10"
       },
       "discriminant": "shift_average_in_leave_sickness_thirteenth",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:night_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.shift_averages",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 10 (p. 54). Engine work, the largest one: the average premium of the shift cycle in festivita, ferie, sickness, injury and thirteenth. A 3x7 of two days at 4% and a night at 46% averages 18%: D1 435.65 in the thirteenth and 398.31 on 20 days of ferie, a year."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_average_text.py::test_the_tredicesima_holds_the_average[3x7]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_average_text.py::test_the_tredicesima_holds_the_average[3x5]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_average_text.py::test_the_months_on_shifts_of_the_tredicesima[six]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_average_text.py::test_the_ferie_taken_hold_the_average[3x7-twenty]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_average_text.py::test_a_holiday_not_worked_holds_the_average[two-holidays]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_average_text.py::test_the_absences_and_their_tfr[sickness]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_average_text.py::test_the_absences_and_their_tfr[injury]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_average_end_text.py::test_the_notice_indemnity_holds_the_average[D1-3x7]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_average_end_text.py::test_the_ferie_left_hold_the_average[3x7]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_average_end_text.py::test_a_month_of_maternity_holds_the_average[3x7]"
+      ],
+      "remediation": "Art. 10 (PDF p. 54): 18% on the 3x7, 14% on the 3x5 and 3x6, 4% on two shifts, as an even cycle; a twelfth of the tredicesima for each month on shifts, PeriodFacts.thirteenth_shift_months. By our reading also in the notice indemnity, the ferie left at the end and the maternity (note AVERAGE SHIFT PREMIUM)."
     },
     {
       "id": "overtime_abrasivi_impiegati_41_44_26_then_30",
@@ -1694,11 +1717,20 @@
         "section": "Settori Lubrificanti e GPL artt. 9-12, p. 260"
       },
       "discriminant": "lub_gpl_continuous_18_5",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:shift_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.allowances_by_level",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Chapter XVII, artt. 9-10 (p. 260): 18.5% of the paga di fatto a month. Engine work, a monthly percentage by role in a sub-sector: D 459.73 a month."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_indemnity_of_each_cycle[3x7]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_what_the_indemnity_is_measured_on",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_of_two_roles_the_higher_is_paid",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_hourly_base_leaves_it_out",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_days_away_hold_it[ferie]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_days_away_hold_it[sickness]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_days_away_hold_it[injury]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_maternity_holds_it"
+      ],
+      "remediation": "Recheck artt. 9/10 C (PDF pp. 260-261), on the base of p. 259."
     },
     {
       "id": "shift_work_lub_gpl_day_2_night_6_excluded_tfr",
@@ -1727,11 +1759,15 @@
         "section": "Settori Lubrificanti e GPL artt. 9-12, p. 259"
       },
       "discriminant": "lub_gpl_ordinary_shift_11_5_10_5_4_5",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:shift_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.allowances_by_level",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Chapter XVII, artt. 9-10 (p. 259): 11.5, 10.5 or 4.5% of the paga di fatto a month. Same engine work as the 18.5%: D 285.78, 260.93 or 111.83 a month."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_indemnity_of_each_cycle[3x5-3x6]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_indemnity_of_each_cycle[2x7]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_indemnity_of_each_cycle[2x5-2x6]"
+      ],
+      "remediation": "Recheck artt. 9/10 B (PDF p. 259)."
     },
     {
       "id": "shift_work_lub_gpl_three_shift_2_2_15",
@@ -2194,11 +2230,14 @@
         "section": "Abrasivi Art.9"
       },
       "discriminant": "abrasivi_continuous_cycle_one_third_shift",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:thirteenth_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.shift_averages",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Chapter XVI, art. 9 (p. 213): a third of the premium of the cycle in the thirteenth. Engine work with the average of art. 10: seven nights a month of D1, 45.08 each, are 105.19."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_average_text.py::test_the_tredicesima_holds_the_average[abrasivi-3x7]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_shift_average_text.py::test_the_tredicesima_holds_the_average[abrasivi-3x5]"
+      ],
+      "remediation": "Chapter XVI, art. 9 (PDF p. 213): a third of the percentage, 45%, is 15% of the pay, 324.98 for D1. Not a third of the nights paid in a month (105.19): the text adds 'la percentuale di maggiorazione' to the pay the tredicesima is computed on."
     },
     {
       "id": "thirteenth_month_accrual_15_day_fraction",
@@ -2246,11 +2285,16 @@
         "section": "Settori Lubrificanti e GPL artt. 15/17/41, p. 269"
       },
       "discriminant": "lub_gpl_fourteenth_and_thirteenth",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:thirteenth_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.accrual_rule",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Chapter XVII, art. 17 (p. 269). The two months are paid on the paga di fatto; the shift allowance waits for its row, and a part of a month of exactly 15 days, a twelfth here, takes the general rule: D 207.08 too little."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_a_part_of_fifteen_days_is_a_twelfth[15-days]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_a_part_of_fifteen_days_is_a_twelfth[14-days]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_indemnity_of_each_cycle[3x7]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_last_month_pays_the_twelfths_of_both"
+      ],
+      "remediation": "Recheck art. 17 of the chapter (PDF p. 269)."
     },
     {
       "id": "thirteenth_month_lub_gpl_shift_allowance_13th_14th",
@@ -2261,11 +2305,20 @@
         "section": "Settori Lubrificanti e GPL artt. 9-12, p. 260"
       },
       "discriminant": "lub_gpl_shift_allowance_13th_14th",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:thirteenth_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.shift_averages",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Chapter XVII, artt. 9-10 and 17 (pp. 260, 269). Follows the row on the 18.5%: D 459.73 in each of the two months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_indemnity_of_each_cycle[3x7]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_twelfths_on_shifts[half-13th]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_twelfths_on_shifts[no-13th]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_twelfths_on_shifts[whole-13th]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_twelfths_on_shifts[half-14th]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_twelfths_on_shifts[no-14th]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_last_month_pays_the_twelfths_of_both",
+        "tests/knowledge/ccnl_engine/variable_pay/test_chimica_lubrificanti_shift_text.py::test_the_two_extra_months_have_their_own_months_on_shifts"
+      ],
+      "remediation": "Recheck artt. 9/10 C 2 (PDF p. 260) and art. 17 (p. 269): the months on shifts are PeriodFacts.thirteenth_shift_months and fourteenth_shift_months, whole months only ('dodicesimi interi')."
     },
     {
       "id": "thirteenth_month_sales_operator_variable_pay_12_month_average",

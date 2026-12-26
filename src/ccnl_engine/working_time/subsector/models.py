@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.absence.insured.injury_models import InjuryRules
 from ccnl_engine.absence.models import AbsenceRules
 from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
 from ccnl_engine.compensation.allowance.models import Allowance
 from ccnl_engine.compensation.entry.models import EntryPay
 from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
@@ -76,6 +77,9 @@ class SubsectorRules(BaseModel):
         additional_months: The monthly payments of the sub-sector, in place
             of the CCNL's (Chimica, Lubrificanti e GPL art. 52: a
             quattordicesima at the end of June).
+        accrual_rule: When a fraction of a month is a rateo of its extra months,
+            in place of the CCNL's (Chimica, Lubrificanti e GPL art. 17: "pari o
+            superiori a 15 giorni").
         standby_rules: The reperibilità of the sub-sector, in place of the
             CCNL's (Commercio, sosta e parcheggi protocol art. 2: the only
             standby of the CCNL).
@@ -136,6 +140,7 @@ class SubsectorRules(BaseModel):
     )
     notice: NoticeRules | None = None
     additional_months: TimeSeries | None = None
+    accrual_rule: ExtraMonthAccrualRule | None = None
     standby_rules: StandbyRules | None = None
     leave_flexibility: FlexibilityPermits | None = None
     entry_pay: EntryPay | None = None

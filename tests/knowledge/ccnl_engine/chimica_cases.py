@@ -37,6 +37,7 @@ def month(
     ended: date | None = None,
     employment: dict[str, Any] | None = None,
     employer: dict[str, Any] | None = None,
+    facts: dict[str, Any] | None = None,
 ) -> PeriodResult:
     """Return the run of a month of 2026 for a worker of ``sector``.
 
@@ -50,6 +51,7 @@ def month(
         hired=hired,
         ended=ended,
         events=events,
+        facts=facts,
         employment={"level_code": level, **(employment or {})},
         employer={
             "headcount": Headcount(50),

@@ -234,7 +234,7 @@ def build_context(
         )
     chain = proration.apply(
         _apply_extra_month_policy(
-            run_month_pay(chain, contract.ccnl, request, kind),
+            run_month_pay(chain, contract.ccnl, request, kind, run_fraction(accrual)),
             kind,
             run_fraction(accrual),
         )
@@ -251,7 +251,7 @@ def build_context(
         )
     if payment.run_id.kind == "regular":
         chain = add_daily_presence(
-            absence_pay(chain, contract.ccnl, request, competence),
+            absence_pay(chain, contract.ccnl, request, competence, regular_chain, repo),
             contract.ccnl.parameters.daily_presence_allowances,
             competence,
             request.held_roles,
