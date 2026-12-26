@@ -2,17 +2,20 @@
 
 from __future__ import annotations
 
-from datetime import timedelta
+from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
 from ccnl_engine.seniority.freeze.models import SeniorityFreeze
 
 if TYPE_CHECKING:
-    from datetime import date
-
     from ccnl_engine.seniority.models import SeniorityIncrements
 
-__all__ = ["frozen_training", "months_in_cohort", "months_without_freeze"]
+__all__ = [
+    "freezes_at",
+    "frozen_training",
+    "months_in_cohort",
+    "months_without_freeze",
+]
 
 
 def frozen_training(
@@ -40,6 +43,25 @@ def frozen_training(
         start = training_end + timedelta(days=1)
     freeze = SeniorityFreeze(valid_from=hired_on, valid_until=start)
     return rules.model_copy(update={"freezes": (*rules.freezes, freeze)})
+
+
+def freezes_at(
+    rules: SeniorityIncrements, level_code: str
+) -> tuple[SeniorityFreeze, ...]:
+    """Return the freezes of the increments of ``level_code``.
+
+    Portieri art. 129: "Le anzianità utili ai fini della decorrenza della
+    maturazione degli scatti per i vari profili professionali dei lavoratori non
+    possono essere antecedenti alle seguenti".
+
+    Returns:
+        Those of the CCNL, with the time before the first day the CCNL counts
+        for the level (``counted_from_by_level``).
+    """
+    start = rules.counted_from_by_level.get(level_code)
+    if start is None:
+        return rules.freezes
+    return (*rules.freezes, SeniorityFreeze(valid_from=date.min, valid_until=start))
 
 
 def _whole_months(start: date, end: date) -> int:

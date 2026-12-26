@@ -12,7 +12,8 @@ import pytest
 from pydantic import ValidationError
 
 from ccnl_engine.absence.insured.injury_integration import worker_rules
-from ccnl_engine.absence.insured.injury_models import InjuryAdvanceShare, InjuryRules
+from ccnl_engine.absence.insured.injury_models import InjuryRules
+from ccnl_engine.absence.insured.payer.models import InjuryAdvanceShare
 from ccnl_engine.absence.insured.payer.rules import (
     advance_line,
     advanced_amount,
@@ -27,6 +28,7 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.services import InsuredTerms
 
 _ON = date(2026, 1, 9)
+_INJURY = date(2026, 1, 1)
 _TEN = Decimal("10.004")
 _THREE_DAYS = {_ON + timedelta(days=n): _TEN for n in (89, 90, 91)}
 
@@ -140,6 +142,9 @@ def test_the_decision_tells_what_the_insurer_pays() -> None:
         ({"advanced_permanent_only": True}, False, False),
         ({"advanced_permanent_only": True}, True, True),
         ({"advanced": False}, True, False),
+        ({"advanced_from": _INJURY}, True, True),
+        ({"advanced_from": _INJURY + timedelta(days=1)}, True, False),
+        ({"advanced_from": _INJURY - timedelta(days=1)}, True, True),
     ],
 )
 def test_the_contract_decides_the_advance(
@@ -147,13 +152,13 @@ def test_the_contract_decides_the_advance(
 ) -> None:
     """A clause can advance it to the permanent workers alone."""
     terms = cast("InsuredTerms", SimpleNamespace(permanent=permanent))
-    assert employer_advances(_rules(**changes), terms) is advances
+    assert employer_advances(_rules(**changes), terms, _INJURY) is advances
 
 
 def test_the_law_advances_nothing() -> None:
     """Without a clause INAIL pays the worker."""
     terms = cast("InsuredTerms", SimpleNamespace(permanent=True))
-    assert employer_advances(None, terms) is False
+    assert employer_advances(None, terms, _INJURY) is False
 
 
 def test_each_day_takes_the_share_that_holds_on_it() -> None:
@@ -225,3 +230,9 @@ def test_a_share_is_above_zero_and_at_most_one(share: str) -> None:
     """Nothing advanced is written with ``advanced``."""
     with pytest.raises(ValidationError):
         InjuryAdvanceShare(day_from=1, share=Decimal(share))
+
+
+def test_a_first_day_needs_an_advance() -> None:
+    """``advanced_from`` alone is refused."""
+    with pytest.raises(ValidationError, match=r"error, advanced_from is the first day"):
+        _rules(advanced=False, advanced_from=_INJURY)

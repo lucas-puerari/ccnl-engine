@@ -21,7 +21,10 @@ from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.termination.notice.band.models import NoticeBand
 from ccnl_engine.termination.notice.band.rules import applies, covers, fits, in_force
 from ccnl_engine.termination.notice.fixed_term.models import FixedTermEnd
-from ccnl_engine.termination.notice.ownership.models import OwnershipChange
+from ccnl_engine.termination.notice.ownership.models import (
+    OwnershipChange,
+    OwnershipDoubling,
+)
 from ccnl_engine.termination.notice.protection.models import ProbationNotice
 from ccnl_engine.termination.notice.training.models import TrainingExtension
 from ccnl_engine.termination.notice.types import NoticeAbsence, NoticeStart
@@ -146,6 +149,7 @@ class NoticeRules(BaseModel):
             paid by the hour (Edilizia ANCE art. 24 n. 5: "ogni altro compenso
             di carattere continuativo").
         ownership_change: What a worker who resigns after a change of owner has.
+        ownership_doubling: The notice of the employer after such a change.
         provenance: Source of the clause.
     """
 
@@ -180,6 +184,7 @@ class NoticeRules(BaseModel):
     service_from_hire: bool = False
     hourly_elements: bool = False
     ownership_change: OwnershipChange | None = None
+    ownership_doubling: OwnershipDoubling | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")

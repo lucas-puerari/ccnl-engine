@@ -14,6 +14,7 @@ from ccnl_engine.event.handlers import EventEffect
 from ccnl_engine.termination.notice.apprentice.rules import apprentice_end_period
 from ccnl_engine.termination.notice.deferral.rules import deferred
 from ccnl_engine.termination.notice.fixed_term.rules import held_to_term
+from ccnl_engine.termination.notice.ownership.rules import after_ownership_change
 from ccnl_engine.termination.notice.protection.rules import (
     after_maternity,
     probation_period,
@@ -284,7 +285,7 @@ def _employer_period(
     if isinstance(found, EventEffect):
         return found
     band, months = found
-    band = after_maternity(band, event, terms)
+    band = after_ownership_change(after_maternity(band, event, terms), event, terms)
     starts = present(terms.rules).start_of(band, event.received_on)
     period = deferred(
         lambda day: period_of(

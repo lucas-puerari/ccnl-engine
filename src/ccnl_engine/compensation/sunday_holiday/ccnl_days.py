@@ -20,7 +20,7 @@ if TYPE_CHECKING:
     from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["ASCENSION", "CORPUS_DOMINI", "GOOD_FRIDAY", "clause_days"]
+__all__ = ["ASCENSION", "CORPUS_DOMINI", "GOOD_FRIDAY", "clause_days", "day_of"]
 
 #: Code of Good Friday, two days before Easter Sunday.
 GOOD_FRIDAY = "good_friday"
@@ -32,7 +32,12 @@ _FROM_EASTER = {GOOD_FRIDAY: -2, ASCENSION: 39, CORPUS_DOMINI: 60}
 _SATURDAY = 5
 
 
-def _date(code: str, year: int) -> dt.date:
+def day_of(code: str, year: int) -> dt.date:
+    """Return the date of the day ``code`` in ``year``.
+
+    Returns:
+        A day counted from Easter, or the ``MM-DD`` of the code.
+    """
     if code in _FROM_EASTER:
         return easter_sunday(year) + dt.timedelta(days=_FROM_EASTER[code])
     month, day = (int(part) for part in code.split("-"))
@@ -52,7 +57,7 @@ def clause_days(
         return []
     year, month = ctx.request.period_id.year, ctx.request.period_id.month
     paid = {rest_day(ctx, clause)} | ({_SATURDAY} if clause.on_saturday else set())
-    days = (_date(code, year) for code in codes)
+    days = (day_of(code, year) for code in codes)
     return sorted(
         day
         for day in days

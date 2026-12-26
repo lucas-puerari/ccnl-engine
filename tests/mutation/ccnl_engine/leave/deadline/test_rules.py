@@ -51,6 +51,24 @@ def test_the_ccnl_or_the_employer_carries(
 
 
 @pytest.mark.parametrize(
+    ("choice", "carries"), [(None, False), (True, True), (False, False)]
+)
+def test_only_an_agreement_of_the_parties_carries(
+    choice: bool | None, carries: bool
+) -> None:
+    """Portieri art. 84 c. 6: without one the year pays its permits."""
+    employer = EmployerProfile(headcount=Headcount(20), permit_carryover=choice)
+
+    assert carries_permits(_deadline(carry_by_agreement=True), employer) is carries
+
+
+def test_a_fixed_deadline_leaves_nothing_to_the_parties() -> None:
+    """The two flags exclude each other."""
+    with pytest.raises(ValidationError, match=r"error, a deadline the CCNL fixes lea"):
+        _deadline(carry_by_agreement=True, carry_fixed=True)
+
+
+@pytest.mark.parametrize(
     ("carried", "month", "years", "year"),
     [
         (False, 12, 1, 2026),

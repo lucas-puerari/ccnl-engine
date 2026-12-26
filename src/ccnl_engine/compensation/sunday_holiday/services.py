@@ -26,6 +26,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.element.indemnity import in_tfr, outside_tfr
 from ccnl_engine.compensation.hourly.base import holidays_by_the_hour
 from ccnl_engine.compensation.sunday_holiday.ccnl_days import clause_days
+from ccnl_engine.compensation.sunday_holiday.further.rules import further_days
 from ccnl_engine.compensation.sunday_holiday.permit.rules import permit_days
 from ccnl_engine.compensation.sunday_holiday.posting import (
     CAPABILITY,
@@ -66,6 +67,10 @@ _ZERO = Decimal(0)
 _MONTHS = 12
 
 
+#: Item and payslip line of a holiday on a Sunday or the weekly rest.
+_ON_SUNDAY = ("sunday_holiday", "Festività cadente di domenica")
+#: Those of a day paid once more for the service or the sickness on it.
+_FURTHER = ("further_holiday", "Festività retribuita in più")
 #: Runs that pay an extra month: the holiday quota is not part of them.
 _EXTRA_MONTHS = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
 
@@ -99,6 +104,7 @@ def _paid(
     days: list[dt.date],
     by: Decimal,
     half: list[dt.date],
+    named: tuple[str, str] = _ON_SUNDAY,
 ) -> SundayHoliday:
     """Return the earning, entry and decision of ``days`` at the daily quota.
 
@@ -134,10 +140,10 @@ def _paid(
     found = posted(
         ctx,
         (
-            "sunday_holiday",
+            named[0],
             Decimal(len(days)) + Decimal(len(half)) / 2,
             amount,
-            f"Festività cadente di domenica: {source}",
+            f"{named[1]}: {source}",
         ),
         "ccnl_clause" if clause is not None else "statutory",
         inputs,
@@ -206,6 +212,22 @@ def _permits(ctx: RunContext, days: list[tuple[str, dt.date]]) -> SundayHoliday:
     )
 
 
+def _once_more(
+    ctx: RunContext,
+    clause: SundayHolidayPay | None,
+    days: list[tuple[str, dt.date]],
+    by: Decimal | None,
+) -> SundayHoliday:
+    """Return the pay of the days the clause pays beside the month.
+
+    Returns:
+        One daily quota for each of ``days``; nothing without any.
+    """
+    if not days or by is None:
+        return SundayHoliday()
+    return _paid(ctx, clause, [day for _, day in days], by, [], _FURTHER)
+
+
 def no_quota(ctx: RunContext) -> bool:
     """Return whether the run pays no holiday quota at all.
 
@@ -229,17 +251,18 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
         applies), with a nil decision when nothing is paid; the
         earning, entry and decision of the paid holidays at the CCNL daily
         quota; with the pay of 4 November of a CCNL that carries it in a
-        month of its own; a nil decision of the holidays the worker takes
-        as a permit.
+        month of its own and of the days the clause pays once more; a nil
+        decision of the holidays the worker takes as a permit.
     """
     if no_quota(ctx):
         return SundayHoliday()
     rules = ctx.contract.ccnl.work_rules
     clause = clause_of(ctx)
-    owed = owed_days(clause, sundays(ctx), ctx.request.events)
+    further = further_days(ctx, clause)
+    owed = owed_days(clause, sundays(ctx), ctx.request.events) + further
     permits = permit_days(clause, owed, ctx.request.holidays_as_permit)
-    found = [holiday for holiday in owed if holiday not in permits]
-    ex = _ex_november_fourth(ctx, clause).plus(_permits(ctx, permits))
+    kept = [holiday for holiday in owed if holiday not in permits]
+    found = [holiday for holiday in kept if holiday not in further]
     days = [
         d
         for code, d in found
@@ -250,6 +273,8 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
     days += [d for d in of_ccnl if d not in days]
     half = clause_days(ctx, clause, () if clause is None else clause.half_days)
     by = divisor(rules, clause)
+    ex = _ex_november_fourth(ctx, clause).plus(_permits(ctx, permits))
+    ex = ex.plus(_once_more(ctx, clause, [d for d in further if d in kept], by))
     if clause is not None and (clause.hours or clause.week_hours_divisor):
         by = hours_divisor(ctx, clause)
     # A paid holiday without a daily divisor the engine applies is open too.

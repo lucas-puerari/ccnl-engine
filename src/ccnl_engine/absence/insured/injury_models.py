@@ -9,6 +9,7 @@ from typing import Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.absence.insured.injury_hourly import HourlyInjuryIntegration
+from ccnl_engine.absence.insured.payer.models import InjuryAdvanceShare
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
 from ccnl_engine.sickness.window.rules import day_after_months
@@ -50,25 +51,6 @@ class InjuryIntegrationBand(BaseModel):
         if self.month_from is not None:
             return day_after_months(injury_on + timedelta(days=1), self.month_from)
         return injury_on + timedelta(days=self.day_from or 0)
-
-
-class InjuryAdvanceShare(BaseModel):
-    """Share of the INAIL indemnity the employer advances, from a day.
-
-    UNEBA art. 69 advances it "nella misura dell'80%", AIOP-ARIS art. 43 "il
-    60% della retribuzione": the whole 60% INAIL pays to the 90th day, 0.80 of
-    the 75% it pays from the 91st.  INAIL pays the worker the rest.
-
-    Attributes:
-        day_from: Day after the injury day (day 0) from which it holds, until
-            the next one.
-        share: Share of the indemnity.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    day_from: int = Field(ge=1)
-    share: Decimal = Field(gt=Decimal(0), le=Decimal(1))
 
 
 class InjurySeniorityBands(BaseModel):
@@ -149,6 +131,8 @@ class InjuryRules(BaseModel):
         net_basis: Whether the measures are of the net pay.
         advanced: Whether the employer advances the INAIL indemnity on the
             payslip (and claims it back from INAIL).
+        advanced_from: First day of an injury it advances (Portieri art. 112 c. 2:
+            "Dagli infortuni verificatisi a partire dal 1° gennaio 2026").
         advanced_permanent_only: Whether to permanent workers only.
         advanced_shares: The share it advances by day, in place of the whole.
         advanced_to_recovery: Whether it goes on advancing it after the last
@@ -203,6 +187,7 @@ class InjuryRules(BaseModel):
     hourly_integration: HourlyInjuryIntegration | None = None
     net_basis: bool = False
     advanced: bool = False
+    advanced_from: date | None = None
     advanced_permanent_only: bool = False
     advanced_shares: tuple[InjuryAdvanceShare, ...] = ()
     advanced_to_recovery: bool = False
@@ -252,6 +237,9 @@ class InjuryRules(BaseModel):
             raise ValueError(msg)
 
     def _check_advance(self) -> None:
+        if self.advanced_from is not None and not self.advanced:
+            msg = "advanced_from is the first day of an advance"
+            raise ValueError(msg)
         starts = [s.day_from for s in self.advanced_shares]
         if starts and (
             not self.advanced

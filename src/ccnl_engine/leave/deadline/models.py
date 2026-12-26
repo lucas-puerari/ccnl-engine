@@ -32,6 +32,10 @@ class PermitDeadline(BaseModel):
             dell'anno successivo; qualora ciò non avvenga decadranno e
             saranno pagati"); ``EmployerProfile.permit_carryover`` is then
             not read.
+        carry_by_agreement: Whether the permits are carried only when the
+            parties agree on it (Portieri art. 84 c. 6: "decadranno e saranno
+            pagati [...]. Con l'accordo delle parti, è ammesso il cumulo"):
+            with no choice stated they are paid at the end of the year.
         permits_hourly: Whether the hours left at the deadline are paid at
             the hourly quota of the monthly pay whatever the basis of the
             termination (Federmeccanica: "liquidate con la retribuzione in
@@ -51,7 +55,8 @@ class PermitDeadline(BaseModel):
 
     Raises:
         ValueError: When :attr:`apart` shares a month or a bucket, or leaves
-            the employer a choice.
+            the employer a choice; when :attr:`carry_fixed` and
+            :attr:`carry_by_agreement` are both set.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -62,6 +67,7 @@ class PermitDeadline(BaseModel):
     hourly_elements: bool = False
     buckets: tuple[LeaveBucket, ...] = Field(min_length=1)
     carry_fixed: bool = False
+    carry_by_agreement: bool = False
     apart: PermitDeadline | None = None
     provenance: RuleProvenance | None = None
 
@@ -74,6 +80,9 @@ class PermitDeadline(BaseModel):
             or not (self.carry_fixed and other.carry_fixed)
         ):
             msg = "a deadline apart is fixed, of another month and of other buckets"
+            raise ValueError(msg)
+        if self.carry_fixed and self.carry_by_agreement:
+            msg = "a deadline the CCNL fixes leaves nothing to the parties"
             raise ValueError(msg)
         return self
 

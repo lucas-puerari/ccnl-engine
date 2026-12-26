@@ -38,7 +38,7 @@ PERIOD_DEFAULTS: Mapping[str, FieldDefault] = {
         "withheld_from_worker blocker",
     ),
     "NoticeIndemnityEvent.ownership_changed_on": absence_is_fact(
-        "no change of ownership of the firm before the resignation"
+        "no change of ownership of the firm before the end of the employment"
     ),
     "NoticeIndemnityEvent.ended_by_employer": absence_is_fact(
         "the worker did not work the days left of the notice of a resignation"

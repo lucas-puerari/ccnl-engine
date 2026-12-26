@@ -13,6 +13,7 @@ from ccnl_engine.compensation.element.indemnity import (
     hourly_month,
     in_tfr,
     indemnity_allowances,
+    lodging_in_kind,
     outside_tfr,
 )
 from ccnl_engine.compensation.seasonal.rules import seasonal_business
@@ -91,7 +92,8 @@ class NoticeTerms:
             none.
         monthly: Monthly pay of art. 2121 c.c.: base salary, seniority,
             cash allowances, the elements paid by the hour, the
-            pay share of an agreed diaria and the free board and lodging.
+            pay share of an agreed diaria and the free board and lodging, the service
+            lodging of a porter included.
         yearly_payments: Monthly payments of a year (13 with the 13th, 14
             with the 14th).
         extra_unpaid: What the extra months of a year leave out of
@@ -237,6 +239,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     resigned = _fixed_term_resigned(ctx, rules)
     chain = ctx.month_chains.closing
     board = free_board_value(request.events, HourlyTerms(ccnl=ccnl, pay_chain=chain))
+    board += lodging_in_kind(chain)
     day = ctx.contract.tctx.competence
     payments = ccnl.parameters.additional_months.value_at(day)
     by_hour = Decimal(0)
