@@ -82,7 +82,7 @@ def post(
         items=[item],
         intents=[intent],
         inps_delta=inps,
-        tfr_delta=amount if treatment.tfr and tfr else _ZERO,
+        tfr_delta=terms.in_tfr(amount) if treatment.tfr and tfr else _ZERO,
         apart_inps_delta=inps,
         decisions=[decided(terms, "notice_indemnity_due", amount, inputs)],
         limitations=limitations,

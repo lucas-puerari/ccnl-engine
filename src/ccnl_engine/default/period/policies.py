@@ -37,6 +37,9 @@ PERIOD_DEFAULTS: Mapping[str, FieldDefault] = {
         "the indemnity the worker owes has a missing_fact "
         "withheld_from_worker blocker",
     ),
+    "NoticeIndemnityEvent.ownership_changed_on": absence_is_fact(
+        "no change of ownership of the firm before the end of the employment"
+    ),
     "NoticeIndemnityEvent.ended_by_employer": absence_is_fact(
         "the worker did not work the days left of the notice of a resignation"
     ),
@@ -106,8 +109,8 @@ PERIOD_DEFAULTS: Mapping[str, FieldDefault] = {
         "employment.employment_period.recover_excess_ferie",
         _REPORTED,
         "ferie taken beyond the accrual under a CCNL that lets the employer "
-        "withhold them at the end (Autoscuole art. 22 c. 7): the run settles "
-        "no leave and has a missing_fact recover_excess_ferie blocker",
+        "withhold them at the end (Autoscuole art. 22 c. 7): the run leaves "
+        "the ferie out and has a missing_fact recover_excess_ferie blocker",
     ),
     "EmploymentPeriod.naspi_case": requires_fact(
         "naspi_dismissal",

@@ -15,6 +15,7 @@ from ccnl_engine.assurance.ruleset.services import run_rulesets
 from ccnl_engine.balance.closing.services import RunOutcome, closing_state
 from ccnl_engine.capability.registry.services import capability_report, case_facts
 from ccnl_engine.compensation.entry.absences import entry_absences
+from ccnl_engine.compensation.home_work.validators import home_work_issues
 from ccnl_engine.compensation.meal.services import meal_benefit_issue
 from ccnl_engine.compensation.proration.holiday import paid_holiday_issue
 from ccnl_engine.compensation.renewal_minimum.services import renewal_minimum
@@ -29,10 +30,7 @@ from ccnl_engine.contribution.additional_ivs.services import additional_ivs_issu
 from ccnl_engine.contribution.base.other_employment.services import (
     other_employers_issue,
 )
-from ccnl_engine.contribution.minimum_base.services import (
-    extra_month_issue,
-    minimum_base_issue,
-)
+from ccnl_engine.contribution.minimum_base.notice.services import minimum_base_issues
 from ccnl_engine.contribution.naspi.services import naspi_issue
 from ccnl_engine.contribution.rate.rules import category_rate_issue
 from ccnl_engine.decision.models import CalculationIssue
@@ -57,7 +55,7 @@ from ccnl_engine.period.payslip.services import check_net_covered, run_facts
 from ccnl_engine.period.result.rules import employer_cost
 from ccnl_engine.period.results import PeriodResult
 from ccnl_engine.reconciliation.validators import check_period
-from ccnl_engine.seniority.services import run_seniority
+from ccnl_engine.seniority.promotion.services import seniority_issues
 from ccnl_engine.severance.advance.rules import advances_of_run
 from ccnl_engine.severance.revaluation.services import tfr_revaluation_issues
 from ccnl_engine.termination.notice.deferral.rules import notice_spans
@@ -170,7 +168,7 @@ def _input_issues(
         category_rate_issue(
             ctx.contract.year_rules, ctx.request.contract_type, ctx.worker_category
         ),
-        run_seniority(ctx).issue(),
+        *seniority_issues(ctx),
         *fact_issues(ctx),
         pension_fund_issue(ctx),
         deferral_issue(ctx),
@@ -178,9 +176,9 @@ def _input_issues(
         ctx.proration.issue(),
         paid_holiday_issue(ctx),
         *service_percentage_issues(ctx),
+        *home_work_issues(ctx),
         meal_benefit_issue(ctx),
-        minimum_base_issue(amounts.minimum_base),
-        extra_month_issue(ctx, amounts.minimum_base),
+        *minimum_base_issues(ctx, amounts.minimum_base),
         naspi_issue(ctx),
         None if ivs is None else ivs.issue(),
         additional_ivs_issue(ctx),

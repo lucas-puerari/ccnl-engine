@@ -6,7 +6,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
+from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["IntermittentNotice"]
 

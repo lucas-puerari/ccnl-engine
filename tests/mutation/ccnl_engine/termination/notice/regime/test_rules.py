@@ -113,6 +113,25 @@ def test_the_notice_of_a_seasonal_hotel_asks_only_a_seasonal_firm(
     assert ("notice_regime_unknown" in codes) is asked
 
 
+@pytest.mark.parametrize(
+    ("category", "asked"),
+    [
+        (WorkerCategory.OPERAIO, False),
+        (WorkerCategory.IMPIEGATO, True),
+        (None, True),
+    ],
+)
+def test_only_the_worker_whose_notice_changes_is_asked(
+    category: WorkerCategory | None, *, asked: bool
+) -> None:
+    """Area comunicazione: the ICT firms change the notice of the impiegati."""
+    worker = Leaver(
+        "comunicazione-artigianato-confartigianato", "4", date(2025, 9, 1), category
+    )
+    result = terminate(worker, date(2026, 3, 10))
+    assert ("notice_regime_unknown" in {i.code for i in result.issues}) is asked
+
+
 def test_a_ccnl_without_sub_sector_rules_asks_nothing() -> None:
     """Terme has one notice."""
     assert not _asked(Permanent(), _D, None, ("aziende-termali-federterme", "6"))

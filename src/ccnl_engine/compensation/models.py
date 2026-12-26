@@ -18,15 +18,17 @@ from ccnl_engine.compensation.entry.models import LevelPassage, TransitionHireBa
 from ccnl_engine.compensation.equalisation.models import EqualisationElement
 from ccnl_engine.compensation.fixed_term.models import FixedTermPay
 from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
+from ccnl_engine.compensation.home_work.models import HomeWorkRules
 from ccnl_engine.compensation.hourly.models import HourlyPay
 from ccnl_engine.compensation.intermittent.models import IntermittentPay
 from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
-from ccnl_engine.compensation.payment_day.models import PaymentDay
+from ccnl_engine.compensation.payment_day.models import AccrualYear, PaymentDay
 from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
 from ccnl_engine.compensation.renewal_minimum.models import RenewalAgreement
 from ccnl_engine.compensation.season_end.models import SeasonEndBonus
 from ccnl_engine.compensation.seasonal.models import SeasonalSupplement
 from ccnl_engine.compensation.service_percentage.models import ServicePercentage
+from ccnl_engine.compensation.task.models import TaskAllowances
 from ccnl_engine.compensation.una_tantum.models import UnaTantum
 from ccnl_engine.compensation.welfare.models import WelfareCredit
 from ccnl_engine.contribution.fpls.models import FplsDiscontinuousWorkers
@@ -63,9 +65,9 @@ class CCNLParameters(BaseModel):
     """Contract-wide parameters.
 
     ``accrual_rule``: month threshold of an extra-month window; ``*_payment_day``: their
-    pay days; ``additional_months_by_category``: the payments of a category;
-    ``hourly_divisor_by_category``: the divisor of a category, in place of
-    ``hourly_divisor`` (Grafica Parte terza art. 3: impiegati "per 170");
+    pay days; ``fourteenth_accrual``: its twelve months, a run of another month refused;
+    ``additional_months_by_category``: the payments of a category;
+    ``hourly_divisor_by_category``: its divisor (Grafica Parte terza art. 3: 170);
     ``accrual_rule_by_category``: the clause on the fraction of a month of a
     category, ``accrual_rule`` holding that of the categories not listed;
     ``accrual_rule_fixed_term``: the clause of the fixed terms (Terme art. 37 III).
@@ -82,8 +84,7 @@ class CCNLParameters(BaseModel):
     ``fpls_discontinuity``: the workers whose fixed term owes the FPLS
     discontinuity regime (D.Lgs. 175/2023 art. 7); ``special_pension_fund``:
     the INPS fund that replaces the FPLD (Fondo di quiescenza ex IPOST).
-    Loyalty awards may recur annually or pay once at a service milestone,
-    with eligible worker categories and employer subsectors.
+    Loyalty awards recur or pay once, by worker category and employer subsector.
     ``daily_presence_allowances``: rates paid per counted qualifying day,
     rather than a fraction of monthly pay; ``meal_benefit_daily``: the
     non-remunerative meal voucher value per eligible day;
@@ -102,13 +103,11 @@ class CCNLParameters(BaseModel):
     element is owed on, noticed when the employer states no share of it.
     ``site_meal_codes``: the allowances that are the indennità sostitutiva di
     mensa of a site worker, exempt up to a daily cap (TUIR art. 51 c. 2 lett. c).
-    ``cassa_edile_inps_base_share``: the share of the sums paid to the Cassa
-    Edile other than the accrual that enters the INPS base (L. 153/1969
-    art. 12 c. 6: 15%), on the provincial fund rates and the caller's
-    ``BilateralFundEvent``, the worker's sums leaving the base in full;
-    ``None`` for a CCNL without a Cassa Edile.
-    ``welfare_credit``: the welfare the employer makes available each year,
-    noticed in January (Autoscuole art. 51).
+    ``cassa_edile_inps_base_share``: the share of the sums paid to the Cassa Edile
+    other than the accrual in the INPS base (L. 153/1969 art. 12 c. 6: 15%), on the
+    provincial fund rates and ``BilateralFundEvent``; ``None`` without a Cassa Edile.
+    ``welfare_credit``: yearly welfare, noticed in January (Autoscuole art. 51).
+    ``task_allowances``: tasks paid by the units of a building (Portieri art. 115).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -123,9 +122,7 @@ class CCNLParameters(BaseModel):
     additional_months_by_category: dict[WorkerCategory, TimeSeries] = Field(
         default_factory=dict
     )
-    hourly_divisor_by_category: dict[WorkerCategory, TimeSeries] = Field(
-        default_factory=dict
-    )
+    hourly_divisor_by_category: dict[WorkerCategory, TimeSeries] = {}
     seniority_increments: SeniorityIncrements
     seniority_increments_by_subsector: dict[str, SeniorityIncrements] = Field(
         default_factory=dict
@@ -138,6 +135,7 @@ class CCNLParameters(BaseModel):
     accrual_rule_fixed_term: ExtraMonthAccrualRule | None = None
     thirteenth_payment_day: PaymentDay | None = None
     fourteenth_payment_day: PaymentDay | None = None
+    fourteenth_accrual: AccrualYear | None = None
     assistance_contribution: AssistanceContribution | None = None
     flat_pay_max_weekly_hours: int | None = Field(default=None, ge=1)
     contractual_fund_contribution: ContractualFundContribution | None = None
@@ -148,6 +146,7 @@ class CCNLParameters(BaseModel):
     solidarity_funds: tuple[SolidarityFund, ...] = ()
     hourly_pay: HourlyPay | None = None
     service_percentage: ServicePercentage | None = None
+    home_work: HomeWorkRules | None = None
     fixed_term_pay: FixedTermPay | None = None
     intermittent_pay: IntermittentPay | None = None
     seasonal_supplement: SeasonalSupplement | None = None
@@ -156,6 +155,7 @@ class CCNLParameters(BaseModel):
     renewals: tuple[RenewalAgreement, ...] = ()
     health_funds: tuple[ContractualFund, ...] = ()
     una_tantum: tuple[UnaTantum, ...] = ()
+    task_allowances: TaskAllowances | None = None
     welfare_credit: WelfareCredit | None = None
     equalisation_element: EqualisationElement | None = None
     equalisation_elements: tuple[EqualisationElement, ...] = ()

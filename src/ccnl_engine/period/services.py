@@ -21,6 +21,7 @@ from dataclasses import replace
 from functools import cache
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.insured.commission.services import days_without_commissions
 from ccnl_engine.assurance.policies import EngineMode
 from ccnl_engine.compensation.board.price.services import board_due
 from ccnl_engine.pay_item.loaders import load_policy_resolver
@@ -37,8 +38,8 @@ from ccnl_engine.period.step.services import (
     run_amounts,
     run_decisions,
     run_events,
-    run_tfr_settlement,
 )
+from ccnl_engine.period.step.severance.services import run_tfr_settlement
 from ccnl_engine.personal_withholding.fine.services import fine_due
 from ccnl_engine.surtax.jurisdiction.services import with_domicile_region
 from ccnl_engine.termination.notice.debt.services import owed_by_worker
@@ -92,6 +93,10 @@ def calculate_period(
     """
     request = with_domicile_region(request, repo)
     ctx = build_context(request, repo, resolver)
+    left_out = days_without_commissions(ctx)
+    if left_out:
+        request = replace(request, days_without_commissions=left_out)
+        ctx = build_context(request, repo, resolver)
     events = run_events(ctx)
     pay = ctx.monthly_gross + events.totals.inps_base
     check_excess_leave_within_pay(events.items, pay)
@@ -102,7 +107,10 @@ def calculate_period(
     events = run_tfr_settlement(ctx, events, amounts)
     events = run_employer_charges(ctx, events, amounts)
     decisions = run_decisions(ctx, events.totals, amounts)
-    recoveries = run_credits(ctx, amounts.tax_computation)
+    ulteriore = amounts.amounts.ulteriore
+    recoveries = run_credits(
+        ctx, amounts.tax_computation, None if ulteriore is None else ulteriore.balance
+    )
     posted = post_run(
         ctx,
         amounts.amounts,

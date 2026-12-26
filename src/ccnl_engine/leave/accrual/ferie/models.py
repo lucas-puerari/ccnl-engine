@@ -18,8 +18,8 @@ class FerieAccrual(BaseModel):
 
     Attributes:
         month_credit: Which months accrue a twelfth of the days; ``None``
-            when the text does not say how a month fraction counts: a month
-            served in part accrues nothing and the accrual is not exact.
+            when the text does not say: a month served in part accrues
+            nothing and the accrual is not exact.
         settlement_step: Days the ferie accrued round up to when the
             employment ends: half a day in Logistica (art. 24 c. 3), a
             hundredth in Autoscuole (art. 22 c. 5: "al secondo decimale
@@ -28,6 +28,8 @@ class FerieAccrual(BaseModel):
         first_month: First month of the leave year of every bucket (FISM art.
             64: "La maturazione avverrà dal 1° settembre al 31 agosto di ogni
             anno", 9); 1 is the calendar year.
+        operaio_service_share: Share of the service as an operaio before the
+            passage to impiegato the days count (Chimica PMI art. 9); ``None`` all.
         provenance: Source of the twelfths and of the month rule.
     """
 
@@ -35,6 +37,9 @@ class FerieAccrual(BaseModel):
 
     month_credit: MonthCredit | None = None
     settlement_step: Decimal | None = Field(default=None, gt=Decimal(0))
+    operaio_service_share: Decimal | None = Field(
+        default=None, ge=Decimal(0), lt=Decimal(1)
+    )
     first_month: int = Field(default=1, ge=1, le=12)
     provenance: RuleProvenance | None = None
 

@@ -9,10 +9,10 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | Group | CCNLs | Workers | Weak | Derived | Verified | Aggregator | Anchor |
 |---|---:|---:|---:|---:|---:|---:|---|
 | pubblica-amministrazione | 14 | 7 548 000 | 0 | 326 | 424 | 0 | `funzioni-centrali-aran` |
-| terziario | 45 | 5 131 055 | 0 | 677 | 2855 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
-| industria | 47 | 5 087 600 | 0 | 1267 | 4358 | 13 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| terziario | 45 | 5 131 055 | 0 | 677 | 2881 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
+| industria | 47 | 5 087 600 | 0 | 1269 | 4451 | 13 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 1 800 000 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
-| artigianato | 8 | 1 244 505 | 0 | 140 | 520 | 2 | `metalmeccanico-artigianato` |
+| artigianato | 8 | 1 244 505 | 0 | 131 | 565 | 2 | `metalmeccanico-artigianato` |
 | agricoltura | 8 | 748 860 | 0 | 70 | 308 | 5 | `operai-agricoli-florovivaisti` |
 | edilizia | 4 | 710 000 | 0 | 65 | 276 | 0 | `edilizia-ance` |
 | credito | 3 | 348 000 | 0 | 25 | 159 | 0 | `bancari-abi` |
@@ -42,16 +42,16 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 
 | CCNL | Workers | Readiness | Weak | Derived | Verified | Source | Owner | Next review |
 |---|---:|---|---:|---:|---:|---|---|---|
-| [`commercio-confcommercio`](../contracts/commercio-confcommercio.md) (anchor) | 800 000 | production | 0 | 12 | 105 | party or official | maintainer | 2027-03-31 |
-| [`multiservizi-anip`](../contracts/multiservizi-anip.md) | 580 000 | exploratory | 0 | 16 | 142 | party or official | none | none |
-| [`dmo-federdistribuzione`](../contracts/dmo-federdistribuzione.md) | 460 000 | reviewed | 0 | 11 | 110 | party or official | maintainer | 2027-04-01 |
+| [`commercio-confcommercio`](../contracts/commercio-confcommercio.md) (anchor) | 800 000 | production | 0 | 13 | 105 | party or official | maintainer | 2027-03-31 |
+| [`multiservizi-anip`](../contracts/multiservizi-anip.md) | 580 000 | exploratory | 0 | 16 | 143 | party or official | none | none |
+| [`dmo-federdistribuzione`](../contracts/dmo-federdistribuzione.md) | 460 000 | production | 0 | 11 | 110 | party or official | maintainer | 2027-04-01 |
 | [`cooperative-sociali`](../contracts/cooperative-sociali.md) | 380 000 | production | 0 | 59 | 80 | party or official | maintainer | 2027-01-31 |
 | [`pubblici-esercizi-fipe-angem`](../contracts/pubblici-esercizi-fipe-angem.md) | 350 000 | production | 0 | 0 | 80 | party or official | maintainer | 2027-06-01 |
 | [`pubblici-esercizi-fipe-angem-ristorazione-collettiva`](../contracts/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md) | 350 000 | production | 0 | 5 | 72 | party or official | maintainer | 2027-06-01 |
 | [`studi-professionali-confprofessioni`](../contracts/studi-professionali-confprofessioni.md) | 350 000 | production | 0 | 3 | 55 | party or official | maintainer | 2027-04-30 |
-| [`terziario-confesercenti`](../contracts/terziario-confesercenti.md) | 230 000 | reviewed | 0 | 6 | 129 | party or official | maintainer | 2027-03-31 |
+| [`terziario-confesercenti`](../contracts/terziario-confesercenti.md) | 230 000 | production | 0 | 7 | 129 | party or official | maintainer | 2027-03-31 |
 | [`turismo-federalberghi`](../contracts/turismo-federalberghi.md) | 220 000 | production | 0 | 2 | 85 | party or official | maintainer | 2027-04-30 |
-| [`turismo-federalberghi-alberghi-minori`](../contracts/turismo-federalberghi-alberghi-minori.md) | 220 000 | exploratory | 0 | 2 | 75 | party or official | none | none |
+| [`turismo-federalberghi-alberghi-minori`](../contracts/turismo-federalberghi-alberghi-minori.md) | 220 000 | production | 0 | 2 | 75 | party or official | maintainer | 2027-04-30 |
 | [`sanita-privata-aiop-aris`](../contracts/sanita-privata-aiop-aris.md) (anchor) | 150 000 | exploratory | 0 | 2 | 73 | party or official | maintainer | 2027-06-30 |
 | [`uneba-uneba`](../contracts/uneba-uneba.md) | 130 000 | exploratory | 0 | 4 | 45 | party or official | none | none |
 | [`istituzioni-servizi-socio-assistenziali-anaste`](../contracts/istituzioni-servizi-socio-assistenziali-anaste.md) | 120 000 | exploratory | 0 | 9 | 69 | party or official | none | none |
@@ -64,7 +64,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`vigilanza-privata-federdat-gpg`](../contracts/vigilanza-privata-federdat-gpg.md) | 45 000 | exploratory | 0 | 3 | 34 | party or official | none | none |
 | [`autorimesse-ic35`](../contracts/autorimesse-ic35.md) | 41 000 | exploratory | 0 | 37 | 70 | party or official | none | none |
 | [`industria-turistica-federturismo`](../contracts/industria-turistica-federturismo.md) | 40 000 | production | 0 | 5 | 71 | party or official | maintainer | 2027-04-30 |
-| [`portieri-fabbricati-confedilizia`](../contracts/portieri-fabbricati-confedilizia.md) | 40 000 | exploratory | 0 | 5 | 104 | party or official | none | none |
+| [`portieri-fabbricati-confedilizia`](../contracts/portieri-fabbricati-confedilizia.md) | 40 000 | exploratory | 0 | 3 | 128 | party or official | none | none |
 | [`vigilanza-privata-assiv-sf`](../contracts/vigilanza-privata-assiv-sf.md) | 40 000 | exploratory | 0 | 0 | 66 | party or official | none | none |
 | [`impianti-sportivi-sport`](../contracts/impianti-sportivi-sport.md) | 35 533 | exploratory | 0 | 5 | 52 | party or official | none | none |
 | [`scuole-materne-fism`](../contracts/scuole-materne-fism.md) | 30 000 | exploratory | 0 | 4 | 65 | party or official | none | none |
@@ -84,7 +84,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`agenti-immobiliari-fiaip`](../contracts/agenti-immobiliari-fiaip.md) | none | exploratory | 0 | 2 | 45 | party or official | none | none |
 | [`autoscuole-unasca`](../contracts/autoscuole-unasca.md) | none | production | 0 | 9 | 69 | party or official | maintainer | 2027-01-31 |
 | [`aziende-termali-federterme`](../contracts/aziende-termali-federterme.md) | none | production | 0 | 0 | 106 | party or official | maintainer | 2027-01-31 |
-| [`multiservizi-cooperative-confapi`](../contracts/multiservizi-cooperative-confapi.md) | none | exploratory | 0 | 24 | 172 | party or official | none | none |
+| [`multiservizi-cooperative-confapi`](../contracts/multiservizi-cooperative-confapi.md) | none | production | 0 | 24 | 173 | party or official | maintainer | 2027-04-30 |
 | [`turismo-confesercenti`](../contracts/turismo-confesercenti.md) | none | exploratory | 0 | 7 | 63 | aggregator | none | none |
 | [`vigilanza-privata-federdat-sf`](../contracts/vigilanza-privata-federdat-sf.md) | none | exploratory | 0 | 0 | 31 | party or official | none | none |
 
@@ -93,15 +93,15 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | CCNL | Workers | Readiness | Weak | Derived | Verified | Source | Owner | Next review |
 |---|---:|---|---:|---:|---:|---|---|---|
 | [`metalmeccanico-federmeccanica`](../contracts/metalmeccanico-federmeccanica.md) (anchor) | 1 700 000 | production | 0 | 18 | 106 | party or official | maintainer | 2027-06-01 |
-| [`logistica-trasporto-confetra`](../contracts/logistica-trasporto-confetra.md) (anchor) | 430 000 | production | 0 | 3 | 200 | party or official | maintainer | 2027-06-01 |
-| [`logistica-trasporto-confetra-viaggiante`](../contracts/logistica-trasporto-confetra-viaggiante.md) | 430 000 | production | 0 | 29 | 182 | party or official | maintainer | 2027-06-01 |
+| [`logistica-trasporto-confetra`](../contracts/logistica-trasporto-confetra.md) (anchor) | 430 000 | production | 0 | 3 | 201 | party or official | maintainer | 2027-06-01 |
+| [`logistica-trasporto-confetra-viaggiante`](../contracts/logistica-trasporto-confetra-viaggiante.md) | 430 000 | production | 0 | 29 | 183 | party or official | maintainer | 2027-06-01 |
 | [`metalmeccanico-confapi`](../contracts/metalmeccanico-confapi.md) | 350 000 | production | 0 | 15 | 106 | party or official | maintainer | 2027-05-01 |
-| [`chimica-farmaceutica-federchimica`](../contracts/chimica-farmaceutica-federchimica.md) | 210 000 | reviewed | 0 | 3 | 273 | party or official | maintainer | 2027-04-30 |
+| [`chimica-farmaceutica-federchimica`](../contracts/chimica-farmaceutica-federchimica.md) | 210 000 | reviewed | 0 | 3 | 329 | party or official | maintainer | 2027-04-30 |
 | [`tessile-smi`](../contracts/tessile-smi.md) | 160 000 | exploratory | 0 | 3 | 59 | party or official | none | none |
 | [`alimentari-federalimentare`](../contracts/alimentari-federalimentare.md) | 145 000 | reviewed | 0 | 10 | 290 | party or official | maintainer | 2027-04-30 |
 | [`autoferrotranvieri-internavigatori`](../contracts/autoferrotranvieri-internavigatori.md) | 120 000 | exploratory | 0 | 138 | 115 | party or official | none | none |
 | [`poste-italiane-k700`](../contracts/poste-italiane-k700.md) | 117 000 | exploratory | 0 | 50 | 21 | party or official | none | none |
-| [`telecomunicazioni-asstel`](../contracts/telecomunicazioni-asstel.md) | 110 000 | exploratory | 0 | 36 | 29 | party or official | none | none |
+| [`telecomunicazioni-asstel`](../contracts/telecomunicazioni-asstel.md) | 110 000 | exploratory | 0 | 40 | 29 | party or official | none | none |
 | [`metalmeccanico-confimi-pmi`](../contracts/metalmeccanico-confimi-pmi.md) | 100 000 | exploratory | 0 | 22 | 49 | aggregator | none | none |
 | [`gomma-plastica-federazione-gomma-plastica`](../contracts/gomma-plastica-federazione-gomma-plastica.md) | 90 000 | exploratory | 0 | 3 | 105 | aggregator | none | none |
 | [`legno-arredamento-federlegno`](../contracts/legno-arredamento-federlegno.md) | 90 000 | exploratory | 0 | 98 | 36 | aggregator | none | none |
@@ -111,7 +111,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`gas-acqua-utilitalia`](../contracts/gas-acqua-utilitalia.md) | 65 000 | exploratory | 0 | 15 | 60 | party or official | none | none |
 | [`igiene-ambientale-utilitalia`](../contracts/igiene-ambientale-utilitalia.md) | 65 000 | exploratory | 0 | 41 | 140 | aggregator | none | none |
 | [`elettrico-elettricita-futura`](../contracts/elettrico-elettricita-futura.md) | 60 000 | exploratory | 0 | 1 | 85 | aggregator | none | none |
-| [`chimica-affini-pmi-unionchimica`](../contracts/chimica-affini-pmi-unionchimica.md) | 56 000 | exploratory | 0 | 7 | 64 | aggregator | none | none |
+| [`chimica-affini-pmi-unionchimica`](../contracts/chimica-affini-pmi-unionchimica.md) | 56 000 | exploratory | 0 | 6 | 87 | aggregator | none | none |
 | [`tessile-pmi-uniontessile`](../contracts/tessile-pmi-uniontessile.md) | 48 000 | exploratory | 0 | 0 | 62 | aggregator | none | none |
 | [`trasporto-aereo-assaeroporti`](../contracts/trasporto-aereo-assaeroporti.md) | 40 000 | exploratory | 0 | 39 | 67 | party or official | none | none |
 | [`energia-petrolio-confindustria`](../contracts/energia-petrolio-confindustria.md) | 38 000 | exploratory | 0 | 34 | 154 | party or official | none | none |
@@ -123,7 +123,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`ceramica-industria-confindustria`](../contracts/ceramica-industria-confindustria.md) | 23 000 | exploratory | 0 | 9 | 64 | party or official | none | none |
 | [`ceramica-sanitaria-stoviglieria-confindustria`](../contracts/ceramica-sanitaria-stoviglieria-confindustria.md) | 23 000 | exploratory | 0 | 14 | 73 | party or official | none | none |
 | [`concia-unic`](../contracts/concia-unic.md) | 22 600 | reviewed | 0 | 1 | 70 | party or official | maintainer | 2027-01-31 |
-| [`informatica-pmi-unimatica`](../contracts/informatica-pmi-unimatica.md) | 20 000 | exploratory | 0 | 2 | 75 | party or official | none | none |
+| [`informatica-pmi-unimatica`](../contracts/informatica-pmi-unimatica.md) | 20 000 | production | 0 | 1 | 87 | party or official | maintainer | 2027-05-01 |
 | [`occhiali-occhialeria-industria`](../contracts/occhiali-occhialeria-industria.md) | 20 000 | exploratory | 0 | 7 | 97 | party or official | none | none |
 | [`panificazione-assipan`](../contracts/panificazione-assipan.md) | 20 000 | exploratory | 0 | 16 | 39 | party or official | none | none |
 | [`lapidei-industria`](../contracts/lapidei-industria.md) | 18 000 | exploratory | 0 | 25 | 65 | aggregator | none | none |
@@ -155,11 +155,11 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`edilizia-artigianato-cna`](../contracts/edilizia-artigianato-cna.md) | 350 000 | exploratory | 0 | 40 | 53 | party or official | none | none |
 | [`metalmeccanico-artigianato`](../contracts/metalmeccanico-artigianato.md) (anchor) | 350 000 | exploratory | 0 | 21 | 76 | party or official | maintainer | 2027-01-31 |
 | [`tessile-moda-artigianato-confartigianato`](../contracts/tessile-moda-artigianato-confartigianato.md) | 120 000 | exploratory | 0 | 8 | 89 | aggregator | none | none |
-| [`acconciatura-estetica-confartigianato`](../contracts/acconciatura-estetica-confartigianato.md) | 95 000 | exploratory | 0 | 7 | 29 | party or official | none | none |
+| [`acconciatura-estetica-confartigianato`](../contracts/acconciatura-estetica-confartigianato.md) | 95 000 | production | 0 | 2 | 50 | party or official | maintainer | 2027-01-31 |
 | [`legno-lapidei-artigianato-confartigianato`](../contracts/legno-lapidei-artigianato-confartigianato.md) | 95 000 | exploratory | 0 | 3 | 75 | aggregator | none | none |
 | [`panificazione-artigianato-confartigianato`](../contracts/panificazione-artigianato-confartigianato.md) | 90 000 | exploratory | 0 | 51 | 11 | party or official | maintainer | 2027-01-31 |
 | [`pulizia-artigianato-confartigianato`](../contracts/pulizia-artigianato-confartigianato.md) | 84 505 | production | 0 | 0 | 141 | party or official | maintainer | 2027-02-01 |
-| [`comunicazione-artigianato-confartigianato`](../contracts/comunicazione-artigianato-confartigianato.md) | 60 000 | exploratory | 0 | 10 | 46 | party or official | none | none |
+| [`comunicazione-artigianato-confartigianato`](../contracts/comunicazione-artigianato-confartigianato.md) | 60 000 | production | 0 | 6 | 70 | party or official | maintainer | 2027-01-31 |
 
 ## agricoltura
 

@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.month.rules import payable
-from ccnl_engine.absence.policies import verified_rules
+from ccnl_engine.absence.policies import applied_rules
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 
 if TYPE_CHECKING:
@@ -100,7 +100,7 @@ def hours_notices(
         (:mod:`~ccnl_engine.absence.part_time.rules`).
     """
     first = min(absences)
-    rules = verified_rules(terms, absences[first].event_date)
+    rules = applied_rules(absences[first], terms)
     part_time = terms.part_time or bool(terms.hours_changes)
     if not part_time or own_week(terms) is not None or isinstance(rules, str):
         return {}

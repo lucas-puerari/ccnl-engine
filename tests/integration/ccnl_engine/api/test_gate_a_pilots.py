@@ -82,6 +82,10 @@ _FUNDS_PAID: Final = frozenset({
     "fontur",
     "ebna",
     "sanarti",
+    "enfea_salute",
+    "bilateralita_confapi",
+    "asim",
+    "onbsi",
 })
 
 #: Blockers of a worker eligible to the renewal regime: the increment paid
@@ -139,14 +143,20 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
         "chimica-farmaceutica-federchimica"
     ),
     "turismo-federalberghi": frozenset(),
+    "turismo-federalberghi-alberghi-minori": frozenset(),
     "industria-turistica-federturismo": frozenset(),
     "pubblici-esercizi-fipe-angem": frozenset(),
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva": frozenset(),
-    "terziario-confesercenti": _not_production("terziario-confesercenti"),
+    "terziario-confesercenti": frozenset(),
+    "dmo-federdistribuzione": frozenset(),
     "metalmeccanico-confapi": frozenset(),
     "metalmeccanico-federmeccanica": frozenset(),
     "studi-professionali-confprofessioni": frozenset(),
     "pulizia-artigianato-confartigianato": frozenset(),
+    "acconciatura-estetica-confartigianato": frozenset(),
+    "comunicazione-artigianato-confartigianato": frozenset(),
+    "informatica-pmi-unimatica": frozenset(),
+    "multiservizi-cooperative-confapi": frozenset(),
     "commercio-confcommercio": frozenset(),
     "cooperative-sociali": frozenset(),
     "logistica-trasporto-confetra": frozenset(),
@@ -175,16 +185,22 @@ _UNDER_MILAN_THRESHOLD: Final = frozenset({
     "aziende-termali-federterme",
     "cooperative-sociali",
     "turismo-federalberghi",
+    "turismo-federalberghi-alberghi-minori",
     "industria-turistica-federturismo",
     "pubblici-esercizi-fipe-angem",
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
     "studi-professionali-confprofessioni",
     "pulizia-artigianato-confartigianato",
+    "acconciatura-estetica-confartigianato",
+    "multiservizi-cooperative-confapi",
 })
 #: Pilots whose middle level drops under Milan's threshold once the renewal
 #: increment is taxed at 5% and leaves the IRPEF base.
 _UNDER_MILAN_THRESHOLD_TAXED: Final = frozenset({
+    "comunicazione-artigianato-confartigianato",
+    "informatica-pmi-unimatica",
     "terziario-confesercenti",
+    "dmo-federdistribuzione",
     "commercio-confcommercio",
     "logistica-trasporto-confetra",
     "logistica-trasporto-confetra-viaggiante",
@@ -226,14 +242,20 @@ _CHIMICA = "chimica-farmaceutica-federchimica"
 _TERME = "aziende-termali-federterme"
 _STAFF = "logistica-trasporto-confetra"
 _DRIVERS = "logistica-trasporto-confetra-viaggiante"
+_PRINT = "comunicazione-artigianato-confartigianato"
 #: INPS puts these firms in one sector or another: the employer states it.
 _INPS_SECTOR: Final = {
     _TERME: TaxSector.TERZIARIO,
     _STAFF: TaxSector.TERZIARIO,
     _DRIVERS: TaxSector.INDUSTRIA,
+    _PRINT: TaxSector.ARTIGIANATO,
 }
 _ANCE = "edilizia-ance-impiegati"
-_CRAFT = "pulizia-artigianato-confartigianato"
+_CRAFT: Final = frozenset({
+    "pulizia-artigianato-confartigianato",
+    "acconciatura-estetica-confartigianato",
+    _PRINT,
+})
 
 
 def _base_case(
@@ -279,7 +301,7 @@ def _base_case(
                 contractual_funds=_FUNDS_PAID,
                 permit_carryover=False,
                 # A craft firm above fifteen employees: no CIGS of an indotto.
-                cigs_indotto=False if ccnl_id == _CRAFT else None,
+                cigs_indotto=False if ccnl_id in _CRAFT else None,
             ),
             prior_year=PriorYearTaxFacts(employment_income=income),
             current_year=CurrentYearTaxFacts(

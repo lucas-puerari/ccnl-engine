@@ -92,7 +92,7 @@ verified hourly base for those CCNLs. A test keeps the packets on the
 `production` tier: a CCNL promoted to it gets its packets in the same
 change.
 
-Until a provider computes them they are `engine_provisional` (97 of the 117 today): valid, with
+Until a provider computes them they are `engine_provisional` (157 of the 193 today): valid, with
 `result` `pending`, covering nothing, and pinned to what the engine computes
 today by `tests/knowledge/ccnl_engine/period/validation_packet/test_packets.py`.
 After a change of the engine that is meant, rewrite their values with the
@@ -104,6 +104,11 @@ uv run python -m tests.knowledge.ccnl_engine.period.validation_packet.runner \
     --reason "why the values move"
 ```
 
+A total counts only if the program worked it out. Typed pay, own rates: INPS, tax,
+net and TFR computed by the program with its own rates on a typed pay count, for the
+calculation of that total. The base salary, the gross and the employer cost made of
+typed amounts do not: they stay `pending`. The `provenance` says what was typed.
+
 A scenario may have a second packet when one run cannot prove every total.
 `autoscuole-unasca_ordinary_month` compares the tax, the net and the TFR on
 equal pay, which was typed into the program, so its pay and its INPS stay
@@ -114,14 +119,27 @@ explains the base salary, the gross, the INPS totals, the TFR and the employer c
 Its CCNL has no pension fund (art. 76 II), so its `employer_cost` packet has none.
 `pubblici-esercizi-fipe-angem` has them at level 5 and at level 4, both on the
 INPS row of the program: at level 5 only the renewal and the two fund elements
-were typed, so the base salary and the gross stay `pending` there.
+were typed, so the base salary, the gross and the employer cost stay `pending` there.
 `logistica-trasporto-confetra` has them at level 3S and at level 3, its
 travelling staff both at C3: the EDR of 2021 and the EAR were typed in the
-first, so its gross stays `pending`, while the second has the base salary of
-the program equal and the two elements as the difference in gross.
+first, so its gross and its employer cost stay `pending`, while the second has the
+base salary of the program equal and the two elements as the difference in gross.
 `pubblici-esercizi-fipe-angem-ristorazione-collettiva` has two, March and October
 2026 at level 4, computed on the pay table of the sibling CCNL with nothing typed:
 the signed table gives the collective catering the same amounts in those months.
+`turismo-federalberghi` has them both at level 5. In the first the pay was typed
+whole: typed pay, own rates, so it counts for INPS, tax, net and TFR. The second runs
+on the program's table of October 2015 with nothing typed.
+`commercio-confcommercio` has them both at level 4: in the first the two elements of an
+employer outside the funds were typed, 16.00 and 5.35; in the second nothing was typed.
+`terziario-confesercenti` has them at level IV, on typed pay, and at level VI, on the
+pay table the program has for Commercio Confcommercio, with nothing typed. The one of
+`dmo-federdistribuzione`, level III, runs on that same table. The program has no table
+of its own for these two CCNLs; the amounts of Commercio are the same at those levels
+and dates, which was checked row by row. Two rows are not: level II (1701.07 against
+1701.04 from November 2025) and the allowance of the quadri (260.77 against 260.76).
+Such a packet proves the amounts and the rules of INPS, tax and TFR, not the clauses
+proper to the CCNL: its `limits` list where the two texts part.
 
 The three ordinary months of domestic work run on the pay table and the INPS
 rows of the program: no amount was typed. The INPS band was, and the hours of

@@ -6,6 +6,7 @@ from datetime import date
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.fixed_term.rules import with_fixed_term_pay
+from ccnl_engine.compensation.home_work.rules import with_home_work
 from ccnl_engine.compensation.intermittent.rules import with_intermittent_pay
 from ccnl_engine.compensation.service_percentage.rules import with_role_pay
 
@@ -27,7 +28,10 @@ def with_worker_pay(
     period_id, period = request.period_id, request.employment_period
     return with_intermittent_pay(
         with_role_pay(
-            with_fixed_term_pay(ccnl, category, request.contract_type),
+            with_home_work(
+                with_fixed_term_pay(ccnl, category, request.contract_type),
+                request.roles,
+            ),
             request.roles,
             request.level_code,
         ),

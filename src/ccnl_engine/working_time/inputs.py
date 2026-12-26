@@ -25,6 +25,7 @@ if TYPE_CHECKING:
 _ZERO = Decimal(0)
 #: Hours of a month of 31 days: no event of a month can exceed them.
 _HOURS_IN_A_MONTH = Decimal(31 * 24)
+_FLAGS = ("in_periodic_shift", "non_occasional", "banked", "third_shift_week")
 
 __all__ = [
     "HolidayWorkEvent",
@@ -45,8 +46,7 @@ class OvertimeEvent:
         event_date: Calendar date the overtime was worked; the events of one
             date fill in order the daily tiers of the CCNL.
         hours: Overtime hours, above 0 and at most 744 (a month of 31 days).
-        hourly_rate: Base hourly rate in EUR, above 0; ``None`` derives it
-            from the CCNL hourly base (the run is rejected without one).
+        hourly_rate: Base hourly rate in EUR, above 0; ``None``: the CCNL's.
         multiplier: Overtime multiplier applied to the hourly rate (e.g.
             ``1.25`` for 25% supplement), at least 0 (Commercio art. 149).
             ``None`` derives it from the CCNL band of ``kind`` as ``1 +
@@ -74,10 +74,12 @@ class OvertimeEvent:
         daily_hours_before: Hours already worked in the day before this event,
             ordinary and overtime, for tiers on them (Portieri art. 53 c. 2).
         yearly_overtime_hours_before: The year's earlier hours of the kind.
-        weekly_supplementary_hours_before: Supplementary hours of the week
-            before this event, when an earlier run paid them (Autoscuole).
+        weekly_supplementary_hours_before: The week's, paid by an earlier run.
         annual_overtime_hours_before: The same of every kind, for a yearly
             limit (ANCE art. 19: 250 hours); ``None`` checks no limit.
+        third_shift_week: Whether a worker who rotates is on the third shift that
+            week, where a CCNL has another hour (Area comunicazione art. 60: the
+            month over 156); ``None`` pays the hour of the other weeks, with a notice.
     """
 
     event_date: date
@@ -97,6 +99,7 @@ class OvertimeEvent:
     annual_overtime_hours_before: Decimal | None = None
     daily_hours_before: Decimal | None = None
     weekly_supplementary_hours_before: Decimal | None = None
+    third_shift_week: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "overtime"
@@ -134,7 +137,7 @@ class OvertimeEvent:
                 minimum=_ZERO,
                 optional=True,
             )
-        for name in ("in_periodic_shift", "non_occasional", "banked"):
+        for name in _FLAGS:
             value = getattr(self, name)
             if value is not None:
                 require_bool(value, f"OvertimeEvent.{name}", feature=feature)
@@ -154,20 +157,18 @@ class NightShiftEvent:
     Attributes:
         event_date: Calendar date the night hours were worked.
         supplement_amount: Supplement for the night hours in EUR, >= 0;
-            reported as caller-supplied.  ``None`` (the default) derives it
-            from the CCNL night band and hourly base, ``hours`` required;
-            the run is rejected when the CCNL has none the engine applies.
+            reported as caller-supplied.  ``None`` (the default) derives it from
+            the CCNL night band and hourly base, ``hours`` required.
         hours: Ordinary night hours, above 0 and at most 744.
         before_22: Whether the hours fall before 22:00, which a CCNL may pay
             at a lower night rate (Confapi art. 29 row b).
         shifts: Night turns worked, for a CCNL that pays the turn (scuola
-            Tabella E1.8); ``None`` when not stated.
-        service: The kind of night service, by the code of the CCNL band
-            (Farmacie art. 19: ``doors_open``, ``doors_closed`` and their
-            ``_beyond_8`` hours), for a CCNL that pays it by the service;
-            ``None`` when not stated.
+            Tabella E1.8).
+        service: The kind of night service, by the code of the CCNL band, for
+            a CCNL that pays it by the service (Farmacie art. 19: ``doors_open``).
         regular: Whether the work is not occasional, which puts its pay in the
             TFR of a CCNL silent on it; ``None`` counts as occasional.
+        third_shift_week: As :attr:`OvertimeEvent.third_shift_week`.
     """
 
     event_date: date
@@ -177,6 +178,7 @@ class NightShiftEvent:
     shifts: int | None = None
     service: str | None = None
     regular: bool | None = None
+    third_shift_week: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         check_supplement(
@@ -188,6 +190,7 @@ class NightShiftEvent:
             self.shifts,
             self.service,
             self.regular,
+            self.third_shift_week,
         )
         require_bool(self.before_22, "NightShiftEvent.before_22", feature="night_shift")
 
@@ -206,15 +209,13 @@ class HolidayWorkEvent:
             CCNL band of ``kind`` and hourly base, ``hours`` required.
         hours: Hours worked that day, above 0 and at most 744.
         kind: Which holiday or rest-day work the hours are.
-        in_periodic_shift: Whether the worker is a turnista (rotating-shift
-            worker); ``None`` when unknown. Required only by bands excluding
-            such workers, even if these particular hours are outside a turn.
-        shifts: Turns worked that day, for a CCNL that pays the turn (scuola
-            Tabella E1.8); ``None`` when not stated.
-        service: The band of a CCNL that pays it by the service (Farmacie
-            municipalizzate art. 13: the first 96 hours of the year or beyond).
+        in_periodic_shift: Whether the worker is a turnista, required only by
+            bands excluding such workers, even for hours outside a turn.
+        shifts: Turns worked that day, for a CCNL that pays the turn (scuola).
+        service: The band of a CCNL that pays it by the service (Farmacie).
         regular: Whether the work is not occasional, which puts its pay in the
             TFR of a CCNL silent on it; ``None`` counts as occasional.
+        third_shift_week: As :attr:`OvertimeEvent.third_shift_week`.
     """
 
     event_date: date
@@ -225,6 +226,7 @@ class HolidayWorkEvent:
     shifts: int | None = None
     service: str | None = None
     regular: bool | None = None
+    third_shift_week: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "holiday_work"
@@ -237,6 +239,7 @@ class HolidayWorkEvent:
             self.shifts,
             self.service,
             self.regular,
+            self.third_shift_week,
         )
         kind = parse_enum(
             self.kind, HolidayWorkKind, "HolidayWorkEvent.kind", feature=feature
@@ -261,14 +264,11 @@ class ShiftWorkEvent:
         event_date: Calendar date the shift was worked.
         supplement_amount: Shift allowance in EUR, >= 0; reported as
             caller-supplied.  ``None`` (the default) derives it from the
-            CCNL band of ``kind`` and hourly base, ``hours`` and ``kind``
-            required.
+            CCNL band of ``kind`` and hourly base, both then required.
         hours: Hours of the shift, above 0 and at most 744.
         kind: The shift of the rotation; ``None`` when not stated.
-        shifts: Days of shift worked, for a CCNL that pays the day of shift
-            (Sanità art. 67 c. 2: "per ogni giornata di effettivo lavoro").
-        service: The kind of rotation, by the code of the CCNL band, for a
-            CCNL that pays it by the rotation (Mobilità AF art. 30).
+        shifts: Days of shift worked (Sanità); 0 on a paid day off (Chimica PMI).
+        service: The kind of rotation, by the code of the CCNL band (Mobilità AF).
         regular: Whether the work is not occasional, which puts its pay in the
             TFR of a CCNL silent on it; ``None`` counts as regular.
     """

@@ -30,6 +30,7 @@ from ccnl_engine.leave.accrual.ferie.rules import leave_year
 from ccnl_engine.leave.accrual.models import MonthService
 from ccnl_engine.leave.accrual.ramp import ramp_factor
 from ccnl_engine.leave.permit.seniority.rules import seniority_hours
+from ccnl_engine.leave.qualification.rules import ferie_months
 from ccnl_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
@@ -44,6 +45,8 @@ __all__ = ["accrue_month", "month_service"]
 _ZERO = Decimal(0)
 _TWELVE = Decimal(12)
 _SUNDAY = 6
+#: Weeks of ferie of the law (D.Lgs. 66/2003 art. 10), which any sickness matures.
+_LEGAL_WEEKS = 4
 
 
 def month_service(
@@ -98,8 +101,10 @@ def _ferie(
 
     Returns:
         The twelfths of the days served, each day that suspends the accrual a
-        twenty-sixth under that rule; ``None`` when the CCNL states no accrual
-        of the ferie.
+        twenty-sixth under that rule; in a month with sick days past the
+        comporto that stop the ferie of the CCNL, no less than the four weeks of
+        the law on every day served; ``None`` when the CCNL states no accrual of
+        the ferie.
     """
     accrual = rules.ferie_accrual
     if accrual is None:
@@ -108,11 +113,19 @@ def _ferie(
         accrual.month_credit, facts.employment or facts.service, facts.service, before
     )
     day = facts.last_day
-    days = rules.annual_days(facts.seniority_months, day, facts.roles)
+    days = rules.annual_days(ferie_months(rules, facts), day, facts.roles)
     known = facts.seniority_months is not None or not rules.days_depend_on_seniority(
         day
     )
-    return days * credited, exact and known, summed
+    own = facts.ferie_service
+    if own is None:
+        return days * credited, exact and known, summed
+    within, sure, _ = paid_month_credit(
+        accrual.month_credit, facts.employment or facts.service, own, before
+    )
+    legal = min(days, Decimal(_LEGAL_WEEKS * facts.week_days))
+    twelfths = legal * credited + (days - legal) * within
+    return twelfths, exact and known and (sure or not own.served), summed
 
 
 def _month(
@@ -153,10 +166,12 @@ def _permit(
     """
     if permit.patron_day:
         return (*_patron(permit, facts), before)
-    service = facts.service
+    service = facts.permit_service or facts.service
     if permit.absences_by_day:
         service = facts.employment or service
     credited, exact, summed = _month(permit, facts, service, before)
+    if facts.permit_service is not None and not service.served:
+        exact = service.known
     if permit.abolished_festivities:
         credited, exact = festivity_twelfths(facts.festivities), service.known
     ratio = Decimal(1)

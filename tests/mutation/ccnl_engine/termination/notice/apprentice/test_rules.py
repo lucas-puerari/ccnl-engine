@@ -8,9 +8,15 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.events import NoticeIndemnityEvent
-from ccnl_engine.termination.notice.apprentice.rules import apprentice_end_period
+from ccnl_engine.inputs import Apprentice, FixedTerm, Permanent
+from ccnl_engine.termination.notice.apprentice.rules import (
+    apprentice_end_period,
+    apprentice_notice,
+)
+from ccnl_engine.termination.notice.band.models import NoticeBand
 
 if TYPE_CHECKING:
     from ccnl_engine.termination.notice.services import NoticeTerms
@@ -91,3 +97,40 @@ def test_no_notice_of_the_term(
     assert (
         apprentice_end_period(NoticeIndemnityEvent(received), terms, _D, ended) is None
     )
+
+
+_RULES = load_ccnl("chimica-affini-pmi-unionchimica").work_rules
+_BAND = NoticeBand(levels=("4",), causes=(_D,), days=15)
+_OWN = NoticeBand(levels=("4",), causes=(_D,), months=1)
+
+
+@pytest.mark.parametrize(
+    ("contract", "own", "expected"),
+    [
+        (Apprentice(8), (_OWN,), _OWN),
+        (Apprentice(8), (), _BAND),
+        (Permanent(), (_OWN,), _BAND),
+        (FixedTerm(), (_OWN,), _BAND),
+    ],
+    ids=["apprentice", "no-bands-of-his-own", "kept-on", "fixed-term"],
+)
+def test_the_bands_of_the_contract(
+    contract: Apprentice | Permanent | FixedTerm,
+    own: tuple[NoticeBand, ...],
+    expected: NoticeBand,
+) -> None:
+    """The bands of the apprentices are for a contract of apprenticeship only."""
+    assert _RULES is not None
+    assert _RULES.notice is not None
+    rules = _RULES.notice.model_copy(
+        update={"bands": (_BAND,), "apprentice_bands": own}
+    )
+    found = apprentice_notice(rules, contract)
+
+    assert found is not None
+    assert found.bands == (expected,)
+
+
+def test_no_notice_in_the_ccnl_stays_none() -> None:
+    """Nothing to choose from."""
+    assert apprentice_notice(None, Apprentice(8)) is None

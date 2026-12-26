@@ -22,6 +22,7 @@ from ccnl_engine.events import (
     LeaveTakenEvent,
     MaternityLeaveEvent,
     MilitaryRecallEvent,
+    PaternityLeaveEvent,
     PollingDutyEvent,
     SicknessEpisode,
     StudyPermitEvent,
@@ -113,6 +114,7 @@ def _ctx(
         _ctx(events=(object(), _ILLNESS)),
         _ctx(events=(_INJURY,)),
         *(_ctx(events=(event,)) for event in _LEAVES),
+        _ctx(events=(PaternityLeaveEvent((_DAY,)),)),
         _ctx(month=12, carryover=False),
         _ctx(month=6, carryover=True),
     ],
@@ -128,6 +130,7 @@ def _ctx(
         "permit",
         "study",
         "polls",
+        "paternity",
         "december",
         "june",
     ],
@@ -146,7 +149,8 @@ def test_a_run_that_pays_the_share_asks_the_average(ctx: RunContext) -> None:
         "50% of a diaria fissa agreed with the worker is pay for the extra "
         "months, the ferie, the paid permits, the sickness, injury, maternity "
         "and gender-violence leave (in the last at the employer's charge, as "
-        "the law does not say that INPS refunds it) and the indemnities of the "
+        "the law does not say that INPS refunds it), for the TFR of these and of "
+        "the compulsory paternity leave, and the indemnities of the "
         "termination, and its monthly average is not stated: the run pays none; "
         "state PeriodFacts.agreed_diaria_average, zero for a worker without a "
         "diaria fissa"

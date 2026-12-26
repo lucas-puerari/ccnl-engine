@@ -49,6 +49,7 @@ from ccnl_engine.inputs import (
     EmploymentPeriod,
     FamilyComposition,
     FixedTerm,
+    HomeWorkFacts,
     InpsBaseYtd,
     NaspiCase,
     NaspiExclusion,
@@ -175,6 +176,32 @@ def _edilizia_operaio(province: str | None) -> PeriodInput:
     return replace(_january(employment), facts=facts)
 
 
+def _saturday_absence(week_days: int | None) -> PeriodInput:
+    """Build the January run of Commercio VII without pay on the 16th and 17th.
+
+    The month pays less than the INPS minimum; Friday and Saturday are one
+    day of a week of five and two of a week of six.
+
+    Returns:
+        The run with the days of the week, or without them.
+    """
+    employment = replace(
+        CONCIA_D2,
+        ccnl_id="commercio-confcommercio",
+        level_code="7",
+        full_time_week_days=week_days,
+    )
+    absence = AbsenceEvent(
+        date(2026, 1, 16),
+        Decimal(16),
+        end_date=date(2026, 1, 17),
+        suspends_accrual=False,
+        no_pay_due=True,
+        working_days=2,
+    )
+    return _january(employment, events=(absence,))
+
+
 def _panificazione(province: str | None) -> PeriodInput:
     """Build the January run of a panificazione operaio of level A2.
 
@@ -194,12 +221,19 @@ def _panificazione(province: str | None) -> PeriodInput:
     return replace(run, facts=replace(run.facts, work_province=province))
 
 
-def _portieri(lodging: ServiceLodging | None) -> PeriodInput:
+#: The lifts of the building with the on-call duty a full-time contract includes.
+_ON_CALL = {"on_call": Decimal(1), "lifts": Decimal(2)}
+
+
+def _portieri(
+    lodging: ServiceLodging | None, tasks: dict[str, Decimal] | None = None
+) -> PeriodInput:
     """Build the January run of a Portieri A2 with a service lodging.
 
     The lodging stated in full adds its fringe benefit; one left out, or
     without its rendita or expenses, adds the non-blocking notice
-    ``service_lodging``, no blocker.
+    ``service_lodging``, no blocker.  So does the notice of the tasks left
+    unstated.
 
     Returns:
         The run with every other fact explicit.
@@ -210,6 +244,7 @@ def _portieri(lodging: ServiceLodging | None) -> PeriodInput:
         level_code="A2",
         category=None,
         service_lodging=lodging,
+        assigned_tasks=tasks,
     )
     return _january(employment)
 
@@ -288,6 +323,23 @@ def _service_percentage(received: Decimal | None) -> PeriodInput:
     facts = replace(
         FACTS, service_percentage_pay=received, paid_holiday_days=PaidHolidayDays(2)
     )
+    return replace(_january(employment), facts=facts)
+
+
+def _home_work(work: HomeWorkFacts | None) -> PeriodInput:
+    """Build the January run of a home worker of the Area comunicazione.
+
+    Returns:
+        The run with every other fact explicit.
+    """
+    employment = replace(
+        CONCIA_D2,
+        ccnl_id="comunicazione-artigianato-confartigianato",
+        level_code="4",
+        category=WorkerCategory.OPERAIO,
+        roles=frozenset({"lavorante_a_domicilio"}),
+    )
+    facts = replace(FACTS, home_work=work, presence_days=20)
     return replace(_january(employment), facts=facts)
 
 
@@ -993,6 +1045,18 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
             "service_percentage_pay",
         ),
     ),
+    "PeriodFacts.home_work": (
+        DefaultCase(
+            _home_work(HomeWorkFacts(Decimal(0))), _home_work(None), "home_work"
+        ),
+    ),
+    "HomeWorkFacts.measured_hours": (
+        DefaultCase(
+            _home_work(HomeWorkFacts(Decimal(1300), measured_hours=Decimal(80))),
+            _home_work(HomeWorkFacts(Decimal(1300))),
+            "measured_hours",
+        ),
+    ),
     "PeriodFacts.hourly_pay_elements": (
         DefaultCase(_par_expiry(Decimal(0)), _par_expiry(None), "hourly_pay_elements"),
     ),
@@ -1020,8 +1084,16 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
             "meal_benefit_days",
         ),
     ),
+    "Employment.full_time_week_days": (
+        DefaultCase(
+            _saturday_absence(5), _saturday_absence(None), "full_time_week_days"
+        ),
+    ),
     "Employment.work_pattern": (
         DefaultCase(_domestic(_MONDAY_TO_FRIDAY), _domestic(None)),
+    ),
+    "Employment.assigned_tasks": (
+        DefaultCase(_portieri(_LODGING, _ON_CALL), _portieri(_LODGING)),
     ),
     "Employment.service_lodging": (DefaultCase(_portieri(_LODGING), _portieri(None)),),
     "ServiceLodging.cadastral_income": (

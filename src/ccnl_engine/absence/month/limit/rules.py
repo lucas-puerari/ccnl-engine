@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.hour.rules import beyond_its_dates
 from ccnl_engine.absence.month.rules import deduction_limit, paid_quotas
 from ccnl_engine.pay_item.rounding.policies import money
 
@@ -26,10 +27,6 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.inputs import AbsenceEvent
 
 __all__ = ["MonthLimit", "hours_deducted", "touched"]
-
-#: Most hours of absence one date can stand for: past them the dates stated
-#: are not those of the hours.  A bound of the engine, above any shift.
-_DAY_HOURS = 12
 
 
 @dataclass(frozen=True)
@@ -50,6 +47,8 @@ class MonthLimit:
         cap: Pay of the run, which no deduction exceeds.
         one: The day ``per_day`` leaves, in days of ``quota``: a day of eight
             hours is two of a month that ends at four.
+        out: Payable days out of the employment the pay has lost already, in
+            days of ``quota``.
     """
 
     pay: Decimal
@@ -61,6 +60,7 @@ class MonthLimit:
     per_day: bool
     cap: Decimal
     one: Decimal | int = 1
+    out: Decimal | int = 0
 
     def amount(self, more: int = 0) -> Decimal:
         """Return the limit when the absences hold ``more`` days whole.
@@ -76,7 +76,8 @@ class MonthLimit:
 
     def _limit(self, left: Decimal | int) -> Decimal:
         paid = paid_quotas(left, per_day=self.per_day, one=self.one)
-        return money(deduction_limit(self.pay, self.quota, paid, self.month))
+        limit = deduction_limit(self.pay, self.quota, paid, self.month, self.out)
+        return money(limit)
 
 
 def touched(
@@ -96,7 +97,7 @@ def touched(
     days = set(absent)
     for event in absences:
         in_days = event.working_days is not None or event.no_pay_due
-        if not in_days and event.hours > _DAY_HOURS * len(event.days):
+        if not in_days and beyond_its_dates(event):
             return frozenset(month)
         days.update(event.days)
     return frozenset(days)

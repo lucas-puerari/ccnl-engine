@@ -413,6 +413,17 @@
       ]
     },
     {
+      "id": "injury",
+      "variant": "waiting_days_vertical",
+      "clause": "Articolo 191 comma 3",
+      "text": 0,
+      "page": 134,
+      "quote": "sessanta per cento della normale retribuzione giornaliera per i tre giorni",
+      "requirement_ids": [
+        "injury_waiting_days_vertical"
+      ]
+    },
+    {
       "id": "parental_leave",
       "variant": "hourly",
       "clause": "Articolo 201",
@@ -1081,6 +1092,17 @@
       "quote": "aliquota aggiuntiva dello 0,77%",
       "requirement_ids": [
         "sickness_inps_employer_topup"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "waiting_days_vertical",
+      "clause": "Articolo 190 comma 3 lettera b",
+      "text": 0,
+      "page": 134,
+      "quote": "(periodo di carenza) qualora la durata della malattia superi i cinque giorni",
+      "requirement_ids": [
+        "sickness_waiting_days_vertical"
       ]
     },
     {

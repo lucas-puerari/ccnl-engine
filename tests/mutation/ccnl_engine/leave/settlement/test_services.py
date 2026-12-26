@@ -15,11 +15,11 @@ from ccnl_engine.decision.models import (
     IssueCause,
 )
 from ccnl_engine.event.total.handlers import _EventTotals
+from ccnl_engine.leave.accrual.ferie.models import FerieAccrual
 from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from ccnl_engine.leave.deadline.models import PermitDeadline
 from ccnl_engine.leave.handlers import LeaveTerms
 from ccnl_engine.leave.models import (
-    FerieAccrual,
     LeaveRules,
     LeaveTermination,
 )
@@ -217,46 +217,16 @@ def test_nothing_left_is_a_final_zero() -> None:
         (_account(), _terms(rules=None), "leave_accrual_not_modelled"),
         (_account(known=False), _terms(), "leave_history_unknown"),
         (
-            LeaveAccount((
-                LeaveBalance(LeaveBucket.FERIE, 2026, Decimal(0), Decimal(12)),
-            )),
-            _terms(),
-            "leave_taken_beyond_accrual",
-        ),
-        (
             _account(),
             _terms(rules=_RULES.model_copy(update={"termination": None})),
             "termination_basis_not_sourced",
-        ),
-        (_account(), _terms(divisor=None), "permit_basis_not_sourced"),
-        (
-            _account(),
-            _terms(
-                rules=_RULES.model_copy(
-                    update={"termination": LeaveTermination(permits_hourly=True)}
-                )
-            ),
-            "termination_basis_not_sourced",
-        ),
-        (
-            _account(),
-            _terms(
-                rules=_RULES.model_copy(
-                    update={
-                        "termination": LeaveTermination(
-                            ferie_divisor=Decimal(26), permits_hourly=False
-                        )
-                    }
-                )
-            ),
-            "permit_basis_not_sourced",
         ),
     ],
 )
 def test_residual_without_a_basis_is_not_paid(
     account: LeaveAccount, terms: SettlementTerms, reason: str
 ) -> None:
-    """No accrual, no history, an overdraft or no basis: incomplete, nothing paid."""
+    """No accrual, no history or no basis at all: incomplete, nothing paid."""
     settlement = settle_leave(account, terms)
 
     assert settlement.items == ()
@@ -441,6 +411,49 @@ def test_an_inexact_excess_is_an_estimate() -> None:
     assert decision.reason_code == "residual_leave_estimated"
 
 
+def _clauses(*, ferie: int | None, hourly: bool) -> LeaveRules:
+    divisor = None if ferie is None else Decimal(ferie)
+    basis = LeaveTermination(ferie_divisor=divisor, permits_hourly=hourly)
+    return _RULES.model_copy(update={"termination": basis})
+
+
+_NO_PERMITS = "permit_basis_not_sourced"
+_NO_FERIE = "termination_basis_not_sourced"
+
+
+@pytest.mark.parametrize(
+    ("rules", "divisor", "bucket", "reason", "paid"),
+    [
+        (_RULES, None, LeaveBucket.EX_FESTIVITA, _NO_PERMITS, "800.40"),
+        (_clauses(ferie=26, hourly=False), 168, "ex_festivita", _NO_PERMITS, "800.40"),
+        (_clauses(ferie=None, hourly=True), 168, "ferie", _NO_FERIE, "113.25"),
+    ],
+    ids=["no-divisor", "no-permits", "no-ferie"],
+)
+def test_a_bucket_without_a_basis_leaves_the_other_paid(
+    rules: LeaveRules, divisor: int | None, bucket: str, reason: str, paid: str
+) -> None:
+    """800.40 of ferie or 113.25 of permits: the other bucket stays open."""
+    hours = None if divisor is None else Decimal(divisor)
+    settlement = settle_leave(_account(), _terms(rules, divisor=hours))
+
+    assert [i.amount for i in settlement.items] == [Decimal(paid)]
+    assert settlement.inps_base == settlement.tfr_base == Decimal(paid)
+    assert settlement.decision.amount == Decimal(paid)
+    assert (settlement.decision.status, settlement.decision.reason_code) == (
+        CalculationStatus.INCOMPLETE,
+        reason,
+    )
+    assert [b.bucket for b in settlement.account.unsettled()] == [bucket]
+    (issue,) = settlement.issues
+    assert (issue.code, issue.cause, issue.blocks) == (reason, IssueCause.RULE, True)
+    left = "11.67 days" if bucket == "ferie" else "10.67 hours"
+    assert issue.message == (
+        f"{bucket}: {left} left, and the CCNL read gives no basis to value them: "
+        "they are left out and not paid; pay them outside the engine"
+    )
+
+
 @pytest.mark.parametrize(
     ("rules", "bucket", "recover", "reason"),
     [
@@ -453,18 +466,59 @@ def test_an_inexact_excess_is_an_estimate() -> None:
 def test_an_excess_that_is_not_settled(
     rules: LeaveRules, bucket: LeaveBucket, recover: bool | None, reason: str
 ) -> None:
-    """Without the choice, the clause or for the permits: nothing is settled."""
+    """Without the choice, the clause or for the permits: the hour left is paid."""
     account = _overdrawn(bucket)
     settlement = settle_leave(account, replace(_terms(rules), recover_excess=recover))
 
-    assert (settlement.items, settlement.account) == ((), account)
+    assert [i.amount for i in settlement.items] == [Decimal("10.62")]
+    assert [b.bucket for b in settlement.account.unsettled()] == [bucket]
+    assert settlement.decision.status is CalculationStatus.INCOMPLETE
     assert settlement.decision.reason_code == reason
-    facts = [(i.fact, i.blocks) for i in settlement.issues]
-    assert facts == ([("recover_excess_ferie", True)] if recover is None else [])
+    (issue,) = settlement.issues
+    assert (issue.fact, issue.blocks) == (
+        "recover_excess_ferie" if recover is None else None,
+        True,
+    )
+
+
+def test_the_excess_left_out_is_named() -> None:
+    """The bucket, its two days and that no other bucket pays for them."""
+    (issue,) = settle_leave(_overdrawn(), _terms()).issues
+
+    assert (issue.code, issue.capability, issue.status, issue.cause) == (
+        "leave_taken_beyond_accrual",
+        "termination_residual_leave",
+        CalculationStatus.INCOMPLETE,
+        IssueCause.CONDITION,
+    )
+    assert issue.message == (
+        "ferie: 2.00 days taken beyond the accrual, and no clause read lets the "
+        "employer withhold them: they are left out, neither withheld nor set off "
+        "against the leave of the other buckets; check the balance"
+    )
+
+
+def test_two_faulty_buckets_are_both_named() -> None:
+    """Ferie overdrawn and permits without a divisor: nothing paid, two blockers."""
+    account = LeaveAccount((
+        LeaveBalance(LeaveBucket.FERIE, 2026, _ZERO, Decimal(12)),
+        LeaveBalance(LeaveBucket.ROL, 2026, Decimal(12), _ZERO),
+    ))
+    settlement = settle_leave(account, _terms(divisor=None))
+
+    assert (settlement.items, settlement.account) == ((), account)
+    assert (settlement.decision.reason_code, settlement.decision.amount) == (
+        "leave_taken_beyond_accrual",
+        None,
+    )
+    assert [i.code for i in settlement.issues] == [
+        "leave_taken_beyond_accrual",
+        "permit_basis_not_sourced",
+    ]
 
 
 def test_the_missing_choice_is_named() -> None:
-    """The issue says what to state and that nothing is settled."""
+    """The issue says what to state and that the ferie alone are left out."""
     (issue,) = settle_leave(_overdrawn(), _terms(_CLAUSE)).issues
     assert (issue.code, issue.capability, issue.status) == (
         "missing_fact",
@@ -474,5 +528,6 @@ def test_the_missing_choice_is_named() -> None:
     assert issue.message == (
         "the ferie taken exceed those accrued and the CCNL lets the employer "
         "withhold the days in excess at the end of the employment: state "
-        "EmploymentPeriod.recover_excess_ferie; nothing is settled"
+        "EmploymentPeriod.recover_excess_ferie; until then the ferie are left "
+        "out and the other leave is settled"
     )

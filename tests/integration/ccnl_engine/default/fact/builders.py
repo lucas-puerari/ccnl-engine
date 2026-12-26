@@ -1163,6 +1163,49 @@ def _diaria_days(days: Decimal | None) -> PeriodInput:
     return _operatore(facts)
 
 
+def _piecework_average(average: Decimal | None) -> PeriodInput:
+    """Return the March run of a pieceworker of Federmeccanica, two days ill.
+
+    Returns:
+        The run, the average hourly profit given.
+    """
+    employment = replace(
+        _EMPLOYMENT,
+        ccnl_id="metalmeccanico-federmeccanica",
+        level_code="C3",
+        category=WorkerCategory.OPERAIO,
+        roles=frozenset({"cottimista"}),
+    )
+    illness = SicknessEpisode("E1", date(2026, 3, 9), date(2026, 3, 10))
+    return replace(
+        _march(PeriodState.zero()),
+        employment=employment,
+        facts=PeriodFacts(events=(illness,), piecework_hourly_average=average),
+    )
+
+
+def _shift_average(average: Decimal | None) -> PeriodInput:
+    """Return the tredicesima of an Unimatica level 5 on ten shifts a week.
+
+    Returns:
+        The December run, the average of the shift premiums given.
+    """
+    return replace(
+        _march(PeriodState.zero()),
+        run=PayrollRun.thirteenth(2026, 12),
+        payment_date=date(2026, 12, 18),
+        employment=replace(
+            _EMPLOYMENT,
+            ccnl_id="informatica-pmi-unimatica",
+            level_code="5",
+            category=WorkerCategory.OPERAIO,
+            roles=frozenset(),
+            weekly_shifts=10,
+        ),
+        facts=PeriodFacts(shift_premium_average=average),
+    )
+
+
 def _polling_duty(rest: bool | None) -> PeriodInput:
     """Return the March run of a Commercio level 4 at a polling station.
 
@@ -1572,8 +1615,18 @@ def sickness_cases[C](
         "PeriodFacts.agreed_diaria_average": (
             case(_diaria_ferie(Decimal(1000)), _diaria_ferie(None)),
         ),
+        "PeriodFacts.piecework_hourly_average": (
+            case(_piecework_average(Decimal("1.50")), _piecework_average(None)),
+        ),
         "PeriodFacts.agreed_diaria_days": (
             case(_diaria_days(Decimal(2)), _diaria_days(None)),
+        ),
+        "PeriodFacts.shift_premium_average": (
+            case(
+                _shift_average(Decimal("191.36")),
+                _shift_average(None),
+                "shift_premium_average",
+            ),
         ),
         "BoardTakenEvent.live_in_charged": tuple(
             case(_live_in(charged), _live_in(None), "live_in_charged")

@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
     from ccnl_engine.default.models import FieldDefault
 
-__all__ = ["FROM_CCNL", "OCCASIONAL", "OVERTIME_DEFAULTS"]
+__all__ = ["FROM_CCNL", "OCCASIONAL", "OVERTIME_DEFAULTS", "third_shift_week"]
 
 OCCASIONAL = (
     "occasional work, out of the TFR where the CCNL is silent, with the notice "
@@ -21,6 +21,23 @@ FROM_CCNL = (
     "the value the CCNL sets, derived from its sourced rule; where the CCNL "
     "sets none the engine applies, the event is rejected"
 )
+
+
+def third_shift_week(feature: str) -> FieldDefault:
+    """Return the default of ``third_shift_week`` on the events of ``feature``.
+
+    Returns:
+        A reported fact, for the CCNL that has another hour in that week.
+    """
+    return requires_fact(
+        feature,
+        "event.third_shift_week",
+        FactEnforcement.REPORTED,
+        "the hour of the other weeks, with the notice third_shift_week_unknown "
+        "where the CCNL has another one in the week of the third shift (Area "
+        "comunicazione arts. 25 and 60: the month over 156)",
+    )
+
 
 #: Classification of the yearly facts of an overtime event.
 OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
@@ -75,6 +92,7 @@ OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
         "the CCNL pays at another rate to the turnisti (Telecomunicazioni art. "
         "30, at night) the issue overtime_shift_status_unknown",
     ),
+    "OvertimeEvent.third_shift_week": third_shift_week("overtime"),
     "OvertimeEvent.supplementary_hours_before": requires_fact(
         "overtime",
         "event.supplementary_hours_before",

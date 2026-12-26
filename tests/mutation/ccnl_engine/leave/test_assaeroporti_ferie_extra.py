@@ -51,6 +51,7 @@ def _ctx(
         full_time_weekly_hours=None,
         level_code="9",
         agreed_diaria_average=None,
+        shift_premium_average=None,
         employment_period=period,
     )
     contract = SimpleNamespace(

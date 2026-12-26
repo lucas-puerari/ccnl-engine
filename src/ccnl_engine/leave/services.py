@@ -16,7 +16,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.element.indemnity import indemnity_allowances
+from ccnl_engine.compensation.element.indemnity import indemnity_allowances, outside_tfr
 from ccnl_engine.compensation.presence.rules import ferie_day_rate
 from ccnl_engine.compensation.service_percentage.policies import service_percentage
 from ccnl_engine.decision.models import (
@@ -30,7 +30,12 @@ from ccnl_engine.leave.accrual.rules import accrue_month
 from ccnl_engine.leave.accrual.services import accrual_facts
 from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.leave.bank.services import accrue_banked, bank_payout
-from ccnl_engine.leave.deadline.rules import carries_permits, deadline_of, lapsing_year
+from ccnl_engine.leave.deadline.rules import (
+    PERMIT_CARRYOVER_UNKNOWN,
+    carries_permits,
+    deadline_of,
+    lapsing_year,
+)
 from ccnl_engine.leave.flexibility.services import (
     accrue_weeks,
     flexibility_payout,
@@ -41,6 +46,7 @@ from ccnl_engine.leave.hours.change.rules import ferie_share
 from ccnl_engine.leave.hours.services import day_ratio, hours_shares, taken_difference
 from ccnl_engine.leave.hours.unstated.rules import hours_notice
 from ccnl_engine.leave.inputs import LeaveTakenEvent
+from ccnl_engine.leave.qualification.rules import operaio_service_notice
 from ccnl_engine.leave.run.models import RunLeave
 from ccnl_engine.leave.settlement.models import (
     PERMIT_DEADLINE,
@@ -53,6 +59,7 @@ from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.variable_pay.reflection.services import run_pay_share
+from ccnl_engine.variable_pay.shift_premium.rules import shift_average_outside_tfr
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 if TYPE_CHECKING:
@@ -136,6 +143,8 @@ def _settlement_terms(
             ctx.request.held_roles,
         ),
         recover_excess=None if period is None else period.recover_excess_ferie,
+        outside_tfr=outside_tfr(chains.closing)
+        + shift_average_outside_tfr(ccnl, ctx.request),
     )
 
 
@@ -172,16 +181,19 @@ def run_leave(ctx: RunContext, bank_pay_change: Decimal) -> RunLeave:
     account = ctx.opening.accrual.leave
     terms = leave_terms(ctx)
     rules = terms.rules
+    notices: tuple[CalculationIssue, ...] = ()
     if ctx.run_kind is RunKind.REGULAR and rules is not None and rules.buckets:
-        account = accrue_month(account, rules, accrual_facts(ctx, rules))
+        facts = accrual_facts(ctx, rules)
+        account = accrue_month(account, rules, facts)
+        notices = operaio_service_notice(rules, facts)
         account = accrue_banked(account, rules, ctx.request.events)
     month = ctx.request.employer.flexibility_programme_month
     if rules is not None and rules.flexibility is not None:
         account = accrue_weeks(account, rules.flexibility, ctx.request.events, month)
     run = _paid(ctx, account, terms, bank_pay_change)
-    if terms.period_hours is None:
-        return run
-    return replace(run, issues=hours_notice(ctx.request, account, run.account))
+    if terms.period_hours is not None:
+        notices += hours_notice(ctx.request, account, run.account)
+    return replace(run, issues=notices)
 
 
 def _paid(
@@ -204,20 +216,6 @@ def _paid(
     pay = _settlement_terms(ctx, terms, account)
     settlement = settle_leave(rounded_ferie(account, terms.rules), pay)
     return RunLeave(settlement.account, settlement, hours=hours)
-
-
-#: The employer's choice for the permits of a year left untaken is unknown.
-PERMIT_CARRYOVER_UNKNOWN = CalculationIssue(
-    code="permit_carryover_unknown",
-    message=(
-        "the CCNL pays the permits not taken within their year at its end or "
-        "at the deadline of the next year, at the employer's choice: state "
-        "EmployerProfile.permit_carryover; nothing is paid"
-    ),
-    status=CalculationStatus.PROVISIONAL,
-    fact="permit_carryover",
-    capability=PERMIT_DEADLINE,
-)
 
 
 def _deadline_payout(

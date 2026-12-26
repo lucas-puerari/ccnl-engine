@@ -162,7 +162,10 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   (`work_injury_item` when the CCNL makes the employer advance it), and the
   CCNL top-up. A CCNL can have a share of the indemnity advanced
   (`advanced_shares`): the decision states what INAIL pays the worker
-  (`indemnity_paid_by_insurer`). The daily base is the monthly pay over the
+  (`indemnity_paid_by_insurer`). An apprentice can be owed the net of the
+  INPS contributions of a qualified worker of the level the training leads to
+  (`apprentice_as_qualified`, Chimica affini PMI): the employer adds what INAIL
+  and the pay of the training lack to it. The daily base is the monthly pay over the
   hourly divisor, times a sixth of the full-time week: the one stated, else that
   of the CCNL divisor (Calzaturiero: 169 for 39 hours) or its `normal_week` (38
   in Elettrico, whose 168.60 holds for any week), else 40 hours. It holds a twelfth
@@ -184,6 +187,13 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   indemnity only on the days it is above the treatment (`whole_indemnity_kept`,
   Logistica art. 63 B cc. 8-9), the run pays them on those days alone.
 
+With a part time agreed on some days of the week (`Employment.work_pattern`) a
+waiting day without work due, paid less than whole, is neither taken off nor paid:
+D.P.R. 1124/1965 art. 73 owes the 60% on such days too, and the monthly pay already
+holds them at more than that. It is a declared reading. A holiday in those days keeps
+its own rule. A limit: from the fourth day a day off is still taken off and paid by
+INAIL.
+
 A top-up on the net pay grosses the insurer share up by the worker's INPS
 rate. A month whose employed days are all indemnified (after the injury
 day) has no INPS minimum base: the days are credited with figurative
@@ -191,15 +201,14 @@ contributions. A month partly indemnified has an undetermined minimum when
 its base is below the bound, as for any other absence.
 
 A CCNL states how long the maternity top-up lasts in one of three ways:
-`integration_days`, `integration_months` (months of the calendar from the
-first day of the leave) or `integration_whole_leave`, when the clause covers
-the compulsory leave with no length of its own. With the last one the top-up
-follows the dates of the event, so a late birth is topped up to its end. The
-run cannot tell why a leave is longer: an extension ordered under
-D.Lgs. 151/2001 art. 17 is topped up too when the event includes it. A
-following period at another rate has its own length, `next_integration_days` or
-`next_integration_months` (Logistica art. 64: half the pay for the sixth month,
-28 to 31 days).
+`integration_days`, `integration_months` (months of the calendar from the first day
+of the leave) or `integration_whole_leave`, when the clause covers the compulsory
+leave with no length of its own. With the last one the top-up follows the dates of
+the event, so a late birth is topped up to its end. The run cannot tell why a leave
+is longer: an extension ordered under D.Lgs. 151/2001 art. 17 is topped up too when
+the event includes it. A following period at another rate has its own length,
+`next_integration_days` or `next_integration_months` (Logistica art. 64: half the
+pay for the sixth month, 28 to 31 days).
 
 With `extra_months_withheld` (Tessile art. 95, nota a verbale n. 1) the part of
 the INPS indemnity for the 13th stays out of what is set against the top-up; the
@@ -260,20 +269,18 @@ causes in `suspended_on` (both by default). AGIDAE art. 87 c. 2 names
 sickness alone, so a work injury does not move its notice; a clause "nel caso
 di licenziamento" leaves a resignation notice alone.
 
-A CCNL may lengthen a resignation notice after the training the employer
-gave (`training_extensions`; CED art. 194: by level, the hours of training in
-the 36 months before the resignation, up to 16 or beyond, and the service).
-The hours are `EmploymentPeriod.training_hours` (0 for none, or when the
-employer waives the longer notice); without them a resignation at a level
-the training lengthens raises `notice_training_unknown`. An extension may name
-the categories it is for (Tessile PMI art. 12: at the second level the
-impiegati alone).
+A CCNL may lengthen a resignation notice after the training the employer gave
+(`training_extensions`; CED art. 194: by level, the hours of training in the 36
+months before the resignation, up to 16 or beyond, and the service). The hours are
+`EmploymentPeriod.training_hours` (0 for none, or when the employer waives the
+longer notice); without them a resignation at a level the training lengthens raises
+`notice_training_unknown`. An extension may name the categories it is for (Tessile
+PMI art. 12: at the second level the impiegati alone).
 
 A band may be for some contractual weekly hours (`weekly_hours_from`,
-`weekly_hours_below`; Lavoro domestico art. 40: 15 and 30 days from 25
-weekly hours, 8 and 15 below them): it applies to the worker whose
-`Employment.weekly_hours` fall within them, and without the hours the run
-raises `notice_weekly_hours_unknown`.
+`weekly_hours_below`; Lavoro domestico art. 40: 15 and 30 days from 25 weekly hours,
+8 and 15 below them): it applies to the worker whose `Employment.weekly_hours` fall
+within them, and without the hours the run raises `notice_weekly_hours_unknown`.
 
 A band may be for the acts received within some days (`acts_from`,
 `acts_until`, both inclusive; Pulizia artigianato art. 50: the operai days
@@ -309,31 +316,32 @@ The table shows examples, not the list: 125 CCNLs state a notice, each on
 its contract page. A CCNL that states none raises the `incomplete` rule
 issue `notice_rule_missing` on a `NoticeIndemnityEvent`.
 
-`NoticeIndemnityEvent(received_on)`, passed to the run of the month of the
-last day of the employment, pays the indemnity of the notice not worked
-when the employer owes it, by how the employment ends
-(`EmploymentPeriod.ended_by` and `just_cause`; a `missing_fact` when
-not stated): a dismissal without just cause
-or a death (art. 2118 c.c.), a resignation for just cause (art. 2119 c. 1).
-A dismissal for just cause and a mutual agreement owe none; a resignation
-without just cause makes the worker owe the unworked days at the measure of
-the indemnity, or at the monthly pay without the ratei of the extra months
-where the clause names that pay alone (`worker_debt_without_ratei`; Farmacie
-private art. 75): the employer states whether it withholds them
-(`NoticeIndemnityEvent.withheld_from_worker`, else `notice_owed_by_worker`
-names the fact), and the run then takes them off the net pay left after every
-other line, the TFR settled included, without moving the INPS base, the
-IRPEF taxable income or the TFR accrued (a provisional decision: no INPS or
-Agenzia delle Entrate text rules on it); what the net does not cover is
-reported (`notice_worker_debt_residual`); when the employer ended the notice of
-the resignation early by its own choice
-(`NoticeIndemnityEvent.ended_by_employer`), the worker owes nothing and the
-employer owes the days left where the CCNL says so (`early_end_indemnity`;
-Commercio art. 256), else the run raises `notice_early_end_rule_missing`; a
-resignation's resignation band needs the
-same facts as a dismissal (a CCNL notice, the service, the role when a band
-of the level is for roles), else the issue of the missing fact and no debt
-stated. Where the CCNL makes the worker who leaves a fixed-term contract
+`NoticeIndemnityEvent(received_on)`, passed to the run of the month of the last day
+of the employment, pays the indemnity of the notice not worked when the employer
+owes it, by how the employment ends (`EmploymentPeriod.ended_by` and `just_cause`; a
+`missing_fact` when not stated): a dismissal without just cause or a death (art.
+2118 c.c.), a resignation for just cause (art. 2119 c. 1). A dismissal for just
+cause and a mutual agreement owe none; a resignation without just cause makes the
+worker owe the unworked days at the measure of the indemnity, or at the monthly pay
+without the ratei of the extra months where the clause names that pay alone
+(`worker_debt_without_ratei`; Farmacie private art. 75): the employer states whether it
+withholds them (`NoticeIndemnityEvent.withheld_from_worker`, else
+`notice_owed_by_worker` names the fact), and the run then takes them off the net pay
+left after every other line, the TFR settled included, without moving the INPS base, the
+IRPEF taxable income or the TFR accrued (provisional: no INPS or Agenzia delle Entrate
+text rules on it); what the net does not cover is `notice_worker_debt_residual`; when
+the employer ended the notice of the resignation early by its own choice
+(`NoticeIndemnityEvent.ended_by_employer`), the worker owes nothing and the employer
+owes the days left where the CCNL says so (`early_end_indemnity`; Commercio art. 256),
+else the run raises `notice_early_end_rule_missing`; who resigns without notice soon
+after the firm changed owner (`NoticeIndemnityEvent.ownership_changed_on`) owes nothing
+and is paid a part of the indemnity of a dismissal where the CCNL says so
+(`ownership_change`; Unionchimica art. 49: a third to the quadri, within 90 days), taxed
+apart and out of the INPS and TFR bases, while a dismissal then doubles the notice
+(`ownership_doubling`; Portieri art. 143); a resignation's resignation band needs the
+same facts as a dismissal (a CCNL notice, the service, the role when a band of the level
+is for roles), else the issue of the missing fact and no debt stated.
+Where the CCNL makes the worker who leaves a fixed-term contract
 early, or is dismissed for his own fault, owe the pay left to the term
 (`fixed_term_end.worker_owes`; Turismo arts. 211 and 262 cc. 2-3), the same
 statement decides whether the run withholds it; a dismissal for just cause
@@ -462,9 +470,8 @@ unpaid absences of the run together, those without `hourly_rate`:
   hours of absence deduct 1,640.82, not 1,720.22, and leave the 8 hours worked.
   The clauses price the hours lost and do not leave work unpaid; their letter
   alone, the other reading, leaves nothing for that day.
-  The hours a daily divisor deducts at the hourly quota (Logistica art. 61
-  c. 3) have only the pay as a limit: 120 hours are 120/168. The hours
-  leave one quota to each payable day no absence touches: 176 hours from 1 to
+  [Hours of absence](work-rules-absence-hours.md) under a daily divisor leave one
+  quota to each payable day no absence touches: 176 hours from 1 to
   30 July deduct 2,027.76 too, and the 31st is paid. More than 12 hours for
   each date of the absence do not tell the days: the pay is their only limit.
 - **A clause of one quota for each day of absence comes first**

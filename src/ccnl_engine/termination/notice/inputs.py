@@ -70,12 +70,18 @@ class NoticeIndemnityEvent:
         hours_worked_last_year: Hours an intermittent worker worked in the
             year up to the dismissal, for a CCNL that measures his notice on
             them (FISM, Allegato 4 art. 13); ``None`` when not stated.
+        ownership_changed_on: Legal day the firm changed owner, for a CCNL
+            that pays who resigns without notice soon after it (Unionchimica
+            art. 49: the quadri, within 90 days) or doubles the notice of the
+            employer (Portieri art. 143 c. 4: the property of the building, or
+            the condominium formed on it, within a year); ``None`` for no change.
 
     Raises:
         InvalidInputError: When a day is not a date,
             ``withheld_from_worker`` or ``ended_by_employer`` is neither a
             bool nor ``None``, both are ``True``, the months are not a
-            whole number from 0 or the hours not a ``Decimal`` from 0.
+            whole number from 0, the hours not a ``Decimal`` from 0 or the
+            change of owner follows the act.
     """
 
     received_on: date
@@ -84,6 +90,7 @@ class NoticeIndemnityEvent:
     conventional_seniority_months: int | None = None
     ended_by_employer: bool | None = None
     hours_worked_last_year: Decimal | None = None
+    ownership_changed_on: date | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_date(
@@ -130,6 +137,13 @@ class NoticeIndemnityEvent:
             minimum=Decimal(0),
             optional=True,
         )
+        changed = self.ownership_changed_on
+        if changed is not None:
+            field = "NoticeIndemnityEvent.ownership_changed_on"
+            require_date(changed, field, feature=_NOTICE)
+            if changed > self.received_on:
+                msg = f"{field} must not follow received_on"
+                raise InvalidInputError(msg, field=field, feature=_NOTICE)
 
     @property
     def event_date(self) -> date:

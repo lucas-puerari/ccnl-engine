@@ -20,44 +20,21 @@ from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCau
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.termination.notice.band.models import NoticeBand
 from ccnl_engine.termination.notice.band.rules import applies, covers, fits, in_force
-from ccnl_engine.termination.notice.fixed_term.models import FixedTermEnd
+from ccnl_engine.termination.notice.fixed_term.models import (
+    FixedTermEnd,
+    FixedTermResignation,
+)
 from ccnl_engine.termination.notice.intermittent.models import IntermittentNotice
+from ccnl_engine.termination.notice.ownership.models import (
+    OwnershipChange,
+    OwnershipDoubling,
+)
 from ccnl_engine.termination.notice.protection.models import ProbationNotice
 from ccnl_engine.termination.notice.training.models import TrainingExtension
 from ccnl_engine.termination.notice.types import NoticeAbsence, NoticeStart
 from ccnl_engine.termination.notice.validators import grows, ladders
 
-__all__ = ["FixedTermResignation", "NoticeRules"]
-
-
-class FixedTermResignation(BaseModel):
-    """The notice of a fixed-term worker who resigns before the term.
-
-    Pelli art. 31 (definitive text of 22 December 2023, PDF p. 55): "In
-    caso di risoluzione anticipata del contratto a termine [...] ad opera
-    del lavoratore, trovano applicazione gli Artt. 81, 89 e 98 [...] in
-    materia di preavviso. Per i lavoratori con qualifica di operaio è
-    confermato il preavviso di una settimana lavorativa".
-
-    Attributes:
-        bands: Bands taken before those of the CCNL (the operai week);
-            empty when the CCNL bands hold for every worker.
-        within_term: Whether the notice never runs past the term of the
-            contract (Alimentari PMI art. 58: the terms "comunque non
-            potranno superare il periodo intercorrente tra la data delle
-            dimissioni e la scadenza del contratto").
-        training_extensions: The extensions of this notice in place of
-            those of the CCNL (Tessile PMI art. 30: "sono ridotte alla
-            metà"); ``None`` when the clause leaves them as they are.
-        provenance: Source of the clause.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    bands: tuple[NoticeBand, ...] = ()
-    within_term: bool = False
-    training_extensions: tuple[TrainingExtension, ...] | None = None
-    provenance: RuleProvenance
+__all__ = ["NoticeRules"]
 
 
 class NoticeRules(BaseModel):
@@ -123,6 +100,8 @@ class NoticeRules(BaseModel):
         housed_bands: The bands of a worker who has an independent dwelling
             of the employer (``Employment.service_lodging``), in place of
             ``bands`` (Lavoro domestico art. 40 c. 3); empty for none.
+        apprentice_bands: The bands of an apprentice, in place of ``bands``
+            (Chimica PMI art. 62: "un mese"); empty for none.
         probation_notice: The notice within the probation of some workers.
         worker_debt_without_ratei: Whether the worker who resigns without
             notice owes the monthly pay alone, without the ratei of the
@@ -145,6 +124,8 @@ class NoticeRules(BaseModel):
         hourly_elements: Whether the pay of the indemnity counts the elements
             paid by the hour (Edilizia ANCE art. 24 n. 5: "ogni altro compenso
             di carattere continuativo").
+        ownership_change: What a worker who resigns after a change of owner has.
+        ownership_doubling: The notice of the employer after such a change.
         provenance: Source of the clause.
     """
 
@@ -171,6 +152,7 @@ class NoticeRules(BaseModel):
     protected_resignation_is_reading: bool = False
     doubled_after_maternity_days: int | None = Field(default=None, ge=1)
     housed_bands: tuple[NoticeBand, ...] = ()
+    apprentice_bands: tuple[NoticeBand, ...] = ()
     probation_notice: ProbationNotice | None = None
     worker_debt_without_ratei: bool = False
     conventional_seniority_max_months: int | None = Field(default=None, ge=1)
@@ -178,6 +160,8 @@ class NoticeRules(BaseModel):
     intermittent: IntermittentNotice | None = None
     service_from_hire: bool = False
     hourly_elements: bool = False
+    ownership_change: OwnershipChange | None = None
+    ownership_doubling: OwnershipDoubling | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -185,13 +169,13 @@ class NoticeRules(BaseModel):
         if self.apprentice_end_by_level and self.apprentice_end_days is not None:
             msg = "the notice at the end of the training is in days or by level"
             raise ValueError(msg)
-        for name in ("seasonal_bands", "housed_bands"):
-            if apart := getattr(self, name):
+        apart = ("seasonal_bands", "housed_bands", "apprentice_bands")
+        for name in apart:
+            if bands := getattr(self, name):
                 type(self).model_validate({
                     **self.__dict__,
-                    "bands": apart,
-                    "seasonal_bands": (),
-                    "housed_bands": (),
+                    **dict.fromkeys(apart, ()),
+                    "bands": bands,
                 })
         for level, cause, category, cohort, grounds, roles, hours, acts in ladders(
             self.bands

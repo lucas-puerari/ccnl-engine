@@ -392,11 +392,11 @@
       "discriminant": "ebilav_substitute",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-sf.json#parameters.health_funds[ebilav].alternative",
       "calculation": "src/ccnl_engine: contractual_funds",
-      "state": "implemented",
+      "state": "unverified",
       "scenarios": [
         "tests/mutation/ccnl_engine/fund/test_federdat_funds.py::test_unpaid_funds_owe_the_elements[funds0]"
       ],
-      "remediation": "Recheck the linked test when the text changes."
+      "remediation": "OPEN: the element is paid apart, once a month. Its clause puts it in the retribuzione di fatto of art. 125 and not in the normale retribuzione of art. 118, the base of the overtime and of the 13th; the pay of the sickness names the retribuzione di fatto. Read for each institute which of the two it names, then put the element in those of art. 125 alone."
     },
     {
       "id": "contractual_funds_health_contribution",
@@ -426,11 +426,11 @@
       "discriminant": "health_substitute",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-sf.json#parameters.health_funds[ebilav_sanitario].alternative",
       "calculation": "src/ccnl_engine: contractual_funds",
-      "state": "implemented",
+      "state": "unverified",
       "scenarios": [
         "tests/mutation/ccnl_engine/fund/test_federdat_funds.py::test_unpaid_funds_owe_the_elements[funds0]"
       ],
-      "remediation": "Recheck the linked test when the text changes."
+      "remediation": "OPEN: the element is paid apart, once a month. Its clause puts it in the retribuzione di fatto of art. 125 and not in the normale retribuzione of art. 118, the base of the overtime and of the 13th; the pay of the sickness names the retribuzione di fatto. Read for each institute which of the two it names, then put the element in those of art. 125 alone."
     },
     {
       "id": "expense_reimbursement_sf_mileage_030",

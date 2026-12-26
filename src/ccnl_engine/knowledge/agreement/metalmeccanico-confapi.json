@@ -357,6 +357,11 @@
       {
         "kind": "info",
         "text": "FIRST-LEVEL APPRENTICE KEPT ON (art. 10 bis, p. 52): 'il periodo di apprendistato verrà computato ai fini dell’anzianità di servizio, nella misura del 50% per tutti gli istituti contrattuali'. Half of the months are service: the caller puts them in SeniorityFact.months, with apprenticeship_months 0, which is for the 65% of the other two apprenticeships and for the scatti alone."
+      },
+      {
+        "kind": "info",
+        "capability": "sickness",
+        "text": "PIECEWORK IN THE ABSENCES (CCNL of 3 July 2017, arts. 54, 55 and 57): the sickness (p. 138) is topped up to the 'normale trattamento economico complessivo netto che il lavoratore avrebbe globalmente percepito se avesse lavorato', the injury (p. 133) to the 'normale trattamento economico complessivo netto che il lavoratore, se avesse lavorato', the verb being left out in print, the maternity (p. 140) has 'l'intera retribuzione globale': the piecework profit is part of them. The clauses do not say how the profit is measured. It is an hourly quantity and the text asks for what the worker 'avrebbe percepito se avesse lavorato', so each hour he would have worked in the days away holds the hourly average: 60.00 for five days, Monday to Friday, at 1.50 euro an hour. The other reading takes the days over 26 as the fixed pay does, 259.50 x 5 / 26 = 49.90. A month is of 173 hours whatever its working days, and the hours away are never over it. The average is that of the quarter before, the window of the ferie (art. 33, p. 106: 'utile medio di cottimo realizzato nei periodi di paga del trimestre immediatamente precedente'); the text of the sickness names none. The holiday of a weekday counts for the hours of the day: art. 32 (p. 104) brings a holiday of points b) and c) in a sickness, an injury or a maternity to 'l'intera retribuzione globale', and L. 260/1949 art. 5 pays it to who is paid by piecework on the 'media oraria'. In a reduced band the average has the rate of the band. The run pays it when PeriodFacts.piecework_hourly_average is stated and gives a notice when a pieceworker is away without it. The compulsory paternity leave and the 90 days of gender-violence leave INPS pays have it in the TFR base alone: the law pays them on another base ('voci fisse e continuative', D.Lgs. 80/2015 art. 24 c. 4); the months the CCNL adds to the second, 'retribuiti' with no base named, have it as pay. TFR PAST THE COMPORTO: the injury (p. 133) and the sickness (p. 138) do not interrupt the service for the TFR 'nei limiti dei periodi fissati dal presente articolo per la conservazione del posto' and 'nei limiti della conservazione del posto'. The run keeps the pay in the TFR base past the comporto too, while the employment goes on, as art. 2120 c. 3 c.c. sets no end, and the average follows it. The strict reading takes both out: for a level 5 with its scatti, hired in January 2020, 2,295.12 a month in March 2026, 170.01 of TFR a month, 19.22 more with the average at 1.50 euro an hour. Half pay under the INPS indemnity leaves nothing to pay, with the average or without. The marriage leave (art. 56, p. 140) has the same words, and so do some permits: the run adds no average to them by itself, and the hours are stated as a PieceworkEvent with the guarantee average, as those of the ferie."
       }
     ]
   },
@@ -835,6 +840,7 @@
           }
         },
         "alternative_extra_months": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -848,8 +854,18 @@
             "page": "1",
             "quote": "AZIENDA CON RLS • PART TIME (FINO A 20 ORE/SETTIMANA): € 4,75/MESE • FULL TIME: € 5,00/MESE ... AZIENDA SENZA RLS • PART TIME (FINO A 20 ORE/SETTIMANA): € 5,75/MESE • FULL TIME: € 6,00/MESE"
           },
-          "transformation": "Also: CCNL Unionmeccanica-Confapi 3 luglio 2017 (testo stampato, con Allegato 13 verbale EBM 15 novembre 2013), p. 131 (E.A.R. for a firm not adhering, 13 months, excluded from TFR, proportional to the hours): le imprese non aderenti al sistema della bilateralità dovranno corrispondere a ciascun lavoratore in busta paga un elemento retributivo aggiuntivo pari ad euro 25,00 lordi mensili per 13 mensilità. Tale importo, non è a nessun titolo assorbibile e rappresenta un elemento aggiuntivo della retribuzione (E.A.R.) che incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR.",
-          "note": "The EBM sheet is undated: valid_from 2013-11-01 is the first month of contributions to the E.B.M. under the verbale of 15 November 2013 (confapi2017 p. 240). The employer names `ebm_rls` when the firm has an internal RLS, `ebm` otherwise."
+          "transformation": "Also: CCNL Unionmeccanica-Confapi 3 luglio 2017 (testo stampato, con Allegato 13 verbale EBM 15 novembre 2013), p. 131 (E.A.R. for a firm not adhering, 13 months, excluded from TFR, proportional to the hours): le imprese non aderenti al sistema della bilateralità dovranno corrispondere a ciascun lavoratore in busta paga un elemento retributivo aggiuntivo pari ad euro 25,00 lordi mensili per 13 mensilità. Tale importo, non è a nessun titolo assorbibile e rappresenta un elemento aggiuntivo della retribuzione (E.A.R.) che incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR. 'rappresenta un elemento aggiuntivo della retribuzione (E.A.R.) che incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR' (2017, p. 131). alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month.",
+          "note": "The EBM sheet is undated: valid_from 2013-11-01 is the first month of contributions to the E.B.M. under the verbale of 15 November 2013 (confapi2017 p. 240). The employer names `ebm_rls` when the firm has an internal RLS, `ebm` otherwise.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T05:55:00Z",
+            "effective_from": "2017-07-03",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T05:55:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-metalmeccanico-confapi-element-in-pay"
+          }
         }
       },
       {
@@ -891,6 +907,7 @@
           }
         },
         "alternative_extra_months": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -904,8 +921,18 @@
             "page": "1",
             "quote": "AZIENDA CON RLS • PART TIME (FINO A 20 ORE/SETTIMANA): € 4,75/MESE • FULL TIME: € 5,00/MESE ... AZIENDA SENZA RLS • PART TIME (FINO A 20 ORE/SETTIMANA): € 5,75/MESE • FULL TIME: € 6,00/MESE"
           },
-          "transformation": "Also: CCNL Unionmeccanica-Confapi 3 luglio 2017 (testo stampato, con Allegato 13 verbale EBM 15 novembre 2013), p. 131 (E.A.R. for a firm not adhering, 13 months, excluded from TFR, proportional to the hours): le imprese non aderenti al sistema della bilateralità dovranno corrispondere a ciascun lavoratore in busta paga un elemento retributivo aggiuntivo pari ad euro 25,00 lordi mensili per 13 mensilità. Tale importo, non è a nessun titolo assorbibile e rappresenta un elemento aggiuntivo della retribuzione (E.A.R.) che incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR.",
-          "note": "The EBM sheet is undated: valid_from 2013-11-01 is the first month of contributions to the E.B.M. under the verbale of 15 November 2013 (confapi2017 p. 240). The employer names `ebm_rls` when the firm has an internal RLS, `ebm` otherwise."
+          "transformation": "Also: CCNL Unionmeccanica-Confapi 3 luglio 2017 (testo stampato, con Allegato 13 verbale EBM 15 novembre 2013), p. 131 (E.A.R. for a firm not adhering, 13 months, excluded from TFR, proportional to the hours): le imprese non aderenti al sistema della bilateralità dovranno corrispondere a ciascun lavoratore in busta paga un elemento retributivo aggiuntivo pari ad euro 25,00 lordi mensili per 13 mensilità. Tale importo, non è a nessun titolo assorbibile e rappresenta un elemento aggiuntivo della retribuzione (E.A.R.) che incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR. 'rappresenta un elemento aggiuntivo della retribuzione (E.A.R.) che incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR' (2017, p. 131). alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month.",
+          "note": "The EBM sheet is undated: valid_from 2013-11-01 is the first month of contributions to the E.B.M. under the verbale of 15 November 2013 (confapi2017 p. 240). The employer names `ebm_rls` when the firm has an internal RLS, `ebm` otherwise.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T05:55:00Z",
+            "effective_from": "2017-07-03",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T05:55:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-metalmeccanico-confapi-element-in-pay"
+          }
         }
       },
       {
@@ -990,6 +1017,10 @@
         },
         "welfare": true,
         "excludes_probation": true,
+        "minimum_fixed_term_months": 3,
+        "fixed_term_months_in_year": true,
+        "late_entry_whole": true,
+        "leaver_whole": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -1005,18 +1036,18 @@
             "section": "Art. 52 - Welfare",
             "quote": "A decorrere dall'anno 2028 il valore degli strumenti di welfare [...] di € 50,00. Pertanto, a decorrere dall'anno 2028, entro il 1° giugno di ciascun anno le aziende dovranno mettere a disposizione dei lavoratori e lavoratrici strumenti di welfare del valore complessivo di € 250,00."
           },
-          "transformation": "200 a year, in February, and 250 by 1 June from 2028. The renewal of 26 May 2021 (p. 16) sets the 200 for 2022, 2023 and 2024, 'entro la fine del mese di febbraio di ciascun anno'; no signed text at hand names 2025, 2026 and 2027. For 2025 a flyer of Fiom of 17 January 2025 (https://fiom-cgil.it/net/attachments/article/11682/25_02_17-volantino-welfare-Unionmeccanica.pdf, sha256 238eeb38052f9985bcdafaff6780c8da0b0c9a04cafc83d1b09fc7108c10c28a) prints the common declaration of that day: the CCNL stays in force until it is replaced, under art. 90 c. 3, and the firm gives 200 by the end of February. Reading taken, a general criterion: the 200 goes on. The CCNL stays in force until it is replaced (art. 90), and the renewal of 2026 raises by 50, to 250, a value it takes as still due. Other reading: nothing is due from 2025 to 2027, 200 a year less. Goods and services out of the pay and of the TFR, 'non [...] riproporzionabili per i lavoratori part-time' (2017, p. 126).",
+          "transformation": "200 a year, in February, and 250 by 1 June from 2028. The renewal of 26 May 2021 (PDF p. 12) sets the 200 for 2022, 2023 and 2024, 'entro la fine del mese di febbraio di ciascun anno'; no signed text at hand names 2025, 2026 and 2027. For 2025 a flyer of Fiom of 17 January 2025 (https://fiom-cgil.it/net/attachments/article/11682/25_02_17-volantino-welfare-Unionmeccanica.pdf, sha256 238eeb38052f9985bcdafaff6780c8da0b0c9a04cafc83d1b09fc7108c10c28a) prints the common declaration of that day: the CCNL stays in force until it is replaced, under art. 90 c. 3, and the firm gives 200 by the end of February. Reading taken, a general criterion: the 200 goes on. The CCNL stays in force until it is replaced (art. 90), and the renewal of 2026 raises by 50, to 250, a value it takes as still due. Other reading: nothing is due from 2025 to 2027, 200 a year less. Goods and services out of the pay and of the TFR, 'non [...] riproporzionabili per i lavoratori part-time' (2017, p. 126).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T15:57:58Z",
-            "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T15:57:58Z",
-            "verification_status": "verified",
+            "extraction_timestamp": "2026-12-25T02:54:28Z",
             "effective_from": "2022-01-01",
-            "review_id": "2026-12-24-ai-metalmeccanico-confapi-dual-apprentices-welfare-steel"
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T02:54:28Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-metalmeccanico-confapi-welfare-conditions"
           },
-          "note": "Due to who has passed the probation, is in service on 1 January or is hired by 31 December, with three months in the year for a fixed term, and not to who is in an unpaid leave without indemnity (2017, p. 126). The run charges it in its one month: the caller states a WelfareEvent for who gets the right later in the year. A firm that hires the same worker again owes it once."
+          "note": "Due 'superato il periodo di prova, in forza al 1° gennaio di ciascun anno o successivamente assunti entro il 31 dicembre di ciascun anno' (2017, p. 126; the renewals of 2021 and 2026 change the sum and the month alone). Who is hired after the month charged, or ends the probation after it, has the whole amount in the month of the hiring or of the day after the probation; a probation that ends past 31 December gives the amount of the next year alone. READING: a worker hired before 1 January and then in probation has it once the probation is over, the reading more favourable to the worker; other reading, the probation must be over on that day: 0 instead of 200. A fixed term has it when it holds three months in the year by its stated end. READING: the months of the contract are counted, not those already worked ('abbiano maturato almeno tre mesi'); other reading, it is due once the third month is worked, the same sum later in the year and none for who leaves before. The run sees one contract with the end stated that day: for two terms that reach three months together ('anche non consecutivi'), or a term extended to three months after the month it would be charged in, state a WelfareEvent. Who the same firm hires again in the year has it 'un'unica volta': name flexible_benefits in Employment.funds_paid_this_year. Out: 'i lavoratori in aspettativa non retribuita né indennizzata nell’anno di riferimento'. READING: a leave of the whole period; other reading, any leave in it. A month cannot show it: the amount is charged with a notice that does not block, and the same field leaves it out. Who is in service on 1 January, or hired later, and leaves past the probation before the month charged (in January; from 2028 from January to May) has the right by the same words, and the whole amount in the month of the end: 'entro la fine del mese di febbraio' (2021, PDF p. 12) and 'entro il 1° giugno' (2026, p. 24) bind the firm to a day, they do not ask the worker to be there. READING: other reading, who is gone by then has none: 0 instead of 200, or 250 from 2028. Who leaves during the probation has none."
         }
       },
       {
@@ -4831,7 +4862,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "9c233c0a2c7cf60bf8479072809f08edf8cad640207fcad6746e4fb87ba61c85",
+    "source_hash": "1cad681954b0b1217f76465d80765b79788a812f475b51f682f6716b9df556e4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6251,13 +6282,43 @@
           "quote": "pari a 1/26 della retribuzione mensile fissa"
         },
         "transformation": "No clause sets the divisor of an absence deduction; the daily quota of 1/26 of Art. 32 (festività on a Sunday) is taken as the daily quota, the industria convention.",
-        "note": "Art. 38 (p. 112) sets the hourly pay at 1/173 for the 'vari istituti': an hourly deduction would be equally consistent.",
+        "note": "Art. 38 (p. 112) sets the hourly pay at 1/173 for the 'vari istituti': it prices an absence of hours (hours). The engine derives no day of absence from this rule: the caller states AbsenceEvent.hourly_rate.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-13T07:18:29Z",
           "effective_from": "2021-06-01",
           "verification_status": "unverified"
+        }
+      },
+      "hours": {
+        "method": "up_to_day",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-unionmeccanica-confapi-2017",
+              "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+              "kind": "associazione",
+              "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+              "published_on": "2017-07-03",
+              "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+            },
+            "page": "112",
+            "section": "Art. 38 - Mensilizzazione",
+            "quote": "La retribuzione oraria dei lavoratori, ai fini dei vari istituti contrattuali, si determina dividendo per 173 i minimi tabellari conglobati della classificazione unica, gli aumenti periodici di anzianità, gli aumenti di merito nonché gli altri compensi già eventualmente fissati a mese"
+          },
+          "transformation": "Art. 19 (p. 89) leaves an absence unpaid, 'L’assenza non consente la decorrenza della retribuzione', and prices no hour: that the vari istituti count it is our reading. Art. 16 (p. 89) counts a late arrival from a quarter of an hour or half an hour after the start: the hours stated are those so counted. No clause sets the pay of a day of absence, so no day limits the hours, and a whole day stays with AbsenceEvent.hourly_rate. Level 5, 2,295.12 a month, April 2026: 13.27 for one hour, 39.80 for three, 106.13 for eight.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:55:00Z",
+            "effective_from": "2021-06-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T22:55:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-metalmeccanico-confapi-absence-hour"
+          }
         }
       },
       "reasons": [
@@ -7501,7 +7562,7 @@
             "section": "Art. 65 bis - Misure per le donne vittime di violenza di genere",
             "quote": "le lavoratrici interessate hanno diritto ad astenersi dal lavoro per motivi connessi al percorso di protezione per un periodo retribuito della durata massima di 6 mesi fermo restando quanto stabilito per i primi 3 mesi di astensione dal lavoro dal comma 4 del citato articolo."
           },
-          "transformation": "Six months: the first three are those of art. 24 D.Lgs. 80/2015, 90 working days INPS pays; the other three are 90 working days on the same measure (INPS circ. 65/2016 par. 1). The CCNL calls the whole period 'retribuito' and names no share and no other payer: the employer pays them whole. They may also be read on the ordinary pay, and not on the fixed items of art. 24: the two are the same for who has no variable pay.",
+          "transformation": "Six months: the first three are those of art. 24 D.Lgs. 80/2015, 90 working days INPS pays; the other three are 90 working days on the same measure (INPS circ. 65/2016 par. 1). The CCNL calls the whole period 'retribuito' and names no share and no other payer: the employer pays them whole. They may also be read on the ordinary pay, and not on the fixed items of art. 24: the two are the same for who has no variable pay. On the average piecework (PeriodFacts.piecework_hourly_average) the readings differ: these days have it as pay, the ordinary pay being the reading more favourable to the worker, 60.00 for five days at 1.50 euro an hour; the 90 days of INPS have it in the TFR base alone.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -11263,6 +11324,149 @@
           "Silent or ambiguous for it, and declared readings of the file: the welfare of 2025-2027, the regular premiums, the EDR and the cash handling in the TFR, the 48 hours of the steel sector on top of the other permits, the full or half pay of an injury past the first months, the days of a late birth.",
           "The table of the former contingenza, which these pages do not hold, was read blind apart (2026-12-24-gpt-metalmeccanico-confapi-contingenza-table).",
           "The minimo of level 3 of June 2026 is again 2,009.18 on its OCR of the minutes of 17 June 2026: the image prints 2,009.48."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-metalmeccanico-confapi-absence-hour",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What an unpaid absence of some hours deducts, read on the page of the signed text: the price of the hour, and whether a clause stops the hours of a date at the day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          }
+        ],
+        "findings": [
+          "One hour of absence, until now refused without AbsenceEvent.hourly_rate, deducts 1/173: 13.27 at level 5 in April 2026. The day stays refused: the 1/26 of the file is taken by analogy."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-metalmeccanico-confapi-absence-hour-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the price of an hour and of a day of unpaid absence by a separate model, on the page images alone, with open questions. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-metalmeccanico-confapi-absence-hour"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          }
+        ],
+        "findings": [
+          "MATCH: the hour is the monthly pay over 173 (art. 38, p. 112): on 1,720.00 it finds 9.94 for one hour, 29.83 for three and 79.54 for eight at the hourly quota.",
+          "MATCH: the 1/26 is printed only for a holiday on a Sunday and is not called the deduction of a day of absence: the day stays refused.",
+          "It adds art. 19 (p. 89), 'L’assenza non consente la decorrenza della retribuzione', now cited in the file.",
+          "MATCH: no clause it read prices an unpaid absence of some hours, and none stops the hours of a date at the day or says which of the two amounts applies: both are declared in the file as our reading."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-metalmeccanico-confapi-welfare-conditions",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The conditions of the yearly welfare in art. 52, on the texts of 2017 and 2026.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds[flexible_benefits]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
+            "sha256": "ae59a64f408072c1438892143e2146eea350d7e2c3e5883fb8538f86ffc47f53"
+          }
+        ],
+        "findings": [
+          "Due to who is hired, or ends the probation, after February: the caller had to state it as an event, else 200 a year less.",
+          "Not due to a fixed term with less than three months in the year: it was charged to every contract, 200 a year more.",
+          "The three months are read on the contract, a declared reading. Who leaves in January is due it and no run charges it: stated in the note.",
+          "Two more declared readings: a probation that ends after the day of the right, and a leave of a part of the period, both read for the worker."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-metalmeccanico-confapi-welfare-conditions-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The words of the welfare article alone, as text, on thirteen cases, without the data nor our reasoning.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds[flexible_benefits]"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-metalmeccanico-confapi-welfare-conditions"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
+            "sha256": "ae59a64f408072c1438892143e2146eea350d7e2c3e5883fb8538f86ffc47f53"
+          }
+        ],
+        "findings": [
+          "Same result: hired in April, whole; a fixed term with less than three months in the year, 0, the months of the year before not counted; leave without indemnity all year, 0; parental leave with the INPS indemnity, whole; part time, whole.",
+          "OPEN: the words do not say when the probation must be over, nor whether a leave of a part of the period takes the right away, nor whether the months of a fixed term must be worked before the amount is given. The file declares the three readings with the other result.",
+          "A worker who leaves on 15 January is due it: no run charges it, and the note says what to state."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-metalmeccanico-confapi-element-in-pay",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The element a firm outside the E.B.M. owes: CCNL of 3 July 2017, p. 131, point 2.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          }
+        ],
+        "findings": [
+          "The 25.00 a month was paid as a sum apart: the overtime, the notice and the sickness did not hold it. It is now pay of the month, once in the 13th and out of the TFR."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-metalmeccanico-confapi-element-in-pay-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same clauses, on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-metalmeccanico-confapi-element-in-pay"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          }
+        ],
+        "findings": [
+          "Confirmed, p. 131 point 2: 25.00 for 13 months, pay of the month in every institute, out of the TFR; 150.21 for ten hours of overtime, 12.50 at half time, 18.75 for an apprentice at 75%, 6.25 in three twelfths of the 13th."
         ]
       }
     ],

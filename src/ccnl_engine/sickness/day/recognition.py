@@ -87,7 +87,9 @@ def denied_day(day: _Day, index: int, on: date, rules: SickPayRules) -> _Day:
     days (:attr:`.SicknessRules.waiting_days_follow_indemnity`).  The pay of a
     holiday in the absence is not an integration (art. 127 c. 4: "una giornata
     di retribuzione"): the employer owes the whole of it, as where the holiday
-    clause says so (:attr:`.SicknessHoliday.when_denied`).
+    clause says so (:attr:`.SicknessHoliday.when_denied`).  A worker INPS does
+    not insure (the impiegati of the industry) has no indemnity to deny: the
+    treatment stays.
 
     Args:
         day: The treatment as if INPS had recognised the illness.
@@ -107,7 +109,7 @@ def denied_day(day: _Day, index: int, on: date, rules: SickPayRules) -> _Day:
     follows = rules.ccnl.integration_follows_indemnity
     if on in rules.holidays and own.worker_rate and (follows or _whole(rules)):
         return replace(own, worker_rate=day.worker_rate)
-    if not follows:
+    if not follows or rules.inps_cover is False:
         return own
     first = index == 1 and rules.ccnl.carenza_first_day_min_days is not None
     waiting = index <= rules.inps.carenza_days

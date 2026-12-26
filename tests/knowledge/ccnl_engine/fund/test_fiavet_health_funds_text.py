@@ -76,14 +76,14 @@ def test_fondo_est_paid_posts_both_shares(year: int, employer: str) -> None:
 
 
 def test_fondo_est_unpaid_owes_the_element() -> None:
-    """A firm that does not pay owes 16 EUR."""
+    """A firm that does not pay owes 16 EUR, among the elements of the pay."""
     result = _run(frozenset())
     elements = {
         i.item_id.split("_element")[0]: i.amount
         for i in result.pay_items
         if "_element" in i.item_id
     }
-    assert elements == {"fondo_est": Decimal("16.00")}
+    assert elements == {"allowance_fondo_est": Decimal("16.00")}
 
 
 def test_quas_rates_of_art_139() -> None:

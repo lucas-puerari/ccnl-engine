@@ -42,6 +42,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.compensation.duties.rules import duties_rules
+from ccnl_engine.compensation.home_work.policies import home_work_basis
 from ccnl_engine.compensation.probation_exit.rules import (
     owed_clause,
     paid_until,
@@ -180,25 +181,25 @@ def run_proration(
 
     Returns:
         That of :func:`_table_proration`; on a run that posts the monthly
-        pay of a worker paid by the service percentage, with the percentage
-        received in place of the base of the table.
+        pay of a worker paid by the service percentage or at home by the piece,
+        with what the worker received in place of the pay of the table.
     """
     table = _table_proration(request, ccnl, run_kind, worker_category)
     duties = duties_rules(request, ccnl)
     table = replace(table, rules=(*table.rules, *duties)) if duties else table
     if run_kind not in PAYING_KINDS or not table.posts_pay:
         return table
-    month = request.period_id
-    basis = percentage_basis(
-        request, ccnl, date(month.year, month.month, 1), table.apply
-    )
+    day = date(request.period_id.year, request.period_id.month, 1)
+    home = home_work_basis(request, ccnl, day, worker_category)
+    basis = home or percentage_basis(request, ccnl, day, table.apply)
     if basis is None:
         return table
+    clause = "service_percentage" if home is None else "home_work"
+    provenance = present(getattr(ccnl.parameters, clause)).provenance
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
-    provenance = present(ccnl.parameters.service_percentage).provenance
     return replace(
         table,
-        rules=((f"{name}:service_percentage", provenance), *table.rules),
+        rules=((f"{name}:{clause}", provenance), *table.rules),
         source=provenance.location,
         hourly=basis,
     )
@@ -275,6 +276,7 @@ def _table_proration(
             paid,
             hourly_divisor=divisor,
             daily_hours=rules.daily_hours,
+            less_hours=rules.part_month_less_hours,
             rest_day=request.weekly_rest_day.number,
         ),
         rules=(*cited, hourly),

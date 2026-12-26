@@ -120,6 +120,26 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "none of them, with a provisional agreed_diaria_days notice that does "
         "not block; a level without an agreed diaria rejects days",
     ),
+    "PeriodFacts.shift_premium_average": requires_fact(
+        "base_salary",
+        "facts.shift_premium_average",
+        _PERIOD_REPORTED,
+        "unknown average monthly premium of the regular shifts: a CCNL whose "
+        "normal pay holds it (Unimatica arts. 114 and 115) pays none in the "
+        "tredicesima, its ratei, the sickness, injury, maternity, notice, "
+        "holidays on a Sunday and residual leave, with a missing_fact "
+        "shift_premium_average blocker for a worker whose shifts are known not to "
+        "be occasional; zero is none; a CCNL without the clause rejects an average",
+    ),
+    "PeriodFacts.piecework_hourly_average": requires_fact(
+        "piecework",
+        "facts.piecework_hourly_average",
+        _PERIOD_REPORTED,
+        "unknown average profit of a worker paid by piecework: a month with a "
+        "sickness, an injury or a protected leave pays none of it, with a "
+        "provisional piecework_hourly_average notice that does not block; zero "
+        "states none; a CCNL without piecework rejects an average",
+    ),
     "PeriodFacts.service_percentage_pay": requires_fact(
         "base_salary",
         "facts.service_percentage_pay",
@@ -128,6 +148,24 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "by it (Pubblici esercizi, role percentualista) is left out, with a "
         "missing_fact service_percentage_pay blocker; zero is a month without "
         "percentage; for any other worker a stated amount is rejected",
+    ),
+    "PeriodFacts.home_work": requires_fact(
+        "base_salary",
+        "facts.home_work",
+        _PERIOD_REPORTED,
+        "unknown pay by the piecework tariffs: the pay of the month of a home "
+        "worker (Comunicazione art. 54, role lavorante_a_domicilio) is left out, "
+        "with a missing_fact home_work blocker; a tariff_pay of zero is a month "
+        "without work; for any other worker a stated pay is rejected",
+    ),
+    "HomeWorkFacts.measured_hours": requires_fact(
+        "base_salary",
+        "facts.home_work.measured_hours",
+        _PERIOD_REPORTED,
+        "unknown hours of the measured times: a CCNL with a minimum gain over "
+        "the inside worker (Comunicazione art. 54 point 6 a) pays the tariffs "
+        "without comparing them, with a missing_fact measured_hours blocker; a "
+        "CCNL without one does not read them",
     ),
     "PeriodFacts.hourly_pay_elements": requires_fact(
         "leave",

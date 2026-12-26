@@ -57,12 +57,10 @@ def test_the_independence_of_each_kind_of_evidence_is_kept_apart() -> None:
 
 
 def test_an_output_keeps_the_independence_of_its_own_evidence() -> None:
-    """A provider output on the net lends nothing to the employer cost.
-
-    Confesercenti holds a provider output on the net and a hand oracle on the
-    employer cost, which is not independently covered.
-    """
-    row = matrix()["terziario-confesercenti"]
+    """A provider output on the net lends nothing to the employer cost."""
+    row = _row()
+    row.pin(["net"], "provider output")
+    row.pin(["employer_cost"], "hand oracle")
 
     assert row.covered("net", "provider output")
     assert row.covered("employer_cost", "hand oracle")
@@ -279,10 +277,11 @@ def test_the_limits_of_a_provider_output_stand_beside_their_text(
 
 
 def test_an_explained_difference_is_no_independent_match() -> None:
-    """Turismo: gross and TFR match PagheOpen, a payslip the base; net is explained."""
+    """Turismo: the TFR matches PagheOpen, a payslip the base; the rest is explained."""
     row = matrix()["turismo-federalberghi"]
 
     assert row.explained == {
+        "gross",
         "employee_contributions",
         "employer_contributions",
         "tax",
@@ -290,7 +289,7 @@ def test_an_explained_difference_is_no_independent_match() -> None:
         "employer_cost",
     }
     assert row.covered("net", "provider output")
-    assert "- `turismo-federalberghi`: base_salary, gross, tfr\n" in summary(matrix())
+    assert "- `turismo-federalberghi`: base_salary, tfr\n" in summary(matrix())
 
 
 def test_a_match_in_another_scenario_beats_an_explained_difference() -> None:

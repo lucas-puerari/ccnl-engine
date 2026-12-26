@@ -44,6 +44,10 @@ SICKNESS_DEFAULTS: Mapping[str, FieldDefault] = {
     "SicknessEpisode.wage_guarantee_net": absence_is_fact(
         "no cassa integrazione reduces the hours of the sick days"
     ),
+    "SicknessEpisode.in_wage_guarantee": absence_is_fact(
+        "no cassa integrazione reduces the hours of the sick days; a CCNL that "
+        "then owes a share of its sick pay says so in a notice"
+    ),
     "SicknessEpisode.unjustified_absence_hours_before": absence_is_fact(
         "no unjustified absence in the calendar month before the illness"
     ),

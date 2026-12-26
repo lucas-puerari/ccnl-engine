@@ -26,6 +26,7 @@ from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
 from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
 from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
 from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
+from ccnl_engine.absence.month.rules import month_method, payable
 from ccnl_engine.absence.policies import verified_rules
 from ccnl_engine.sickness.models import SicknessEpisode
 
@@ -43,6 +44,7 @@ __all__ = [
     "absent_days",
     "deduction_order",
     "held_days",
+    "quota_days",
     "quota_per_absent_day",
     "suspended_days",
     "whole_days",
@@ -156,6 +158,21 @@ def absence_method(terms: HourlyTerms) -> DailyDivisorMethod | None:
         return None
     rules = verified_rules(terms, terms.employed[0])
     return None if isinstance(rules, str) else rules.daily_divisor_method
+
+
+def quota_days(event: AbsenceEvent, terms: HourlyTerms) -> tuple[date, ...]:
+    """Return the days whose pay prices an unpaid absence.
+
+    Returns:
+        For an absence stated in ``working_days``, those of its dates the daily
+        divisor counts: a Sunday between two sides of a change weighs on none.
+        All its dates for an absence of hours, or when none of them counts.
+    """
+    if event.working_days is None:
+        return event.days
+    week = terms.full_time_week_days
+    method = month_method(absence_method(terms), week)
+    return tuple(d for d in event.days if payable((d,), method, week)) or event.days
 
 
 def quota_per_absent_day(terms: HourlyTerms) -> bool:

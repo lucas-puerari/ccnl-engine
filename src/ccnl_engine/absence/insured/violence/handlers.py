@@ -13,7 +13,8 @@ the TFR (art. 24 c. 4): the days do not suspend the accruals.  The days a
 CCNL adds after the statutory 90 are the employer's, paid back at its rate
 of the deduction (``absence_integration_item``: ordinary pay); under
 ``no_accrual`` the TFR base loses them.  The pay share
-of an agreed diaria is a line of its own, the employer's on every day.
+of an agreed diaria is a line of its own, the employer's on every day; whole, it
+enters the TFR base, as the fixed pay of the days that accrue does.
 
 The daily base holds the daily share of the extra months of the CCNL, as
 the maternity base of art. 23 c. 2 does, while the employer still pays the
@@ -26,26 +27,45 @@ a rule of its own, as ``MaternityRules.extra_month_share``.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
+from functools import partial
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.base.rules import leave_base, run_daily_base
-from ccnl_engine.absence.insured.days.rules import deducted_days
+from ccnl_engine.absence.insured.days.rules import (
+    deducted_days,
+    month_of_leave,
+    part_month_of_leave,
+)
 from ccnl_engine.absence.insured.handlers import _decision, _span
 from ccnl_engine.absence.insured.hours.rules import hours_pay
 from ccnl_engine.absence.insured.issue.rules import no_quota
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
 from ccnl_engine.absence.insured.violence.inputs import FEATURE
-from ccnl_engine.absence.insured.violence.rules import agreed_pay, split_leave
+from ccnl_engine.absence.insured.violence.rules import (
+    accrued_profit,
+    agreed_pay,
+    clause_pay,
+    split_leave,
+)
+from ccnl_engine.absence.payer.rules import day_cover
 from ccnl_engine.decision.models import CalculationIssue
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+    from datetime import date
+
     from ccnl_engine.absence.insured.rules import MonthPay
     from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
+    from ccnl_engine.absence.insured.violence.models import GenderViolenceRules
     from ccnl_engine.absence.insured.violence.rules import DayShare
     from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
+    from ccnl_engine.working_time.hourly.policies import HourlyTerms
+
+    type _Days = Callable[[MonthPay, tuple[date, ...]], tuple[Decimal, Decimal]]
 
 __all__ = [
     "VIOLENCE_BASE_LIMITATION",
@@ -64,41 +84,84 @@ _INTEGRATION = "absence_integration_item"
 _ZERO = Decimal(0)
 
 
+def _measure(shares: tuple[DayShare, ...], rules: GenderViolenceRules | None) -> _Days:
+    """Return how the whole days of the month are priced.
+
+    Returns:
+        :func:`month_of_leave` when the days are all of the months a CCNL adds,
+        :func:`part_month_of_leave` when some are, else :func:`deducted_days`.
+    """
+    if rules is None or rules.employer_months is None:
+        return deducted_days
+    others = tuple(s.day for s in shares if s.employer != 1)
+    return partial(part_month_of_leave, others=others) if others else month_of_leave
+
+
 def _employer_pay(
     shares: tuple[DayShare, ...],
     event: GenderViolenceLeaveEvent,
     pay: MonthPay,
-    ctx: _EventHandlerCtx,
-    rate: Decimal,
+    measure: _Days,
+    hourly: HourlyTerms | Decimal,
 ) -> Decimal:
-    """Return what the employer pays of its days, at its rate of the pay.
+    """Return the pay of the employer's days, before its rate.
 
     The days the employer pays whole are deducted together, as the run
     deducts them, so that at a rate of 1 the pay equals the deduction to the
     cent; only the day split with INPS, at most one, is priced alone.
 
+    Args:
+        shares: The days of leave of the month.
+        event: The leave.
+        pay: The pay the clause is of.
+        measure: How the whole days are priced (:func:`_measure`).
+        hourly: The hourly base of the run, or the pay of an hour of a clause
+            of the minimo alone.
+
     Returns:
-        The rate times the pay deducted for the employer's part of each
-        day, rounded once; zero without such days.
+        The pay deducted for the employer's part of each day; zero without
+        such days.
     """
     own = [s for s in shares if s.employer]
     whole = tuple(s.day for s in own if not s.hourly and s.employer == s.leave)
-    total = deducted_days(pay, whole)[1] if whole else _ZERO
+    total = measure(pay, whole)[1] if whole else _ZERO
     for share in own:
         if not share.hourly and share.employer != share.leave:
             total += deducted_days(pay, (share.day,))[1] * share.employer
-    hourly = tuple(item for item in event.hours if item.day in {s.day for s in own})
-    if hourly:
-        day_pay = hours_pay(
-            hourly,
-            (hourly[0].day, hourly[-1].day),
-            ctx.hourly,
-            FEATURE,
-            VIOLENCE_HOURS_UNDERIVED,
-        )
+    # INPS pays the "voci fisse e continuative" (art. 24 c. 4); the days a CCNL adds
+    # are "retribuiti", no base named: on the ordinary pay, average piecework too.
+    for share in own:
+        total += pay.piecework.get(share.day, _ZERO) * share.employer / share.leave
+    items = tuple(item for item in event.hours if item.day in {s.day for s in own})
+    if items and isinstance(hourly, Decimal):
+        total += sum((item.hours for item in items), _ZERO) * hourly
+    elif items and not isinstance(hourly, Decimal):
+        span = (items[0].day, items[-1].day)
+        day_pay = hours_pay(items, span, hourly, FEATURE, VIOLENCE_HOURS_UNDERIVED)
         if not isinstance(day_pay, CalculationIssue):
             total += day_pay
-    return money(total * rate)
+    return total
+
+
+def _clause_pay(
+    shares: tuple[DayShare, ...],
+    event: GenderViolenceLeaveEvent,
+    pay: MonthPay,
+    rules: GenderViolenceRules | None,
+    hourly: HourlyTerms,
+    monthly_hours: Decimal,
+) -> Decimal:
+    """Return what the employer pays of its days, at its rate of the pay.
+
+    Returns:
+        The amount, rounded once; zero without a clause.
+    """
+    if rules is None:
+        return _ZERO
+    base = clause_pay(pay, rules)
+    hour = base.chain.base / monthly_hours if rules.of_minimum else hourly
+    total = _employer_pay(shares, event, base, _measure(shares, rules), hour)
+    return money(total * rules.employer_rate)
 
 
 def _handle_gender_violence_leave(
@@ -131,19 +194,20 @@ def _handle_gender_violence_leave(
     if daily is None:
         daily = run_daily_base(terms.pay, rates.daily_divisor)
     whole = tuple(s.day for s in shares if not s.hourly)
-    units, deduction = deducted_days(terms.pay, whole)
-    issues: list[CalculationIssue] = [*base.issues, *terms.payer(FEATURE)]
+    units, deduction = _measure(shares, rules)(terms.pay, whole)
+    inps_days = sum((s.inps for s in shares), _ZERO)
+    # Without a day of INPS the pay of the month before is not read.
+    issues = [*(base.issues if inps_days else ()), *terms.payer(FEATURE)]
     hours = tuple(item for item in event.hours if span[0] <= item.day <= span[1])
     hourly = hours_pay(hours, span, ctx.hourly, FEATURE, VIOLENCE_HOURS_UNDERIVED)
     hour_units = sum((item.hours for item in hours), _ZERO)
     if isinstance(hourly, CalculationIssue):
         issues.append(hourly)
         hourly, hour_units = _ZERO, _ZERO
-    inps_days = sum((s.inps for s in shares), _ZERO)
     indemnity = money(rates.indemnity_rate * daily * inps_days)
-    rate = _ZERO if rules is None else rules.employer_rate
-    own = _employer_pay(shares, event, terms.pay, ctx, rate)
+    rate = _ZERO if rules is None or rules.of_minimum else rules.employer_rate
     monthly_hours = terms.hourly_divisor * (terms.part_time or Decimal(1))
+    own = _clause_pay(shares, event, terms.pay, rules, ctx.hourly, monthly_hours)
     diaria = money(agreed_pay(shares, hours, terms.pay, monthly_hours, rate))
     effect = post_lines(
         (
@@ -155,9 +219,16 @@ def _handle_gender_violence_leave(
         ),
         ctx,
     )
-    if rules is not None and rules.no_accrual:
-        lost = _employer_pay(shares, event, terms.pay, ctx, Decimal(1))
-        effect.tfr_delta -= money(lost * (1 - terms.pay.outside_tfr))
+    accrues = rules is None or not rules.no_accrual
+    normal = replace(terms.pay, agreed_share=terms.pay.tfr_share)
+    effect.tfr_delta += money(
+        agreed_pay(shares, hours, normal, monthly_hours, Decimal(accrues))
+        + accrued_profit(shares, terms.pay.piecework, accrues=accrues)
+    )
+    if not accrues:
+        fixed = replace(terms.pay, piecework={})
+        lost = _employer_pay(shares, event, fixed, _measure(shares, rules), ctx.hourly)
+        effect.tfr_delta -= money(money(lost) * (1 - terms.pay.outside_tfr))
     pay = InsuredPay(
         units + hour_units, deduction + hourly, indemnity, len(shares), own + diaria
     )
@@ -166,6 +237,7 @@ def _handle_gender_violence_leave(
             FEATURE, terms, span, pay, modelled=True, advanced=terms.inps_advanced
         )
     ]
+    effect.cover = day_cover(pay)
     effect.issues = issues
-    effect.limitations = base.limitations
+    effect.limitations = base.limitations if inps_days else ()
     return effect

@@ -2,8 +2,8 @@
 
 A2 in March 2026: Tabella A-bis prints the conventional TFR values 19.34
 (alloggio), 1.72 (energia) and 1.72 (riscaldamento), 22.78 a month, which
-enter the TFR base only.  The fringe benefit of art. 51 c. 4 lett. c TUIR
-is 30% of rendita plus employer expenses less rent, over 12.
+enter the TFR base only; no on-call duty.  The fringe benefit of art. 51 c. 4
+lett. c TUIR is 30% of rendita plus employer expenses less rent, over 12.
 """
 
 from dataclasses import replace
@@ -51,6 +51,8 @@ def _run(
     events: tuple[NightShiftEvent, ...] = (),
 ) -> PeriodResult:
     payroll = run or PayrollRun.regular(year=2026, month=3)
+    # A rest day in place of the pay of 19 March, a former festivity.
+    joseph = run is None and hired <= date(2026, 3, 19)
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=payroll,
@@ -62,9 +64,13 @@ def _run(
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(hired),
                 service_lodging=lodging,
+                roles=frozenset(),
+                assigned_tasks={"on_call": Decimal(0)} if level == "A2" else {},
             ),
             employer=EmployerProfile(headcount=Headcount(1), patron_saint_day="06-24"),
-            facts=PeriodFacts(events=events),
+            facts=PeriodFacts(
+                events=events, holidays_as_permit=("03-19",) if joseph else ()
+            ),
         )
     )
 
@@ -231,11 +237,11 @@ def test_heating_substitute_is_paid_in_the_heating_months() -> None:
 
 
 def test_heating_substitute_is_not_paid_out_of_the_period() -> None:
-    """June: nothing, and no notice once the months are stated."""
+    """July: nothing, and no notice once the months are stated."""
     lodging = replace(
         _STATED, heating=LodgingHeating.SUBSTITUTE, heating_months=_WINTER
     )
-    result = _run("A2", lodging, PayrollRun.regular(2026, 6))
+    result = _run("A2", lodging, PayrollRun.regular(2026, 7))
     assert _cash(result) == {}
     assert _notice_codes(result) == set()
 

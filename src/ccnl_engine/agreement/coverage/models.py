@@ -158,7 +158,9 @@ class CCNLWorkRules(BaseModel):
     impiegati); ``injury_rules_by_level`` and
     ``leave_rules_by_level`` the injury and leave rules of a level (the same
     protocol, arts. 12 and 6); ``leave_rules_by_category`` the leave rules of
-    a category (Pelli art. 94: the impiegati's fifth week).
+    a category (Pelli art. 94: the impiegati's fifth week);
+    ``absence_rules_by_category`` the absence of a category (Comunicazione
+    artigianato art. 60: the operai, paid by the hour).
     ``legacy_section_sickness_rules`` replace ``sickness_rules`` for an
     employer of the legacy section (``EmployerProfile.legacy_section_applicable``;
     Logistica art. 77 c. 8: six months of the net pay and six at half), as
@@ -192,6 +194,8 @@ class CCNLWorkRules(BaseModel):
     ``presence_work`` the work asked for in a night of presence (art. 11 c. 2);
     ``piecework`` the profit guaranteed to a worker paid by piecework;
     ``crew_cover`` the pay of an absent member shared by the crew;
+    ``regular_shift_premiums`` the clause that puts the average premiums of the
+    regular shifts in the normal pay (Unimatica arts. 114 and 115);
     ``higher_duties`` the difference owed for the duties of a higher level.
     """
 
@@ -199,6 +203,9 @@ class CCNLWorkRules(BaseModel):
 
     time_supplements: TimeSupplements | None = None
     absence_rules: AbsenceRules | None = None
+    absence_rules_by_category: Mapping[WorkerCategory, AbsenceRules] = Field(
+        default_factory=dict
+    )
     leave_rules: LeaveRules | None = None
     leave_rules_by_category: Mapping[WorkerCategory, LeaveRules] = Field(
         default_factory=dict
@@ -251,6 +258,7 @@ class CCNLWorkRules(BaseModel):
     presence_work: PresenceWork | None = None
     piecework: PieceworkRules | None = None
     crew_cover: CrewCover | None = None
+    regular_shift_premiums: RuleProvenance | None = None
     higher_duties: HigherDutiesPay | None = None
 
 

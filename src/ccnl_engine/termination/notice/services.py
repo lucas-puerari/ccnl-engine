@@ -11,7 +11,10 @@ from ccnl_engine.compensation.board.live_in.rules import free_board_value
 from ccnl_engine.compensation.element.indemnity import (
     extra_months_unpaid,
     hourly_month,
+    in_tfr,
     indemnity_allowances,
+    lodging_in_kind,
+    outside_tfr,
 )
 from ccnl_engine.compensation.seasonal.rules import seasonal_business
 from ccnl_engine.employment.apprentice.inputs import Apprentice
@@ -20,6 +23,7 @@ from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import Permanent
 from ccnl_engine.employment.period.causes import TerminationCause
 from ccnl_engine.termination.notice.absences import notice_absences, open_absences
+from ccnl_engine.termination.notice.apprentice.rules import apprentice_notice
 from ccnl_engine.termination.notice.deferral.rules import deferral_absences
 from ccnl_engine.termination.notice.fixed_term.rules import closure_covered
 from ccnl_engine.termination.notice.period.rules import period_terms
@@ -27,6 +31,7 @@ from ccnl_engine.termination.notice.protection.rules import housed_notice
 from ccnl_engine.termination.notice.regime.rules import regime_unknown
 from ccnl_engine.variable_pay.commission.window.rules import Window
 from ccnl_engine.variable_pay.reflection.services import run_pay_share
+from ccnl_engine.variable_pay.shift_premium.rules import shift_average_outside_tfr
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 if TYPE_CHECKING:
@@ -87,11 +92,13 @@ class NoticeTerms:
             none.
         monthly: Monthly pay of art. 2121 c.c.: base salary, seniority,
             cash allowances, the elements paid by the hour, the
-            pay share of an agreed diaria and the free board and lodging.
+            pay share of an agreed diaria and the free board and lodging, the service
+            lodging of a porter included.
         yearly_payments: Monthly payments of a year (13 with the 13th, 14
             with the 14th).
         extra_unpaid: What the extra months of a year leave out of
             ``monthly``: the elements they do not pay.
+        outside_tfr: The elements the TFR leaves out, with their ratei.
         rule: Identifier of the CCNL rule.
         rule_version: Version of the CCNL ruleset.
         month_hours: Hours of a month of the worker, his hourly divisor in
@@ -127,6 +134,7 @@ class NoticeTerms:
     weekly_hours: Decimal | None = None
     regime_unknown: bool = False
     extra_unpaid: Decimal = Decimal(0)
+    outside_tfr: Decimal = Decimal(0)
     protected_parent: bool = False
     training_ended_on: date | None = None
     fixed_term: FixedTerm | None = None
@@ -141,6 +149,14 @@ class NoticeTerms:
             ``monthly`` with the ratei of the extra months that pay it.
         """
         return (self.monthly * self.yearly_payments - self.extra_unpaid) / 12
+
+    def in_tfr(self, amount: Decimal) -> Decimal:
+        """Return what an indemnity of ``amount`` adds to the TFR base.
+
+        Returns:
+            The amount without the elements the TFR leaves out.
+        """
+        return in_tfr(amount, self.monthly_with_ratei, self.outside_tfr)
 
 
 def _seasonal(ctx: RunContext, rules: NoticeRules | None) -> NoticeRules | None:
@@ -222,9 +238,11 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     work = ccnl.work_rules
     rules = _seasonal(ctx, None if work is None else work.notice)
     rules = housed_notice(rules, request.service_lodging)
+    rules = apprentice_notice(rules, request.contract_type)
     resigned = _fixed_term_resigned(ctx, rules)
     chain = ctx.month_chains.closing
     board = free_board_value(request.events, HourlyTerms(ccnl=ccnl, pay_chain=chain))
+    board += lodging_in_kind(chain)
     day = ctx.contract.tctx.competence
     payments = ccnl.parameters.additional_months.value_at(day)
     month = ccnl.parameters.hourly_divisor.value_at(day)
@@ -255,6 +273,8 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         month_hours=month,
         yearly_payments=payments,
         extra_unpaid=extra_months_unpaid(chain, payments) + board * (payments - 12),
+        outside_tfr=outside_tfr(chain, payments)
+        + shift_average_outside_tfr(ccnl, request) * payments / 12,
         rule=f"{name}:work_rules.notice",
         rule_version=str(day.year) if ccnl.ruleset is None else ccnl.ruleset.version,
         source=None if rules is None else rules.provenance.location,

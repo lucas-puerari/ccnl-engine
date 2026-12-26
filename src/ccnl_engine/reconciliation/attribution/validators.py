@@ -130,6 +130,7 @@ KIND_CAPABILITIES: dict[str, frozenset[str]] = {
     "leave_settlement_item": frozenset({"termination_residual_leave", "leave"}),
     "notice_indemnity_item": frozenset({"termination_notice"}),
     "fixed_term_indemnity_item": frozenset({"termination_notice"}),
+    "ownership_change_indemnity_item": frozenset({"termination_notice"}),
 }
 
 #: Capabilities that post to every other account.

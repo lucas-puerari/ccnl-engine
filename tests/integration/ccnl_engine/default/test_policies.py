@@ -143,6 +143,16 @@ _NOT_EXERCISED: dict[str, str] = {
         "states; tests/mutation/ccnl_engine/working_time/overtime/test_quota.py "
         "exercises the missing fact and the stated status"
     ),
+    **dict.fromkeys(
+        (
+            "OvertimeEvent.third_shift_week",
+            "HolidayWorkEvent.third_shift_week",
+            "NightShiftEvent.third_shift_week",
+        ),
+        "read only by a CCNL with another hour in the week of the third shift; "
+        "tests/mutation/ccnl_engine/working_time/week/shift/test_rules.py "
+        "exercises the notice and the stated week",
+    ),
     "OvertimeEvent.supplementary_hours_before": (
         "read only by part-time supplementary hours of a CCNL whose rate rises "
         "past a yearly share; tests/mutation/ccnl_engine/working_time/overtime/"
@@ -420,6 +430,10 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
         "honoured by the non-blocking service_lodging notice, not a blocker; "
         "test_lodging_rules shows the notice",
     ),
+    "Employment.assigned_tasks": (
+        "honoured by the non-blocking assigned_tasks_unstated notice, not a "
+        "blocker; the tests of compensation.task show the notice"
+    ),
     "Employment.work_pattern": (
         "honoured by the non-blocking holiday_weekdays_unknown notice, not a "
         "blocker; test_domestic_night_text shows the notice"
@@ -442,6 +456,10 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
     "PeriodFacts.agreed_diaria_average": (
         "honoured by the non-blocking agreed_diaria_average_unknown notice, not "
         "a blocker; test_diaria_issue shows the notice"
+    ),
+    "PeriodFacts.piecework_hourly_average": (
+        "honoured by the non-blocking piecework_hourly_average_unknown notice, not "
+        "a blocker; test_piecework_absence_text shows the notice"
     ),
     "PeriodFacts.agreed_diaria_days": (
         "honoured by the non-blocking agreed_diaria_days_unknown notice, not a "

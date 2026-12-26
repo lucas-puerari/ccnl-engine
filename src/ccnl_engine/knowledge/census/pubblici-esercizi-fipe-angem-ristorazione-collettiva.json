@@ -1437,6 +1437,27 @@
       "remediation": "Recheck the linked tests against art. 190 c. 3 a) (2018 text, p. 134) and D.L. 663/1979 art. 1 c. 6 when the text changes"
     },
     {
+      "id": "sickness_waiting_days_vertical",
+      "institute": "sickness",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 190"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-ristorazione-collettiva-monday-wednesday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-ristorazione-collettiva-thursday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-ristorazione-collettiva-thursday-sunday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-ristorazione-collettiva-wednesday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-ristorazione-collettiva-whole-week]"
+      ],
+      "remediation": "Recheck the days off of a vertical part time in the waiting days: not taken off. The reading and the open point on the two INPS circulars are in the note of the sickness rules."
+    },
+    {
       "id": "study_leave_company_over_fifty",
       "institute": "study_leave",
       "variant": "company_over_fifty",
@@ -2083,6 +2104,25 @@
         "tests/knowledge/ccnl_engine/absence/test_fipe_injury_text.py::test_an_injury_of_ten_payable_days[pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Recheck the linked test against arts. 191 and 193 (2018 text, pp. 134-135) when the text changes"
+    },
+    {
+      "id": "workplace_injury_waiting_days_vertical",
+      "institute": "workplace_injury",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "confcommerciomilano-it-export-sites-unione-doc-contratti_lavoro-contrattazione_c",
+        "section": "Articolo 191 comma 3"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[pubblici-esercizi-fipe-angem-ristorazione-collettiva-monday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[pubblici-esercizi-fipe-angem-ristorazione-collettiva-tuesday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[pubblici-esercizi-fipe-angem-ristorazione-collettiva-wednesday]"
+      ],
+      "remediation": "Recheck a waiting day off of a vertical part time: neither taken off nor paid. The two other readings are in the note of the injury rules; from the fourth day a day off is still taken off."
     },
     {
       "id": "workplace_injury_waiting_period",

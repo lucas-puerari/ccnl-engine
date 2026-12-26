@@ -38,6 +38,7 @@ from ccnl_engine.leave.balance.models import LeaveAccount
 
 if TYPE_CHECKING:
     from ccnl_engine.events import SicknessEpisode, WorkEvent
+    from ccnl_engine.inputs import IndividualElement
     from ccnl_engine.leave.balance.models import LeaveBalance
 
 #: The categories whose statutory pay in sickness differs.
@@ -70,7 +71,10 @@ def run(
     withholdings: tuple[PersonalWithholding, ...] = (),
     income: Decimal | None = None,
     dues_from: date | None = None,
+    dues: Decimal | None = None,
+    elements: tuple[IndividualElement, ...] = (),
     funds: frozenset[str] | None = None,
+    funds_paid: frozenset[str] | None = None,
     just_cause: bool = False,
     ccnl: str = "metalmeccanico-federmeccanica",
 ) -> PeriodResult:
@@ -78,8 +82,10 @@ def run(
 
     ``week`` is the weekly hours of the worker and of the full time,
     ``income`` the employment income of the year before, ``dues_from``
-    the first month of a union delegation, ``funds`` the funds the employer
-    names, ``just_cause`` that of the end and ``ccnl`` the CCNL.
+    the first month of a union delegation and ``dues`` its amount,
+    ``elements`` the pay above the minimo, ``funds`` the funds the employer
+    names, ``funds_paid`` those already paid this year, ``just_cause`` that
+    of the end and ``ccnl`` the CCNL.
 
     Returns:
         The payroll result with the events, after the ``earlier`` sickness
@@ -115,6 +121,9 @@ def run(
                 tfr_treasury_fund=False,
                 personal_withholdings=withholdings,
                 union_dues_from=dues_from,
+                funds_paid_this_year=funds_paid,
+                union_dues_amount=dues,
+                individual_elements=elements,
                 sector=None if income is None else EmploymentSector.PRIVATE,
                 weekly_hours=WeeklyHours(Decimal(week[0])) if week else None,
                 full_time_weekly_hours=WeeklyHours(Decimal(week[1])) if week else None,

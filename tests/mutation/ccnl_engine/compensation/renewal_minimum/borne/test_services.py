@@ -288,6 +288,17 @@ def test_ferie_in_excess_never_take_the_taxable_below_zero(
     assert earnings.taxable == waived.taxable - _D(taxed)
 
 
+def test_ferie_in_excess_that_take_the_contributions_are_refused() -> None:
+    """340 twelfths leave 38.89, less than the 147.42 due on the minimum."""
+    result = _last_month(340, waived=False)
+    (issue,) = (i for i in result.issues if i.code == "inps_minimum_base_undetermined")
+
+    assert result.period_gross == _D("38.89")
+    assert issue.blocks
+    assert "147.42, more than the pay 38.89;" in issue.message
+    assert "hourly_rate" not in issue.message
+
+
 def test_the_ratei_lost_to_an_absence_are_lost_once() -> None:
     """September and November without pay nor ratei: 10/12 of the 13th.
 

@@ -105,9 +105,14 @@ def _validate_destination_levels(levels: Sequence[str]) -> None:
         raise ValueError(msg)
 
 
-def _validate_extension(over_days: int | None, training_months: int | None) -> None:
+def _validate_extension(
+    over_days: int | None, total_days: int | None, training_months: int | None
+) -> None:
     if over_days is not None and training_months is None:
         msg = "a suspension extension requires training_months"
+        raise ValueError(msg)
+    if total_days is not None and over_days is None:
+        msg = "suspension_extension_total_days needs suspension_extension_over_days"
         raise ValueError(msg)
 
 
@@ -148,13 +153,18 @@ class ApprenticeshipPercentage(BaseModel):
     maximum_months: int | None = Field(default=None, ge=1)
     training_months: int | None = Field(default=None, ge=1)
     suspension_extension_over_days: int | None = Field(default=None, ge=0)
+    suspension_extension_total_days: int | None = Field(default=None, ge=1)
     description: str | None = None
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
     def _check(self) -> Self:
         _validate_destination_levels(self.destination_levels)
-        _validate_extension(self.suspension_extension_over_days, self.training_months)
+        _validate_extension(
+            self.suspension_extension_over_days,
+            self.suspension_extension_total_days,
+            self.training_months,
+        )
         _validate_period_sequence(self.periods)
         return self
 
@@ -186,6 +196,8 @@ class ApprenticeshipUnderClassification(BaseModel):
     level; unlike ``term_months`` it closes the training phase. When
     ``suspension_extension_over_days`` is stated, each continuous suspension
     longer than that many days extends the training by its full length.
+    ``suspension_extension_total_days`` is the least those suspensions reach
+    together (Acconciatura art. 25 point 6-bis: 60 days, in periods of 10).
     An unknown extension at completion must not pay another apprentice month.
 
     ``level_groups`` puts the levels in groups (Chimica categories A-F):
@@ -209,6 +221,10 @@ class ApprenticeshipUnderClassification(BaseModel):
     sickness pay of the qualified workers in place of the one of the
     apprentices (Commercio, annex on the revisione legale, art. 5: "il
     medesimo trattamento economico previsto per i lavoratori qualificati").
+
+    ``excluded_elements`` lists the codes of the allowances of the level an
+    apprentice is not paid (Chimica art. 3 A 7: "per gli stessi non è
+    previsto l'EDR"); the worker who completes the training is.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -225,17 +241,23 @@ class ApprenticeshipUnderClassification(BaseModel):
     term_months: int | None = Field(default=None, ge=1)
     training_months: int | None = Field(default=None, ge=1)
     suspension_extension_over_days: int | None = Field(default=None, ge=0)
+    suspension_extension_total_days: int | None = Field(default=None, ge=1)
     minimum_by_group: dict[str, TimeSeries] = Field(default_factory=dict)
     level_groups: dict[str, str] = Field(default_factory=dict)
     midpoint_month_second: bool = False
     valuation_months: int | None = Field(default=None, ge=1)
     qualified_sickness: bool = False
+    excluded_elements: tuple[str, ...] = ()
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
     def _check(self) -> Self:
         _validate_destination_levels(self.destination_levels)
-        _validate_extension(self.suspension_extension_over_days, self.training_months)
+        _validate_extension(
+            self.suspension_extension_over_days,
+            self.suspension_extension_total_days,
+            self.training_months,
+        )
         _validate_groups(self)
         halves = [p.half for p in self.periods]
         if any(h is not None for h in halves):

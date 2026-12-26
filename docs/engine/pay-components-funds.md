@@ -204,10 +204,22 @@ has a payslip at zero:
   corrisposte", the contractual contribution to a pension fund) and the
   elements in place of a fund are zero with the pay.
 
-The element is pay:
-part time, a partial month and the ratei of an extra month scale it, unless
-the CCNL owes it in full (`alternative_scaled: false`). A yearly amount
-(`annual`, e.g. Qu.A.S. after the first year) is charged a twelfth a month.
+The element is pay: part time, a partial month and the ratei of an extra month
+scale it. D.Lgs. 81/2015 art. 7 c. 2 is the rule for a clause that says nothing
+of the part time ("riproporzionato in ragione della ridotta entità della
+prestazione lavorativa"); a part-timer has it whole only where the text says so
+(`alternative_scaled: false`: CED art. 221 and Studi professionali art. 13, "non
+è riproporzionabile").
+
+Where the clause puts it in the pay ("incide su tutti gli istituti", "rientra
+nella retribuzione di fatto"), `alternative_in_pay` makes it an allowance of the
+month: the hour of overtime, the day of sickness, the ratei, the leave left and
+the notice hold it. An element due on thirteen payments of a CCNL with fourteen
+is then in the 13th. Without those words it is a sum apart. An element out of
+the TFR ("escluso il TFR") stays out of it in what is measured on the pay too:
+the leave paid, the notice, a holiday on a Sunday, the hours and the premiums.
+
+A yearly amount (`annual`, e.g. Qu.A.S. after the first year) is charged a twelfth a month.
 Funds that are alternative ways to meet one obligation share a `group` (the E.B.M. of
 Confapi: 5 EUR for a firm with an internal RLS, 6 EUR without): the employer
 names the one it pays, and naming none owes the element once. Funds paid
@@ -218,9 +230,15 @@ element once. A fund may set
 a reduced employer share for a part-timer up to a number of weekly hours
 (`reduced_employer`, `reduced_up_to_weekly_hours`). A yearly amount charged
 whole in one month (`charged_in_month`) is posted only on the regular run of
-that month; a `welfare` fund (the flexible benefits of Federmeccanica) posts
-the employer amount as a non-cash benefit, an employer cost outside the pay,
-its bases and the TFR. A CCNL whose funds are not modelled
+that month; a `welfare` fund (the flexible benefits of Federmeccanica, Confapi
+and Unimatica) posts the employer amount as a non-cash benefit, an employer
+cost outside the pay, its bases and the TFR. With `late_entry_whole` who is
+hired, or ends the probation, later in the year has it whole in that month;
+with `leaver_whole` (Confapi and Unimatica) who leaves earlier in the year has it
+whole in the month of the end. Who leaves during the probation has none. A
+worker in an unpaid leave for the whole month is charged it with the notice
+`welfare_charged_in_unpaid_leave`: it is not due when the leave lasts the whole
+period of the clause, and `Employment.funds_paid_this_year` leaves it out. A CCNL whose funds are not modelled
 yet keeps its open limitation; for those, pass the amounts due in the period
 as a `BilateralFundEvent`.
 

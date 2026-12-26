@@ -167,7 +167,7 @@ against the CCNL calendar and raises `InvalidInputError` when a rule fails:
 
 | Reason | Allowed | Rejected |
 |---|---|---|
-| `PAYMENT_MONTH` | another payment month, e.g. quattordicesima in July | any change of the extra months or their fractions |
+| `PAYMENT_MONTH` | another payment month, e.g. quattordicesima in July, where the CCNL names no accrual period; where it does (July to June), move the day with `payment_dates` | any change of the extra months or their fractions; a month other than the last of the accrual period |
 | `MORE_FAVOURABLE_TREATMENT` (art. 2077 c.c.) | adding an extra month or raising a fraction | an override that grants nothing more |
 
 No reason allows dropping or lowering an extra month the CCNL grants. Every
@@ -369,6 +369,7 @@ derived.
 | [Pay components](pay-components.md) | Part-time, seniority and TFR |
 | [Employer funds](pay-components-funds.md) | Contribution exemptions and contractual funds |
 | [Second level](second-level.md) | Second-level agreements: elements declared by the caller |
+| [Home work](home-work.md) | Workers paid by piecework tariffs, with the percentages of the CCNL |
 | [Fiscal](fiscal.md) | IRPEF flow and withholding |
 | [Fiscal adjustments](fiscal-adjustments.md) | Family and Art. 15 deductions, contribution bases |
 | [Surtax](surtax.md) | Regional and municipal surcharges, their tables and decisions |
@@ -376,6 +377,7 @@ derived.
 | [Domestic work](domestic-work.md) | Flat per-hour contributions, non-withholding employer |
 | [Work rules](work-rules.md) | Overtime, absence, leave and sickness |
 | [Other events](work-rules-events.md) | Maternity, injury, termination, INAIL, unpaid absences |
+| [Hours of absence](work-rules-absence-hours.md) | The price of an hour, its limit at the day, and a change of the weekly hours in the month |
 | [Leaves of a public employee](work-rules-public-leaves.md) | Maternity, parental leave, marriage, permits and violence leave paid by the administration |
 | [Events with their own tax](work-rules-taxed-events.md) | Fringe benefits, substitute taxes, renewal arrears |
 | [Next-year state](payroll-state-next-year.md) | Carryovers, garnishments and ledger |

@@ -57,7 +57,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-08-06 |
-| **Last review** | 2026-12-24 |
+| **Last review** | 2026-12-25 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -79,6 +79,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-24 | claude-opus-5-6 (ai) | The hours and the pay an unpaid absence divides: CCNL 27.1.2025 art. 29, CCNL 12.2.2018 art. 81. | corrected | An absence of some hours, and so a short strike, asked the caller for its amount. |
 | 2026-12-24 | claude-opus-5-6 (ai) | The first day the six hours of parental leave count for one day. | corrected | The clause started in 2026, with the last renewal; the agreement of 2022 had it already, and the runs in between used the half day of the law. |
 | 2026-12-24 | claude-opus-5-6 (ai) | Marriage leave and the ten hours a year of L. 106/2025 art. 2 the administration pays itself: CCNL Comparto Funzioni Centrali 2019-2021, 9 maggio 2022, Art. 24 cc. 2 and 4 (permessi retribuiti); L. 18 luglio 2025 n. 106, art. 2 (Normattiva), Art. 2 cc. 1-2 L. 106/2025. | corrected | Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading. |
+| 2026-12-25 | claude-opus-5-6 (ai) | Whether the hours of an unpaid absence on one date stop at the day, and the hours of a strike: the articles on the hour, the day and the strike shorter than the day. | corrected | The hours of one date had no limit: 7 hours and 12 minutes took off 84.67 where the day is 61.15. They stop at the day, our reading.<br>The strike shorter than the day keeps the price of each hour, as its clause says. |
 
 ## Salary table
 

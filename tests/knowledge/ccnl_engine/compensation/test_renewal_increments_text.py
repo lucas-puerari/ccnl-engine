@@ -54,6 +54,7 @@ alimentari-federalimentare 3A operaio 3 1746.84 1561.62 185.22 9.26
 alimentaristi-cooperative-e016 3A operaio 3 1746.84 1561.62 185.22 9.26
 autostrade-trafori C impiegato 9 1975.70 1910.70 65.00 3.25
 chimica-farmaceutica-federchimica E1 - 3 2088.28 2002.28 86.00 4.30
+comunicazione-artigianato-confartigianato 4 operaio 3 1808.56 1648.56 160.00 8.00
 cooperative-sociali C1 impiegato 3 1545.21 1425.21 120.00 6.00
 cooperative-sociali E2Q quadro 3 1985.42 1831.71 153.71 7.69
 dmo-federdistribuzione IV impiegato 3 1257.46 1122.46 135.00 6.75
@@ -64,6 +65,10 @@ esercizi-cinematografici-anec 4 impiegato 3 1590.07 1448.49 141.58 7.08
 farmacie-municipalizzate-assofarm 1 impiegato 10 2229.97 2109.97 120.00 6.00
 gas-acqua-utilitalia 5 impiegato 3 2435.69 2347.94 87.75 4.39
 gomma-plastica-federazione-gomma-plastica D operaio 3 2162.08 2097.90 64.18 3.21
+informatica-pmi-unimatica Q impiegato 3 2794.24 2618.15 176.09 8.80
+informatica-pmi-unimatica 3 impiegato 3 2302.32 2163.86 138.46 6.92
+informatica-pmi-unimatica 4 impiegato 3 2185.72 2056.49 129.23 6.46
+informatica-pmi-unimatica 5 impiegato 3 2065.18 1945.18 120.00 6.00
 istituzioni-servizi-socio-assistenziali-anaste 5 impiegato 3 1637.06 1547.98 89.08 4.45
 istituzioni-servizi-socio-assistenziali-anaste 1 operaio 10 1328.60 1295.43 33.17 1.66
 lapidei-industria C operaio 3 1582.64 1502.64 80.00 4.00

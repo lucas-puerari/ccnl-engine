@@ -19,13 +19,14 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.handlers import EventEffect
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.termination.notice.debt.rules import worker_debt_effect
 from ccnl_engine.termination.notice.early_end.rules import owed_period
+from ccnl_engine.termination.notice.end.validators import checked_end
 from ccnl_engine.termination.notice.fixed_term.handlers import handle_fixed_term_end
 from ccnl_engine.termination.notice.intermittent.rules import intermittent_notice
+from ccnl_engine.termination.notice.ownership.handlers import ownership_change_effect
 from ccnl_engine.termination.notice.posting.services import decided, post
 from ccnl_engine.termination.notice.protection.rules import (
     nil_reason,
@@ -35,8 +36,8 @@ from ccnl_engine.termination.notice.selection import (
     NOTICE,
     _issue,
     _unstated,
-    _week_issues,
 )
+from ccnl_engine.termination.notice.week.rules import week_issues
 from ccnl_engine.termination.notice.workdays import period_months
 from ccnl_engine.termination.notice.worker import resignation_period
 from ccnl_engine.types import present
@@ -51,45 +52,8 @@ if TYPE_CHECKING:
 
 __all__ = ["NOTICE", "_handle_notice_indemnity"]
 
-_FEATURE = "termination_notice"
 _ZERO = Decimal(0)
 _WITH_JUST_CAUSE = frozenset({TerminationCause.DISMISSAL, TerminationCause.RESIGNATION})
-
-
-def _check(
-    event: NoticeIndemnityEvent, terms: NoticeTerms, ctx: _EventHandlerCtx
-) -> date:
-    """Return the last day of the employment, the event checked against it.
-
-    Returns:
-        The last day of the employment.
-
-    Raises:
-        InvalidInputError: When the employment has no end, is not
-            open-ended, ends in another month than the run's, or before
-            the act.
-    """
-    ended = terms.ended_on
-    if ended is None:
-        msg = "NoticeIndemnityEvent needs Employment.employment_period.ended_on"
-        raise InvalidInputError(
-            msg, field="Employment.employment_period", feature=_FEATURE
-        )
-    if not terms.permanent and not terms.regime_unknown:
-        msg = "the notice of art. 2118 c.c. ends an open-ended contract only"
-        raise InvalidInputError(msg, field="Employment.contract_type", feature=_FEATURE)
-    if (ctx.cp.year, ctx.cp.month) != (ended.year, ended.month):
-        msg = (
-            "NoticeIndemnityEvent must be passed to the run of the month of "
-            f"the last day of the employment, {ended:%B %Y}"
-        )
-        raise InvalidInputError(msg, field="NoticeIndemnityEvent", feature=_FEATURE)
-    if event.received_on > ended:
-        msg = "NoticeIndemnityEvent.received_on must not follow the last day"
-        raise InvalidInputError(
-            msg, field="NoticeIndemnityEvent.received_on", feature=_FEATURE
-        )
-    return ended
 
 
 def _cause(terms: NoticeTerms) -> tuple[TerminationCause, bool | None] | EventEffect:
@@ -171,7 +135,7 @@ def _resignation(
         unworked = None if period is None else period.unworked_days(ended)
         effect = _not_owed(cause, terms, inputs, unworked)
     if period is not None:
-        effect.issues = [*effect.issues, *_week_issues(period.band, terms)]
+        effect.issues = [*effect.issues, *week_issues(period.band, terms)]
     return effect
 
 
@@ -179,6 +143,9 @@ def _handle_notice_indemnity(
     event: NoticeIndemnityEvent, ctx: _EventHandlerCtx
 ) -> EventEffect:
     """Pay the indemnity of the notice not given, when the employer owes it.
+
+    A resignation after a change of ownership may have its own
+    (:mod:`.ownership.handlers`).
 
     Returns:
         The effect; a fixed-term resignation with a notice is no early end.
@@ -191,7 +158,7 @@ def _handle_notice_indemnity(
         and terms.rules.fixed_term_end is not None
     ):
         return handle_fixed_term_end(event, terms, ctx)
-    ended = _check(event, terms, ctx)
+    ended = checked_end(event, terms, ctx)
     stated = _cause(terms)
     if isinstance(stated, EventEffect):
         return stated
@@ -207,10 +174,11 @@ def _handle_notice_indemnity(
     nil = nil_reason(event, terms, cause)
     if nil is not None:
         return EventEffect(decisions=[decided(terms, nil, _ZERO, inputs)])
-    called = intermittent_notice(event, terms, stated, inputs, ctx)
-    if called is not None:
-        return called
-    found = owed_period(event, terms, (cause, just_cause), ended)
+    found = (
+        intermittent_notice(event, terms, stated, inputs, ctx)
+        or ownership_change_effect(event, terms, ended, cause, ctx)
+        or owed_period(event, terms, (cause, just_cause), ended)
+    )
     if found is None:
         return _resignation(event, terms, inputs, ended, cause)
     if isinstance(found, EventEffect):
@@ -235,5 +203,5 @@ def _handle_notice_indemnity(
         amount = money(monthly * pays * unworked / Decimal(period.counted))
         effect = post(amount, terms, inputs, ctx, (), tfr=rules.in_tfr_base(band))
         effect.issues = protected_reading(terms, amount)
-    effect.issues = [*effect.issues, *_week_issues(band, terms)]
+    effect.issues = [*effect.issues, *week_issues(band, terms)]
     return effect

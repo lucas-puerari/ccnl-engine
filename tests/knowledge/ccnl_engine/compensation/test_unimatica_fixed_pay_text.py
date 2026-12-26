@@ -7,14 +7,18 @@ minimi of each level from 1 January 2025, 2026 and 2027.  Contingenza of annex
 - level 5 in 2026: 1,529.38 + 525.47 + 10.33 = 2,065.18;
 - quadro in 2026: 2,242.26 + 541.65 + 10.33 = 2,794.24.  The 51.65 of the
   "Norma transitoria per il settore grafico-editoriale" (art. 88) are only of
-  the quadri of that sector "in forza al 16 marzo 1993".
+  the quadri of that sector "in forza al 16 marzo 1993";
+- level 4 before the renewal is 1,518.13 in this table and in art. 108 of the
+  printed edition of 2021, 1,518.10 in the text of 9 March 2021 (p. 14), in the
+  table of 8 April 2025 (p. 8) and in annex 24.
 
 Art. 69 (agreement of 9 July 2018, p. 80): 175 hours and 30 minutes of ferie a
 year; "La giornata è pari ad un quinto dell'orario medio settimanale", 7.8 hours:
 22.5 days, 175.5 / 169 of a month.
 Art. 10 bis (renewal of 2025, p. 5): flex benefits of 258 "a partire dal mese
 di febbraio di ogni singolo anno", 300 for 2025, 2026 and 2027, "superato il
-periodo di prova", "non riproporzionabili per i lavoratori part time".
+periodo di prova, in forza al primo gennaio di ciascun anno o successivamente
+assunti entro il 31 dicembre", "non riproporzionabili per i lavoratori part time".
 """
 
 from __future__ import annotations
@@ -63,6 +67,35 @@ def test_the_month_is_the_signed_minimo_the_contingenza_and_the_edr(
         found.base_salary.value_at(date(year, 1, 1)) for year in (2025, 2026, 2027)
     ] == [minimo + contingenza + Decimal("10.33") for minimo in minimi]
     assert [a.code for a in found.fixed_allowances] == ["MANEGGIO_DENARO"]
+
+
+#: Level: the minimo before the renewal, the signed increases of 2025 and 2026.
+_INCREASES = {
+    "Q": ("2066.17", "88.05", "88.05"),
+    "1": ("2057.95", "87.69", "87.69"),
+    "2": ("1739.01", "74.20", "74.20"),
+    "3": ("1623.13", "69.23", "69.23"),
+    "4": ("1518.13", "64.62", "64.62"),
+    "5": ("1409.38", "60.00", "60.00"),
+    "6": ("1301.20", "53.25", "53.25"),
+    "7": ("1128.02", "47.22", "47.22"),
+    "8": ("1039.95", "44.38", "44.38"),
+    "9": ("948.36", "40.47", "40.47"),
+    "10": ("832.37", "35.50", "35.50"),
+}
+
+
+@pytest.mark.parametrize("level", list(_INCREASES))
+def test_the_month_before_the_renewal(level: str) -> None:
+    """Column "minimi" of the same table; its increases lead to 2026 to the cent."""
+    before, *increases = map(Decimal, _INCREASES[level])
+    contingenza = Decimal(_TABLE[level][3])
+    (found,) = (lv for lv in load_ccnl(_ID).levels if lv.code == level)
+    december = found.base_salary.value_at(date(2024, 12, 31))
+    total = found.base_salary.value_at(date(2026, 1, 1)) - december
+
+    assert december == before + contingenza + Decimal("10.33")
+    assert abs(total - sum(increases)) <= Decimal("0.02")
 
 
 @pytest.mark.parametrize(
@@ -222,6 +255,95 @@ def test_the_flex_benefits_of_the_year(
         category=WorkerCategory.IMPIEGATO,
         full_time_weekly_hours=WeeklyHours(Decimal(39)),
         **worker,  # type: ignore[arg-type]
+    )
+
+    amounts = {i.item_id: i.amount for i in result.pay_items}
+    paid = amounts.get(f"flexible_benefits_2026-{month:02}-regular_welfare")
+    assert paid == (None if expected is None else Decimal(expected))
+
+
+@pytest.mark.parametrize(
+    ("month", "period", "expected"),
+    [
+        pytest.param(
+            1,
+            EmploymentPeriod(date(2020, 1, 1), date(2026, 1, 20)),
+            "300.00",
+            id="gone",
+        ),
+        pytest.param(
+            1,
+            EmploymentPeriod(date(2026, 1, 7), date(2026, 1, 30)),
+            "300.00",
+            id="hired-and-gone",
+        ),
+        pytest.param(
+            1,
+            EmploymentPeriod(
+                date(2025, 11, 3), date(2026, 1, 30), probation_until=date(2026, 1, 12)
+            ),
+            "300.00",
+            id="probation-over-in-january",
+        ),
+        pytest.param(
+            1,
+            EmploymentPeriod(
+                date(2025, 11, 3), date(2026, 1, 12), probation_until=date(2026, 1, 20)
+            ),
+            None,
+            id="gone-in-probation",
+        ),
+        pytest.param(
+            4,
+            EmploymentPeriod(
+                date(2026, 3, 2), date(2026, 4, 20), probation_until=date(2026, 4, 25)
+            ),
+            None,
+            id="gone-in-probation-in-april",
+        ),
+        pytest.param(
+            2,
+            EmploymentPeriod(
+                date(2025, 11, 3), date(2026, 2, 13), probation_until=date(2026, 2, 20)
+            ),
+            None,
+            id="gone-in-probation-in-february",
+        ),
+        pytest.param(
+            2,
+            EmploymentPeriod(date(2020, 1, 1), date(2026, 2, 13)),
+            "300.00",
+            id="gone-in-february",
+        ),
+        pytest.param(
+            3,
+            EmploymentPeriod(date(2020, 1, 1), date(2026, 3, 13)),
+            None,
+            id="gone-after",
+        ),
+        pytest.param(
+            1,
+            EmploymentPeriod(date(2020, 1, 1), date(2026, 2, 13)),
+            None,
+            id="not-in-january-before",
+        ),
+    ],
+)
+def test_the_flex_benefits_of_who_leaves(
+    month: int, period: EmploymentPeriod, expected: str | None
+) -> None:
+    """300 whole at the end for who was "in forza al primo gennaio".
+
+    "O successivamente assunti entro il 31 dicembre": who comes and goes in
+    January too; February is when the firms make the sum available.
+    """
+    result = commercio_run(
+        month=month,
+        ccnl_id=_ID,
+        level_code="5",
+        category=WorkerCategory.IMPIEGATO,
+        full_time_weekly_hours=WeeklyHours(Decimal(39)),
+        employment_period=period,
     )
 
     amounts = {i.item_id: i.amount for i in result.pay_items}

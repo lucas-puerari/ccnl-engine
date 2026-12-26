@@ -14,6 +14,7 @@ from ccnl_engine.event.handlers import EventEffect
 from ccnl_engine.termination.notice.apprentice.rules import apprentice_end_period
 from ccnl_engine.termination.notice.deferral.rules import deferred
 from ccnl_engine.termination.notice.fixed_term.rules import held_to_term
+from ccnl_engine.termination.notice.ownership.rules import after_ownership_change
 from ccnl_engine.termination.notice.protection.rules import (
     after_maternity,
     probation_period,
@@ -39,7 +40,6 @@ __all__ = [
     "_employer_period",
     "_issue",
     "_unstated",
-    "_week_issues",
 ]
 
 _DISMISSAL = TerminationCause.DISMISSAL
@@ -232,36 +232,6 @@ def _band(
     return band, months
 
 
-def _week_issues(band: NoticeBand, terms: NoticeTerms) -> tuple[CalculationIssue, ...]:
-    """Return the week issue of a band in working days on an unstated week.
-
-    Returns:
-        :func:`_week_assumed` when it applies, else nothing.
-    """
-    return (_week_assumed(),) if band.working_days and terms.week_days is None else ()
-
-
-def _week_assumed() -> CalculationIssue:
-    """Return the notice that a six-day week was assumed for working days.
-
-    Returns:
-        A provisional issue whose message names
-        ``Employment.full_time_week_days``: the amount stands, and a five-day
-        week would pay the working days over 22, not 26.
-    """
-    return CalculationIssue(
-        code="notice_week_days_assumed",
-        message=(
-            "the notice is in working days and the week is not stated "
-            "(Employment.full_time_week_days): a six-day week is assumed; a "
-            "five-day week pays the working days over 22, not 26"
-        ),
-        status=CalculationStatus.PROVISIONAL,
-        capability=NOTICE,
-        cause=IssueCause.CONDITION,
-    )
-
-
 def _employer_period(
     event: NoticeIndemnityEvent,
     terms: NoticeTerms,
@@ -294,7 +264,7 @@ def _employer_period(
     if isinstance(found, EventEffect):
         return found
     band, months = found
-    band = after_maternity(band, event, terms)
+    band = after_ownership_change(after_maternity(band, event, terms), event, terms)
     starts = present(terms.rules).start_of(band, event.received_on)
     period = deferred(
         lambda day: period_of(

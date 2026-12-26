@@ -15,6 +15,7 @@ from ccnl_engine.events import WorkInjuryEvent
 from ccnl_engine.extra_month.injury.rules import late_injury_days
 from ccnl_engine.extra_month.qualification.services import non_accruing_days
 from ccnl_engine.inputs import SeniorityFact, SenioritySource
+from ccnl_engine.sickness.cumulation.worker import SicknessWorker
 from ccnl_engine.types import present
 
 _DOMESTIC = load_ccnl("lavoro-domestico-convivente")
@@ -43,7 +44,8 @@ def test_the_days_past_the_band_accrue_nothing(months: int | None, days: int) ->
     assert late_injury_days([inside], _DOMESTIC, seniority) == frozenset()
     late = {_DAY + timedelta(days=days), _DAY + timedelta(days=days + 1)}
     assert late_injury_days([past], _DOMESTIC, seniority) == late
-    assert non_accruing_days([past], _DOMESTIC, seniority) == late
+    worker = SicknessWorker(seniority=seniority)
+    assert non_accruing_days([past], _DOMESTIC, worker) == late
 
 
 def test_the_seniority_is_that_of_the_injury_day() -> None:

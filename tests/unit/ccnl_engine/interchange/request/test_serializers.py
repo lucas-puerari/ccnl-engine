@@ -42,6 +42,7 @@ from ccnl_engine.calendar.models import WorkCalendar
 from ccnl_engine.compensation.board.inputs import BoardLodgingEvent
 from ccnl_engine.compensation.board.price.inputs import BoardTakenEvent
 from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
+from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
 from ccnl_engine.compensation.individual.inputs import IndividualElement
 from ccnl_engine.compensation.meal.inputs import MealIndennityEvent
 from ccnl_engine.compensation.polling_duty.inputs import PollingDutyEvent
@@ -473,6 +474,7 @@ def _facts(events: tuple[WorkEvent, ...]) -> PeriodFacts:
         comune_belfiore="F257",
         family_composition=_family(),
         commission=CommissionFacts(twelve_month_average=Decimal("800.00")),
+        home_work=HomeWorkFacts(Decimal("950.00"), measured_hours=Decimal(80)),
     )
 
 
@@ -586,6 +588,7 @@ def _public_employee() -> PeriodInput:
         service_lodging=ServiceLodging(
             heating=LodgingHeating.SUBSTITUTE, cadastral_income=Decimal(1)
         ),
+        assigned_tasks={"lifts": Decimal(2), "sums_collected": Decimal("12.50")},
     )
     return dataclasses.replace(request, employment=employment)
 

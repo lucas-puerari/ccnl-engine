@@ -463,6 +463,17 @@
     },
     {
       "id": "piecework",
+      "variant": "average_in_absences",
+      "clause": "Sez. IV Tit. VI art. 1, p. 156, art. 2, p. 160 and art. 4, p. 162",
+      "text": 1,
+      "page": 160,
+      "quote": "normale trattamento economico complessivo netto che avrebbe percepito se avesse lavorato",
+      "requirement_ids": [
+        "piecework_average_in_absences"
+      ]
+    },
+    {
+      "id": "piecework",
       "variant": "concottimisti",
       "clause": "Sez. IV Tit. IV art. 2 point 22, p. 131",
       "text": 1,
@@ -635,6 +646,17 @@
       "quote": "il lavoratore non in prova avrà diritto",
       "requirement_ids": [
         "sickness_probation"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "waiting_days_vertical",
+      "clause": "Sez. IV Tit. VI art. 2, p. 160",
+      "text": 1,
+      "page": 160,
+      "quote": "il lavoratore non in prova avrà diritto",
+      "requirement_ids": [
+        "sickness_waiting_days_vertical"
       ]
     },
     {

@@ -203,6 +203,16 @@ def test_the_item_of_the_days_taken() -> None:
     assert paid.account.balances[0].taken == 4
 
 
+def test_the_day_on_an_element_out_of_the_tfr() -> None:
+    """220.00 of the 2,200.00 are out of it: 10.00 of the 100.00 of the day."""
+    terms = replace(_terms(_BASIS), outside_tfr=_D(220))
+    paid = taken_difference(_taken(_balance("10", "7.5")), terms, _CLAUSE)
+
+    assert paid is not None
+    assert (paid.inps_base, paid.irpef_base) == (_D(-100), _D(-100))
+    assert paid.tfr_base == _D(-90)
+
+
 def test_the_decision_of_the_days_taken() -> None:
     """It gives the rule, the full-time days and the pay they are worth."""
     paid = taken_difference(_taken(_balance("10", "7.5")), _terms(_BASIS), _CLAUSE)

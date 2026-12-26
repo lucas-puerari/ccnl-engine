@@ -1138,6 +1138,17 @@
       ]
     },
     {
+      "id": "workplace_injury",
+      "variant": "waiting_days_vertical",
+      "clause": "Articolo 123",
+      "text": 0,
+      "page": 66,
+      "quote": "il datore di lavoro è tenuto a corrispondere\nl'intera retribuzione per la giornata in cui avviene l'infortunio e una indennità pari al 60% (sessanta per\ncento) della normale retribuzione giornaliera per i tre giorni successivi",
+      "requirement_ids": [
+        "workplace_injury_waiting_days_vertical"
+      ]
+    },
+    {
       "id": "apprenticeship",
       "variant": "dual_to_professional_conversion",
       "clause": "Articolo 29",

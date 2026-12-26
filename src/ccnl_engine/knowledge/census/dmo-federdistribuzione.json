@@ -238,7 +238,12 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_apprentice_absence_text.py::test_the_sickness_of_art_47[home]",
         "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_apprentice_absence_text.py::test_the_sickness_of_art_47[hospital]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_apprentice_absence_text.py::test_the_waiting_days_stop_after_six_illnesses"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_dmo_apprentice_absence_text.py::test_the_waiting_days_stop_after_six_illnesses",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-apprentice-monday-wednesday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-apprentice-thursday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-apprentice-thursday-sunday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-apprentice-wednesday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-apprentice-whole-week]"
       ],
       "remediation": "Recheck the linked tests against art. 47 (PDF p. 24) when the text changes."
     },
@@ -690,6 +695,9 @@
       "calculation": "cashier_allowance",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_renewal_allowances_text.py::test_a_cash_indemnity_rises_with_the_minimo[dmo-january]",
+        "tests/knowledge/ccnl_engine/compensation/test_renewal_allowances_text.py::test_a_cash_indemnity_rises_with_the_minimo[dmo-november]",
+        "tests/knowledge/ccnl_engine/compensation/test_renewal_allowances_text.py::test_a_cash_indemnity_rises_with_the_minimo[dmo-thirteenth]",
         "tests/mutation/ccnl_engine/compensation/test_cashier_allowance.py::test_the_cashier_is_paid_five_percent_of_the_paga_base[dmo-federdistribuzione-IV]"
       ],
       "remediation": "Recheck cash custody and responsibility precondition."
@@ -1264,6 +1272,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_dmo_overtime_text.py::test_the_overtime_of_art_132[night-holiday]",
         "tests/knowledge/ccnl_engine/working_time/test_dmo_overtime_text.py::test_the_overtime_of_art_132[night]"
       ],
       "remediation": "Recheck the linked tests against art. 132 c. 3 (PDF p. 42) when the text changes."
@@ -1631,7 +1640,12 @@
         "tests/knowledge/ccnl_engine/sickness/test_dmo_sickness_text.py::test_a_sickness_of_twelve_days[intg-109.91]",
         "tests/knowledge/ccnl_engine/sickness/test_dmo_sickness_text.py::test_the_carenza_of_five_events[exempt]",
         "tests/knowledge/ccnl_engine/sickness/test_dmo_sickness_text.py::test_the_carenza_of_five_events[ordinary]",
-        "tests/knowledge/ccnl_engine/sickness/test_dmo_sickness_text.py::test_the_top_up_grows_from_day_21"
+        "tests/knowledge/ccnl_engine/sickness/test_dmo_sickness_text.py::test_the_top_up_grows_from_day_21",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-monday-wednesday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-thursday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-thursday-sunday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-wednesday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[dmo-federdistribuzione-whole-week]"
       ],
       "remediation": "Recheck the linked tests against art. 170 (PDF p. 52) when the text changes."
     },
@@ -2185,7 +2199,23 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/severance/test_dmo_sales_operators_tfr_text.py::test_the_tfr_net_of_the_employer_policy_is_paid[OV1]",
-        "tests/knowledge/ccnl_engine/severance/test_dmo_sales_operators_tfr_text.py::test_the_tfr_net_of_the_employer_policy_is_paid[OV2]"
+        "tests/knowledge/ccnl_engine/severance/test_dmo_sales_operators_tfr_text.py::test_the_tfr_net_of_the_employer_policy_is_paid[OV2]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[injury-month-dmo-federdistribuzione]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[injury-week-dmo-federdistribuzione]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[maternity-month-dmo-federdistribuzione]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[maternity-week-dmo-federdistribuzione]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[paternity-dmo-federdistribuzione]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[sickness-month-dmo-federdistribuzione]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[sickness-week-dmo-federdistribuzione]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[violence-dmo-federdistribuzione]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[injury-month-dmo-federdistribuzione]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[injury-week-dmo-federdistribuzione]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[maternity-month-dmo-federdistribuzione]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[maternity-week-dmo-federdistribuzione]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[paternity-dmo-federdistribuzione]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[sickness-month-dmo-federdistribuzione]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[sickness-week-dmo-federdistribuzione]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[violence-dmo-federdistribuzione]"
       ],
       "remediation": "Recheck the linked tests against Allegato 3 art. 21 (PDF p. 75) when the text changes. The employer states the TFR net of what its policy pays."
     },
@@ -2840,7 +2870,10 @@
         "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_an_injury_past_the_180th_day",
         "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_no_rateo_after_the_180th_day[ends-on-day-180]",
         "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_no_rateo_after_the_180th_day[whole-year]",
-        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_the_measures_of_an_injury[qualified]"
+        "tests/knowledge/ccnl_engine/absence/test_dmo_absences_text.py::test_the_measures_of_an_injury[qualified]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[dmo-federdistribuzione-monday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[dmo-federdistribuzione-tuesday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[dmo-federdistribuzione-wednesday]"
       ],
       "remediation": "Recheck the linked tests against art. 172 (PDF p. 53) when the text changes."
     },

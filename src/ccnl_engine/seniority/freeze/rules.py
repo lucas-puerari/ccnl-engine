@@ -2,16 +2,20 @@
 
 from __future__ import annotations
 
+from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
 from ccnl_engine.seniority.freeze.models import SeniorityFreeze
 
 if TYPE_CHECKING:
-    from datetime import date
-
     from ccnl_engine.seniority.models import SeniorityIncrements
 
-__all__ = ["frozen_training", "months_in_cohort", "months_without_freeze"]
+__all__ = [
+    "freezes_at",
+    "frozen_training",
+    "months_in_cohort",
+    "months_without_freeze",
+]
 
 
 def frozen_training(
@@ -25,17 +29,39 @@ def frozen_training(
         training_end: Its last day, ``None`` while it lasts.
 
     Returns:
-        ``rules`` with a freeze from the hire to ``apprentice_counted_from``;
-        ``rules`` itself without the clause, for a later hire or for a
-        training over before that day.
+        ``rules`` with a freeze from the hire to ``apprentice_counted_from``,
+        or to the end of a training over before that day when the CCNL leaves
+        it out too (``former_training_excluded``); ``rules`` itself without the
+        clause, for a later hire or for a former training that counts.
     """
     start = rules.apprentice_counted_from
     if start is None or hired_on is None or hired_on >= start:
         return rules
     if training_end is not None and training_end < start:
-        return rules
+        if not rules.former_training_excluded:
+            return rules
+        start = training_end + timedelta(days=1)
     freeze = SeniorityFreeze(valid_from=hired_on, valid_until=start)
     return rules.model_copy(update={"freezes": (*rules.freezes, freeze)})
+
+
+def freezes_at(
+    rules: SeniorityIncrements, level_code: str
+) -> tuple[SeniorityFreeze, ...]:
+    """Return the freezes of the increments of ``level_code``.
+
+    Portieri art. 129: "Le anzianità utili ai fini della decorrenza della
+    maturazione degli scatti per i vari profili professionali dei lavoratori non
+    possono essere antecedenti alle seguenti".
+
+    Returns:
+        Those of the CCNL, with the time before the first day the CCNL counts
+        for the level (``counted_from_by_level``).
+    """
+    start = rules.counted_from_by_level.get(level_code)
+    if start is None:
+        return rules.freezes
+    return (*rules.freezes, SeniorityFreeze(valid_from=date.min, valid_until=start))
 
 
 def _whole_months(start: date, end: date) -> int:

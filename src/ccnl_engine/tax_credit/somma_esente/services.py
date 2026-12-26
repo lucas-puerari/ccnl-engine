@@ -147,6 +147,7 @@ def resolve_somma_esente(
     posting: SommaEsentePosting,
     current_year: CurrentYearTaxFacts | None,
     prior_paid: Decimal = _ZERO,
+    deduction: Decimal = _ZERO,
 ) -> SommaEsenteOutcome:
     """Return the somma esente of the run, its postings and its decision.
 
@@ -165,6 +166,8 @@ def resolve_somma_esente(
             stated.
         prior_paid: Somma esente the earlier employments a conguaglio takes
             in paid (art. 23 c. 4 DPR 600/1973), recognised in the account.
+        deduction: Balance of the ulteriore detrazione the run settles, set
+            against a recovery of the somma esente.
 
     Returns:
         The outcome; empty when the credit is not in force and nothing of
@@ -178,7 +181,9 @@ def resolve_somma_esente(
     annual = amounts.get("somma_esente", _ZERO)
     period = amounts.get("somma_esente_period", _ZERO)
     remaining = withholding.remaining
-    settlement = settle(annual, period, withholding, account, plan, posting.run)
+    settlement = settle(
+        annual, period, withholding, account, plan, posting.run, deduction
+    )
     decision = CalculationDecision(
         capability=CAPABILITY,
         status=CalculationStatus.FINAL,
@@ -193,6 +198,7 @@ def resolve_somma_esente(
             "net_paid_before": account.net,
             "remaining_slots": str(remaining),
             "recovery_in_progress": str(plan is not None).lower(),
+            "compensated": settlement.compensated,
         },
         amount=settlement.amount,
     )

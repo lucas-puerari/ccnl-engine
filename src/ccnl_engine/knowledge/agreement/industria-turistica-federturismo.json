@@ -799,6 +799,194 @@
           "The maternity was asked twice. On 23 December, one question: what is owed, for how long, on which pay, what for a holiday in it. Answer: 100% of the net daily pay for five months, the INPS indemnity within it, and for a holiday a top-up to a whole day of pay, the reading of the file. On 24 December, one question more: also the 13th, the 14th, the ferie and the seasonal worker. Answer: they accrue whole, the 14th from 1 July 2024; for a holiday the clause gives no amount; for a seasonal worker INPS pays directly and the text does not say that the top-up changes.",
           "The sickness of the eight sections, the injury, the holidays in both, 4 November and the hours of the beaches (40 and 44, divisors 172 and 190) are the other questions of 23 December (2026-12-23-gpt-industria-turistica-federturismo-sickness): no value moved."
         ]
+      },
+      {
+        "id": "2026-12-24-ai-industria-turistica-federturismo-fourteenth-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months the quattordicesima accrues over, Art. 117 - Quattordicesima mensilità, p. 124 (text layer).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+            "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+          }
+        ],
+        "findings": [
+          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-industria-turistica-federturismo-fourteenth-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the clause by a separate model on the text layer of p. 124 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-industria-turistica-federturismo-fourteenth-accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+            "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+          }
+        ],
+        "findings": [
+          "MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.",
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.",
+          "Not settled by the page it was shown: the day of the pay the quattordicesima is computed on."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-industria-turistica-federturismo-absence-hour",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What an unpaid absence of some hours deducts, read on the page of the signed text: the price of the hour, and whether a clause stops the hours of a date at the day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+            "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+          }
+        ],
+        "findings": [
+          "One hour of absence, until now refused without AbsenceEvent.hourly_rate, deducts 1/172: 10.70 at level C1 in April 2026. Eight hours of one date stop at the 1/26, 70.81, not 85.62.",
+          "Declared as our reading: no clause stops the hours of a date at the day; the other reading and its amount are in the note of the rule."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-industria-turistica-federturismo-absence-hour-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the price of an hour and of a day of unpaid absence by a separate model, on the page images alone, with open questions. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-industria-turistica-federturismo-absence-hour"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+            "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+          }
+        ],
+        "findings": [
+          "MATCH: the hour is the monthly pay over 172 for the 40-hour week (art. 109, pp. 117-118): on 1,720.00 it finds 10.00 for one hour, 30.00 for three and 80.00 for eight at the hourly quota.",
+          "MATCH: art. 108 names the deductions for unpaid absences for the 26th, 66.15, and art. 109 names no purpose for the hour.",
+          "DIFFERS, declared: it lists as possible the hour as an eighth of the 26th, 8.27 on 1,720.00, and says that no page prints it.",
+          "MATCH: no clause it read prices an unpaid absence of some hours, and none stops the hours of a date at the day or says which of the two amounts applies: both are declared in the file as our reading."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-industria-turistica-federturismo-element-in-pay",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The sums a firm that omits the EBIT and the Fontur owes: art. 111 of the agreement of 21 December 2024 (p. 26).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html",
+            "sha256": "907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696"
+          }
+        ],
+        "findings": [
+          "The 0.60% and the 16.00 a month were paid as sums apart: the overtime, the notice and the sickness did not hold them. They are now pay of the month: at level C2 ten hours of daytime overtime are 1.21 more for the 16.00. The 13th and the 14th do not change."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-industria-turistica-federturismo-element-in-pay-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same clauses, on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-industria-turistica-federturismo-element-in-pay"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html",
+            "sha256": "907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696"
+          }
+        ],
+        "findings": [
+          "Confirmed, art. 111 (p. 26): 'I predetti importi' are both, the 16.00 of the Fontur and the 0.60% of the EBIT: 132.55 and 132.10 for ten hours of overtime, the 13th and the 14th, the ferie, the notice, the sickness and the TFR; 4.00 and 12.00 of ratei at the end of March.",
+          "The 13th and the 14th hold the two sums by the words on every institute: the sums themselves are due 'per ciascun mese di calendario' and 'per ogni mese di mancata contribuzione', twelve a year. For the EBIT the reader leaves open fourteen, as the contribution is.",
+          "OPEN: the clause does not proportion the 16.00 to the hours of a part-timer, and the reader finds better grounded that they are whole. The run pays 8.00 at half time, as before this review."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-industria-turistica-federturismo-element-part-time",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 16.00 of the Fontur for a part-timer: art. 111 of the agreement of 21 December 2024 (p. 26).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html",
+            "sha256": "907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696"
+          }
+        ],
+        "findings": [
+          "The note said that a part-timer has the 16.00 whole, while the run pays 8.00 at half time. The clause has no word on the part time, so the rule of the law holds, in proportion to the hours: the note is corrected, no amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-industria-turistica-federturismo-element-part-time-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same clauses, on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-industria-turistica-federturismo-element-part-time"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.federturismo.it/it/documenti/documenti/12209-accordo-rinnovo-ccnl-industria-turistica-2024/file.html",
+            "sha256": "907e59b80a8244730f63f163caf9d382d32526baea6e184e43814905717e0696"
+          }
+        ],
+        "findings": [
+          "OPEN, art. 111 (2024, p. 26): the clause is silent on the part time. The reader finds the 16.00 better grounded whole, 'senza distinguere l'orario'; the engine follows the law, D.Lgs. 81/2015 art. 7 c. 2. At half time 8.00 in place of 16.00."
+        ]
       }
     ],
     "owner": "maintainer",
@@ -12228,6 +12416,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -12243,17 +12432,17 @@
             "section": "Finanziamento dell'Ente bilaterale; art. 111 - Trattamento economico complessivo",
             "quote": "la quota contrattuale di servizio per il relativo finanziamento è fissata nella misura globale dello 0,40 per cento del trattamento economico minimo di cui all’art. 110 per quattordici mensilità [...] l’omissione del versamento della contribuzione a EBIT di cui all’art. .. comporta l’erogazione ai lavoratori interessati alle relative prestazioni di un importo lordo pari a 0,60 % del TEM per ogni mese di mancata contribuzione. I predetti importi avranno incidenza su tutti gli istituti diretti, indiretti e differiti"
           },
-          "transformation": "0.20% of the employer and 0.20% of the worker on the paga base of the level, on the fourteen payments. In place of the contribution an employer that omits it pays the worker 0.60% of the paga base, in the extra months and in the TFR ('incidenza su tutti gli istituti').",
+          "transformation": "0.20% of the employer and 0.20% of the worker on the paga base of the level, on the fourteen payments. In place of the contribution an employer that omits it pays the worker 0.60% of the paga base, in the extra months and in the TFR ('incidenza su tutti gli istituti'). Art. 111 (agreement of 21 December 2024, p. 26), of the 16 euro and of the 0.60%: 'I predetti importi avranno incidenza su tutti gli istituti diretti, indiretti e differiti'. alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month.",
           "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T18:00:00Z",
+            "extraction_timestamp": "2026-12-25T04:19:00Z",
             "effective_from": "2025-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T18:00:00Z",
+            "verified_at": "2026-12-25T04:19:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-24-ai-industria-turistica-federturismo-whole-text"
+            "review_id": "2026-12-25-ai-industria-turistica-federturismo-element-in-pay"
           }
         }
       },
@@ -12362,6 +12551,7 @@
           },
           "first_only": true
         },
+        "alternative_in_pay": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -12377,17 +12567,17 @@
             "section": "Art. 118 - Assistenza sanitaria integrativa; art. 111 - Trattamento economico complessivo",
             "quote": "Al Fondo sono iscritti i lavoratori dipendenti a tempo indeterminato, compresi gli apprendisti [...] a decorrere dal 1° gennaio 2018 il contributo dovuto al fondo di assistenza sanitaria integrativa per tutti i lavoratori è pari a euro 12,00 mensili, di cui euro 10,00 a carico azienda ed euro 2,00 a carico lavoratore [...] a decorrere dal 1° gennaio 2027, il contributo dovuto al fondo di assistenza sanitaria integrativa per tutti i lavoratori è pari a curo 15,00 mensili, di cui euro 13,00 a carico azienda ed euro 2,00 a carico lavoratore [...] un elemento distinto della retribuzione pari a € 16 lordi per ciascun mese di calendario in cui avvenga tale omissione"
           },
-          "transformation": "12 euro a month, 10 of the employer and 2 of the worker; 15 from January 2027, 13 and 2. Permanent staff and apprentices of the levels below the quadri, who have the Qu.A.S. (art. 101). The first enrolment costs the employer 15 euro. In place of the contribution an employer that omits it pays the worker 16 euro a month, whole for a part-time worker too, in the extra months and in the TFR.",
+          "transformation": "12 euro a month, 10 of the employer and 2 of the worker; 15 from January 2027, 13 and 2. Permanent staff and apprentices of the levels below the quadri, who have the Qu.A.S. (art. 101). The first enrolment costs the employer 15 euro. In place of the contribution an employer that omits it pays the worker 16 euro a month, in the extra months and in the TFR. Art. 111 (agreement of 21 December 2024, p. 26), of the 16 euro and of the 0.60%: 'I predetti importi avranno incidenza su tutti gli istituti diretti, indiretti e differiti'. alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month. The clause says nothing of the part time, so the element, which is pay, is in proportion to the hours: D.Lgs. 81/2015 art. 7 c. 2. OUR READING; the other one is 16.00 whole at half time in place of 8.00.",
           "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T18:00:00Z",
+            "extraction_timestamp": "2026-12-25T05:55:00Z",
             "effective_from": "2025-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T18:00:00Z",
+            "verified_at": "2026-12-25T05:55:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-24-ai-industria-turistica-federturismo-whole-text"
+            "review_id": "2026-12-25-ai-industria-turistica-federturismo-element-part-time"
           }
         }
       },
@@ -13867,6 +14057,35 @@
           "review_id": "2026-12-24-ai-industria-turistica-federturismo-whole-text"
         }
       }
+    },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+            "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+            "kind": "associazione",
+            "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+            "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+          },
+          "page": "124",
+          "section": "Art. 117 - Quattordicesima mensilità",
+          "quote": "solo nel caso che abbiano prestato servizio nella stessa azienda per i dodici mesi precedenti il 1° luglio."
+        },
+        "transformation": "The twelve months before 1 July, the day of the payment or the one the clause counts from: 1 July to 30 June.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2016-11-14",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-industria-turistica-federturismo-fourteenth-accrual"
+        }
+      }
     }
   },
   "apprenticeship": [
@@ -14065,7 +14284,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "bf15c7b37a2d686e8574e094ec7bcd3eb1906172a8768476369b3f8f988ea36d",
+    "source_hash": "4a155da0b4ff15b5b874e6a5d7084f0f2b75e025a7f5c2ba9cafda461c45ea93",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15360,6 +15579,35 @@
           "review_id": "2026-12-24-ai-industria-turistica-federturismo-whole-text"
         }
       },
+      "hours": {
+        "method": "up_to_day",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "2019-12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016-file-html",
+              "title": "CCNL Industria Turistica, testo definitivo 14 novembre 2016 (Federturismo Confindustria)",
+              "kind": "associazione",
+              "url": "https://www.federturismo.it/it/documenti/news-2019/12031-ccnl-industria-turistica-federturismo-testo-ufficiale-2016/file.html",
+              "sha256": "2c01fa555644de38b31a327c517edd8f2888545a41a9b28f20eeccdecf0758fc"
+            },
+            "page": "117-118",
+            "section": "Art. 109 - Determinazione della retribuzione oraria",
+            "quote": "172 per il personale con orario normale di quaranta ore settimanali."
+          },
+          "transformation": "No clause speaks of an absence of some hours. Art. 108 (p. 117) makes the 26th valid for the deduction of unpaid absences, and prices days: an absence of hours takes the price the CCNL prints for the hour, our reading. No clause stops the hours of a date at the day: that they do is our reading, the one more favourable to the worker. Level C1, 1,840.93 a month, April 2026: 10.70 for one hour, 32.11 for three, 70.81 for 8, the 1/26; 85.62 with each hour whatever the day costs, the other reading. A third one takes the hour as an eighth of the 26th, 8.85: no clause prints a fraction of the day, and the article on the hour prints its price.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:55:00Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T22:55:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-industria-turistica-federturismo-absence-hour"
+          }
+        }
+      },
       "quota_per_absent_day": true
     },
     "leave_rules": {
@@ -15734,7 +15982,7 @@
           "section": "Art. 183 (strutture alberghiere); art. 346 (aziende turistiche all'aria aperta); titolo XIII, dichiarazione e) (strutture portuali)",
           "quote": "in modo da raggiungere complessivamente la misura del settantacinque per cento per i giorni dal quarto al ventesimo e cento per cento per i giorni dal ventunesimo in poi, della retribuzione giornaliera netta [...] L'integrazione non è dovuta se l'INPS non riconosce per qualsiasi motivo l'indennità a suo carico [...] Nel caso però che la malattia sia riconosciuta per il periodo eccedente i detti tre giorni, l'intero periodo di carenza sarà a carico del datore di lavoro."
         },
-        "note": "It replaces 100% from day 1 to 180, taken from a commercial site with no page. The other sections are in subsector_rules: travel (art. 212), parks (art. 220), beaches (art. 242), entertainment (art. 248), pubblici esercizi (art. 288). The renewal of 21 December 2024 does not touch the article and keeps the agreement in force to 31 December 2027 (its p. 37). The clause names the permanent staff alone for the advance: any other fixed-term worker has it too, since D.L. 663/1979 art. 1 has the employer advance it and c. 6 takes out the seasonal ones only. OTHER READINGS: the first waiting day is owed when the sickness is 'riconosciuta per il periodo eccedente i detti tre giorni', read as recognised by INPS; read as recognised by the doctor, a longer sickness INPS denies has all three days, 192.88 in place of 128.59 at level C2 in March 2026.",
+        "note": "It replaces 100% from day 1 to 180, taken from a commercial site with no page. The other sections are in subsector_rules: travel (art. 212), parks (art. 220), beaches (art. 242), entertainment (art. 248), pubblici esercizi (art. 288). The renewal of 21 December 2024 does not touch the article and keeps the agreement in force to 31 December 2027 (its p. 37). The clause names the permanent staff alone for the advance: any other fixed-term worker has it too, since D.L. 663/1979 art. 1 has the employer advance it and c. 6 takes out the seasonal ones only. OTHER READINGS: the first waiting day is owed when the sickness is 'riconosciuta per il periodo eccedente i detti tre giorni', read as recognised by INPS; read as recognised by the doctor, a longer sickness INPS denies has all three days, 192.88 in place of 128.59 at level C2 in March 2026. READING, vertical part time by the week (Employment.work_pattern): of the waiting days the CCNL does not pay whole only those agreed as days of work are taken off, at the quota of the CCNL, since a day without work due has no pay to lose. Three days a week, Monday to Wednesday, 24 hours of 40, level C1, ill on Thursday and Friday: no loss, against 43.34 on the days of the calendar. In the pubblici esercizi section, ill from Thursday to Sunday: nothing off, against 130.02. From the fourth day the indemnity stands on every day INPS counts, worked or not (circular INPS 182 of 4 August 1997, par. 1: a week with 'giornate di totale inattivita'' is 'equiparabile [...] al part time orizzontale'). OPEN: circular INPS 41 of 13 March 2006, par. 6-2, on the part time 'verticale e misto', pays 'in misura ridotta' an illness that starts in a pause; it does not name the week, nor the circular of 1997. Taken, the first: an illness that starts on a day off of the week has the whole rate; other reading, the lower rate of who is out of work.",
         "transformation": "The general rule of the file is the one of the hotels; the open air firms have the same words in art. 346 and the tourist harbours are sent to the hotels ('si applicano le disposizioni previste per le strutture Alberghiere', p. 193). 75% of the net daily pay for days 4 to 20 and 100% from day 21. The first waiting day is of the worker and the next two of the employer, all three of the employer when the sickness is recognised past the third day (carenza_first_day_min_days 3: more than three days). No integration without the recognition of INPS (integration_follows_indemnity). Art. 126 (p. 130): 180 days a year, 'il periodo compreso tra il 1° gennaio e il 31 dicembre', the absences of the year summed (comporto_calendar_year). A seasonal worker is paid the indemnity by INPS (D.L. 663/1979 art. 1 c. 6; seasonal_advanced false), the employer keeping its own part.",
         "extraction": {
           "method": "ai",
@@ -19280,7 +19528,7 @@
             "section": "Art. 124 (Infortunio)",
             "quote": "Salvo quanto previsto per ciascun comparto nella parte speciale [...] l'intera retribuzione per la giornata in cui avviene l'infortunio ed una indennità pari al sessanta per cento della normale retribuzione giornaliera per i tre giorni successivi (periodo di carenza). L'azienda corrisponderà ai lavoratori assunti a tempo indeterminato, nel caso di infortunio sul lavoro, a titolo di anticipazione, l'importo dell'indennità per inabilità temporanea assoluta erogata dall'INAIL"
           },
-          "note": "The rule of the hotels (art. 185), the harbours, the travel firms (art. 213) and the open air firms (art. 348), whose special parts add nothing for the insured staff, and of the parks, whose part has no article on it. Not modelled: the staff INAIL does not insure. The renewal of 21 December 2024 does not touch the article and keeps the agreement in force to 31 December 2027 (its p. 37).",
+          "note": "The rule of the hotels (art. 185), the harbours, the travel firms (art. 213) and the open air firms (art. 348), whose special parts add nothing for the insured staff, and of the parks, whose part has no article on it. Not modelled: the staff INAIL does not insure. The renewal of 21 December 2024 does not touch the article and keeps the agreement in force to 31 December 2027 (its p. 37). READING, vertical part time by the week (Employment.work_pattern): of the three waiting days one without work due is neither taken off nor paid. D.P.R. 1124/1965 art. 73 owes the 60% 'per i giorni successivi fino a quando sussiste la carenza' and adds that the duty 'compete, altresì, per le giornate Festive' (Normattiva, read on 2026-12-25): the monthly pay, left whole, already holds that day at more than the 60%, as it holds the Sunday. Level C1 in a hotel, Monday to Wednesday, 24 hours of 40, hurt on Wednesday 10 June 2026 and away to Saturday: nothing off. OTHER READINGS: the day taken off and paid 60%, 52.01 lost with no day of work missed; the 60% on top of the whole month, 78.01 more. A holiday in those days keeps its own rule. LIMIT: from the fourth day a day off is still taken off and paid by INAIL.",
           "transformation": "The day of the injury whole, 60% for the three days after it, then the INAIL indemnity, advanced to the permanent staff.",
           "extraction": {
             "method": "ai",

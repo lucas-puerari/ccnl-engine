@@ -18,6 +18,7 @@ from ccnl_engine.variable_pay.commission.window.rules import (
     field_of,
     month_commissions,
     reads_average_only,
+    suspension_average,
     window_amount,
 )
 from ccnl_engine.variable_pay.inputs import BonusEvent
@@ -192,3 +193,35 @@ def test_a_negative_amount_is_refused(name: str) -> None:
     with pytest.raises(InvalidInputError) as raised:
         CommissionFacts(**{name: Decimal("-0.01")})
     assert raised.value.field == f"CommissionFacts.{name}"
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "request_", "average"),
+    [
+        (_COMMERCIO, _request("4", _ALL), Decimal(1)),
+        (_COMMERCIO, _request("OV1"), None),
+        (_COMMERCIO, _request(), Decimal(0)),
+        (_COOPERATIVE, _request("2", _ALL, roles=_VP), Decimal(1)),
+        (_COOPERATIVE, _request("3", CommissionFacts(), roles=_VP), None),
+        (_COOPERATIVE, _request("2", roles=_VP), None),
+        (_COOPERATIVE, _request("2"), Decimal(0)),
+        (_COOPERATIVE, _request("1", roles=_VP), Decimal(0)),
+        (_BARE, _request("4"), Decimal(0)),
+    ],
+    ids=[
+        "level-4",
+        "unstated-OV1",
+        "no-commissions",
+        "vp",
+        "vp-without-the-average",
+        "vp-without-facts",
+        "not-a-vp",
+        "vp-of-another-level",
+        "no-rules",
+    ],
+)
+def test_the_tfr_of_a_suspension_reads_the_twelve_months(
+    ccnl: CCNL, request_: PeriodCalculationRequest, average: Decimal | None
+) -> None:
+    """Art. 2120 c. 3 c.c., whatever the CCNL pays in the absence."""
+    assert suspension_average(ccnl, request_) == average

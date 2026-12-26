@@ -1023,9 +1023,11 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_commission_averages_text.py::test_an_institute_of_the_month_holds_its_window[overtime]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_commission_averages_text.py::test_the_supplementary_hours_of_a_part_time_worker",
         "tests/knowledge/ccnl_engine/working_time/test_commercio_flexible_hours_text.py::test_the_hours_left_are_paid_with_the_overtime_premium",
-        "tests/mutation/ccnl_engine/compensation/individual/test_overtime_pilots.py::test_overtime_counts_the_superminimo_as_the_ccnl_says[commercio-confcommercio-4-24.39-26.77]",
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_night_holiday_text.py::test_four_hours_at_night[4-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_night_holiday_text.py::test_four_hours_at_night[4-sunday]",
         "tests/knowledge/ccnl_engine/working_time/test_commercio_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-38]",
-        "tests/knowledge/ccnl_engine/working_time/test_commercio_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-39]"
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-39]",
+        "tests/mutation/ccnl_engine/compensation/individual/test_overtime_pilots.py::test_overtime_counts_the_superminimo_as_the_ccnl_says[commercio-confcommercio-4-24.39-26.77]"
       ],
       "remediation": "Recheck the linked supplements test against art. 152 when the text changes. Arts. 140 and 143: the hours not recovered are paid as overtime"
     },
@@ -1126,7 +1128,9 @@
         "tests/knowledge/ccnl_engine/compensation/test_commercio_quadri_overtime_text.py::test_the_overtime_of_the_quadri[Q-holiday-day2-multiplier2]",
         "tests/knowledge/ccnl_engine/compensation/test_commercio_quadri_overtime_text.py::test_the_overtime_of_the_quadri[Q-night-day3-multiplier3]",
         "tests/knowledge/ccnl_engine/compensation/test_commercio_quadri_overtime_text.py::test_the_overtime_of_the_quadri[Q-sunday-day1-multiplier1]",
-        "tests/knowledge/ccnl_engine/compensation/test_commercio_quadri_overtime_text.py::test_the_overtime_of_the_quadri[Q-weekday-day0-multiplier0]"
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_quadri_overtime_text.py::test_the_overtime_of_the_quadri[Q-weekday-day0-multiplier0]",
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_night_holiday_text.py::test_four_hours_at_night[Q-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_night_holiday_text.py::test_four_hours_at_night[Q-sunday]"
       ],
       "remediation": "Recheck the linked test against arts. 129 and 149 when the text changes"
     },
@@ -1557,6 +1561,32 @@
         "tests/knowledge/ccnl_engine/sickness/test_commercio_cohort_sickness_text.py::test_the_sickness_of_allegato_4[udine]"
       ],
       "remediation": "Recheck the linked tests against Allegato 4 when the text changes. '100% della retribuzione' read on the gross pay (worker-favourable against the net of art. 191); the 181st to 270th day of point 3 counted on the illness, a later illness of the same year starting again at 100%. A documented serious illness keeps the 100% of days 181 to 240 of art. 197 in both cohorts"
+    },
+    {
+      "id": "sickness_waiting_days_vertical",
+      "institute": "sickness",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 190; Art. 191; Dichiarazione a verbale n. 1 (Art. 191); Art. 194; Art. 195; Art. 196; Art. 199 (PDF p. 208)"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[commercio-confcommercio-apprentice-monday-wednesday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[commercio-confcommercio-apprentice-thursday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[commercio-confcommercio-apprentice-thursday-sunday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[commercio-confcommercio-apprentice-wednesday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[commercio-confcommercio-apprentice-whole-week]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[commercio-confcommercio-monday-wednesday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[commercio-confcommercio-thursday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[commercio-confcommercio-thursday-sunday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[commercio-confcommercio-wednesday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[commercio-confcommercio-whole-week]"
+      ],
+      "remediation": "Recheck the days off of a vertical part time in the waiting days: not taken off. The reading and the open point on the two INPS circulars are in the note of the sickness rules."
     },
     {
       "id": "special_supplement_agenzie_scommesse",
@@ -1990,6 +2020,33 @@
         "tests/knowledge/ccnl_engine/severance/test_commercio_tfr_text.py::test_the_tfr_base_of_art_253[month]",
         "tests/knowledge/ccnl_engine/severance/test_commercio_tfr_text.py::test_the_tfr_base_of_art_253[overtime]",
         "tests/knowledge/ccnl_engine/severance/test_commercio_tfr_text.py::test_the_tfr_base_of_art_253[paternity]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_an_hour_of_the_violence_leave_is_a_168th",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_an_unpaid_leave_after_the_comporto_adds_nothing",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_five_days_are_7_12_of_tfr",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_past_the_comporto_the_average_still_enters_the_base",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[injury-month-commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[injury-week-commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[maternity-month-commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[maternity-week-commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[paternity-commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[sickness-month-commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[sickness-week-commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_average_commissions_enter_the_base[violence-commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_minimum_of_the_month_is_not_added_to_the_average[injury]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_minimum_of_the_month_is_not_added_to_the_average[maternity]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_minimum_of_the_month_is_not_added_to_the_average[paternity]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_minimum_of_the_month_is_not_added_to_the_average[sickness]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_minimum_of_the_month_is_not_added_to_the_average[violence]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_paternity_asks_the_average_for_the_tfr",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[injury-month-commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[injury-week-commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[maternity-month-commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[maternity-week-commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[paternity-commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[sickness-month-commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[sickness-week-commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_pay_half_of_the_diaria_enters_the_base[violence-commercio-confcommercio]",
+        "tests/knowledge/ccnl_engine/severance/test_suspension_variable_pay_text.py::test_the_waiting_days_the_ccnl_does_not_pay_count_too",
         "tests/mutation/ccnl_engine/pension_fund/services/test_tfr_only.py::test_half_the_tfr_to_the_fund",
         "tests/mutation/ccnl_engine/pension_fund/services/test_tfr_only.py::test_no_contribution_and_the_tfr_paid",
         "tests/mutation/ccnl_engine/termination/notice/test_handlers.py::test_commercio_pays_the_days_with_the_extra_months_out_of_the_tfr"
@@ -2560,6 +2617,28 @@
         "tests/knowledge/ccnl_engine/absence/test_commercio_part_time_absence_text.py::test_a_half_time_worker_takes_half_of_every_amount[injury]"
       ],
       "remediation": "Recheck the linked test against arts. 88-90 and 192 (PDF pp. 95 and 211) when the text changes; the top-up ends after the 180th day of the injury (art. 193), the 13th and 14th ratei end with it, the leave after it still accrued"
+    },
+    {
+      "id": "workplace_injury_waiting_days_vertical",
+      "institute": "workplace_injury",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "confcommercio-tds-2026",
+        "section": "Art. 192; Art. 193; Art. 194; Art. 195; Art. 198 (PDF p. 211)"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[commercio-confcommercio-apprentice-monday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[commercio-confcommercio-apprentice-tuesday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[commercio-confcommercio-apprentice-wednesday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[commercio-confcommercio-monday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[commercio-confcommercio-tuesday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[commercio-confcommercio-wednesday]"
+      ],
+      "remediation": "Recheck a waiting day off of a vertical part time: neither taken off nor paid. The two other readings are in the note of the injury rules; from the fourth day a day off is still taken off."
     }
   ]
 }

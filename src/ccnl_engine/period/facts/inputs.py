@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.collection.validators import items_of_type, tuple_of
+from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
 from ccnl_engine.compensation.presence.inputs import validate_presence_days
 from ccnl_engine.employment.fact.hours.inputs import ContributableHours
 from ccnl_engine.event.facade import WORK_EVENT_TYPES
@@ -84,12 +85,34 @@ class PeriodFacts:
             serious illness in the family or for a marriage; not the days
             inside another absence.  ``None`` is unknown: a regular run with
             an average pays none, with a notice; zero states none.
+        shift_premium_average: Average monthly premium of the shifts that are
+            not occasional (Unimatica arts. 114 and 115): for the tredicesima
+            over the months of the year that mature it, for an absence over the
+            months worked before it.  Leave out the premium of a Sunday worked
+            with a rest on another day (art. 115).  The tredicesima and its
+            ratei, the sickness, injury and maternity, the notice, a holiday on a
+            Sunday and the residual leave hold it; zero is none.  ``None`` is
+            unknown: a ``missing_fact`` blocker there for a worker on shifts
+            (``Employment.weekly_shifts``, ``qualifying_shifts``, a shift of the
+            run), else none is paid.
         service_percentage_pay: Gross percentage of service received in the
             month by a worker the CCNL pays by it (Pubblici esercizi arts.
             166-179, role ``percentualista``), overtime and holidays
             included, before any day paid on the table; it takes the place
             of the paga base.  ``None`` is unknown: the run then has a
             ``missing_fact`` blocker.  Zero is a month without percentage.
+        home_work: What the work handed back in the month earned a home worker by
+            the piecework tariffs (Comunicazione art. 54, role
+            ``lavorante_a_domicilio``): it takes the place of the monthly pay.
+            ``None`` is unknown: the run then has a ``missing_fact`` blocker.
+        piecework_hourly_average: Average hourly profit (utile di cottimo) over
+            the paga base of the quarter before, of a worker paid by piecework
+            (Federmeccanica, Confapi).  The engine pays it in the CCNL pay of
+            sickness, injury and maternity and puts it in the TFR base of the
+            protected absences.  The same average as
+            ``PieceworkEvent.average_profit`` with the guarantee ``"average"``,
+            which the two must agree on.  Zero for none; ``None`` is unknown:
+            those runs pay none, with a notice.
         hourly_pay_elements: Sum of additional hourly remuneration elements
             applicable to contractual hourly pay, excluding monthly elements
             already in monthly pay: the permits paid at their deadline, and
@@ -98,8 +121,9 @@ class PeriodFacts:
             155).  ``None`` means unknown, zero confirms none.
         paid_holiday_days: Caller-stated eligible holidays in this run, distinct
             from hours worked; ``None`` leaves holiday treatment unrequested.
-        presence_days: Days actually present at work in this month; ``None``
-            means not supplied, zero means no qualifying days.
+        presence_days: Days actually present at work in this month, for a home
+            worker the days paid; ``None`` means not supplied, zero means no
+            qualifying days.
         site_presence_days: Of those days, days actually present at the
             contractual work site; ``None`` means not supplied.
         holidays_as_permit: Day codes (``MM-DD``, ``patron``) of the holidays of
@@ -155,7 +179,10 @@ class PeriodFacts:
     commission: CommissionFacts | None = None
     agreed_diaria_average: Decimal | None = None
     agreed_diaria_days: Decimal | None = None
+    shift_premium_average: Decimal | None = None
     service_percentage_pay: Decimal | None = None
+    home_work: HomeWorkFacts | None = None
+    piecework_hourly_average: Decimal | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
     holidays_as_permit: tuple[str, ...] = ()
@@ -185,6 +212,7 @@ class PeriodFacts:
                 ),
                 ("paid_holiday_days", self.paid_holiday_days, PaidHolidayDays, True),
                 ("commission", self.commission, CommissionFacts, True),
+                ("home_work", self.home_work, HomeWorkFacts, True),
                 (
                     "family_composition",
                     self.family_composition,
@@ -204,7 +232,9 @@ class PeriodFacts:
         for name in (
             "agreed_diaria_average",
             "agreed_diaria_days",
+            "shift_premium_average",
             "service_percentage_pay",
+            "piecework_hourly_average",
         ):
             require_decimal(
                 getattr(self, name),

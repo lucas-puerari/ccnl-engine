@@ -76,6 +76,8 @@
       "inps": "assumed",
       "inps.employee_additional": "assumed",
       "inps.fis_reduction": "assumed",
+      "inps.insured_groups.fabbricati_impiegati": "assumed",
+      "inps.insured_groups.fabbricati_portieri": "assumed",
       "inps.minimum_base": "assumed",
       "inps.sick_pay_supplements.pubblici_esercizi": "assumed"
     },
@@ -202,9 +204,6 @@
   "open_limitations": {
     "agreement/autostrade-trafori.json": [
       "autostrade-trafori/sections_two_to_five_paid_as_section_one"
-    ],
-    "agreement/chimica-affini-pmi-unionchimica.json": [
-      "chimica-affini-pmi-unionchimica/apprentice_notice_during_training"
     ],
     "agreement/marittimi-industria-armatoriale.json": [
       "marittimi-industria-armatoriale/una_tantum_2024_2025"

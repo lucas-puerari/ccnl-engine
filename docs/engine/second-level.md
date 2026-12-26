@@ -54,8 +54,9 @@ for the legal background.
 ## Company agreements and the calendar
 
 A company agreement can change when an extra month is paid, or grant more
-than the CCNL. The year calculation accepts such a calendar only as a
-`CalendarOverride` with its reason, validated against the CCNL calendar:
+than the CCNL. Another day of payment is an entry of `payment_dates`. Another
+calendar is accepted only as a `CalendarOverride` with its reason, validated
+against the CCNL calendar:
 
 ```python
 --8<-- "docs/examples/calendar/example.py"

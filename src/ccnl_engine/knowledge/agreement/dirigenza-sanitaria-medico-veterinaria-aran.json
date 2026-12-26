@@ -2404,7 +2404,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
     "verification_status": "unverified",
-    "source_hash": "7ed5aae3b21c62ee2833d1cdb0516651949edc8cb4de42e245422d879531aa28",
+    "source_hash": "8750aaa8dbcceb079f414e3feaeecf8e646f16294432a9afd7f94a983c4ccbfd",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2957,8 +2957,37 @@
         "transformation": "A day without pay takes off the monthly pay over 26, an hour over 156 (c. 4). Art. 27 c. 15 (PDF p. 50) sends the hours not made up to this article: \"si opera la proporzionale decurtazione della retribuzione e del trattamento economico accessorio, come determinato dall'art. 59\", so both the pay and the accessory pay of the month are divided. C. 5 leaves the base to each clause and none names that of a whole day: the whole monthly pay is our reading. The CCNL of 27 February 2026 does not replace the article (its art. 3 c. 1, PDF p. 7, keeps the clauses it does not replace).",
         "note": "Our reading: a month worked in part follows the same day, though art. 59 names neither a hire nor an exit. Net pay of a hire on 16 March 2026: 1,841.87 here, 1,977.54 with the hours the file took before (7.6 a day over 156)."
       },
-      "hours_at_hourly_quota": true,
-      "base_excluded": []
+      "base_excluded": [],
+      "hours": {
+        "method": "up_to_day",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-sanita-2019-2021",
+              "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024 (ARAN)",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+              "published_on": "2024-01-23",
+              "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+            },
+            "page": "96, 50",
+            "section": "Art. 59 cc. 3-4 (retribuzione giornaliera e oraria); art. 27 c. 15",
+            "quote": "La retribuzione oraria si ottiene dividendo le corrispondenti retribuzioni mensili di cui al comma 2 per 156."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T09:30:00Z",
+            "verification_status": "verified",
+            "effective_from": "2024-01-24",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T09:30:00Z",
+            "review_id": "2026-12-25-ai-dirigenza-sanitaria-medico-veterinaria-aran-absence-hour"
+          },
+          "transformation": "An hour without pay is the monthly pay over 156, and so are the hours of art. 27 c. 15 not made up. No clause stops the hours of a date at the day (art. 59 c. 3, over 26): that they do is our reading, the one more favourable to the worker. On 5,606.55 a month, March 2026: 35.94 for one hour, 107.82 for three, 215.64 for a day of 7 hours and 36 minutes, the 1/26; 273.14 with each hour whatever the day costs, the other reading. The text has no clause on a strike shorter than the day: its hours follow the same rule."
+        }
+      }
     },
     "leave_rules": {
       "default_annual_days": "28",
@@ -4000,6 +4029,28 @@
         ],
         "findings": [
           "Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-dirigenza-sanitaria-medico-veterinaria-aran-absence-hour",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the hours of an unpaid absence on one date stop at the day: art. 59 cc. 3-5 (PDF p. 96) and art. 27 c. 15 (p. 50) of the CCNL of 23 January 2024, and a search for the strike in the texts of 2019, 2024 and 2026.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+            "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+          }
+        ],
+        "findings": [
+          "The hours of one date had no limit: 7 hours and 36 minutes took off 273.14 where the day is 215.64. They stop at the day, our reading.",
+          "The strike is named only for the staff exempted from it and for the fixed-term contracts: no clause prices its hours."
         ]
       }
     ]

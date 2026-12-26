@@ -20,6 +20,7 @@ from ccnl_engine.seniority.freeze.models import SeniorityFreeze
 from ccnl_engine.seniority.validators import (
     check_cadence_change,
     check_flat_constraints,
+    check_former_training,
     check_tiered_constraints,
 )
 from ccnl_engine.types import FrozenDict
@@ -63,6 +64,8 @@ class SeniorityIncrements(BaseModel):
     ``counted_from_age`` counts the service only after an age; ``freezes``
     leave periods out of it (Bancari ABI art. 103 c. 3); ``hired_until``
     keeps the increments to the staff in service on that day (CED art. 166).
+    ``counted_from_by_level`` counts no service before a day set by level
+    (Portieri art. 129), but what the caller states as already recognised.
     ``cadence_change`` keeps an older cadence for the increments matured
     before a date and the one in progress on its eve (Turismo
     Confesercenti from 1 January 2018), flat mode only.
@@ -72,7 +75,9 @@ class SeniorityIncrements(BaseModel):
     the payslip shows (Terme art. 36, in service on 31 December 1979).
     ``apprentice_counted_from`` starts the service of the apprentices on a day:
     the months of training before it mature none (Pulizia artigianato art. 58
-    point 7-bis: "decorre da pari data"; art. 39: "esclusi gli apprendisti").
+    point 7-bis: "decorre da pari data"; art. 39: "esclusi gli apprendisti");
+    ``former_training_excluded`` leaves out a training over by then too
+    (Comunicazione art. 36: "ad esclusione degli aumenti periodici").
     ``apprentice_level_amount`` pays an apprentice the amounts of the level
     he is classified at (Autoscuole: "nelle misure previste dal livello di
     appartenenza") instead of ``apprentice_amount``;
@@ -111,6 +116,7 @@ class SeniorityIncrements(BaseModel):
     apprentice_amount: TimeSeries | None = None
     apprentice_cohort: ApprenticeCohort | None = None
     apprentice_counted_from: date | None = None
+    former_training_excluded: bool = False
     excluded_categories: tuple[WorkerCategory, ...] = Field(default=())
     excluded_from_extra_months: tuple[ExtraMonthKind, ...] = Field(default=())
     amount_by_level_by_category: Mapping[WorkerCategory, Mapping[str, TimeSeries]] = (
@@ -125,6 +131,7 @@ class SeniorityIncrements(BaseModel):
     on_promotion: PromotionRepricing | None = None
     counted_from_age: SeniorityAge | None = None
     freezes: tuple[SeniorityFreeze, ...] = ()
+    counted_from_by_level: Mapping[str, date] = Field(default_factory=dict)
     cadence_change: CadenceChange | None = None
     hired_until: date | None = None
     in_service_cohort: InServiceCohort | None = None
@@ -160,6 +167,7 @@ class SeniorityIncrements(BaseModel):
             check_flat_constraints(self)
         if self.cadence_change is not None:
             check_cadence_change(self)
+        check_former_training(self)
         return self
 
     @model_validator(mode="after")

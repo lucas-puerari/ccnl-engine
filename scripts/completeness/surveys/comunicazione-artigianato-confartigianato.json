@@ -24,6 +24,18 @@
       "sha256": "7a639e8af0f9daa994bba2378bce7270710781af3be3f331e37c0d3b744927ce",
       "version": "CCNL 13 maggio 2014 (historical comparison)",
       "signed_on": "2014-05-13"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151664",
+      "sha256": "4f38d81be256b2df27633602bf277408950d8282fca764e5108c5ad3fe850ab2",
+      "version": "Ipotesi di rinnovo 16 maggio 2022 (CNEL 151664)",
+      "signed_on": "2022-05-16"
+    },
+    {
+      "url": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
+      "sha256": "68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700",
+      "version": "Testo coordinato 18 novembre 2024 (CNA)",
+      "signed_on": "2024-11-18"
     }
   ],
   "institutes": [
@@ -80,6 +92,50 @@
       "quote": "Impiegati",
       "requirement_ids": [
         "apprenticeship_pre_2022_hires"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "artisan_group_three",
+      "clause": "Art. 36 par. 7",
+      "text": 1,
+      "page": 9,
+      "quote": "3° 60 60 70 70 90 90 100 100",
+      "requirement_ids": [
+        "apprenticeship_artisan_group_three"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "pmi",
+      "clause": "Parte II Art. 3",
+      "text": 1,
+      "page": 20,
+      "quote": "PMI",
+      "requirement_ids": [
+        "apprenticeship_pmi"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "net_pay_cap",
+      "clause": "Art. 36 par. 7",
+      "text": 1,
+      "page": 8,
+      "quote": "La retribuzione dell'apprendista non potrà superare",
+      "requirement_ids": [
+        "apprenticeship_net_pay_cap"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "end_of_the_training",
+      "clause": "Art. 36 par. 6",
+      "text": 1,
+      "page": 7,
+      "quote": "la durata massima",
+      "requirement_ids": [
+        "apprenticeship_end_of_the_training"
       ]
     },
     {
@@ -160,6 +216,28 @@
       ]
     },
     {
+      "id": "base_salary",
+      "variant": "unpaid_absence",
+      "clause": "Art. 60",
+      "text": 0,
+      "page": 52,
+      "quote": "dividendo la retribuzione mensile per 173.",
+      "requirement_ids": [
+        "base_salary_unpaid_absence"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "pmi_2026",
+      "clause": "Parte II Art. 4",
+      "text": 1,
+      "page": 28,
+      "quote": "per le imprese non artigiane",
+      "requirement_ids": [
+        "base_salary_pmi_2026"
+      ]
+    },
+    {
       "id": "bilateral_funds",
       "variant": "ebna_monthly",
       "clause": "Art. 17",
@@ -234,6 +312,17 @@
       "quote": "10,42 euro men",
       "requirement_ids": [
         "health_fund_monthly_contribution"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "not_enrolled_twentyfive",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 16,
+      "quote": "25€ lordi mensili per 13 mensilità",
+      "requirement_ids": [
+        "health_fund_not_enrolled_twentyfive"
       ]
     },
     {
@@ -370,6 +459,17 @@
     },
     {
       "id": "leave",
+      "variant": "flexibility_eight_hours",
+      "clause": "Art. 30",
+      "text": 0,
+      "page": 28,
+      "quote": "vengono riconosciute 8 ore di permessi retribuiti",
+      "requirement_ids": [
+        "leave_flexibility_eight_hours"
+      ]
+    },
+    {
+      "id": "leave",
       "variant": "study",
       "clause": "Art. 10",
       "text": 0,
@@ -458,6 +558,17 @@
     },
     {
       "id": "part_time",
+      "variant": "elastic_added_hours",
+      "clause": "Art. 39",
+      "text": 5,
+      "page": 46,
+      "quote": "la possibilità di variare in\naumento la durata della prestazione lavorativa.",
+      "requirement_ids": [
+        "part_time_elastic_added_hours"
+      ]
+    },
+    {
+      "id": "part_time",
       "variant": "elastic_eight_percent",
       "clause": "Art. 39",
       "text": 0,
@@ -534,6 +645,17 @@
       ]
     },
     {
+      "id": "seniority",
+      "variant": "professional_path",
+      "clause": "Art. 58",
+      "text": 0,
+      "page": 50,
+      "quote": "seguono iter professionali predeterminati",
+      "requirement_ids": [
+        "seniority_professional_path"
+      ]
+    },
+    {
       "id": "shift_work",
       "variant": "first_second_six_percent",
       "clause": "Art. 26",
@@ -546,6 +668,17 @@
     },
     {
       "id": "shift_work",
+      "variant": "second_after_22_twentyfour_percent",
+      "clause": "Art. 26",
+      "text": 0,
+      "page": 26,
+      "quote": "una maggiorazione pari al 24% dopo le ore",
+      "requirement_ids": [
+        "shift_work_second_after_22_twentyfour_percent"
+      ]
+    },
+    {
+      "id": "shift_work",
       "variant": "third_twentyfour_percent",
       "clause": "Art. 26",
       "text": 0,
@@ -553,6 +686,17 @@
       "quote": "Per il 3° turno la maggiorazione è del 24%.",
       "requirement_ids": [
         "shift_work_third_twentyfour_percent"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "average_in_thirteenth",
+      "clause": "Art. 34",
+      "text": 0,
+      "page": 31,
+      "quote": "in base alla media maturata nell'anno ai titoli di cui",
+      "requirement_ids": [
+        "shift_work_average_in_thirteenth"
       ]
     },
     {
@@ -597,6 +741,17 @@
       "quote": "Questo dal 42 al 180° giorno.",
       "requirement_ids": [
         "sickness_operai"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "during_notice",
+      "clause": "Artt. 62 and 69",
+      "text": 0,
+      "page": 52,
+      "quote": "In caso di malattia del lavoratore durante il periodo di preavviso",
+      "requirement_ids": [
+        "sickness_during_notice"
       ]
     },
     {
@@ -776,6 +931,17 @@
       ]
     },
     {
+      "id": "working_time",
+      "variant": "flexibility_twenty_percent",
+      "clause": "Art. 30",
+      "text": 4,
+      "page": 8,
+      "quote": "maggiorazione del 20%",
+      "requirement_ids": [
+        "working_time_flexibility_twenty_percent"
+      ]
+    },
+    {
       "id": "workplace_injury",
       "variant": "operai_topup",
       "clause": "Art. 62",
@@ -784,6 +950,39 @@
       "quote": "fino a raggiungere la paga globale di fatto.",
       "requirement_ids": [
         "workplace_injury_operai_topup"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "impiegati_topup",
+      "clause": "Art. 69",
+      "text": 1,
+      "page": 18,
+      "quote": "interruzione del servizio dovuta a malattia od infortunio",
+      "requirement_ids": [
+        "workplace_injury_impiegati_topup"
+      ]
+    },
+    {
+      "id": "military_recall",
+      "variant": "all",
+      "clause": "Art. 42",
+      "text": 0,
+      "page": 42,
+      "quote": "Il richiamo alle armi non risolve il rapporto di lavoro",
+      "requirement_ids": [
+        "military_recall"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "fine_three_hours",
+      "clause": "Art. 46",
+      "text": 1,
+      "page": 15,
+      "quote": "multa sino a tre ore di lavoro normale",
+      "requirement_ids": [
+        "disciplinary_deduction_fine_three_hours"
       ]
     }
   ],
@@ -794,7 +993,7 @@
       "text": 0,
       "page": 6,
       "quote": "alle imprese artigiane del Settore della",
-      "reason": "Non-payroll applicability; noncraft PMI categories are out of this ccnl_id."
+      "reason": "Non-payroll applicability. The PMI and the firms that are not artisan, of the Parte II, are the sub-sectors of the same file."
     },
     {
       "institute": "observatory",
@@ -845,14 +1044,6 @@
       "reason": "Eligibility and permissible duration, not a distinct payroll amount."
     },
     {
-      "institute": "discipline",
-      "clause": "Art. 46",
-      "text": 1,
-      "page": 15,
-      "quote": "Per infrazioni disciplinari l'impresa potrà applicare i seguenti provvedimenti:",
-      "reason": "Employer discretionary sanction, not an owed institute."
-    },
-    {
       "institute": "telework",
       "clause": "Art. 52",
       "text": 0,
@@ -877,14 +1068,6 @@
       "reason": "Neither installment due in 2026-27."
     },
     {
-      "institute": "pmi_table",
-      "clause": "Parte II Art. 4",
-      "text": 1,
-      "page": 28,
-      "quote": "per le imprese non artigiane",
-      "reason": "Noncraft PMI belongs to distinct scope, not this ccnl_id."
-    },
-    {
       "institute": "historic_2014",
       "clause": "pp. 7-59",
       "text": 3,
@@ -899,8 +1082,40 @@
       "page": 2,
       "quote": "nulla è\ndovuto a titolo di arretrati o conguagli",
       "reason": "No retroactive arrears or adjustments for separate display before 1 August 2026; this does not extinguish the underlying earlier allowance."
+    },
+    {
+      "institute": "digital_section",
+      "clause": "Sezione speciale per l'impresa digitale",
+      "text": 1,
+      "page": 20,
+      "quote": "opzionale e sperimentale da parte delle Imprese Digitali",
+      "reason": "An optional section a firm may choose, not the pay of who applies the general part."
+    },
+    {
+      "institute": "renewal_withholding_2025",
+      "clause": "Protocollo sulla quota di partecipazione alle spese per il rinnovo",
+      "text": 5,
+      "page": 9,
+      "quote": "le aziende effettueranno una ritenuta di euro 26 sulla retribuzione del mese di febbraio 2025",
+      "reason": "One withholding of February 2025, not due in 2026-27."
+    },
+    {
+      "institute": "smart_working",
+      "clause": "Art. 39 bis",
+      "text": 5,
+      "page": 47,
+      "quote": "L'adesione al lavoro agile avviene su base volontaria",
+      "reason": "The same pay as the work inside the firm (art. 9 of the clause, p. 50), no amount of its own."
+    },
+    {
+      "institute": "pmi_ad_personam_2011",
+      "clause": "Parte II, modalità di applicazione",
+      "text": 5,
+      "page": 75,
+      "quote": "in forza alla data del 17 gennaio 2011",
+      "reason": "The difference of who worked under another CCNL on 17 January 2011 is an individual element of the worker, which the caller states."
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "All 150 pages read; the separately signed wage table of 25 November 2024 cited by the bundle could not be obtained."
+  "perimeter_verified": true,
+  "perimeter_reason": "All the 82 pages of the text signed on 18 November 2024, the renewal inside, read on 25 December 2026 for a pay clause with no row: a scan, read by OCR and, for the clauses with a figure, on the page images. The annexes its index names (p. 5: agreements on Fon.Te., telework, safety, FSBA and SAN.ARTI., training profiles, two laws) are not in the copy and were not read. The agreement of 17 December 2021 on the bilateral bodies was read for the two funds alone. The texts of 2018, 2022 and of the renewal alone were read at the first survey; that of 2014 is historical. The tables of 25 November 2024 (CNEL, deposit 198585) and the minutes of 15 July 2026 are read too."
 }

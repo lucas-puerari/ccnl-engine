@@ -6,15 +6,21 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.insured.clause.rules import (
+    injury_by_category,
+    injury_sundays,
+    of_section,
+)
 from ccnl_engine.absence.insured.public.rules import public_payer
+from ccnl_engine.absence.insured.qualified.services import qualified_pay
 from ccnl_engine.absence.insured.rules import MonthPay
 from ccnl_engine.absence.insured.weather.services import weather_terms
 from ccnl_engine.compensation.hourly.absence.rules import absence_terms, contract_week
-from ccnl_engine.compensation.sunday_holiday.absence.rules import worked_sundays
 from ccnl_engine.employment.full_time.rules import is_vertical, part_time_ratio
 from ccnl_engine.employment.inputs import Apprentice, Permanent
 from ccnl_engine.sickness.seasonal.rules import paid_by_inps, payer_notice
 from ccnl_engine.sickness.services import sickness_terms
+from ccnl_engine.variable_pay.reflection.services import suspension_share
 
 if TYPE_CHECKING:
     from datetime import date
@@ -23,9 +29,7 @@ if TYPE_CHECKING:
         InsuredAbsenceRates,
         InsuredAbsenceRules,
     )
-    from ccnl_engine.absence.insured.parental.hourly.models import (
-        ParentalHourlyClause,
-    )
+    from ccnl_engine.absence.insured.parental.hourly.models import ParentalHourlyClause
     from ccnl_engine.absence.insured.public.rules import PublicPayer
     from ccnl_engine.absence.insured.weather.services import WeatherTerms
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
@@ -89,11 +93,12 @@ class InsuredTerms:
         seasonal_direct: Whether INPS pays a seasonal worker directly, the
             top-up of the CCNL staying with the employer; ``None`` unknown.
         sunday_holidays: Holidays on a Sunday the injury clause pays to a
-            worker who rests on another day (:func:`worked_sundays`).
+            worker who rests on another day (:func:`injury_sundays`).
         weather: What a weather stop is paid with, ``None`` without the clause.
         injury_by_category: Whether the CCNL pays an injury by category.
         sector: INPS sector the run reads for the employer.
         public: A public administration, which pays the leaves itself.
+        qualified: Pay an apprentice's injury is measured on (:mod:`.qualified`).
     """
 
     employed: tuple[date, date] | None
@@ -127,6 +132,7 @@ class InsuredTerms:
     injury_by_category: bool = False
     sector: TaxSector | None = None
     public: PublicPayer | None = None
+    qualified: MonthPay | None = None
 
     @property
     def inps_advanced(self) -> bool:
@@ -158,46 +164,6 @@ class InsuredTerms:
     def inps_direct(self) -> bool:
         """Whether INPS pays the indemnities of the leaves to the worker itself."""
         return self.rules is not None and self.rules.inps_pays_directly is not None
-
-
-def _of_section(
-    rules: InsuredAbsenceRules | None, employer: EmployerProfile
-) -> InsuredAbsenceRules | None:
-    """Return ``rules`` with the injury rules of the employer's section.
-
-    Returns:
-        ``rules`` with ``legacy_section_injury`` in place of ``injury`` for an
-        employer of the legacy section, when the CCNL sets them apart.
-    """
-    if (
-        rules is None
-        or rules.legacy_section_injury is None
-        or not employer.legacy_section_applicable
-    ):
-        return rules
-    return rules.model_copy(update={"injury": rules.legacy_section_injury})
-
-
-def _injury_sundays(
-    ctx: RunContext, rules: InsuredAbsenceRules | None
-) -> frozenset[date]:
-    """Return the holidays on a Sunday the injury clause of ``rules`` pays.
-
-    Returns:
-        Those of :func:`worked_sundays`, none without an injury clause.
-    """
-    if rules is None or rules.injury is None:
-        return frozenset()
-    return worked_sundays(ctx, rules.injury.holiday)
-
-
-def _injury_by_category(work: CCNLWorkRules | None) -> bool:
-    """Return whether the CCNL pays a work injury by category.
-
-    Returns:
-        ``True`` when it has ``injury_rules_by_category``.
-    """
-    return work is not None and bool(work.injury_rules_by_category)
 
 
 def _normal_week(ctx: RunContext, work: CCNLWorkRules | None) -> Decimal:
@@ -236,7 +202,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
     ccnl = ctx.contract.ccnl
     competence = ctx.contract.tctx.competence
     work = ccnl.work_rules
-    rules = _of_section(
+    rules = of_section(
         None if work is None else work.insured_absence, ctx.request.employer
     )
     pay = None
@@ -248,6 +214,8 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
             extra_months=months - _MONTHS,
             employee_rate=sick.employee_rate,
             agreed_share=sick.agreed_share,
+            tfr_share=suspension_share(ctx),
+            piecework=sick.piecework,
         )
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     record = None
@@ -281,7 +249,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
             else rules.injury.provenance.location
         ),
         category=sick.category,
-        injury_by_category=_injury_by_category(work),
+        injury_by_category=injury_by_category(work),
         sector=ccnl.meta.tax_sector,
         public=public_payer(ctx),
         monthly_payments=sick.monthly_payments,
@@ -293,6 +261,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         hourly_chain=ctx.full_time_chain,
         week_days=ctx.request.full_time_week_days,
         contract_hours=contract_week(ctx),
-        sunday_holidays=_injury_sundays(ctx, rules),
+        sunday_holidays=injury_sundays(ctx, rules),
         weather=weather_terms(ctx),
+        qualified=qualified_pay(ctx, pay),
     )

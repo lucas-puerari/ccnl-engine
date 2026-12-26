@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.calendar.services import standard_calendar
 from ccnl_engine.compensation.fixed_term.rules import covers
+from ccnl_engine.compensation.home_work.rules import home_work_clause
 from ccnl_engine.compensation.hourly.inclusive import all_inclusive
 from ccnl_engine.compensation.intermittent.rules import intermittent_clause
 from ccnl_engine.errors import InvalidInputError, OutOfScopeError
@@ -32,6 +33,7 @@ from ccnl_engine.extra_month.schedule.models import (
     ExtraMonthKind,
     ExtraMonthSchedule,
 )
+from ccnl_engine.extra_month.schedule.rules import check_accrual_month
 
 if TYPE_CHECKING:
     from datetime import date
@@ -63,8 +65,9 @@ def run_accrual(
     Raises:
         InvalidInputError: For an extra-month run, without its stated
             ``extra_month_accrual``, of an extra month the CCNL does not grant
-            in the year (a quattordicesima of Federmeccanica): nothing is
-            paid or recorded.
+            in the year (a quattordicesima of Federmeccanica), or of a month
+            that does not end the accrual of the clause: nothing is paid or
+            recorded.
     """
     run = request.run
     if run is None or run.run_kind not in {k.value for k in ExtraMonthKind}:
@@ -85,6 +88,7 @@ def run_accrual(
             "the extra_month_accrual of the request"
         )
         raise InvalidInputError(msg, field="run", feature="extra_month")
+    check_accrual_month(ccnl, kind, run.year, run.month, field="run")
     schedule = run_schedule(kind, run.month, max_fraction)
     windows = request.opening_state.accrual.extra_month_windows
     stated, unstated = window_days(windows)
@@ -115,8 +119,21 @@ def _reject_folded(
     Raises:
         OutOfScopeError: For a worker paid by the fixed-term pay of the
             CCNL (operai agricoli OTD: in the terzo elemento) or by its
-            intermittent pay (Studi art. 58: with the hours).
+            intermittent pay (Studi art. 58: with the hours), and for a home
+            worker (Comunicazione art. 54: with the tariffs).
     """
+    if home_work_clause(ccnl, request.roles) is not None:
+        msg = f"'{ccnl.meta.ccnl_id}' pays a home worker no {kind.value} of its own"
+        raise OutOfScopeError(
+            msg,
+            reason="extra_month_in_percentage",
+            feature="base_salary",
+            ruleset=ccnl.meta.ccnl_id,
+            remediation=(
+                "Do not run the extra month: the percentage paid with each run "
+                "(home_work.indirect_share) stands for it."
+            ),
+        )
     level = next((lv for lv in ccnl.levels if lv.code == request.level_code), None)
     category = request.category or (None if level is None else level.category)
     if (

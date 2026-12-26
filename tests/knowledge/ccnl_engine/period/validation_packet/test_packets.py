@@ -3,12 +3,14 @@
 Each production CCNL (the three pilots, Ristorazione collettiva, Turismo,
 Pubblici esercizi, the ANCE operai, the Cooperative sociali and the
 two Logistica Confetra), the Autoscuole, the Metalmeccanica Confapi, the
-Terme, the Studi professionali, the Industria turistica, the Terziario
-Confesercenti and the three of domestic work, has a packet for each scenario
-of the minimum set of the validation review, ready to hand to a payroll
-provider.  Until a provider computes them they are ``engine_provisional``:
-valid, covering nothing, and pinned to what the engine computes today.  A
-packet a provider has computed covers the totals it matched.
+Terme, the Studi professionali, the Industria turistica, the Pulizia
+artigianato, the Multiservizi of the cooperatives, the Terziario
+Confesercenti, the Distribuzione moderna, the Informatica Unimatica, the
+Acconciatura ed estetica, the Area comunicazione and the three of domestic work, has
+a packet for each scenario of the minimum set of the validation review, ready to hand
+to a payroll provider.  Until a provider computes them they are
+``engine_provisional``: valid, covering nothing, and pinned to what the
+engine computes today.  A packet a provider has computed covers the totals it matched.
 """
 
 from __future__ import annotations
@@ -50,6 +52,7 @@ _PILOTS = (
     "cooperative-sociali",
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
     "turismo-federalberghi",
+    "turismo-federalberghi-alberghi-minori",
     "pubblici-esercizi-fipe-angem",
     "logistica-trasporto-confetra",
     "logistica-trasporto-confetra-viaggiante",
@@ -59,7 +62,12 @@ _PILOTS = (
     "studi-professionali-confprofessioni",
     "industria-turistica-federturismo",
     "pulizia-artigianato-confartigianato",
+    "acconciatura-estetica-confartigianato",
+    "comunicazione-artigianato-confartigianato",
+    "multiservizi-cooperative-confapi",
     "terziario-confesercenti",
+    "dmo-federdistribuzione",
+    "informatica-pmi-unimatica",
     "lavoro-domestico-convivente",
     "lavoro-domestico-convivente-orario-ridotto",
     "lavoro-domestico-non-convivente",
@@ -72,11 +80,14 @@ _EXTRA = {
     "industria-turistica-federturismo_ordinary_month_imprese_viaggi",
     "autoscuole-unasca_ordinary_month_own_table",
     "aziende-termali-federterme_ordinary_month_own_table",
+    "commercio-confcommercio_ordinary_month_own_table",
     "logistica-trasporto-confetra-viaggiante_ordinary_month_own_table",
     "logistica-trasporto-confetra_ordinary_month_own_table",
     f"{_CATERING}_ordinary_month_own_table",
     f"{_CATERING}_ordinary_month_own_table_october",
     "pubblici-esercizi-fipe-angem_ordinary_month_own_table",
+    "terziario-confesercenti_ordinary_month_own_table",
+    "turismo-federalberghi_ordinary_month_own_table",
 }
 _PACKETS: dict[str, dict[str, Any]] = {
     path.stem: json.loads(path.read_text(encoding="utf-8"))
@@ -99,6 +110,13 @@ _PROVIDED = {
     "industria-turistica-federturismo_ordinary_month": tuple(READER_OF),
     "industria-turistica-federturismo_ordinary_month_imprese_viaggi": tuple(READER_OF),
     "pulizia-artigianato-confartigianato_ordinary_month": tuple(READER_OF),
+    "acconciatura-estetica-confartigianato_ordinary_month": tuple(READER_OF),
+    "comunicazione-artigianato-confartigianato_ordinary_month": tuple(READER_OF),
+    "dmo-federdistribuzione_ordinary_month": tuple(READER_OF),
+    "terziario-confesercenti_ordinary_month_own_table": tuple(READER_OF),
+    "informatica-pmi-unimatica_ordinary_month": tuple(READER_OF),
+    "turismo-federalberghi-alberghi-minori_ordinary_month": tuple(READER_OF),
+    "multiservizi-cooperative-confapi_ordinary_month": tuple(READER_OF),
     "autoscuole-unasca_ordinary_month": ("net", "tax", "tfr"),
     "autoscuole-unasca_ordinary_month_own_table": (
         "base_salary",
@@ -120,10 +138,16 @@ _PROVIDED = {
     "commercio-confcommercio_ordinary_month": (
         "employee_contributions",
         "employer_contributions",
-        "employer_cost",
-        "gross",
         "net",
         "tax",
+        "tfr",
+    ),
+    "commercio-confcommercio_ordinary_month_own_table": (
+        "base_salary",
+        "employee_contributions",
+        "employer_contributions",
+        "employer_cost",
+        "gross",
         "tfr",
     ),
     "terziario-confesercenti_ordinary_month": (
@@ -166,7 +190,6 @@ _PROVIDED = {
     "logistica-trasporto-confetra_ordinary_month": (
         "employee_contributions",
         "employer_contributions",
-        "employer_cost",
         "net",
         "tax",
         "tfr",
@@ -182,7 +205,6 @@ _PROVIDED = {
     "logistica-trasporto-confetra-viaggiante_ordinary_month": (
         "employee_contributions",
         "employer_contributions",
-        "employer_cost",
         "net",
         "tax",
         "tfr",
@@ -198,7 +220,6 @@ _PROVIDED = {
     "pubblici-esercizi-fipe-angem_ordinary_month": (
         "employee_contributions",
         "employer_contributions",
-        "employer_cost",
         "net",
         "tax",
         "tfr",
@@ -214,10 +235,16 @@ _PROVIDED = {
     "turismo-federalberghi_ordinary_month": (
         "employee_contributions",
         "employer_contributions",
-        "employer_cost",
-        "gross",
         "net",
         "tax",
+        "tfr",
+    ),
+    "turismo-federalberghi_ordinary_month_own_table": (
+        "base_salary",
+        "employee_contributions",
+        "employer_contributions",
+        "employer_cost",
+        "gross",
         "tfr",
     ),
     "edilizia-ance-impiegati_ordinary_month": (
@@ -262,6 +289,14 @@ def test_the_packets_are_valid_and_cover_only_provider_outputs() -> None:
     for name, packet in _PACKETS.items():
         kind = "provider_output" if name in _PROVIDED else "engine_provisional"
         assert packet["artifact"]["kind"] == kind, name
+
+
+def test_no_cost_is_covered_over_a_gross_that_is_not() -> None:
+    """The employer cost adds up the gross: typed by us, it proves neither."""
+    for name in _PROVIDED:
+        result = {o["output"]: o["result"] for o in _PACKETS[name]["outputs"]}
+        if result["gross"] == "pending":
+            assert result["employer_cost"] == "pending", name
 
 
 def test_the_employer_cost_packets_compare_the_employer_side() -> None:
