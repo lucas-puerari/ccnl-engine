@@ -14,25 +14,29 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Self
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.types import present
 from ccnl_engine.working_time.event_kinds import OvertimeKind
 
 if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.event.facade import OvertimeEvent
 
 __all__ = [
     "SUPPLEMENTARY_UNKNOWN",
     "SUPPLEMENTARY_VARIANT",
+    "DailyShare",
     "ExcessRate",
     "SupplementaryExcess",
     "excess_rate",
     "missing_fact",
+    "with_daily_share",
 ]
 
 #: Variant of the CCNL limitation the missing facts were recorded under.
@@ -42,12 +46,31 @@ SUPPLEMENTARY_UNKNOWN = "overtime_supplementary_share_unknown"
 _ZERO = Decimal(0)
 
 
+class DailyShare(BaseModel):
+    """The yearly share of a part time of so many hours a day.
+
+    Attributes:
+        up_to: Hours a day of the longest part time it is for, ``None`` for a
+            longer one.
+        share: Share of the agreed annual part-time hours.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    up_to: Decimal | None = Field(gt=0)
+    share: Decimal = Field(gt=0, le=1)
+
+
 class SupplementaryExcess(BaseModel):
     """The rate of the supplementary hours past a share of the annual hours.
 
     Attributes:
         share: Share of the agreed annual part-time hours past which the
-            supplementary hours of the year take ``rate``.
+            supplementary hours of the year take ``rate``; ``None`` with
+            ``daily_shares``.
+        daily_shares: The share by the hours of the working day, the shortest
+            first and the last of no limit (Chimica art. 3 D 10: half up to four
+            hours a day, 10% past six).
         rate: Premium of each supplementary hour past the share, in place
             of the base band, from its decorrenza.
         provenance: Source of the clause.
@@ -55,9 +78,57 @@ class SupplementaryExcess(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    share: Decimal = Field(gt=0, le=1)
+    share: Decimal | None = Field(default=None, gt=0, le=1)
+    daily_shares: tuple[DailyShare, ...] = ()
     rate: TimeSeries
     provenance: RuleProvenance
+
+    @model_validator(mode="after")
+    def _one_measure(self) -> Self:
+        if (self.share is None) != bool(self.daily_shares):
+            msg = "supplementary_excess needs a share or daily_shares, not both"
+            raise ValueError(msg)
+        limits = [s.up_to for s in self.daily_shares]
+        stated = [x for x in limits if x is not None]
+        if limits and (limits[-1] is not None or stated != sorted(set(stated))):
+            msg = "daily_shares go up by hours, and the last has no limit"
+            raise ValueError(msg)
+        if len(stated) + 1 < len(limits):
+            msg = "one of the daily_shares alone has no limit"
+            raise ValueError(msg)
+        return self
+
+    def share_of(self, daily: Decimal | None) -> Decimal:
+        """Return the yearly share of a part time of ``daily`` hours a day.
+
+        Returns:
+            The share; that of the longest day when ``daily`` is not known.
+        """
+        if self.share is not None:
+            return self.share
+        found = (
+            s.share
+            for s in self.daily_shares
+            if s.up_to is None or (daily is not None and daily <= s.up_to)
+        )
+        return next(found)
+
+
+def with_daily_share(ccnl: CCNL, daily: Decimal | None) -> CCNL:
+    """Return ``ccnl`` with the yearly share of a day of ``daily`` hours.
+
+    Returns:
+        ``ccnl`` itself when its share does not follow the hours of the day.
+    """
+    rules = ccnl.work_rules
+    supplements = None if rules is None else rules.time_supplements
+    rule = None if supplements is None else supplements.supplementary_excess
+    if rules is None or supplements is None or rule is None or not rule.daily_shares:
+        return ccnl
+    own = rule.model_copy(update={"share": rule.share_of(daily), "daily_shares": ()})
+    supplements = supplements.model_copy(update={"supplementary_excess": own})
+    work = rules.model_copy(update={"time_supplements": supplements})
+    return ccnl.model_copy(update={"work_rules": work})
 
 
 @dataclass(frozen=True)
@@ -96,7 +167,7 @@ def excess_rate(
     before, annual = event.supplementary_hours_before, event.agreed_annual_hours
     if before is None or annual is None:
         return ExcessRate(rate=rate, unknown=True)
-    threshold = annual * rule.share
+    threshold = annual * present(rule.share)
     past = max(before + event.hours - max(before, threshold), _ZERO)
     return ExcessRate(hours=past, threshold=threshold, rate=rate)
 

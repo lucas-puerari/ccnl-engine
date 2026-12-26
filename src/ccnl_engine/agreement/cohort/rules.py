@@ -180,8 +180,10 @@ def with_cohorts(
         leave = work.leave_rules
         if days is not None and leave and days > leave.default_annual_days:
             tier = LeaveEntitlementTier(service_months_min=0, annual_days=days)
+            of_roles = (t for t in leave.entitlement_tiers if t.role is not None)
+            tiers = (tier, *of_roles)
             update["leave_rules"] = leave.model_copy(
-                update={"default_annual_days": days, "entitlement_tiers": (tier,)}
+                update={"default_annual_days": days, "entitlement_tiers": tiers}
             )
         changed: dict[str, object] = {"work_rules": work.model_copy(update=update)}
         if _own_track(cohort, request):

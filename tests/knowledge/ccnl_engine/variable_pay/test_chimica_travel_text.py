@@ -4,8 +4,10 @@ Text of 19 July 2018 (PDF 614506cd0a95).  Art. 19 (pp. 73-74): for each day
 of a trasferta over 12 hours 50% of 1/25 of the pay, 35% past a month, 20%
 past two or for a frequent one; Lubrificanti e GPL 25, 15 and 10%; "al netto
 della cifra di 232,41 euro" without a night away.  D1, 2,420.26: 48.41, 33.89,
-19.36, and 0.5 x 2,187.85 / 25 = 43.76.  Lubrificanti D, 2,485.00: 24.85,
-14.91, 9.94, and 0.25 x 2,252.59 / 25 = 22.53.
+19.36, and 0.5 x 2,187.85 / 25 = 43.76.  "Si considera giorno di trasferta anche la
+frazione ultima di tempo superiore o pari a 12 ore": the last 12 hours of 60 are a
+whole day, 48.41, the last 11 nothing; a trasferta of 12 hours alone nothing.
+Lubrificanti D, 2,485.00: 24.85, 14.91, 9.94, and 0.25 x 2,252.59 / 25 = 22.53.
 
 Art. 20 (p. 75): a transfer pays half a month alone, a month with the family.
 """
@@ -57,6 +59,26 @@ def test_the_trasferta_of_a_day(
     assert _daily(month(9, "D", "lubrificanti", events=(event,))) == Decimal(
         lubrificanti
     )
+
+
+@pytest.mark.parametrize(
+    ("hours", "whole", "amount"),
+    [("12", "60", "48.41"), ("11", "59", "0.00"), ("12", "12", "0.00")],
+    ids=["last-12-of-60", "last-11-of-59", "12-alone"],
+)
+def test_the_last_part_of_a_trasferta(hours: str, whole: str, amount: str) -> None:
+    """A whole day from twelve hours, past the first twenty-four."""
+    event = TravelAllowanceEvent(
+        _DAY,
+        1,
+        True,
+        "both",
+        overnight=True,
+        hours_away=Decimal(hours),
+        mission_hours=Decimal(whole),
+    )
+
+    assert _daily(month(9, events=(event,))) == Decimal(amount)
 
 
 @pytest.mark.parametrize(

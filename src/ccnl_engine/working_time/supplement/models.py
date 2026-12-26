@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.working_time.supplement.overtime.models import OvertimeHours
 from ccnl_engine.working_time.tfr.models import SupplementTfr
 
 #: Work on a public holiday the worker is not given another day of rest for.
@@ -26,8 +27,7 @@ class HourlyBaseMethod(StrEnum):
         MINIMO_E_CONTINGENZA: The base salary and the fixed contingenza allowance,
             without seniority or other allowances.
         MINIMO_E_SECONDO_LIVELLO: The base salary and the elements of a
-            territorial or company agreement (Cooperative agricole art. 60:
-            the lavoro straordinario "su entrambe le voci salariali").
+            territorial or company agreement (Cooperative agricole art. 60).
         MINIMO_E_ANZIANITA: The base salary and the seniority increments,
             no allowance (CCNL chimica art. 15 punto 1 leaves the EDR out).
         MINIMO_ANZIANITA_E_CONTINGENZA: The base salary, the seniority
@@ -124,45 +124,35 @@ class SupplementWork(StrEnum):
 class SupplementBand(BaseModel):
     """CCNL supplement on ordinary night, holiday, Sunday or shift hours.
 
-    The supplement of ``hours`` is ``rate * hours * hourly base``: the
-    maggiorazione only, eligible for the work-time substitute tax.
+    ``rate * hours * hourly base``: the maggiorazione only, for the substitute tax.
 
     Attributes:
         code: Identifier of the band, unique in the CCNL.
         description: What the band pays.
         work: The work it pays.
-        rate: Share of the hourly base (``0.25`` for 25%), or a fixed
-            amount per hour when ``fixed_per_hour`` is true.
-        fixed_per_hour: Whether the rate is an absolute EUR amount per hour
-            rather than a share of the worker's hourly base.
-        per_shift: Whether the rate is an absolute EUR amount per turn
-            worked (scuola Tabella E1.8), paid on the turns of the event.
+        rate: Share of the hourly base, or an amount if ``fixed_per_hour``.
+        fixed_per_hour: Whether the rate is an absolute EUR amount per hour.
+        per_shift: Whether the rate is an EUR amount per turn of the event.
+        half_day_hours: With ``shift_divisor``, the hours of half a day: an event is
+            one turn, half when shorter (Chimica art. 21 c. 9: "1/50 o [...] 1/25").
         shift_divisor: With ``per_shift``, the rate is a share of the monthly
             base salary of the level, paid for each turn over this divisor
-            (Igiene ambientale art. 32 lett. g: 3.65%, "nella misura di 1/22
-            del loro valore mensile"), ``None`` for an amount; without it, the
-            hourly divisor of the band, ``None`` for that of the CCNL
-            (Comunicazione artigianato art. 60: 156 on the third shift).
+            (Igiene ambientale art. 32 lett. g: 1/22), ``None`` for an amount;
+            without it, the hourly divisor of the band, ``None`` for that of the
+            CCNL (Comunicazione artigianato art. 60: 156 on the third shift).
         per_day: Whether the rate is a share of the daily quota of the
             monthly pay elements of :attr:`base`, paid once for the day of
-            the event whatever its hours; the daily quota is the monthly
-            elements over the daily divisor of the CCNL absence rule for the
-            full-time week of the employment (Vigilanza ASSIV servizi
-            fiduciari art. 14: "un compenso pari al 10% della quota
-            giornaliera della normale retribuzione", art. 10: "22 o 26 per
-            la determinazione della retribuzione giornaliera").
+            the event whatever its hours: the elements over the daily divisor of the
+            absence rule (Vigilanza ASSIV servizi fiduciari arts. 10 and 14).
         day_minimum: Whether the share of the day is the least a call pays:
             the hours of the event, paid as overtime by their own event, are
-            taken off it (Logistica art. 76 c. 5: "un compenso non inferiore
-            alla metà della retribuzione di fatto").
+            taken off it (Logistica art. 76 c. 5).
         base: Monthly pay elements of its hourly base when the CCNL names
-            others than those of :attr:`TimeSupplements.hourly_base_method`
-            (Pubblici Esercizi art. 130: paga base and contingenza only);
-            ``None`` for the hourly base of the CCNL.
+            others than :attr:`TimeSupplements.hourly_base_method` (Pubblici
+            Esercizi art. 130); ``None`` for the hourly base of the CCNL.
         base_of_premium: Whether :attr:`base` is that of the maggiorazione
             alone, the hours paid apart keeping the hourly pay of the CCNL
-            (Pulizia artigianato art. 20: "la retribuzione globale oraria", the
-            20% "calcolata sulla retribuzione tabellare").
+            (Pulizia artigianato art. 20: the 20% on the "tabellare").
         base_excluded: Allowances its hourly base leaves out, in place of
             :attr:`TimeSupplements.hourly_base_excluded`, when the CCNL lists
             other elements for it (Edilizia ANCE art. 43: the Saturday 8% on
@@ -180,33 +170,28 @@ class SupplementBand(BaseModel):
             work at different rates by the service (Farmacie art. 19: doors
             open or closed, the first 8 hours or beyond); ``None`` otherwise.
         role: Role code the band is reserved to (``Employment.roles``);
-            ``None`` for the workers holding none of the roles of the
-            other bands of the same work.
+            ``None`` for who holds no role of the other bands of the work.
         levels: Level codes the band is reserved to; empty for every level.
         subsectors: Sub-sectors (``EmployerProfile.subsector``) the band is
             reserved to, as an overtime band (Alimentari art. 31 tables).
         categories: Worker categories the band is reserved to.
-        excludes_periodic_shift: Whether this band excludes rotating-shift
-            hours; ``False`` for bands without that restriction.
+        excludes_periodic_shift: Whether this band excludes rotating-shift hours.
         periodic_shift_rate: Rate of the rotating-shift hours the band
-            excludes (Edilizia ANCE art. 54: the holiday and the periodic
-            night shift combined); ``None`` pays them nothing.
+            excludes (Edilizia ANCE art. 54); ``None`` pays them nothing.
+        sunday_rate: Rate of an event of a Sunday (Chimica art. 3 D 17).
         premium_on_actual_pay: Whether the maggiorazione is on the
-            retribuzione di fatto, the individual elements of the worker
-            included, where the CCNL keeps them out of the other premiums
-            (:attr:`IndividualInBase.HOUR_ONLY`; DMO art. 134: the night 15%
-            on the "retribuzione di fatto di cui all'art. 191").
+            retribuzione di fatto, the individual elements included, where the
+            CCNL keeps them out of the other premiums (DMO art. 134).
         on_overtime_hour: Whether the base is that of the overtime hour, with
             ``hourly_base_yearly_payments`` (Anas art. 102 c. 1: a holiday hour
             on "la retribuzione oraria di cui all'art. 99, comma 2").
         no_premium_days: Days (``MM-DD``) whose hours are paid without the
-            maggiorazione (Turismo art. 128 c. 2, 4 November: "la retribuzione
-            per le ore di servizio effettivamente prestato senza alcuna
-            maggiorazione").
+            maggiorazione (Turismo art. 128 c. 2: 4 November).
         added: Whether the band is paid on top of the band of the same work
             the event takes, chosen apart from it (Gomma Plastica art. 12 c.
             5: a fixed amount by level for each night shift besides the 28%);
             ``False`` for the band of the work.
+        overtime: The overtime hours the added amount is paid on too.
         sunday_apart: Whether the same night hours have a row of their own
             on a Sunday, as festive night work: an ordinary night event on a
             Sunday is then paid with a notice naming the right one.
@@ -215,8 +200,7 @@ class SupplementBand(BaseModel):
             says of the premiums; ``None`` takes the rule.
         ordinary_tax: Whether its pay is taxed as ordinary pay: an allowance
             counted in turns that is no pay of a shift, a night or a holiday
-            (Logistica art. 9 c. 15: "una indennità di disagio pari a 50 euro
-            per ogni settimana"), out of the work-time substitute tax.
+            (Logistica art. 9 c. 15), out of the work-time substitute tax.
         provenance: Source of the band.
     """
 
@@ -229,6 +213,7 @@ class SupplementBand(BaseModel):
     fixed_per_hour: bool = False
     per_shift: bool = False
     shift_divisor: int | None = Field(default=None, ge=1)
+    half_day_hours: Decimal | None = Field(default=None, gt=0)
     per_day: bool = False
     day_minimum: bool = False
     base: HourlyBaseMethod | None = None
@@ -242,8 +227,10 @@ class SupplementBand(BaseModel):
     categories: tuple[WorkerCategory, ...] = ()
     excludes_periodic_shift: bool = False
     periodic_shift_rate: Decimal | None = Field(default=None, ge=0, le=1)
+    sunday_rate: Decimal | None = Field(default=None, ge=0, le=2)
     no_premium_days: tuple[str, ...] = ()
     added: bool = False
+    overtime: OvertimeHours | None = None
     sunday_apart: bool = False
     premium_on_actual_pay: bool = False
     on_overtime_hour: bool = False
@@ -259,29 +246,42 @@ class SupplementBand(BaseModel):
             The validated band.
 
         Raises:
-            ValueError: When ``fixed_per_hour`` and ``per_shift`` are both
-                set, or ``per_day`` is set with either or on an added band,
-                or ``day_minimum`` without it, or ``base_of_premium`` on a
-                band whose hours the monthly pay holds.
+            ValueError: When two of them are set, or one without the other it
+                needs.
         """
-        if self.per_day and (self.fixed_per_hour or self.per_shift or self.added):
-            msg = f"supplement band {self.code} paid per day is a share of the day"
-            raise ValueError(msg)
-        if self.day_minimum and not self.per_day:
-            msg = f"supplement band {self.code} has a day_minimum but no per_day"
-            raise ValueError(msg)
-        if self.base_of_premium and not self.hours_paid_apart:
-            msg = f"supplement band {self.code} pays no hour of its own"
-            raise ValueError(msg)
-        if self.fixed_per_hour and self.per_shift:
-            msg = f"supplement band {self.code} is paid per hour or per turn, not both"
-            raise ValueError(msg)
-        if self.shift_divisor is not None and self.fixed_per_hour:
-            msg = f"supplement band {self.code} has a divisor for a fixed amount"
-            raise ValueError(msg)
-        if self.added and not (self.fixed_per_hour or self.per_shift):
-            msg = f"added supplement band {self.code} is a fixed amount"
-            raise ValueError(msg)
+        amount = self.fixed_per_hour or self.per_shift
+        rules = (
+            (
+                self.per_day and (amount or self.added),
+                "paid per day is a share of the day",
+            ),
+            (self.day_minimum and not self.per_day, "has a day_minimum but no per_day"),
+            (
+                self.base_of_premium and not self.hours_paid_apart,
+                "pays no hour of its own",
+            ),
+            (
+                self.fixed_per_hour and self.per_shift,
+                "is paid per hour or per turn, not both",
+            ),
+            (
+                self.shift_divisor is not None and self.fixed_per_hour,
+                "has a divisor for a fixed amount",
+            ),
+            (
+                self.half_day_hours and not (self.per_shift and self.shift_divisor),
+                "has half a day of no paid day",
+            ),
+            (self.added and not amount, "is added and no fixed amount"),
+            (
+                self.overtime and not (self.added and self.fixed_per_hour),
+                "is paid on overtime and is no added amount per hour",
+            ),
+        )
+        for broken, why in rules:
+            if broken:
+                msg = f"supplement band {self.code} {why}"
+                raise ValueError(msg)
         return self
 
     @property

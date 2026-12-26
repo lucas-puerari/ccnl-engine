@@ -159,9 +159,37 @@ def test_the_table_is_checked() -> None:
     """The days paid stay within the comporto, the two weeks are five and six."""
     table = _CUMULATION.vertical
     assert table is not None
+    assert table.weeks is not None
     five, six = table.weeks
     with pytest.raises(ValidationError, match="must be within the comporto"):
         VerticalWeek(week_days=5, full_pay_days=2, reduced_days=2, comporto_days=3)
     VerticalWeek(week_days=5, full_pay_days=2, reduced_days=2, comporto_days=4)
     with pytest.raises(ValidationError, match="the week of 5 days, then the one of 6"):
         VerticalLimits(weeks=(six, five), provenance=table.provenance)
+
+
+@pytest.mark.census("chimica-farmaceutica-federchimica")
+def test_a_cap_of_the_year_cuts_the_comporto_alone() -> None:
+    """Chimica art. 3 D 16: 292 days, still of the calendar."""
+    work = load_ccnl("chimica-farmaceutica-federchimica").work_rules
+    assert work is not None
+    assert work.sickness_rules is not None
+    cumulation = work.sickness_rules.cumulation
+    assert cumulation is not None
+    capped = with_vertical_limits(cumulation, _worker())
+
+    assert [b.comporto_days for b in capped.bands] == [240, 292, 292]
+    assert [b.steps[0].day_from for b in capped.bands] == [241, 293, 293]
+    assert [b.full_pay_days for b in capped.bands] == [90, 120, 150]
+    assert capped.term_bands == cumulation.term_bands
+    assert not counts_agreed_days(cumulation, _worker())
+    assert with_vertical_limits(cumulation, _worker(days=5)) is cumulation
+
+
+def test_the_limits_are_the_weeks_or_the_share() -> None:
+    """Neither or both are refused."""
+    rule = _CUMULATION.vertical
+    assert rule is not None
+    for weeks, share in ((None, None), (rule.weeks, Decimal("0.8"))):
+        with pytest.raises(ValidationError, match="the weeks or the share of the year"):
+            VerticalLimits(weeks=weeks, year_share=share, provenance=rule.provenance)

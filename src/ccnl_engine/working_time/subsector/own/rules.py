@@ -4,15 +4,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.working_time.subsector.accrual.rules import hourly_leave, ratei_update
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
+    from ccnl_engine.agreement.validity.rules import TimeSeries
     from ccnl_engine.compensation.models import CCNLParameters, Level
-    from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.working_time.subsector.models import SubsectorRules
 
 __all__ = ["own_levels", "own_parameters", "own_work_rules"]
+
+# Those a CCNL that is not of the dirigenti covers.
+_COVERED = (WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO, WorkerCategory.QUADRO)
 
 
 def own_levels(levels: tuple[Level, ...], rules: SubsectorRules) -> tuple[Level, ...]:
@@ -31,6 +35,29 @@ def own_levels(levels: tuple[Level, ...], rules: SubsectorRules) -> tuple[Level,
     )
 
 
+def _own_divisor(
+    rules: SubsectorRules, category: WorkerCategory | None
+) -> TimeSeries | None:
+    """Return the hourly divisor the sub-sector sets for the worker.
+
+    Returns:
+        The one of ``category``; when it is not stated, the one all the
+        categories share (Chimica art. 16, Abrasivi: 173), ``None`` otherwise.
+    """
+    divisors = rules.hourly_divisor_by_category
+    if category is not None:
+        return divisors.get(category)
+    if any(c not in divisors for c in _COVERED):
+        return None
+    first, *others = (divisors[c] for c in _COVERED)
+    dated = [(p.valid_from, p.valid_until, p.value) for p in first.periods]
+    same = all(
+        [(p.valid_from, p.valid_until, p.value) for p in o.periods] == dated
+        for o in others
+    )
+    return first if same else None
+
+
 def own_parameters(
     parameters: CCNLParameters, rules: SubsectorRules, category: WorkerCategory | None
 ) -> dict[str, object]:
@@ -41,9 +68,7 @@ def own_parameters(
         rule, the gratifica feriale and the ratei by the hour, those set alone.
     """
     own = {
-        "hourly_divisor": rules.hourly_divisor_by_category.get(category)
-        if category
-        else None,
+        "hourly_divisor": _own_divisor(rules, category),
         "additional_months": rules.additional_months,
         "accrual_rule": rules.accrual_rule,
         "holiday_bonus": rules.holiday_bonus,

@@ -220,13 +220,13 @@ def test_the_summary_names_the_production_ccnls_without_an_employer_cost() -> No
     every = "Employer cost has an independent comparison for every `production` CCNL."
     assert every in summary(rows).splitlines()
 
-    rows["chimica-farmaceutica-federchimica"].readiness = "production"
+    rows["multiservizi-anip"].readiness = "production"
 
     lines = summary(rows).splitlines()
     assert every not in lines
     assert (
         "Employer cost has no independent comparison for "
-        "`chimica-farmaceutica-federchimica` among the `production` CCNLs."
+        "`multiservizi-anip` among the `production` CCNLs."
     ) in lines
 
 

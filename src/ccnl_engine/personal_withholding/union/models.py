@@ -16,7 +16,8 @@ dell'ammontare del contributo da trattenere", so the caller states it
 Metalmeccanica Federmeccanica art. 7 (22 November 2025, p. 36) takes "l'1% del
 minimo tabellare in vigore nel mese di giugno di ciascun anno, per tredici
 mensilità", and the amount of a year "avrà decorrenza dal successivo mese di
-luglio".
+luglio".  Chimica-farmaceutica art. 56 (19 July 2018, p. 140) takes "l'1% da
+calcolare sul TEM in vigore al 31 dicembre dell'anno precedente".
 
 An amount stated under a CCNL with a share is the one agreed in its place, as by
 a condition in force in the firm or a territorial agreement.  It is fixed: the
@@ -48,11 +49,13 @@ class UnionDuesReference(StrEnum):
             gennaio di ciascun anno").
         JUNE: 1 June of the year of the run from July on, of the year before
             until June.
+        DECEMBER: 31 December of the year before.
     """
 
     MONTH = "month"
     JANUARY = "january"
     JUNE = "june"
+    DECEMBER = "december"
 
     def on(self, day: date) -> date:
         """Return the date the base salary of a run is read on.
@@ -64,6 +67,8 @@ class UnionDuesReference(StrEnum):
             return date(day.year, 1, 1)
         if self is UnionDuesReference.JUNE:
             return date(day.year - (day.month <= _JUNE), _JUNE, 1)
+        if self is UnionDuesReference.DECEMBER:
+            return date(day.year - 1, 12, 31)
         return day
 
 

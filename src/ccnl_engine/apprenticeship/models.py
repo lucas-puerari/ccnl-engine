@@ -133,10 +133,9 @@ class ApprenticeshipPercentage(BaseModel):
     mensa and trasporto, outside the retribuzione the percentages apply to).
     ``maximum_months`` records the contractual maximum, not a payroll
     termination date. ``description`` states conditions for named tracks.
-    ``categories`` limits the track to apprentices of those, empty covers all.
-    ``training_months`` and ``suspension_extension_over_days`` date the
-    qualified pay as in :class:`ApprenticeshipUnderClassification` (Studi
-    professionali arts. 28 and 30: 93% to the end of the 30 or 36 months).
+    ``categories`` limits the track to those, if any. ``training_months`` and
+    ``suspension_extension_over_days`` date the qualified pay as in
+    :class:`ApprenticeshipUnderClassification` (Studi professionali arts. 28 and 30).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -208,9 +207,9 @@ class ApprenticeshipUnderClassification(BaseModel):
     Chimica, stesura of 22/9/2012 art. 3 A, "Minimo contrattuale senza
     I.P.O." of the category, the IPO of the position left out; empty pays
     the base salary.  ``midpoint_month_second`` pays the month that holds
-    the midpoint of an odd programme by halves as the second half, the
-    better paid (Chimica "due periodi di uguale durata": maintainer decision
-    of 2026-12-07, worker-favourable reading); else the first.
+    the midpoint of an odd programme by halves as the second half (Chimica:
+    decision of 2026-12-07, worker-favourable reading), and with
+    ``term_months`` the month a period starts within as that period.
 
     ``valuation_months`` is the month of the first period from which a
     positive valuation brings the second one (Lavanderie industriali art.
@@ -219,9 +218,10 @@ class ApprenticeshipUnderClassification(BaseModel):
     ``Apprentice.valuation_passed``.
 
     ``qualified_sickness`` gives the apprentice who names the track the
-    sickness pay of the qualified workers in place of the one of the
-    apprentices (Commercio, annex on the revisione legale, art. 5: "il
-    medesimo trattamento economico previsto per i lavoratori qualificati").
+    sickness pay of the qualified (Commercio, revisione legale, art. 5).
+
+    ``ladder`` lists the levels lowest first, when ``Level.order`` is not theirs
+    (Chimica, Lubrificanti e GPL: the F above the G).
 
     ``excluded_elements`` lists the codes of the allowances of the level an
     apprentice is not paid (Chimica art. 3 A 7: "per gli stessi non è
@@ -237,6 +237,7 @@ class ApprenticeshipUnderClassification(BaseModel):
     subsectors: tuple[str, ...] = ()
     stated_by_contract: bool = False
     skipped_levels: dict[WorkerCategory, tuple[str, ...]] = Field(default_factory=dict)
+    ladder: tuple[str, ...] = ()
     categories: tuple[WorkerCategory, ...] = ()
     seasonal: bool = False
     term_months: int | None = Field(default=None, ge=1)

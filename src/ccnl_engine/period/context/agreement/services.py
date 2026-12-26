@@ -32,7 +32,10 @@ from ccnl_engine.fund.solidarity.models import (
 from ccnl_engine.period.context.agreement.elements import with_pay_elements
 from ccnl_engine.period.context.agreement.hire_day import from_the_hire_day
 from ccnl_engine.period.context.agreement.sector import with_employer_sector
-from ccnl_engine.period.context.agreement.week.services import with_worker_week
+from ccnl_engine.period.context.agreement.week.services import (
+    with_role_hours,
+    with_worker_week,
+)
 from ccnl_engine.period.context.agreement.worker.rules import with_worker_pay
 from ccnl_engine.sickness.counting.rules import with_window_counting
 from ccnl_engine.sickness.variant import rules as sickness_variant
@@ -140,7 +143,10 @@ def load_contract(
         level_code=request.level_code,
     )
     ccnl = sickness_variant.with_sickness_variant(
-        ccnl, _category(ccnl, request), request.contract_type, request.level_code
+        with_role_hours(ccnl, request, _category(ccnl, request)),
+        _category(ccnl, request),
+        request.contract_type,
+        request.level_code,
     )
     ccnl = with_category_months(ccnl, _category(ccnl, request))
     ccnl = with_term_comporto(

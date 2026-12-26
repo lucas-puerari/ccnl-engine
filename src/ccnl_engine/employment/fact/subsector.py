@@ -99,7 +99,8 @@ def travel_subsector_issue(ctx: RunContext) -> CalculationIssue | None:
     if rules is None or not priced:
         return None
     subsector = ctx.request.employer.subsector
-    if clause_of(ctx.contract.ccnl, ctx.request.level_code) is not None:
+    level, held = ctx.request.level_code, ctx.request.held_roles
+    if clause_of(ctx.contract.ccnl, level, held) is not None:
         return _agreed_issue("the worker's level")
     if rules.others_agreed and subsector not in rules.subsectors:
         return _agreed_issue("the employer's sector")

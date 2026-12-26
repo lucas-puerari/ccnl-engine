@@ -189,8 +189,8 @@ def test_a_week_begun_in_another_month_asks_for_its_hours() -> None:
     assert _placed(_extra(date(2026, 7, 1))) == (
         CalculationIssue(
             "overtime_supplementary_week_unknown",
-            "supplementary hours on 2026-07-01: the week starts in the month "
-            "before, and the premium of the CCNL starts after 1 supplementary "
+            "extra hours on 2026-07-01: the week starts in the month "
+            "before, and the premium of the CCNL starts after 1 extra "
             "hours of the week; the hours are counted from those of this run: "
             "state OvertimeEvent.weekly_supplementary_hours_before",
             CalculationStatus.PROVISIONAL,

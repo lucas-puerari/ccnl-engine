@@ -92,6 +92,7 @@ def _ctx(
             contract=SimpleNamespace(ccnl=ccnl),
             request=SimpleNamespace(
                 level_code=level,
+                held_roles=frozenset(),
                 agreed_diaria_average=average,
                 agreed_diaria_days=days,
                 events=events,

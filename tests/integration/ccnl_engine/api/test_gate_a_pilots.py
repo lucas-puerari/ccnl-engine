@@ -131,19 +131,13 @@ def _owed(ccnl_id: str, feature: str, limitation: str) -> Blocker:
     return ("open_limitation", feature, f"{ccnl_id}/{limitation}")
 
 
-def _not_production(ccnl_id: str) -> frozenset[Blocker]:
-    return frozenset({("ruleset_not_production", "", f"ccnl/{ccnl_id}")})
-
-
 #: Blockers of each pilot that no fact of the base case clears.  A pilot that
 #: is not complete in the completeness report is ``reviewed``, not
 #: production, so operational mode does not pay it.
 _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "autoscuole-unasca": frozenset(),
     "aziende-termali-federterme": frozenset(),
-    "chimica-farmaceutica-federchimica": _not_production(
-        "chimica-farmaceutica-federchimica"
-    ),
+    "chimica-farmaceutica-federchimica": frozenset(),
     "turismo-federalberghi": frozenset(),
     "turismo-federalberghi-alberghi-minori": frozenset(),
     "industria-turistica-federturismo": frozenset(),

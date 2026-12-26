@@ -80,8 +80,8 @@ class OvertimeBand(BaseModel):
     * ``percentage``: supplement = rate * full-time hourly base * hours.
     * ``indennita_per_hour``, ``indennita_per_shift``: fixed EUR each.
 
-    ``applies_to_kinds``: its work kinds; ``hour_threshold_per_day``, ``_week`` or
-    ``_year`` keep it to the hours beyond; ``daily_count``: which of the day count.
+    ``applies_to_kinds``: its work kinds; ``hour_threshold_per_day``/``_week``/``_year``
+    keep it to the hours beyond; ``daily_count``, ``weekly_count``: which hours count.
     ``required_context_kinds``: applied only when ALL have declared hours.
     ``levels``, ``subsectors`` and ``categories`` restrict it when non-empty.
     ``premium_base``: the monthly elements of the percentage premium, when not
@@ -97,6 +97,7 @@ class OvertimeBand(BaseModel):
     ``premium_on_actual_pay``: the individual elements count in the premium of an
     ``hour_only`` CCNL too (Commercio art. 96). ``exception``: a case the clause leaves
     out and no event states (notice). ``tfr``: in the TFR base, over the CCNL's rule.
+    ``sunday_rate``: the rate of a date that is a Sunday (Chimica art. 3 D 17).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -105,9 +106,11 @@ class OvertimeBand(BaseModel):
     description: str
     kind: TimeSupplementKind
     rate: TimeSeries
+    sunday_rate: Decimal | None = Field(default=None, ge=0, le=2)
     hour_threshold_per_day: int | None = None
     daily_count: DailyCount = DailyCount.OVERTIME
     hour_threshold_per_week: Decimal | None = None
+    weekly_count: DailyCount = DailyCount.WORKED
     hour_threshold_per_year: Decimal | None = None
     applies_to_kinds: tuple[WorkKind, ...]
     required_context_kinds: tuple[WorkKind, ...] = ()
@@ -154,22 +157,20 @@ class TimeSupplements(BaseModel):
 
     ``hourly_base_method`` names the monthly pay elements divided by
     ``parameters.hourly_divisor`` for the hourly rate of the CCNL
-    (:class:`HourlyBaseMethod`).  The engine derives an hourly rate from it
-    only when ``hourly_base_provenance`` is verified; otherwise the caller
-    states the rate.  ``hourly_divisor_weekly_hours``, when set, is the
-    full-time week of the divisor: another full-time week is not derived,
-    unless ``week_divisors`` holds its divisor or ``role_week`` covers it; unset, it
-    holds for every week but those, ``normal_week`` being the contractual one.
+    (:class:`HourlyBaseMethod`), derived only when ``hourly_base_provenance`` is
+    verified; otherwise the caller states it.  ``hourly_divisor_weekly_hours``, when
+    set, is the full-time week of the divisor: another is not derived, unless
+    ``week_divisors`` holds its divisor or ``role_week`` covers it; unset, it holds
+    for every week but those, ``normal_week`` being the contractual one.
     ``individual_elements`` says whether the worker's individual elements
     enter the base (:class:`IndividualElementsRule`).
-    ``hourly_minimum_by_level`` holds hourly floors of a sub-sector's own table.
-    ``hourly_base_excluded`` names the allowances a ``gross_incl_allowances``
-    base leaves out (Logistica art. 74: EDR 2021 "nessuna incidenza su alcun
-    istituto contrattuale"; ``seniority``: Edilizia artigianato art. 57);
+    ``hourly_minimum_by_level`` holds hourly floors of a sub-sector's own table;
+    ``hourly_base_excluded``, the allowances a ``gross_incl_allowances`` base
+    leaves out (Logistica art. 74; ``seniority``: Edilizia artigianato art. 57);
     ``hourly_base_elements`` rules others (:class:`HourlyBaseElements`).
-    ``hourly_base_yearly_payments`` adds to the overtime hour the rateo of the
-    further payments (Sanità art. 47 c. 7: the month times the payments over 12),
-    and to a band that says so; ``hourly_variants``: shifts, part-time staff.
+    ``hourly_base_yearly_payments`` adds to the overtime hour, and to a band that
+    says so, the rateo of the further payments (Sanità art. 47 c. 7);
+    ``hourly_variants``: shifts, part-time staff.
     ``overtime_bank_share`` is the fraction of the ordinary overtime premium
     paid at once when the worker elects rest, not the value of the deferred
     hours; its provenance is the bank clause; a share of 0 pays nothing.
@@ -178,8 +179,8 @@ class TimeSupplements(BaseModel):
     26ths (``rest_extension_26ths``, FIPE art. 127).
     ``overtime_bands`` lists the :class:`OvertimeBand` entries, which all
     accumulate; ``long_week_overtime_bands`` replace those sharing a kind and
-    category for a week with a ``pay_share`` (Laterizi art. 68: 27%, 30%);
-    ``supplement_bands`` are those of ordinary night, holiday, shift work.
+    category for a week with a ``pay_share`` (Laterizi art. 68), ``role_overtime_bands``
+    for a role; ``supplement_bands`` are those of ordinary night, holiday, shift work.
     ``overtime_exempt_quota`` is the extra premium of the overtime past the
     yearly 'quote esenti' (:class:`OvertimeExemptQuota`);
     ``supplementary_excess`` the rate of the part-time supplementary hours
@@ -204,9 +205,8 @@ class TimeSupplements(BaseModel):
     hourly_variants: HourlyVariants | None = None
     overtime_bands: tuple[OvertimeBand, ...] = Field(default=())
     long_week_overtime_bands: tuple[OvertimeBand, ...] = Field(default=())
-    overtime_bank_share: Decimal | None = Field(
-        default=None, ge=Decimal(0), le=Decimal(1)
-    )
+    role_overtime_bands: tuple[OvertimeBand, ...] = Field(default=())
+    overtime_bank_share: Decimal | None = Field(default=None, ge=0, le=1)
     overtime_bank_provenance: RuleProvenance | None = None
     overtime_bank_seasonal_only: bool = False
     rest_extension_26ths: RuleProvenance | None = None

@@ -21,7 +21,7 @@ from ccnl_engine.agreement.validators import (
     _collect_transition_dates,
 )
 from ccnl_engine.apprenticeship.dual.models import DualTrack
-from ccnl_engine.apprenticeship.ladder import category_ladders
+from ccnl_engine.apprenticeship.ladder import category_ladders, ladder_level
 from ccnl_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
     ApprenticeshipTrack,
@@ -240,7 +240,12 @@ class CCNL(BaseModel):
             ladders = category_ladders(track, levels_for(self.levels, subsector), dest)
             for ladder, period in product(ladders, track.periods):
                 try:
-                    level_below(ladder, dest, period.levels_below)
+                    if track.ladder:
+                        self.level_by_code(
+                            ladder_level(track, dest.code, period.levels_below)
+                        )
+                    else:
+                        level_below(ladder, dest, period.levels_below)
                 except ValueError as exc:
                     msg = f"apprenticeship track {track.name!r}: {exc}"
                     raise ValueError(msg) from None

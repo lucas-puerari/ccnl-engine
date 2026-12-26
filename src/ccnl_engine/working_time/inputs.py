@@ -74,7 +74,7 @@ class OvertimeEvent:
         daily_hours_before: Hours already worked in the day before this event,
             ordinary and overtime, for tiers on them (Portieri art. 53 c. 2).
         yearly_overtime_hours_before: The year's earlier hours of the kind.
-        weekly_supplementary_hours_before: The week's, paid by an earlier run.
+        weekly_supplementary_hours_before: The week's, or overtime counted alike.
         annual_overtime_hours_before: The same of every kind, for a yearly
             limit (ANCE art. 19: 250 hours); ``None`` checks no limit.
         third_shift_week: Whether a worker who rotates is on the third shift that

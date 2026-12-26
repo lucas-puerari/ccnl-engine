@@ -127,6 +127,7 @@ from ccnl_engine.working_time.handlers import _handle_absence, _handle_standard
 from ccnl_engine.working_time.presence.handlers import _handle_presence_work
 from ccnl_engine.working_time.separate.handlers import _handle_separate_work
 from ccnl_engine.working_time.standby.handlers import _handle_standby
+from ccnl_engine.working_time.supplement.overtime.handlers import _handle_overtime
 from ccnl_engine.working_time.training.handlers import _handle_training_hours
 
 __all__ = ["_HANDLER_REGISTRY", "EventEffect", "_EventHandlerCtx", "_EventHandlerFn"]
@@ -134,7 +135,7 @@ __all__ = ["_HANDLER_REGISTRY", "EventEffect", "_EventHandlerCtx", "_EventHandle
 _EventHandlerFn = Callable[[Any, _EventHandlerCtx], EventEffect]
 
 _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
-    OvertimeEvent: _handle_standard,
+    OvertimeEvent: _handle_overtime,
     NightShiftEvent: _handle_standard,
     HolidayWorkEvent: _handle_standard,
     ShiftWorkEvent: _handle_standard,
