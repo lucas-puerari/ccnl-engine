@@ -74,7 +74,7 @@ def day_off_pay(
     """
     work = ccnl.work_rules
     leave = None if work is None else work.leave_rules
-    basis = None if leave is None else leave.termination
+    basis = None if leave is None else leave.for_roles(request.roles).termination
     divisor = None if basis is None else basis.ferie_divisor
     if divisor is None:
         return _ZERO

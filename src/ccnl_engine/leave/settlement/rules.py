@@ -5,7 +5,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.leave.models import LeaveTermination
+from ccnl_engine.leave.settlement.basis.models import LeaveTermination
 from ccnl_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:

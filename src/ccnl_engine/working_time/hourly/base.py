@@ -28,8 +28,6 @@ class HourlyBase:
         direct: Whether the rate is printed as an hourly minimum, rather
             than derived from monthly pay. The monthly and divisor fields
             are placeholders in that case and are not reported as inputs.
-        hour_divisor: Divisor of the paid hour, when the rate is that of a
-            maggiorazione with a divisor of its own; ``None`` for the same.
         hour_only: Monthly pay of the hour a maggiorazione does not count.
     """
 
@@ -40,15 +38,12 @@ class HourlyBase:
     components: tuple[tuple[str, Decimal], ...]
     individual: str = "none"
     direct: bool = False
-    hour_divisor: Decimal | None = None
     hour_only: Decimal = Decimal(0)
 
     @property
     def hour_rate(self) -> Decimal:
         """The rate the hour itself is paid at, apart from its maggiorazione."""
-        if self.hour_divisor is None:
-            return self.rate + self.hour_only / self.divisor
-        return (self.monthly + self.hour_only) / self.hour_divisor
+        return self.rate + self.hour_only / self.divisor
 
     def without(self, codes: Collection[str]) -> HourlyBase:
         """Return the base without the elements of ``codes``.
@@ -73,22 +68,6 @@ class HourlyBase:
         """
         premium = self.without(codes)
         return replace(premium, hour_only=self.monthly - premium.monthly)
-
-    def over(self, premium_divisor: Decimal | None) -> HourlyBase:
-        """Return the base of a maggiorazione with a divisor of its own.
-
-        Returns:
-            The same monthly pay over ``premium_divisor``, the hour keeping
-            its own divisor; the base unchanged without one.
-        """
-        if premium_divisor is None:
-            return self
-        return replace(
-            self,
-            rate=self.monthly / premium_divisor,
-            divisor=premium_divisor,
-            hour_divisor=self.divisor,
-        )
 
     def plus(self, code: str, amount: Decimal) -> HourlyBase:
         """Return the base with one more monthly element.

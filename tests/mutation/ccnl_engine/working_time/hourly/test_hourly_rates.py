@@ -75,7 +75,7 @@ def test_the_month_of_the_hourly_rates() -> None:
 
 
 def test_an_element_of_the_hour_alone() -> None:
-    """The premium leaves it out, the hour keeps it, on either divisor."""
+    """The premium leaves it out, the hour keeps it."""
     base = HourlyBase(
         rate=Decimal(12),
         monthly=Decimal(1200),
@@ -85,7 +85,6 @@ def test_an_element_of_the_hour_alone() -> None:
     )
     premium = base.for_premium(("team",))
     assert (premium.rate, premium.hour_rate) == (Decimal(10), Decimal(12))
-    assert premium.over(Decimal(50)).hour_rate == Decimal(12)
 
 
 def test_a_diaria_on_the_hour_needs_the_hour() -> None:

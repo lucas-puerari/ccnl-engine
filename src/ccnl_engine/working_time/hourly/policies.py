@@ -52,7 +52,6 @@ from ccnl_engine.working_time.hourly.components import (
     counts_individual,
     individual,
     level_method,
-    premium_divisor,
     rateo,
     week_mismatch,
     with_hourly_rates,
@@ -296,5 +295,4 @@ class HourlyTerms:
         if not supplement:
             return base
         base = base.for_premium(elements.hour_only)
-        base = base.plus(PIECEWORK, piecework_in_premiums(self, day))
-        return base.over(premium_divisor(self.level, day))
+        return base.plus(PIECEWORK, piecework_in_premiums(self, day))

@@ -41,6 +41,31 @@
       "remediation": "Each limit moves by 12 months from 1 January 2017: 132 and 228 months. The other reading of the last limit is in the note of the rule. Recheck the linked tests against the clause (PDF p. 8) when the text changes."
     },
     {
+      "id": "annual_leave_concia_annex",
+      "institute": "annual_leave",
+      "variant": "concia_annex",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 21"
+      },
+      "discriminant": "concia_annex",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.subsector_rules.concia.leave_rules",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_ferie_of_a_tannery[operaio-11th]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_ferie_of_a_tannery[operaio-14]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_ferie_of_a_tannery[operaio-19th]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_ferie_of_a_tannery[operaio-21]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_ferie_of_a_tannery[impiegato-11th]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_ferie_of_a_tannery[impiegato-14]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_ferie_of_a_tannery[impiegato-19th]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_ferie_of_a_tannery[impiegato-21]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_ferie_of_a_tannery[impiegato-1989]"
+      ],
+      "remediation": "Annex 8 of the CCNL of 5 October 2006 (CNEL deposit 3730): 20, 23 and 24 days for the operai, 20, 24 and 25 for the others, past 10 and 18 years. The 12 months of the renewal of 2016 are not read on it, in the note of the rule. Recheck when the text changes."
+    },
+    {
       "id": "annual_leave_hours_in_week",
       "institute": "annual_leave",
       "variant": "hours_in_week",
@@ -53,10 +78,12 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_a_day_of_the_continuous_shifts_is_eight_hours[turno_2x7]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_a_day_of_the_continuous_shifts_is_eight_hours[turno_3x7]",
         "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_the_ferie_left_are_paid_at_the_end[15-days]",
         "tests/knowledge/ccnl_engine/leave/test_chimica_pmi_ferie_text.py::test_the_ferie_left_are_paid_at_the_end[16-days]"
       ],
-      "remediation": "A day is 7.5 hours over 175. The shift workers on 3x7 and 2x7 have 8 hours: one divisor in the engine, a known gap. The month served in part is our reading, in the note of the rule. Recheck the linked tests against the clause (PDF p. 150) when the text changes."
+      "remediation": "A day is 7.5 hours over 175. The shift workers on 3x7 and 2x7 have 8 hours, of a week of 40. The month served in part is our reading, in the note of the rule. Recheck the linked tests against the clause (PDF p. 150) when the text changes."
     },
     {
       "id": "annual_leave_non_operai_over_18_pre_1990",
@@ -897,11 +924,37 @@
         "section": "Art. 28"
       },
       "discriminant": "group_four_minimum_five_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#ccnl/chimica-affini-pmi-unionchimica:piecework",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 28 (text of 2009, PDF p. 169): the rates leave at least 5% 'dei minimi di paga base, detratta la contingenza di cui all'art. 19 del CCNL 14.5.1994'. The contingenza by level is in no text held (2009 art. 23 and pp. 185-186, renewals of 2016, 2019, 2021, 2023 and 2026) nor in the published copies searched. The hours of piecework are refused, so nobody is paid a wrong minimum. Find the table of art. 19 of the CCNL of 14 May 1994, then encode the 5%."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_piecework_text.py::test_the_least_profit_of_a_month[A-59.06-chimica]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_piecework_text.py::test_the_least_profit_of_a_month[B-65.90-chimica]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_piecework_text.py::test_the_least_profit_of_a_month[C-75.87-chimica]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_piecework_text.py::test_the_least_profit_of_a_month[D-87.37-chimica]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_piecework_text.py::test_a_part_timer_has_the_same_hour"
+      ],
+      "remediation": "5% of the minimo less the contingenza of art. 19 of the CCNL of 14 May 1994 (CNEL deposit 4513). The caller states the hours and the profit (PieceworkEvent). Recheck when the minimi change."
+    },
+    {
+      "id": "piecework_settling_and_average",
+      "institute": "piecework",
+      "variant": "settling_and_average",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 28"
+      },
+      "discriminant": "settling_and_average",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.piecework.guarantees",
+      "calculation": "piecework",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_piecework_text.py::test_the_average_of_the_quarter_before[settling]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_piecework_text.py::test_the_average_of_the_quarter_before[settling-low]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_piecework_text.py::test_the_average_of_the_quarter_before[past-two-months]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_unionchimica_piecework_text.py::test_the_average_of_the_quarter_before[moved-to-time-work]"
+      ],
+      "remediation": "Points 11, 16 and 19 (PDF pp. 170-171): 80%, 85% past two months, the whole average. The caller states the average. Recheck when the text changes."
     },
     {
       "id": "production_bonus_absence_of_company_award_2019",
@@ -927,7 +980,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_amounts_of_the_levels[H]",
         "tests/knowledge/ccnl_engine/compensation/test_unionchimica_elements_text.py::test_the_yearly_amount_enters_no_other_pay"
       ],
-      "remediation": "Level D at 149.00 and the payment by the twelfth are our readings, in the notes of the rule. Recheck the linked tests against the clause (PDF pp. 12-13) when the text changes."
+      "remediation": "Level D at 155.00, of no signed page held, and the payment by the twelfth are our readings, in the notes of the rule. Recheck the linked tests against the clause (PDF pp. 12-13) when the text changes."
     },
     {
       "id": "seniority_apprentice_no_accrual",
@@ -1409,7 +1462,25 @@
         "tests/knowledge/ccnl_engine/severance/test_unionchimica_tfr_text.py::test_the_function_allowance_is_out[month]",
         "tests/knowledge/ccnl_engine/severance/test_unionchimica_tfr_text.py::test_the_function_allowance_is_out[tredicesima]"
       ],
-      "remediation": "The indennità di funzione (levels.H) is out of the closed list too. The concia sends to an annex no text read prints. Recheck the linked tests against the clause (PDF p. 266) when the text changes."
+      "remediation": "The indennità di funzione (levels.H) and the piecework profit are out of the closed list too. The concia has a list of its own (termination_tfr_concia_without_merit). Recheck the linked tests against the clause (PDF p. 266) when the text changes."
+    },
+    {
+      "id": "termination_tfr_concia_without_merit",
+      "institute": "termination_tfr",
+      "variant": "concia_without_merit",
+      "source": {
+        "document_id": "unionchimica-ccnl-2009-12-17",
+        "section": "Art. 63"
+      },
+      "discriminant": "concia_without_merit",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.subsector_rules.concia.supplement_tfr",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_merit_in_the_tfr[concia-156.03]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_the_merit_in_the_tfr[chimica-163.43]"
+      ],
+      "remediation": "Annex 12 of the CCNL of 5 October 2006 (CNEL deposit 3730): the list of art. 63 without the increases of merit. Recheck when the text changes."
     },
     {
       "id": "termination_tfr_second_advance",
@@ -1531,11 +1602,15 @@
         "section": "Art. 16"
       },
       "discriminant": "discontinuous_concia",
-      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#ccnl/chimica-affini-pmi-unionchimica:worker_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-affini-pmi-unionchimica.json#work_rules.time_supplements.role_week.lower",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Note 1 of art. 16 (text of 2009, PDF p. 136): 'Per il settore concia vedi allegato n. 10 del CCNL 5 ottobre 2006 da riportare in sede di stampa'. No text held prints it. The run of a discontinuous worker of an employer that states the sub-sector concia is refused with the name of the annex; without a sector it is paid as Chimica with the notice role_week_subsector_unstated (tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py). Find the annex, then encode its week, its hours and its rates."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_an_hour_of_a_discontinuous_worker[45-hours-46th]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_an_hour_of_a_discontinuous_worker[45-hours-55th]",
+        "tests/knowledge/ccnl_engine/working_time/test_unionchimica_concia_text.py::test_an_hour_of_a_discontinuous_worker[48-hours-49th]"
+      ],
+      "remediation": "Annex 10 of the CCNL of 5 October 2006 (CNEL deposit 3730). A week of 45 hours or less is read as the group of 45, in the note of the rule. Recheck when the text changes."
     },
     {
       "id": "worker_category_discontinuous_occupations",

@@ -8,9 +8,9 @@ livello collettivo; elementi suindicati corrisposti a titolo di tredicesima
 
 Not in the list: the indennità di funzione of the quadri (160.00, level H),
 overtime, the ferie paid at the end and the amount without a company premium of
-art. 32 (H 229.00 a year, 19.08; D 149.00, 12.42).  The worker's 0.5% is on the
+art. 32 (H 229.00 a year, 19.08; D 155.00, 12.92).  The worker's 0.5% is on the
 whole pay, in euro: 3,168.51 + 160.00 + 19.08 = 3,347.59 is 3,348, 16.74, and on
-the tredicesima, without the 19.08, 3,329, 16.65; 2,421.92 is 2,422, 12.11.
+the tredicesima, without the 19.08, 3,329, 16.65; 2,422.42 is 2,422, 12.11.
 
 - Level H, 3,168.51 / 13.5 = 234.70: less 16.74 = 217.96, on the tredicesima less
   16.65 = 218.05.
@@ -19,7 +19,7 @@ the tredicesima, without the 19.08, 3,329, 16.65; 2,421.92 is 2,422, 12.11.
 - The same month with 40 hours of night turn, five nights: 40 x 12.9543 x 0.34 + 5 x 6
   = 206.18, of which the 30.00 "non ha riflesso alcuno su altri istituti [...] ivi
   compreso [...] la sua esclusione dal trattamento di fine rapporto" (art. 17, p.
-  140).  2,485.60 is 2,486, 12.43: 167.93 less 12.43 = 155.50.
+  140).  2,486.10 is 2,486, 12.43: 167.93 less 12.43 = 155.50.
 """
 
 from __future__ import annotations

@@ -14,11 +14,10 @@ base; the TFR base keeps them, art. 2120 c. 3 c.c.).  What is paid back:
   ninetieth day and 75% after it (D.P.R. 1124/1965 artt. 68, 73, 116-117),
   and the CCNL top-up.
 
-A top-up on the net pay grosses the insurer share, free of contributions,
-up by the worker's INPS rate before the employer tops it up, as a sick day
-on a net basis is.  The pay of the month before is the monthly pay of the
-run; a CCNL whose maternity top-up counts some variable pay adds the
-monthly amounts of those kinds the leave states (``MaternityVariablePay``).
+A top-up on the net pay grosses the insurer share, free of contributions, up by
+the worker's INPS rate before the employer tops it up.  The pay of the month before
+is the monthly pay of the run; a CCNL whose maternity top-up counts some variable pay
+adds the monthly amounts of those kinds the leave states (``MaternityVariablePay``).
 The pay share of an agreed diaria (:attr:`MonthPay.agreed_share`) enters what
 the employer tops up to, not the indemnity.
 """
@@ -78,8 +77,8 @@ class MonthPay:
             pay share of an agreed diaria, which no day of the absence is paid
             (Commercio, operatori di vendita art. 11).  Neither the deduction
             nor the insurer's base holds it.
-        piecework: Average piecework profit of each day away, which neither the
-            deduction nor the insurer's base holds.
+        piecework: Average piecework profit of each day away, out of the deduction
+            and of the insurer's base; ``piecework_in_tfr``, whether of the TFR's.
         tfr_share: ``agreed_share`` with the commissions a CCNL counts in the
             TFR alone: what a suspension of art. 2120 c. 3 c.c. adds to its base.
         room: The most a leave the employer does not pay deducts, the other
@@ -95,6 +94,7 @@ class MonthPay:
     agreed_share: Decimal = _ZERO
     tfr_share: Decimal = _ZERO
     piecework: Mapping[date, Decimal] = field(default_factory=dict)
+    piecework_in_tfr: bool = True
     room: Decimal | None = None
     takes_rest: bool = False
 
@@ -103,6 +103,11 @@ class MonthPay:
         """Monthly pay: base salary, seniority and cash allowances."""
         chain = self.chain
         return chain.base + chain.seniority + chain.absence_total
+
+    @property
+    def tfr_piecework(self) -> Mapping[date, Decimal]:
+        """The average piecework of each day the TFR base holds."""
+        return self.piecework if self.piecework_in_tfr else {}
 
     @property
     def outside_tfr(self) -> Decimal:

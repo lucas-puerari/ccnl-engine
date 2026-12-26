@@ -241,3 +241,34 @@ def test_the_role_reaches_the_floor_and_the_premiums() -> None:
 
     assert piecework_floor(_EVENT, rules, terms).amount == Decimal("20.00")
     assert piecework_in_premiums(terms, _DAY) == Decimal("34.60")
+
+
+@pytest.mark.parametrize(
+    ("deduction", "base"),
+    [
+        pytest.param({}, "1730", id="none"),
+        pytest.param({"C3": Decimal(730)}, "1000", id="of-the-level"),
+        pytest.param({"B1": Decimal(730)}, "1730", id="of-another-level"),
+        pytest.param({"C3": Decimal(1731)}, "0", id="over-the-minimo"),
+    ],
+)
+def test_what_the_ccnl_takes_off_the_minimo(
+    deduction: dict[str, Decimal], base: str
+) -> None:
+    """Off the monthly minimo, before the hour and the share."""
+    rules = _rules(
+        minimum_by_level={"C3": _series("0.05")},
+        base_deduction=deduction,
+        premium_role="cottimista",
+    )
+    work = load_ccnl("metalmeccanico-federmeccanica").work_rules
+    assert work is not None
+    ccnl = load_ccnl("metalmeccanico-federmeccanica").model_copy(
+        update={"work_rules": work.model_copy(update={"piecework": rules})}
+    )
+    terms = replace(_role_terms(), ccnl=ccnl)
+    floor = piecework_floor(_EVENT, rules, terms)
+
+    assert floor.hourly_minimum == Decimal(base) / 173
+    assert piecework_in_premiums(terms, _DAY) == Decimal(base) * Decimal("0.05")
+    assert rules.base_of(Decimal(10), None) == Decimal(10)

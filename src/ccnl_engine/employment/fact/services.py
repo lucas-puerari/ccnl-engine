@@ -50,6 +50,7 @@ from ccnl_engine.employment.fact.category.rules import step_category_issue
 from ccnl_engine.employment.fact.cigo import cigo_activity_issue
 from ccnl_engine.employment.fact.cohort.rules import cohort_allowance_issue
 from ccnl_engine.employment.fact.entry_clause.rules import entry_clause_issue
+from ccnl_engine.employment.fact.legacy_element.rules import legacy_element_issue
 from ccnl_engine.employment.fact.passage.rules import passage_issues
 from ccnl_engine.employment.fact.pay_table.rules import pay_table_issue
 from ccnl_engine.employment.fact.premium import premium_issue
@@ -61,6 +62,7 @@ from ccnl_engine.employment.fact.roles import (
     roles_issue,
     uncommon_role_issue,
 )
+from ccnl_engine.employment.fact.section.rules import main_subsector_issue
 from ccnl_engine.employment.fact.subsector import (
     SUBSECTOR_FACT,
     sector_issue,
@@ -259,6 +261,8 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         sector_issue(ctx),
         cigo_activity_issue(ctx),
         *subsector_issues(ctx),
+        main_subsector_issue(ctx),
+        legacy_element_issue(ctx),
         pay_table_issue(ctx),
         *reflected_issues(ctx),
         *province_issues(ctx),

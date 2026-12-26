@@ -61,7 +61,7 @@ def test_the_rates_with_the_increase(
     ("share", "paid"), [("1", "156.53"), ("0.33", "51.65")], ids=["whole", "third"]
 )
 def test_the_tfr_paid_to_the_fund(share: str, paid: str) -> None:
-    """2,267.00 / 13.5 = 167.93 less 0.5% of 2,279.00, 11.40; 33% of the 156.53."""
+    """2,267.00 / 13.5 = 167.93 less 0.5% of 2,280.00, 11.40; 33% of the 156.53."""
     fund = PensionFundEnrolment(
         "FONDAPI",
         Decimal("0.0106"),

@@ -323,6 +323,7 @@ def _request(inputs: dict[str, Any]) -> PeriodInput:
             ),
             public_life_insurance=inputs.get("public_life_insurance"),
             provincial_pay_element=inputs.get("provincial_pay_element"),
+            second_level_premium=inputs.get("second_level_premium"),
             contractual_funds=None
             if inputs.get("contractual_funds") is None
             else frozenset(inputs["contractual_funds"]),
@@ -391,6 +392,7 @@ _EVERY_INPUT: dict[str, Any] = {
     "employment_sector": "private",
     "contractual_funds": ["fon_te"],
     "provincial_pay_element": True,
+    "second_level_premium": True,
     "tfr_fund": {
         "year": 2025,
         "amount": "3000.00",
