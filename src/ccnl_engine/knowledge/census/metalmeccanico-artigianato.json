@@ -7,180 +7,218 @@
       "institute": "annual_leave",
       "variant": "apprentice",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 27 §15"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 27 point 15 (EBNA 2026, p. 144)"
       },
       "discriminant": "apprentice",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify applicable operai/impiegati leave rates are applied to apprentices, including seniority; collect apprentice-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_leave_of_a_year[apprentice]"
+      ],
+      "remediation": "Recheck Art. 27 point 15 (EBNA 2026, p. 144) when the text changes."
     },
     {
       "id": "annual_leave_impiegati_payout",
       "institute": "annual_leave",
       "variant": "impiegati_payout",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 69"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 ter (EBNA 2026, p. 112)"
       },
       "discriminant": "impiegati_payout",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify payout of unused employee leave on termination with twelfths and full global wage; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_leave_left_at_the_end[impiegato-5]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_leave_left_at_the_end[impiegato-6]"
+      ],
+      "remediation": "Recheck Art. 18 ter (EBNA 2026, p. 112) when the text changes."
     },
     {
       "id": "annual_leave_impiegati_prorata",
       "institute": "annual_leave",
       "variant": "impiegati_prorata",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Nuovo articolo Ferie"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 ter (EBNA 2026, p. 112)"
       },
       "discriminant": "impiegati_prorata",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.accrual_rule",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test 1/12 per service month and the >15-day threshold for impiegati leave."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_first_month[16-accrued0]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_first_month[17-accrued1]"
+      ],
+      "remediation": "Recheck Art. 18 ter (EBNA 2026, p. 112) when the text changes."
     },
     {
       "id": "annual_leave_impiegati_senior",
       "institute": "annual_leave",
       "variant": "impiegati_senior",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Nuovo articolo Ferie"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 ter (EBNA 2026, p. 111)"
       },
       "discriminant": "impiegati_senior",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add a >18-year impiegati/quadri tier of 25 days; the bundle currently has only 20 days at every tenure; add boundary tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_leave_of_a_year[impiegato-of-almost-18-years]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_leave_of_a_year[impiegato-past-18-years-on-six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_leave_of_a_year[impiegato-past-18-years]"
+      ],
+      "remediation": "Recheck Art. 18 ter (EBNA 2026, p. 111) when the text changes."
     },
     {
       "id": "annual_leave_impiegati_standard",
       "institute": "annual_leave",
       "variant": "impiegati_standard",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Nuovo articolo Ferie"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 ter (EBNA 2026, p. 111)"
       },
       "discriminant": "impiegati_standard",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.leave_rules.default_annual_days",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check the category and tenure input and collect a test for four weeks at <=18 years."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_leave_of_a_year[impiegato-of-almost-18-years]"
+      ],
+      "remediation": "Recheck Art. 18 ter (EBNA 2026, p. 111) when the text changes."
     },
     {
       "id": "annual_leave_operai",
       "institute": "annual_leave",
       "variant": "operai",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Nuovo articolo Ferie"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 ter (EBNA 2026, p. 110)"
       },
       "discriminant": "operai",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verificare il valore nel bundle e raccogliere un test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_leave_of_a_year[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_leave_of_a_year[operaio-of-21-years]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_leave_of_a_year[six-days]"
+      ],
+      "remediation": "Recheck Art. 18 ter (EBNA 2026, p. 110) when the text changes."
     },
     {
       "id": "annual_leave_operai_160",
       "institute": "annual_leave",
       "variant": "operai_160",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 58"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 ter (EBNA 2026, p. 110)"
       },
       "discriminant": "operai_160",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check operative 160-hour/four-week leave and test hours vs days."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_leave_of_a_year[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_leave_of_a_year[six-days]"
+      ],
+      "remediation": "Recheck Art. 18 ter (EBNA 2026, p. 110) when the text changes. The 160 hours are 20 days of eight, or 24 on six days."
     },
     {
       "id": "annual_leave_operai_payout",
       "institute": "annual_leave",
       "variant": "operai_payout",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 58"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 ter (EBNA 2026, p. 111)"
       },
       "discriminant": "operai_payout",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify payout of accrued operative leave on dismissal/resignation and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_leave_left_at_the_end[operaio-5]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_leave_left_at_the_end[operaio-6]"
+      ],
+      "remediation": "Recheck Art. 18 ter (EBNA 2026, p. 111) when the text changes."
     },
     {
       "id": "annual_leave_operai_prorata",
       "institute": "annual_leave",
       "variant": "operai_prorata",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Nuovo articolo Ferie"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 ter (EBNA 2026, p. 111)"
       },
       "discriminant": "operai_prorata",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.leave_rules",
       "calculation": "src/ccnl_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Prove proportional accrued and unused operai leave on termination with a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_first_month[16-accrued0]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_first_month[17-accrued1]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_leave_left_at_the_end[operaio-5]"
+      ],
+      "remediation": "Recheck Art. 18 ter (EBNA 2026, p. 111) when the text changes."
     },
     {
       "id": "base_salary_afac_meccanica_levels",
       "institute": "base_salary",
       "variant": "afac_meccanica_levels",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Tabelle AFAC"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Accordo economico of 21 December 2023 and Art. 29 (EBNA 2026, p. 149)"
       },
       "discriminant": "afac_meccanica_levels",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verificare importi e condizioni, implementare se assente, raccogliere un test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[1-1955.32-increases0]",
+        "tests/mutation/ccnl_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[4-1556.98-increases1]",
+        "tests/mutation/ccnl_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[6-1430.00-increases2]"
+      ],
+      "remediation": "Recheck Accordo economico of 21 December 2023 and Art. 29 (EBNA 2026, p. 149) when the text changes. The table of April 2024 is the start of the printed increases of 2024."
     },
     {
       "id": "base_salary_hourly_divisor_173",
       "institute": "base_salary",
       "variant": "hourly_divisor_173",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 28"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 28 (EBNA 2026, p. 147)"
       },
       "discriminant": "hourly_divisor_173",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.hourly_divisor",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verificare formula/condizioni e aggiungere un test puntuale."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_leave_left_at_the_end[operaio-5]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_four_hours_of_overtime[metalmeccanica-weekday-49.77]"
+      ],
+      "remediation": "Recheck Art. 28 (EBNA 2026, p. 147) when the text changes."
     },
     {
       "id": "base_salary_itinerant_30",
       "institute": "base_salary",
       "variant": "itinerant_30",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 30 XI"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 30 point XI (EBNA 2026, p. 160)"
       },
       "discriminant": "itinerant_30",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Increase the contractual minimum by 30% for specifically hired continuously itinerant line-installation workers, not all travelers; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_allowances_of_a_task[stesura_linee-allowance_LINEE_ITINERANTI-497.09]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_travel_text.py::test_who_has_no_trasferta[lines]"
+      ],
+      "remediation": "Recheck Art. 30 point XI (EBNA 2026, p. 160) when the text changes."
     },
     {
       "id": "base_salary_meccanica_levels_2024_2026",
@@ -204,45 +242,126 @@
       "institute": "base_salary",
       "variant": "meccanica_tranches",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Aumenti retributivi"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 29 (EBNA 2026, p. 149)"
       },
       "discriminant": "meccanica_tranches",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#levels[*].base_salary.periods",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verificare il valore nel bundle e raccogliere un test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[1-1955.32-increases0]",
+        "tests/mutation/ccnl_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[4-1556.98-increases1]",
+        "tests/mutation/ccnl_engine/compensation/test_metalmeccanico_artigianato_minimi.py::test_each_tranche_adds_the_printed_increase[6-1430.00-increases2]"
+      ],
+      "remediation": "Recheck Art. 29 (EBNA 2026, p. 149) when the text changes."
+    },
+    {
+      "id": "base_salary_odontotecnica",
+      "institute": "base_salary",
+      "variant": "odontotecnica",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 29, tables of the sector (EBNA 2026, p. 151)"
+      },
+      "discriminant": "odontotecnica",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_last_increase_of_november[odontotecnica]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_table_of_the_sector[odontotecnica-1S]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_table_of_the_sector[odontotecnica-1]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_table_of_the_sector[odontotecnica-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_table_of_the_sector[odontotecnica-3]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_table_of_the_sector[odontotecnica-4]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_table_of_the_sector[odontotecnica-5]"
+      ],
+      "remediation": "Recheck Art. 29, tables of the sector (EBNA 2026, p. 151) when the text changes."
+    },
+    {
+      "id": "base_salary_orafi",
+      "institute": "base_salary",
+      "variant": "orafi",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 29, tables of the sector (EBNA 2026, p. 150)"
+      },
+      "discriminant": "orafi",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_last_increase_of_november[orafi]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_table_of_the_sector[orafi-1Q]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_table_of_the_sector[orafi-1]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_table_of_the_sector[orafi-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_table_of_the_sector[orafi-3]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_table_of_the_sector[orafi-4]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_table_of_the_sector[orafi-5]"
+      ],
+      "remediation": "Recheck Art. 29, tables of the sector (EBNA 2026, p. 150) when the text changes."
     },
     {
       "id": "base_salary_probation_minimum",
       "institute": "base_salary",
       "variant": "probation_minimum",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 16"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 16 (EBNA 2026, p. 46)"
       },
       "discriminant": "probation_minimum",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Enforce category minimum for actual hours worked during probation; test classification and shorter periods."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_probation_has_the_minimum_of_the_level"
+      ],
+      "remediation": "Recheck Art. 16 (EBNA 2026, p. 46) when the text changes."
+    },
+    {
+      "id": "base_salary_restauro",
+      "institute": "base_salary",
+      "variant": "restauro",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 29, tables of the sector (EBNA 2026, p. 152)"
+      },
+      "discriminant": "restauro",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_last_increase_of_november[restauro]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_table_of_the_sector[restauro-1QS]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_table_of_the_sector[restauro-1Q]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_table_of_the_sector[restauro-1]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_table_of_the_sector[restauro-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_table_of_the_sector[restauro-3]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_table_of_the_sector[restauro-4]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_table_of_the_sector[restauro-5]"
+      ],
+      "remediation": "Recheck Art. 29, tables of the sector (EBNA 2026, p. 152) when the text changes."
     },
     {
       "id": "bilateral_funds_ear_25",
       "institute": "bilateral_funds",
       "variant": "ear_25",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 11"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 11 (EBNA 2026, pp. 37 and 42)"
       },
       "discriminant": "ear_25",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verificare formula nel bundle e raccogliere un test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_the_elements_of_a_part_time_and_of_an_apprentice[apprentice-at-70]",
+        "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_the_elements_of_a_part_time_and_of_an_apprentice[half-time]",
+        "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_the_funds_or_the_pay_in_their_place[neither]",
+        "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_the_funds_or_the_pay_in_their_place[no-ebna]"
+      ],
+      "remediation": "Recheck Art. 11 (EBNA 2026, pp. 37 and 42) when the text changes. The 25.00 of 2010 are 30.00 since January 2022."
     },
     {
       "id": "bilateral_funds_ear_30_non_member",
@@ -271,150 +390,192 @@
       "institute": "bilateral_funds",
       "variant": "employer_139_80",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 11"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 11 (EBNA 2026, p. 41)"
       },
       "discriminant": "employer_139_80",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check title I D.Lgs.148/2015 employer applicability and 11.65 EUR monthly bilateral contribution; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_the_funds_or_the_pay_in_their_place[both]",
+        "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_the_solidarity_of_the_two_funds"
+      ],
+      "remediation": "Recheck Art. 11 (EBNA 2026, p. 41) when the text changes."
     },
     {
       "id": "bilateral_funds_fsba_2023_headcount_rates",
       "institute": "bilateral_funds",
       "variant": "fsba_2023_headcount_rates",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Accordo FSBA 2022, Art. 3"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Annex 11, accord of 2 September 2022 point 3 (EBNA 2026, p. 366)"
       },
       "discriminant": "fsba_2023_headcount_rates",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Manually transcribe illegible headcount contribution-rate table from PDF image and reconcile with 2016 rates; implement each employer/worker tier and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_wage_integration_fund[15-7.75-2.58]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_wage_integration_fund[16-12.92-4.31]"
+      ],
+      "remediation": "Recheck Annex 11, accord of 2 September 2022 point 3 (EBNA 2026, p. 366) when the text changes."
     },
     {
       "id": "bilateral_funds_fsba_employee",
       "institute": "bilateral_funds",
       "variant": "fsba_employee",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 11"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 11 and annex 11 (EBNA 2026, pp. 41 and 366)"
       },
       "discriminant": "fsba_employee",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.solidarity_fund",
       "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verificare ritenuta lavoratore 0,15% con test specifico e contributo sopra soglia."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_wage_integration_fund[15-7.75-2.58]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_wage_integration_fund[16-12.92-4.31]"
+      ],
+      "remediation": "Recheck Art. 11 and annex 11 (EBNA 2026, pp. 41 and 366) when the text changes."
     },
     {
       "id": "bilateral_funds_part_time_under_20h",
       "institute": "bilateral_funds",
       "variant": "part_time_under_20h",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 11"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 11 (EBNA 2026, p. 41)"
       },
       "discriminant": "part_time_under_20h",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Determine whether pre-2022 part-time reduction still applies; check subsequent agreements and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_the_quotas_of_a_part_time_are_whole"
+      ],
+      "remediation": "Recheck Art. 11 (EBNA 2026, p. 41) when the text changes. The half quota of 2010 (p. 38) ended: the 11.65 are 'dovuta per intero anche per i lavoratori con contratto part-time'."
     },
     {
       "id": "cash_handling_all",
       "institute": "cash_handling",
       "variant": "all",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Nuovo articolo Indennità di maneggio denaro"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 55 bis (EBNA 2026, p. 181)"
       },
       "discriminant": "all",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: cash_handling",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verificare il valore nel bundle e raccogliere un test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_allowances_of_a_task[maneggio_denaro-allowance_MANEGGIO_DENARO-99.42]"
+      ],
+      "remediation": "Recheck Art. 55 bis (EBNA 2026, p. 181) when the text changes."
+    },
+    {
+      "id": "cash_handling_precious_metals",
+      "institute": "cash_handling",
+      "variant": "precious_metals",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 90 (EBNA 2026, p. 232)"
+      },
+      "discriminant": "precious_metals",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: cash_handling",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_allowances_of_the_sector[metalli-preziosi]"
+      ],
+      "remediation": "Recheck Art. 90 (EBNA 2026, p. 232) when the text changes. 'pari a quello previsto dall'art.145' is a number of an older text: the cash handling is read."
     },
     {
       "id": "deductions_absence_fine",
       "institute": "deductions",
       "variant": "absence_fine",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 63"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 23 bis (EBNA 2026, p. 121)"
       },
       "discriminant": "absence_fine",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: deductions",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate unjustified absence fine at 5–20% of missed hours capped at four hours of base pay; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_the_most_of_a_fine[four-hours-of-an-absence]"
+      ],
+      "remediation": "Recheck Art. 23 bis (EBNA 2026, p. 121) when the text changes."
     },
     {
       "id": "deductions_damaged_tools",
       "institute": "deductions",
       "variant": "damaged_tools",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Nuovo articolo - Consegna e conservazione degli utensili personali"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 36 and 53 bis (EBNA 2026, pp. 171 and 180)"
       },
       "discriminant": "damaged_tools",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: deductions",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement contested, objectively assessed damage deductions, installment and final-pay statutory limits; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_damages_by_instalments[a-month]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_damages_by_instalments[the-end]"
+      ],
+      "remediation": "Recheck Arts. 36 and 53 bis (EBNA 2026, pp. 171 and 180) when the text changes. No measure is set: the caller states the instalment."
     },
     {
       "id": "deductions_disciplinary_fine",
       "institute": "deductions",
       "variant": "disciplinary_fine",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 34"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 34 and 35 (EBNA 2026, p. 169)"
       },
       "discriminant": "disciplinary_fine",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: deductions",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Limit disciplinary fines to three hours pay, send proceeds to INPS, and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_the_most_of_a_fine[three-hours]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_the_most_of_a_fine[whole]"
+      ],
+      "remediation": "Recheck Arts. 34 and 35 (EBNA 2026, p. 169) when the text changes."
     },
     {
       "id": "flexible_hours_compensatory_120h",
       "institute": "flexible_hours",
       "variant": "compensatory_120h",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 19"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 19 (EBNA 2026, p. 113)"
       },
       "discriminant": "compensatory_120h",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: flexible_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Track 120 annual flexible hours, corresponding rest within six months, unchanged normal pay; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_ten_hours_past_the_schedule[flexible-week]"
+      ],
+      "remediation": "Recheck Art. 19 (EBNA 2026, p. 113) when the text changes. The month is unchanged and the caller states the hours past the week: the 120 hours a year and the six months are not checked."
     },
     {
       "id": "flexible_hours_premium_10",
       "institute": "flexible_hours",
       "variant": "premium_10",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 19"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 19 (EBNA 2026, p. 114)"
       },
       "discriminant": "premium_10",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: flexible_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply 10% premium on flexible hours over contractual hours, conditional on written agreement; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_ten_hours_past_the_schedule[flexible-week]"
+      ],
+      "remediation": "Recheck Art. 19 (EBNA 2026, p. 114) when the text changes."
     },
     {
       "id": "function_allowance_impiegati_direttivi_50",
@@ -434,6 +595,24 @@
       "remediation": "Ricontrollare il test al prossimo rinnovo."
     },
     {
+      "id": "function_allowance_other_sectors",
+      "institute": "function_allowance",
+      "variant": "other_sectors",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 18 and 22 (EBNA 2026, pp. 107 and 120)"
+      },
+      "discriminant": "other_sectors",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: function_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_allowances_of_the_sector[direttivi-1S]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_allowances_of_the_sector[quadro-orafi]"
+      ],
+      "remediation": "Recheck Arts. 18 and 22 (EBNA 2026, pp. 107 and 120) when the text changes."
+    },
+    {
       "id": "function_allowance_quadri_70",
       "institute": "function_allowance",
       "variant": "quadri_70",
@@ -449,6 +628,25 @@
         "tests/knowledge/ccnl_engine/compensation/test_artigianato_quadri_allowances.py::test_monthly_allowances_require_the_contractual_level_and_duties[1Q-roles0-IND_QUADRI-expected0]"
       ],
       "remediation": "Ricontrollare il test al prossimo rinnovo."
+    },
+    {
+      "id": "function_allowance_restauro",
+      "institute": "function_allowance",
+      "variant": "restauro",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 29 (EBNA 2026, p. 152)"
+      },
+      "discriminant": "restauro",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: function_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_allowances_of_the_sector[quadro-restauro]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_allowances_of_the_sector[quadro-super]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_allowances_of_the_sector[tecnico-senior]"
+      ],
+      "remediation": "Recheck Art. 29 (EBNA 2026, p. 152) when the text changes."
     },
     {
       "id": "health_fund_ear_25_not_enrolled",
@@ -475,120 +673,208 @@
       "institute": "health_fund",
       "variant": "employer_sanarti_10_42",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 12"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 12 (EBNA 2026, p. 42)"
       },
       "discriminant": "employer_sanarti_10_42",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check fund rules and include 10.42 EUR for 12 months for covered workers; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_the_funds_or_the_pay_in_their_place[both]",
+        "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_the_funds_or_the_pay_in_their_place[no-ebna]"
+      ],
+      "remediation": "Recheck Art. 12 (EBNA 2026, p. 42) when the text changes."
     },
     {
       "id": "health_fund_fixed_term_12_months",
       "institute": "health_fund",
       "variant": "fixed_term_12_months",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 12"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 12 (EBNA 2026, p. 42)"
       },
       "discriminant": "fixed_term_12_months",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed-term initial duration >=12-month eligibility; exclude subsequent extensions; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_the_fixed_terms_of_twelve_months[ends0-22.07]",
+        "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_the_fixed_terms_of_twelve_months[ends1-11.65]"
+      ],
+      "remediation": "Recheck Art. 12 (EBNA 2026, p. 42) when the text changes."
     },
     {
       "id": "health_fund_omitted_benefits_liability",
       "institute": "health_fund",
       "variant": "omitted_benefits_liability",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Allegato 10, §10"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 12 (EBNA 2026, p. 43)"
       },
       "discriminant": "omitted_benefits_liability",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
-      "calculation": "src/ccnl_engine: health_fund",
-      "state": "absent",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Verify damaged OCR against the signed image, then compensate eligible worker for lost SAN.ARTI. benefits when the employer omits contributions; test liability and avoid double payment."
+      "remediation": "Art. 12 (EBNA 2026, p. 43): The firm that pays no SAN.ARTI. is liable for the lost benefits, 'fatto salvo il risarcimento del maggior danno subito' (p. 43): damages with no amount in the contract, not pay. The 25.00 a month in the place of the fund are computed."
     },
     {
       "id": "maternity_leave_100_net",
       "institute": "maternity",
       "variant": "leave_100_net",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 54"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 54 (EBNA 2026, p. 180)"
       },
       "discriminant": "leave_100_net",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules",
       "calculation": "src/ccnl_engine: maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implementare la variante e raccogliere un test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_the_month_of_maternity[impiegato]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_the_month_of_maternity[operaio]"
+      ],
+      "remediation": "Recheck Art. 54 (EBNA 2026, p. 180) when the text changes."
+    },
+    {
+      "id": "maternity_parental",
+      "institute": "maternity",
+      "variant": "parental",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 54 (EBNA 2026, p. 180)"
+      },
+      "discriminant": "parental",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: maternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_the_parental_leave_has_inps_alone"
+      ],
+      "remediation": "Recheck Art. 54 (EBNA 2026, p. 180) when the text changes. The top-up is owed for the compulsory leave alone."
     },
     {
       "id": "night_work_night_15",
       "institute": "night_work",
       "variant": "night_15",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 22"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 22 (EBNA 2026, p. 118)"
       },
       "discriminant": "night_15",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.time_supplements.night_work",
       "calculation": "src/ccnl_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verificare il 15% della maggiorazione notturna ordinaria con test distinto; la prova della fascia straordinaria notturna 55% non è pertinente."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_at_night[metalmeccanica-11.95-11.95]"
+      ],
+      "remediation": "Recheck Art. 22 (EBNA 2026, p. 118) when the text changes."
+    },
+    {
+      "id": "night_work_odontotecnica",
+      "institute": "night_work",
+      "variant": "odontotecnica",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 22 (EBNA 2026, p. 119)"
+      },
+      "discriminant": "odontotecnica",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_at_night[odontotecnica-19.00-19.00]"
+      ],
+      "remediation": "Recheck Art. 22 (EBNA 2026, p. 119) when the text changes."
+    },
+    {
+      "id": "night_work_orafi",
+      "institute": "night_work",
+      "variant": "orafi",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 22 (EBNA 2026, p. 119)"
+      },
+      "discriminant": "orafi",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_at_night[orafi-19.97-11.98]"
+      ],
+      "remediation": "Recheck Art. 22 (EBNA 2026, p. 119) when the text changes."
+    },
+    {
+      "id": "night_work_restauro",
+      "institute": "night_work",
+      "variant": "restauro",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 22 (EBNA 2026, pp. 118-119)"
+      },
+      "discriminant": "restauro",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_at_night[restauro-21.83-13.10]"
+      ],
+      "remediation": "Recheck Art. 22 (EBNA 2026, pp. 118-119) when the text changes. The rates of the Orafi are taken."
     },
     {
       "id": "on_call_daily_16h",
       "institute": "on_call",
       "variant": "daily_16h",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 31"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 31 (EBNA 2026, p. 167)"
       },
       "discriminant": "daily_16h",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules",
       "calculation": "src/ccnl_engine: on_call",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confermare le condizioni con un test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_the_hours_on_call[week-1-44.10]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_the_hours_on_call[worked_day-1-7.35]"
+      ],
+      "remediation": "Recheck Art. 31 (EBNA 2026, p. 167) when the text changes."
     },
     {
       "id": "on_call_daily_24h",
       "institute": "on_call",
       "variant": "daily_24h",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 31"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 31 (EBNA 2026, p. 167)"
       },
       "discriminant": "daily_24h",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules",
       "calculation": "src/ccnl_engine: on_call",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confermare le condizioni con un test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_the_hours_on_call[holiday-1-13.65]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_the_hours_on_call[rest_day-1-13.65]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_the_hours_on_call[week_holiday-1-50.40]"
+      ],
+      "remediation": "Recheck Art. 31 (EBNA 2026, p. 167) when the text changes."
     },
     {
       "id": "overtime_compensatory_20",
       "institute": "overtime",
       "variant": "compensatory_20",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 22"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 22 (EBNA 2026, p. 118)"
       },
       "discriminant": "compensatory_20",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Track 230 annual overtime hours and 20% unpaid compensatory rest; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_the_rest_of_the_overtime_is_not_paid"
+      ],
+      "remediation": "Recheck Art. 22 (EBNA 2026, p. 118) when the text changes. The rest is unpaid: the caller states the hours taken. The 230 hours a year are a limit, not checked."
     },
     {
       "id": "overtime_funzioni_direttive_exempt",
@@ -639,19 +925,61 @@
       "remediation": "Ricontrollare il test al prossimo rinnovo."
     },
     {
+      "id": "overtime_odontotecnica",
+      "institute": "overtime",
+      "variant": "odontotecnica",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 22 (EBNA 2026, p. 119)"
+      },
+      "discriminant": "odontotecnica",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_four_hours_of_overtime[odontotecnica-holiday-55.10]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_four_hours_of_overtime[odontotecnica-night-58.90]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_four_hours_of_overtime[odontotecnica-saturday-49.88]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_four_hours_of_overtime[odontotecnica-weekday-47.50]"
+      ],
+      "remediation": "Recheck Art. 22 (EBNA 2026, p. 119) when the text changes."
+    },
+    {
       "id": "overtime_on_call_intervention",
       "institute": "overtime",
       "variant": "on_call_intervention",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 31"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 31 (EBNA 2026, p. 167)"
       },
       "discriminant": "on_call_intervention",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check separate compensation of work performed during on-call, not included in availability allowance; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_the_work_of_a_call_is_paid_apart"
+      ],
+      "remediation": "Recheck Art. 31 (EBNA 2026, p. 167) when the text changes."
+    },
+    {
+      "id": "overtime_orafi",
+      "institute": "overtime",
+      "variant": "orafi",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 22 (EBNA 2026, p. 119)"
+      },
+      "discriminant": "orafi",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_four_hours_of_overtime[orafi-holiday-57.92]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_four_hours_of_overtime[orafi-night-61.91]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_four_hours_of_overtime[orafi-saturday-52.43]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_four_hours_of_overtime[orafi-weekday-49.93]"
+      ],
+      "remediation": "Recheck Art. 22 (EBNA 2026, p. 119) when the text changes."
     },
     {
       "id": "overtime_ordinary_25",
@@ -671,6 +999,26 @@
       "remediation": "Ricontrollare il test al prossimo rinnovo."
     },
     {
+      "id": "overtime_restauro",
+      "institute": "overtime",
+      "variant": "restauro",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 22 (EBNA 2026, pp. 118-119)"
+      },
+      "discriminant": "restauro",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_four_hours_of_overtime[restauro-holiday-63.32]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_four_hours_of_overtime[restauro-night-67.69]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_four_hours_of_overtime[restauro-saturday-57.32]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_four_hours_of_overtime[restauro-weekday-54.59]"
+      ],
+      "remediation": "Recheck Art. 22 (EBNA 2026, pp. 118-119) when the text changes. The article prints no table for the Restauro: that of the Orafi is taken."
+    },
+    {
       "id": "overtime_saturday_25_50",
       "institute": "overtime",
       "variant": "saturday_25_50",
@@ -688,424 +1036,527 @@
       "remediation": "Ricontrollare il test al prossimo rinnovo."
     },
     {
+      "id": "overtime_sunday_with_rest",
+      "institute": "overtime",
+      "variant": "sunday_with_rest",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 22 (EBNA 2026, p. 118)"
+      },
+      "discriminant": "sunday_with_rest",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_overtime_on_a_sunday_with_the_rest_elsewhere[metalmeccanica-impiegato-57.74]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_overtime_on_a_sunday_with_the_rest_elsewhere[metalmeccanica-operaio-49.77]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_overtime_on_a_sunday_with_the_rest_elsewhere[odontotecnica-impiegato-47.50]"
+      ],
+      "remediation": "Recheck Art. 22 (EBNA 2026, p. 118) when the text changes."
+    },
+    {
       "id": "paid_leave_assembly",
       "institute": "paid_leave",
       "variant": "assembly",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 5-10"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 10 (EBNA 2026, p. 36)"
       },
       "discriminant": "assembly",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: paid_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verificare formula nel bundle e raccogliere un test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[union-officer]"
+      ],
+      "remediation": "Recheck Art. 10 (EBNA 2026, p. 36) when the text changes. The month is paid whole: the caller states no absence."
     },
     {
       "id": "paid_leave_bereavement_3d",
       "institute": "paid_leave",
       "variant": "bereavement_3d",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 43"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 43 (EBNA 2026, p. 174)"
       },
       "discriminant": "bereavement_3d",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Grant three paid working days for death of covered relative or cohabitant; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[bereavement]"
+      ],
+      "remediation": "Recheck Art. 43 (EBNA 2026, p. 174) when the text changes. The month is paid whole: the caller states no absence."
     },
     {
       "id": "paid_leave_epiphany_nonfixed",
       "institute": "paid_leave",
       "variant": "epiphany_nonfixed",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Nuovo articolo Festività"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 bis, dichiarazione a verbale 2 (EBNA 2026, p. 109)"
       },
       "discriminant": "epiphany_nonfixed",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules",
-      "calculation": "src/ccnl_engine: paid_leave",
-      "state": "absent",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement year-end 1h20 Epiphany supplement for workers not paid at a fixed rate, and test eligibility and rate."
+      "remediation": "Art. 18 bis, dichiarazione a verbale 2 (EBNA 2026, p. 109): 1 hour and 20 minutes at the end of the year to the workers 'retribuiti non in misura fissa'. The run pays every worker the minimum of the month (art. 28, p. 147), a fixed pay that holds the Epiphany: no hour is owed. To a worker paid by the hours worked, whom the engine does not model, they would be 13.43 a year at level 4 in December 2026."
     },
     {
       "id": "paid_leave_ex_holidays_32h",
       "institute": "paid_leave",
       "variant": "ex_holidays_32h",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 18"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 (EBNA 2026, p. 108)"
       },
       "discriminant": "ex_holidays_32h",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue 32 paid hours in twelfths, use through following 30 April and pay unused hours; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_abolished_holidays_of_the_year_before[3-paid0]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_abolished_holidays_of_the_year_before[4-paid1]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_abolished_holidays_of_the_year_before[5-paid2]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_leave_of_a_year[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_permits_of_a_part_time"
+      ],
+      "remediation": "Recheck Art. 18 (EBNA 2026, p. 108) when the text changes."
     },
     {
       "id": "paid_leave_ex_holidays_roma",
       "institute": "paid_leave",
       "variant": "ex_holidays_roma",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 18"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 (EBNA 2026, p. 108)"
       },
       "discriminant": "ex_holidays_roma",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Rome 29 June variant while preserving four replacement days; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_leave_of_a_year[five-days]"
+      ],
+      "remediation": "Recheck Art. 18 (EBNA 2026, p. 108) when the text changes. In Rome too 'usufruiranno comunque di 4 giornate': the 32 hours do not change."
     },
     {
       "id": "paid_leave_flex_16h",
       "institute": "paid_leave",
       "variant": "flex_16h",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 19"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 19 (EBNA 2026, p. 114)"
       },
       "discriminant": "flessibilità",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules",
       "calculation": "src/ccnl_engine: paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implementare 16 ore retribuite all’anno, dodicesimi per frazioni, e test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_leave_of_a_year[five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_permits_and_the_bank_are_paid_in_december",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_permits_of_a_part_time"
+      ],
+      "remediation": "Recheck Art. 19 (EBNA 2026, p. 114) when the text changes."
     },
     {
       "id": "paid_leave_flex_extra_8h",
       "institute": "paid_leave",
       "variant": "flex_extra_8h",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 19"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 19 (EBNA 2026, pp. 114-115)"
       },
       "discriminant": "flex_extra_8h",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Grant eight hours when individual metalmeccanica flexibility exceeds 40 hours, distinct from 16 hours; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_permits_past_forty_flexible_hours[metalmeccanica-flessibilita_oltre_40-24]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_permits_past_forty_flexible_hours[metalmeccanica-flessibilita_oltre_48-16]",
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_permits_past_forty_flexible_hours[orafi-flessibilita_oltre_48-24]"
+      ],
+      "remediation": "Recheck Art. 19 (EBNA 2026, pp. 114-115) when the text changes."
     },
     {
       "id": "paid_leave_marriage_15d",
       "institute": "paid_leave",
       "variant": "marriage_15d",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 52"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 52 (EBNA 2026, p. 179)"
       },
       "discriminant": "marriage_15d",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 15 consecutive days marriage leave inclusive of INPS; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_the_marriage_leave[impiegato-0]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_the_marriage_leave[operaio-463.65]"
+      ],
+      "remediation": "Recheck Art. 52 (EBNA 2026, p. 179) when the text changes."
+    },
+    {
+      "id": "paid_leave_military_recall",
+      "institute": "paid_leave",
+      "variant": "military_recall",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 55 (EBNA 2026, p. 180)"
+      },
+      "discriminant": "military_recall",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_month_of_recall_to_arms"
+      ],
+      "remediation": "Recheck Art. 55 (EBNA 2026, p. 180) when the text changes."
     },
     {
       "id": "paid_leave_rls_company_40h",
       "institute": "paid_leave",
       "variant": "rls_company_40h",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Allegato accordo sicurezza 81/2008, 2.2.3"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Annex 2 point 2.2.3 (EBNA 2026, p. 265)"
       },
       "discriminant": "rls_company_40h",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue 40 annual paid hours for elected company safety representative, net of absorbed existing hours; OCR verify image and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[union-officer]"
+      ],
+      "remediation": "Recheck Annex 2 point 2.2.3 (EBNA 2026, p. 265) when the text changes. The month is paid whole: the caller states no absence."
     },
     {
       "id": "paid_leave_shift_meal_break",
       "institute": "paid_leave",
       "variant": "shift_meal_break",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 18"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 (EBNA 2026, p. 107)"
       },
       "discriminant": "shift_meal_break",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid 30-minute rotating-shift meal break; test shift eligibility."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[shift-meal]"
+      ],
+      "remediation": "Recheck Art. 18 (EBNA 2026, p. 107) when the text changes. The month is paid whole: the caller states no absence."
     },
     {
       "id": "paid_leave_students_20h",
       "institute": "paid_leave",
       "variant": "students_20h",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 44"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 44 (EBNA 2026, p. 174)"
       },
       "discriminant": "students_20h",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue 20 paid hours annually for certified working students and exam days; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[return-or-exam]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_the_hours_of_study[20-hours-a-year]"
+      ],
+      "remediation": "Recheck Art. 44 (EBNA 2026, p. 174) when the text changes."
     },
     {
       "id": "paid_leave_study_150h",
       "institute": "paid_leave",
       "variant": "study_150h",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 45"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 45 (EBNA 2026, pp. 174-175)"
       },
       "discriminant": "study_150h",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply 150 paid study hours per 3 years subject to company pool; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_the_hours_of_study[150-hours]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_the_hours_of_study[75-of-a-half-time]"
+      ],
+      "remediation": "Recheck Art. 45 (EBNA 2026, pp. 174-175) when the text changes. The hours of the firm and the number of workers are not checked."
     },
     {
       "id": "paid_leave_travel_return_day",
       "institute": "paid_leave",
       "variant": "travel_return_day",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 30 VIII"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 30 point VIII (EBNA 2026, p. 159)"
       },
       "discriminant": "travel_return_day",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Grant after four consecutive months traveling at least three days including one paid, plus travel time, fares and meal allowance; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[return-or-exam]"
+      ],
+      "remediation": "Recheck Art. 30 point VIII (EBNA 2026, p. 159) when the text changes. One of the three days is paid and leaves the month whole; the caller states the other two as an absence. The fares are refunded on a receipt, apart."
     },
     {
       "id": "paid_leave_union_officer_5h",
       "institute": "paid_leave",
       "variant": "union_officer_5h",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 9"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 9 and 9 bis (EBNA 2026, p. 36)"
       },
       "discriminant": "union_officer_5h",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add 5 paid hours/month, quarterly aggregation, for qualifying union officers in companies with at least eight employees including apprentices; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[union-officer]"
+      ],
+      "remediation": "Recheck Arts. 9 and 9 bis (EBNA 2026, p. 36) when the text changes. The month is paid whole: the caller states no absence."
     },
     {
       "id": "paid_training_continuous_16h_triennium",
       "institute": "paid_training",
       "variant": "continuous_16h_triennium",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Art. 48"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 48 (EBNA 2026, p. 178)"
       },
       "discriminant": "continuous_16h_triennium",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: paid_training",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add 16 paid training hours per three years, usable within following two years if unused; test eligibility and expiry."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[training]"
+      ],
+      "remediation": "Recheck Art. 48 (EBNA 2026, p. 178) when the text changes. The month is paid whole: the caller states no absence."
     },
     {
       "id": "paid_training_continuous_25h",
       "institute": "paid_training",
       "variant": "continuous_25h",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 5-10"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 5 (EBNA 2026, p. 33)"
       },
       "discriminant": "continuous_25h",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: paid_training",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verificare formula nel bundle e raccogliere un test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[training]"
+      ],
+      "remediation": "Recheck Art. 5 (EBNA 2026, p. 33) when the text changes. The month is paid whole: the caller states no absence."
     },
     {
       "id": "part_time_elastic_10",
       "institute": "part_time",
       "variant": "elastic_10",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 24"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 24 (EBNA 2026, p. 123)"
       },
       "discriminant": "elastic_10",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.part_time",
       "calculation": "src/ccnl_engine: part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implementare o dimostrare formula con test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_ten_hours_past_the_schedule[added]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_ten_hours_past_the_schedule[moved]"
+      ],
+      "remediation": "Recheck Art. 24 (EBNA 2026, p. 123) when the text changes."
     },
     {
       "id": "part_time_proportional_pay",
       "institute": "part_time",
       "variant": "proportional_pay",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 24"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 24 (EBNA 2026, p. 122)"
       },
       "discriminant": "proportional_pay",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement prorated pay by contracted/full-time hours; test each schedule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_month_of_a_half_time",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[half-time-operaio]"
+      ],
+      "remediation": "Recheck Art. 24 (EBNA 2026, p. 122) when the text changes."
     },
     {
       "id": "part_time_supplemental",
       "institute": "part_time",
       "variant": "supplemental",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Art. 24"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 24 (EBNA 2026, p. 124)"
       },
       "discriminant": "ore supplementari entro orario ordinario",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules",
       "calculation": "src/ccnl_engine: part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implementare maggiorazione 10% fino a 40 ore settimanali, maggiore straordinario oltre, con test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_ten_hours_past_the_schedule[past-the-full-time]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_ten_hours_past_the_schedule[supplementary]"
+      ],
+      "remediation": "Recheck Art. 24 (EBNA 2026, p. 124) when the text changes."
     },
     {
       "id": "part_time_vertical_overtime",
       "institute": "part_time",
       "variant": "vertical_overtime",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 24"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 24 (EBNA 2026, p. 124)"
       },
       "discriminant": "vertical_overtime",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply full-time overtime premium on vertical part-time extra daily hours; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_ten_hours_past_the_schedule[past-the-full-time]"
+      ],
+      "remediation": "Recheck Art. 24 (EBNA 2026, p. 124) when the text changes. The hours past the day agreed of a vertical part time are the overtime of a full time."
     },
     {
       "id": "pension_fund_apprentice_fixed_term",
       "institute": "pension_fund",
       "variant": "apprentice_fixed_term",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 42"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 42 (EBNA 2026, p. 173)"
       },
       "discriminant": "apprentice_fixed_term",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Allow apprentices and fixed-term members to receive Fon.Te. contributions; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_whole_tfr_to_fonte[apprentice]"
+      ],
+      "remediation": "Recheck Art. 42 (EBNA 2026, p. 173) when the text changes."
     },
     {
       "id": "pension_fund_employee_1",
       "institute": "pension_fund",
       "variant": "employee_1",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 42"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 42 (EBNA 2026, p. 173)"
       },
       "discriminant": "employee_1",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.pension_fund",
       "calculation": "src/ccnl_engine: pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confermare le condizioni con un test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_one_per_cent_of_each_side_to_fonte"
+      ],
+      "remediation": "Recheck Art. 42 (EBNA 2026, p. 173) when the text changes."
     },
     {
       "id": "pension_fund_employer_1",
       "institute": "pension_fund",
       "variant": "employer_1",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 42"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 42 (EBNA 2026, p. 173)"
       },
       "discriminant": "employer_1",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.pension_fund",
       "calculation": "src/ccnl_engine: pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confermare le condizioni con un test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_one_per_cent_of_each_side_to_fonte"
+      ],
+      "remediation": "Recheck Art. 42 (EBNA 2026, p. 173) when the text changes."
     },
     {
       "id": "pension_fund_fonte_new_hire_full_tfr",
       "institute": "pension_fund",
       "variant": "fonte_new_hire_full_tfr",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Allegato 9"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Annex 9 (EBNA 2026, p. 341)"
       },
       "discriminant": "fonte_new_hire_full_tfr",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Transfer all accruing TFR for members first employed after 28 April 1993 to Fon.Te.; test cohort boundary."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_whole_tfr_to_fonte[qualified]"
+      ],
+      "remediation": "Recheck Annex 9 (EBNA 2026, p. 341) when the text changes. The caller states that the TFR goes to the fund."
     },
     {
       "id": "pension_fund_fonte_only_employer_contribution",
       "institute": "pension_fund",
       "variant": "fonte_only_employer_contribution",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Allegato 9"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Annex 9 (EBNA 2026, p. 341)"
       },
       "discriminant": "adesione a Fon.Te. anziché a fondo pensione alternativo",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#contributions",
       "calculation": "src/ccnl_engine: pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pagare contributo datoriale solo quando iscritto a Fon.Te.; verificare come l'Art. 12 e la normativa vigente interagiscono con il trasferimento del TFR; aggiungere test per fondo alternativo."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_one_per_cent_of_each_side_to_fonte"
+      ],
+      "remediation": "Recheck Annex 9 (EBNA 2026, p. 341) when the text changes. The 1% of the firm is owed to Fon.Te. alone; without a fund there is none."
     },
     {
       "id": "piecework_minimum_5",
       "institute": "piecework",
       "variant": "minimum_5",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 51"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 51 (EBNA 2026, p. 179)"
       },
       "discriminant": "minimum_5",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules",
       "calculation": "src/ccnl_engine: piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implementare la variante e raccogliere un test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_the_least_profit_of_the_piecework[above]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_the_least_profit_of_the_piecework[below]"
+      ],
+      "remediation": "Recheck Art. 51 (EBNA 2026, p. 179) when the text changes."
     },
     {
       "id": "piecework_travel_average",
       "institute": "piecework",
       "variant": "travel_average",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 30 II"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 30 point II (EBNA 2026, p. 157)"
       },
       "discriminant": "travel_average",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay traveling pieceworkers their prior-quarter average piecework increment when assigned non-piecework; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_the_least_profit_of_the_piecework[above]"
+      ],
+      "remediation": "Recheck Art. 30 point II (EBNA 2026, p. 157) when the text changes. The average of the quarter before is an amount the caller states as the profit of the hours."
     },
     {
       "id": "regional_variation_second_level_agreements",
       "institute": "regional_variation",
       "variant": "second_level_agreements",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Accordo relazioni industriali §e"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 7 (EBNA 2026, pp. 34-35)"
       },
       "discriminant": "second_level_agreements",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
-      "calculation": "src/ccnl_engine: regional_variation",
-      "state": "absent",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Obtain applicable regional agreements before overriding national payroll figures; verify OCR against PDF image and test territorial applicability."
+      "remediation": "Art. 7 (EBNA 2026, pp. 34-35): 'l'obbligo, per il datore di lavoro, di applicare anche il contratto collettivo di lavoro regionale': the clause only sends to a regional agreement and owes no amount by itself. No table of the regions is held; the caller states the amount as an IndividualElement."
     },
     {
       "id": "seniority_after_promotion",
@@ -1129,60 +1580,128 @@
       "institute": "seniority",
       "variant": "apprentice",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Art. 27"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 27 (EBNA 2026, p. 145)"
       },
       "discriminant": "apprendista dal 2025",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.seniority_increments.apprentice_amount",
       "calculation": "src/ccnl_engine: seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Raccogliere test specifico con valore 10 euro."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_increment_of_an_apprentice[before-2025]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_increment_of_an_apprentice[two-years-less-a-month]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_increment_of_an_apprentice[two-years]"
+      ],
+      "remediation": "Recheck Art. 27 (EBNA 2026, p. 145) when the text changes."
+    },
+    {
+      "id": "seniority_apprentice_qualified",
+      "institute": "seniority",
+      "variant": "apprentice_qualified",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 27 point 19 bis (EBNA 2026, p. 145)"
+      },
+      "discriminant": "apprentice_qualified",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_increments_after_an_apprenticeship[ended0-metalmeccanica-21.72]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_increments_after_an_apprenticeship[ended1-orafi-22.31]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_increments_after_an_apprenticeship[ended2-metalmeccanica-None]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_increments_after_an_apprenticeship[ended3-metalmeccanica-None]"
+      ],
+      "remediation": "Recheck Art. 27 point 19 bis (EBNA 2026, p. 145) when the text changes."
     },
     {
       "id": "seniority_fixed_term_prior_service",
       "institute": "seniority",
       "variant": "fixed_term_prior_service",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 25"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 25 (EBNA 2026, p. 127)"
       },
       "discriminant": "fixed_term_prior_service",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Include prior equivalent fixed-term service with gaps no longer than 12 months; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_increments_of_two_years[two-years-operaio]"
+      ],
+      "remediation": "Recheck Art. 25 (EBNA 2026, p. 127) when the text changes. The caller states the start of the seniority (SeniorityFact), the earlier terms with gaps up to twelve months inside it."
     },
     {
       "id": "seniority_max_5",
       "institute": "seniority",
       "variant": "max_5",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 60"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 57 and 64 (EBNA 2026, pp. 186 and 195)"
       },
       "discriminant": "max_5",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify five biennia ceiling including old cohort; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_increments_of_two_years[28-years-impiegato]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_increments_of_two_years[28-years-operaio]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_increments_of_two_years[ten-years-operaio]"
+      ],
+      "remediation": "Recheck Arts. 57 and 64 (EBNA 2026, pp. 186 and 195) when the text changes."
+    },
+    {
+      "id": "seniority_odontotecnica",
+      "institute": "seniority",
+      "variant": "odontotecnica",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 85 and 94 (EBNA 2026, pp. 225-237)"
+      },
+      "discriminant": "odontotecnica",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_five_increments_of_the_sector[odontotecnica-1S-177.15]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_five_increments_of_the_sector[odontotecnica-4-99.20]"
+      ],
+      "remediation": "Recheck Arts. 85 and 94 (EBNA 2026, pp. 225-237) when the text changes."
     },
     {
       "id": "seniority_old_cohort",
       "institute": "seniority",
       "variant": "old_cohort",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 71"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 64 (EBNA 2026, pp. 195-196)"
       },
       "discriminant": "old_cohort",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode frozen €1.55 historical supplements and 1997 cohort ceilings for employee steps; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_increments_of_who_was_there_in_1997"
+      ],
+      "remediation": "Recheck Art. 64 (EBNA 2026, pp. 195-196) when the text changes. The firm states the amount matured (SeniorityFact.earned); without it the run asks for it."
+    },
+    {
+      "id": "seniority_orafi",
+      "institute": "seniority",
+      "variant": "orafi",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 70 and 77 (EBNA 2026, pp. 206-207)"
+      },
+      "discriminant": "orafi",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_five_increments_of_the_sector[orafi-1-167.85]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_five_increments_of_the_sector[orafi-4-111.55]"
+      ],
+      "remediation": "Recheck Arts. 70 and 77 (EBNA 2026, pp. 206-207) when the text changes."
     },
     {
       "id": "seniority_post_1997_fixed",
@@ -1206,165 +1725,251 @@
       "institute": "seniority",
       "variant": "pre_1979_impiegati",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 71"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 64 (EBNA 2026, p. 195)"
       },
       "discriminant": "pre_1979_impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Preserve up to twelve historical biennial steps for employee cohort employed 25 July 1979; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_increments_of_who_was_there_in_1997"
+      ],
+      "remediation": "Recheck Art. 64 (EBNA 2026, p. 195) when the text changes. The firm states the amount matured (SeniorityFact.earned); without it the run asks for it."
     },
     {
       "id": "seniority_pre_1997_max",
       "institute": "seniority",
       "variant": "pre_1997_max",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 60"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 57 (EBNA 2026, p. 187)"
       },
       "discriminant": "pre_1997_max",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model retained pre-1997 cohort ceiling by level and frozen earlier elements; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_increments_of_who_was_there_in_1997"
+      ],
+      "remediation": "Recheck Art. 57 (EBNA 2026, p. 187) when the text changes. The firm states the amount matured (SeniorityFact.earned); without it the run asks for it."
     },
     {
       "id": "seniority_pre_1997_percentage",
       "institute": "seniority",
       "variant": "pre_1997_percentage",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 60"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 57 (EBNA 2026, pp. 186-187)"
       },
       "discriminant": "pre_1997_percentage",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.seniority_increments",
       "calculation": "src/ccnl_engine: seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implementare la variante e raccogliere un test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_increments_of_who_was_there_in_1997"
+      ],
+      "remediation": "Recheck Art. 57 (EBNA 2026, pp. 186-187) when the text changes. The firm states the amount matured (SeniorityFact.earned); without it the run asks for it."
+    },
+    {
+      "id": "seniority_restauro",
+      "institute": "seniority",
+      "variant": "restauro",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 57 and 70 (EBNA 2026, pp. 187 and 208)"
+      },
+      "discriminant": "restauro",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_five_increments_of_the_sector[restauro-1QS-164.70]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_the_five_increments_of_the_sector[restauro-4-108.60]"
+      ],
+      "remediation": "Recheck Arts. 57 and 70 (EBNA 2026, pp. 187 and 208) when the text changes."
     },
     {
       "id": "sickness_apprentice",
       "institute": "sickness",
       "variant": "apprentice",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 27 §17"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 27 point 17 (EBNA 2026, p. 144)"
       },
       "discriminant": "apprentice",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify apprentice non-work sickness uses operai/impiegati rules; collect test for both categories."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_the_illness_of_an_apprentice"
+      ],
+      "remediation": "Recheck Art. 27 point 17 (EBNA 2026, p. 144) when the text changes."
     },
     {
       "id": "sickness_apprentice_probation",
       "institute": "sickness",
       "variant": "apprentice_probation",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 27 §4"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 27 point 4 (EBNA 2026, p. 137)"
       },
       "discriminant": "apprentice_probation",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
-      "calculation": "src/ccnl_engine: sickness",
-      "state": "absent",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Preserve the apprentice job for at most one month of illness during probation; test month boundary and payment of actually worked days."
+      "remediation": "Art. 27 point 4 (EBNA 2026, p. 137): The place of an apprentice ill in the probation is kept for 'un periodo massimo di 1 mese', then the employment may end: a limit on the dismissal, not a sum. The month is paid as the illness of the others."
     },
     {
       "id": "sickness_impiegati_over_5",
       "institute": "sickness",
       "variant": "impiegati_over_5",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 73"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 65 (EBNA 2026, p. 199)"
       },
       "discriminant": "impiegati_over_5",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.sickness_rules_by_category.impiegato.cumulation.bands[1]",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle pays full 90 days then half through 240 and encodes 300-day aggregate; check 60/61-month seniority transition and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_an_impiegato_ill_from_january[worker4-3-1722.14]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_an_impiegato_ill_from_january[worker5-4-861.07]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_an_impiegato_ill_from_january[worker6-7-861.07]",
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-180-False-0.5]",
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-181-True-0]",
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-60-False-1]",
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-61-False-0.5]",
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-240-False-0.5]",
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-241-True-0]",
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-90-False-1]",
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-91-False-0.5]",
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_the_comporto_of_several_illnesses_is_ten_months_in_24"
+      ],
+      "remediation": "Recheck Art. 65 (EBNA 2026, p. 199) when the text changes."
     },
     {
       "id": "sickness_impiegati_under_5",
       "institute": "sickness",
       "variant": "impiegati_under_5",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 73"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 65 (EBNA 2026, p. 199)"
       },
       "discriminant": "impiegati_under_5",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.sickness_rules_by_category.impiegato.cumulation.bands[0]",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle pays full 60 days then half through 180, and encodes 300-day aggregate comporto; test each boundary and probation exclusion."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_an_impiegato_has_the_whole_pay_from_the_first_day",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_an_impiegato_ill_from_january[worker0-1-1653.70]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_an_impiegato_ill_from_january[worker1-2-1653.70]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_an_impiegato_ill_from_january[worker2-3-839.35]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_an_impiegato_ill_from_january[worker3-4-839.35]",
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-180-False-0.5]",
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-181-True-0]",
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-60-False-1]",
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[12-61-False-0.5]",
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-240-False-0.5]",
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-241-True-0]",
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-90-False-1]",
+        "tests/mutation/ccnl_engine/sickness/variant/test_rules_metalmeccanico_artigianato.py::test_one_illness[72-91-False-0.5]"
+      ],
+      "remediation": "Recheck Art. 65 (EBNA 2026, p. 199) when the text changes."
     },
     {
       "id": "sickness_impiegati_unpaid_expectation",
       "institute": "sickness",
       "variant": "impiegati_unpaid_expectation",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 73"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 65 (EBNA 2026, p. 200)"
       },
       "discriminant": "impiegati_unpaid_expectation",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add unpaid and non-accruing employee illness leave up to twelve months after comporto; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_month_out_of_the_seniority[after-the-comporto]"
+      ],
+      "remediation": "Recheck Art. 65 (EBNA 2026, p. 200) when the text changes."
+    },
+    {
+      "id": "sickness_odontotecnica",
+      "institute": "sickness",
+      "variant": "odontotecnica",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 86 and 97 (EBNA 2026, pp. 230 and 239)"
+      },
+      "discriminant": "odontotecnica",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sectors_absence_text.py::test_an_illness_of_a_dental_technician[10-days]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sectors_absence_text.py::test_an_illness_of_a_dental_technician[7-days]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sectors_absence_text.py::test_an_illness_of_a_dental_technician[8-days]"
+      ],
+      "remediation": "Recheck Arts. 86 and 97 (EBNA 2026, pp. 230 and 239) when the text changes. The print and the scan keep both numbers: the first, more favourable, is taken."
     },
     {
       "id": "sickness_operai_150_days",
       "institute": "sickness",
       "variant": "operai_150_days",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 61"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 58 (EBNA 2026, p. 190)"
       },
       "discriminant": "operai_150_days",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.sickness",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confermare le condizioni con un test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_an_illness_of_an_operaio[eight-days]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_an_illness_of_an_operaio[seven-days]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_the_firm_pays_an_operaio_for_150_days"
+      ],
+      "remediation": "Recheck Art. 58 (EBNA 2026, p. 190) when the text changes."
     },
     {
       "id": "sickness_operai_comporto",
       "institute": "sickness",
       "variant": "operai_comporto",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 61"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 58 (EBNA 2026, p. 189)"
       },
       "discriminant": "operai_comporto",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify nine months single illness and ten months in rolling 24 months; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_how_long_the_place_is_kept[impiegato-first2-False]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_how_long_the_place_is_kept[impiegato-first3-True]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_how_long_the_place_is_kept[operaio-first0-False]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_how_long_the_place_is_kept[operaio-first1-True]"
+      ],
+      "remediation": "Recheck Art. 58 (EBNA 2026, p. 189) when the text changes."
     },
     {
       "id": "sickness_patron_absence",
       "institute": "sickness",
       "variant": "patron_absence",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Nuovo articolo Festività"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 bis (EBNA 2026, p. 109)"
       },
       "discriminant": "patron_absence",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Integrate statutory sickness, injury and maternity benefits on patron-saint holiday to normal pay; test without double payment."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_the_patron_saint_in_an_illness[06-24-79.63-71.58]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sickness_text.py::test_the_patron_saint_in_an_illness[07-10-None-71.58]"
+      ],
+      "remediation": "Recheck Art. 18 bis (EBNA 2026, p. 109) when the text changes."
     },
     {
       "id": "sunday_holiday_festive_45",
@@ -1388,60 +1993,173 @@
       "institute": "sunday_holiday",
       "variant": "impiegati_1_26",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 68"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 bis (EBNA 2026, p. 110)"
       },
       "discriminant": "impiegati_1_26",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check one daily 1/26 wage supplement when holiday coincides with Sunday for impiegati; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_holidays_on_a_sunday[impiegato-patron]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_holidays_on_a_sunday[impiegato]"
+      ],
+      "remediation": "Recheck Art. 18 bis (EBNA 2026, p. 110) when the text changes."
+    },
+    {
+      "id": "sunday_holiday_impiegati_patron_sunday",
+      "institute": "sunday_holiday",
+      "variant": "impiegati_patron_sunday",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 bis (EBNA 2026, p. 110)"
+      },
+      "discriminant": "impiegati_patron_sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_holidays_on_a_sunday[impiegato-patron]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_holidays_on_a_sunday[operaio-patron]"
+      ],
+      "remediation": "Recheck Art. 18 bis (EBNA 2026, p. 110) when the text changes."
     },
     {
       "id": "sunday_holiday_impiegati_sunday",
       "institute": "sunday_holiday",
       "variant": "impiegati_sunday",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Nuovo articolo Festività"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 bis (EBNA 2026, pp. 109-110)"
       },
       "discriminant": "impiegati_sunday",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.sunday_holidays.divisor",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an impiegati-specific 1/26 Sunday holiday pay test, including patron and compensatory day."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_holidays_on_a_sunday[impiegato-patron]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_holidays_on_a_sunday[impiegato]"
+      ],
+      "remediation": "Recheck Art. 18 bis (EBNA 2026, pp. 109-110) when the text changes."
     },
     {
       "id": "sunday_holiday_operai_1_6",
       "institute": "sunday_holiday",
       "variant": "operai_1_6",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 56"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 bis (EBNA 2026, p. 109)"
       },
       "discriminant": "operai_1_6",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify Sunday-coincident holiday amount for hourly operai is one sixth of contractual weekly hours; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_holidays_on_a_sunday[operaio-patron]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_holidays_on_a_sunday[operaio]"
+      ],
+      "remediation": "Recheck Art. 18 bis (EBNA 2026, p. 109) when the text changes."
     },
     {
       "id": "sunday_holiday_operai_sunday",
       "institute": "sunday_holiday",
       "variant": "operai_sunday",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Nuovo articolo Festività"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 18 bis (EBNA 2026, p. 109)"
       },
       "discriminant": "operai_sunday",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.sunday_holidays.by_category.operaio.week_hours_divisor",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an operai-specific holiday-on-Sunday pay test for 1/6 of weekly hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_holidays_on_a_sunday[operaio]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_holidays_on_a_sunday[san-francesco-is-not-in-the-list]"
+      ],
+      "remediation": "Recheck Art. 18 bis (EBNA 2026, p. 109) when the text changes."
+    },
+    {
+      "id": "sunday_holiday_work_metalmeccanica",
+      "institute": "sunday_holiday",
+      "variant": "work_metalmeccanica",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 18 bis and 22 (EBNA 2026, pp. 110 and 118)"
+      },
+      "discriminant": "work_metalmeccanica",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_on_a_holiday[metalmeccanica-holiday-None-35.84-79.64]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_on_a_holiday[metalmeccanica-night_holiday-None-35.84-79.64]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_on_a_holiday[metalmeccanica-night_sunday-None-11.95-None]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_on_a_holiday[metalmeccanica-night_sunday-impiegato-35.84-None]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_on_a_holiday[metalmeccanica-rest_day-None-35.84-79.64]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_on_a_holiday[metalmeccanica-sunday-None-0.00-None]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_on_a_holiday[metalmeccanica-sunday-impiegato-35.84-None]"
+      ],
+      "remediation": "Recheck Arts. 18 bis and 22 (EBNA 2026, pp. 110 and 118) when the text changes."
+    },
+    {
+      "id": "sunday_holiday_work_odontotecnica",
+      "institute": "sunday_holiday",
+      "variant": "work_odontotecnica",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 18 bis and 22 (EBNA 2026, pp. 110 and 119)"
+      },
+      "discriminant": "work_odontotecnica",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_on_a_holiday[odontotecnica-holiday-None-34.20-76.00]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_on_a_holiday[odontotecnica-night_sunday-None-19.00-None]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_on_a_holiday[odontotecnica-rest_day-None-34.20-76.00]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_on_a_holiday[odontotecnica-sunday-impiegato-0.00-None]"
+      ],
+      "remediation": "Recheck Arts. 18 bis and 22 (EBNA 2026, pp. 110 and 119) when the text changes."
+    },
+    {
+      "id": "sunday_holiday_work_orafi",
+      "institute": "sunday_holiday",
+      "variant": "work_orafi",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 18 bis and 22 (EBNA 2026, pp. 110 and 119)"
+      },
+      "discriminant": "work_orafi",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_on_a_holiday[orafi-holiday-None-35.95-79.89]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_on_a_holiday[orafi-holiday_compensatory_rest-None-6.39-None]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_on_a_holiday[orafi-night_sunday-None-19.97-None]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_on_a_holiday[orafi-sunday-None-6.39-None]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_on_a_holiday[orafi-sunday-impiegato-6.39-None]"
+      ],
+      "remediation": "Recheck Arts. 18 bis and 22 (EBNA 2026, pp. 110 and 119) when the text changes."
+    },
+    {
+      "id": "sunday_holiday_work_restauro",
+      "institute": "sunday_holiday",
+      "variant": "work_restauro",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 18 bis and 22 (EBNA 2026, pp. 110 and 118)"
+      },
+      "discriminant": "work_restauro",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_on_a_holiday[restauro-holiday-None-39.30-87.34]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_on_a_holiday[restauro-night_holiday-None-39.30-87.34]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_eight_ordinary_hours_on_a_holiday[restauro-sunday-None-6.99-None]"
+      ],
+      "remediation": "Recheck Arts. 18 bis and 22 (EBNA 2026, pp. 110 and 118) when the text changes. The rates of the Orafi are taken."
     },
     {
       "id": "termination_notice_bankruptcy",
@@ -1476,6 +2194,23 @@
         "tests/knowledge/ccnl_engine/termination/test_metalmeccanico_artigianato_notice_text.py::test_a_dismissal_for_the_faults_of_art_36_owes_none"
       ],
       "remediation": "Art. 36; recheck at the next renewal."
+    },
+    {
+      "id": "termination_notice_end_of_training",
+      "institute": "termination_notice",
+      "variant": "end_of_training",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 27 point 19 (EBNA 2026, p. 145)"
+      },
+      "discriminant": "end_of_training",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_notice_at_the_end_of_the_apprenticeship"
+      ],
+      "remediation": "Recheck Art. 27 point 19 (EBNA 2026, p. 145) when the text changes."
     },
     {
       "id": "termination_notice_impiegati_1_2",
@@ -1515,6 +2250,30 @@
       "remediation": "Art. 67; recheck at the next renewal."
     },
     {
+      "id": "termination_notice_odontotecnica",
+      "institute": "termination_notice",
+      "variant": "odontotecnica",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 91 and 99 (EBNA 2026, pp. 232 and 242)"
+      },
+      "discriminant": "odontotecnica",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_sectors_notice_text.py::test_the_days_of_the_notice[odontotecnica-4-operaio-2018-2402.63]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_sectors_notice_text.py::test_the_days_of_the_notice[odontotecnica-6-operaio-2023-443.49]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_sectors_notice_text.py::test_the_months_of_the_notice[odontotecnica-1-operaio-2010-2114.48-2]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_sectors_notice_text.py::test_the_months_of_the_notice[odontotecnica-1-operaio-2023-1994.68-1.5]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_sectors_notice_text.py::test_the_months_of_the_notice[odontotecnica-1S-impiegato-2010-2349.55-2.5]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_sectors_notice_text.py::test_the_months_of_the_notice[odontotecnica-4-impiegato-2010-1683.20-2]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_sectors_notice_text.py::test_the_months_of_the_notice[odontotecnica-4-impiegato-2023-1603.84-1]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_sectors_notice_text.py::test_the_months_of_the_notice[odontotecnica-4-operaio-2010-1683.20-1.5]"
+      ],
+      "remediation": "Recheck Arts. 91 and 99 (EBNA 2026, pp. 232 and 242) when the text changes."
+    },
+    {
       "id": "termination_notice_operai_meccanica",
       "institute": "termination_notice",
       "variant": "operai_meccanica",
@@ -1534,604 +2293,879 @@
       "remediation": "Art. 62; recheck at the next renewal."
     },
     {
+      "id": "termination_notice_orafi",
+      "institute": "termination_notice",
+      "variant": "orafi",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 75 and 80 (EBNA 2026, pp. 212 and 222)"
+      },
+      "discriminant": "orafi",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_sectors_notice_text.py::test_the_days_of_the_notice[orafi-4-operaio-2023-1519.33]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_sectors_notice_text.py::test_the_months_of_the_notice[orafi-2-impiegato-2023-1969.53-1.5]"
+      ],
+      "remediation": "Recheck Arts. 75 and 80 (EBNA 2026, pp. 212 and 222) when the text changes."
+    },
+    {
+      "id": "termination_notice_probation",
+      "institute": "termination_notice",
+      "variant": "probation",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 62 and 67 (EBNA 2026, pp. 192 and 202)"
+      },
+      "discriminant": "probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_no_notice_in_the_probation"
+      ],
+      "remediation": "Recheck Arts. 62 and 67 (EBNA 2026, pp. 192 and 202) when the text changes."
+    },
+    {
+      "id": "termination_notice_restauro",
+      "institute": "termination_notice",
+      "variant": "restauro",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 81 (EBNA 2026, p. 223)"
+      },
+      "discriminant": "restauro",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_sectors_notice_text.py::test_the_days_of_the_notice[restauro-1-impiegato-2023-6989.20]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_sectors_notice_text.py::test_the_days_of_the_notice[restauro-4-operaio-2023-2931.93]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_sectors_notice_text.py::test_the_days_of_the_notice[restauro-6-operaio-2023-2748.00]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_sectors_notice_text.py::test_the_months_of_the_notice[restauro-1Q-quadro-2018-2956.24-3]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_sectors_notice_text.py::test_the_months_of_the_notice[restauro-1QS-quadro-2023-2837.42-3]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_sectors_notice_text.py::test_the_months_of_the_notice[restauro-3-operaio-2023-1872.98-2]"
+      ],
+      "remediation": "Recheck Art. 81 (EBNA 2026, p. 223) when the text changes."
+    },
+    {
       "id": "termination_tfr_death",
       "institute": "termination_tfr",
       "variant": "death",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 41"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 41 (EBNA 2026, p. 173)"
       },
       "discriminant": "death",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Distribute TFR and notice indemnity to Article 2122 CC beneficiaries; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_notice_not_worked[death-impiegato-2798.48]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_notice_not_worked[death-operaio-1865.65]"
+      ],
+      "remediation": "Recheck Art. 41 (EBNA 2026, p. 173) when the text changes. The run does not split the sums among the heirs."
     },
     {
       "id": "termination_tfr_exclude_overtime",
       "institute": "termination_tfr",
       "variant": "exclude_overtime",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 67"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 63 and 68 (EBNA 2026, pp. 194 and 203)"
       },
       "discriminant": "straordinario oltre orario normale",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.termination_tfr",
       "calculation": "src/ccnl_engine: termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verificare esclusione della maggiorazione e della retribuzione straordinaria dalla base TFR con test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_the_tfr_leaves_the_overtime_out"
+      ],
+      "remediation": "Recheck Arts. 63 and 68 (EBNA 2026, pp. 194 and 203) when the text changes."
     },
     {
       "id": "termination_tfr_impiegati_prior_1982",
       "institute": "termination_tfr",
       "variant": "impiegati_prior_1982",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 77"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 68 (EBNA 2026, p. 203)"
       },
       "discriminant": "impiegati_prior_1982",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
-      "calculation": "src/ccnl_engine: termination_tfr",
-      "state": "absent",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Account for preserved pre-June 1982 indemnity if old cohort still applicable; test."
+      "remediation": "Art. 68 (EBNA 2026, p. 203): The TFR of the service before June 1982 is the sum matured on that day, which the law revalues (art. 5 L. 297/1982): it is in the balance the caller states, and no run of 2026 or 2027 adds to it."
     },
     {
       "id": "termination_tfr_operai_post_1982",
       "institute": "termination_tfr",
       "variant": "operai_post_1982",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 67"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 63 (EBNA 2026, p. 194)"
       },
       "discriminant": "operai_post_1982",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify Article 2120 post-June-1982 operative TFR and overtime exclusion; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_metal_crafts_funds_text.py::test_the_elements_are_not_in_the_tfr",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_the_tfr_leaves_the_overtime_out"
+      ],
+      "remediation": "Recheck Art. 63 (EBNA 2026, p. 194) when the text changes."
     },
     {
       "id": "termination_tfr_operai_pre_1982",
       "institute": "termination_tfr",
       "variant": "operai_pre_1982",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 67"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 63 (EBNA 2026, p. 194)"
       },
       "discriminant": "operai_pre_1982",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
-      "calculation": "src/ccnl_engine: termination_tfr",
-      "state": "absent",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add preserved pre-June 1982 historical operative severance bands for eligible cohorts; test."
+      "remediation": "Art. 63 (EBNA 2026, p. 194): The TFR of the service before June 1982 is the sum matured on that day, which the law revalues (art. 5 L. 297/1982): it is in the balance the caller states, and no run of 2026 or 2027 adds to it."
     },
     {
       "id": "thirteenth_month_apprentice",
       "institute": "thirteenth_month",
       "variant": "apprentice",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 27 §16"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 27 point 16 (EBNA 2026, p. 144)"
       },
       "discriminant": "apprentice",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check 173-hour apprentice Christmas bonus and twelfths on hire or exit; collect apprentice-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth_of_an_apprentice"
+      ],
+      "remediation": "Recheck Art. 27 point 16 (EBNA 2026, p. 144) when the text changes."
     },
     {
       "id": "thirteenth_month_impiegati",
       "institute": "thirteenth_month",
       "variant": "impiegati",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Nuovo articolo Tredicesima mensilità / Gratifica natalizia"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 29 ter (EBNA 2026, p. 155)"
       },
       "discriminant": "impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.additional_months",
       "calculation": "src/ccnl_engine: thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test impiegati 13th at global actual remuneration, not only tabular minimum."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[whole-impiegato]"
+      ],
+      "remediation": "Recheck Art. 29 ter (EBNA 2026, p. 155) when the text changes."
     },
     {
       "id": "thirteenth_month_impiegati_prorata",
       "institute": "thirteenth_month",
       "variant": "impiegati_prorata",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Nuovo articolo Tredicesima mensilità / Gratifica natalizia"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 29 ter (EBNA 2026, p. 155)"
       },
       "discriminant": "impiegati_prorata",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.accrual_rule",
       "calculation": "src/ccnl_engine: thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test 1/12 per qualifying month including confirmed probation and >15-day fraction."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[15-days-of-june-impiegato]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[16-days-of-june-impiegato]"
+      ],
+      "remediation": "Recheck Art. 29 ter (EBNA 2026, p. 155) when the text changes."
     },
     {
       "id": "thirteenth_month_operai",
       "institute": "thirteenth_month",
       "variant": "operai",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Nuovo articolo Gratifica Natalizia"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 29 bis (EBNA 2026, p. 155)"
       },
       "discriminant": "operai",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verificare il valore nel bundle e raccogliere un test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[whole-operaio]"
+      ],
+      "remediation": "Recheck Art. 29 bis (EBNA 2026, p. 155) when the text changes."
     },
     {
       "id": "thirteenth_month_operai_173",
       "institute": "thirteenth_month",
       "variant": "operai_173",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 59"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 29 bis (EBNA 2026, p. 155)"
       },
       "discriminant": "operai_173",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check 173-hour Christmas bonus including global actual pay and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[half-time-operaio]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[whole-operaio]"
+      ],
+      "remediation": "Recheck Art. 29 bis (EBNA 2026, p. 155) when the text changes."
     },
     {
       "id": "thirteenth_month_operai_prorata",
       "institute": "thirteenth_month",
       "variant": "operai_prorata",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Nuovo articolo Tredicesima mensilità / Gratifica natalizia"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 29 bis (EBNA 2026, p. 155)"
       },
       "discriminant": "operai_prorata",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#parameters.accrual_rule",
       "calculation": "src/ccnl_engine: thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test operai 1/12 per service month and strictly >15-day fraction on termination."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[15-days-of-june-operaio]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_thirteenth[16-days-of-june-operaio]"
+      ],
+      "remediation": "Recheck Art. 29 bis (EBNA 2026, p. 155) when the text changes."
     },
     {
       "id": "time_bank_bonus_5",
       "institute": "time_bank",
       "variant": "bonus_5",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 21"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 21 (EBNA 2026, p. 117)"
       },
       "discriminant": "bonus_5",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: time_bank",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Credit extra 5% paid leave to workers electing overtime recovery; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_the_overtime_put_in_the_bank[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_the_overtime_put_in_the_bank[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_the_overtime_put_in_the_bank[weekday]"
+      ],
+      "remediation": "Recheck Art. 21 (EBNA 2026, p. 117) when the text changes."
     },
     {
       "id": "time_bank_voluntary_recovery",
       "institute": "time_bank",
       "variant": "voluntary_recovery",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 21"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 21 (EBNA 2026, pp. 116-117)"
       },
       "discriminant": "voluntary_recovery",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: time_bank",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement voluntarily agreed overtime time bank, 12-month recovery or payout at then-current pay; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_metal_crafts_leave_text.py::test_the_permits_and_the_bank_are_paid_in_december",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_the_overtime_put_in_the_bank[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_the_overtime_put_in_the_bank[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_hours_text.py::test_the_overtime_put_in_the_bank[weekday]"
+      ],
+      "remediation": "Recheck Art. 21 (EBNA 2026, pp. 116-117) when the text changes."
     },
     {
       "id": "travel_allowance_illness_hospital",
       "institute": "travel_allowance",
       "variant": "illness_hospital",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 30"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 30 point V (EBNA 2026, p. 158)"
       },
       "discriminant": "illness_hospital",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay up to ten illness days and one-third daily allowance during up to fifteen hospital days; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_travel_text.py::test_the_days_away[ill]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_travel_text.py::test_the_third_of_the_days_in_hospital"
+      ],
+      "remediation": "Recheck Art. 30 point V (EBNA 2026, p. 158) when the text changes."
     },
     {
       "id": "travel_allowance_itinerant_sickness",
       "institute": "travel_allowance",
       "variant": "itinerant_sickness",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 30"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 30 point XI (EBNA 2026, p. 161)"
       },
       "discriminant": "itinerant_sickness",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay eligible itinerant workers 30% of base minimum during sickness/injury subject to limits; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_month_text.py::test_the_allowances_of_a_task[stesura_linee-allowance_LINEE_ITINERANTI-497.09]"
+      ],
+      "remediation": "Recheck Art. 30 point XI (EBNA 2026, p. 161) when the text changes. The 30% is an element of the month, so it is in the pay the illness is measured on."
     },
     {
       "id": "travel_allowance_mountain_10",
       "institute": "travel_allowance",
       "variant": "mountain_10",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 30"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 30 (EBNA 2026, p. 156)"
       },
       "discriminant": "mountain_10",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.travel_allowance",
       "calculation": "src/ccnl_engine: travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Implementare o dimostrare formula con test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_travel_text.py::test_the_days_away[mountain]"
+      ],
+      "remediation": "Recheck Art. 30 (EBNA 2026, p. 156) when the text changes."
+    },
+    {
+      "id": "travel_allowance_odontotecnica",
+      "institute": "travel_allowance",
+      "variant": "odontotecnica",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 30 bis (EBNA 2026, pp. 162-164)"
+      },
+      "discriminant": "odontotecnica",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_a_day_of_trasferta[odontotecnica-36.75]"
+      ],
+      "remediation": "Recheck Art. 30 bis (EBNA 2026, pp. 162-164) when the text changes."
     },
     {
       "id": "travel_allowance_operai_daily_36_75",
       "institute": "travel_allowance",
       "variant": "operai_daily_36_75",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 30"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 30 point I (EBNA 2026, p. 155)"
       },
       "discriminant": "operai_daily_36_75",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.travel_allowance.quotas.whole",
       "calculation": "src/ccnl_engine: travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Implementare o dimostrare formula con test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_travel_text.py::test_the_days_away[day]"
+      ],
+      "remediation": "Recheck Art. 30 point I (EBNA 2026, p. 155) when the text changes."
     },
     {
       "id": "travel_allowance_operai_meal_third",
       "institute": "travel_allowance",
       "variant": "operai_meal_third",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 30"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 30 point I (EBNA 2026, p. 156)"
       },
       "discriminant": "operai_meal_third",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.travel_allowance.quotas.meal",
       "calculation": "src/ccnl_engine: travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Implementare o dimostrare formula con test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_travel_text.py::test_the_days_away[a-meal]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_travel_text.py::test_the_days_away[two-meals]"
+      ],
+      "remediation": "Recheck Art. 30 point I (EBNA 2026, p. 156) when the text changes."
+    },
+    {
+      "id": "travel_allowance_orafi_restauro",
+      "institute": "travel_allowance",
+      "variant": "orafi_restauro",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 30 and 30 bis (EBNA 2026, pp. 155 and 162)"
+      },
+      "discriminant": "orafi_restauro",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_a_day_of_trasferta[orafi-0.00]",
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_sectors_hours_text.py::test_a_day_of_trasferta[restauro-0.00]"
+      ],
+      "remediation": "Recheck Arts. 30 and 30 bis (EBNA 2026, pp. 155 and 162) when the text changes. The two articles name other sectors alone."
     },
     {
       "id": "travel_allowance_reimbursed_expenses",
       "institute": "travel_allowance",
       "variant": "reimbursed_expenses",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 30"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 30 point VI (EBNA 2026, p. 159)"
       },
       "discriminant": "reimbursed_expenses",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
-      "calculation": "src/ccnl_engine: travel_allowance",
-      "state": "absent",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Reimburse documented travel-related expenses distinct from allowance; test."
+      "remediation": "Art. 30 point VI (EBNA 2026, p. 159): The fares and the other costs are refunded on their documents: a sum given back to the worker, with no amount in the contract, not pay. The run posts the trasferta and the hours of travel."
     },
     {
       "id": "travel_allowance_travel_home",
       "institute": "travel_allowance",
       "variant": "travel_home",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 30 XII"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 30 point XII (EBNA 2026, p. 161)"
       },
       "discriminant": "travel_home",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
-      "calculation": "src/ccnl_engine: travel_allowance",
-      "state": "absent",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Reimburse home-trip fares and travel time when collective leave interrupts assignment; test."
+      "remediation": "Art. 30 point XII (EBNA 2026, p. 161): The fares home for the collective ferie are refunded: a sum given back to the worker, not pay. The hours of the journey, 'il tempo di viaggio', are stated as hours of travel."
     },
     {
       "id": "travel_time_outside_hours_85",
       "institute": "travel_time",
       "variant": "outside_hours_85",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 30"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 30 point III (EBNA 2026, p. 157)"
       },
       "discriminant": "outside_hours_85",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#work_rules.travel_allowance",
       "calculation": "src/ccnl_engine: travel_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verificare formula/condizioni e aggiungere un test puntuale."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_metal_crafts_travel_text.py::test_the_days_away[four-hours-of-travel]"
+      ],
+      "remediation": "Recheck Art. 30 point III (EBNA 2026, p. 157) when the text changes."
     },
     {
       "id": "union_fee_delegated",
       "institute": "union_fee",
       "variant": "delegated",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 5-10"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 8 and 8 bis (EBNA 2026, p. 35)"
       },
       "discriminant": "delegated",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: union_fee",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verificare formula nel bundle e raccogliere un test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_dues_of_a_delegation[2-withheld0]",
+        "tests/knowledge/ccnl_engine/termination/test_metal_crafts_end_text.py::test_the_dues_of_a_delegation[3-withheld1]"
+      ],
+      "remediation": "Recheck Arts. 8 and 8 bis (EBNA 2026, p. 35) when the text changes."
     },
     {
       "id": "unpaid_absence_addiction_caregiver",
       "institute": "unpaid_absence",
       "variant": "addiction_caregiver",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Allegato 1, §3"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Annex 1 point 3 (EBNA 2026, p. 255)"
       },
       "discriminant": "addiction_caregiver",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
-      "calculation": "src/ccnl_engine: unpaid_absence",
-      "state": "absent",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Recognize discretionary unpaid leave or adjusted schedule for parents or tutors of persons in documented addiction therapy when employer grants it; test no-pay treatment and avoid automatic entitlement."
+      "remediation": "Annex 1 point 3 (EBNA 2026, p. 255): 'permessi non retribuiti' the firm may grant to who assists a relative in rehabilitation: no right to days nor any pay. An absence granted is stated without pay."
     },
     {
       "id": "unpaid_absence_addiction_rehabilitation",
       "institute": "unpaid_absence",
       "variant": "addiction_rehabilitation",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Allegato 1, §2"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Annex 1 point 2 (EBNA 2026, p. 255)"
       },
       "discriminant": "addiction_rehabilitation",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: unpaid_absence",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add unpaid addiction-rehabilitation leave beyond sickness comporto, with seniority preserved; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_month_out_of_the_seniority[rehabilitation]"
+      ],
+      "remediation": "Recheck Annex 1 point 2 (EBNA 2026, p. 255) when the text changes."
     },
     {
       "id": "unpaid_absence_after_comporto",
       "institute": "unpaid_absence",
       "variant": "after_comporto",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 61"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 58 (EBNA 2026, p. 190)"
       },
       "discriminant": "after_comporto",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: unpaid_absence",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "After comporto grant up to twelve months unpaid, non-accruing leave upon written request; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_month_out_of_the_seniority[after-the-comporto]"
+      ],
+      "remediation": "Recheck Art. 58 (EBNA 2026, p. 190) when the text changes."
     },
     {
       "id": "unpaid_absence_irregular_resignation",
       "institute": "unpaid_absence",
       "variant": "irregular_resignation",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 37"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 37 (EBNA 2026, p. 171)"
       },
       "discriminant": "irregular_resignation",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
-      "calculation": "src/ccnl_engine: unpaid_absence",
-      "state": "absent",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement unpaid disciplinary suspension after irregular abandonment, capped at six months; test."
+      "remediation": "Art. 37 (EBNA 2026, p. 171): Art. 37 of 2024 has no rule of its own any more: 'trova applicazione quanto previsto dalla normativa vigente in materia di assenza ingiustificata protratta nel tempo' (art. 26 c. 7-bis D.Lgs. 151/2015). The six months of suspension of the text of 2021 are gone. The days not worked are an unpaid absence and the end is a resignation, both stated by the caller."
     },
     {
       "id": "unpaid_absence_irregular_resignation_accruals",
       "institute": "unpaid_absence",
       "variant": "irregular_resignation_accruals",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 37"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 37 (EBNA 2026, p. 171)"
       },
       "discriminant": "irregular_resignation_accruals",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
-      "calculation": "src/ccnl_engine: unpaid_absence",
-      "state": "absent",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Stop accrual of indirect and deferred entitlements in Art. 37 suspension, with tests."
+      "remediation": "Art. 37 (EBNA 2026, p. 171): Art. 37 of 2024 has no rule of its own any more: 'trova applicazione quanto previsto dalla normativa vigente in materia di assenza ingiustificata protratta nel tempo' (art. 26 c. 7-bis D.Lgs. 151/2015). The six months of suspension of the text of 2021 are gone. The days not worked are an unpaid absence and the end is a resignation, both stated by the caller."
+    },
+    {
+      "id": "unpaid_absence_suspension_impiegati",
+      "institute": "unpaid_absence",
+      "variant": "suspension_impiegati",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 83 (EBNA 2026, p. 224)"
+      },
+      "discriminant": "suspension_impiegati",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: unpaid_absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[bereavement]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[return-or-exam]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[shift-meal]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[training]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[union-officer]"
+      ],
+      "remediation": "Recheck Art. 83 (EBNA 2026, p. 224) when the text changes. Orafi and Restauro: a suspension the firm wants, or a shorter time, leaves the month of the impiegati whole unless an agreement says otherwise. The caller states no absence; one stated is taken off."
     },
     {
       "id": "unpaid_absence_territorial_safety_representative",
       "institute": "unpaid_absence",
       "variant": "territorial_safety_representative",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Allegato 2, §2.1.18"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Annex 2 point 2.1.18 (EBNA 2026, p. 264)"
       },
       "discriminant": "territorial_safety_representative",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
-      "calculation": "src/ccnl_engine: unpaid_absence",
-      "state": "absent",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Provide unpaid leave and preservation of employment for employee territorial safety representatives throughout mandate; do not charge employer for fund-covered pay and contributions; test."
+      "remediation": "Annex 2 point 2.1.18 (EBNA 2026, p. 264): The leave of a territorial representative lasts the whole mandate, 'senza che ciò comporti, in ogni caso, alcun onere diretto o indiretto per l'impresa': no payslip is due."
     },
     {
       "id": "unpaid_absence_training_leave",
       "institute": "unpaid_absence",
       "variant": "training_leave",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 46"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 46 (EBNA 2026, p. 176)"
       },
       "discriminant": "training_leave",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: unpaid_absence",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model unpaid training leave up to eleven months in lifetime, with seniority frozen; verify column-interleaved OCR and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_month_out_of_the_seniority[training]"
+      ],
+      "remediation": "Recheck Art. 46 (EBNA 2026, p. 176) when the text changes."
     },
     {
       "id": "unpaid_absence_unauthorized",
       "institute": "unpaid_absence",
       "variant": "unauthorized",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Nuovo articolo - Assenze per Operai"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 23 bis and 23 ter (EBNA 2026, p. 121)"
       },
       "discriminant": "unauthorized",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: unpaid_absence",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode unpaid absences for operai and impiegati without deducting authorized paid leave; test both categories."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[bereavement]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[return-or-exam]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[shift-meal]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[training]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_leaves_text.py::test_a_paid_leave_keeps_the_month_whole[union-officer]"
+      ],
+      "remediation": "Recheck Arts. 23 bis and 23 ter (EBNA 2026, p. 121) when the text changes. The hours not worked come off the month at the hourly pay."
     },
     {
       "id": "worker_category_apprentice",
       "institute": "worker_category",
       "variant": "apprentice",
       "source": {
-        "document_id": "ccnl-area-meccanica-rinnovo-2024",
-        "section": "Art. 27"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 27 point 9 (EBNA 2026, p. 141)"
       },
       "discriminant": "semestre e categoria finale",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#apprenticeship",
       "calculation": "src/ccnl_engine: worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confrontare progressioni e raccogliere test specifico."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[operai-4-0-1159.89]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[operai-4-12-1242.74]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[operai-4-18-1292.44]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[operai-4-24-1325.58]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[operai-4-30-1408.43]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[operai-4-36-1458.14]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[operai-4-42-1524.42]"
+      ],
+      "remediation": "Recheck Art. 27 point 9 (EBNA 2026, p. 141) when the text changes."
     },
     {
       "id": "worker_category_apprentice_admin_semesters",
       "institute": "worker_category",
       "variant": "apprentice_admin_semesters",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 27"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 27 point 9 (EBNA 2026, p. 141)"
       },
       "discriminant": "apprentice_admin_semesters",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#apprenticeship[name=impiegati].periods",
       "calculation": "src/ccnl_engine: worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The six semester rates 70/70/75/80/85/90 match; test all boundaries with the administrative category."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[impiegati-4-11-1159.89]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[impiegati-4-12-1242.74]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[impiegati-4-18-1325.58]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[impiegati-4-24-1408.43]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[impiegati-4-30-1491.28]"
+      ],
+      "remediation": "Recheck Art. 27 point 9 (EBNA 2026, p. 141) when the text changes."
     },
     {
       "id": "worker_category_apprentice_cap",
       "institute": "worker_category",
       "variant": "apprentice_cap",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 27 §9"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 27 point 9 (EBNA 2026, p. 141)"
       },
       "discriminant": "apprentice_cap",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Cap apprentice net effective pay at qualified worker net pay and exclude piecework; test cap with contribution differences."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[operai-4-48-1598.03]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[operai-4-59-1598.03]"
+      ],
+      "remediation": "Recheck Art. 27 point 9 (EBNA 2026, p. 141) when the text changes."
     },
     {
       "id": "worker_category_apprentice_centralinists_semesters",
       "institute": "worker_category",
       "variant": "apprentice_centralinists_semesters",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 27"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 27 point 9 (EBNA 2026, p. 141)"
       },
       "discriminant": "apprentice_centralinists_semesters",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#apprenticeship[name=impiegati_centralinisti].periods",
       "calculation": "src/ccnl_engine: worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The four semester rates 70/70/75/80 match; test all boundaries for centralinisti."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[impiegati_centralinisti-5-11-1117.14]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[impiegati_centralinisti-5-12-1196.93]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[impiegati_centralinisti-5-18-1276.73]"
+      ],
+      "remediation": "Recheck Art. 27 point 9 (EBNA 2026, p. 141) when the text changes."
     },
     {
       "id": "worker_category_apprentice_duration_group",
       "institute": "worker_category",
       "variant": "apprentice_duration_group",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 27 §7"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 27 point 7 (EBNA 2026, p. 139)"
       },
       "discriminant": "apprentice_duration_group",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model 5-year group durations, administrative employees 3 years, switchboard 2 years, education reductions and dual-credit conversion; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_each_half_year[operai-4-59-1598.03]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_suspensions_of_sixty_days[60]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_suspensions_of_sixty_days[none]"
+      ],
+      "remediation": "Recheck Art. 27 point 7 (EBNA 2026, p. 139) when the text changes."
     },
     {
       "id": "worker_category_apprentice_education_reduction",
       "institute": "worker_category",
       "variant": "apprentice_education_reduction",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 27"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 27 point 7 (EBNA 2026, pp. 139-140)"
       },
       "discriminant": "apprentice_education_reduction",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Shorten apprenticeship by 6 or 12 months for relevant qualifications; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_shorter_training_of_who_has_a_title[a-year-less]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_shorter_training_of_who_has_a_title[six-months-less]"
+      ],
+      "remediation": "Recheck Art. 27 point 7 (EBNA 2026, pp. 139-140) when the text changes."
+    },
+    {
+      "id": "worker_category_apprentice_odontotecnica",
+      "institute": "worker_category",
+      "variant": "apprentice_odontotecnica",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 27 point 9 (EBNA 2026, pp. 141-143)"
+      },
+      "discriminant": "apprentice_odontotecnica",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_apprentices_text.py::test_the_share_of_the_half_year[odontotecnica-1S-operai-20-1694.47]"
+      ],
+      "remediation": "Recheck Art. 27 point 9 (EBNA 2026, pp. 141-143) when the text changes."
+    },
+    {
+      "id": "worker_category_apprentice_orafi",
+      "institute": "worker_category",
+      "variant": "apprentice_orafi",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 27 point 9 (EBNA 2026, pp. 141-143)"
+      },
+      "discriminant": "apprentice_orafi",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_apprentices_text.py::test_the_share_of_the_half_year[orafi-3-operai-43-1624.42]"
+      ],
+      "remediation": "Recheck Art. 27 point 9 (EBNA 2026, pp. 141-143) when the text changes."
+    },
+    {
+      "id": "worker_category_apprentice_restauro",
+      "institute": "worker_category",
+      "variant": "apprentice_restauro",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 27 point 9 (EBNA 2026, pp. 141-143)"
+      },
+      "discriminant": "apprentice_restauro",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_apprentices_text.py::test_the_share_of_the_half_year[restauro-2-None-18-1690.96]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_apprentices_text.py::test_the_share_of_the_half_year[restauro-2-None-6-1591.50]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_apprentices_text.py::test_the_share_of_the_half_year[restauro-3-None-20-1441.98]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_apprentices_text.py::test_the_share_of_the_half_year[restauro-4-restauro_amministrazione-20-1458.84]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_apprentices_text.py::test_the_share_of_the_half_year[restauro-4-restauro_livelli_3_5-20-1422.37]"
+      ],
+      "remediation": "Recheck Art. 27 point 9 (EBNA 2026, pp. 141-143) when the text changes."
     },
     {
       "id": "worker_category_apprentice_suspension_progression",
       "institute": "worker_category",
       "variant": "apprentice_suspension_progression",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 27"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 27 point 8 (EBNA 2026, p. 140)"
       },
       "discriminant": "apprentice_suspension_progression",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Extend term for qualifying suspension without freezing pay progression; test thresholds."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_suspensions_of_sixty_days[59]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_suspensions_of_sixty_days[60]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_suspensions_of_sixty_days[none]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_suspensions_of_sixty_days[one-of-ten]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_suspensions_of_sixty_days[two-periods]"
+      ],
+      "remediation": "Recheck Art. 27 point 8 (EBNA 2026, p. 140) when the text changes."
     },
     {
       "id": "worker_category_apprenticeship_prior_employer",
       "institute": "worker_category",
       "variant": "apprenticeship_prior_employer",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 27 §5"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 27 point 5 (EBNA 2026, pp. 137-138)"
       },
       "discriminant": "apprenticeship_prior_employer",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Recognize prior same-activity apprenticeships of at least 12 months, separated by no more than one year; reduce duration by six months and test cutoffs."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_shorter_training_of_who_has_a_title[six-months-less]"
+      ],
+      "remediation": "Recheck Art. 27 point 5 (EBNA 2026, pp. 137-138) when the text changes. The caller states the end of the training, six months earlier."
     },
     {
       "id": "worker_category_dual_advancement_held",
       "institute": "worker_category",
       "variant": "dual_advancement_held",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 26"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 26 point 9 (EBNA 2026, p. 133)"
       },
       "discriminant": "dual_advancement_held",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#dual_apprenticeship[0].school_objectives_hold",
       "calculation": "src/ccnl_engine: worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Engine apprenticeship/dual/held.py supports retained rate; collect a failed-objectives scenario test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_a_year_not_passed_keeps_the_share"
+      ],
+      "remediation": "Recheck Art. 26 point 9 (EBNA 2026, p. 133) when the text changes."
     },
     {
       "id": "worker_category_dual_company_training_10",
       "institute": "worker_category",
       "variant": "dual_company_training_10",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 26"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 26 (EBNA 2026, p. 131)"
       },
       "discriminant": "dual_company_training_10",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#dual_apprenticeship[*].company_training_rate",
       "calculation": "src/ccnl_engine: worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle sets 0.10 on work pay for both tracks, engine apprenticeship/dual/share.py computes it; collect a variant-specific test of company hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_hours_at_school_and_at_the_firm[first_level-0-48-382.14]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_hours_at_school_and_at_the_firm[first_level-12-48-467.06]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_hours_at_school_and_at_the_firm[first_level-24-48-509.52]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_hours_at_school_and_at_the_firm[first_level-36-48-594.44]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_hours_at_school_and_at_the_firm[third_level-0-12-679.36]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_hours_at_school_and_at_the_firm[third_level-11-24-594.44]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_hours_at_school_and_at_the_firm[third_level-12-24-679.36]"
+      ],
+      "remediation": "Recheck Art. 26 (EBNA 2026, p. 131) when the text changes."
     },
     {
       "id": "worker_category_dual_first_level",
@@ -2155,30 +3189,43 @@
       "institute": "worker_category",
       "variant": "dual_first_level_years",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 26 - tabella apprendistato primo livello"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 26 point 3 (EBNA 2026, p. 132)"
       },
       "discriminant": "dual_first_level_years",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
       "calculation": "src/ccnl_engine: worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement and test first-level dual-apprentice school-year pay percentages 45%, 55%, 60%, 70% by applicable school/training year; existing first-level row verifies only the initial 45%."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_hours_at_school_and_at_the_firm[first_level-0-48-382.14]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_hours_at_school_and_at_the_firm[first_level-12-48-467.06]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_hours_at_school_and_at_the_firm[first_level-24-48-509.52]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_hours_at_school_and_at_the_firm[first_level-36-48-594.44]"
+      ],
+      "remediation": "Recheck Art. 26 point 3 (EBNA 2026, p. 132) when the text changes."
     },
     {
       "id": "worker_category_dual_school_unpaid",
       "institute": "worker_category",
       "variant": "dual_school_unpaid",
       "source": {
-        "document_id": "ccnl-area-meccanica-artigianato-ebna",
-        "section": "Art. 26"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 26 points 3 and 5 (EBNA 2026, pp. 132-133)"
       },
       "discriminant": "dual_school_unpaid",
       "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json#dual_apprenticeship[*].work_elements",
       "calculation": "src/ccnl_engine: worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Engine apprenticeship/dual/share.py excludes school hours; test the exclusion from direct, indirect and deferred pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_hours_at_school_and_at_the_firm[first_level-0-48-382.14]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_hours_at_school_and_at_the_firm[first_level-12-48-467.06]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_hours_at_school_and_at_the_firm[first_level-24-48-509.52]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_hours_at_school_and_at_the_firm[first_level-36-48-594.44]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_hours_at_school_and_at_the_firm[third_level-0-12-679.36]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_hours_at_school_and_at_the_firm[third_level-11-24-594.44]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_metal_crafts_training_text.py::test_the_hours_at_school_and_at_the_firm[third_level-12-24-679.36]"
+      ],
+      "remediation": "Recheck Art. 26 points 3 and 5 (EBNA 2026, pp. 132-133) when the text changes."
     },
     {
       "id": "worker_category_dual_third_level",
@@ -2232,6 +3279,30 @@
       "remediation": "Recheck art. 32 (the pay of the higher category for the whole assignment) at the next renewal"
     },
     {
+      "id": "worker_category_sixth_level_other_sectors",
+      "institute": "worker_category",
+      "variant": "sixth_level_other_sectors",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Arts. 17 and 17 bis (EBNA 2026, pp. 75 and 91)"
+      },
+      "discriminant": "sixth_level_other_sectors",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_from_the_sixth_level_to_the_fifth[odonto-impiegato-never]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_from_the_sixth_level_to_the_fifth[odonto-operaio-10]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_from_the_sixth_level_to_the_fifth[odonto-operaio-9]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_from_the_sixth_level_to_the_fifth[orafi-impiegato-12]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_from_the_sixth_level_to_the_fifth[orafi-operaio-23]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_from_the_sixth_level_to_the_fifth[orafi-operaio-24]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_from_the_sixth_level_to_the_fifth[restauro-impiegato-23]",
+        "tests/knowledge/ccnl_engine/compensation/test_metal_crafts_sectors_pay_text.py::test_from_the_sixth_level_to_the_fifth[restauro-impiegato-24]"
+      ],
+      "remediation": "Recheck Arts. 17 and 17 bis (EBNA 2026, pp. 75 and 91) when the text changes."
+    },
+    {
       "id": "worker_category_sixth_to_fifth",
       "institute": "worker_category",
       "variant": "sixth_to_fifth",
@@ -2266,6 +3337,25 @@
         "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_metal_crafts_impiegati"
       ],
       "remediation": "Recheck arts. 58 and 65 at the next renewal"
+    },
+    {
+      "id": "workplace_injury_odontotecnica",
+      "institute": "workplace_injury",
+      "variant": "odontotecnica",
+      "source": {
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "section": "Art. 86 (EBNA 2026, p. 230)"
+      },
+      "discriminant": "odontotecnica",
+      "rule": "src/ccnl_engine/knowledge/agreement/metalmeccanico-artigianato.json",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sectors_absence_text.py::test_an_injury_of_a_dental_technician",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sectors_absence_text.py::test_the_top_up_of_an_injury_ends_on_the_150th_day[odontotecnica-1-True]",
+        "tests/knowledge/ccnl_engine/absence/test_metal_crafts_sectors_absence_text.py::test_the_top_up_of_an_injury_ends_on_the_150th_day[odontotecnica-3-False]"
+      ],
+      "remediation": "Recheck Art. 86 (EBNA 2026, p. 230) when the text changes."
     },
     {
       "id": "workplace_injury_operai_100",

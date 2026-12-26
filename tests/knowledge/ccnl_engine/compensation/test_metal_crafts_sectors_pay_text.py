@@ -236,3 +236,27 @@ def test_a_dental_worker_with_no_dates_at_all() -> None:
     )
     codes = {issue.code for issue in result.issues}
     assert "entry_level_start_unknown" in codes
+
+
+@pytest.mark.parametrize(
+    ("sector", "level", "five"),
+    [
+        ("orafi", "4", "111.55"),
+        ("orafi", "1", "167.85"),
+        ("odontotecnica", "4", "99.20"),
+        ("odontotecnica", "1S", "177.15"),
+        ("restauro", "4", "108.60"),
+        ("restauro", "1QS", "164.70"),
+    ],
+)
+def test_the_five_increments_of_the_sector(sector: str, level: str, five: str) -> None:
+    """Hired in January 2016: 5 x 22.31, 33.57, 19.84, 35.43, 21.72 and 32.94."""
+    category = WorkerCategory.QUADRO if level == "1QS" else WorkerCategory.IMPIEGATO
+    result = crafts_run(
+        sector=sector,
+        level=level,
+        category=category,
+        employment_period=EmploymentPeriod(date(2016, 1, 1)),
+    )
+
+    assert posted(result)["seniority"] == Decimal(five)

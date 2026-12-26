@@ -34,6 +34,7 @@ from ccnl_engine.events import (
     InsuredPermitKind,
     MaternityLeaveEvent,
     MilitaryRecallEvent,
+    OvertimeEvent,
     ParentalLeaveEvent,
     ParentalLeaveTaken,
     StudyPermitEvent,
@@ -213,3 +214,19 @@ def test_a_paid_leave_keeps_the_month_whole(
 
     assert crafts_run(month=6).period_gross == Decimal("1722.14")
     assert posted(crafts_run(unpaid, month=6))["evt0"] == Decimal(deducted)
+
+
+def test_the_rest_of_the_overtime_is_not_paid() -> None:
+    """Art. 22 (p. 118): "del 20% quale riposo compensativo non retribuito".
+
+    Ten hours of overtime, 124.43, are rested for two, 19.91; the ratei go on.
+    """
+    rest = AbsenceEvent(
+        date(2026, 6, 8), Decimal(2), suspends_accrual=False, no_pay_due=True
+    )
+    overtime = OvertimeEvent(date(2026, 6, 4), Decimal(10))
+    result = crafts_run(overtime, rest, month=6)
+    found = posted(result)
+
+    assert (found["evt0"], found["evt1"]) == (Decimal("124.43"), Decimal("19.91"))
+    assert result.extra_months == crafts_run(month=6).extra_months

@@ -2,7 +2,7 @@
 
 EBNA print of 2026, PDF pages.
 
-- Arts. 58 and 69, and the article on the ferie of the general part: "4 settimane",
+- Art. 18 ter (pp. 110-112): "4 settimane",
   20 days on five days a week and 24 on six; "25 giorni lavorativi" for the impiegati
   past 18 years; a twelfth for each month, "le frazioni di mese superiori ai 15
   giorni" as a month.

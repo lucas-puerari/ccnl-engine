@@ -2,10 +2,10 @@
 
 EBNA print of 2026, PDF pages.
 
-- Art. 61 (pp. 189-190): the operai have the whole net pay from the fourth day, from
+- Art. 58 (pp. 189-190): the operai have the whole net pay from the fourth day, from
   the first when the illness lasts more than seven days, "per la durata massima di 150
   giorni".
-- Art. 73 (p. 201): the impiegati up to five years the whole pay for two months and
+- Art. 65 (p. 199): the impiegati up to five years the whole pay for two months and
   half for four, past five years three and five.
 - Art. 27 point 17: the apprentices as the operai and the impiegati.
 
@@ -164,3 +164,27 @@ def test_how_long_the_place_is_kept(
     result = _ill(first, date(2026, 3, 31), month=3, category=category)
 
     assert ("sickness_beyond_comporto" in {i.code for i in result.issues}) is ended
+
+
+@pytest.mark.parametrize(
+    ("patron", "waiting", "top_up"),
+    [("06-24", "79.63", "71.58"), ("07-10", None, "71.58")],
+)
+def test_the_patron_saint_in_an_illness(
+    patron: str, waiting: str | None, top_up: str
+) -> None:
+    """Art. 18 bis (p. 109): Wednesday 24 June among five days ill, paid whole.
+
+    The third day has no INPS nor top-up in an illness of seven days or less: the
+    firm brings that day alone to "la retribuzione normale".
+    """
+    result = _ill(
+        date(2026, 6, 22),
+        date(2026, 6, 26),
+        month=6,
+        firm={"patron_saint_day": patron},
+    )
+    paid = _paid(result)
+
+    assert paid.get("crnz") == (Decimal(waiting) if waiting else None)
+    assert (paid["abs"], paid["intg"]) == (Decimal("398.19"), Decimal(top_up))

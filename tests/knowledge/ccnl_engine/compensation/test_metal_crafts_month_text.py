@@ -2,10 +2,10 @@
 
 EBNA print of 2026, PDF pages.
 
-- Art. 28: the hour is the month over 173.  Arts. 60 and 71: five increments every
+- Art. 28: the hour is the month over 173.  Arts. 57 and 64: five increments every
   two years, 21.72 at level 4.  Art. 24: a part time is paid by its hours.
-- Arts. 59 and 70: the thirteenth is a month of the "retribuzione globale di fatto",
-  a twelfth for each month, a fraction past 15 days counting whole.
+- Arts. 29 bis and 29 ter: the thirteenth is a month of the "retribuzione globale di
+  fatto", a twelfth for each month, a fraction past 15 days counting whole.
 - Art. 18 bis: a holiday on a Sunday is a sixth of the week for the operai, a 26th of
   the month for the impiegati, the patron saint of these alone; 4 November is kept on
   the first Sunday of the month.
@@ -33,6 +33,7 @@ from ccnl_engine import (
 )
 from ccnl_engine.inputs import (
     Apprentice,
+    EarnedIncrements,
     EmploymentPeriod,
     NoPensionFund,
     SeniorityFact,
@@ -77,6 +78,26 @@ def test_the_increments_of_two_years(
     assert posted(result).get("seniority", Decimal(0)) == Decimal(increments)
 
 
+def test_the_increments_of_who_was_there_in_1997() -> None:
+    """Arts. 57 and 64 (p. 187): 119.82 at level 4 in June 2000, stated by the firm.
+
+    Without the amount the run shows the 108.60 of the later staff and asks for it.
+    """
+    old = SeniorityFact(
+        375,
+        date(2026, 3, 1),
+        SenioritySource.EMPLOYER_RECORDS,
+        earned=EarnedIncrements(5, Decimal("119.82")),
+    )
+    period = _since(1994, 12)
+    unknown = crafts_run(employment_period=period)
+
+    assert "frozen_increments_unknown" in {i.code for i in unknown.issues}
+    assert posted(crafts_run(employment_period=period, seniority=old))[
+        "seniority"
+    ] == Decimal("119.82")
+
+
 @pytest.mark.parametrize(
     ("hired", "month", "increments"),
     [
@@ -115,6 +136,34 @@ def test_the_increment_of_an_apprentice(
     )
 
     assert sum(amounts(result, "seniority"), Decimal(0)) == Decimal(increments)
+
+
+@pytest.mark.parametrize(
+    ("ended", "sector", "increments"),
+    [
+        (date(2023, 12, 31), "metalmeccanica", "21.72"),
+        (date(2023, 12, 31), "orafi", "22.31"),
+        (date(2024, 3, 31), "metalmeccanica", None),
+        (date(2025, 6, 30), "metalmeccanica", None),
+    ],
+)
+def test_the_increments_after_an_apprenticeship(
+    ended: date, sector: str, increments: str | None
+) -> None:
+    """Art. 64 (p. 195) and art. 27 point 19 bis: hired in 2019, no month before.
+
+    The service of the increments "decorrerà dal momento del passaggio in qualifica",
+    from 1 January 2025 for who was in training then.
+    """
+    result = crafts_run(
+        sector=sector,
+        contract_type=Apprentice(60, track="operai", training_ends_on=ended),
+        employment_period=_since(2019, 4),
+    )
+
+    assert posted(result).get("seniority") == (
+        Decimal(increments) if increments else None
+    )
 
 
 def test_the_month_of_a_half_time() -> None:

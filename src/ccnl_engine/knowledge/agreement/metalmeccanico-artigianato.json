@@ -22,36 +22,30 @@
     ],
     "sources": [
       {
-        "document_id": "ebna-it-wp-content-uploads-2022-01-ccnl-artigianato-metalmeccanico-2021-pdf",
-        "title": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
-        "kind": "altro",
-        "url": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
-        "pages": [],
-        "published_on": "2021-12-17"
+        "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+        "title": "CCNL Area Meccanica artigianato 19 novembre 2024, stampa EBNA 2026",
+        "kind": "associazione",
+        "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+        "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936",
+        "pages": []
       },
       {
-        "document_id": "kitech-it-tabelle-retributive-metalmeccanici-artigianato",
-        "title": "https://www.kitech.it/tabelle-retributive-metalmeccanici-artigianato/",
-        "kind": "tabella_retributiva",
-        "url": "https://www.kitech.it/tabelle-retributive-metalmeccanici-artigianato/",
-        "pages": [],
-        "published_on": "2024-11-19"
+        "document_id": "ccnl-area-meccanica-artigianato-2024",
+        "title": "Accordo di rinnovo del CCNL Area Meccanica artigianato 19 novembre 2024 e verbale integrativo 25 novembre 2024 (scansione firmata)",
+        "kind": "associazione",
+        "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/11/CCNL-MEC-ART.19.11.2425.11.24-BW.pdf",
+        "published_on": "2024-11-25",
+        "sha256": "6f8424cb05c74d81e1a9e58f2b6c972f6f3d61a9639ded36b4c316e13a4e00e1",
+        "pages": []
       },
       {
-        "document_id": "eblart-it-scheda-ccnl-artigianato-metalmeccanici",
-        "title": "https://www.eblart.it/scheda-ccnl-artigianato-metalmeccanici/",
-        "kind": "tabella_retributiva",
-        "url": "https://www.eblart.it/scheda-ccnl-artigianato-metalmeccanici/",
-        "pages": [],
-        "published_on": null
-      },
-      {
-        "document_id": "direzionelavoro-it-ccnl-metalmeccanici-artigianato-tabelle-retributive",
-        "title": "https://www.direzionelavoro.it/ccnl-metalmeccanici-artigianato-tabelle-retributive/",
-        "kind": "tabella_retributiva",
-        "url": "https://www.direzionelavoro.it/ccnl-metalmeccanici-artigianato-tabelle-retributive/",
-        "pages": [],
-        "published_on": null
+        "document_id": "ccnl-area-meccanica-artigianato-ebna",
+        "title": "CCNL Area Meccanica artigianato, testo EBNA del CCNL 17 dicembre 2021 (EBAT Trentino)",
+        "kind": "associazione",
+        "url": "https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf",
+        "published_on": "2021-12-17",
+        "sha256": "f8cd3c42582324aa4484bb2bb9465a5a0a442467aae64e3ea3a1c57e089f3151",
+        "pages": []
       }
     ],
     "extraction": {
@@ -72,7 +66,15 @@
     "notes": [
       {
         "kind": "info",
-        "text": "CONGLOBATED MINIMUMS: base_salary values are conglobated minimum pay figures, incorporating base pay, contingenza and EDR in a single amount. Conglobation confirmed in force from 16.06.2011 (source: EBNA CCNL 17.12.2021, Art. 28 and attached tables). The separate monthly fixed allowances are EUR 70 for level 1Q and EUR 50 for level 1 only with funzioni direttive (Employment.roles contains 'funzioni_direttive'). The 2021 text states monthly amounts but not the number of instalments, TFR/absence incidence or apprentice entitlement; ordinary fixed-allowance defaults apply for the former, and the level-1 duty allowance is not scaled by the apprentice salary percentage (explicit flag false, provisional reading: the percentage is applied to the tabellare, not a separately listed duty allowance). The initial effective date is not stated: 2022-01-01 is the earliest salary period in this bundle covered by the 2021 text."
+        "text": "SCOPE: the crafts firms of metalworking and installation, goldsmiths, silversmiths and the like, dental laboratories and restoration of cultural heritage, whose associations are Confartigianato, CNA, Casartigiani and CLAAI. EmployerProfile.subsector is one of metalmeccanica, orafi, odontotecnica and restauro, each with its tables, increments, supplements, notice and allowances. Unstated, the run takes metalmeccanica and says so."
+      },
+      {
+        "kind": "info",
+        "text": "TEXTS: the CCNL printed by EBNA in 2026 (385 PDF pages), which joins the text of 17 December 2021 and the renewal of 19 November 2024 with the verbale of 25 November 2024; the signed scan of that renewal; the consolidated text filed at the CNEL (221687), read for the points where the print is in doubt. No later agreement was found on 26 December 2026."
+      },
+      {
+        "kind": "info",
+        "text": "CONGLOBATED MINIMUMS: the tabellare holds the old base pay, the contingenza and the EDR, one amount since 16 June 2011 (EBNA print of 2026, PDF p. 154). The allowance of EUR 70.00 of the quadri and that of EUR 50.00 of who has funzioni direttive (role 'funzioni_direttive'), arts. 18 and 22, pp. 107 and 120, are apart. The text gives a month's amount and does not say on how many months nor whether the TFR holds it: it is paid as an ordinary element of the pay, and is not reduced by the percentage of an apprentice."
       },
       {
         "kind": "info",
@@ -80,23 +82,23 @@
       },
       {
         "kind": "info",
-        "text": "AFAC TRANCHES: Accordo Fondo Anticipazione Contrattuale 21.12.2023, two tranches (01.12.2023, 01.04.2024). Values at 01.04.2024 cross-verified against kitech.it for all 8 levels."
+        "text": "ADVANCES OF 2023: the accord of 21 December 2023 raised the tabellare on 1 December 2023 and 1 April 2024. The table 'fino al 30 novembre 2024' of the renewal is the second one; the runs of 2026 and 2027 do not use it."
       },
       {
         "kind": "info",
-        "text": "2024 RENEWAL TRANCHES: agreement 19.11.2024 (operative 20.12.2024), four tranches (01.12.2024, 01.07.2025, 01.03.2026, 01.11.2026). All per-level amounts for all 8 levels confirmed from UILM national synthesis PDF (20250128 CCNL Artigianato area meccanica 2023-2026, url: https://www.uilmnazionale.it/). Values match kitech.it for levels verified there. All 4 tranches fully modelled with primary-source amounts."
+        "text": "RENEWAL OF 2024: four increases, on 1 December 2024, 1 July 2025, 1 March 2026 and 1 November 2026, for the four sectors. The tables are on the signed scan (PDF pp. 27-29) and in the print of EBNA of 2026 (pp. 149-152). The first column of the table of the Orafi in the print (p. 150) is wrong: the scan is followed."
       },
       {
         "kind": "info",
-        "text": "HOURLY DIVISOR: 173 hours/month (40h/week, Art. 28 CCNL 17.12.2021). Arithmetic monthly/hourly verification did not yield clean integer results on the available values; confirmation is based on the primary CCNL text."
+        "text": "HOURLY DIVISOR: 173 hours a month (art. 28, p. 147). Art. 28 has no divisor for a day: an absence is taken off by its hours over 173 (level 4 in March 2026: 76.62 on the minimum a day of eight hours), more than a 26th (63.73). The 26th is only the quota of the impiegati for a holiday on a Sunday (art. 18 bis, p. 110)."
       },
       {
         "kind": "info",
-        "text": "SENIORITY INCREMENTS: biennial, at most 5, fixed amounts of Art. 60 and 71 for the workers without a scatto on 27 November 1997 (EBNA text pp. 135-136, 143-145). Workers with earlier scatti keep the 5% mechanism and the maxima at 30 June 2000 (181,79 for the Primo livello to 101,22 for the Sesto), not modelled."
+        "text": "SENIORITY INCREMENTS: every two years, at most five, in fixed amounts (metalmeccanica arts. 57 and 64, p. 187; orafi p. 207; restauro p. 208; odontotecnica pp. 227 and 237). Who had the first one on 27 November 1997 (orafi 7 October 1998, odontotecnica 4 December 1998) keeps the maximum of an older table, 119.82 a month at level 4 in place of 108.60, and apart from it what was frozen before: the run asks for the amount (SeniorityFact.earned) and pays the later table without it. The months of an apprenticeship ended before 2025 mature none ('decorrerà dal momento del passaggio in qualifica', p. 195): who was kept on and is given as Permanent has them left out in SeniorityFact, 43.44 a month at level 4 for four years of training."
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP, OPERAI AND TECHNICAL EMPLOYEES (Art. 27 c. 7 and 9, signed text of 17 December 2021, CNEL 162281 p. 76, and the renewal of 19 November 2024, CNEL 197521 p. 6): 1st group (cat. 1, 2, 2bis, 3) and 2nd group (cat. 4, 5) of the Metalmeccanica e installazione di impianti sector, 5 years, by semester 70, 70, 75, 78, 80, 85, 88, 92, 100, 100% of the retribuzione tabellare of the destination level ('Per gli impiegati tecnici la durata massima è quella prevista dai rispettivi gruppi'). Track 'operai', destinations 5, 4, 3, 2bis, 2, 1. Since the 2015 reform level 6 cannot be a destination."
+        "text": "APPRENTICES, OPERAI AND TECHNICAL IMPIEGATI (art. 27 points 7 and 9, pp. 139-141; metalmeccanica, orafi, odontotecnica): five years, by half years 70, 70, 75, 78, 80, 85, 88, 92, 100 and 100% of the tabellare of the level of destination; track 'operai'. Never more than the net pay of the qualified worker: at level 4 in March 2026 the last year is 1,598.03 and not 1,656.98. The sixth level is no destination, nor is the 1Q."
       },
       {
         "kind": "info",
@@ -108,7 +110,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP, ADMINISTRATIVE EMPLOYEES: 'Per gli impiegati amministrativi di tutti i livelli di inquadramento la durata massima dell'apprendistato è di 3 anni' (Art. 27 c. 7, 2021 text p. 76), by semester 70, 70, 75, 80, 85, 90% (renewal 2024 p. 6), 100% thereafter; track 'impiegati', destinations 5, 4, 3, 2, 1 (Art. 17 places administrative work in categories 1 to 5, pp. 33-40; 2bis is for operai only, p. 34). Centralinisti: 'Per gli impiegati addetti al centralino la durata massima è di 2 anni', 70, 70, 75, 80% by semester; track 'impiegati_centralinisti', destination 5 (the 5th category of Art. 17, p. 40: 'attività di servizio con compiti esecutivi', the declaratoria whose example in the Orafi classification of the same CCNL, p. 49, is the 'Centralinista telefonico'). A level is shared by the tracks: the caller states the track (Apprentice.track) from the duties. Level 1Q (quadro) excluded."
+        "text": "APPRENTICES, OTHER TRACKS (art. 27 points 7, 9 and 9 bis, pp. 139-142): administrative impiegati three years at 70, 70, 75, 80, 85 and 90% ('impiegati'); switchboard two years at 70, 70, 75 and 80% ('impiegati_centralinisti', level 5). Restauro: level 2 five years at 80, 80, 85, 85, 90, 90, 95, 95, 100 and 100%, levels 3 to 5 as the operai, administration and services three years as the impiegati. The caller states the track from the duties. A title or a former apprenticeship makes the training six or twelve months shorter (pp. 137-140) and the suspensions of more than 15 days, 60 in all, longer: the caller states the end (Apprentice.training_ends_on) and the suspensions."
       },
       {
         "kind": "info",
@@ -132,16 +134,32 @@
       },
       {
         "kind": "info",
-        "text": "SICKNESS OF THE IMPIEGATI (Art. 73, PDF p. 147): the whole gross pay for 2 months and half for the next 4 up to 5 years of seniority, the whole for 3 months and half for the next 5 above, per illness; job kept 6 or 8 months for one illness and 10 months in the 24 before (work_rules.sickness_rules_by_category). The operai keep the rule of Art. 61."
+        "text": "SICKNESS: operai (art. 58, pp. 189-190; art. 71 for orafi and restauro) the whole net pay from the fourth day, from the first in an illness of more than seven days, for 150 days; job kept nine months, ten in 24 months for several illnesses. Impiegati (arts. 65 and 78, p. 199) the whole pay for two months and half for four, past five years three and five; job kept six or eight months, ten in 24. Odontotecnica (arts. 86 and 97, pp. 229-230 and 239) one rule for all, as the operai."
       },
       {
-        "kind": "source",
-        "text": "SCHOOL OBJECTIVES NOT MET (accordo interconfederale 1 febbraio 2018, point 9, PDF p. 95): 'nel caso di mancato raggiungimento degli obiettivi formativi scolastici, all'apprendista non spetta, per il successivo anno di apprendistato, l'avanzamento delle percentuali retributive, ma riceverà anche per il successivo anno di apprendistato la percentuale retributiva percepita durante l'anno precedente'. The caller states Apprentice.advancement_held and the engine pays the year at the rate of the year before (dual_apprenticeship.primo_livello.school_objectives_hold)."
+        "kind": "info",
+        "text": "SCHOOL OBJECTIVES NOT MET (accordo interconfederale of 1 February 2018 point 9, in art. 26, p. 133): 'nel caso di mancato raggiungimento degli obiettivi formativi scolastici, all'apprendista non spetta, per il successivo anno di apprendistato, l'avanzamento delle percentuali retributive, ma riceverà anche per il successivo anno di apprendistato la percentuale retributiva percepita durante l'anno precedente'. The caller states Apprentice.advancement_held and the engine pays the year at the rate of the year before (dual_apprenticeship.primo_livello.school_objectives_hold)."
       },
       {
         "kind": "info",
         "capability": "termination_notice",
-        "text": "TERMINATION NOTICE, limits: the restoration of cultural heritage (art. 81, p. 223) and the dental laboratories (arts. 91 and 99, pp. 232, 242) have tables of their own and other pay scales, not in this bundle. Levels 3 to 6 hold operai and impiegati: Employment.category selects the ladder, and the indemnity is in the TFR base for the impiegati alone (art. 67, p. 202). Notices given to operai before 1 March 2025 had other terms, not encoded."
+        "text": "TERMINATION NOTICE: the ladder follows the sector (EmployerProfile.subsector) and, in metalmeccanica, orafi and odontotecnica, the category: arts. 62 and 67 (pp. 192 and 202), 75 and 80 (pp. 212 and 222), 91 and 99 (pp. 232 and 242); Restauro has one table for all (art. 81, p. 223). Without the sector the run asks for it. The indemnity counts in the TFR of the impiegati alone (p. 202). At the end of an apprenticeship the notice starts from the day after the training (art. 27 point 19, p. 145, and art. 42 c. 4 D.Lgs. 81/2015). Notices given to operai before 1 March 2025 had other terms, not held."
+      },
+      {
+        "kind": "info",
+        "text": "PAID LEAVES WITHOUT AN EVENT: three days a year for a bereavement (art. 43, p. 174), the days of exam (art. 44), ten hours of assembly (art. 10, p. 36), the hours of the union officers (arts. 9 and 9 bis: five for each employee, three in the dental laboratories, sixteen at least), forty hours of the safety representative (allegato 2, p. 265), 25 and 16 hours of training (arts. 5 and 48), one of the three days at home after four months away (pp. 159-160), the half hour of the shifts (art. 18, p. 107): all paid, so the month stays whole and the caller states nothing. The run does not check their number. The unpaid ones are absences the caller states."
+      },
+      {
+        "kind": "info",
+        "text": "READINGS IN FAVOUR OF THE WORKER, level 4 in March 2026. (1) Restauro has no rates in art. 22: those of the Orafi (8.43 more for eight ordinary hours at night than the 15%). (2) The 8% of the Orafi for the Sunday with a rest elsewhere also to the operai (6.14 for eight hours). (3) The hours worked on a rest day are paid on top of the month also to the operai (79.64 for eight hours). (4) Odontotecnica: 'superiore a 7 (sette) giorni 9 (nove) giorni' (p. 230) as seven: the first days of an illness of eight or nine days (219.75). (5) Odontotecnica: the holiday hours of the impiegati at 45% on top of the hours and not at a 26th (p. 110), 60.92 against 13.28 for one hour. (6) Odontotecnica: the custody of precious metals, 'pari a quello previsto dall'art.145', as the 6% of the cash handling."
+      },
+      {
+        "kind": "info",
+        "text": "OTHER READINGS. The Quadro Super of Restauro has the 50.00 of p. 152 alone and its Quadro the 70.00 of p. 120: 20.00 or 70.00 a month more on other readings. The ordinary Sunday of an operaio of metalmeccanica with his rest on another day has no supplement (art. 22, p. 118). A third of the trasferta for the days in hospital is stated as a day with one meal (p. 158). The bank of hours left at the end of the year is paid in December. The union dues are withheld on twelve payslips, not on the 13th (art. 8, p. 35). A suspension the firm wants leaves the month of the impiegati of Orafi and Restauro whole (art. 83, p. 224): the caller states no absence."
+      },
+      {
+        "kind": "info",
+        "text": "BY SECTOR: the trasferta is that of art. 30 for metalmeccanica and of art. 30 bis for odontotecnica, 36.75 a day both; orafi and restauro have none in the text. The on-call pay (art. 31) is of metalmeccanica alone. The regional agreements (art. 7, pp. 34-35) may owe an element of their own: no table is held, the caller states the amount (IndividualElement)."
       }
     ]
   },
@@ -8408,7 +8426,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "6b2ebdb5afeaf2caf8de6e4502b1a13a24e13597ae69b3a1dcaa7977d496397c",
+    "source_hash": "a149e328b2d2895a963ec4a504008d5f28f5df5d430ee12f529eaf423a65c4fe",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -18428,7 +18446,7 @@
         "date": "2026-12-26",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The general clauses of the CCNL and those of the sector Metalmeccanica ed installazione di impianti, EBNA print of 2026: arts. 11, 12, 18 to 24, 27 to 34, 42 to 55 bis, 57, 58, 63 to 65, 68 and allegato 1 p. 255 (PDF pp. 36-43, 107-125, 136-147, 155-181, 185-203, 255); the scan of the signed renewal of 2024 for art. 55 bis (p. 17).",
+        "scope": "The general clauses of the CCNL and those of the sector Metalmeccanica ed installazione di impianti, EBNA print of 2026: arts. 7 to 12, 18 to 24, 26 to 37, 42 to 55 bis, 57, 58, 63 to 65, 68 and the allegati on pp. 255, 264-265, 341 and 358-367 (PDF pp. 34-43, 107-126, 129-147, 155-181, 185-203, 255); the scan of the signed renewal of 2024 for art. 55 bis (p. 17).",
         "independence": "same_process",
         "checked": [
           "parameters.health_funds",
@@ -18449,7 +18467,11 @@
           "work_rules.insured_absence.military_recall",
           "work_rules.insured_absence.parental_none",
           "work_rules.travel_allowance",
-          "work_rules.piecework"
+          "work_rules.piecework",
+          "work_rules.union_dues",
+          "work_rules.sickness_rules",
+          "work_rules.notice.apprentice_end_by_level",
+          "dual_apprenticeship"
         ],
         "outcome": "corrected",
         "sources": [
@@ -18465,7 +18487,10 @@
         "findings": [
           "The file did not enrol in SAN.ARTI. the fixed terms of at least twelve months, had no Fon.Te., no permits (32 and 16 hours), no premium of 10% for the part-timers and the flexible schedule, no on-call pay, no top-up in maternity, no cap of the fines, and kept the overtime in the TFR.",
           "The impiegati have five more days of ferie past 18 years of service.",
-          "No clause prices a day of absence: it was read as 1/26 of the month, and is now the hours not worked over 173."
+          "No clause prices a day of absence: it was read as 1/26 of the month, and is now the hours not worked over 173.",
+          "The union dues (arts. 8 and 8 bis, p. 35) were not withheld.",
+          "The top-up of the illness of the operai ends on the 150th day, and not after five months of 30 days stretched by the calendar.",
+          "The notice at the end of an apprenticeship ran before the end of the training: it starts the day after (art. 27 point 19, p. 145)."
         ]
       },
       {
@@ -18507,6 +18532,29 @@
           "The top-up of an injury of the operai of Orafi, Restauro and Odontotecnica ends on the 150th day.",
           "The print of EBNA has the first column of the table of the Orafi wrong: the signed scan gives the amounts.",
           "Art. 22 has no overtime rates for Restauro: those of the Orafi, in the same section, are taken, a declared reading."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-metal-crafts-census",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The coverage notes, the sources and the census, row by row, against the print of EBNA of 2026 (2026-12-26T20:17:10Z): the articles on pay, hours, absences and end of the employment read; the classification (pp. 47-104) and the training profiles (pp. 258-336) searched for amounts, hours and allowances, not read word by word; the annexes that are images read by OCR.",
+        "independence": "same_process",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          }
+        ],
+        "findings": [
+          "Notes of the first survey named third-party sites and rules now encoded: rewritten.",
+          "The CCNL has no clause for its workers paid by the hours worked beyond the 1 hour and 20 minutes for the Epiphany (p. 109): not owed on a monthly pay."
+        ],
+        "checked": [
+          "coverage.notes",
+          "meta.sources"
         ]
       }
     ],
