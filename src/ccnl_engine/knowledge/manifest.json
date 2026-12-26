@@ -779,7 +779,7 @@
       "valid_to": "2028-09-30",
       "ruleset_id": "ccnl/edilizia-artigianato-cna",
       "ruleset_version": "2026.2",
-      "source_hash": "bde531f2346203ccfb9660e4b5fa1b1ce19ea88a808b373bb4da006a4ed777dc",
+      "source_hash": "8674fd84cf778cc46d910af52fa492723ec11fac3117d6a999e252ee9daed4fb",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/edilizia-artigianato-cna.json.gz"
@@ -3338,7 +3338,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "72bf5fd4d7dc35f64e42a90b1c57635b7a8c974cb91b4c862136a993542f9773",
+      "source_hash": "2ea030e33e9af62e1ec275a579da6cc3f5ddb96a3049ab9558102148f0f4ae8c",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/edilizia-artigianato-cna.json.gz",

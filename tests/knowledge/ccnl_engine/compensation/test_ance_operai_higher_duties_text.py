@@ -97,7 +97,7 @@ def test_the_decision_names_the_hours() -> None:
     [
         (_THIRD, "2", "pays no more"),
         (_THIRD, "3", "pays no more"),
-        ("edilizia-artigianato-cna 3 operaio", "4", "hold no clause"),
+        ("edilizia-pmi-confapi-aniem 3 operaio", "4", "hold no clause"),
         ("edilizia-ance-impiegati 3 impiegato", "4", "by the hour of his level"),
     ],
 )

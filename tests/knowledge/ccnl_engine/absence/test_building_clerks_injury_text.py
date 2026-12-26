@@ -221,7 +221,7 @@ def test_a_missed_check_takes_the_pay_away(ccnl_id: str, left: str) -> None:
     assert _gross(_payslip(ccnl_id, missed)) == Decimal(left)
 
 
-@pytest.mark.parametrize("ccnl_id", [_CNA, _CONFAPI, _COOP])
+@pytest.mark.parametrize("ccnl_id", [_CONFAPI, _COOP])
 def test_a_missed_check_of_an_operaio_is_refused(ccnl_id: str) -> None:
     """The loss is not computed on the hourly coefficients: not in silence."""
     missed = SicknessEpisode(

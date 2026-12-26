@@ -274,11 +274,13 @@
         "section": "Art. 4"
       },
       "discriminant": "higher_duties_operai",
-      "rule": "No encoded Art. 4 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement temporary higher-duty rate and acquisition threshold. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_hours_at_a_higher_level"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "base_salary_hourly_impiegati",
@@ -289,11 +291,15 @@
         "section": "Art. 48"
       },
       "discriminant": "hourly_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#parameters.hourly_divisor.periods",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/parameters.hourly_divisor",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 48 (base_salary_hourly_impiegati) exercising the quoted rule and values through parameters.hourly_divisor.periods; no clause-specific collected test establishes this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_allowances_text.py::test_the_overtime_hour[plain]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_allowances_text.py::test_the_overtime_hour[cash]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_allowances_text.py::test_the_overtime_hour[graduate]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "base_salary_hourly_operai",
@@ -597,11 +603,13 @@
         "section": "Art. 8"
       },
       "discriminant": "overnight_site_operai",
-      "rule": "No encoded Art. 8 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/events (BonusEvent stated by the caller)",
       "calculation": "src/ccnl_engine: board_lodging",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €0.52 overnight site lump sum. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_nights_on_the_site"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "board_lodging_overnight_travel_operai",
@@ -689,11 +697,14 @@
         "section": "Art. 54"
       },
       "discriminant": "impiegati",
-      "rule": "No encoded Art. 54 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/levels",
       "calculation": "src/ccnl_engine: cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 8% cash handling supplement. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_allowances_text.py::test_the_allowance_of_the_role[5 impiegato cash_handler_with_error_liability-CASH_HANDLING-173.52]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_allowances_text.py::test_the_tredicesima_is_on_the_elements_1_to_12[cash]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "cassa_edile_accrual_net_1420",
@@ -890,11 +901,14 @@
         "section": "Art. 73"
       },
       "discriminant": "impiegati",
-      "rule": "No encoded Art. 73 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules/notice",
       "calculation": "src/ccnl_engine: death_benefit",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement statutory beneficiaries of TFR and notice. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_the_notice_to_the_heirs_and_for_a_late_pay[impiegato-death]",
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_the_notice_to_the_heirs_and_for_a_late_pay[impiegato-late_pay]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "death_benefit_operai",
@@ -905,11 +919,14 @@
         "section": "Art. 34"
       },
       "discriminant": "operai",
-      "rule": "No encoded Art. 34 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules/notice",
       "calculation": "src/ccnl_engine: death_benefit",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement payment of TFR and notice indemnity to beneficiaries. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_the_notice_to_the_heirs_and_for_a_late_pay[operaio-death]",
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_the_notice_to_the_heirs_and_for_a_late_pay[operaio-late_pay]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "early_retirement_fund_employer_020",
@@ -938,11 +955,14 @@
         "section": "Art. 77"
       },
       "discriminant": "diploma_impiegati",
-      "rule": "No encoded Art. 77 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/levels",
       "calculation": "src/ccnl_engine: education_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 8% for eligible diploma holders retained in third category. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_allowances_text.py::test_the_allowance_of_the_role[3 impiegato diplomato_tecnico_amministrativo-DIPLOMATO-114.14]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_allowances_text.py::test_the_allowance_of_the_role[4 impiegato diplomato_tecnico_amministrativo-DIPLOMATO-122.71]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "education_allowance_graduate_impiegati",
@@ -953,11 +973,13 @@
         "section": "Art. 77"
       },
       "discriminant": "graduate_impiegati",
-      "rule": "No encoded Art. 77 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/levels",
       "calculation": "src/ccnl_engine: education_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 5% for eligible graduates retained in second category. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_allowances_text.py::test_the_allowance_of_the_role[5 impiegato laureato_tecnico_amministrativo-LAUREATO-82.30]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "employment_fund_employer_010",
@@ -986,11 +1008,13 @@
         "section": "Art. 64"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#parameters.fourteenth_payment_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/parameters",
       "calculation": "src/ccnl_engine: fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 64 (fourteenth_month_impiegati) exercising the quoted rule and values through parameters.fourteenth_payment_day; no clause-specific collected test establishes this variant. Bundle pays on June 28 rather than the quoted June 30; reconcile timing."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_allowances_text.py::test_the_premio_annuo_counts_from_july"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "function_allowance_quadri",
@@ -1020,11 +1044,17 @@
         "section": "Art. 23"
       },
       "discriminant": "operai_extra_provinces",
-      "rule": "No encoded Art. 23 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
       "calculation": "src/ccnl_engine: hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement extra provincial hardship percentages. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_hardship[rain_and_digging]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_hardship[graves]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_hardship[graves_extra]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_hardship[water]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_hardship[two_together]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "hardship_allowance_operai_group_a",
@@ -1035,11 +1065,17 @@
         "section": "Art. 23"
       },
       "discriminant": "operai_group_a",
-      "rule": "No encoded Art. 23 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
       "calculation": "src/ccnl_engine: hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement group A hardship percentages by task. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_hardship[rain_and_digging]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_hardship[graves]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_hardship[graves_extra]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_hardship[water]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_hardship[two_together]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "hardship_allowance_tunnel_impiegati",
@@ -1050,11 +1086,14 @@
         "section": "Art. 53"
       },
       "discriminant": "tunnel_impiegati",
-      "rule": "No encoded Art. 53 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/levels",
       "calculation": "src/ccnl_engine: hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement €7.75 monthly tunnel allowance. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_allowances_text.py::test_the_allowance_of_the_role[5 impiegato lavori_galleria-GALLERIA-7.75]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_allowances_text.py::test_a_superminimo_absorbs_the_tunnel"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "hardship_allowance_tunnel_operai",
@@ -1065,11 +1104,13 @@
         "section": "Art. 23"
       },
       "discriminant": "tunnel_operai",
-      "rule": "No encoded Art. 23 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
       "calculation": "src/ccnl_engine: hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement locally-set tunnel and exceptional hardship rates. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_gallery_is_at_the_local_rate"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "healthcare_fund_sanedil_impiegati_026",
@@ -1214,11 +1255,14 @@
         "section": "Art. 29"
       },
       "discriminant": "operai",
-      "rule": "No encoded Art. 29 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules/marriage_leave",
       "calculation": "src/ccnl_engine: marriage_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 104-hour marriage leave and INPS offset. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_marriage_leave[whole]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_marriage_leave[half_time]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "maternity_full_pay",
@@ -1247,13 +1291,17 @@
         "section": "Art. 57"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.time_supplements.supplement_bands[9:12]",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
       "calculation": "src/ccnl_engine: night_work",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_cna.py::test_impiegato_night_base_leaves_out_the_scatti"
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_night[28%]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_night[16%_night_only_jobs]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_night[8%_guard]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_night[34%_impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_shifts[5 impiegato-night-10.03]"
       ],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 57 (night_work_impiegati) exercising the quoted rule and values through work_rules.time_supplements.supplement_bands[9:12]; the listed test covers only part of this variant."
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "night_work_night_watchman",
@@ -1264,11 +1312,13 @@
         "section": "Art. 8"
       },
       "discriminant": "night_watchman",
-      "rule": "No encoded Art. 8 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
-      "calculation": "src/ccnl_engine: night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 8% night-watchman supplement. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
+      "calculation": "8% of 8 hours at level 3: 7.19.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_night[8%_guard]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "night_work_operai",
@@ -1279,13 +1329,17 @@
         "section": "Art. 22"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.time_supplements.supplement_bands[1:4]",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
       "calculation": "src/ccnl_engine: night_work",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_cna.py::test_operaio_is_paid_the_riposi_and_the_cassa_edile"
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_night[28%]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_night[16%_night_only_jobs]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_night[8%_guard]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_shifts[3 operaio-day-10.79]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_shifts[3 operaio-night-12.59]"
       ],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 22 (night_work_operai) exercising the quoted rule and values through work_rules.time_supplements.supplement_bands[1:4]; the listed test covers only part of this variant."
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "overtime_impiegati",
@@ -1296,11 +1350,16 @@
         "section": "Art. 57"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 57 (overtime_impiegati) exercising the quoted rule and values through work_rules.time_supplements.overtime_bands; no clause-specific collected test establishes this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_overtime[5 impiegato-weekday-169.25]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_overtime[5 impiegato-night-184.30]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_overtime[5 impiegato-holiday-194.33]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_overtime[5 impiegato-night_holiday-213.13]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "overtime_operai_day",
@@ -1311,11 +1370,16 @@
         "section": "Art. 22"
       },
       "discriminant": "operai_day",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 22 (overtime_operai_day) exercising the quoted rule and values through work_rules.time_supplements.overtime_bands; no clause-specific collected test establishes this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_overtime[3 operaio-weekday-151.74]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_overtime[3 operaio-night-157.36]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_overtime[3 operaio-holiday-174.22]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_overtime[3 operaio-night_holiday-191.08]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "overtime_remodel_2026_250_hour_cap",
@@ -1341,11 +1405,13 @@
         "section": "Art. 47"
       },
       "discriminant": "saturday_sixth_day_impiegati",
-      "rule": "No encoded Art. 47 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify 8% sixth-day supplement. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_saturday_of_a_six_day_week[5 impiegato-8.02]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "overtime_saturday_sixth_day_operai",
@@ -1356,11 +1422,13 @@
         "section": "Art. 6"
       },
       "discriminant": "saturday_sixth_day_operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.time_supplements.supplement_bands[7]",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 6 (overtime_saturday_sixth_day_operai) exercising the quoted rule and values through work_rules.time_supplements.supplement_bands[7]; no clause-specific collected test establishes this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_saturday_of_a_six_day_week[3 operaio-7.19]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "part_time_proportional_pay",
@@ -1371,11 +1439,17 @@
         "section": "Art. 97"
       },
       "discriminant": "proportional_pay",
-      "rule": "No encoded Art. 97 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
       "calculation": "src/ccnl_engine: part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 97 (part_time_proportional_pay) values/conditions in the bundle and add an engine path and exact-CCNL test. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_hours_of_a_part_time[3 operaio-supplementare-134.88]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_hours_of_a_part_time[3 operaio-elastica_aumento-134.88]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_hours_of_a_part_time[3 operaio-elastica_collocazione-11.24]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_hours_of_a_part_time[5 impiegato-supplementare-150.45]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_hours_of_a_part_time[5 impiegato-elastica_collocazione-12.54]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "piecework_operai",
@@ -1386,11 +1460,13 @@
         "section": "Art. 16"
       },
       "discriminant": "operai",
-      "rule": "No encoded Art. 16 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
       "calculation": "src/ccnl_engine: piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement piecework 8% and associated worker 5% minima. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_profit_of_the_piecework"
+      ],
+      "remediation": "The caller states the profit; the engine does not compare it with the 8% on its own when none is stated."
     },
     {
       "id": "seniority_impiegati",
@@ -1493,11 +1569,15 @@
         "section": "Art. 27"
       },
       "discriminant": "part_time_operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.sickness_rules_by_category.operaio.hourly_employer_integration",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 27 (sickness_part_time_operai) exercising the quoted rule and values through work_rules.sickness_rules_by_category.operaio.hourly_employer_integration; no clause-specific collected test establishes this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_the_illness[whole]",
+        "tests/knowledge/ccnl_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_the_illness[after_an_absence]",
+        "tests/knowledge/ccnl_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_the_illness[half_time]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "sickness_probation_impiegati",
@@ -1542,11 +1622,13 @@
         "section": "Art. 86"
       },
       "discriminant": "paid_150_hours",
-      "rule": "No encoded Art. 86 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules/study_permits",
       "calculation": "src/ccnl_engine: study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 86 (study_leave_paid_150_hours) values/conditions in the bundle and add an engine path and exact-CCNL test. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_the_hours_of_study_are_150"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "sunday_holiday_holidays_operai",
@@ -1606,11 +1688,14 @@
         "section": "Art. 22"
       },
       "discriminant": "operai_festive_work",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.time_supplements.overtime_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 22 (sunday_holiday_operai_festive_work) exercising the quoted rule and values through work_rules.time_supplements.overtime_bands; no clause-specific collected test establishes this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_work_on_a_holiday[3 operaio-holiday-130.39]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_work_on_a_holiday[3 operaio-night_holiday-134.88]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "sunday_holiday_sunday_operai",
@@ -1621,11 +1706,14 @@
         "section": "Art. 10"
       },
       "discriminant": "sunday_operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.time_supplements.supplement_bands[5]",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 10 (sunday_holiday_sunday_operai) exercising the quoted rule and values through work_rules.time_supplements.supplement_bands[5]; no clause-specific collected test establishes this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_sunday_with_a_rest_on_another_day[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_edilizia_cna_hours_text.py::test_the_sunday_with_a_rest_on_another_day[shift]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "sunday_holiday_sunday_overlap_impiegati",
@@ -1653,11 +1741,13 @@
         "section": "Art. 51"
       },
       "discriminant": "impiegati",
-      "rule": "No encoded Art. 51 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/levels",
       "calculation": "src/ccnl_engine: supervisory_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 25% executive no-hours-limit allowance and superminimum offset. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_allowances_text.py::test_the_allowance_of_the_role[5 impiegato direttivo_senza_limitazione_orario-DIRETTIVO-542.24]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "team_leader_operai",
@@ -1668,11 +1758,15 @@
         "section": "Art. 77"
       },
       "discriminant": "operai",
-      "rule": "No encoded Art. 77 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/levels",
       "calculation": "src/ccnl_engine: team_leader",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 10% worker supervisor and qualified-worker floor. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_team_leaders[10%]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_team_leaders[14%]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_a_leader_of_the_first_level_has_the_pay_of_the_second"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "team_leader_railway_operai",
@@ -1683,11 +1777,15 @@
         "section": "Art. 77"
       },
       "discriminant": "railway_operai",
-      "rule": "No encoded Art. 77 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/levels",
       "calculation": "src/ccnl_engine: team_leader",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 10% railway supervisor and 14% for multiple groups. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_team_leaders[10%]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_team_leaders[14%]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_a_leader_of_the_first_level_has_the_pay_of_the_second"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "termination_notice_impiegati",
@@ -1717,11 +1815,15 @@
         "section": "Art. 46"
       },
       "discriminant": "impiegati_probation",
-      "rule": "No encoded Art. 46 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules/probation_exit",
       "calculation": "src/ccnl_engine: termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement probation termination pay until the half or end of month. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_the_end_in_the_probation[first_half]",
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_the_end_in_the_probation[second_half]",
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_the_end_in_the_probation[resignation]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "termination_notice_operai",
@@ -1750,11 +1852,14 @@
         "section": "Art. 3"
       },
       "discriminant": "operai_probation",
-      "rule": "No encoded Art. 3 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
       "calculation": "src/ccnl_engine: termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement trial-period notice exception with category-specific durations. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_an_operaio_in_the_probation_has_no_notice[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_an_operaio_in_the_probation_has_no_notice[death]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "termination_notice_overdue_payment_resignation",
@@ -1765,11 +1870,16 @@
         "section": "Art. 26"
       },
       "discriminant": "overdue_payment_resignation",
-      "rule": "No encoded Art. 26 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules/notice",
       "calculation": "src/ccnl_engine: termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement late-pay resignation entitlement to notice indemnity. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_the_notice_to_the_heirs_and_for_a_late_pay[impiegato-death]",
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_the_notice_to_the_heirs_and_for_a_late_pay[impiegato-late_pay]",
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_the_notice_to_the_heirs_and_for_a_late_pay[operaio-death]",
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_the_notice_to_the_heirs_and_for_a_late_pay[operaio-late_pay]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "termination_notice_resignation_impiegati",
@@ -1859,11 +1969,14 @@
         "section": "Art. 63"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#parameters.thirteenth_payment_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/parameters",
       "calculation": "src/ccnl_engine: thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 63 (thirteenth_month_impiegati) exercising the quoted rule and values through parameters.thirteenth_payment_day; no clause-specific collected test establishes this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_allowances_text.py::test_the_tredicesima_is_on_the_elements_1_to_12[plain]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_allowances_text.py::test_the_tredicesima_is_on_the_elements_1_to_12[cash]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "thirteenth_month_operai",
@@ -1936,11 +2049,13 @@
         "section": "Allegato S, Formazione e Inquadramento"
       },
       "discriminant": "saturday_no_overtime",
-      "rule": "No encoded Allegato S, Formazione e Inquadramento rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
       "calculation": "src/ccnl_engine: training_paid",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Allegato S, Formazione e Inquadramento (training_paid_saturday_no_overtime) values/conditions in the bundle and add an engine path and exact-CCNL test. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_a_course_on_a_saturday"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "training_safety_fund_employer_1_percent",
@@ -1998,11 +2113,13 @@
         "section": "Art. 52"
       },
       "discriminant": "own_vehicle_impiegati",
-      "rule": "No encoded Art. 52 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/compensation/individual/inputs.py (IndividualElement stated by the caller)",
       "calculation": "src/ccnl_engine: transport_expenses",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Support agreed reimbursement for use of employee vehicle. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_the_own_vehicle_is_an_agreed_amount"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "travel_allowance_impiegati",
@@ -2013,13 +2130,14 @@
         "section": "Art. 58"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules.travel_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules/travel_allowance",
       "calculation": "src/ccnl_engine: travel_allowance",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_cna.py::test_trasferta[impiegato_overnight]"
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_a_trasferta_adds_a_share_of_the_expenses[night]",
+        "tests/knowledge/ccnl_engine/termination/test_edilizia_cna_end_and_leaves_text.py::test_a_trasferta_adds_a_share_of_the_expenses[day]"
       ],
-      "remediation": "Add an exact edilizia-artigianato-cna test for Art. 58 (travel_allowance_impiegati) exercising the quoted rule and values through work_rules.travel_allowance; the listed test covers only part of this variant."
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "travel_allowance_new_sites_2025",
@@ -2062,11 +2180,16 @@
         "section": "Art. 24"
       },
       "discriminant": "railway_operai",
-      "rule": "No encoded Art. 24 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
       "calculation": "src/ccnl_engine: travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 15% railway site payment instead of ordinary travel allowance. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_rail_site",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_diaria[operaio]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_diaria[team_leader]",
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_the_diaria[rail_site]"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "travel_allowance_territory_floor",
@@ -2122,11 +2245,13 @@
         "section": "Art. 12"
       },
       "discriminant": "cigo_advance_operai",
-      "rule": "No encoded Art. 12 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules/insured_absence/weather_stop",
       "calculation": "src/ccnl_engine: wage_guarantee",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement advances of pending weather-related CIGO up to 150 hours. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_a_day_of_rain_on_the_site"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "wage_guarantee_forced_stoppage_operai",
@@ -2137,11 +2262,13 @@
         "section": "Art. 11"
       },
       "discriminant": "forced_stoppage_operai",
-      "rule": "No encoded Art. 11 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules/insured_absence/weather_stop",
       "calculation": "src/ccnl_engine: wage_guarantee",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement stoppage pay including waiting and CIGO differential. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_occasional_text.py::test_a_day_of_rain_on_the_site"
+      ],
+      "remediation": "No remediation for the tested clause."
     },
     {
       "id": "working_time_discontinuous_operai",
@@ -2247,11 +2374,15 @@
         "section": "Art. 28"
       },
       "discriminant": "part_time_operai",
-      "rule": "No encoded Art. 28 rule/value in src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#work_rules or parameters; no corresponding CCNL engine computation.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-artigianato-cna.json#/work_rules",
       "calculation": "src/ccnl_engine: workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify part-time injury basis. Encode the clause-specific values/conditions in the bundle, implement their engine computation and add an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_the_injury[whole]",
+        "tests/knowledge/ccnl_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_the_injury[after_an_absence]",
+        "tests/knowledge/ccnl_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_the_injury[half_time]"
+      ],
+      "remediation": "No remediation for the tested clause."
     }
   ]
 }
