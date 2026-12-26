@@ -127,7 +127,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP (art. 36 Parte I, art. 3 Parte II, renewal 18 November 2024): each row of the table is a track (artigiane groups 1-3 with their 'figure a 2/3 anni', impiegati amministrativi, PMI); the caller picks the track with Apprentice.track where a level has several. The training ends after the months of the track, and the worker kept on has the pay of the level from the next day. Art. 6-bis (renewal p. 8) prolongs it by the suspensions of at least 30 days in all, and a school title may shorten it by a year (pp. 7-8): the caller then states Apprentice.training_ends_on. Level 6 is not apprenticeable."
+        "text": "APPRENTICESHIP (art. 36 Parte I, art. 3 Parte II, renewal 18 November 2024): each row of the table is a track (artigiane groups 1-3 with their 'figure a 2/3 anni', impiegati amministrativi, PMI); the caller picks the track with Apprentice.track where a level has several. The training ends after the months of the track, and the worker kept on has the pay of the level from the next day. Art. 6-bis (renewal p. 8) prolongs it by a suspension for a crisis of at least 30 calendar days, reached also by adding up suspensions of more than 15 days each, and a school title 'attinente' shortens it by a year for the levels the clause names (pp. 7-8): the caller then states Apprentice.training_ends_on. Level 6 is not apprenticeable."
       },
       {
         "kind": "info",

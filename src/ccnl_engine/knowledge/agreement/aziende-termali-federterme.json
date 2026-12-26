@@ -77,7 +77,7 @@
       },
       {
         "kind": "info",
-        "text": "Seniority: 5 scatti biennali (cadence_months=24, maximum_count=5). Amounts from Art. 36 CCNL PDF page 46: 1SA/1SB=18.07, 1=16.01, 2=13.68, 3=12.13, 4S/4=11.62, 5=11.36, 6=10.58 EUR. PDF confirmed directly from scanned image. Art. 36, 2) and 3) (p. 46): on a change of level the increments matured stay at their amount and the next ones are of the new level, up to its maximum; the part of the two years run counts. The caller states them in SeniorityFact.earned and promotion."
+        "text": "Seniority: 5 scatti biennali (cadence_months=24, maximum_count=5). Amounts from Art. 36 CCNL PDF page 46: 1SA/1SB=18.07, 1=16.01, 2=13.68, 3=12.13, 4S/4=11.62, 5=11.36, 6=10.58 EUR. PDF confirmed directly from scanned image. Art. 36, 2) and 3) (p. 46): on a change of level the increments matured stay at their amount and the next ones are of the new level, up to the maximum amount of that level, what was matured before included; the part of the two years run counts. The caller states them in SeniorityFact.earned and promotion."
       },
       {
         "kind": "info",
@@ -97,7 +97,7 @@
       },
       {
         "kind": "source",
-        "text": "BILATERAL FUNDS (art. 1 declaration, PDF p. 10; art. 77, PDF pp. 67-68): the Osservatorio levy of 0.20% of paga base and contingenza (0.10% worker, 0.10% employer) and the health contribution of 10 euro employer and 2 euro worker are accrued. No EBITERME contribution beyond the 0.20% Osservatorio levy is owed: the signed text names the payments to EBITERME but fixes no separate amount (maintainer decision of 2026-12-05). The 15 euro of art. 77 III are a cost of the employer in the month of hiring, for a worker no earlier employer enrolled in the fund."
+        "text": "BILATERAL FUNDS (art. 1 declaration, PDF p. 10; art. 77, PDF pp. 67-68): the Osservatorio levy of 0.20% of paga base and contingenza (0.10% worker, 0.10% employer) and the health contribution of 10 euro employer and 2 euro worker are accrued. No EBITERME contribution beyond the 0.20% Osservatorio levy is owed: the signed text names the payments to EBITERME but fixes no separate amount (maintainer decision of 2026-12-05). The 10 and 2 euro are a month's share: the fund takes 144 euro a year in advance. The 15 euro of art. 77 III are owed 'all'atto dell'iscrizione': a cost of the employer in the month of hiring, a reading, for a worker no earlier employer enrolled in the fund."
       },
       {
         "kind": "simplification",
@@ -163,7 +163,7 @@
       },
       {
         "kind": "source",
-        "text": "AGREED ALLOWANCES (arts. 50, 52 and 59 II; PDF pp. 58-60): the lodging where there is none, the worker's own vehicle and the operaio's own tools are paid 'una indennità da concordarsi': the CCNL sets no amount and the caller states it as an IndividualElement."
+        "text": "AGREED ALLOWANCES (arts. 50, 52 and 59 II; PDF pp. 58-60): the worker's own vehicle and the operaio's own tools are paid 'una indennità da concordarsi'. The lodging is of the impiegato only, where the place of work has neither adequate lodging nor public transport to an inhabited centre, is more than 5 km from it and the employer gives no transport: 'un adeguato indennizzo'. The CCNL sets no amount for any of them and the caller states it as an IndividualElement."
       },
       {
         "kind": "info",
@@ -5308,7 +5308,7 @@
           "section": "Art. 24, XII; orario settimanale: art. 18, punto 1 (p. 32)",
           "quote": "Le suddette percentuali di maggiorazione saranno applicate sulla quota oraria della retribuzione mensile, ottenuta dividendo per 173,33 detta retribuzione mensile (e cioè minimo tabellare, eventuale superminimo, eventuali scatti di anzianità ed eventuale terzo elemento) più la contingenza."
         },
-        "transformation": "The plain hour is the monthly pay, the EDR of art. 83 included, over 173.33: c. XII sets the base of the percentages only. They are measured on its closed list, minimo, scatti and contingenza (premium_base of each overtime band, base of each supplement band), which does not name the EDR. The 6.5% of art. 25 is on the whole retribuzione. The other reading takes the EDR for the 'eventuale terzo elemento' and puts it in the base: 0.24 EUR more for ten hours at 40%. Art. 83 II gives the EDR to every worker under a name of its own.",
+        "transformation": "The plain hour is the monthly pay, the EDR of art. 83 included, over 173.33: c. XII sets the base of the percentages only. They are measured on its closed list, minimo, superminimo, scatti, eventuale terzo elemento and contingenza; the superminimo enters by individual_elements (premium_base of each overtime band, base of each supplement band), which does not name the EDR. The 6.5% of art. 25 is on the whole retribuzione. The other reading takes the EDR for the 'eventuale terzo elemento' and puts it in the base: 0.24 EUR more for ten hours at 40%. Art. 83 II gives the EDR to every worker under a name of its own.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",

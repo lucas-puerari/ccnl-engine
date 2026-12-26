@@ -63,7 +63,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SALARY MODEL: the contractual pay structure provides for a separate national base pay and contingenza. For engine purposes they are consolidated into base_salary (monthly total per tranche). The totals are read in the accordo integrativo of 26 June 2024 (pp. 1-2), the same as the FIPE pay tables. fixed_allowances models the function allowance for quadri: Qa=75 EUR and Qb=70 EUR, from Art. 154 of the CCNL of 8 February 2018 (CCNL 2024-2027).",
+        "text": "SALARY MODEL: the contractual pay structure provides for a separate national base pay and contingenza. For engine purposes they are consolidated into base_salary (monthly total per tranche). The totals are read in the accordo integrativo of 26 June 2024 (pp. 1-2), the same as the FIPE pay tables. fixed_allowances models the function allowance for quadri: Qa=75 EUR and Qb=70 EUR, from Art. 154 of the CCNL of 8 February 2018 (CCNL 2024-2027), 'assorbibile fino a concorrenza' by the better treatment the employer already gives the worker: what is absorbed is stated by the caller.",
         "capability": "base_salary",
         "monetary_impact": "no"
       },
@@ -79,7 +79,7 @@
       },
       {
         "kind": "info",
-        "text": "SENIORITY INCREMENTS: 6 quadrennial increments (48 months). Per-level amounts from FIPE pay tables (fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf). Paid over 14 monthly instalments."
+        "text": "SENIORITY INCREMENTS: 6 quadrennial increments (48 months). Per-level amounts of art. 182 of the CCNL of 8 February 2018 (PDF pp. 126-127), paid from the first day of the month after. Paid over 14 monthly instalments."
       },
       {
         "kind": "info",
@@ -107,7 +107,7 @@
       },
       {
         "kind": "source",
-        "text": "Art. 13 c. 10 of the renewal of 5 June 2024 (p. 7), with commi 5-8 of the CCNL 2018 (p. 29): the amounts of November 2027 (A and B 186, 1-3 158, 4-5 140, 6S-7 112) are parameters.equalisation_element. Approximated: the trigger, read from the second-level facts of 2026 where the text asks whether an agreement on the premio di risultato was defined by 31 October 2026 after a platform was presented; the eligibility of comma 5, read as in service in October 2027 with six months of service; the proportion to the days actually worked in 2026, counted in months of more than 15 days; the absorption of comma 8, which takes any individual or collective treatment granted after 1 June 2024 except the fixed amounts of collective agreements signed before 1 July 1993, the engine deducting only the individual elements. Not modelled: the welfare alternative of comma 11, the worker's choice to pay the amount to Fon.Te. (comma 12) and the crisis exemption of comma 13. Unlike the Federalberghi clause, art. 13 has no territorial floor. The four readings of art. 13 (trigger, eligibility, proportion, absorption) are the rule; the welfare alternative, the Fon.Te. choice and the crisis exemption are facts of the employer and the worker the caller states (maintainer decision of 2026-12-05)."
+        "text": "Art. 13 c. 10 of the renewal of 5 June 2024 (p. 7), with commi 5-8 of the CCNL 2018 (p. 29): the amounts of November 2027 (A and B 186, 1-3 158, 4-5 140, 6S-7 112) are parameters.equalisation_element. Approximated: the trigger, read from the second-level facts of 2026 where the text asks whether an agreement on the premio di risultato was defined by 31 October 2026 after a platform was presented; the eligibility of comma 5, 'in forza nel mese precedente la scadenza', read as in service in October 2027 with six months of service; the proportion to the days actually worked in 2026, counted in months of more than 15 days; the absorption of comma 8, which takes any individual or collective treatment granted after 1 June 2024 except the fixed amounts of collective agreements signed before 1 July 1993, the engine deducting only the individual elements. Not modelled: the welfare alternative of comma 11, the worker's choice to pay the amount to Fon.Te. (comma 12) and the crisis exemption of comma 13. Unlike the Federalberghi clause, art. 13 has no territorial floor. The four readings of art. 13 (trigger, eligibility, proportion, absorption) are the rule; the welfare alternative, the Fon.Te. choice and the crisis exemption are facts of the employer and the worker the caller states (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "info",

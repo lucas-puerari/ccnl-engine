@@ -79,7 +79,7 @@
             "section": "Parties; Art. 1 - Sfera di applicazione (as replaced)",
             "quote": "1) AZIENDE ALBERGHIERE [...] II) COMPLESSI TURISTICO - RICETTIVI DELL'ARIA APERTA [...] III) PORTI E APPRODI TURISTICI [...] IV) RIFUGI ALPINI"
           },
-          "transformation": "The scope of the 2010 text had seven points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
+          "transformation": "The scope of the 2010 text had eight points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
           "note": "The public establishments, the beaches and the day hotels that stand alone are in the CCNL of 8 February 2018 (FIPE, Angem, Legacoop). Those annexed to a hotel under its direct management stay here (art. 1 I b), at the hotel rules.",
           "extraction": {
             "method": "ai",
@@ -112,7 +112,7 @@
             "section": "Parties; Art. 1 - Sfera di applicazione (as replaced)",
             "quote": "1) AZIENDE ALBERGHIERE [...] II) COMPLESSI TURISTICO - RICETTIVI DELL'ARIA APERTA [...] III) PORTI E APPRODI TURISTICI [...] IV) RIFUGI ALPINI"
           },
-          "transformation": "The scope of the 2010 text had seven points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
+          "transformation": "The scope of the 2010 text had eight points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
           "note": "The collective catering is in the CCNL of 8 February 2018 (Angem, Legacoop).",
           "extraction": {
             "method": "ai",
@@ -145,7 +145,7 @@
             "section": "Parties; Art. 1 - Sfera di applicazione (as replaced)",
             "quote": "1) AZIENDE ALBERGHIERE [...] II) COMPLESSI TURISTICO - RICETTIVI DELL'ARIA APERTA [...] III) PORTI E APPRODI TURISTICI [...] IV) RIFUGI ALPINI"
           },
-          "transformation": "The scope of the 2010 text had seven points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
+          "transformation": "The scope of the 2010 text had eight points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
           "note": "The travel agencies are in the CCNL of 24 July 2019 (Fiavet), renewed on 26 July 2024.",
           "extraction": {
             "method": "ai",
@@ -5251,7 +5251,7 @@
       },
       {
         "kind": "info",
-        "text": "SUB-SECTOR: the lower paga base of Art. 152 c. 2 (renewal of 5 July 2024, p. 43) for the alberghi a una e due stelle and the campeggi up to 1200 presenze-licenza is the sibling turismo-federalberghi-alberghi-minori. PERIMETER: the scope is Art. 1 of the text of 5 July 2024 (pp. 4-5), signed by Federalberghi and Faita (p. 2). Inside: hotels, hostels, residences, holiday villages, room rentals, the restaurants, bars and beaches annexed to a hotel under its direct management, the open-air businesses, the tourist ports and moorings and the alpine huts. Only two of them have rules of their own and state a sub-sector: 'aria_aperta' and 'stabilimenti_balneari' (annexed). The others state none. Outside, since their employers signed another CCNL: the public establishments, the beaches and the day hotels that stand alone (pubblici-esercizi-fipe-angem), the collective catering (pubblici-esercizi-fipe-angem-ristorazione-collettiva) and the travel agencies (agenzie-viaggio-fiavet): a run that states one of them is refused with the CCNL that governs it. A beach that stands alone and states 'stabilimenti_balneari' cannot be told from an annexed one: it belongs to the CCNL of the public establishments."
+        "text": "SUB-SECTOR: the lower paga base of Art. 152 c. 2 (renewal of 5 July 2024, p. 43) for the alberghi a una e due stelle and the campeggi up to 1200 presenze-licenza is the sibling turismo-federalberghi-alberghi-minori. The clause leaves out the hostels, the bed and breakfast, the affittacamere and the jobs of cuoco, cameriere and barista it names: they stay here. PERIMETER: the scope is Art. 1 of the text of 5 July 2024 (pp. 4-5), signed by Federalberghi and Faita (p. 2). Inside: hotels, hostels, residences, holiday villages, room rentals, the restaurants, bars and beaches annexed to a hotel under its direct management, the open-air businesses, the tourist ports and moorings and the alpine huts. Only two of them have rules of their own and state a sub-sector: 'aria_aperta' and 'stabilimenti_balneari' (annexed). The others state none. Outside, since their employers signed another CCNL: the public establishments, the beaches and the day hotels that stand alone (pubblici-esercizi-fipe-angem), the collective catering (pubblici-esercizi-fipe-angem-ristorazione-collettiva) and the travel agencies (agenzie-viaggio-fiavet): a run that states one of them is refused with the CCNL that governs it. A beach that stands alone and states 'stabilimenti_balneari' cannot be told from an annexed one: it belongs to the CCNL of the public establishments."
       },
       {
         "kind": "source",
@@ -5317,7 +5317,7 @@
       },
       {
         "kind": "info",
-        "text": "EXTENDED FLEXIBILITY (Art. 114 c. 5, 2010 text, Federalberghi copy, PDF pp. 117-118): a worker on a programme of twelve and twenty-four weeks takes 116 hours of permits a year instead of the 104 of Art. 111 (108 in the stabilimenti balneari). State the role flessibilita_estesa in Employment.roles for the months of the year the programme covers: without it, or with the roles not stated, the ordinary pool accrues and no issue says so."
+        "text": "EXTENDED FLEXIBILITY (Art. 114 c. 5, 2010 text, Federalberghi copy, PDF pp. 117-118): a worker on a programme extended to twelve and twenty-four weeks by the procedure of the clause takes 116 hours of permits a year instead of the 104 of Art. 111 (108 in the stabilimenti balneari). State the role flessibilita_estesa in Employment.roles for the months of the year the programme covers: without it, or with the roles not stated, the ordinary pool accrues and no issue says so."
       },
       {
         "kind": "info",

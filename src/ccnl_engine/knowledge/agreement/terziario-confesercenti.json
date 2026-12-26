@@ -33,7 +33,7 @@
       },
       {
         "document_id": "confesercenti-it-wp-content-uploads-2023-01-ccnl_contratto-collettivo-nazionale-",
-        "title": "Testo Unico 12 dicembre 2019 (sha256 18a2f10c...), the text before the one of 27 February 2026: Tabella I (p. 347), the base salaries from 1 January 2020.",
+        "title": "Testo Unico 12 dicembre 2019 (sha256 18a2f10c...), the text before the one of 27 February 2026: Tabella I (p. 347), the base salaries in force from 1 August 2017, here from 1 January 2020.",
         "kind": "altro",
         "url": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
         "pages": [],
@@ -5743,7 +5743,7 @@
     "notes": [
       {
         "kind": "source",
-        "text": "Base salary table effective from 01.01.2020 (Table I, CCNL 12.12.2019, confesercenti.it PDF)."
+        "text": "Base salary: Tabella I of the CCNL of 12 December 2019 (p. 347), printed as 'vigente dal 1° agosto 2017'. The file starts on 1 January 2020."
       },
       {
         "kind": "source",
@@ -5751,7 +5751,7 @@
       },
       {
         "kind": "source",
-        "text": "Seniority increment amounts from Art. 209 of the text of 2026, effective from 01.01.1990 (triennial, max 10)."
+        "text": "Seniority increment amounts from Art. 209 of the text of 2026, whose amounts are those in force from 1 January 1990: ten at most, one every three years, paid from the first day of the month after."
       },
       {
         "kind": "source",
@@ -5859,7 +5859,7 @@
       },
       {
         "kind": "info",
-        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 70): modelled in dual_apprenticeship (first level 50/50/65/70% of the qualified worker's pay by year of the contract, third level two then one level below the destination by half of the programme; training at the employer 10%, school hours unpaid). The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer rate of INPS circ. 108/2018 par. 3.4 (5%, or the 1.5% and 3% of a firm with up to nine employees in the first two years), without NASpI, the 0.30% and the dismissal contribution."
+        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 70): modelled in dual_apprenticeship (first level 50/50/65/70% of the qualified worker's pay by year of the contract, on the hours at the employer beyond those of the training plan, third level two then one level below the destination by half of the programme; training at the employer 10%, school hours unpaid). The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer rate of INPS circ. 108/2018 par. 3.4 (5%, or the 1.5% and 3% of a firm with up to nine employees in the first two years), without NASpI, the 0.30% and the dismissal contribution."
       },
       {
         "kind": "source",
@@ -5873,7 +5873,7 @@
         "kind": "simplification",
         "capability": "base_salary",
         "monetary_impact": "yes",
-        "text": "INDENNITÀ DI VACANZA CONTRATTUALE (art. 4, pp. 17-18): the CCNL expires on 31 March 2027 (art. 261). Without a renewal, 'dopo un periodo di sei mesi dalla data di scadenza del CCNL', or from the platform when later, the worker is owed 'un elemento provvisorio della retribuzione (c.d. indennità di vacanza contrattuale), per quattordici mensilità', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The forecast of 2027 is not published and the renewal is not known: the runs from 1 October 2027 do not hold it.",
+        "text": "INDENNITÀ DI VACANZA CONTRATTUALE (art. 4, pp. 17-18): the economic part of the CCNL expires on 31 March 2027 (art. 261), and the contract renews itself 'se non disdetto' six months before. Without a renewal, 'dopo un periodo di sei mesi dalla data di scadenza del CCNL', or from the platform when later, the worker is owed 'un elemento provvisorio della retribuzione (c.d. indennità di vacanza contrattuale), per quattordici mensilità', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The forecast of 2027 is not published and the renewal is not known: the runs from 1 October 2027 do not hold it.",
         "limitation": {
           "variant": "vacancy_allowance_2027",
           "applies_when": {
@@ -5895,7 +5895,7 @@
       {
         "kind": "info",
         "capability": "termination_notice",
-        "text": "CONVENTIONAL SENIORITY (Allegato 6, art. 108 of the CCNL of 1994, p. 206): 'agli effetti del preavviso o della relativa indennità sostitutiva', one year for the war disabled, six months for each decoration or wound of war, six months for each year of campaign (three for a part of more than six months), together up to thirty-six months. The caller states the sum as NoticeIndemnityEvent.conventional_seniority_months: the titles, declared at the hire on pain of loss, and their use once in a career are facts of the worker. DECLARED READING: they lengthen the notice the employer owes; the text does not say whether they lengthen that of a resignation too, which stays as it is (the reading more favourable to the worker)."
+        "text": "CONVENTIONAL SENIORITY (Allegato 6, art. 108 of the CCNL of 1994, p. 206): 'agli effetti del preavviso o della relativa indennità sostitutiva', one year for the war disabled, six months for each decoration or wound of war, six months for each year of campaign (three for a part 'superiori ad almeno sei mesi'), together up to thirty-six months. The caller states the sum as NoticeIndemnityEvent.conventional_seniority_months: the titles, declared at the hire on pain of loss, and their use once in a career are facts of the worker. DECLARED READING: they lengthen the notice the employer owes; the text does not say whether they lengthen that of a resignation too, which stays as it is (the reading more favourable to the worker)."
       },
       {
         "kind": "info",

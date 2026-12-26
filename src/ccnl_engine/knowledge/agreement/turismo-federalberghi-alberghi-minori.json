@@ -79,7 +79,7 @@
             "section": "Parties; Art. 1 - Sfera di applicazione (as replaced)",
             "quote": "1) AZIENDE ALBERGHIERE [...] II) COMPLESSI TURISTICO - RICETTIVI DELL'ARIA APERTA [...] III) PORTI E APPRODI TURISTICI [...] IV) RIFUGI ALPINI"
           },
-          "transformation": "The scope of the 2010 text had seven points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
+          "transformation": "The scope of the 2010 text had eight points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
           "note": "The public establishments, the beaches and the day hotels that stand alone are in the CCNL of 8 February 2018 (FIPE, Angem, Legacoop). Those annexed to a hotel under its direct management stay here (art. 1 I b), at the hotel rules.",
           "extraction": {
             "method": "ai",
@@ -112,7 +112,7 @@
             "section": "Parties; Art. 1 - Sfera di applicazione (as replaced)",
             "quote": "1) AZIENDE ALBERGHIERE [...] II) COMPLESSI TURISTICO - RICETTIVI DELL'ARIA APERTA [...] III) PORTI E APPRODI TURISTICI [...] IV) RIFUGI ALPINI"
           },
-          "transformation": "The scope of the 2010 text had seven points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
+          "transformation": "The scope of the 2010 text had eight points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
           "note": "The collective catering is in the CCNL of 8 February 2018 (Angem, Legacoop).",
           "extraction": {
             "method": "ai",
@@ -145,7 +145,7 @@
             "section": "Parties; Art. 1 - Sfera di applicazione (as replaced)",
             "quote": "1) AZIENDE ALBERGHIERE [...] II) COMPLESSI TURISTICO - RICETTIVI DELL'ARIA APERTA [...] III) PORTI E APPRODI TURISTICI [...] IV) RIFUGI ALPINI"
           },
-          "transformation": "The scope of the 2010 text had seven points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
+          "transformation": "The scope of the 2010 text had eight points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
           "note": "The travel agencies are in the CCNL of 24 July 2019 (Fiavet), renewed on 26 July 2024.",
           "extraction": {
             "method": "ai",
@@ -5032,7 +5032,7 @@
       },
       {
         "kind": "info",
-        "text": "EXTENDED FLEXIBILITY (Art. 114 c. 5, 2010 text, Federalberghi copy, PDF pp. 117-118): a worker on a programme of twelve and twenty-four weeks takes 116 hours of permits a year instead of the 104 of Art. 111 (108 in the stabilimenti balneari). State the role flessibilita_estesa in Employment.roles for the months of the year the programme covers: without it, or with the roles not stated, the ordinary pool accrues and no issue says so."
+        "text": "EXTENDED FLEXIBILITY (Art. 114 c. 5, 2010 text, Federalberghi copy, PDF pp. 117-118): a worker on a programme extended to twelve and twenty-four weeks by the procedure of the clause takes 116 hours of permits a year instead of the 104 of Art. 111 (108 in the stabilimenti balneari). State the role flessibilita_estesa in Employment.roles for the months of the year the programme covers: without it, or with the roles not stated, the ordinary pool accrues and no issue says so."
       },
       {
         "kind": "info",

@@ -43,7 +43,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "SALARY MODEL: conglobated retribuzione globale (TABELLA A — Lavoratori Conviventi, Art. 14 Co.1 lett. a CCNL). Values confirmed from official Domina salary table PDF (TABELLA-minimi-retributivi-2026.pdf, effective 01/01/2026, ISTAT +1.00%). Source is signatory employer association — primary source."
+        "text": "SALARY MODEL: conglobated retribuzione globale (Tabella A, lavoratori conviventi, art. 14 c. 1 lett. a CCNL of 28 October 2025). Values of 2026 from the table of the Commissione nazionale signed on 11 February 2026 and published by the Ministero del Lavoro."
       },
       {
         "kind": "info",
@@ -63,15 +63,15 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP: none. Domestic workers are excluded from D.lgs. 81/2015 Art. 47 apprenticeship provisions."
+        "text": "APPRENTICESHIP: none. The CCNL of 28 October 2025 has no apprenticeship: no title, duration or pay for it."
       },
       {
         "kind": "info",
-        "text": "D/DS INDENNITÀ DI FUNZIONE: 207.69 EUR/month (Art. 34 CCNL) for levels D and DS only. Modelled as fixed_allowance (no role restriction — applies to all workers at those levels). Confirmed from Domina official table."
+        "text": "D/DS INDENNITÀ DI FUNZIONE: 207.69 EUR/month (Art. 34 CCNL) for levels D and DS only. Modelled as fixed_allowance (no role restriction — applies to all workers at those levels). The amount is that of the table of the Commissione nazionale of 11 February 2026."
       },
       {
         "kind": "info",
-        "text": "CNEL code H501 confirmed: lavoro-economia.it explicitly lists 'CCNL Lavoro Domestico (Colf e Badanti) [Cnel: H501]'. Also confirmed via kitech.it. CNEL archive verification not attempted (had returned 404 previously)."
+        "text": "CNEL CODE: H501, archive of the CNEL, deposit 245143 (CCNL of 28 October 2025) and deposit 245798 (table of the minimums of 2026)."
       },
       {
         "kind": "simplification",
@@ -107,7 +107,7 @@
       },
       {
         "kind": "info",
-        "text": "Livello Unico (811.09) is a special sub-under-18 level excluded from this model — single-source, limited coverage."
+        "text": "LIVELLO UNICO: the 811.09 of Tabella E is the monthly pay of the presenza notturna (art. 11), carried by the level PRESENZA_NOTTE. It is no level of Tabella A."
       },
       {
         "kind": "source",
@@ -162,7 +162,7 @@
       },
       {
         "kind": "simplification",
-        "text": "The cash indennita sostitutiva of board and lodging is not paid for the days the convivente does not take them: ferie (Art. 17 c. 7), sospensioni extraferiali (Art. 18 c. 1), congedo matrimoniale (Art. 24 c. 2), malattia and infortunio outside hospital (Art. 27 c. 9, Art. 29 c. 7). The request states those days with BoardLodgingEvent, and the engine pays the value in kind over 30 for each of them.",
+        "text": "The cash indennità sostitutiva of board and lodging is owed for the days on which the convivente does not take them: ferie (Art. 17 c. 7), sospensioni extraferiali (Art. 18 c. 1), congedo matrimoniale (Art. 24 c. 2), malattia and infortunio outside hospital (Art. 27 c. 9, Art. 29 c. 7). The request states those days with BoardLodgingEvent, and the engine pays the value in kind over 30 for each of them.",
         "capability": "base_salary",
         "monetary_impact": "unknown",
         "limitation": {
@@ -199,7 +199,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 27 c. 6: the comporto is 50% longer for an oncological illness certified by the ASL. The sickness bands carry it (serious_comporto_days 15, 68 and 270 days, the periods of c. 4 raised by 50%) and apply it when the episode states SicknessEpisode.serious_illness. History: the review of 2026-10-30 found the ordinary comporto applied to such an episode; resolved since by those bands.",
+        "text": "Art. 27 c. 6: the comporto is 50% longer for an oncological illness certified by the ASL. The sickness bands carry it (serious_comporto_days 15, 68 and 270 days, the periods of c. 4 raised by 50%) and apply it when the episode states SicknessEpisode.serious_illness.",
         "capability": "sickness",
         "monetary_impact": "unknown",
         "limitation": {
@@ -231,7 +231,7 @@
       },
       {
         "kind": "simplification",
-        "text": "ANNUAL MINIMI: the minimi of the CCNL are updated every year from 1 January by the Commissione nazionale (Art. 38, ISTAT variation of the consumer prices); the bundle holds the table of 2026. From 1 January 2027 the amounts are those of 2026 until the 2027 table is published and added, so a 2027 run is not payable. The hourly values of work_rules.presence_work (Tabella C, art. 11 c. 2) are those of the 2026 table too.",
+        "text": "ANNUAL MINIMI: the minimi of the CCNL are updated every year from 1 January by the Commissione nazionale (Art. 38, ISTAT variation of the consumer prices); the bundle holds the table of 2026. Art. 55 c. 1 (PDF p. 47) also prints the increases of the renewal: for level B super of Tabella A 30.00 from 1 January 2027, 15.00 from 1 January 2028 and 15.00 from 1 September 2028, in proportion for the other levels and tables. They are not in the bundle, since the amounts of 2027 depend on the ISTAT variation too. From 1 January 2027 the amounts are those of 2026 until the 2027 table is published and added, so a 2027 run is not payable. The hourly values of work_rules.presence_work (Tabella C, art. 11 c. 2) are those of the 2026 table too.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {

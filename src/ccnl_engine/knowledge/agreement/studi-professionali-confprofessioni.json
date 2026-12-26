@@ -84,7 +84,7 @@
       },
       {
         "kind": "info",
-        "text": "BILATERAL CONTRIBUTION: EBIPRO and CADIPROF are paid with a unified contribution of EUR 29 a month for 12 months, EUR 2 of it by the worker (Art. 13), modelled as the contractual funds cadiprof (20 EUR, health fund) and ebipro (7 + 2 EUR); an employer outside the bilateral system owes the worker 43 EUR for 14 months instead. The CADIPROF enrolment of EUR 24 (Art. 16) is posted once, in the month of the hiring of a worker no earlier studio enrolled."
+        "text": "BILATERAL CONTRIBUTION: EBIPRO and CADIPROF are paid with a unified contribution of EUR 29 a month for 12 months, EUR 2 of it by the worker (Art. 13), modelled as the contractual funds cadiprof (20 EUR, health fund) and ebipro (7 + 2 EUR); an employer outside the bilateral system owes the worker 43 EUR for 14 months, in the TFR too, and 'oltre al suddetto importo' refunds the cost of the benefits the worker would have had, which the caller states. The CADIPROF enrolment of EUR 24 (Art. 16) is 'una tantum' for each beneficiary: posted once, in the month of the hiring, for a worker no earlier studio enrolled, a reading."
       },
       {
         "kind": "info",
@@ -110,7 +110,7 @@
       },
       {
         "kind": "info",
-        "text": "FLEXIBILITY PERMITS (Art. 92, pp. 47-48): in a yearly programme of flexibility (EmployerProfile.flexibility_programme_month) a week over 40 hours earns 30 minutes of permit up to 44 hours and 60 minutes up to 48 (FlexibilityWeekEvent: the hours worked), not absorbed by other reductions; the hours not taken are paid with the 15% overtime premium of Art. 95 (OT_DIURNO) on the pay of the sixth month after the last month of the programme year, and at the end of the employment. A week over 48 hours is outside the regime and earns nothing. The unused ROL and ex festività are paid at the deadline of Art. 91 c. 5 and the holidays on a Sunday by Art. 97 C.",
+        "text": "FLEXIBILITY PERMITS (Art. 92, pp. 47-48): in a yearly programme of flexibility (EmployerProfile.flexibility_programme_month) a week over 40 hours earns 30 minutes of permit up to 44 hours and 60 minutes up to 48 (FlexibilityWeekEvent: the hours worked), not absorbed by other reductions; the hours not taken are paid with the 15% overtime premium of Art. 95 (OT_DIURNO) 'entro e non oltre il sesto mese successivo' to the programme year: the engine pays them in the sixth month, or at the end of the employment. A week over 48 hours is outside the regime and earns nothing. The unused ROL and ex festività are paid at the deadline of Art. 91 c. 5 and the holidays on a Sunday by Art. 97 C.",
         "capability": "leave"
       },
       {
@@ -119,7 +119,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 58: the indennità di disponibilità of the lavoro intermittente, 30%.",
+        "text": "Art. 58: the indennità di disponibilità of the lavoro intermittente, owed only to who guarantees the availability: at least 30% of the normal pay with the ratei of the extra months. The engine pays the 30%.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -159,7 +159,7 @@
       },
       {
         "kind": "info",
-        "text": "Art. 110(8): compulsory maternity and paternity holiday top-ups are modelled for leave days."
+        "text": "Art. 110 c. 8: the holidays that fall in the compulsory maternity or paternity leave are topped up to 100% of the daily pay."
       },
       {
         "kind": "simplification",
@@ -189,7 +189,7 @@
       },
       {
         "kind": "info",
-        "text": "INTERMITTENT WORK (art. 58, text of April 2026, PDF pp. 80-81): state the role lavoro_intermittente and PeriodFacts.ordinary_hours_worked. A call revoked less than two hours before is paid as agreed, for a working day at least: the hours of that day, never less than 8, are stated among the hours worked. The run does not know of the revocation."
+        "text": "INTERMITTENT WORK (art. 58, text of April 2026, PDF pp. 80-81): state the role lavoro_intermittente and PeriodFacts.ordinary_hours_worked. A call revoked less than two hours before is paid as agreed, 'per almeno una giornata lavorativa': the caller states the hours of that day among the hours worked, 8 for a full-time day, a reading: the clause gives no number of hours. The run does not know of the revocation."
       },
       {
         "kind": "info",
