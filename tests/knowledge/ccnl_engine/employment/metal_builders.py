@@ -2,21 +2,24 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
 from ccnl_engine import EmployerProfile, Headcount
-from ccnl_engine.inputs import WorkerCategory
+from ccnl_engine.inputs import WeeklyHours, WorkerCategory
 from tests.knowledge.ccnl_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
-    from decimal import Decimal
-
     from ccnl_engine.event.types import WorkEvent
     from ccnl_engine.period.results import PeriodResult
 
-__all__ = ["METAL_CRAFTS", "crafts_run", "posted"]
+__all__ = ["HALF_TIME", "METAL_CRAFTS", "crafts_run", "posted"]
 
 METAL_CRAFTS = "metalmeccanico-artigianato"
+HALF_TIME: dict[str, Any] = {
+    "weekly_hours": WeeklyHours(Decimal(20)),
+    "full_time_weekly_hours": WeeklyHours(Decimal(40)),
+}
 
 
 def crafts_run(
@@ -25,11 +28,13 @@ def crafts_run(
     level: str = "4",
     category: WorkerCategory | None = WorkerCategory.OPERAIO,
     month: int = 3,
+    firm: dict[str, Any] | None = None,
     **fields: Any,  # noqa: ANN401
 ) -> PeriodResult:
     """Return a run of a crafts firm of ten workers, hired on 1 January 2020.
 
-    ``fields`` replaces fields of the ``Employment``.
+    ``fields`` replaces fields of the ``Employment``, ``firm`` adds facts of the
+    ``EmployerProfile``.
 
     Returns:
         The regular run of ``month``, March 2026 by default.
@@ -37,7 +42,9 @@ def crafts_run(
     return commercio_run(
         *events,
         month=month,
-        employer=EmployerProfile(headcount=Headcount(10), subsector=sector),
+        employer=EmployerProfile(
+            headcount=Headcount(10), subsector=sector, **(firm or {})
+        ),
         ccnl_id=METAL_CRAFTS,
         level_code=level,
         category=category,
