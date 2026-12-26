@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.handlers import EventEffect
@@ -147,3 +148,27 @@ def test_a_ccnl_that_frees_the_employer_owes_nothing() -> None:
         "ended_by_employer": "true",
     }
     assert effect.issues == []
+
+
+@pytest.mark.parametrize(
+    ("category", "codes"),
+    [
+        (WorkerCategory.IMPIEGATO, []),
+        (WorkerCategory.OPERAIO, ["notice_early_end_rule_missing"]),
+        (None, ["notice_early_end_rule_missing"]),
+    ],
+)
+def test_a_clause_of_some_categories(
+    category: WorkerCategory | None, codes: list[str]
+) -> None:
+    """Area meccanica artigianato art. 67: the impiegati alone; the others unsaid."""
+    freed = _rules().model_copy(
+        update={
+            "early_end_indemnity": False,
+            "early_end_categories": (WorkerCategory.IMPIEGATO, WorkerCategory.QUADRO),
+        }
+    )
+    effect = early_end_period(_EARLY, _commercio(rules=freed, category=category))
+
+    assert isinstance(effect, EventEffect)
+    assert [i.code for i in effect.issues] == codes
