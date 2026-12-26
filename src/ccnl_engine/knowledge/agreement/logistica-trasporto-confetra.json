@@ -9745,7 +9745,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "9e53f52a845a6376d0f3f90b2bfe7d5503dfe3c229fe00238b726fbcaa9d1460",
+    "source_hash": "3a1c4b87bfd57ab0aba753ae3d9897f9f6e4666b6b3b599c6b88c04fcd57113a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17799,7 +17799,8 @@
           "Words corrected on 26 December 2026, no value changed: note 3: note wrong: the file keeps the EPA apart from base_salary and fixed_allowances are not empty; note 7: note wrong: 230 is 140 of minimo and 90 of EPA; 290 is on no page.",
           "Names of earlier entries that the file no longer has, listed here under the current one: parameters.employer_funds (was parameters.pension_funds[PRIAMO]).",
           "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it.",
-          "4 October in a reduced sickness, section two: the list of the agreement does not have it. That the law does not add it is open: the second model finds that a pay paid by the month is not by that alone a pay 'in misura fissa'."
+          "4 October in a reduced sickness, section two: the list of the agreement does not have it. That the law does not add it is open: the second model finds that a pay paid by the month is not by that alone a pay 'in misura fissa'.",
+          "Names of notes and values that earlier entries use and the file no longer has, with what they stand for today, all listed here: coverage.notes.holiday_during_injury is note 0 (and 19); coverage.notes.coincident_holiday_payment is note 1."
         ]
       }
     ],

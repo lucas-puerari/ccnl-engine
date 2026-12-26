@@ -5051,7 +5051,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "8f1fdc3e236b9f48fedfacc0e168e94080c3baf4a16d6c183ee568a717d768d8",
+    "source_hash": "84ee6f5608a235bdfba74851114e1130d15b1aa6e1010324eca445260b822e09",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -8961,7 +8961,8 @@
           "The second model contradicts these notes; read again on the page, the file is right: note 12: the caller declares the hours; for night workers 23:30 to 6:30 as art. 218 says.",
           "Words corrected on 26 December 2026, no value changed: meta.other_subsectors: the 2010 scope has eight points, not seven.",
           "Names of earlier entries that the file no longer has, listed here under the current one: parameters.renewals (was renewals).",
-          "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it."
+          "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it.",
+          "Names of notes and values that earlier entries use and the file no longer has, with what they stand for today, all listed here: coverage.notes.hires_2016_ramp is note 11."
         ]
       }
     ]

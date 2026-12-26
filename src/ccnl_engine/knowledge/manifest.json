@@ -1394,7 +1394,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra-viaggiante",
       "ruleset_version": "2026.2",
-      "source_hash": "0d97efa848f34938f6d9609afafa83eac41b61bc76f52a09da46bd46328e85d2",
+      "source_hash": "73dc4c4c80012824ee8c9afaae3c15b4889effab4e9ad36c620b675bbb68f28e",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra-viaggiante.json.gz"
@@ -1411,7 +1411,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/logistica-trasporto-confetra",
       "ruleset_version": "2026.2",
-      "source_hash": "9e53f52a845a6376d0f3f90b2bfe7d5503dfe3c229fe00238b726fbcaa9d1460",
+      "source_hash": "3a1c4b87bfd57ab0aba753ae3d9897f9f6e4666b6b3b599c6b88c04fcd57113a",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/logistica-trasporto-confetra.json.gz"
@@ -1496,7 +1496,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "9a4e6ee3c591d1d88bfdff39b2176eb37d681dcaba18f83071f3680ef40108ac",
+      "source_hash": "0fd9cef2b9477e10c10f7b053642c15088db685fdd66a5876e704c3f80d5eaf4",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-confapi.json.gz"
@@ -2040,7 +2040,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/studi-professionali-confprofessioni",
       "ruleset_version": "2026.2",
-      "source_hash": "43108c63aba8d4b4214780d20f2a440b25dbdbc40a8f9db85b410eac17d51505",
+      "source_hash": "f5863b8eb06f0f6dc55263de18bac44d515e5fa4b2bbe0328e9359f38d5fa730",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/studi-professionali-confprofessioni.json.gz"
@@ -2210,7 +2210,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi-alberghi-minori",
       "ruleset_version": "2026.2",
-      "source_hash": "8f1fdc3e236b9f48fedfacc0e168e94080c3baf4a16d6c183ee568a717d768d8",
+      "source_hash": "84ee6f5608a235bdfba74851114e1130d15b1aa6e1010324eca445260b822e09",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/turismo-federalberghi-alberghi-minori.json.gz"

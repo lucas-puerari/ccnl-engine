@@ -2744,7 +2744,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "43108c63aba8d4b4214780d20f2a440b25dbdbc40a8f9db85b410eac17d51505",
+    "source_hash": "f5863b8eb06f0f6dc55263de18bac44d515e5fa4b2bbe0328e9359f38d5fa730",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6203,7 +6203,8 @@
           "The second model contradicts these notes; read again on the page, the file is right: note 0: only fixed allowance of the level tables; increments and bilateral amount are elsewhere in the file; note 6: open-ended is the band, not the contract; note 21: the note means that no maternity or sickness top-up is added; out of context it reads as a denial of the Sunday holiday: worth a clearer sentence.",
           "Names of earlier entries that the file no longer has, listed here under the current one: work_rules.leave_rules.permits (was work_rules.leave_rules.permits.ex_festivita.month_credit, work_rules.leave_rules.permits.rol.month_credit, work_rules.leave_rules.permits[ex_festivita].day_hours 8, work_rules.leave_rules.permits[rol] 40, work_rules.leave_rules.permits[rol].ramp).",
           "Not listed, read in part or not at all or a name that says nothing of the file today: work_rules.leave_rules.termination.permits_hourly false.",
-          "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it."
+          "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it.",
+          "Names of notes and values that earlier entries use and the file no longer has, with what they stand for today, all listed here: coverage.notes[LEAVE AT TERMINATION] is note 18; the parts of work_rules.leave_rules.permits are under that path."
         ]
       }
     ],

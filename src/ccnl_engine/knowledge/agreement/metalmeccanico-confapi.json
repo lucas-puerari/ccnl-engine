@@ -4862,7 +4862,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "9a4e6ee3c591d1d88bfdff39b2176eb37d681dcaba18f83071f3680ef40108ac",
+    "source_hash": "0fd9cef2b9477e10c10f7b053642c15088db685fdd66a5876e704c3f80d5eaf4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11614,7 +11614,8 @@
           "Readings that the second model contradicts and the file keeps, declared; open: note 21: the text makes the conto ore start after a check with INPS; the file applies it at once. It moves the date of payment, not the amount.",
           "Not listed, read in part or not at all or a name that says nothing of the file today: levels[9].fixed_allowances, work_rules.leave_rules.termination absent.",
           "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it.",
-          "Note 0, the EDR: the protocol of 1992 gives 20,000 lire a month for 13 months and art. 50 names the EDR beside the minimi; that every level has it at 10.33 euro is on no page of this contract: a conversion and a reading of ours."
+          "Note 0, the EDR: the protocol of 1992 gives 20,000 lire a month for 13 months and art. 50 names the EDR beside the minimi; that every level has it at 10.33 euro is on no page of this contract: a conversion and a reading of ours.",
+          "Names of notes and values that earlier entries use and the file no longer has, with what they stand for today, all listed here: coverage.notes.holiday_during_injury and coverage.notes.holiday_outside_calendar are note 26; coverage.notes.flexibility_and_hours_bank is note 24; coverage.notes[LEAVE AT TERMINATION] is note 22; levels[9].fixed_allowances, by the code of the category, is levels[8].fixed_allowances."
         ]
       }
     ],

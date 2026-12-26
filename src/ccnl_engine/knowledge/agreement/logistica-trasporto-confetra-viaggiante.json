@@ -10882,7 +10882,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "0d97efa848f34938f6d9609afafa83eac41b61bc76f52a09da46bd46328e85d2",
+    "source_hash": "73dc4c4c80012824ee8c9afaae3c15b4889effab4e9ad36c620b675bbb68f28e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16857,7 +16857,8 @@
           "Names of earlier entries that the file no longer has, listed here under the current one: work_rules.travel_allowance (was work_rules.travel).",
           "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it.",
           "4 October in a reduced sickness, section two: the list of the agreement does not have it. That the law does not add it is open: the second model finds that a pay paid by the month is not by that alone a pay 'in misura fissa'.",
-          "work_rules.leave_rules.termination: art. 73 c. 5 prints 1/26 for an employer of section two and the file pays each of the 22 days of ferie 1/22, declared, in favour of the worker; the second model calls it a possible reading that is not printed. That the permits left are due at once at the end is our reading too."
+          "work_rules.leave_rules.termination: art. 73 c. 5 prints 1/26 for an employer of section two and the file pays each of the 22 days of ferie 1/22, declared, in favour of the worker; the second model calls it a possible reading that is not printed. That the permits left are due at once at the end is our reading too.",
+          "Names of notes and values that earlier entries use and the file no longer has, with what they stand for today, all listed here: coverage.notes.holiday_during_injury is note 0 (and 19); coverage.notes.coincident_holiday_payment has no note today, its rule is work_rules.sunday_holidays."
         ]
       }
     ],
