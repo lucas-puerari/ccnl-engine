@@ -1900,7 +1900,7 @@
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "61360021b2273ec9eeafa929f562008ea011f13716d9b62e063f18eb8ce37811",
+    "source_hash": "a2299cfd3ef92623af82e9c05781004df830cff731d9f854f9fe8e91fca2c7f6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3533,7 +3533,44 @@
               "review_id": "2026-12-26-ai-agri-time"
             }
           }
-        }
+        },
+        "fine_caps": [
+          {
+            "levels": [
+              "Area3",
+              "Area2",
+              "Area1"
+            ],
+            "daily_share": "0.5",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "verbale-ccnl-operai-agricoli-2026-05-28-flai",
+                  "title": "Verbale di accordo di rinnovo del CCNL operai agricoli e florovivaisti, 28 maggio 2026 (FLAI CGIL)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/Verbale-di-accordo-CCNL-operai-agricoli-e-florovivaisti-maggio-2026.pdf",
+                  "published_on": "2026-05-28",
+                  "sha256": "487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa"
+                },
+                "page": "47",
+                "section": "Art. 79 - Norme disciplinari operai florovivaisti",
+                "quote": "1) con la multa fino ad un massimo di due ore di paga nei seguenti casi: [...] 2) con la multa pari all'importo di mezza giornata di lavoro, nei casi di maggior gravità nelle mancanze di cui al paragrafo 1)."
+              },
+              "transformation": "Half a day of pay is the most of any fine: 26.95 at Area 2 with three increments in March 2026. The two hours of the lighter cases, 16.58, are not held: the event does not say how serious the case is.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T23:13:40Z",
+                "effective_from": "2022-06-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T23:13:40Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-agri-absences"
+              }
+            }
+          }
+        ]
       }
     },
     "sickness_rules": {
@@ -3659,13 +3696,18 @@
       ],
       "added_from": [
         {
+          "valid_from": "2026-01-01",
+          "holidays": [
+            "10-04"
+          ]
+        },
+        {
           "valid_from": "2027-01-01",
           "holidays": [
             "01-01",
             "01-06",
             "easter_monday",
             "08-15",
-            "10-04",
             "11-01",
             "12-08",
             "12-25",
@@ -3689,7 +3731,7 @@
           "section": "Art. 41 - Giorni festivi operai agricoli",
           "quote": "Il trattamento previsto per le festività nazionali (25 aprile, 1 maggio, 2 giugno e 4 novembre) dalle leggi sopra citate è dovuto agli operai agricoli a tempo indeterminato [...] A far data dal 1° gennaio 2027, per gli operai agricoli a tempo indeterminato il trattamento economico da praticarsi nei giorni di festività infrasettimanali, coincidenti con la domenica, è equiparato a quello dei giorni di festività nazionali coincidenti con la domenica. [...] per le quattro festività soppresse (San Giuseppe, Ascensione, Corpus Domini, SS. Pietro e Paolo), lavorative a tutti gli effetti, sarà corrisposta, oltre alla retribuzione normalmente dovuta, una giornata di paga ordinaria, eccezion fatta per i casi ove non vi sia effettiva prestazione lavorativa."
         },
-        "transformation": "The national holidays on a Sunday are paid a 26th; the others from 1 January 2027. 4 October, a holiday since 2026, is outside the bracket of the four national ones, though the footnote calls it 'festività nazionale': on Sunday 4 October 2026 it is not paid (55.08 for Area 2 with three increments). The four former holidays are paid once more to who works on them; the parties may agree on a rest day instead (PeriodFacts.holidays_as_permit).",
+        "transformation": "The national holidays on a Sunday are paid a 26th; the others from 1 January 2027. The bracket names four national holidays, but note 1 of the same article calls 4 October 'festività nazionale' from 2026 (L. 151/2025): read in favour of the worker, Sunday 4 October 2026 is paid, 55.08 for Area 2 with three increments. The four former holidays are paid once more to who works on them; the parties may agree on a rest day instead (PeriodFacts.holidays_as_permit).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -4654,10 +4696,10 @@
       },
       {
         "id": "2026-12-26-ai-agri-pay",
-        "date": "2026-12-26",
+        "date": "2026-12-27",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The pay of the month: the provincial wage, the minimi, the extra months, the holidays, EBAN and the union dues, read clause by clause on the signed renewal of 28 May 2026 and on the CCNL of 23 May 2022. Written at 00:10.",
+        "scope": "The pay of the month: the provincial wage, the minimi, the extra months, the holidays, EBAN and the union dues, read clause by clause on the signed renewal of 28 May 2026 and on the CCNL of 23 May 2022. Written at 00:13.",
         "independence": "same_process",
         "checked": [
           "parameters.provincial_pay",
@@ -4690,15 +4732,16 @@
           "The 14th was counted from July to June and lost at an end in June: from May to April, 332.56 in April 2026 for who is hired on 1 February.",
           "Fixed-term worker: 10% on the regular overtime was added to the 8.63% on the same hours, 96.96 for 87.19; the hours of a holiday were paid twice, 62.97 on eight hours.",
           "EBAN: the 13.00 euro a month of a firm that does not pay it was not computed.",
+          "Sunday 4 October 2026 is paid to the agricoli, 55.08 (note 1 of art. 41, R p. 25): before it was not.",
           "The minimi and the increments are those of the texts: no change."
         ]
       },
       {
         "id": "2026-12-26-ai-agri-time",
-        "date": "2026-12-26",
+        "date": "2026-12-27",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The hour of the supplements, the part time, the travel, the TFR of the overtime and the apprentices of first and third level. Written at 00:10.",
+        "scope": "The hour of the supplements, the part time, the travel, the TFR of the overtime and the apprentices of first and third level. Written at 00:13.",
         "independence": "same_process",
         "checked": [
           "work_rules.time_supplements",
@@ -4729,13 +4772,14 @@
       },
       {
         "id": "2026-12-26-ai-agri-absences",
-        "date": "2026-12-26",
+        "date": "2026-12-27",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "Ferie, injury, maternity, marriage leave, parental leave and study permits. Written at 00:10.",
+        "scope": "Ferie, injury, fines, maternity, marriage leave, parental leave and study permits. Written at 00:13.",
         "independence": "same_process",
         "checked": [
           "work_rules.subsector_rules.florovivaisti.injury_rules",
+          "work_rules.subsector_rules.florovivaisti.fine_caps",
           "work_rules.insured_absence",
           "work_rules.study_permits",
           "work_rules.leave_rules"
@@ -4755,15 +4799,16 @@
           "The ferie did not accrue and those left at the end were not paid: 110.85 for one month of service at Area 2, 1,330.25 for a year (art. 36, R p. 22).",
           "Injury of a florovivaista: the difference up to the whole wage from the fourth day (art. 62, R p. 38) was missing: 204.81 for 2-31 March 2026 at Area 2, 86.84 for a fixed-term worker (45 days a year).",
           "The 150 hours of study in three years (art. 40, R p. 24) are held as a limit, in proportion for a part time.",
+          "A fine of a florovivaista is held to half a day, 26.95, in place of the four hours of the law, 33.17 (art. 79, R p. 47).",
           "The normal week is 39 hours (art. 34, C p. 39): INAIL took 40 and the top-up came out 25.15 lower."
         ]
       },
       {
         "id": "2026-12-26-ai-agri-notes",
-        "date": "2026-12-26",
+        "date": "2026-12-27",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The coverage notes, rewritten on the two texts: 24 before, 29 now. Written at 00:10.",
+        "scope": "The coverage notes, rewritten on the two texts: 24 before, 29 now. Written at 00:13.",
         "independence": "same_process",
         "checked": [
           "coverage.notes.0.text",

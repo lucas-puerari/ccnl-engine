@@ -17,6 +17,7 @@ from ccnl_engine.compensation.accrual_comparison.models import AccrualComparison
 from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.leave.types import MonthCredit
+from ccnl_engine.personal_withholding.fine.models import FineCap
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 from ccnl_engine.variable_pay.commission.models import (
     CommissionGuarantee,
@@ -119,6 +120,24 @@ def test_the_clauses_of_the_sub_sector_replace_those_of_the_ccnl() -> None:
     assert (mill.standby_rules, mill.crew_cover) == (standby, crew)
     assert shop.injury_rules_by_category == {_OPERAIO: other}
     assert (shop.standby_rules, shop.crew_cover) == (general, None)
+
+
+def test_the_fines_of_one_sub_sector() -> None:
+    """Operai florovivaisti art. 79: half a day; the others keep the CCNL's."""
+    general = FineCap(levels=("1",), hours=Decimal(3), provenance=_CLAUSE)
+    own = FineCap(levels=("1",), daily_share=Decimal("0.5"), provenance=_CLAUSE)
+    work = CCNLWorkRules(
+        fine_caps=(general,),
+        subsector_rules={
+            "mill": SubsectorRules(fine_caps=(own,)),
+            "shop": SubsectorRules(),
+        },
+    )
+
+    mill, shop = _in(work, "mill").work_rules, _in(work, "shop").work_rules
+    assert mill is not None
+    assert shop is not None
+    assert (mill.fine_caps, shop.fine_caps) == ((own,), (general,))
 
 
 def test_the_commission_rules_of_one_sub_sector() -> None:

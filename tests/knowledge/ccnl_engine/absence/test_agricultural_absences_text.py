@@ -195,9 +195,14 @@ def test_the_hours_of_study(before: int, worker: dict[str, Any]) -> None:
         agri_run(study(before + 1), **worker)
 
 
-def test_the_fine_of_a_florovivaista() -> None:
-    """Withheld from the net, the gross the same."""
-    fined = agri_run(DisciplinaryFineEvent(_DAY, D(10)), sector=FLOWERS)
+@pytest.mark.parametrize(
+    ("sector", "fine", "withheld"),
+    [(FLOWERS, "10", "10"), (FLOWERS, "30", "26.95"), ("agricoli", "30", "30")],
+    ids=["below", "half-a-day", "agricoli-the-law-alone"],
+)
+def test_the_fine_of_a_florovivaista(sector: str, fine: str, withheld: str) -> None:
+    """Art. 79 (R p. 47), half a day: (1,367.21 + 34.08) / 26 / 2 = 26.95."""
+    fined = agri_run(DisciplinaryFineEvent(_DAY, D(fine)), sector=sector)
 
-    assert amounts(fined, "disciplinary_fine") == [D(10)]
-    assert fined.period_gross == agri_run(sector=FLOWERS).period_gross
+    assert amounts(fined, "disciplinary_fine") == [D(withheld)]
+    assert fined.period_gross == agri_run(sector=sector).period_gross

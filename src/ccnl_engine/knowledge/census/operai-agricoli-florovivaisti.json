@@ -408,11 +408,13 @@
         "section": "Art. 79 (renewal of 28 May 2026, p. 47)"
       },
       "discriminant": "florovivaisti",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.fine_caps",
       "calculation": "src/ccnl_engine: disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_the_fine_of_a_florovivaista"
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_the_fine_of_a_florovivaista[agricoli-the-law-alone]",
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_the_fine_of_a_florovivaista[below]",
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_the_fine_of_a_florovivaista[half-a-day]"
       ],
       "remediation": "Recheck Art. 79 (renewal of 28 May 2026, p. 47) when the text changes."
     },
@@ -444,10 +446,10 @@
       },
       "discriminant": "paid_as_permanent",
       "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
-      "calculation": "No amount passes through the payslip",
-      "state": "not_applicable",
+      "calculation": "src/ccnl_engine: fixed_term",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Artt. 21 e 22 (renewal of 28 May 2026, p. 14): The parties 'possono' pay the workers of letters b) and c) as the permanent ones: a choice, with the amounts of the rows of the OTI. The caller then states a permanent contract; the twelfths by the days worked over 312 are not computed."
+      "remediation": "Artt. 21 e 22 (renewal of 28 May 2026, p. 14): OPEN. The parties may pay the workers of letters b) and c) as the permanent ones, their 13th and 14th by the days worked over 312. The caller states a permanent contract, whose twelfths go by the month: with twenty days worked in a month 113.69 for 87.46 on each extra month at Area 2 in March 2026 (1,364.33 / 12 and x 20 / 312). Model the ratei by the day."
     },
     {
       "id": "fourteenth_month_agricultural_otd",
@@ -455,7 +457,7 @@
       "variant": "agricultural_otd",
       "source": {
         "document_id": "agricoli-rinnovo-2026",
-        "section": "Art. 21 (renewal of 28 May 2026, p. 14)"
+        "section": "Art. 50 (renewal of 28 May 2026, p. 29)"
       },
       "discriminant": "agricultural_otd",
       "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
@@ -464,7 +466,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_terzo_elemento[agricoli-787.13-239.60]"
       ],
-      "remediation": "Recheck Art. 21 (renewal of 28 May 2026, p. 14) when the text changes."
+      "remediation": "Recheck Art. 50 (renewal of 28 May 2026, p. 29) when the text changes."
     },
     {
       "id": "fourteenth_month_florovivaisti_otd",
@@ -472,7 +474,7 @@
       "variant": "florovivaisti_otd",
       "source": {
         "document_id": "agricoli-rinnovo-2026",
-        "section": "Art. 22 (renewal of 28 May 2026, p. 16)"
+        "section": "Art. 50 (renewal of 28 May 2026, p. 29)"
       },
       "discriminant": "florovivaisti_otd",
       "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
@@ -481,7 +483,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_terzo_elemento[florovivaisti-809.00-246.26]"
       ],
-      "remediation": "Recheck Art. 22 (renewal of 28 May 2026, p. 16) when the text changes."
+      "remediation": "Recheck Art. 50 (renewal of 28 May 2026, p. 29) when the text changes."
     },
     {
       "id": "fourteenth_month_oti",
@@ -853,7 +855,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[bereavement]"
       ],
-      "remediation": "Recheck Art. 87 (CCNL of 23 May 2022, p. 76) when the text changes."
+      "remediation": "Recheck Art. 87 (CCNL of 23 May 2022, p. 76) when the text changes. The month is paid whole: the caller states no absence."
     },
     {
       "id": "paid_leave_assembly",
@@ -870,7 +872,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[assembly]"
       ],
-      "remediation": "Recheck Art. 85 (CCNL of 23 May 2022, p. 75) when the text changes."
+      "remediation": "Recheck Art. 85 (CCNL of 23 May 2022, p. 75) when the text changes. The month is paid whole: the caller states no absence."
     },
     {
       "id": "paid_leave_bereavement",
@@ -887,7 +889,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[bereavement]"
       ],
-      "remediation": "Recheck Art. 39 (renewal of 28 May 2026, p. 23) when the text changes."
+      "remediation": "Recheck Art. 39 (renewal of 28 May 2026, p. 23) when the text changes. The month is paid whole: the caller states no absence."
     },
     {
       "id": "paid_leave_birth",
@@ -904,7 +906,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[birth]"
       ],
-      "remediation": "Recheck Art. 39 (renewal of 28 May 2026, p. 23) when the text changes."
+      "remediation": "Recheck Art. 39 (renewal of 28 May 2026, p. 23) when the text changes. The month is paid whole: the caller states no absence."
     },
     {
       "id": "paid_leave_education",
@@ -939,7 +941,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[old-parents]"
       ],
-      "remediation": "Recheck Art. 39 (renewal of 28 May 2026, p. 23) when the text changes."
+      "remediation": "Recheck Art. 39 (renewal of 28 May 2026, p. 23) when the text changes. The month is paid whole: the caller states no absence."
     },
     {
       "id": "paid_leave_immigration",
@@ -956,7 +958,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[permit-of-stay]"
       ],
-      "remediation": "Recheck Art. 39 (renewal of 28 May 2026, p. 23) when the text changes."
+      "remediation": "Recheck Art. 39 (renewal of 28 May 2026, p. 23) when the text changes. The month is paid whole: the caller states no absence."
     },
     {
       "id": "paid_leave_marriage",
@@ -990,7 +992,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[safety-representative]"
       ],
-      "remediation": "Recheck Allegato n. 6, punto 3 (CCNL of 23 May 2022, p. 103) when the text changes."
+      "remediation": "Recheck Allegato n. 6, punto 3 (CCNL of 23 May 2022, p. 103) when the text changes. The month is paid whole: the caller states no absence."
     },
     {
       "id": "paid_leave_training_200_hours",
@@ -1007,7 +1009,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[training]"
       ],
-      "remediation": "Recheck Art. 38 (CCNL of 23 May 2022, p. 42) when the text changes."
+      "remediation": "Recheck Art. 38 (CCNL of 23 May 2022, p. 42) when the text changes. The month is paid whole: the caller states no absence."
     },
     {
       "id": "paid_leave_union_permits",
@@ -1025,7 +1027,7 @@
         "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[union-delegate]",
         "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[union-officer]"
       ],
-      "remediation": "Recheck Art. 86 (CCNL of 23 May 2022, p. 75) when the text changes."
+      "remediation": "Recheck Art. 86 (CCNL of 23 May 2022, p. 75) when the text changes. The month is paid whole: the caller states no absence."
     },
     {
       "id": "paid_leave_violence_victims",
@@ -1705,7 +1707,7 @@
       "variant": "agricultural_otd",
       "source": {
         "document_id": "agricoli-rinnovo-2026",
-        "section": "Art. 21 (renewal of 28 May 2026, p. 14)"
+        "section": "Art. 50 (renewal of 28 May 2026, p. 29)"
       },
       "discriminant": "agricultural_otd",
       "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
@@ -1714,7 +1716,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_terzo_elemento[agricoli-787.13-239.60]"
       ],
-      "remediation": "Recheck Art. 21 (renewal of 28 May 2026, p. 14) when the text changes."
+      "remediation": "Recheck Art. 50 (renewal of 28 May 2026, p. 29) when the text changes."
     },
     {
       "id": "thirteenth_month_florovivaisti_otd",
@@ -1722,7 +1724,7 @@
       "variant": "florovivaisti_otd",
       "source": {
         "document_id": "agricoli-rinnovo-2026",
-        "section": "Art. 22 (renewal of 28 May 2026, p. 16)"
+        "section": "Art. 50 (renewal of 28 May 2026, p. 29)"
       },
       "discriminant": "florovivaisti_otd",
       "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
@@ -1731,7 +1733,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_terzo_elemento[florovivaisti-809.00-246.26]"
       ],
-      "remediation": "Recheck Art. 22 (renewal of 28 May 2026, p. 16) when the text changes."
+      "remediation": "Recheck Art. 50 (renewal of 28 May 2026, p. 29) when the text changes."
     },
     {
       "id": "thirteenth_month_oti",

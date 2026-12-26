@@ -305,10 +305,10 @@
     {
       "id": "fourteenth_month",
       "variant": "agricultural_otd",
-      "clause": "Art. 21",
+      "clause": "Art. 50",
       "text": 0,
-      "page": 14,
-      "quote": "I ratei di tredicesima e quattordicesima mensilità",
+      "page": 29,
+      "quote": "quattordicesima mensilità",
       "requirement_ids": [
         "fourteenth_month_agricultural_otd"
       ]
@@ -316,10 +316,10 @@
     {
       "id": "fourteenth_month",
       "variant": "florovivaisti_otd",
-      "clause": "Art. 22",
+      "clause": "Art. 50",
       "text": 0,
-      "page": 16,
-      "quote": "I ratei di tredicesima e quattordicesima mensilità",
+      "page": 29,
+      "quote": "quattordicesima mensilità",
       "requirement_ids": [
         "fourteenth_month_florovivaisti_otd"
       ]
@@ -1097,10 +1097,10 @@
     {
       "id": "thirteenth_month",
       "variant": "agricultural_otd",
-      "clause": "Art. 21",
+      "clause": "Art. 50",
       "text": 0,
-      "page": 14,
-      "quote": "I ratei di tredicesima e quattordicesima mensilità",
+      "page": 29,
+      "quote": "tredicesima mensilità",
       "requirement_ids": [
         "thirteenth_month_agricultural_otd"
       ]
@@ -1108,10 +1108,10 @@
     {
       "id": "thirteenth_month",
       "variant": "florovivaisti_otd",
-      "clause": "Art. 22",
+      "clause": "Art. 50",
       "text": 0,
-      "page": 16,
-      "quote": "I ratei di tredicesima e quattordicesima mensilità",
+      "page": 29,
+      "quote": "tredicesima mensilità",
       "requirement_ids": [
         "thirteenth_month_florovivaisti_otd"
       ]
@@ -1573,5 +1573,5 @@
     }
   ],
   "perimeter_verified": true,
-  "perimeter_reason": "Both texts read whole on 26 December 2026: the signed renewal of 28 May 2026 (65 pages) and the CCNL of 23 May 2022 printed by FLAI CGIL (226 pages), for the articles the renewal leaves. Every clause that moves an amount has a row, open ones included (CISOA supplement, contributo contrattuale, monthly TFR of the seasonal workers, ferie under sixteen). The provincial contracts are out: the caller states their amounts."
+  "perimeter_reason": "Both texts read whole on 26 December 2026: the signed renewal of 28 May 2026 (65 pages) and the CCNL of 23 May 2022 printed by FLAI CGIL (226 pages), for the articles the renewal leaves. Every clause that moves an amount has a row, open ones included (CISOA supplement, contributo contrattuale, permanent-like pay of a fixed-term worker, monthly TFR of the seasonal workers, ferie under sixteen). The provincial contracts are out: the caller states their amounts."
 }

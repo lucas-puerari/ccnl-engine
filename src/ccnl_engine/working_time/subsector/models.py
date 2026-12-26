@@ -24,6 +24,7 @@ from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.leave.flexibility.models import FlexibilityPermits
 from ccnl_engine.leave.models import LeaveRules
+from ccnl_engine.personal_withholding.fine.models import FineCap
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.termination.notice.models import NoticeRules
@@ -117,6 +118,9 @@ class SubsectorRules(BaseModel):
             the travel firms).
         commission_guarantee: The monthly minimum of the staff paid by
             commission in the sub-sector alone (Industria turistica art. 204).
+        fine_caps: The caps of the disciplinary fines of the sub-sector, in place
+            of the CCNL's (operai florovivaisti art. 79: half a day); empty to
+            keep them.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -157,6 +161,7 @@ class SubsectorRules(BaseModel):
         default_factory=dict
     )
     supplement_tfr: SupplementTfrRule | None = None
+    fine_caps: tuple[FineCap, ...] = ()
 
     @model_validator(mode="after")
     def _leave_of_any_week(self) -> Self:
