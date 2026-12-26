@@ -1,9 +1,8 @@
-"""The payslip part of the demo page: elements, strings and what it sends.
+"""The payslip part of the demo page: elements, strings and requests.
 
-``demo/payslip.js`` reads elements by id and strings by key, and is the only
-script that sends anything: these checks pin that the page holds what it
-reads, that every label is translated, and that the one request carrying
-a case is the consented send, without cookie or referrer.
+``demo/payslip.js`` reads elements by id and strings by key: these
+checks pin that the page holds what it reads, that every label is translated
+and that no request carries anything out of the page.
 """
 
 from __future__ import annotations
@@ -48,16 +47,6 @@ def payslip() -> types.ModuleType:
     return module
 
 
-def _function(name: str) -> str:
-    start = _JS.index(f"function {name}(")
-    depth = 0
-    for index in range(_JS.index("{", start), len(_JS)):
-        depth += {"{": 1, "}": -1}.get(_JS[index], 0)
-        if depth == 0:
-            return _JS[start : index + 1]
-    raise AssertionError(name)
-
-
 @pytest.mark.parametrize("lang", sorted(_LANGS))
 def test_every_label_is_translated(lang: str, payslip: types.ModuleType) -> None:
     """Static keys, and the keys built from the codes of payslip.py."""
@@ -78,21 +67,17 @@ def test_the_page_loads_the_script_after_the_engine() -> None:
     assert "ready: wirePayslip" in _HTML
 
 
-def test_the_only_send_is_the_consented_one() -> None:
-    """One cross-site request, in sendCase, with no cookie and no referrer."""
-    fetches = re.findall(r"fetch\(([^,)]+)", _JS)
-    assert fetches == [
+def test_nothing_leaves_the_page() -> None:
+    """The script fetches two files of the demo and sends nothing."""
+    assert re.findall(r"fetch\(([^,)]+)", _JS) == [
         '"./payslip.py?build=WHEEL_BUILD"',
-        "PAYSLIP_FORM.action",
         "SAMPLE",
     ]
     assert 'const SAMPLE = "./sample-payslip.pdf?' in _JS
-    send = _function("sendCase")
-    assert 'credentials: "omit"' in send
-    assert 'referrerPolicy: "no-referrer"' in send
-    assert "sending.text" in send
-    assert "ps-consent" in _function("wirePayslip")
-    assert 'id="ps-send-btn" class="btn btn-primary btn-sm" disabled' in _HTML
+    for name in ("http", "POST", "sendBeacon", "XMLHttpRequest", "WebSocket", "<form"):
+        assert name not in _JS
+    assert "<form" not in _HTML
+    assert "docs.google.com" not in _HTML
 
 
 def test_pdfjs_is_served_by_the_demo() -> None:
@@ -103,7 +88,7 @@ def test_pdfjs_is_served_by_the_demo() -> None:
 
 
 def test_nothing_is_stored_in_the_browser() -> None:
-    """No storage, no URL carries the reading or the case."""
+    """No storage, no URL carries the reading."""
     for name in ("localStorage", "sessionStorage", "indexedDB", "history.", "location"):
         assert name not in _JS
 

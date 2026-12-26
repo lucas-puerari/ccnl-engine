@@ -225,7 +225,6 @@ fieldset.tool:disabled { opacity: .6; }
   .stack-table td[data-label]::before { content: attr(data-label); font-weight: 400; color: var(--c-muted); }
 }
 #ps-compare-assumptions { margin: 0; padding-left: 18px; font-size: 13px; }
-.consent { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0; font-size: 13px; color: inherit; }
 
 /* Lang selector */
 .lang-selector { display: flex; align-items: center; gap: 4px; }
