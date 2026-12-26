@@ -39,7 +39,7 @@ _ID = "portieri-fabbricati-confedilizia"
 def _bases(
     monkeypatch: pytest.MonkeyPatch, *events: OvertimeEvent, ccnl_id: str, level: str
 ) -> set[Decimal]:
-    """Run March 2026 and return the bases the context was given.
+    """Run April 2026 and return the bases the context was given.
 
     Returns:
         The distinct ``inps_pay`` the funds of the run were assessed on.
@@ -53,8 +53,8 @@ def _bases(
     monkeypatch.setattr(services, "contractual_funds", spy)
     PayrollEngine.bundled().calculate_period(
         PeriodInput(
-            run=PayrollRun.regular(2026, 3),
-            payment_date=date(2026, 3, 27),
+            run=PayrollRun.regular(2026, 4),
+            payment_date=date(2026, 4, 27),
             employment=Employment(
                 ccnl_id=ccnl_id,
                 level_code=level,
@@ -72,7 +72,7 @@ def _bases(
 def test_the_base_is_the_pay_with_its_events(monkeypatch: pytest.MonkeyPatch) -> None:
     """1,359.32 alone; 1,367.34 with the overtime, not raised or rounded."""
     hours = OvertimeEvent(
-        date(2026, 3, 10), Decimal(1), None, daily_hours_before=Decimal(8)
+        date(2026, 4, 10), Decimal(1), None, daily_hours_before=Decimal(8)
     )
 
     assert _bases(monkeypatch, ccnl_id=_ID, level="A3") == {Decimal("1359.32")}

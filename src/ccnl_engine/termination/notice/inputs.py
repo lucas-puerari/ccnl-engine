@@ -63,7 +63,9 @@ class NoticeIndemnityEvent:
             days left as not worked by the worker.
         ownership_changed_on: Legal day the firm changed owner, for a CCNL
             that pays who resigns without notice soon after it (Unionchimica
-            art. 49: the quadri, within 90 days); ``None`` for no change.
+            art. 49: the quadri, within 90 days) or doubles the notice of the
+            employer (Portieri art. 143 c. 4: the property of the building, or
+            the condominium formed on it, within a year); ``None`` for no change.
 
     Raises:
         InvalidInputError: When a day is not a date,

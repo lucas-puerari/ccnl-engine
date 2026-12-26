@@ -41,6 +41,7 @@ from ccnl_engine import (
     Headcount,
     PayrollEngine,
     PayrollRun,
+    PeriodFacts,
     PeriodInput,
 )
 from ccnl_engine.events import OvertimeEvent, SicknessEpisode
@@ -65,6 +66,8 @@ _OPERAIO = WorkerCategory.OPERAIO
 _OVERTIME = OvertimeEvent(
     date(2026, 3, 10), Decimal(3), Decimal(10), daily_hours_before=Decimal(8)
 )
+#: A rest day given in place of the pay of 19 March, a former festivity.
+_REST_DAY = PeriodFacts(holidays_as_permit=("03-19",))
 _ILL = SicknessEpisode("s", date(2026, 3, 2), date(2026, 3, 20))
 
 
@@ -86,7 +89,11 @@ def test_the_assistance_contribution_by_profile(
 ) -> None:
     """The employer's and the worker's share of March 2026, on the pay."""
     result = commercio_run(
-        ccnl_id=_ID, level_code=level, category=category, employer=_EMPLOYER
+        ccnl_id=_ID,
+        level_code=level,
+        category=category,
+        employer=_EMPLOYER,
+        facts=_REST_DAY,
     )
 
     assert _shares(result) == shares
@@ -102,7 +109,12 @@ def test_the_contribution_follows_the_pay_in_the_inps_base(
 ) -> None:
     """The overtime is in it, the days of sickness count what they pay."""
     result = commercio_run(
-        event, ccnl_id=_ID, level_code="A3", category=_OPERAIO, employer=_EMPLOYER
+        event,
+        ccnl_id=_ID,
+        level_code="A3",
+        category=_OPERAIO,
+        employer=_EMPLOYER,
+        facts=None if event is _ILL else _REST_DAY,
     )
 
     assert _shares(result) == shares
@@ -126,7 +138,11 @@ def test_the_indemnity_of_inps_is_not_in_the_base(
 def test_the_base_is_the_pay_where_inps_takes_the_minimum() -> None:
     """INPS on 1,511.00, the contribution on 1,379.32 (art. 6 c. 6)."""
     result = commercio_run(
-        ccnl_id=_ID, level_code="A3", category=_OPERAIO, employer=_EMPLOYER
+        ccnl_id=_ID,
+        level_code="A3",
+        category=_OPERAIO,
+        employer=_EMPLOYER,
+        facts=_REST_DAY,
     )
     (inps,) = [d.inputs for d in result.decisions if d.capability == "inps_employee"]
 
@@ -151,7 +167,10 @@ def test_the_thirteenth_owes_the_contribution_and_not_the_health_fund() -> None:
 
 
 def test_the_last_month_counts_the_ratei_and_the_one_off_not_the_tfr() -> None:
-    """The ratei and the one-off are in the INPS base, the TFR is not."""
+    """The ratei, the one-off and the leave left are in it, the TFR is not.
+
+    The leave is the ferie of March, 114.94, and 5 hours of permit, 35.37.
+    """
     end = EmploymentPeriod(
         date(2020, 1, 1), date(2026, 3, 31), ended_by=TerminationCause.DISMISSAL
     )
@@ -161,9 +180,10 @@ def test_the_last_month_counts_the_ratei_and_the_one_off_not_the_tfr() -> None:
         category=_OPERAIO,
         employer=_EMPLOYER,
         employment_period=end,
+        facts=_REST_DAY,
     )
 
-    assert _shares(result) == ["46.31", "10.90"]
+    assert _shares(result) == ["48.87", "11.50"]
 
 
 @pytest.mark.parametrize(
@@ -202,6 +222,7 @@ def test_the_funds_are_owed_by_whoever_applies_the_agreement() -> None:
         level_code="A3",
         category=_OPERAIO,
         employer=EmployerProfile(headcount=Headcount(1)),
+        facts=_REST_DAY,
     )
 
     assert _shares(result) == ["23.45", "5.52"]

@@ -253,7 +253,7 @@ class TestLoadPortieriFabbricatiConfedilizia:
     def test_portieri_fabbricati_confedilizia_only_b5_short_schedule(
         self,
     ) -> None:
-        """B5 art. 122 c. 2 raise, C1 art. 30 allowance, lodging TFR values."""
+        """B5 raise, C1 allowance, lodging values, 5% of the elastic clause."""
         ccnl = load_ccnl("portieri-fabbricati-confedilizia")
         allowances = {
             lv.code: tuple(a.code for a in lv.fixed_allowances)
@@ -262,7 +262,14 @@ class TestLoadPortieriFabbricatiConfedilizia:
         }
         assert allowances == {
             "B5": ("B5_ORARIO_RIDOTTO",),
-            "C1": ("QUADRO_FUNZIONE",),
+            "C1": ("QUADRO_FUNZIONE", "CLAUSOLA_ELASTICA"),
+            **dict.fromkeys(
+                (
+                    *("A1", "A3", "A5", "A6", "A8", "C2", "C3", "C4"),
+                    *("C4_PRIMO_IMPIEGO", "D1", "D3"),
+                ),
+                ("CLAUSOLA_ELASTICA",),
+            ),
             **dict.fromkeys(
                 ("A2", "A4", "A7", "A9"),
                 (
@@ -272,6 +279,7 @@ class TestLoadPortieriFabbricatiConfedilizia:
                     "RISCALDAMENTO_SOSTITUTIVA",
                     "ALLOGGIO_PROVA",
                     "ALLOGGIO_SOSTITUTO_VANO",
+                    "CLAUSOLA_ELASTICA",
                 ),
             ),
         }

@@ -324,23 +324,23 @@ owes it, by how the employment ends (`EmploymentPeriod.ended_by` and `just_cause
 cause and a mutual agreement owe none; a resignation without just cause makes the
 worker owe the unworked days at the measure of the indemnity, or at the monthly pay
 without the ratei of the extra months where the clause names that pay alone
-(`worker_debt_without_ratei`; Farmacie private art. 75): the employer states whether
-it withholds them (`NoticeIndemnityEvent.withheld_from_worker`, else
+(`worker_debt_without_ratei`; Farmacie private art. 75): the employer states whether it
+withholds them (`NoticeIndemnityEvent.withheld_from_worker`, else
 `notice_owed_by_worker` names the fact), and the run then takes them off the net pay
-left after every other line, the TFR settled included, without moving the INPS base,
-the IRPEF taxable income or the TFR accrued (a provisional decision: no INPS or
-Agenzia delle Entrate text rules on it); what the net does not cover is reported
-(`notice_worker_debt_residual`); when the employer ended the notice of the
-resignation early by its own choice (`NoticeIndemnityEvent.ended_by_employer`), the
-worker owes nothing and the employer owes the days left where the CCNL says so
-(`early_end_indemnity`; Commercio art. 256), else the run raises
-`notice_early_end_rule_missing`; who resigns without notice soon after the firm
-changed owner (`NoticeIndemnityEvent.ownership_changed_on`) owes nothing and is paid
-a part of the indemnity of a dismissal where the CCNL says so (`ownership_change`;
-Unionchimica art. 49: a third to the quadri, within 90 days), taxed apart and out of
-the INPS and TFR bases; a resignation's resignation band needs the same facts as a
-dismissal (a CCNL notice, the service, the role when a band of the level is for
-roles), else the issue of the missing fact and no debt stated.
+left after every other line, the TFR settled included, without moving the INPS base, the
+IRPEF taxable income or the TFR accrued (provisional: no INPS or Agenzia delle Entrate
+text rules on it); what the net does not cover is `notice_worker_debt_residual`; when
+the employer ended the notice of the resignation early by its own choice
+(`NoticeIndemnityEvent.ended_by_employer`), the worker owes nothing and the employer
+owes the days left where the CCNL says so (`early_end_indemnity`; Commercio art. 256),
+else the run raises `notice_early_end_rule_missing`; who resigns without notice soon
+after the firm changed owner (`NoticeIndemnityEvent.ownership_changed_on`) owes nothing
+and is paid a part of the indemnity of a dismissal where the CCNL says so
+(`ownership_change`; Unionchimica art. 49: a third to the quadri, within 90 days), taxed
+apart and out of the INPS and TFR bases, while a dismissal then doubles the notice
+(`ownership_doubling`; Portieri art. 143); a resignation's resignation band needs the
+same facts as a dismissal (a CCNL notice, the service, the role when a band of the level
+is for roles), else the issue of the missing fact and no debt stated.
 Where the CCNL makes the worker who leaves a fixed-term contract
 early, or is dismissed for his own fault, owe the pay left to the term
 (`fixed_term_end.worker_owes`; Turismo arts. 211 and 262 cc. 2-3), the same

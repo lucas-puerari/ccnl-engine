@@ -20,7 +20,6 @@ from ccnl_engine.absence.insured.extraordinary.models import (
     YearCeiling,
 )
 from ccnl_engine.absence.insured.injury_models import (
-    InjuryAdvanceShare,
     InjuryIntegrationBand,
     InjuryRules,
 )
@@ -29,6 +28,7 @@ from ccnl_engine.absence.insured.maternity_rules import MaternityRules
 from ccnl_engine.absence.insured.parental.models import ParentalRates
 from ccnl_engine.absence.insured.parental.top_up import ParentalTopUp
 from ccnl_engine.absence.insured.paternity.models import PaternityRules
+from ccnl_engine.absence.insured.payer.models import InjuryAdvanceShare
 from ccnl_engine.absence.insured.permit.models import (
     MarriageLeaveRates,
     MarriageLeaveRules,

@@ -135,6 +135,10 @@ class SundayHolidayPay(BaseModel):
         unpaid_reasons: The ``AbsenceEvent.reason`` codes of the absences those
             days are not paid in (Commercio art. 157: also an unjustified
             absence and any other cause imputable to the worker).
+        former_days: Days no longer a holiday whose service is paid a further
+            daily quota (:mod:`~.further.rules`; Portieri art. 79, nota).
+        paid_in_sickness: Whether a listed holiday in a sickness is paid a
+            further daily quota beside the pay of the sickness (art. 79 c. 4).
         permit_on_request: Day codes whose further day the worker may take as a
             paid permit instead (:mod:`~.permit.rules`; FISM art. 65).
         statutory_only_roles: Roles (``Employment.roles``) the clause does not
@@ -172,6 +176,8 @@ class SundayHolidayPay(BaseModel):
     unworked_day_levels: tuple[str, ...] = ()
     unpaid_in_suspension: tuple[str, ...] = ()
     unpaid_reasons: tuple[str, ...] = (DISCIPLINARY_SUSPENSION,)
+    former_days: tuple[str, ...] = ()
+    paid_in_sickness: bool = False
     permit_on_request: tuple[str, ...] = ()
     statutory_only_roles: tuple[str, ...] = ()
     by_category: dict[WorkerCategory, SundayHolidayPay] = Field(default_factory=dict)

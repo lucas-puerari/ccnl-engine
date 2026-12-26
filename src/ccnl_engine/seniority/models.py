@@ -64,6 +64,8 @@ class SeniorityIncrements(BaseModel):
     ``counted_from_age`` counts the service only after an age; ``freezes``
     leave periods out of it (Bancari ABI art. 103 c. 3); ``hired_until``
     keeps the increments to the staff in service on that day (CED art. 166).
+    ``counted_from_by_level`` counts no service before a day set by level
+    (Portieri art. 129), but what the caller states as already recognised.
     ``cadence_change`` keeps an older cadence for the increments matured
     before a date and the one in progress on its eve (Turismo
     Confesercenti from 1 January 2018), flat mode only.
@@ -129,6 +131,7 @@ class SeniorityIncrements(BaseModel):
     on_promotion: PromotionRepricing | None = None
     counted_from_age: SeniorityAge | None = None
     freezes: tuple[SeniorityFreeze, ...] = ()
+    counted_from_by_level: Mapping[str, date] = Field(default_factory=dict)
     cadence_change: CadenceChange | None = None
     hired_until: date | None = None
     in_service_cohort: InServiceCohort | None = None
