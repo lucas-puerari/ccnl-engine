@@ -67,6 +67,29 @@ def test_ten_hours_past_the_schedule(
 
 
 @pytest.mark.parametrize(
+    ("sector", "role", "paid"),
+    [
+        ("metalmeccanica", "maneggio_denaro", "124.43"),
+        ("orafi", "maneggio_denaro", "124.82"),
+        ("odontotecnica", "maneggio_denaro", "118.75"),
+        ("restauro", "tecnico_restauro_senior", "136.47"),
+    ],
+)
+def test_no_allowance_in_the_hour_of_the_overtime(
+    sector: str, role: str, paid: str
+) -> None:
+    """Art. 28 (p. 147): the tabellare, the superminimi and the scatti alone.
+
+    Ten hours at 25% on 1656.98, 1660.64, 1584.00 and 1823.55, with three scatti of
+    21.72, 22.31, 19.84 and 21.72, over 173.
+    """
+    event = OvertimeEvent(_DAY, Decimal(10), kind=_K.WEEKDAY)
+    result = crafts_run(event, sector=sector, roles=frozenset({role}))
+
+    assert posted(result)["evt0"] == Decimal(paid)
+
+
+@pytest.mark.parametrize(
     ("kind", "banked"),
     [(_K.WEEKDAY, "10.5"), (_K.NIGHT, "13.02"), (_K.HOLIDAY, "12.18")],
     ids=["weekday", "night", "holiday"],

@@ -113,6 +113,7 @@ def test_the_leave_of_a_year(worker: dict[str, Any], ferie: int) -> None:
     [
         ("metalmeccanica", "flessibilita_oltre_40", 24),
         ("metalmeccanica", "flessibilita_oltre_48", 16),
+        ("orafi", "flessibilita_oltre_40", 16),
         ("orafi", "flessibilita_oltre_48", 24),
     ],
 )
