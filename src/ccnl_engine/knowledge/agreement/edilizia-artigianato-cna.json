@@ -118,7 +118,7 @@
       },
       {
         "kind": "source",
-        "text": "INPS RATES (artigianato, contribution/2026/artigianato.json): sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2, ARTIGIANATO and ARTIGIANATO EDILE) and 2013 (Tabella 4.1), whose continuity to 2026 is the maintainer decision of 2026-12-05, and derived item by item from the statutes by maintainer decision of 2026-12-06: IVS 33.00 (23.81 employer, 9.19 worker), NASpI 1.31 + 0.30 less the 0.91 exemption = 0.40 + 0.30 (L. 92/2012 art. 2 c. 25-26, INPS circ. 140/2012 'Artigianato'), Fondo di garanzia TFR 0.20 (D.Lgs. 80/1992 art. 4, INPS circ. 70/2023), CUAF 0.43 and maternità 0.46 taken to zero by the exemptions of L. 388/2000 art. 120 and L. 266/2005 art. 1 c. 361-362, malattia 2.22 for the operai: employer 26.93 operai, 24.71 impiegati. The CIGO of the edili (4.70 operai, 1.70 impiegati, 2.00 above 50 employees, INPS circ. 76/2022) is added through meta.cigo_activities. The table of 2007 prints all these items, the IVS 33.00 with 9.19 of the worker, the CUAF 0.43, the maternità 0.46 and the malattia 2.22 among them; that they hold in 2026 rests on the derivation. The table of the crafts building firms had 0.80 more, the DS speciale, the old special building unemployment contribution. INPS circ. 140/2012 says that the ASpI takes the place of that indemnity from 2013, not in so many words that the contribution ended: we leave it out because the table of the building firms of January 2026 (Assimpredil ANCE) no longer prints it and an independent payroll program has 9.19 and 26.41 for the clerks of these firms, the same as ours (24.71 and 1.70 of CIGO). With it the firm would pay 0.80 more on each 100.00 of pay."
+        "text": "INPS RATES (artigianato, contribution/2026/artigianato.json): sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2, ARTIGIANATO and ARTIGIANATO EDILE) and 2013 (Tabella 4.1), whose continuity to 2026 is the maintainer decision of 2026-12-05, and derived item by item from the statutes by maintainer decision of 2026-12-06: IVS 33.00 (23.81 employer, 9.19 worker), NASpI 1.31 + 0.30 less the 0.91 exemption = 0.40 + 0.30 (L. 92/2012 art. 2 c. 25-26, INPS circ. 140/2012 'Artigianato'), Fondo di garanzia TFR 0.20 (D.Lgs. 80/1992 art. 4, INPS circ. 70/2023), CUAF 0.43 and maternità 0.46 taken to zero by the exemptions of L. 388/2000 art. 120 and L. 266/2005 art. 1 c. 361-362, malattia 2.22 for the operai: employer 26.93 operai, 24.71 impiegati. The CIGO of the edili (4.70 operai, 1.70 impiegati, 2.00 above 50 employees, INPS circ. 76/2022) is added through meta.cigo_activities. The table of 2007 prints all these items, the IVS 33.00 with 9.19 of the worker and the malattia 2.22 among them, and the CUAF and the maternità already at zero ('CUAF = 0,43 - 0,43 = 0', 'MATERNITA' = 0,46 - 0,46 = 0'); that they hold in 2026 rests on the derivation. The table of the crafts building firms had 6.00 more: the CIG of the time, 5.20, today the CIGO above, and 0.80 of DS speciale, the old special building unemployment contribution. INPS circ. 140/2012 says that the ASpI takes the place of that indemnity from 2013, not in so many words that the contribution ended: we leave it out because the table of the building firms of January 2026 (Assimpredil ANCE) no longer prints it and an independent payroll program has 9.19 and 26.41 for the clerks of these firms, the same as ours (24.71 and 1.70 of CIGO). With it the firm would pay 0.80 more on each 100.00 of pay."
       },
       {
         "kind": "info",
@@ -4739,6 +4739,7 @@
           }
         }
       ],
+      "category": "impiegato",
       "provenance": {
         "status": "derived",
         "location": {
@@ -6523,7 +6524,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
     "verification_status": "unverified",
-    "source_hash": "7ec6a5faee4f07077bec362f94104ff1b1db97430d5050f8823c449cc9ff1297",
+    "source_hash": "bc6716b9e15946911206b3a0b48dac7aa6511c62142433611bbcf969500a6f78",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11308,6 +11309,29 @@
           "The readings that move money, with the size of the other one, are in the notes 1, 2, 3, 4, 6, 8, 9, 11, 14, 15 and 16 and in the provenance of the rules checked.",
           "Allegato C-2025: for the first three periods of a transfer the A.P.E. of the home Cassa is stated with a BilateralFundEvent of fund ape; the province stays that of the works, which gives the extra column of Art. 23 (25.18 and not 14.39 at Ravenna for eight hours in water).",
           "Art. 28: in the probation the 4.95% and the 2.97% of the first four days of an injury stay, a reading declared with its size (12.46 for the case above); readings of the notice, of the end of the probation, of the maternity, of the ferie paid at the end and of the funds have their size too."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-edilizia-artigianato-cna-after-the-last-reading",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Two rows of the last reading by another model, settled on their pages: the category of level 6 (Art. 77, PDF p. 103) and what the INPS table of 2007 prints (note 9). Written at 20:04.",
+        "independence": "same_process",
+        "checked": [
+          "levels.5.category",
+          "coverage.notes.8.text"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          }
+        ],
+        "findings": [
+          "Art. 77: 'Appartengono a questo livello gli impiegati sia tecnici che amministrativi con funzioni direttive': level 6 was open to an operaio too, who is now refused.",
+          "The table of 2007 has the CUAF and the maternità at zero and, for the building firms, 5.20 of CIG besides the 0.80 of DS speciale: words of the note, no rate changes."
         ]
       }
     ]

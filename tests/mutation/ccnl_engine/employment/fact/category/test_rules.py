@@ -106,8 +106,8 @@ def test_the_run_without_a_category_is_incomplete(
 
 
 def test_the_fund_and_the_rate_do_not_ask_again() -> None:
-    """CNA level 6: the fund and the INPS rate go by category too."""
-    result = _run("edilizia-artigianato-cna", "6", Permanent())
+    """CNA level 5: the fund and the INPS rate go by category too."""
+    result = _run("edilizia-artigianato-cna", "5", Permanent())
 
     assert _asking(result) == [(_CODE, CalculationStatus.INCOMPLETE)]
 

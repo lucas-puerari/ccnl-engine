@@ -136,9 +136,9 @@ def test_the_injury_is_paid_whole(ccnl_id: str, paid: tuple[str, str, str]) -> N
 
 def test_a_quadro_is_paid_like_a_clerk() -> None:
     """The quadri take the rules of the impiegati."""
-    quadro = _payslip(_CNA, _WEEK, level="6", category=WorkerCategory.QUADRO)
+    quadro = _payslip(_CNA, _WEEK, level="5", category=WorkerCategory.QUADRO)
 
-    assert _injury(quadro) == _injury(_payslip(_CNA, _WEEK, level="6"))
+    assert _injury(quadro) == _injury(_payslip(_CNA, _WEEK, level="5"))
 
 
 @pytest.mark.parametrize(
