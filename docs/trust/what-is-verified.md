@@ -11,7 +11,7 @@ layer explicit so you know which questions you can answer and which you cannot.
 
 ## Layer 2 : Source correctness
 
-**The modelled rules correspond to the current authoritative sources.** A bug-free implementation of an outdated table is still source-incorrect. Only CCNL rulesets carry a [readiness tier](#ruleset-readiness); tax, INPS and surtax rules report per-rule [provenance](provenance.md). The bundle has <!-- trust:readiness-production -->25<!-- /trust:readiness-production --> production CCNL rulesets and <!-- trust:rules-verified -->9936<!-- /trust:rules-verified --> verified payable rules. In simulation mode the tier is reported, not enforced; in operational mode a CCNL below production blocks payability.
+**The modelled rules correspond to the current authoritative sources.** A bug-free implementation of an outdated table is still source-incorrect. Only CCNL rulesets carry a [readiness tier](#ruleset-readiness); tax, INPS and surtax rules report per-rule [provenance](provenance.md). The bundle has <!-- trust:readiness-production -->26<!-- /trust:readiness-production --> production CCNL rulesets and <!-- trust:rules-verified -->9936<!-- /trust:rules-verified --> verified payable rules. In simulation mode the tier is reported, not enforced; in operational mode a CCNL below production blocks payability.
 
 ---
 
@@ -113,9 +113,9 @@ it drifts):
 
 | Readiness | CCNL rulesets |
 |---|---:|
-| `exploratory` | 105 |
+| `exploratory` | 104 |
 | `reviewed` | 7 |
-| `production` | 25 |
+| `production` | 26 |
 
 <!-- /trust:readiness-table -->
 
@@ -332,7 +332,7 @@ and the employer-paid integration, never on contributions or net.
 
 ## What is not verified
 
-The bundle has <!-- trust:reference-cases -->62<!-- /trust:reference-cases --> reference table cases: <!-- trust:reference-cases-verified -->15<!-- /trust:reference-cases-verified --> compare with a payslip or an official example, <!-- trust:reference-cases-generated -->16<!-- /trust:reference-cases-generated --> with a payslip another payroll program generated on fictitious data, and <!-- trust:reference-cases-source-linked -->31<!-- /trust:reference-cases-source-linked --> only cite the tables they model. They do not verify a full payslip. See [reference case verification](../contributing/quality-and-review.md#reference-case-verification-status) for the evidence standard.
+The bundle has <!-- trust:reference-cases -->63<!-- /trust:reference-cases --> reference table cases: <!-- trust:reference-cases-verified -->15<!-- /trust:reference-cases-verified --> compare with a payslip or an official example, <!-- trust:reference-cases-generated -->17<!-- /trust:reference-cases-generated --> with a payslip another payroll program generated on fictitious data, and <!-- trust:reference-cases-source-linked -->31<!-- /trust:reference-cases-source-linked --> only cite the tables they model. They do not verify a full payslip. See [reference case verification](../contributing/quality-and-review.md#reference-case-verification-status) for the evidence standard.
 
 A readiness tier and a payable result do not certify every scenario or every total against an independent payslip. Comparison is limited to the [variants](#comparison-scope-by-variant) and outputs with evidence in the [validation matrix](validation-matrix.md). Unmodelled facts and open limitations remain the adopter's responsibility.
 

@@ -21,9 +21,15 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.events import NoticeIndemnityEvent, TerminationTFREvent
-from ccnl_engine.inputs import DismissalGround, TerminationCause, TfrFundBalance
+from ccnl_engine.inputs import (
+    DismissalGround,
+    EmploymentPeriod,
+    NaspiCase,
+    TerminationCause,
+    TfrFundBalance,
+)
 from ccnl_engine.ledger.models import AccountKind
-from tests.knowledge.ccnl_engine.portieri_cases import ended, item, month
+from tests.knowledge.ccnl_engine.portieri_cases import HIRED, ended, item, month
 
 pytestmark = pytest.mark.census("portieri-fabbricati-confedilizia")
 
@@ -128,3 +134,31 @@ def test_the_advance_comes_off_the_tfr(
 
     assert posted(AccountKind.TFR_SETTLEMENT) == Decimal("6131.01")
     assert posted(AccountKind.SEPARATE_TAX) == Decimal(tax)
+
+
+def test_a_new_parent_who_resigns_has_the_indemnity() -> None:
+    """Art. 99 c. 1 (p. 64): in the months a dismissal is forbidden.
+
+    "compete alla lavoratrice una indennità pari a quella spettante in caso di
+    preavviso": the 45 days of an A3; without the case, nothing.
+    """
+    paid = [
+        item(
+            month(
+                "A3",
+                4,
+                NoticeIndemnityEvent(_END),
+                employment_period=EmploymentPeriod(
+                    HIRED,
+                    _END,
+                    TerminationCause.RESIGNATION,
+                    None if case else False,
+                    naspi_case=case,
+                ),
+            ),
+            "2026-04-regular_evt0",
+        )
+        for case in (NaspiCase.PROTECTED_MATERNITY, None)
+    ]
+
+    assert paid == [Decimal("2241.40"), None]

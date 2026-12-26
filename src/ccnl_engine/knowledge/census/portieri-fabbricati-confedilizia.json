@@ -420,6 +420,41 @@
       "remediation": "Art. 142 c. 3 (PDF p. 83): EUR 1,600 gross from the employer, in equal parts to who lived with the porter who died, when they leave the lodging within four months. The Cassa refunds it to an employer in order with its contributions (art. 106 c. 8). It is not pay of the worker and is due to them after his last run: the page of the agreement says it."
     },
     {
+      "id": "disciplinary_deduction_fine_four_hours",
+      "institute": "disciplinary_deduction",
+      "variant": "fine_four_hours",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 144, comma 3"
+      },
+      "discriminant": "fine_four_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.fine_caps",
+      "calculation": "disciplinary_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_portieri_fine_text.py::test_the_fine_stops_at_four_hours_of_salary[above]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_portieri_fine_text.py::test_the_fine_stops_at_four_hours_of_salary[below]"
+      ],
+      "remediation": "Recheck art. 144 (PDF p. 84) at the next renewal."
+    },
+    {
+      "id": "disciplinary_deduction_suspension_five_days",
+      "institute": "disciplinary_deduction",
+      "variant": "suspension_five_days",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 144, comma 1 d)"
+      },
+      "discriminant": "suspension_five_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.absence_rules",
+      "calculation": "disciplinary_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_portieri_fine_text.py::test_a_suspension_of_five_days"
+      ],
+      "remediation": "Recheck art. 144 (PDF p. 84) at the next renewal: five days at most, which binds the employer and is not checked."
+    },
+    {
       "id": "fixed_allowances_a1_a2_a5_extra_stairs",
       "institute": "fixed_allowances",
       "variant": "a1_a2_a5_extra_stairs",
@@ -1533,6 +1568,23 @@
         "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_a_porter_who_leaves_owes_the_plain_notice"
       ],
       "remediation": "Recheck art. 143 c. 4 (PDF p. 83) when the text changes. The caller states the day of the change (NoticeIndemnityEvent.ownership_changed_on)."
+    },
+    {
+      "id": "termination_notice_resignation_of_a_new_parent",
+      "institute": "termination_notice",
+      "variant": "resignation_of_a_new_parent",
+      "source": {
+        "document_id": "portieri-fabbricati-confedilizia-src-4d08a1dd",
+        "section": "Art. 99, comma 1"
+      },
+      "discriminant": "resignation_of_a_new_parent",
+      "rule": "src/ccnl_engine/knowledge/agreement/portieri-fabbricati-confedilizia.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_a_new_parent_who_resigns_has_the_indemnity"
+      ],
+      "remediation": "Recheck art. 99 (PDF p. 64) at the next renewal."
     },
     {
       "id": "termination_notice_service_abolished",

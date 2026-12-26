@@ -373,6 +373,7 @@ def test_the_complete_ccnls() -> None:
         "metalmeccanico-confapi",
         "metalmeccanico-federmeccanica",
         "multiservizi-cooperative-confapi",
+        "portieri-fabbricati-confedilizia",
         "pubblici-esercizi-fipe-angem",
         "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
         "pulizia-artigianato-confartigianato",
