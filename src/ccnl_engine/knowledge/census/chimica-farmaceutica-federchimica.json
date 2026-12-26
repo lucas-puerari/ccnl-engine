@@ -83,11 +83,16 @@
         "section": "Settori Lubrificanti e GPL artt. 9-12, p. 261"
       },
       "discriminant": "lub_gpl_pre_2002_extra_cycle",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.subsector_rules.lubrificanti.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Chapter XVII, artt. 9-10 F (p. 261): the further ferie of the 3x7 in force on 12 February 2002, in art. 22 of the CCNL of 23 July 1998, which was not found. Blocked on that text."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_chimica_lubrificanti_shift_leave_text.py::test_the_further_ferie_of_the_long_shift[15-years]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_lubrificanti_shift_leave_text.py::test_the_further_ferie_of_the_long_shift[22-years]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_lubrificanti_shift_leave_text.py::test_the_further_ferie_of_the_long_shift[no-role]",
+        "tests/knowledge/ccnl_engine/leave/test_chimica_lubrificanti_shift_leave_text.py::test_a_worker_hired_before_1990_keeps_them"
+      ],
+      "remediation": "Chapter XVII, artt. 9-10 F (PDF p. 261), and art. 22 of the CCNL of 3 June 1994 (CNEL 4562), which the renewal of 23 July 1998 (CNEL 4564) leaves as it was."
     },
     {
       "id": "annual_leave_lubricants_gpl_ten_eighteen_bands",
@@ -208,11 +213,35 @@
         "section": "Art.3 A(7)"
       },
       "discriminant": "apprentice_lubricants_gpl_two_periods",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#apprenticeship",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 3 A 7, Lubrificanti e GPL (p. 17): two levels below, then one. Engine work: the track refuses these levels, so no apprentice of the sector is paid."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[G-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[G-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[F-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[F-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[E-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[E-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[D-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[D-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[C-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[C-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[B-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[B-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[A-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[A-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[Q2-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[Q2-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[Q1-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_level_of_each_half[Q1-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_destination_h[23-of-36]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_destination_h[24-of-36]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_destination_h[19-of-30]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_the_destination_h[20-of-30]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_chimica_lubrificanti_apprentices_text.py::test_no_apprentice_is_destined_to_the_lowest_level"
+      ],
+      "remediation": "Recheck art. 3 A 7, Lubrificanti e GPL (PDF p. 17). The amounts are the minimi of July 2026."
     },
     {
       "id": "base_salary_apprentice_two_periods_no_ipo",
@@ -419,11 +448,18 @@
         "section": "Art.2"
       },
       "discriminant": "probation_termination_month_half",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.probation_exit",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "PDF pp. 11-12: modelled for quadri and impiegati (work_rules.probation_exit); the qualifiche speciali of group 3 state no category of their own and are paid the days served."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_a_dismissal_in_the_probation[qualifica-speciale-first-half]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_a_dismissal_in_the_probation[qualifica-speciale-second-half]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_a_dismissal_in_the_probation[impiegato]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_a_dismissal_in_the_probation[operaio]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_a_dismissal_in_the_probation[resigned]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_a_dismissal_in_the_probation[first-month]"
+      ],
+      "remediation": "Recheck art. 2 (PDF pp. 11-12). The Gruppo 3 is the role qualifica_speciale."
     },
     {
       "id": "base_salary_young_nonapprentice_company_agreement",
@@ -554,11 +590,17 @@
         "section": "Appendice 3 art.31"
       },
       "discriminant": "sales_operator_6_percent",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:cash_handling",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#levels[*].fixed_allowances",
       "calculation": "cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Appendix 3, art. 31 point 2 (p. 364): 6% of the minimo and the contingenza of 1 January, for the firms that classed viaggiatori; appendix 4 abolished the same 6% from 2016. The two texts disagree: to be settled before it is modelled. Up to 145.22 a month for D1."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_the_sales_operator[D1]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_the_sales_operator[C1]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_the_sales_operator[fibre]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_of_the_sales_operator[abrasivi]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_money_handling_in_the_tredicesima"
+      ],
+      "remediation": "Recheck Appendix 3, art. 31 point 2 (PDF p. 364) against Appendix 4 (p. 365), which ends the like 6% of art. 20 of 2012: our reading keeps the special clause."
     },
     {
       "id": "equalisation_element_without_pdp",
@@ -631,7 +673,7 @@
       "calculation": "fixed_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Chapter XVI, art. 15 B1 (p. 219). The table of July 2027 of the Abrasivi is not published: a run from that month has no EDR and is not payable. To be read when it is."
+      "remediation": "Chapter XVI, art. 15 B1 (p. 219): the EDR is out of the TFR. The one in force starts on 1 July 2027 with a table of the sector that the parties have not published ('saranno diffusi non appena definiti', renewal of 15 April 2025, PDF p. 47). Searched: the renewal, the tables of Federchimica of July 2024, 2025 and 2026, the CNEL archive under B011 (26 December 2026). Until then a run from that month is not payable (issue 3041 of the repository)."
     },
     {
       "id": "fixed_allowance_ear_quadri_b",
@@ -644,9 +686,18 @@
       "discriminant": "ear_quadri_b",
       "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#levels[*].fixed_allowances",
       "calculation": "fixed_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 15 B 3 (PDF p. 70). 190 EUR of A and 100 of B are tested (test_the_ear_by_category), and overtime of A and B is refused, so the two never add up. Left: the firm may absorb the EAR in the superminimo ('potranno essere assorbiti'), which it cannot state: up to 190.00 a month. The B of the Abrasivi have none (test_the_ear_of_the_sector)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_ear_the_superminimo_absorbs[A1]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_ear_the_superminimo_absorbs[B1]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_ear_the_superminimo_absorbs[A1-part]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_ear_the_superminimo_absorbs[Q1]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_ear_the_superminimo_absorbs[Q2]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_ear_the_superminimo_absorbs[A1-abrasivi]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_the_ear_the_superminimo_absorbs[A1-fibre]",
+        "tests/knowledge/ccnl_engine/compensation/test_chimica_single_pay_text.py::test_another_superminimo_leaves_the_ear"
+      ],
+      "remediation": "Recheck art. 15 B 3 (PDF p. 70) and chapter XVII (p. 269). The absorption is a choice of the firm, stated by the code superminimo_assorbe_ear; overtime of A and B is refused, so the two never add up."
     },
     {
       "id": "fixed_allowance_edr_levels_2027",
@@ -727,7 +778,7 @@
       "calculation": "fixed_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Chapter XVII, art. 15 B1 (p. 268). The table of July 2027 of the sector is not published: a run from that month is not payable. To be read when it is."
+      "remediation": "Chapter XVII, art. 15 B1 (p. 268): the EDR is out of the TFR. The one in force starts on 1 July 2027 with a table of the sector that the parties have not published ('saranno diffusi non appena definiti', renewal of 15 April 2025, PDF p. 47). Searched: the renewal, the tables of Federchimica of July 2024, 2025 and 2026, the CNEL archive under B011 (26 December 2026). Until then a run from that month is not payable (issue 3041 of the repository)."
     },
     {
       "id": "fixed_allowance_lub_gpl_quadro_ear_180_158",
@@ -1372,9 +1423,9 @@
       "discriminant": "bone_marrow_donor",
       "rule": "ccnl/chimica-farmaceutica-federchimica:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 27 C of the renewal of 2025 (PDF p. 34): 'hanno diritto a permessi retribuiti per il tempo occorrente'. The pay of the month runs on unchanged. Left: whether L. 52/2001 gives the employer a refund, and by whom, was not read: it would change the cost of the employer."
+      "remediation": "Art. 27 C of the renewal of 2025 (PDF p. 34): 'permessi retribuiti per il tempo occorrente per l'effettuazione degli accertamenti, del prelievo, delle giornate di degenza necessarie al prelievo e a quelle di convalescenza [...] ai sensi di quanto previsto dalla Legge n. 52/2001'. A paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. A refund the firm asks the INPS (circ. 97/2006 par. 1) covers those days with notional contributions: it is a rule of the law, the same for every CCNL, that no run applies."
     },
     {
       "id": "paid_leave_disciplinary_precautionary_suspension_pay",
@@ -2260,11 +2311,18 @@
         "section": "Art.21(2)"
       },
       "discriminant": "quadri_ownership_change_one_third_notice",
-      "rule": "ccnl/chimica-farmaceutica-federchimica:termination_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/chimica-farmaceutica-federchimica.json#work_rules.notice.ownership_change",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 21 point 2 (p. 76): a third of the notice indemnity to a quadro who leaves within 90 days of a change of ownership. Engine work, a cause of the end: A1 past ten years, four months with the twelfth, 5,096.69."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_chimica_ownership_change_text.py::test_a_third_of_the_notice[chimica]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_ownership_change_text.py::test_a_third_of_the_notice[lubrificanti]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_ownership_change_text.py::test_who_has_the_ordinary_notice[91-days]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_ownership_change_text.py::test_who_has_the_ordinary_notice[no-change]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_ownership_change_text.py::test_who_has_the_ordinary_notice[dismissed]",
+        "tests/knowledge/ccnl_engine/termination/test_chimica_ownership_change_text.py::test_who_has_the_ordinary_notice[impiegato]"
+      ],
+      "remediation": "Recheck art. 21 point 2 (PDF p. 76). The caller states NoticeIndemnityEvent.ownership_changed_on. READING: out of the INPS base (art. 12 c. 4 b L. 153/1969)."
     },
     {
       "id": "termination_tfr_second_advance",
@@ -2277,9 +2335,9 @@
       "discriminant": "second_advance",
       "rule": "ccnl/chimica-farmaceutica-federchimica:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 42 (p. 98). Engine work: an advance on the TFR is refused for an employer that withholds tax, because its separate taxation (artt. 17 and 19 TUIR) is not modelled. On 10,000.00 at 23%, 2,300.00 of tax."
+      "remediation": "Art. 42 (PDF p. 98): 'può chiedere all'impresa per una seconda volta un'anticipazione sul trattamento di fine rapporto maturato per le causali previste dalla legge'. It says when the worker may ask, and sets no amount: each advance the firm pays, first or second, is a TfrAdvanceEvent with its amount."
     },
     {
       "id": "thirteenth_month_abrasivi_continuous_cycle_one_third_shift",
