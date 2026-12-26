@@ -77,11 +77,11 @@
     "notes": [
       {
         "kind": "info",
-        "text": "SALARY MODEL: base_salary is the minimo contrattuale, which holds the contingenza, the EDR and the holidays on a Sunday (art. 25, PDF p. 161). Level H has the indennità di funzione (IND_FUN, EUR 160.00, art. 22, p. 156), out of the TFR base (art. 63, closed list) and with contributions."
+        "text": "SALARY MODEL: base_salary is the minimo contrattuale, which holds the contingenza, the EDR and the holidays on a Sunday (art. 25, PDF p. 161). Level H has the indennità di funzione (IND_FUN, EUR 160.00, art. 22, p. 156; the 15 euro added on 1 January 2007 could be absorbed by what was paid for the same reason or by a superminimo: the run pays 160.00 whole), out of the TFR base (art. 63, closed list) and with contributions."
       },
       {
         "kind": "info",
-        "text": "RENEWAL: signed 23 February 2026, in force from 1 January 2026 to 31 December 2028 (art. 77, PDF p. 17). Five dates: 1 January 2026, 1 April 2027, 1 December 2027, 1 June 2028, 1 December 2028 (table of p. 18)."
+        "text": "RENEWAL: the ipotesi di accordo reached on 23 February 2026, in force from 1 January 2026 to 31 December 2028 (art. 77, PDF p. 17). Its cover (p. 1) sends it to the assemblies of the workers by 30 March 2026 and gives immediate effect to the pay, from January 2026; the document of the approval is not held. Five dates: 1 January 2026, 1 April 2027, 1 December 2027, 1 June 2028, 1 December 2028 (table of p. 18)."
       },
       {
         "kind": "info",
@@ -89,19 +89,19 @@
       },
       {
         "kind": "info",
-        "text": "CNEL CODE: B018 (Unionchimica Confapi). Distinct from B011 (Federchimica) which covers large-firm chemical-pharmaceutical. B018 covers PMI (piccole e medie imprese) chemical sector."
+        "text": "CNEL CODE: B018, the agreement of Unionchimica Confapi, for the 'piccola e media industria' of its cover. B011 is another agreement, of Federchimica and Farmindustria (archive of the CNEL)."
       },
       {
         "kind": "info",
-        "text": "TAX SECTOR: INDUSTRIA (existing). Standard INPS industria rates apply (2026-industria.json). No bilateral fund substitutes INPS in this contract."
+        "text": "TAX SECTOR: INDUSTRIA. The CCNL does not name the INPS rates: the run uses those of the industry in general (2026-industria.json), a choice of the file."
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS: 13, the tredicesima alone (art. 33, PDF p. 186). The coibentazione keeps by company agreement a fourteenth in place of its premio speciale (note to art. 25, p. 162): an element of the firm, which the caller states."
+        "text": "ADDITIONAL MONTHS: 13, the tredicesima alone (art. 33, PDF p. 186). In the coibentazione the premio speciale was abolished, firm by firm, with a fourteenth paid by the rules of the thirteenth (note to art. 25, p. 162): an element of the firm, which the caller states."
       },
       {
         "kind": "info",
-        "text": "SENIORITY: an increment every two years, five at most, of 10.33 euro at A, 11.88 at B, 12.91 at C, 13.94 at D, 15.49 at E, 18.08 at F, 20.66 at G and 23.24 at H (art. 29, PDF p. 178)."
+        "text": "SENIORITY: an increment every two years, five at most, of 10.33 euro at A, 11.88 at B, 12.91 at C, 13.94 at D, 15.49 at E, 18.08 at F, 20.66 at G and 23.24 at H (art. 29, PDF p. 178). The two years and the limit of five are in words in art. 18 of the CCNL of 5 October 2006, which art. 29 takes up."
       },
       {
         "kind": "info",
@@ -113,7 +113,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP (art. 1, renewal of 26 July 2016, PDF pp. 3-4). 36 months at most. The first level is not lower than two below the level of destination ('non potrà essere inferiore di più di due posizioni organizzative/livelli'), after ten months the next one, at the end the level of destination. The file pays the lowest level the clause allows: a firm that starts the apprentice higher owes the difference as an individual element. A destination of B starts at A, a destination of A stays there: no level is below. The renewals of 2019, 2023 and 2026 do not change it."
+        "text": "APPRENTICESHIP (art. 1, renewal of 26 July 2016, PDF pp. 3-4). 36 months at most. The first level is not lower than two below the level of destination ('non potrà essere inferiore di più di due posizioni organizzative/livelli'), after ten months the next one, at the end the level of destination. The file pays the lowest level the clause allows: a firm that starts the apprentice higher owes the difference as an individual element. A destination of B starts at A, a destination of A stays there: no level is below. No later clause on it was found in the renewals of 2019, 2023 and 2026."
       },
       {
         "kind": "info",
@@ -122,16 +122,16 @@
       {
         "kind": "info",
         "capability": "sickness",
-        "text": "SICKNESS 2026 (ipotesi of 23 February 2026, art. 45 Chimica - Concia, PDF p. 11, https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf, sha256 25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1): 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni istituto'. The 90 days are working days as the comporto they lengthen, at rate 0, for a worker with the role certified_disability (cumulation.disability). Past the comporto, in those days too, the months of the 13th, the permits and the ferie above the four weeks of the law stop (art. 45 A, text of 2009, p. 208); the TFR goes on by law (art. 2120 c. 3 c.c.) and so do the increments, and the run says so (issue sickness_disability_accrual_not_stopped). The aspettativa for grave cases (6, from 2026 10 months) is unpaid."
+        "text": "SICKNESS 2026 (ipotesi of 23 February 2026, art. 45 Chimica - Concia, PDF p. 11, https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf, sha256 25943682585c00199c06bfdc8e6310e32d2d2742e5e61aa766176deca9f5a2c1): 'Per i lavoratori con disabilità certificata ai sensi della Legge n. 68/99 [...] il periodo di conservazione del posto di lavoro, è aumentato di 90 giorni. Durante tale ulteriore periodo [...] non decorrerà la retribuzione e l'anzianità in riferimento ad ogni istituto'. READING: the clause says \"giorni\" alone, and the 90 are taken as working days, as those of the comporto they lengthen; they are at rate 0, for a worker with the role certified_disability (cumulation.disability). Past the comporto, in those days too, the months of the 13th, the permits and the ferie above the four weeks of the law stop (art. 45 A, text of 2009, p. 208); the TFR goes on by law (art. 2120 c. 3 c.c.). By the words \"ogni istituto\" the increments stop too in the 90 days: the run does not stop them, so the next one comes up to 90 working days too early, and says so (issue sickness_disability_accrual_not_stopped). The aspettativa for grave cases (6 months, from 2026 10, renewable once for as long) is unpaid: a reading, as the clause of this sector does not say it."
       },
       {
         "kind": "info",
-        "text": "TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati and qualifica speciale by area and service; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati, C and D the qualifica speciale too (art. 11): Employment.category selects the terms, impiegato for a qualifica speciale; without it the notice is not computed. From 1 January 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). An apprentice has one month, during the training and at its end, whoever withdraws. The request refuses the other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica).",
+        "text": "TERMINATION NOTICE: art. 62 (Chimica - Concia), operai of levels A to D 6 or 15 working days; impiegati (table C) and qualifica speciale (table B) by area and service, with the same terms in the areas II and III they share; quadri 4 months; the indemnity in the TFR base. Levels B, C and D hold operai and impiegati, C and D the qualifica speciale too (art. 11): Employment.category selects the terms, impiegato for a qualifica speciale; without it the notice is not computed. From 1 January 2026 a resignation after certified training paid by the company adds one month (EmploymentPeriod.training_hours above 0; 0 for none or when the company waives it). An apprentice has one month, during the training and at its end, whoever withdraws: a reading for the end, as art. 62 writes the month for who leaves before the passage to a permanent contract. The request refuses the other sectors of the unified CCNL (plastica e gomma, abrasivi, vetro, ceramica).",
         "capability": "termination_notice"
       },
       {
         "kind": "info",
-        "text": "CONCIA (EmployerProfile.subsector 'concia'). The minimi, the notice, the sickness, the 13th and the overtime are those of the Chimica. Of its own, by the annexes of the CCNL of 5 October 2006 (CNEL deposit 3730): the ferie (annex 8), the hours of a discontinuous worker with a week of 45 (annex 10) and the TFR without the increases of merit (annex 12). Annex 9 (service as an operaio) and annex 11 (study) are not carried over: arts. 9 and 51 of 2009 (PDF pp. 44 and 250) have no note on the concia, and art. 51 is 'normativa comune a tutti i settori'. OPEN: art. 11 of 2009 (p. 50) sends the classification to an annex, 7 in 2006, that names no parametro E and lets a firm pay a graduate of a technical school in his first job 7% less for two years in the IV area: the level is the one the caller states, and the reduction is a right of the firm the engine does not apply."
+        "text": "CONCIA (EmployerProfile.subsector 'concia'). The minimi, the notice, the sickness, the 13th and the overtime are those of the Chimica. Of its own, by the annexes of the CCNL of 5 October 2006 (CNEL deposit 3730): the ferie (annex 8), the hours of a discontinuous worker with a week of 45 (annex 10) and the TFR without the increases of merit (annex 12). Annex 9 (service as an operaio) is not carried over: art. 9 of 2009 (PDF p. 44) has no note on the concia. STUDY: annex 11 gives a student past the probation 120 hours of leave a year, 40 of them paid. Art. 51 of 2009 (p. 250) is 'normativa comune a tutti i settori' and does not name the annex: whether it still holds is not written, and the reading more favourable to the worker is that it does. The 40 paid hours need no event, as the monthly pay holds them; the other 80 are an AbsenceEvent; the run counts neither. The 13th of the pieceworkers of the furs is on the average of twelve months (note to art. 33, p. 186): the caller states the average. OPEN: art. 11 of 2009 (p. 50) sends the classification to an annex, 7 in 2006, that names no parametro E and lets a firm pay a graduate, of a university or of a technical school of the tanning trade, 7% less for up to two years in the first job, in the IV area or above: the level is the one the caller states, and the reduction is a right of the firm the engine does not apply."
       },
       {
         "kind": "info",
@@ -149,7 +149,7 @@
       {
         "kind": "simplification",
         "capability": "base_salary",
-        "text": "The element of E, F and G of art. 22 (text of 2009, PDF p. 156: 'l'elemento aggiuntivo della retribuzione di cui all'art. 17 del CCNL 07.04.1983 viene trasformato, con decorrenza dal 06.02.1987, in elemento aggiuntivo ad personam') is due to who was in service at those levels before 6 February 1987, counted in the TFR too (arts. 25 and 63, pp. 162 and 266), and its amount is not held: the table of art. 17 of the CCNL of 7 April 1983 is not in any signed text found. The pay shown is without it and lower than what is due, so the run is not payable. The amounts of a commercial web page (5.16, 15.49 and 25.82 euro) were paid before and are not used. A run whose recognised seniority alone reaches back before that day asks Employment.legacy_pay_element.",
+        "text": "The element of E, F and G of art. 22 (text of 2009, PDF p. 156: 'l'elemento aggiuntivo della retribuzione di cui all'art. 17 del CCNL 07.04.1983 viene trasformato, con decorrenza dal 06.02.1987, in elemento aggiuntivo ad personam') is due, in our reading, to who was in service at those levels before 6 February 1987, counted in the TFR too (arts. 25 and 63, pp. 162 and 266), and its amount is not held: the table of art. 17 of the CCNL of 7 April 1983 is not in any signed text found. The pay shown is without it and lower than what is due, so the run is not payable. The amounts of a commercial web page (5.16, 15.49 and 25.82 euro) were paid before and are not used. A run whose recognised seniority alone reaches back before that day asks Employment.legacy_pay_element.",
         "monetary_impact": "yes",
         "limitation": {
           "variant": "element_1983_ad_personam",
@@ -217,10 +217,6 @@
             }
           ]
         }
-      },
-      {
-        "kind": "info",
-        "text": "REVIEWED READINGS: the clauses the independent reader finds silent or open are listed, with the amounts, in the findings marked OPEN of the review 2026-12-25-gpt-unionchimica-whole-recheck."
       }
     ]
   },
@@ -1062,133 +1058,6 @@
         ]
       },
       {
-        "id": "2026-12-25-gpt-unionchimica-whole-recheck",
-        "date": "2026-12-25",
-        "reviewer": "gpt-6-sol",
-        "reviewer_kind": "ai",
-        "scope": "Blind reading in four packets of 51 questions, on the absences, the hours, the pay with the end of the employment, and the groups, funds and dues, by a separate model that had neither the values nor the readings of the file. Three packets are images of the signed pages, with names and signatures cut away, the clauses beside them given as text; the fourth is the text of the scan. It was not given the pages of 2013 on the conto ore (pp. 5-6).",
-        "independence": "separate_model",
-        "checked": [
-          "coverage.notes",
-          "coverage.notes[0]",
-          "coverage.notes[13]",
-          "levels",
-          "levels.*.base_salary",
-          "levels.4.fixed_allowances.0",
-          "levels.5.fixed_allowances.0",
-          "levels.6.fixed_allowances.0",
-          "levels.A.fixed_allowances",
-          "levels.B.category",
-          "levels.B.fixed_allowances",
-          "levels.C.category",
-          "levels.C.fixed_allowances",
-          "levels.D.category",
-          "levels.D.fixed_allowances",
-          "levels.E.fixed_allowances",
-          "levels.F.fixed_allowances",
-          "levels.G.fixed_allowances",
-          "levels.H.fixed_allowances",
-          "levels[].provenance",
-          "meta.main_subsector",
-          "parameters.additional_months",
-          "parameters.employer_funds",
-          "parameters.health_funds",
-          "parameters.hourly_divisor",
-          "parameters.seniority_increments",
-          "parameters.seniority_increments.apprentice_amount",
-          "work_rules.absence_rules",
-          "work_rules.hire_cohorts",
-          "work_rules.insured_absence.gender_violence",
-          "work_rules.insured_absence.injury",
-          "work_rules.insured_absence.maternity",
-          "work_rules.insured_absence.parental",
-          "work_rules.insured_absence.paternity",
-          "work_rules.leave_rules",
-          "work_rules.leave_rules_by_category",
-          "work_rules.notice",
-          "work_rules.parental_hourly",
-          "work_rules.regular_shift_premiums",
-          "work_rules.sickness_rules",
-          "work_rules.sickness_rules.cumulation",
-          "work_rules.sickness_rules.cumulation.fixed_term_comporto_share",
-          "work_rules.study_permits",
-          "work_rules.sunday_holidays",
-          "work_rules.sunday_holidays.divisor",
-          "work_rules.supplement_tfr",
-          "work_rules.time_supplements",
-          "work_rules.time_supplements.hourly_base_provenance",
-          "work_rules.time_supplements.overtime_bands",
-          "work_rules.time_supplements.supplementary_excess",
-          "work_rules.travel_allowance",
-          "work_rules.union_dues"
-        ],
-        "outcome": "confirmed",
-        "rechecks": [
-          "2026-12-07-ai-unionchimica-completeness",
-          "2026-12-11-ai-unionchimica-ad-personam",
-          "2026-12-16-ai-chimica-pmi-notice",
-          "2026-12-19-ai-unionchimica-daily-divisor",
-          "2026-12-19-ai-chimica-pmi-ferie",
-          "2026-12-19-ai-chimica-pmi-enfea",
-          "2026-12-19-ai-chimica-pmi-minimi-2026",
-          "2026-12-22-ai-chimica-pmi-recheck",
-          "2026-12-22-ai-chimica-pmi-categories",
-          "2026-12-23-ai-chimica-pmi-daily-quota",
-          "2026-12-23-ai-chimica-affini-pmi-unionchimica-injury-top-up",
-          "2026-12-25-ai-chimica-pmi-signed-pay-clauses",
-          "2026-12-25-ai-chimica-pmi-restart-parental",
-          "2026-12-25-ai-chimica-pmi-perequativo-cassa",
-          "2026-12-25-ai-chimica-pmi-scatti-fixed-term",
-          "2026-12-25-ai-chimica-pmi-hospital-stay",
-          "2026-12-25-ai-chimica-pmi-apprentice-injury",
-          "2026-12-25-ai-chimica-pmi-discontinuous",
-          "2026-12-25-ai-chimica-pmi-night-holiday-duties",
-          "2026-12-25-ai-chimica-pmi-levels-dues",
-          "2026-12-25-ai-chimica-pmi-apprentice-sickness",
-          "2026-12-25-ai-chimica-pmi-hours-leaves-end",
-          "2026-12-25-ai-chimica-pmi-comporto-and-shift-average",
-          "2026-12-25-ai-chimica-pmi-refused-cases"
-        ],
-        "sources": [
-          {
-            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
-            "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
-          },
-          {
-            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1746",
-            "sha256": "63c7c1dc238597552bdbe3f2acdf63f63f70e4a4b7b67bdc7b96e919d45a3b3e"
-          },
-          {
-            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/160726_UNIONCHIMICA%20RINNOVO%20CCNL%202016-2018.pdf",
-            "sha256": "7438a048924405f0e0b5c486c775a1226e287116c09a196fe14c311c2770f4e3"
-          },
-          {
-            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/190308_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo%202019-2022.pdf",
-            "sha256": "2d064b0ab92fcd6355d89431edbff4299ddc48bfc383f46bb42dbd9f3d84dc13"
-          },
-          {
-            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf",
-            "sha256": "f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c"
-          },
-          {
-            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf",
-            "sha256": "eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b"
-          },
-          {
-            "url": "https://www.fondapi.it/documenti/i-destinatari-e-i-contributi",
-            "sha256": "9ebe01690c2934a5d60a456bd9f82d8577046fff9225804d37697029c6e5cf27"
-          }
-        ],
-        "findings": [
-          "No pay error found. The same as the file: the minimi of the eight levels at the five dates, the increments, the percentages of the hours, nights, holidays and shifts, the part time, the ferie, the comporto of 215 and 260 working days, the bands of the sick pay, the notice by group, the travel table, the cash allowance, the perequativo, ENFEA, Fondapi and the TFR base. The line that cut the 25 euro of ENFEA for the apprentices is struck through in the renewal of 2019: the file pays them whole.",
-          "No page it was given prints the annexes of the CCNL of 5 October 2006 (concia), the contingenza behind the 5% of the piecework and the amount of the element of 1983 of the levels E, F and G. The first two were found after, in the texts of 2006 and 1994 deposited at the CNEL, and read by a packet of their own (2026-12-26-gpt-chimica-pmi-concia-piecework). The third is still not held: the file does not pay it and says so.",
-          "OPEN, pay, level D of 2026 at 2,267.00: the perequativo of D, 149.00 a year from the table of 2017 in the file, as the signed table of 2019 has lost the row of D: the reader does not take it as a figure of 2026; the cash allowance and the indennità di funzione outside the TFR, 70.24 a year at D and 154.07 at H if they were inside; the notice indemnity inside the TFR, by art. 62 against the closed list of art. 63; the apprentice started at the lowest level the clause allows, two below; a promotion keeps the euro of the increments matured, some cents apart on the fraction.",
-          "OPEN, ferie and shifts: ten days left are 971.57 by the hours of the note to art. 21 and 906.80 by the 25th, and 1,036.34 for the shifts 3x7 and 2x7 on the 40 hours of art. 12 A3, where 'orario medio' may mean the hours net of the reductions; the average of the shift premiums (14%, 317.38 a month, on two day shifts and a night) in the notice and in the ferie and permits left at the end, which art. 34 does not name: the file takes the readings more favourable to the worker.",
-          "OPEN, hours: the 16% and the 10% of a part time hold their effect on the other institutes, and whether the ordinary pay of those hours enters them is not said; the 20% of a short notice in place of the 10%; the hour of a discontinuous worker over 175; a rest day of a shift worker that is a Sunday and a holiday; the higher duties paid in every assignment; the travel time beside the indemnity of a transfer, which the clause says it absorbs ('assorbe anche l'eventuale trattamento per il tempo di viaggio'), 6.48 for an hour of level D past the normal ones; when the 10% of the 32 flexible hours is paid; the 'o' in the condition of the perequativo (art. 32: no premium in the firm 'o' none negotiated).",
-          "OPEN, absences: the pay of the sick, gross or net; what matures past the comporto; the day of the injury; months four and five of the violence leave, paid whole by the firm in the file (the reader prefers the firm too, and finds the amount unclear); the TFR past the comporto; the ten hours of 2026, not said to be paid; the study hours of a part-timer, not reduced."
-        ]
-      },
-      {
         "id": "2026-12-26-ai-chimica-pmi-concia-piecework",
         "date": "2026-12-26",
         "reviewer": "claude-opus-5-6",
@@ -1258,36 +1127,99 @@
         ]
       },
       {
-        "id": "2026-12-26-gpt-chimica-pmi-concia-piecework",
+        "id": "2026-12-26-gpt-unionchimica-recheck",
         "date": "2026-12-26",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
         "independence": "separate_model",
-        "outcome": "confirmed",
+        "outcome": "corrected",
         "checked": [
           "coverage.notes",
+          "coverage.notes[0]",
+          "coverage.notes[13]",
+          "levels",
+          "levels.*.base_salary",
+          "levels.*.fixed_allowances",
+          "levels.4.fixed_allowances.0",
+          "levels.5.fixed_allowances.0",
+          "levels.6.fixed_allowances.0",
+          "levels.A.fixed_allowances",
+          "levels.A.passages",
+          "levels.B.category",
+          "levels.B.fixed_allowances",
+          "levels.C.category",
+          "levels.C.fixed_allowances",
+          "levels.D.category",
+          "levels.D.fixed_allowances",
+          "levels.E.fixed_allowances",
+          "levels.F.fixed_allowances",
+          "levels.G.fixed_allowances",
+          "levels.H.fixed_allowances",
+          "levels[].provenance",
           "meta.main_subsector",
+          "parameters.additional_months",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "parameters.hourly_divisor",
           "parameters.seniority_increments",
+          "parameters.seniority_increments.apprentice_amount",
+          "work_rules.absence_rules",
           "work_rules.hire_cohorts",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.parental",
+          "work_rules.insured_absence.paternity",
           "work_rules.leave_rules",
           "work_rules.leave_rules_by_category",
+          "work_rules.notice",
+          "work_rules.parental_hourly",
           "work_rules.piecework",
+          "work_rules.regular_shift_premiums",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.cumulation",
+          "work_rules.sickness_rules.cumulation.fixed_term_comporto_share",
+          "work_rules.study_permits",
           "work_rules.subsector_rules.concia",
+          "work_rules.sunday_holidays",
+          "work_rules.sunday_holidays.divisor",
           "work_rules.supplement_tfr",
-          "work_rules.time_supplements.role_week"
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.hourly_base_provenance",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.role_week",
+          "work_rules.time_supplements.supplementary_excess",
+          "work_rules.travel_allowance",
+          "work_rules.union_dues"
         ],
         "rechecks": [
+          "2026-12-07-ai-unionchimica-completeness",
+          "2026-12-11-ai-unionchimica-ad-personam",
+          "2026-12-16-ai-chimica-pmi-notice",
+          "2026-12-19-ai-unionchimica-daily-divisor",
+          "2026-12-19-ai-chimica-pmi-ferie",
+          "2026-12-19-ai-chimica-pmi-enfea",
+          "2026-12-19-ai-chimica-pmi-minimi-2026",
+          "2026-12-22-ai-chimica-pmi-recheck",
+          "2026-12-22-ai-chimica-pmi-categories",
+          "2026-12-23-ai-chimica-pmi-daily-quota",
+          "2026-12-23-ai-chimica-affini-pmi-unionchimica-injury-top-up",
+          "2026-12-25-ai-chimica-pmi-signed-pay-clauses",
+          "2026-12-25-ai-chimica-pmi-restart-parental",
+          "2026-12-25-ai-chimica-pmi-perequativo-cassa",
+          "2026-12-25-ai-chimica-pmi-scatti-fixed-term",
+          "2026-12-25-ai-chimica-pmi-hospital-stay",
+          "2026-12-25-ai-chimica-pmi-apprentice-injury",
+          "2026-12-25-ai-chimica-pmi-discontinuous",
+          "2026-12-25-ai-chimica-pmi-night-holiday-duties",
+          "2026-12-25-ai-chimica-pmi-levels-dues",
+          "2026-12-25-ai-chimica-pmi-apprentice-sickness",
+          "2026-12-25-ai-chimica-pmi-hours-leaves-end",
+          "2026-12-25-ai-chimica-pmi-comporto-and-shift-average",
+          "2026-12-25-ai-chimica-pmi-refused-cases",
           "2026-12-26-ai-chimica-pmi-concia-piecework"
         ],
         "sources": [
-          {
-            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/4513",
-            "sha256": "44bfa973e8a880539a497572c3862051e76bdddd3e8421f3a4bc6bc639dc1f6b"
-          },
-          {
-            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/3730",
-            "sha256": "a97903fd39821eb2c82f6a725d5eef0a3787b82e3b586656454bd66e0a0fa139"
-          },
           {
             "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/110203_UNIONCHIMICA%20_CCNL_TESTO%20COMPLETO%202010.pdf",
             "sha256": "7bd67ca8e62ed394ed600bb61368a6f26ffe7ccb3f5afdae6771f7e12d48a0f7"
@@ -1299,14 +1231,49 @@
           {
             "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/160726_UNIONCHIMICA%20RINNOVO%20CCNL%202016-2018.pdf",
             "sha256": "7438a048924405f0e0b5c486c775a1226e287116c09a196fe14c311c2770f4e3"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/190308_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo%202019-2022.pdf",
+            "sha256": "2d064b0ab92fcd6355d89431edbff4299ddc48bfc383f46bb42dbd9f3d84dc13"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/231206_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2023-2025.pdf",
+            "sha256": "f889d135befa4d3c5e13952cf57f3a77116a4b58e40e608be5a1ae8fb4d84e2c"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/unionchimica_confapi/260223_UNIONCHIMICA%20RINNOVO%20CCNL%20accordo%20rinnovo_2026-2028.pdf",
+            "sha256": "eb9c8320d146545d05513d858d6d0afd724e1038aa597e6a6317c313ae313f2b"
+          },
+          {
+            "url": "https://www.fondapi.it/documenti/i-destinatari-e-i-contributi",
+            "sha256": "9ebe01690c2934a5d60a456bd9f82d8577046fff9225804d37697029c6e5cf27"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/4513",
+            "sha256": "44bfa973e8a880539a497572c3862051e76bdddd3e8421f3a4bc6bc639dc1f6b"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/3730",
+            "sha256": "a97903fd39821eb2c82f6a725d5eef0a3787b82e3b586656454bd66e0a0fa139"
           }
         ],
-        "scope": "Blind reading of 15 questions on the tanneries, the piecework, the TFR, the increments and the conto ore, by a separate model that had neither the values nor the readings of the file. It was given text alone: excerpts of the CCNL of 1994 and 2006 and pages of the scans of 2009, 2013 and 2016.",
+        "scope": "Reading by a separate model, on images of the signed pages (names and signatures cut away) and on text. First 66 questions in five packets, on the absences, the hours, the pay and the end of the employment, the groups, funds and dues, the tanneries and the piecework, with neither the values nor the readings of the file. Then the questions the first packets left out, again without the values. Last the notes of the file, one by one, against the pages: this part is not blind, as the reader sees what the file says.",
         "findings": [
-          "No pay error found. The same as the file: the annexes 10, 8 and 12 behind the notes; 20, 23 and 24 days for the operai of a tannery and 20, 24 and 25 for the others; 25 for who was hired in 1989; the 10% from 48 to 60 hours and from 45 to 54; the contingenza by level and the four minimums; 80%, 85% and the whole average; no piecework for an apprentice, in the premiums of art. 17 or in the TFR; no merit in the TFR of a tannery; five increments; the premiums of the conto ore paid at once.",
+          "One pay error found: the maggiorazioni of the quadri were on a divisor of 165, which the review of 22 December 2026 had taken from a note of the sector Vetro (PDF p. 146, under the heading of p. 144). For the Chimica - Concia the divisor is 175 for every group (arts. 17 and 24, pp. 140 and 160). Corrected: 18.11 and not 19.20 for an hour of level H in January 2026.",
+          "The same as the file: the minimi of the eight levels at the five dates, the increments, the percentages of the hours, nights, holidays and shifts, the part time, the ferie, the comporto of 215 and 260 working days, the bands of the sick pay, the notice by group, the travel table, the cash allowance, the perequativo, ENFEA, Fondapi and the TFR base. The line that cut the 25 euro of ENFEA for the apprentices is struck through in the renewal of 2019: the file pays them whole.",
+          "OPEN, pay, level D of 2026 at 2,267.00: the perequativo of D, 149.00 a year from the table of 2017 in the file, as the signed table of 2019 has lost the row of D: the reader does not take it as a figure of 2026; the cash allowance and the indennità di funzione outside the TFR, 70.24 a year at D and 154.07 at H if they were inside; the notice indemnity inside the TFR, by art. 62 against the closed list of art. 63; the apprentice started at the lowest level the clause allows, two below; a promotion keeps the euro of the increments matured, some cents apart on the fraction.",
+          "OPEN, ferie and shifts: ten days left are 971.57 by the hours of the note to art. 21 and 906.80 by the 25th, and 1,036.34 for the shifts 3x7 and 2x7 on the 40 hours of art. 12 A3, where 'orario medio' may mean the hours net of the reductions; the average of the shift premiums (14%, 317.38 a month, on two day shifts and a night) in the notice and in the ferie and permits left at the end, which art. 34 does not name: the file takes the readings more favourable to the worker.",
+          "OPEN, hours: the 16% and the 10% of a part time hold their effect on the other institutes, and whether the ordinary pay of those hours enters them is not said; the 20% of a short notice in place of the 10%; the hour of a discontinuous worker over 175; a rest day of a shift worker that is a Sunday and a holiday; the higher duties paid in every assignment; the travel time beside the indemnity of a transfer, which the clause says it absorbs ('assorbe anche l'eventuale trattamento per il tempo di viaggio'), 6.48 for an hour of level D past the normal ones; when the 10% of the 32 flexible hours is paid; the 'o' in the condition of the perequativo (art. 32: no premium in the firm 'o' none negotiated).",
+          "OPEN, absences: the pay of the sick, gross or net; what matures past the comporto; the day of the injury; months four and five of the violence leave, paid whole by the firm in the file (the reader prefers the firm too, and finds the amount unclear); the TFR past the comporto; the ten hours of 2026, not said to be paid; the study hours of a part-timer, not reduced.",
+          "The same as the file, tanneries and piecework: the annexes 10, 8 and 12 behind the notes; 20, 23 and 24 days for the operai of a tannery and 20, 24 and 25 for the others; 25 for who was hired in 1989; the 10% from 48 to 60 hours and from 45 to 54; the contingenza by level and the four minimums; 80%, 85% and the whole average; no piecework for an apprentice, in the premiums of art. 17 or in the TFR; no merit in the TFR of a tannery; five increments; the premiums of the conto ore paid at once.",
           "On the bands of the ferie it prefers 10 and 18 years for a tannery, sure at a medium degree, and names 11 and 19 as the other reading. The file had the second and now has the first: the doubt goes to the worker.",
           "OPEN: the hours past the 54th of a discontinuous worker with a week of 45, where the annex prints OMISSIS (the file has the 30% of art. 17), and whether who is hired today for 45 hours is of that group (the file says so); both amounts are in the note of the rule.",
-          "OPEN: half of the service as an operaio counts for the ferie of who becomes impiegato in a tannery (art. 9 of 2009): annex 9 of 2006 names the notice alone for that passage. In a tannery of furs the 13th of a pieceworker is on the average of twelve months (art. 33): the caller states the average."
+          "OPEN: half of the service as an operaio counts for the ferie of who becomes impiegato in a tannery (art. 9 of 2009): annex 9 of 2006 names the notice alone for that passage. In a tannery of furs the 13th of a pieceworker is on the average of twelve months (art. 33): the caller states the average.",
+          "The perequativo of level D has no row in the signed table of 2019: the reader does not confirm the 155.00 of the file, which is derived and declared as such.",
+          "OPEN: who pays months four and five of the leave for the victims of violence is not printed; how many union dues are withheld in a year is not printed (the file: twelve); the 90 days of 2026 for a worker with a disability are 'giorni', not said to be working days; the aspettativa for grave cases is not said to be unpaid; annex 11 of 2006 on the students of a tannery may still hold.",
+          "The amount of the element of art. 22 for the levels E, F and G is on no page: the file does not pay it and says so. The INPS sector and its rates are on no page either: they are a choice of the file, now said in the note.",
+          "In the 90 days for a worker with a disability the clause stops the seniority 'in riferimento ad ogni istituto': the file lets the increments go on and said so without the clause against it. The note now says it.",
+          "Notes put right after this reading: the renewal of 2026 is an ipotesi sent to the assemblies; the function allowance could be absorbed; the two years and the five increments are in words in the text of 2006; the notice table of the qualifica speciale; the graduates of the tanneries. A note that only sent to this log is removed."
         ]
       }
     ]
@@ -4230,7 +4197,7 @@
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "cae290cf7993a66c60c93f0ffe07b97acfb0e0c8e74ef776e2275774a2d501f4",
+    "source_hash": "f8459d51194ca9ea81e9b4099a0ac30d33515cdf773eff7a12f7503fe1901ab3",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
