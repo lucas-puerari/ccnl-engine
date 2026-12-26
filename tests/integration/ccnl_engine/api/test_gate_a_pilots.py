@@ -161,6 +161,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "logistica-trasporto-confetra-viaggiante": frozenset(),
     "edilizia-ance": frozenset(),
     "edilizia-ance-impiegati": frozenset(),
+    "metalmeccanico-artigianato": frozenset(),
     "portieri-fabbricati-confedilizia": frozenset(),
 }
 #: Pilots whose renewal increment cannot be measured at the middle level:
@@ -193,6 +194,7 @@ _UNDER_MILAN_THRESHOLD: Final = frozenset({
     "portieri-fabbricati-confedilizia",
     "pulizia-artigianato-confartigianato",
     "acconciatura-estetica-confartigianato",
+    "metalmeccanico-artigianato",
     "multiservizi-cooperative-confapi",
     "scuole-materne-fism",
 })
@@ -255,6 +257,7 @@ _INPS_SECTOR: Final = {
 _ANCE = "edilizia-ance-impiegati"
 _SITE = "edilizia-ance"
 _CRAFT: Final = frozenset({
+    "metalmeccanico-artigianato",
     "pulizia-artigianato-confartigianato",
     "acconciatura-estetica-confartigianato",
     _PRINT,
