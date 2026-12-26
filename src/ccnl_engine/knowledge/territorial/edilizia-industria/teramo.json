@@ -1,0 +1,1042 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-TE"
+  ],
+  "description": "Cassa Edile di Teramo (CCNL edilizia industria), with the provincial agreement of 6 September 2022. The EVR of that agreement ended on 31 August 2025 and no later determination was found: the employer states it. The qualification fund, the prepensionamento, the RLST and the CNCE quota have a rate and no base in the table: BilateralFundEvent. Pescara, Chieti and L'Aquila are not covered.",
+  "checked_on": "2026-12-26",
+  "sources": [
+    {
+      "document_id": "ccpl-teramo-industria-2022-09-06",
+      "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+      "kind": "associazione",
+      "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+      "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+    },
+    {
+      "document_id": "cassa-edile-teramo-contributi-2026-01",
+      "title": "Cassa Edile di Teramo: aliquote contributi in vigore dal 01/01/2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedileteramo.it/images/contribuzioni/Tabella_Contributi_Imprese_dal_01_01_2026.pdf",
+      "sha256": "1a05dfad7f23573ccc1464ae7fe218b4dead427274e278fbd7e0712de4596be3"
+    },
+    {
+      "document_id": "accordo-fnape-2018-01-31",
+      "title": "Accordo nazionale 31 gennaio 2018 sul contributo APE e sul contributo minimo (ANCE, ACI PL, ANAEPA, CNA, FIAE, CLAAI, Feneal, Filca, Fillea), con il documento della Commissione APE del 13 dicembre 2017",
+      "kind": "associazione",
+      "url": "https://www.filleacgil.net/images/VILLANI/AccNazFnape31gennaio18.pdf",
+      "published_on": "2018-01-31",
+      "sha256": "824931631ee496bc1e0b7552d995fa6248e828736f8cdeab4651211b1ac0bd00"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore, operai (art. 11; the table of March 2026 prints it by the month: 171.27, 198.95, 221.44 and 237.01, that is x 173). Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "percentage_base": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "value": "0.99",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-teramo-industria-2022-09-06",
+                    "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+                    "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+                  },
+                  "page": "8",
+                  "section": "Art. 11, operai (indennità territoriale di settore oraria)",
+                  "quote": "1° - Operaio Comune 0,99"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "value": "1.15",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-teramo-industria-2022-09-06",
+                    "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+                    "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+                  },
+                  "page": "8",
+                  "section": "Art. 11, operai (indennità territoriale di settore oraria)",
+                  "quote": "2° - Operaio Qualificato 1,15"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "value": "1.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-teramo-industria-2022-09-06",
+                    "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+                    "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+                  },
+                  "page": "8",
+                  "section": "Art. 11, operai (indennità territoriale di settore oraria)",
+                  "quote": "3° - Operaio Specializzato 1,28"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "value": "1.37",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-teramo-industria-2022-09-06",
+                    "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+                    "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+                  },
+                  "page": "8",
+                  "section": "Art. 11, operai (indennità territoriale di settore oraria)",
+                  "quote": "4° - Op. Super Specializzato 1,37"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "D1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "D2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccpl-teramo-industria-2022-09-06",
+            "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+            "kind": "associazione",
+            "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+            "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+          },
+          "page": "8",
+          "section": "Art. 11, operai (indennità territoriale di settore oraria)",
+          "quote": "1° - Operaio Comune 0,99"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione, impiegati e quadri (art. 11; the same in the table of March 2026). Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "extra_months": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "value": "167.05",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-teramo-industria-2022-09-06",
+                    "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+                    "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+                  },
+                  "page": "8",
+                  "section": "Art. 11, impiegati (premio di produzione mensile)",
+                  "quote": "1° 167,05"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "value": "194.12",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-teramo-industria-2022-09-06",
+                    "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+                    "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+                  },
+                  "page": "8",
+                  "section": "Art. 11, impiegati (premio di produzione mensile)",
+                  "quote": "2° 194,12"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "value": "215.71",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-teramo-industria-2022-09-06",
+                    "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+                    "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+                  },
+                  "page": "8",
+                  "section": "Art. 11, impiegati (premio di produzione mensile)",
+                  "quote": "3° 215,71"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "value": "233.90",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-teramo-industria-2022-09-06",
+                    "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+                    "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+                  },
+                  "page": "8",
+                  "section": "Art. 11, impiegati (premio di produzione mensile)",
+                  "quote": "4° 233,90"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "value": "258.57",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-teramo-industria-2022-09-06",
+                    "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+                    "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+                  },
+                  "page": "8",
+                  "section": "Art. 11, impiegati (premio di produzione mensile)",
+                  "quote": "5° 258,57"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "value": "312.33",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-teramo-industria-2022-09-06",
+                    "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+                    "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+                  },
+                  "page": "8",
+                  "section": "Art. 11, impiegati (premio di produzione mensile)",
+                  "quote": "6° 312,33"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "value": "339.47",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-teramo-industria-2022-09-06",
+                    "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+                    "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+                  },
+                  "page": "8",
+                  "section": "Art. 11, impiegati (premio di produzione mensile)",
+                  "quote": "7° 339,47"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccpl-teramo-industria-2022-09-06",
+            "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+            "kind": "associazione",
+            "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+            "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+          },
+          "page": "8",
+          "section": "Art. 11, impiegati (premio di produzione mensile)",
+          "quote": "1° 167,05"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa operai, 0.66 EUR for each hour of ordinary work. Owed only when the employer runs no canteen or equivalent service.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "value": "0.66",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccpl-teramo-industria-2022-09-06",
+                  "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+                  "kind": "associazione",
+                  "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+                  "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+                },
+                "page": "13",
+                "section": "Art. 18",
+                "quote": "è corrisposta una indennità sostitutiva pari a € 0,66, per ogni ora di lavoro ordinario prestato o buono pasto equivalente"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T10:30:00Z",
+                "effective_from": "2025-02-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccpl-teramo-industria-2022-09-06",
+            "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+            "kind": "associazione",
+            "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+            "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+          },
+          "page": "13",
+          "section": "Art. 18",
+          "quote": "è corrisposta una indennità sostitutiva pari a € 0,66, per ogni ora di lavoro ordinario prestato o buono pasto equivalente"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "trasporto",
+      "description": "Indennità trasporto casa-lavoro of the operaio who uses their own means, for each hour of ordinary work; not owed only when the firm carries the workers from home.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "value": "0.48",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-teramo-industria-2022-09-06",
+                    "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+                    "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+                  },
+                  "page": "12",
+                  "section": "Art. 16",
+                  "quote": "operaio comune €/ora 0,48"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "value": "0.52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-teramo-industria-2022-09-06",
+                    "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+                    "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+                  },
+                  "page": "12",
+                  "section": "Art. 16",
+                  "quote": "operaio qualificato €/ora 0,52"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "value": "0.56",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-teramo-industria-2022-09-06",
+                    "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+                    "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+                  },
+                  "page": "12",
+                  "section": "Art. 16",
+                  "quote": "operaio specializzato €/ora 0,56"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "value": "0.59",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccpl-teramo-industria-2022-09-06",
+                    "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+                    "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+                  },
+                  "page": "12",
+                  "section": "Art. 16",
+                  "quote": "operaio di IV livello €/ora 0,59"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccpl-teramo-industria-2022-09-06",
+            "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+            "kind": "associazione",
+            "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+            "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+          },
+          "page": "12",
+          "section": "Art. 16",
+          "quote": "operaio comune €/ora 0,48"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "cassa_edile_contributi",
+      "description": "Contributo Cassa Edile, 2.25% in two shares (Cassa Edile di Teramo)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccpl-teramo-industria-2022-09-06",
+                  "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+                  "kind": "associazione",
+                  "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+                  "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+                },
+                "page": "6",
+                "section": "Art. 6",
+                "quote": "il 1,875 % a carico dei datori di lavoro e lo 0,375 % a carico dei lavoratori"
+              },
+              "transformation": "On the elements of point 3 of Art. 24, as the provincial agreement says for this contribution (art. 6 for the Cassa Edile, art. 5 for the school).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T10:30:00Z",
+                "effective_from": "2025-02-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+              }
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "rate_individual": true,
+      "employee_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccpl-teramo-industria-2022-09-06",
+                  "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+                  "kind": "associazione",
+                  "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+                  "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+                },
+                "page": "6",
+                "section": "Art. 6",
+                "quote": "il 1,875 % a carico dei datori di lavoro e lo 0,375 % a carico dei lavoratori"
+              },
+              "transformation": "On the elements of point 3 of Art. 24, as the provincial agreement says for this contribution (art. 6 for the Cassa Edile, art. 5 for the school).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T10:30:00Z",
+                "effective_from": "2025-02-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccpl-teramo-industria-2022-09-06",
+            "title": "Verbale di accordo per il rinnovo del contratto integrativo provinciale di lavoro, edilizia industria, provincia di Teramo, 6 settembre 2022",
+            "kind": "associazione",
+            "url": "https://www.cassaedileteramo.it/images/contratti_integrativi_territoriali/CCPL_Industria_Teramo_06.09.2022.pdf",
+            "sha256": "3b57ad1e9f44c57501430ad350b317420c69150fe8477195b6ac5331fbc89303"
+          },
+          "page": "6",
+          "section": "Art. 6",
+          "quote": "il 1,875 % a carico dei datori di lavoro e lo 0,375 % a carico dei lavoratori"
+        },
+        "transformation": "On the elements of point 3 of Art. 24, as the provincial agreement says for this contribution (art. 6 for the Cassa Edile, art. 5 for the school).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "ape",
+      "description": "FNAPE (Cassa Edile di Teramo)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-01-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0263",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-teramo-contributi-2026-01",
+                  "title": "Cassa Edile di Teramo: aliquote contributi in vigore dal 01/01/2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedileteramo.it/images/contribuzioni/Tabella_Contributi_Imprese_dal_01_01_2026.pdf",
+                  "sha256": "1a05dfad7f23573ccc1464ae7fe218b4dead427274e278fbd7e0712de4596be3"
+                },
+                "page": "1",
+                "section": "Aliquote contributi Cassa Edile",
+                "quote": "FNAPE 2,6300 2,6300"
+              },
+              "transformation": "On the elements of point 3 of Art. 24 (Art. 29 of the CCNL). The regional rate of Allegato 49.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T10:30:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+              }
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "rate_individual": true,
+      "floor": {
+        "base": "1600",
+        "started_after": 13,
+        "ended_before": 19,
+        "absence_hours": "60",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "accordo-fnape-2018-01-31",
+              "title": "Accordo nazionale 31 gennaio 2018 sul contributo APE e sul contributo minimo (ANCE, ACI PL, ANAEPA, CNA, FIAE, CLAAI, Feneal, Filca, Fillea), con il documento della Commissione APE del 13 dicembre 2017",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/VILLANI/AccNazFnape31gennaio18.pdf",
+              "published_on": "2018-01-31",
+              "sha256": "824931631ee496bc1e0b7552d995fa6248e828736f8cdeab4651211b1ac0bd00"
+            },
+            "page": "2, 6",
+            "section": "Punto 4 e tabella 2",
+            "quote": "conferma che il contributo minimo di cui sopra non si applicherà nei seguenti casi: inizio rapporti di lavoro successivo al giorno 13 del mese; termine rapporto di lavoro antecedente il giorno 19 del mese; assenza di durata complessiva non inferiore a 60 ore nello stesso mese per cassa integrazione, malattia e infortunio, ferie e permessi retribuiti (nei limiti, rispettivamente, di 160 e 88 ore annue), ore denunciate ad altre Casse Edili."
+          },
+          "transformation": "Least A.P.E. contribution of a month for each worker, on 160 hours from 1 October 2024 (Allegato 34 of the coordinated text of 2025, PDF p. 296: 'Tale contributo minimo sarà elevato a 150 ore dal 1° ottobre 2023 e a 160 ore dal 1° ottobre 2024'). The accord turns the hours into euro at 10.00 an hour: tabella 2 gives 30.00 for 2.5%, 36.00 for 3.0%, 42.00 for 3.5% on 120 hours, so 160 hours are 1,600 euro times the rate, rounded to the euro. The Casse print the same sums: 45 euro at 2.80% (Torino) and 2.83% (Brescia) and 36 at 2.24% (Bari). Point 4 has no reduction for a part time: the minimum is whole. The absences are read as the hours of the worker's own week the run does not pay; the caps of 160 and 88 hours a year and an unjustified absence are not seen.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T18:49:53Z",
+            "effective_from": "2024-10-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T18:49:53Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-ance-fnape"
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-teramo-contributi-2026-01",
+            "title": "Cassa Edile di Teramo: aliquote contributi in vigore dal 01/01/2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedileteramo.it/images/contribuzioni/Tabella_Contributi_Imprese_dal_01_01_2026.pdf",
+            "sha256": "1a05dfad7f23573ccc1464ae7fe218b4dead427274e278fbd7e0712de4596be3"
+          },
+          "page": "1",
+          "section": "Aliquote contributi Cassa Edile",
+          "quote": "FNAPE 2,6300 2,6300"
+        },
+        "transformation": "On the elements of point 3 of Art. 24 (Art. 29 of the CCNL). The regional rate of Allegato 49.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "formazione_sicurezza",
+      "description": "E.F.S.E., formazione 0.50% and sicurezza 0.50% (Cassa Edile di Teramo)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-01-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-teramo-contributi-2026-01",
+                  "title": "Cassa Edile di Teramo: aliquote contributi in vigore dal 01/01/2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedileteramo.it/images/contribuzioni/Tabella_Contributi_Imprese_dal_01_01_2026.pdf",
+                  "sha256": "1a05dfad7f23573ccc1464ae7fe218b4dead427274e278fbd7e0712de4596be3"
+                },
+                "page": "1",
+                "section": "Aliquote contributi Cassa Edile",
+                "quote": "E.F.S.E. – FORMAZIONE 0,5000"
+              },
+              "transformation": "On the elements of point 3 of Art. 24, as the provincial agreement says for this contribution (art. 6 for the Cassa Edile, art. 5 for the school).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T10:30:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+              }
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "its"
+      ],
+      "rate_individual": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-teramo-contributi-2026-01",
+            "title": "Cassa Edile di Teramo: aliquote contributi in vigore dal 01/01/2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedileteramo.it/images/contribuzioni/Tabella_Contributi_Imprese_dal_01_01_2026.pdf",
+            "sha256": "1a05dfad7f23573ccc1464ae7fe218b4dead427274e278fbd7e0712de4596be3"
+          },
+          "page": "1",
+          "section": "Aliquote contributi Cassa Edile",
+          "quote": "E.F.S.E. – FORMAZIONE 0,5000"
+        },
+        "transformation": "On the elements of point 3 of Art. 24, as the provincial agreement says for this contribution (art. 6 for the Cassa Edile, art. 5 for the school).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    }
+  ],
+  "caller_stated": [
+    {
+      "code": "evr"
+    }
+  ]
+}

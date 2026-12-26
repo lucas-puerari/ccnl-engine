@@ -1,0 +1,1623 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-AO"
+  ],
+  "description": "Ente Paritetico Edile della Valle d'Aosta, the Cassa Edile of the region (CCNL edilizia industria). Bundled funds: the three the sheet puts on the pay elements; the contribution of the Ente (2.75% and 1.26%), formazione e sicurezza, the qualification fund and the RLST are on the INPS base with the 23.45%, which a fund rate does not read: the employer states them with a BilateralFundEvent. The table names no trasporto.",
+  "checked_on": "2026-12-26",
+  "sources": [
+    {
+      "document_id": "ente-paritetico-aosta-industria-2025-02",
+      "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.02.2025",
+      "kind": "tabella_retributiva",
+      "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01022025.pdf",
+      "sha256": "153d595974fb2367c15b98998cc25453b4b36be3250cbbdbbbb25782c1620646"
+    },
+    {
+      "document_id": "ente-paritetico-aosta-industria-2026-03",
+      "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+      "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+    },
+    {
+      "document_id": "ente-paritetico-aosta-contributi-2026-01",
+      "title": "Ente Paritetico Edile della Valle d'Aosta: modalità di versamento dei contributi, in vigore dal 01/01/2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Contributice.pdf",
+      "sha256": "68e5dcf96189cf0e7371d2eaf2485e3680f47a2f8b8fc128b53e0c48811ed0f7"
+    },
+    {
+      "document_id": "accordo-fnape-2018-01-31",
+      "title": "Accordo nazionale 31 gennaio 2018 sul contributo APE e sul contributo minimo (ANCE, ACI PL, ANAEPA, CNA, FIAE, CLAAI, Feneal, Filca, Fillea), con il documento della Commissione APE del 13 dicembre 2017",
+      "kind": "associazione",
+      "url": "https://www.filleacgil.net/images/VILLANI/AccNazFnape31gennaio18.pdf",
+      "published_on": "2018-01-31",
+      "sha256": "824931631ee496bc1e0b7552d995fa6248e828736f8cdeab4651211b1ac0bd00"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore, operai (three decimals, as printed). Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "percentage_base": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.234",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2025-02",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.02.2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01022025.pdf",
+                    "sha256": "153d595974fb2367c15b98998cc25453b4b36be3250cbbdbbbb25782c1620646"
+                  },
+                  "page": "1",
+                  "section": "Operai edili, settore industria",
+                  "quote": "Indennità Territoriale di settore 1,665 1,556 1,416 1,234"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.234",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "1",
+                  "section": "Operai edili, settore industria",
+                  "quote": "Indennità Territoriale di settore 1,665 1,556 1,416 1,234"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.416",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2025-02",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.02.2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01022025.pdf",
+                    "sha256": "153d595974fb2367c15b98998cc25453b4b36be3250cbbdbbbb25782c1620646"
+                  },
+                  "page": "1",
+                  "section": "Operai edili, settore industria",
+                  "quote": "Indennità Territoriale di settore 1,665 1,556 1,416 1,234"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.416",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "1",
+                  "section": "Operai edili, settore industria",
+                  "quote": "Indennità Territoriale di settore 1,665 1,556 1,416 1,234"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.556",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2025-02",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.02.2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01022025.pdf",
+                    "sha256": "153d595974fb2367c15b98998cc25453b4b36be3250cbbdbbbb25782c1620646"
+                  },
+                  "page": "1",
+                  "section": "Operai edili, settore industria",
+                  "quote": "Indennità Territoriale di settore 1,665 1,556 1,416 1,234"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.556",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "1",
+                  "section": "Operai edili, settore industria",
+                  "quote": "Indennità Territoriale di settore 1,665 1,556 1,416 1,234"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.665",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2025-02",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.02.2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01022025.pdf",
+                    "sha256": "153d595974fb2367c15b98998cc25453b4b36be3250cbbdbbbb25782c1620646"
+                  },
+                  "page": "1",
+                  "section": "Operai edili, settore industria",
+                  "quote": "Indennità Territoriale di settore 1,665 1,556 1,416 1,234"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.665",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "1",
+                  "section": "Operai edili, settore industria",
+                  "quote": "Indennità Territoriale di settore 1,665 1,556 1,416 1,234"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "D1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "D2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ente-paritetico-aosta-industria-2025-02",
+            "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.02.2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01022025.pdf",
+            "sha256": "153d595974fb2367c15b98998cc25453b4b36be3250cbbdbbbb25782c1620646"
+          },
+          "page": "1",
+          "section": "Operai edili, settore industria",
+          "quote": "Indennità Territoriale di settore 1,665 1,556 1,416 1,234"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione (column P.P.), impiegati e quadri. Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "extra_months": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "203.48",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "2",
+                  "section": "Retribuzione impiegati edili, column P.P.",
+                  "quote": "1° 1.117,36 512,87 1.630,23 203,48"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "236.40",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "2",
+                  "section": "Retribuzione impiegati edili, column P.P.",
+                  "quote": "2° 1.307,31 516,43 1.823,74 236,40"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "260.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "2",
+                  "section": "Retribuzione impiegati edili, column P.P.",
+                  "quote": "3° 1.452,56 519,16 1.971,72 260,35"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "280.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "2",
+                  "section": "Retribuzione impiegati edili, column P.P.",
+                  "quote": "4° 1.564,31 521,25 2.085,56 280,28"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "306.06",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "2",
+                  "section": "Retribuzione impiegati edili, column P.P.",
+                  "quote": "5° 1.676,02 523,35 2.199,37 306,06"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "363.23",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "2",
+                  "section": "Retribuzione impiegati edili, column P.P.",
+                  "quote": "6° 2.011,23 529,63 2.540,86 363,23"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "397.24",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "2",
+                  "section": "Retribuzione impiegati edili, column P.P.",
+                  "quote": "7° 2.234,71 533,82 2.768,53 397,24"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ente-paritetico-aosta-industria-2026-03",
+            "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+            "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+          },
+          "page": "2",
+          "section": "Retribuzione impiegati edili, column P.P.",
+          "quote": "1° 1.117,36 512,87 1.630,23 203,48"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2026-03-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai per hour, 4%, twelve months from January 2026 ('per un massimo di 12 mesi a partire da GENNAIO 2026'). Elemento variabile della retribuzione (CCNL artt. 12 and 38): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.16",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "1",
+                  "section": "Operai edili, settore industria",
+                  "quote": "4% ELEMENTO VARIABILE RETRIBUZIONE* 0,220 0,210 0,180 0,160"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.18",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "1",
+                  "section": "Operai edili, settore industria",
+                  "quote": "4% ELEMENTO VARIABILE RETRIBUZIONE* 0,220 0,210 0,180 0,160"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.21",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "1",
+                  "section": "Operai edili, settore industria",
+                  "quote": "4% ELEMENTO VARIABILE RETRIBUZIONE* 0,220 0,210 0,180 0,160"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "0.22",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "1",
+                  "section": "Operai edili, settore industria",
+                  "quote": "4% ELEMENTO VARIABILE RETRIBUZIONE* 0,220 0,210 0,180 0,160"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "D1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "D2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ente-paritetico-aosta-industria-2026-03",
+            "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+            "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+          },
+          "page": "1",
+          "section": "Operai edili, settore industria",
+          "quote": "4% ELEMENTO VARIABILE RETRIBUZIONE* 0,220 0,210 0,180 0,160"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri, monthly, twelve months from January 2026. Elemento variabile della retribuzione (CCNL artt. 12 and 38): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "27.54",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "2",
+                  "section": "Retribuzione impiegati edili, column E.V.R.",
+                  "quote": "116,38 10,33 27,54"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "32.21",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "2",
+                  "section": "Retribuzione impiegati edili, column E.V.R.",
+                  "quote": "116,38 10,33 32,21"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "35.79",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "2",
+                  "section": "Retribuzione impiegati edili, column E.V.R.",
+                  "quote": "116,38 10,33 35,79"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "38.54",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "2",
+                  "section": "Retribuzione impiegati edili, column E.V.R.",
+                  "quote": "116,38 10,33 38,54"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "41.30",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "2",
+                  "section": "Retribuzione impiegati edili, column E.V.R.",
+                  "quote": "116,38 10,33 41,30"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "49.56",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "2",
+                  "section": "Retribuzione impiegati edili, column E.V.R.",
+                  "quote": "116,38 10,33 49,56"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2027-01-01",
+              "value": "55.06",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ente-paritetico-aosta-industria-2026-03",
+                    "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                    "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                  },
+                  "page": "2",
+                  "section": "Retribuzione impiegati edili, column E.V.R.",
+                  "quote": "116,38 10,33 55,06"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-01-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ente-paritetico-aosta-industria-2026-03",
+            "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+            "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+          },
+          "page": "2",
+          "section": "Retribuzione impiegati edili, column E.V.R.",
+          "quote": "116,38 10,33 27,54"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità di mensa operai, 0.66 EUR an hour. Owed only when the employer runs no canteen or equivalent service.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "value": "0.66",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ente-paritetico-aosta-industria-2026-03",
+                  "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                  "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                },
+                "page": "1",
+                "section": "Operai edili, settore industria",
+                "quote": "Indennità Mensa 0,660 0,660 0,660 0,660"
+              },
+              "transformation": "The table of 1 February 2025 prints the same amount.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T10:30:00Z",
+                "effective_from": "2025-02-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ente-paritetico-aosta-industria-2026-03",
+            "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+            "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+          },
+          "page": "1",
+          "section": "Operai edili, settore industria",
+          "quote": "Indennità Mensa 0,660 0,660 0,660 0,660"
+        },
+        "transformation": "The table of 1 February 2025 prints the same amount.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità di mensa impiegati e quadri, the conventional 116.38 EUR a month ('€ 5,29 per 22 gg'); not paid on the extra months. Owed only when the employer runs no canteen or equivalent service.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2026-03-01",
+            "valid_until": null,
+            "value": "116.38",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ente-paritetico-aosta-industria-2026-03",
+                  "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+                  "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+                },
+                "page": "2",
+                "section": "Retribuzione impiegati edili, nota *",
+                "quote": "Importo convenzionale di € 116,38 ottenuto moltiplicando € 5,29 per 22 gg"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T10:30:00Z",
+                "effective_from": "2026-03-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ente-paritetico-aosta-industria-2026-03",
+            "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+            "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+          },
+          "page": "2",
+          "section": "Retribuzione impiegati edili, nota *",
+          "quote": "Importo convenzionale di € 116,38 ottenuto moltiplicando € 5,29 per 22 gg"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2026-03-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "ape",
+      "description": "FNAPE, ex anzianità professionale edile (Ente Paritetico Edile della Valle d'Aosta)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-01-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0299",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ente-paritetico-aosta-contributi-2026-01",
+                  "title": "Ente Paritetico Edile della Valle d'Aosta: modalità di versamento dei contributi, in vigore dal 01/01/2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Contributice.pdf",
+                  "sha256": "68e5dcf96189cf0e7371d2eaf2485e3680f47a2f8b8fc128b53e0c48811ed0f7"
+                },
+                "page": "1",
+                "section": "Modalità di versamento, prima tabella",
+                "quote": "FNAPE [ EX - ANZIANITA' PROF. EDILE ] 2,99%"
+              },
+              "transformation": "Base of the sheet: 'da calcolarsi per le ore ordinarie e festività su paga base (comprensiva dell’indennità di settore) + contingenza + E.D.R. + I.T.S.'. The regional rate of Allegato 49 (3.52% less 15%).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T10:30:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+              }
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "floor": {
+        "base": "1600",
+        "started_after": 13,
+        "ended_before": 19,
+        "absence_hours": "60",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "accordo-fnape-2018-01-31",
+              "title": "Accordo nazionale 31 gennaio 2018 sul contributo APE e sul contributo minimo (ANCE, ACI PL, ANAEPA, CNA, FIAE, CLAAI, Feneal, Filca, Fillea), con il documento della Commissione APE del 13 dicembre 2017",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/VILLANI/AccNazFnape31gennaio18.pdf",
+              "published_on": "2018-01-31",
+              "sha256": "824931631ee496bc1e0b7552d995fa6248e828736f8cdeab4651211b1ac0bd00"
+            },
+            "page": "2, 6",
+            "section": "Punto 4 e tabella 2",
+            "quote": "conferma che il contributo minimo di cui sopra non si applicherà nei seguenti casi: inizio rapporti di lavoro successivo al giorno 13 del mese; termine rapporto di lavoro antecedente il giorno 19 del mese; assenza di durata complessiva non inferiore a 60 ore nello stesso mese per cassa integrazione, malattia e infortunio, ferie e permessi retribuiti (nei limiti, rispettivamente, di 160 e 88 ore annue), ore denunciate ad altre Casse Edili."
+          },
+          "transformation": "Least A.P.E. contribution of a month for each worker, on 160 hours from 1 October 2024 (Allegato 34 of the coordinated text of 2025, PDF p. 296: 'Tale contributo minimo sarà elevato a 150 ore dal 1° ottobre 2023 e a 160 ore dal 1° ottobre 2024'). The accord turns the hours into euro at 10.00 an hour: tabella 2 gives 30.00 for 2.5%, 36.00 for 3.0%, 42.00 for 3.5% on 120 hours, so 160 hours are 1,600 euro times the rate, rounded to the euro. The Casse print the same sums: 45 euro at 2.80% (Torino) and 2.83% (Brescia) and 36 at 2.24% (Bari). Point 4 has no reduction for a part time: the minimum is whole. The absences are read as the hours of the worker's own week the run does not pay; the caps of 160 and 88 hours a year and an unjustified absence are not seen.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T18:49:53Z",
+            "effective_from": "2024-10-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T18:49:53Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-ance-fnape"
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ente-paritetico-aosta-contributi-2026-01",
+            "title": "Ente Paritetico Edile della Valle d'Aosta: modalità di versamento dei contributi, in vigore dal 01/01/2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Contributice.pdf",
+            "sha256": "68e5dcf96189cf0e7371d2eaf2485e3680f47a2f8b8fc128b53e0c48811ed0f7"
+          },
+          "page": "1",
+          "section": "Modalità di versamento, prima tabella",
+          "quote": "FNAPE [ EX - ANZIANITA' PROF. EDILE ] 2,99%"
+        },
+        "transformation": "Base of the sheet: 'da calcolarsi per le ore ordinarie e festività su paga base (comprensiva dell’indennità di settore) + contingenza + E.D.R. + I.T.S.'. The regional rate of Allegato 49 (3.52% less 15%).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "fondo_mutualizzazione",
+      "description": "Oneri mutualizzati (Ente Paritetico Edile della Valle d'Aosta)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-01-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.001",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ente-paritetico-aosta-contributi-2026-01",
+                  "title": "Ente Paritetico Edile della Valle d'Aosta: modalità di versamento dei contributi, in vigore dal 01/01/2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Contributice.pdf",
+                  "sha256": "68e5dcf96189cf0e7371d2eaf2485e3680f47a2f8b8fc128b53e0c48811ed0f7"
+                },
+                "page": "1",
+                "section": "Modalità di versamento, prima tabella",
+                "quote": "ONERI MUTUALIZZATI 0,10%"
+              },
+              "transformation": "Base of the sheet: 'da calcolarsi per le ore ordinarie e festività su paga base (comprensiva dell’indennità di settore) + contingenza + E.D.R. + I.T.S.'",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T10:30:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+              }
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ente-paritetico-aosta-contributi-2026-01",
+            "title": "Ente Paritetico Edile della Valle d'Aosta: modalità di versamento dei contributi, in vigore dal 01/01/2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Contributice.pdf",
+            "sha256": "68e5dcf96189cf0e7371d2eaf2485e3680f47a2f8b8fc128b53e0c48811ed0f7"
+          },
+          "page": "1",
+          "section": "Modalità di versamento, prima tabella",
+          "quote": "ONERI MUTUALIZZATI 0,10%"
+        },
+        "transformation": "Base of the sheet: 'da calcolarsi per le ore ordinarie e festività su paga base (comprensiva dell’indennità di settore) + contingenza + E.D.R. + I.T.S.'",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "fondo_prepensionamenti",
+      "description": "Fondo prepensionamento (Ente Paritetico Edile della Valle d'Aosta)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-01-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ente-paritetico-aosta-contributi-2026-01",
+                  "title": "Ente Paritetico Edile della Valle d'Aosta: modalità di versamento dei contributi, in vigore dal 01/01/2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Contributice.pdf",
+                  "sha256": "68e5dcf96189cf0e7371d2eaf2485e3680f47a2f8b8fc128b53e0c48811ed0f7"
+                },
+                "page": "1",
+                "section": "Modalità di versamento, prima tabella",
+                "quote": "FONDO PREPENSIONAMENTO 0,20%"
+              },
+              "transformation": "Base of the sheet: 'da calcolarsi per le ore ordinarie e festività su paga base (comprensiva dell’indennità di settore) + contingenza + E.D.R. + I.T.S.'",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T10:30:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+              }
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ente-paritetico-aosta-contributi-2026-01",
+            "title": "Ente Paritetico Edile della Valle d'Aosta: modalità di versamento dei contributi, in vigore dal 01/01/2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Contributice.pdf",
+            "sha256": "68e5dcf96189cf0e7371d2eaf2485e3680f47a2f8b8fc128b53e0c48811ed0f7"
+          },
+          "page": "1",
+          "section": "Modalità di versamento, prima tabella",
+          "quote": "FONDO PREPENSIONAMENTO 0,20%"
+        },
+        "transformation": "Base of the sheet: 'da calcolarsi per le ore ordinarie e festività su paga base (comprensiva dell’indennità di settore) + contingenza + E.D.R. + I.T.S.'",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    }
+  ],
+  "counted_allowances": [
+    {
+      "code": "EDR",
+      "percentages": [
+        "RIPOSI_ANNUI",
+        "CASSA_EDILE"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ente-paritetico-aosta-industria-2026-03",
+            "title": "Ente Paritetico Edile della Valle d'Aosta: elementi della retribuzione, settore industria, dal 01.03.2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.entepariteticoedilevda.it/images/stories/d_pdf/Paghe_Industria_01032026.pdf",
+            "sha256": "55f295a2d6c7c803ad5007f330e5b2b99b8763987a079ece027b035dcbb298c7"
+          },
+          "page": "1",
+          "section": "Percentuali del 4,95% e del 18,50%",
+          "quote": "18,50% Cassa Edile 2,549 2,407 2,223 1,983"
+        },
+        "transformation": "Art. 24 point 3 of the CCNL does not name the EDR, and its note keeps the 'eventuali specifiche discipline in atto a livello locale'. Here both are on the second total, with the EDR: 12.02 at level 2 gives 2.223 and 0.595.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    }
+  ]
+}

@@ -33,10 +33,12 @@ pytestmark = pytest.mark.census("edilizia-ance")
         ("IT-PD", "112.79", "421.55"),
         # 18.5% with the EDR, 4.95% without: the ITS of 1.52
         ("IT-CO", "112.53", "422.53"),
+        # (1,982.05 / 173 + 1.45) x 176 = 2,271.62, Matera: 12.91 an hour
+        ("IT-MT", "112.45", "420.25"),
         # (1,971.72 / 173 + 1.439) x 176 = 2,259.17, the EDR out
         ("IT-NA", "111.83", "417.95"),
     ],
-    ids=["both", "cassa_alone", "neither"],
+    ids=["both", "cassa_alone", "matera", "neither"],
 )
 def test_the_percentages_of_a_province(province: str, riposi: str, cassa: str) -> None:
     """176 hours of an operaio specializzato."""

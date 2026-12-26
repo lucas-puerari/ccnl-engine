@@ -55,12 +55,48 @@ def _item(code: str, share: str) -> str:
         ("IT-BS", "64.78"),
         # 2,016.42 + 262.24 = 2,278.66 x 3.04%
         ("IT-VI", "69.27"),
+        # 2,016.42 + 273.86 = 2,290.28 x 2.99%
+        ("IT-AO", "68.48"),
+        # 2,016.42 + 265.76 = 2,282.18 x 3.06%
+        ("IT-TN", "69.83"),
+        # 2,005.91 + 225.28 = 2,231.19 x 2.63%
+        ("IT-TE", "58.68"),
+        # 2,005.91 + 246.40 = 2,252.31 x 2.33%
+        ("IT-IS", "52.48"),
+        # 2,016.42 + 255.20 = 2,271.62 x 1.80%, 0.31% less than the region
+        ("IT-MT", "40.89"),
+        # 2,005.91 + 248.16 = 2,254.07 x 1.66%
+        ("IT-CS", "37.42"),
     ],
-    ids=["campania", "puglia", "lazio", "liguria", "piemonte", "lombardia", "veneto"],
+    ids=[
+        "campania",
+        "puglia",
+        "lazio",
+        "liguria",
+        "piemonte",
+        "lombardia",
+        "veneto",
+        "aosta",
+        "trentino_alto_adige",
+        "abruzzo",
+        "molise",
+        "basilicata",
+        "calabria",
+    ],
 )
 def test_the_ape_rate_of_the_region(province: str, pay: str) -> None:
     """The rate of the region of the province, on the pay its Cassa counts."""
     assert _owed(province, _item("ape", "er")) == Decimal(pay)
+
+
+def test_the_least_ape_of_basilicata() -> None:
+    """34 euro, on the 2.11% of the region: 1,600 x 2.11%, not x 1.80%.
+
+    120 hours: 12.8364 x 120 x 1.80% would be 27.73.
+    """
+    result = building_payslip("edilizia-ance 3 operaio", hours=120, province="IT-PZ")
+    (ape,) = (i.amount for i in result.pay_items if i.item_id == _item("ape", "er"))
+    assert ape == Decimal("34.00")
 
 
 def test_the_ape_rate_of_sicilia() -> None:
