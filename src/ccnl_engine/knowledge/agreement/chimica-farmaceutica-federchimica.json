@@ -98,7 +98,7 @@
       },
       {
         "kind": "info",
-        "text": "PREMIUMS BY SECTOR (text of 19 July 2018): the Fibre take the general table with a night-shift indemnity of 5 EUR a shift (p. 51); the Abrasivi (pp. 211-213) and the Lubrificanti e GPL (pp. 258-262) their own tables, in subsector_rules. An Abrasivi night in two shifts is ShiftWorkEvent.service due_turni; without it the 35% of three shifts, the 45% of the continuous cycle with the role turno_3x7."
+        "text": "PREMIUMS BY SECTOR (text of 19 July 2018): the Fibre take the general table with a night-shift indemnity of 5 EUR a shift (p. 51); the Abrasivi (pp. 211-213) and the Lubrificanti e GPL (pp. 258-262) their own tables, in subsector_rules. An Abrasivi night in two shifts is ShiftWorkEvent.service due_turni; without it the 35% of three shifts, the 45% of the continuous cycle with the role turno_3x7. ONE EVENT FOR ONE HOUR where the premiums do not add up. Abrasivi (p. 212: 'la maggiore assorbe la minore', on shifts too): the night of a Sunday out of shifts is 45% (kind night_sunday), the night of a holiday 50% (night_holiday), on shifts or not, a Sunday on the day shifts 20% (sunday, with the role of the cycle), the night shift of a Sunday the night shift alone. Lubrificanti e GPL (letter A, p. 258): the night of a holiday is 60% (night_holiday). The 2, 6 and 15% an hour of the letters B and C (pp. 259 and 261) are paid 'inoltre' and are not among 'le percentuali di cui sopra': they add up, the shift and the holiday or the overtime being two events."
       },
       {
         "kind": "info",
@@ -163,7 +163,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 9 H (renewal of 2009 p. 64, of 2018 p. 16, of 2025 p. 47): the night-shift indemnity in cifra for the night-shift hours actually worked, on top of the 34%/46% supplement and outside the TFR base: 13.50 EUR per 8 hours from 1/4/2019, 15.50 from 1/7/2027. Modelled as the added band CHIM_TURNO_NOTTURNO_CIFRA, per hour (the 8-hour amount over 8), outside the TFR base.",
+        "text": "Art. 9 H (renewal of 2009 p. 64, of 2018 p. 16, of 2025 p. 47): the night-shift indemnity in cifra for the night-shift hours actually worked, on top of the 34%/46% supplement and outside the TFR base: 13.50 EUR per 8 hours from 1/4/2019, 15.50 from 1/7/2027; Fibre 5, then 6. Our reading: due on the night overtime of the workers on shifts too (OvertimeEvent of kind night or night_holiday, roles turno_3x7, turno_2x7, turno_semicontinuo, due_turni), for the letter H pays 'le prestazioni effettivamente svolte' and the letter D absorbs the percentages alone. It is a line of its own, added by the engine. Modelled as the added band CHIM_TURNO_NOTTURNO_CIFRA, per hour (the 8-hour amount over 8), outside the TFR base.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -381,7 +381,7 @@
       {
         "kind": "info",
         "capability": "overtime",
-        "text": "HOURS BY ROLE (Employment.roles). CONTINUOUS CYCLE (turno_3x7, turno_2x7; Chimica and Fibre, art. 9 F, p. 50, and the scheme of p. 53): the hours added to the programme of the week take 10, 25 and 35% (4, 8 hours), at night 50, 60 and 75%, on a holiday 54 (4+50) and 70%, at night on a holiday 96% (46+50), whatever the hours worked before. OTHER SHIFTS (turno_semicontinuo for the 3x5 and 3x6, due_turni for the 2x5 and 2x6; table of p. 53): the overtime of the day workers, but 34% for the night hours from 37h45 to 40, 54 and 70% on a holiday, 84% (34+50) at night on a holiday. These figures hold the premium of the shift: the overtime hour is one OvertimeEvent, with no ShiftWorkEvent, which would pay the shift twice. The whole of it stays out of the TFR base, as overtime (art. 42), our reading: the 34% of the shift in it, 4.70 an hour for a D1, would be 0.35 of TFR. A worker on shifts who states no role has the table of the day workers. Our reading: the added hours of the week are counted together whatever their kind; four of the day and then four of the night are 149.36 for a D1, 143.83 if each kind had its own four hours. The Abrasivi and the Lubrificanti e GPL, whose chapters replace art. 9 without this clause, count from the 41st hour. An extra day past the 232.5 of the programme (art. 8 B 3, p. 43) is overtime of its week. DISCONTINUI (role discontinuo, art. 22, pp. 78-79): the week of the firm, up to 48 hours (Employment.full_time_weekly_hours), is paid by its hours over the 37h45 of the others (38 in the Abrasivi), then 10% to the 60th and 35% past it or past ten a day; night and festive overtime keep art. 9. Our reading: the hour stays the 175th of the month, so 48 hours are 48 / 37.75 of the pay, D1 3,077.42; measured on 40 hours they would be 2,904.31, 173.11 less. Lubrificanti e GPL: 30% past the 45th hour, or the 44th for a driver of tankers, an 'autobottista' or an 'autista kilolitrico' (p. 79), who holds autista_autobotte too: a longer week is stated as 45 hours (44) with the others as overtime. NIGHT WATCHMAN (role guardiano): 10% of the hour in place of the 50% of the night work, art. 22 A replacing the general clauses: eight hours 11.06 for a D1, 55.32 with the 50%. QUADRI AND DIRETTIVI (categories A and B; A alone in the Abrasivi; not in the Lubrificanti e GPL, art. 21, p. 78): a service asked at night or on a rest day is 1/25 of the TEM, 1/50 when shorter than half a day, which we read as four hours: one NightShiftEvent or one HolidayWorkEvent of kind rest_day each. Work on a public holiday stays on art. 11. 24 AND 31 DECEMBER in the Lubrificanti e GPL (p. 263): the hours past the first four, stated as holiday work of those days, are paid once more without a premium; nothing to the continuous cycle."
+        "text": "HOURS BY ROLE (Employment.roles). CONTINUOUS CYCLE (turno_3x7, turno_2x7; Chimica and Fibre, art. 9 F, p. 50, and the scheme of p. 53): the hours added to the programme of the week take 10, 25 and 35% (4, 8 hours), at night 50, 60 and 75%, on a holiday 54 (4+50) and 70%, at night on a holiday 96% (46+50), whatever the hours worked before. OTHER SHIFTS (turno_semicontinuo for the 3x5 and 3x6, due_turni for the 2x5 and 2x6; table of p. 53): the overtime of the day workers, but 34% for the night hours from 37h45 to 40, 54 and 70% on a holiday, 84% (34+50) at night on a holiday. These figures hold the premium of the shift: the overtime hour is one OvertimeEvent, with no ShiftWorkEvent, which would pay the shift twice; the amount in cifra of the night shift (art. 9 H) is added by the engine. The whole of it stays out of the TFR base, as overtime (art. 42), our reading: the 34% of the shift in it, 4.70 an hour for a D1, would be 0.35 of TFR. A worker on shifts who states no role has the table of the day workers. Our reading: the added hours of the week are counted together whatever their kind; four of the day and then four of the night are 149.36 for a D1 (the amount in cifra apart), 143.83 if each kind had its own four hours. The Abrasivi and the Lubrificanti e GPL, whose chapters replace art. 9 without this clause, count from the 41st hour. An extra day past the 232.5 of the programme (art. 8 B 3, p. 43) is overtime of its week. DISCONTINUI (role discontinuo, art. 22, pp. 78-79): the week of the firm, up to 48 hours (Employment.full_time_weekly_hours), is paid by its hours over the 37h45 of the others (38 in the Abrasivi), then 10% to the 60th and 35% past it or past ten a day; night and festive overtime keep art. 9. Our reading: the hour stays the 175th of the month, so 48 hours are 48 / 37.75 of the pay, D1 3,077.42; measured on 40 hours they would be 2,904.31, 173.11 less. Lubrificanti e GPL: 30% past the 45th hour, or the 44th for a driver of tankers, an 'autobottista' or an 'autista kilolitrico' (p. 79), who holds autista_autobotte too: a longer week is stated as 45 hours (44) with the others as overtime. NIGHT WATCHMAN (role guardiano): 10% of the hour in place of the 50% of the night work, art. 22 A replacing the general clauses: eight hours 11.06 for a D1, 55.32 with the 50%. QUADRI AND DIRETTIVI (categories A and B; A alone in the Abrasivi; not in the Lubrificanti e GPL, art. 21, p. 78): a service asked at night or on a rest day is 1/25 of the TEM, 1/50 when shorter than half a day, which we read as four hours: one NightShiftEvent or one HolidayWorkEvent of kind rest_day each. Work on a public holiday stays on art. 11. 24 AND 31 DECEMBER in the Lubrificanti e GPL (p. 263): the hours past the first four, stated as holiday work of those days, are paid once more without a premium; nothing to the continuous cycle."
       },
       {
         "kind": "info",
@@ -2096,10 +2096,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -2784,10 +2784,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -3471,10 +3471,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -4158,10 +4158,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -4845,10 +4845,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -5532,10 +5532,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -6219,10 +6219,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -6906,10 +6906,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -7593,10 +7593,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -8325,10 +8325,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -9057,10 +9057,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -14057,10 +14057,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T15:00:00Z",
+          "extraction_timestamp": "2026-12-26T13:56:36Z",
           "effective_from": "2019-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T15:00:00Z",
+          "verified_at": "2026-12-26T13:56:36Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-chimica-second-reading"
         }
@@ -14916,10 +14916,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T15:00:00Z",
+          "extraction_timestamp": "2026-12-26T13:56:36Z",
           "effective_from": "2019-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T15:00:00Z",
+          "verified_at": "2026-12-26T13:56:36Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-chimica-second-reading"
         }
@@ -15766,10 +15766,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T15:00:00Z",
+          "extraction_timestamp": "2026-12-26T13:56:36Z",
           "effective_from": "2019-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T15:00:00Z",
+          "verified_at": "2026-12-26T13:56:36Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-chimica-second-reading"
         }
@@ -15915,10 +15915,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T15:00:00Z",
+          "extraction_timestamp": "2026-12-26T13:56:36Z",
           "effective_from": "2019-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T15:00:00Z",
+          "verified_at": "2026-12-26T13:56:36Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-chimica-second-reading"
         },
@@ -15933,7 +15933,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "a2ebb7a58b4f0f73e277d3cae8a7247049f7a8a80637156a32e80d91b05902a4",
+    "source_hash": "eb1d283aa528ada57e8d7f8c07f62f8274cd7659314f0a211ee19ce21b422742",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17213,11 +17213,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T16:00:00Z",
+              "extraction_timestamp": "2026-12-26T14:05:23Z",
               "verification_status": "verified",
               "effective_from": "2006-05-10",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T16:00:00Z",
+              "verified_at": "2026-12-26T14:05:23Z",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
           }
@@ -17256,10 +17256,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T16:00:00Z",
+              "extraction_timestamp": "2026-12-26T14:05:23Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T16:00:00Z",
+              "verified_at": "2026-12-26T14:05:23Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -17298,10 +17298,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T16:00:00Z",
+              "extraction_timestamp": "2026-12-26T14:05:23Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T16:00:00Z",
+              "verified_at": "2026-12-26T14:05:23Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -17695,10 +17695,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             },
@@ -17865,6 +17865,46 @@
           "fixed_per_hour": true,
           "hours_paid_apart": false,
           "added": true,
+          "overtime": {
+            "kinds": [
+              "night",
+              "night_holiday"
+            ],
+            "roles": [
+              "turno_3x7",
+              "turno_2x7",
+              "turno_semicontinuo",
+              "due_turni"
+            ],
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                  "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                  "kind": "associazione",
+                  "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                  "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                  "published_on": "2018-07-19"
+                },
+                "page": "50",
+                "section": "Art. 9 H and D - Maggiorazioni, indennità in cifra per il turno notturno",
+                "quote": "H) Per il lavoro effettuato in turno notturno in aggiunta alle maggiorazioni previste al punto 5) per le prestazioni effettivamente svolte, sarà corrisposto un importo in cifra, rapportato ad 8 ore [...] D) Le percentuali di cui trattasi non sono cumulabili dovendosi intendere che la maggiore assorbe la minore."
+              },
+              "transformation": "Paid on the night overtime of the workers on shifts too, by the hour: eight hours 13.50 EUR, 15.50 from 1 July 2027.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T14:17:56Z",
+                "effective_from": "2019-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T14:17:56Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-chimica-second-reading"
+              },
+              "note": "READING. The letter H does not say whether the hours added to the programme have the amount: it pays 'le prestazioni effettivamente svolte' in a night shift and sets no exception. The letter D lets the greater premium absorb the lesser among 'le percentuali', and the amount is none. The words 'in aggiunta alle maggiorazioni previste al punto 5)' may mean the ordinary shift alone: the reading more favourable to the worker. The night overtime of a worker on shifts is read as work of a night shift, a few hours past an evening shift too."
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -17880,17 +17920,17 @@
               "section": "Trattamento economico - Indennità in cifra per effettive prestazioni in turno notturno ex art. 9 ccnl",
               "quote": "in attuazione di quanto previsto al secondo comma dell'articolo 2120 c.c., le Parti convengono che tale importo è escluso dalla base di calcolo del trattamento di fine rapporto."
             },
-            "transformation": "Paid 'in aggiunta alle maggiorazioni previste al punto 5)', 'per le prestazioni effettivamente svolte', as 'un importo in cifra, rapportato ad 8 ore': an amount per hour of night shift worked (the 8-hour amount over 8), on top of the 34% or 46% band, outside the TFR base (the engine keeps every time supplement out of it: pay item policy it/earning/supplement). The renewals of 2018 (p. 16) and 2025 (p. 47) set the amount; the Fibre amounts (5 and 6 EUR) belong to the sector tables outside this file.",
+            "transformation": "Paid 'in aggiunta alle maggiorazioni previste al punto 5)', 'per le prestazioni effettivamente svolte', as 'un importo in cifra, rapportato ad 8 ore': an amount per hour of night shift worked (the 8-hour amount over 8), on top of the 34% or 46% band, outside the TFR base (the engine keeps every time supplement out of it: pay item policy it/earning/supplement). The renewals of 2018 (p. 16) and 2025 (p. 47) set the amount; the Fibre have amounts of their own (subsector_rules.fibre).",
             "note": "A shift across 1 July 2027 takes the rate of each hour's day (the event date); the amounts before 1 April 2019 (6.50 from 2007, 7.50 from 2010 in the 2009 text) predate the modelled tranches.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T10:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T14:17:56Z",
               "effective_from": "2010-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T10:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T14:17:56Z",
               "verification_status": "verified",
-              "review_id": "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness"
+              "review_id": "2026-12-26-ai-chimica-second-reading"
             }
           }
         }
@@ -17973,10 +18013,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -18033,10 +18073,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -18090,10 +18130,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -18148,10 +18188,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -18208,10 +18248,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -18265,10 +18305,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -18322,10 +18362,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -18380,10 +18420,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -18438,10 +18478,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -18496,10 +18536,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -18554,10 +18594,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -18612,10 +18652,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -18671,10 +18711,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -18728,10 +18768,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -18785,10 +18825,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -18843,10 +18883,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -18901,10 +18941,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -18959,10 +18999,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -19017,10 +19057,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -19075,10 +19115,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -19134,10 +19174,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -19191,10 +19231,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             }
@@ -20385,10 +20425,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-26T16:00:00Z",
+            "extraction_timestamp": "2026-12-26T13:11:02Z",
             "effective_from": "2019-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-26T16:00:00Z",
+            "verified_at": "2026-12-26T13:11:02Z",
             "verification_status": "verified",
             "review_id": "2026-12-26-ai-chimica-part-time"
           }
@@ -20869,10 +20909,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T16:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:11:02Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T16:00:00Z",
+              "verified_at": "2026-12-26T13:11:02Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-part-time"
             }
@@ -21240,10 +21280,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T15:00:00Z",
+              "extraction_timestamp": "2026-12-26T13:56:36Z",
               "effective_from": "2019-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T15:00:00Z",
+              "verified_at": "2026-12-26T13:56:36Z",
               "verification_status": "verified",
               "review_id": "2026-12-26-ai-chimica-second-reading"
             },
@@ -21305,10 +21345,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-26T14:00:00Z",
+                "extraction_timestamp": "2026-12-26T12:44:57Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-26T14:00:00Z",
+                "verified_at": "2026-12-26T12:44:57Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-sales-operators"
               }
@@ -21367,10 +21407,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-26T14:00:00Z",
+            "extraction_timestamp": "2026-12-26T12:44:57Z",
             "effective_from": "2019-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-26T14:00:00Z",
+            "verified_at": "2026-12-26T12:44:57Z",
             "verification_status": "verified",
             "review_id": "2026-12-26-ai-chimica-sales-operators"
           }
@@ -22988,6 +23028,146 @@
               }
             },
             {
+              "code": "ABR_NOTTE_DOMENICA",
+              "description": "Lavoro notturno di domenica, non in turni (Abrasivi)",
+              "work": "night_sunday",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0.45"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "levels": [
+                "F",
+                "E3",
+                "E2",
+                "E1",
+                "D3",
+                "D2",
+                "D1",
+                "C3",
+                "C2",
+                "C1",
+                "B2",
+                "B1"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "211-212",
+                  "section": "Settore Abrasivi, art. 9 A and B",
+                  "quote": "6) lavoro domenicale, non in turni, con riposo compensativo 12% 7) lavoro notturno non compreso in turni 45% [...] Tutte le percentuali di maggiorazione sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+                },
+                "transformation": "45% once: it absorbs the 12% of the Sunday (p. 212, below the tables). The same rows for the impiegati (p. 212, points 7 and 8).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T14:17:56Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T14:17:56Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-chimica-second-reading"
+                }
+              }
+            },
+            {
+              "code": "ABR_NOTTE_FESTIVO",
+              "description": "Lavoro notturno nei giorni festivi (Abrasivi)",
+              "work": "night_holiday",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0.50"
+                  }
+                ]
+              },
+              "hours_paid_apart": true,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "211-212",
+                  "section": "Settore Abrasivi, art. 9 A and B",
+                  "quote": "4) lavoro festivo 50% [...] 7) lavoro notturno non compreso in turni 45% [...] Tutte le percentuali di maggiorazione sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+                },
+                "transformation": "50% once: it absorbs the 45% of the night, and the 20, 35 or 45% of a night on shifts, for the chapter has no exception for who is on shifts. The hours are paid too (art. 11 point 2, p. 55).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T14:17:56Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T14:17:56Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-chimica-second-reading"
+                }
+              }
+            },
+            {
+              "code": "ABR_NOTTE_FESTIVO_RIPOSO",
+              "description": "Lavoro notturno nei giorni festivi con riposo compensativo (Abrasivi)",
+              "work": "night_holiday_compensatory_rest",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0.50"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "211-212",
+                  "section": "Settore Abrasivi, art. 9 A and B",
+                  "quote": "4) lavoro festivo 50% [...] 7) lavoro notturno non compreso in turni 45% [...] Tutte le percentuali di maggiorazione sopra dette non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+                },
+                "transformation": "50% once, the premium alone: the rest pays the hours.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T14:17:56Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T14:17:56Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-chimica-second-reading"
+                }
+              }
+            },
+            {
               "code": "ABR_GUARDIANO_NOTTURNO",
               "description": "Guardiani notturni: maggiorazione sulla paga oraria di fatto (art. 22 B)",
               "work": "night",
@@ -24106,10 +24286,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "extraction_timestamp": "2026-12-26T13:11:02Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-26T16:00:00Z",
+                "verified_at": "2026-12-26T13:11:02Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-part-time"
               }
@@ -24256,10 +24436,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -24360,10 +24540,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -24464,10 +24644,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -24568,10 +24748,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -24672,10 +24852,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -24776,10 +24956,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -24880,10 +25060,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -24984,10 +25164,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -25088,10 +25268,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -25192,10 +25372,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -25386,10 +25566,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -27904,10 +28084,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -27961,10 +28141,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -28050,10 +28230,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "extraction_timestamp": "2026-12-26T13:11:02Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-26T16:00:00Z",
+                "verified_at": "2026-12-26T13:11:02Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-part-time"
               }
@@ -32338,11 +32518,11 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T16:00:00Z",
+                  "extraction_timestamp": "2026-12-26T14:05:23Z",
                   "verification_status": "verified",
                   "effective_from": "2006-05-10",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T16:00:00Z",
+                  "verified_at": "2026-12-26T14:05:23Z",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
               }
@@ -32381,10 +32561,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T16:00:00Z",
+                  "extraction_timestamp": "2026-12-26T14:05:23Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T16:00:00Z",
+                  "verified_at": "2026-12-26T14:05:23Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -32423,10 +32603,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T16:00:00Z",
+                  "extraction_timestamp": "2026-12-26T14:05:23Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T16:00:00Z",
+                  "verified_at": "2026-12-26T14:05:23Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -32820,10 +33000,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 },
@@ -32936,6 +33116,46 @@
               "fixed_per_hour": true,
               "hours_paid_apart": false,
               "added": true,
+              "overtime": {
+                "kinds": [
+                  "night",
+                  "night_holiday"
+                ],
+                "roles": [
+                  "turno_3x7",
+                  "turno_2x7",
+                  "turno_semicontinuo",
+                  "due_turni"
+                ],
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                      "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                      "kind": "associazione",
+                      "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                      "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                      "published_on": "2018-07-19"
+                    },
+                    "page": "50",
+                    "section": "Art. 9 H and D - Maggiorazioni, indennità in cifra per il turno notturno",
+                    "quote": "H) Per il lavoro effettuato in turno notturno in aggiunta alle maggiorazioni previste al punto 5) per le prestazioni effettivamente svolte, sarà corrisposto un importo in cifra, rapportato ad 8 ore [...] D) Le percentuali di cui trattasi non sono cumulabili dovendosi intendere che la maggiore assorbe la minore."
+                  },
+                  "transformation": "Paid on the night overtime of the workers on shifts too, by the hour: eight hours 5 EUR, 6 from 1 July 2027 (p. 51).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-26T14:17:56Z",
+                    "effective_from": "2019-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-26T14:17:56Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-26-ai-chimica-second-reading"
+                  },
+                  "note": "READING. The letter H does not say whether the hours added to the programme have the amount: it pays 'le prestazioni effettivamente svolte' in a night shift and sets no exception. The letter D lets the greater premium absorb the lesser among 'le percentuali', and the amount is none. The words 'in aggiunta alle maggiorazioni previste al punto 5)' may mean the ordinary shift alone: the reading more favourable to the worker. The night overtime of a worker on shifts is read as work of a night shift, a few hours past an evening shift too."
+                }
+              },
               "provenance": {
                 "status": "verified",
                 "location": {
@@ -33043,10 +33263,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -33103,10 +33323,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -33160,10 +33380,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -33218,10 +33438,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -33278,10 +33498,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -33335,10 +33555,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -33392,10 +33612,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -33450,10 +33670,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -33508,10 +33728,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -33566,10 +33786,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -33624,10 +33844,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -33682,10 +33902,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -33741,10 +33961,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -33798,10 +34018,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -33855,10 +34075,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -33913,10 +34133,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -33971,10 +34191,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -34029,10 +34249,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -34087,10 +34307,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -34145,10 +34365,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -34204,10 +34424,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -34261,10 +34481,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -35455,10 +35675,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "extraction_timestamp": "2026-12-26T13:11:02Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-26T16:00:00Z",
+                "verified_at": "2026-12-26T13:11:02Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-part-time"
               }
@@ -35661,10 +35881,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -35793,10 +36013,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -35925,10 +36145,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -36057,10 +36277,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -36189,10 +36409,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -36321,10 +36541,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -36453,10 +36673,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -36585,10 +36805,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -36717,10 +36937,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -36894,10 +37114,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -37071,10 +37291,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-26T15:00:00Z",
+                  "extraction_timestamp": "2026-12-26T13:56:36Z",
                   "effective_from": "2019-01-01",
                   "verified_by": "claude-opus-5-6",
-                  "verified_at": "2026-12-26T15:00:00Z",
+                  "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
                 }
@@ -38422,10 +38642,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T14:00:00Z",
+          "extraction_timestamp": "2026-12-26T12:44:57Z",
           "effective_from": "2019-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T14:00:00Z",
+          "verified_at": "2026-12-26T12:44:57Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-chimica-sales-operators"
         }
@@ -38456,10 +38676,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-26T16:00:00Z",
+            "extraction_timestamp": "2026-12-26T13:11:02Z",
             "effective_from": "2019-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-26T16:00:00Z",
+            "verified_at": "2026-12-26T13:11:02Z",
             "verification_status": "verified",
             "review_id": "2026-12-26-ai-chimica-part-time"
           }
@@ -38540,10 +38760,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "extraction_timestamp": "2026-12-26T13:11:02Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-26T16:00:00Z",
+                "verified_at": "2026-12-26T13:11:02Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-part-time"
               }
@@ -38609,10 +38829,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "extraction_timestamp": "2026-12-26T13:11:02Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-26T16:00:00Z",
+                "verified_at": "2026-12-26T13:11:02Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-part-time"
               }
@@ -38676,10 +38896,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "extraction_timestamp": "2026-12-26T13:11:02Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-26T16:00:00Z",
+                "verified_at": "2026-12-26T13:11:02Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-part-time"
               }
@@ -38744,10 +38964,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "extraction_timestamp": "2026-12-26T13:11:02Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-26T16:00:00Z",
+                "verified_at": "2026-12-26T13:11:02Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-part-time"
               }
@@ -38812,10 +39032,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "extraction_timestamp": "2026-12-26T13:11:02Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-26T16:00:00Z",
+                "verified_at": "2026-12-26T13:11:02Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-part-time"
               }
@@ -38880,10 +39100,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "extraction_timestamp": "2026-12-26T13:11:02Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-26T16:00:00Z",
+                "verified_at": "2026-12-26T13:11:02Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-part-time"
               }
@@ -38949,10 +39169,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "extraction_timestamp": "2026-12-26T13:11:02Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-26T16:00:00Z",
+                "verified_at": "2026-12-26T13:11:02Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-part-time"
               }
@@ -39018,10 +39238,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "extraction_timestamp": "2026-12-26T13:11:02Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-26T16:00:00Z",
+                "verified_at": "2026-12-26T13:11:02Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-part-time"
               }
@@ -39062,10 +39282,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "extraction_timestamp": "2026-12-26T13:11:02Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-26T16:00:00Z",
+                "verified_at": "2026-12-26T13:11:02Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-part-time"
               }
@@ -39104,10 +39324,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "extraction_timestamp": "2026-12-26T13:11:02Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-26T16:00:00Z",
+                "verified_at": "2026-12-26T13:11:02Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-part-time"
               }
@@ -39146,10 +39366,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "extraction_timestamp": "2026-12-26T13:11:02Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-26T16:00:00Z",
+                "verified_at": "2026-12-26T13:11:02Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-part-time"
               }
@@ -39188,10 +39408,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "extraction_timestamp": "2026-12-26T13:11:02Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-26T16:00:00Z",
+                "verified_at": "2026-12-26T13:11:02Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-part-time"
               }
@@ -39231,10 +39451,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "extraction_timestamp": "2026-12-26T13:11:02Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-26T16:00:00Z",
+                "verified_at": "2026-12-26T13:11:02Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-part-time"
               }
@@ -39274,10 +39494,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-26T16:00:00Z",
+                "extraction_timestamp": "2026-12-26T13:11:02Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-26T16:00:00Z",
+                "verified_at": "2026-12-26T13:11:02Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-26-ai-chimica-part-time"
               }
@@ -39303,10 +39523,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-26T16:00:00Z",
+            "extraction_timestamp": "2026-12-26T13:11:02Z",
             "effective_from": "2019-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-26T16:00:00Z",
+            "verified_at": "2026-12-26T13:11:02Z",
             "verification_status": "verified",
             "review_id": "2026-12-26-ai-chimica-part-time"
           }
@@ -40617,7 +40837,7 @@
         "date": "2026-12-26",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The points of a second reading, settled on the text of 19 July 2018 (PDF pp. 14, 16-17, 23, 49-53, 55, 70, 73-75, 79, 156-157, 214, 261, 364, 367) and on the Intesa of 8 January 2024 (pp. 2-4).",
+        "scope": "The points of a second reading, settled on the text of 19 July 2018 (PDF pp. 14, 16-17, 23, 49-53, 55, 70, 73-75, 79, 156-157, 211-214, 258-261, 364, 367) and on the Intesa of 8 January 2024 (pp. 2-4).",
         "independence": "same_process",
         "checked": [
           "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7_FESTIVO",
@@ -40674,6 +40894,11 @@
           "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_TURNO_NOTTURNO_2X7",
           "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands.OT_LUB_AUTOBOTTE",
           "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands.OT_LUB_AUTOBOTTE_44",
+          "work_rules.time_supplements.supplement_bands.CHIM_TURNO_NOTTURNO_CIFRA.overtime",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_TURNO_NOTTURNO_CIFRA.overtime",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_NOTTE_DOMENICA",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_NOTTE_FESTIVO",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_NOTTE_FESTIVO_RIPOSO",
           "work_rules.travel_allowance.by_subsector.lubrificanti",
           "apprenticeship.professionalizzante",
           "apprenticeship.professionalizzante_fibre",
@@ -40682,10 +40907,12 @@
           "levels.fixed_allowances.INDENNITA_MANEGGIO_DENARO_VENDITA",
           "work_rules.subsector_rules.fibre.allowances_by_level.INDENNITA_MANEGGIO_DENARO_VENDITA",
           "work_rules.subsector_rules.abrasivi.allowances_by_level.INDENNITA_MANEGGIO_DENARO_VENDITA",
+          "coverage.notes.6.text",
           "coverage.notes.8.text",
           "coverage.notes.10.text",
           "coverage.notes.11.text",
           "coverage.notes.12.text",
+          "coverage.notes.14.text",
           "coverage.notes.18.text",
           "coverage.notes.24.text",
           "coverage.notes.25.text",
@@ -40707,6 +40934,8 @@
           "CORRECTED: the money handling of 2024 was measured on the minimi of July 2023 and not on those of 1 January 2024.",
           "CORRECTED: an apprentice to the level H whose two thirds fall within a month was paid that month at the I.",
           "CORRECTED: the notes on the apprentices, the categories out of the overtime, the holiday worked and the premio presenza followed older texts.",
+          "CORRECTED: in the Abrasivi the night of a Sunday or a holiday had no band of its own, and as two events was paid 57% or 95% in place of the 45% or 50% of pp. 211-212.",
+          "CORRECTED: the amount in cifra of the night shift (art. 9 H) was not paid on the night overtime of the workers on shifts; the text leaves it open.",
           "OPEN: the insurance payment of FONCHIM for a member who pays in the TFR alone; the contract and the fund do not agree."
         ]
       }

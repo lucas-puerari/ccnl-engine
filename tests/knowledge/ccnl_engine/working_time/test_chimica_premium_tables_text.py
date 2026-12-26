@@ -10,10 +10,13 @@ How a cell is sent: overtime is one event, whose figure holds the premium of the
 shift (84% is 34 + 50); an ordinary Sunday or holiday on a shift is the shift and
 the holiday, two events, and the night of a Sunday or a holiday out of shifts one
 event of its own kind, 50% once (art. 9 D, p. 50); the hours of a night shift have
-13.50 EUR every eight besides (art. 9 H, p. 50), taken off here.
+13.50 EUR every eight besides (art. 9 H, p. 50), taken off here for the ordinary
+ones and added for the overtime.
 
 READING: point 5 c (p. 49) gives the 46% of the night shift to the 3x7; the table
 builds the 96% of the 2x7 on it too, and the night shift of the 2x7 is paid 46%.
+READING: the letter H pays "le prestazioni effettivamente svolte" in a night shift
+and excludes none, so the overtime at night of a worker on shifts has the amount too.
 """
 
 from __future__ import annotations
@@ -85,7 +88,19 @@ def _of_two_hours(premium: int) -> Decimal:
     return _cent(2 * _HOUR * (100 + premium) / 100)
 
 
-def _rows(rows: list[tuple[str, int, int]], kinds: tuple[_O, _O]) -> list[object]:
+def _on_a_shift(kind: OvertimeKind, premium: int) -> Decimal:
+    """Return two hours of a worker on shifts, 13.50 / 8 more an hour at night.
+
+    Returns:
+        The hours with their premium, and at night 2 x 1.6875 = 3.38.
+    """
+    at_night = kind in {_O.NIGHT, _O.NIGHT_HOLIDAY}
+    return _of_two_hours(premium) + (Decimal("3.38") if at_night else 0)
+
+
+def _rows(
+    rows: list[tuple[str, int, int]], kinds: tuple[OvertimeKind, OvertimeKind]
+) -> list[object]:
     return [
         pytest.param(kind, before, figure, id=f"{kind.value}-{before}")
         for before, *figures in rows
@@ -146,7 +161,7 @@ def test_the_overtime_of_the_shifts(
     kind: OvertimeKind, before: str, figure: int, role: str
 ) -> None:
     """Table 2, "lavoratori turnisti (2x5, 2x6, 3x5, 3x6)"."""
-    assert _added((role,), _overtime(kind, before)) == _of_two_hours(figure)
+    assert _added((role,), _overtime(kind, before)) == _on_a_shift(kind, figure)
 
 
 @pytest.mark.parametrize("role", _SHIFTS)
@@ -161,17 +176,19 @@ def test_the_overtime_of_the_shifts_in_a_multi_period_programme(
     kind: OvertimeKind, before: str, figure: int, role: str
 ) -> None:
     """Table 2, "orario pluriperiodale"."""
-    assert _added((role, _PLURI), _overtime(kind, before)) == _of_two_hours(figure)
+    paid = _added((role, _PLURI), _overtime(kind, before))
+
+    assert paid == _on_a_shift(kind, figure)
 
 
 def test_the_fibre_have_the_same_table() -> None:
-    """2,356.26 / 175 = 13.4643: two hours at 184% are 49.55."""
+    """2,356.26 / 175 = 13.4643: two hours at 184% are 49.55, and 2 x 0.625 = 1.25."""
     facts = {"category": "operaio", "roles": frozenset({"due_turni"})}
     event = _overtime(_O.NIGHT_HOLIDAY, "44")
     paid = month(9, "D1", "fibre", events=(event,), employment=facts)
     plain = month(9, "D1", "fibre", employment=facts)
 
-    assert paid.period_gross - plain.period_gross == Decimal("49.55")
+    assert paid.period_gross - plain.period_gross == Decimal("50.80")
 
 
 @pytest.mark.parametrize("role", _CYCLES)
@@ -200,7 +217,7 @@ def test_the_overtime_of_the_continuous_cycle(
 
     paid = _added((role,), _overtime(kind, None), after=after)
 
-    assert paid == _of_two_hours(figure)
+    assert paid == _on_a_shift(kind, figure)
 
 
 def _shift(kind: ShiftKind) -> ShiftWorkEvent:

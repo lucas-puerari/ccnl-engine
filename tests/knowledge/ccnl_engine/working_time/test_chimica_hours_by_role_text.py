@@ -11,7 +11,8 @@ Text of 19 July 2018; TEM of July 2026.  The hour of a D1 is 2,420.26 / 175 =
   5.40, 74.68; at night 12.40, 171.49; on a holiday 4 x 1.54 + 4 x 1.70 = 12.96,
   179.24, at night 8 x 1.96 = 15.68, 216.86.  DECLARED READING: the hours of
   the week are of every kind together: four of the day and four of the night are
-  60.85 + 88.51.
+  60.85 + 88.51.  The night hours have the 13.50 EUR every eight of art. 9 H
+  besides (declared reading): 13.50 for eight, 6.75 for four, 3.38 for two.
 - Art. 22 B (p. 78), the discontinui: plain hours to the 48th, 10% to the 60th, 35%
   past it or past ten a day: two hours 27.66, 30.43, 37.34.  The month of a longer
   week is the hours over those of the others, 37h45: 48 hours, 2,420.26 x 48 / 37.75
@@ -121,14 +122,14 @@ def _extra(
         pytest.param((_extra(8),), "130.00", id="a-day-10-25"),
         pytest.param((_extra(8, before="32"),), "130.00", id="whatever-the-week"),
         pytest.param((_extra(8), _extra(4, day=_FRIDAY)), "204.68", id="past-8-35"),
-        pytest.param((_extra(8, _O.NIGHT),), "171.49", id="night-50-60"),
+        pytest.param((_extra(8, _O.NIGHT),), "184.99", id="night-50-60"),
         pytest.param(
-            (_extra(8), _extra(2, _O.NIGHT, _FRIDAY)), "178.41", id="night-75"
+            (_extra(8), _extra(2, _O.NIGHT, _FRIDAY)), "181.79", id="night-75"
         ),
         pytest.param((_extra(8, _O.HOLIDAY),), "179.24", id="festive-54-70"),
-        pytest.param((_extra(8, _O.NIGHT_HOLIDAY),), "216.86", id="festive-night"),
+        pytest.param((_extra(8, _O.NIGHT_HOLIDAY),), "230.36", id="festive-night"),
         pytest.param(
-            (_extra(4), _extra(4, _O.NIGHT, _FRIDAY)), "149.36", id="day-and-night"
+            (_extra(4), _extra(4, _O.NIGHT, _FRIDAY)), "156.11", id="day-and-night"
         ),
         pytest.param(
             (_extra(8), _extra(4, day=date(2026, 9, 14))), "190.85", id="another-week"

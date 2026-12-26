@@ -14,10 +14,15 @@ overtime; the hour is the monthly pay over 175 (PDF p. 71), 173 for the Abrasivi
 - Fibre: the night shift is 34% of 107.71 = 36.62 and 5.00 (p. 51): 41.62.
 - Abrasivi (pp. 211-213): over 40 hours 26% 31.56; operai over 48 and impiegati
   over 44 30% 32.56; night 55, 70, 70%: 38.82, 42.58, 42.58; festive 55 and 70%;
-  Sunday with rest 12% 12.02; night 45% 45.08; night shift 35% 35.06, of two
+  Sunday with rest 12% 12.02, on the day shifts 20% 20.04; holiday, 100.18
+  and 50%, 150.27;
+  "la maggiore assorbe la minore" (p. 212): Sunday at night 45%, holiday at night
+  150%, or 50% alone with a rest 50.09, on shifts too; night 45% 45.08; night
+  shift 35% 35.06, of two
   shifts 20% 20.04, of the 3x7 45% 45.08; day hours of two shifts 1.5% 1.50.
 - Lubrificanti e GPL (pp. 258-261): 5% 29.82, 30% 36.92; festive 60% 45.44,
-  night 65% 46.86, both 70% 48.28; holiday 150% 170.40; night 50% 56.80; shift
+  night 65% 46.86, both 70% 48.28; holiday 150% 170.40, at night 160% 181.76, on
+  the 3x7 the 60% alone 68.16; night 50% 56.80; shift
   hours 2% 2.27, 6% 6.82, 15% on the 3x7 17.04; no premium on the hours of a
   multi-period programme (p. 49, footnote 1: the chapter replaces art. 9).
 
@@ -209,6 +214,27 @@ def test_the_overtime_of_the_abrasivi(
             _shift(ShiftKind.NIGHT, "due_turni"), frozenset(), "20.04", id="two-shifts"
         ),
         pytest.param(_shift(ShiftKind.NIGHT), _CYCLE, "45.08", id="cycle"),
+        pytest.param(_holiday(_H.HOLIDAY), frozenset(), "150.27", id="holiday"),
+        pytest.param(_holiday(_H.HOLIDAY), _CYCLE, "150.27", id="holiday-cycle"),
+        pytest.param(_holiday(_H.SUNDAY), _CYCLE, "20.04", id="sunday-day-shifts"),
+        pytest.param(
+            _holiday(_H.NIGHT_SUNDAY), frozenset(), "45.08", id="sunday-night"
+        ),
+        pytest.param(
+            _holiday(_H.NIGHT_SUNDAY), _CYCLE, "45.08", id="sunday-night-cycle"
+        ),
+        pytest.param(
+            _holiday(_H.NIGHT_HOLIDAY), frozenset(), "150.27", id="holiday-night"
+        ),
+        pytest.param(
+            _holiday(_H.NIGHT_HOLIDAY), _CYCLE, "150.27", id="holiday-night-cycle"
+        ),
+        pytest.param(
+            _holiday(_H.NIGHT_HOLIDAY_COMPENSATORY_REST),
+            frozenset(),
+            "50.09",
+            id="holiday-night-with-a-rest",
+        ),
     ],
 )
 def test_the_ordinary_hours_of_the_abrasivi(
@@ -258,6 +284,12 @@ def test_the_overtime_of_the_lubrificanti(
         pytest.param(_shift(ShiftKind.DAY), _CYCLE, "2.27", id="day-shift-3x7"),
         pytest.param(_shift(ShiftKind.NIGHT), frozenset(), "6.82", id="night-shift"),
         pytest.param(_shift(ShiftKind.NIGHT), _CYCLE, "17.04", id="night-shift-3x7"),
+        pytest.param(
+            _holiday(_H.NIGHT_HOLIDAY), frozenset(), "181.76", id="holiday-night"
+        ),
+        pytest.param(
+            _holiday(_H.NIGHT_HOLIDAY), _CYCLE, "68.16", id="holiday-night-3x7"
+        ),
     ],
 )
 def test_the_ordinary_hours_of_the_lubrificanti(
@@ -326,6 +358,25 @@ def test_the_c3_of_the_abrasivi_has_the_perequativo() -> None:
 
     paid = amount(result, "allowance_ELEMENTO_PEREQUATIVO_2026-09-regular")
     assert paid == Decimal("31.00")
+
+
+def test_the_shift_hours_of_the_lubrificanti_add_to_the_other_premiums() -> None:
+    """The 15% is paid "inoltre" (p. 261), out of the percentages of letter A.
+
+    3x7: a holiday night 68.16 + 17.04; two hours of night overtime at 65%, 46.86,
+    and two of shift, 2 x 14.20 x 15% = 4.26.
+    """
+    facts = {"category": "operaio", "roles": _CYCLE}
+    plain = month(9, "D", "lubrificanti", employment=facts).period_gross
+    night = _shift(ShiftKind.NIGHT)
+    short = ShiftWorkEvent(night.event_date, hours=Decimal(2), kind=ShiftKind.NIGHT)
+
+    def added(*events: WorkEvent) -> Decimal:
+        paid = month(9, "D", "lubrificanti", events=events, employment=facts)
+        return paid.period_gross - plain
+
+    assert added(_holiday(_H.NIGHT_HOLIDAY), night) == Decimal("85.20")
+    assert added(_overtime(_O.NIGHT), short) == Decimal("51.12")
 
 
 def _tfr(result: PeriodResult) -> Decimal:

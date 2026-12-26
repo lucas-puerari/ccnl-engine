@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.working_time.supplement.overtime.models import OvertimeHours
 from ccnl_engine.working_time.tfr.models import SupplementTfr
 
 #: Work on a public holiday the worker is not given another day of rest for.
@@ -26,8 +27,7 @@ class HourlyBaseMethod(StrEnum):
         MINIMO_E_CONTINGENZA: The base salary and the fixed contingenza allowance,
             without seniority or other allowances.
         MINIMO_E_SECONDO_LIVELLO: The base salary and the elements of a
-            territorial or company agreement (Cooperative agricole art. 60:
-            the lavoro straordinario "su entrambe le voci salariali").
+            territorial or company agreement (Cooperative agricole art. 60).
         MINIMO_E_ANZIANITA: The base salary and the seniority increments,
             no allowance (CCNL chimica art. 15 punto 1 leaves the EDR out).
         MINIMO_ANZIANITA_E_CONTINGENZA: The base salary, the seniority
@@ -132,8 +132,7 @@ class SupplementBand(BaseModel):
         work: The work it pays.
         rate: Share of the hourly base, or an amount if ``fixed_per_hour``.
         fixed_per_hour: Whether the rate is an absolute EUR amount per hour.
-        per_shift: Whether the rate is an absolute EUR amount per turn
-            worked (scuola Tabella E1.8), paid on the turns of the event.
+        per_shift: Whether the rate is an EUR amount per turn of the event.
         half_day_hours: With ``shift_divisor``, the hours of half a day: an event is
             one turn, half when shorter (Chimica art. 21 c. 9: "1/50 o [...] 1/25").
         shift_divisor: With ``per_shift``, the rate is a share of the monthly
@@ -147,8 +146,7 @@ class SupplementBand(BaseModel):
             absence rule (Vigilanza ASSIV servizi fiduciari arts. 10 and 14).
         day_minimum: Whether the share of the day is the least a call pays:
             the hours of the event, paid as overtime by their own event, are
-            taken off it (Logistica art. 76 c. 5: "un compenso non inferiore
-            alla metà della retribuzione di fatto").
+            taken off it (Logistica art. 76 c. 5).
         base: Monthly pay elements of its hourly base when the CCNL names
             others than :attr:`TimeSupplements.hourly_base_method` (Pubblici
             Esercizi art. 130); ``None`` for the hourly base of the CCNL.
@@ -172,22 +170,18 @@ class SupplementBand(BaseModel):
             work at different rates by the service (Farmacie art. 19: doors
             open or closed, the first 8 hours or beyond); ``None`` otherwise.
         role: Role code the band is reserved to (``Employment.roles``);
-            ``None`` for the workers holding none of the roles of the
-            other bands of the same work.
+            ``None`` for who holds no role of the other bands of the work.
         levels: Level codes the band is reserved to; empty for every level.
         subsectors: Sub-sectors (``EmployerProfile.subsector``) the band is
             reserved to, as an overtime band (Alimentari art. 31 tables).
         categories: Worker categories the band is reserved to.
         excludes_periodic_shift: Whether this band excludes rotating-shift hours.
         periodic_shift_rate: Rate of the rotating-shift hours the band
-            excludes (Edilizia ANCE art. 54: the holiday and the periodic
-            night shift combined); ``None`` pays them nothing.
+            excludes (Edilizia ANCE art. 54); ``None`` pays them nothing.
         sunday_rate: Rate of an event of a Sunday (Chimica art. 3 D 17).
         premium_on_actual_pay: Whether the maggiorazione is on the
-            retribuzione di fatto, the individual elements of the worker
-            included, where the CCNL keeps them out of the other premiums
-            (:attr:`IndividualInBase.HOUR_ONLY`; DMO art. 134: the night 15%
-            on the "retribuzione di fatto di cui all'art. 191").
+            retribuzione di fatto, the individual elements included, where the
+            CCNL keeps them out of the other premiums (DMO art. 134).
         on_overtime_hour: Whether the base is that of the overtime hour, with
             ``hourly_base_yearly_payments`` (Anas art. 102 c. 1: a holiday hour
             on "la retribuzione oraria di cui all'art. 99, comma 2").
@@ -197,6 +191,7 @@ class SupplementBand(BaseModel):
             the event takes, chosen apart from it (Gomma Plastica art. 12 c.
             5: a fixed amount by level for each night shift besides the 28%);
             ``False`` for the band of the work.
+        overtime: The overtime hours the added amount is paid on too.
         sunday_apart: Whether the same night hours have a row of their own
             on a Sunday, as festive night work: an ordinary night event on a
             Sunday is then paid with a notice naming the right one.
@@ -235,6 +230,7 @@ class SupplementBand(BaseModel):
     sunday_rate: Decimal | None = Field(default=None, ge=0, le=2)
     no_premium_days: tuple[str, ...] = ()
     added: bool = False
+    overtime: OvertimeHours | None = None
     sunday_apart: bool = False
     premium_on_actual_pay: bool = False
     on_overtime_hour: bool = False
@@ -277,6 +273,10 @@ class SupplementBand(BaseModel):
                 "has half a day of no paid day",
             ),
             (self.added and not amount, "is added and no fixed amount"),
+            (
+                self.overtime and not (self.added and self.fixed_per_hour),
+                "is paid on overtime and is no added amount per hour",
+            ),
         )
         for broken, why in rules:
             if broken:
