@@ -20,7 +20,7 @@
 
 Injury of Wednesday 4 March 2026, recovered on the 13th: 5, 6 and 7 March are
 the waiting days, three 26ths of the pay; 8 to 13 are five 26ths and six days
-of INAIL. The long one is of Friday 9 January. INAIL pays 60% of a sixth of
+of INAIL. In the metal crafts a day is 8 hours over 173, on five days a week. The long one is of Friday 9 January. INAIL pays 60% of a sixth of
 the week, 75% from the 91st day. The daily base includes x 13 / 12
 for the 13th month of these CCNLs; round only the run's indemnity.
 """
@@ -142,13 +142,13 @@ def _injury(
 
 @pytest.mark.census("metalmeccanico-artigianato")
 def test_metal_crafts_operai() -> None:
-    """1,656.98 / 26 = 63.730: 3 days 191.19; 5 days 318.65.
+    """1,656.98 x 8 / 173 = 76.624: Thursday and Friday 153.25; 5 days 383.12.
 
     INAIL: 1,656.98 / 173 x 40 x 0.60 x 13 / 12 = 249.03.
-    Net top-up: 318.65 - 249.03 / 0.9081 = 44.42.
+    Net top-up: 383.12 - 249.03 / 0.9081 = 108.89.
     """
     paid = _injury(_METAL, "4", _OPERAIO)
-    assert paid == ("191.19", "249.03", "44.42", "no", ())
+    assert paid == ("153.25", "249.03", "108.89", "no", ())
 
 
 @pytest.mark.census("metalmeccanico-artigianato")
@@ -156,36 +156,36 @@ def test_metal_crafts_past_150_days() -> None:
     """8 June is the 150th day after 9 January, 9 June the first past them.
 
     To 8 June the 8 calendar days at 75% pay INAIL 415.04; against
-    7 days 446.11, 415.04 / 0.9081 exceeds the target: zero top-up.
+    6 days 459.74, less 415.04 / 0.9081 = 457.04: 2.70.
     To the 30th INAIL is 1,556.41; its gross equivalent exceeds
     1,656.98, so the top-up is zero. The orafi and odontotecnici limit is told.
     """
     within = _injury(_METAL, "4", _OPERAIO, date(2026, 6, 8))
-    assert (within.top_up, within.issues) == ("0.00", ())
+    assert (within.top_up, within.issues) == ("2.70", ())
     past = _injury(_METAL, "4", _OPERAIO, date(2026, 6, 30))
     assert (past.top_up, past.issues) == ("0.00", (_OPEN,))
 
 
 @pytest.mark.census("metalmeccanico-artigianato")
 def test_metal_crafts_impiegati() -> None:
-    """Gross: 318.65 - 249.03 = 69.62.
+    """Gross: 383.12 - 249.03 = 134.09.
 
-    Two months from 10 January end on 9 March: 7 days 446.11 less 9 days of
-    INAIL 373.54 = 72.57. Over five years three end on 9 April: 8 days of
-    1,722.14 / 26 are 529.89, less 9 days INAIL 388.23 = 141.66.
+    Two months from 10 January end on 9 March: 6 days 459.74 less 9 days of
+    INAIL 373.54 = 86.20. Over five years three end on 9 April: 7 days of
+    1,722.14 x 8 / 173 are 557.45, less 9 days INAIL 388.23 = 169.22.
     The half pay after them is below INAIL's 60% and 75%.
     """
     paid = _injury(_METAL, "4", _IMPIEGATO)
-    assert paid == ("191.19", "249.03", "69.62", "no", ())
+    assert paid == ("153.25", "249.03", "134.09", "no", ())
     two = _injury(_METAL, "4", _IMPIEGATO, date(2026, 3, 31))
     three = _injury(_METAL, "4", _IMPIEGATO, date(2026, 4, 30), hired=date(2019, 1, 1))
-    assert (two.top_up, three.top_up) == ("72.57", "141.66")
+    assert (two.top_up, three.top_up) == ("86.20", "169.22")
 
 
 def test_metal_crafts_without_the_category() -> None:
     """The rule of the operai, and the run asks for the category."""
     paid = _injury(_METAL, "4", None)
-    assert (paid.top_up, paid.issues) == ("44.42", ("injury_category_unknown",))
+    assert (paid.top_up, paid.issues) == ("108.89", ("injury_category_unknown",))
 
 
 @pytest.mark.parametrize(

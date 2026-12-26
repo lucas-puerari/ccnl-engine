@@ -44,7 +44,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 76 verified / 21 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 102 verified / 20 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-11-19 |
-| **Last review** | 2026-12-25 |
+| **Last review** | 2026-12-26 |
 | **Latest salary tranche** | 2026-11-01 |
 
 ## Review history
@@ -97,6 +97,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-23 | claude-opus-5-6 (ai) | Art. 58, Trattamento in caso di malattia e infortunio (operai, Metalmeccanica ed installazione di impianti); arts. 71 and 86 (pp. 210, 230); art. 50 (p. 178), PDF pp. 189-190; 198-200, on the page images: the pay of a work injury. | corrected | Art. 58 pays the operai the whole net pay of a work injury to the recovery and art. 65 the impiegati the whole pay for two or three months: neither was in the file, and a work injury was paid the measures of the law alone. |
 | 2026-12-25 | claude-opus-5-6 (ai) | The pay a firm outside the EBNA owes in place of the contribution: art. 11 (EBNA print of 2026, PDF pp. 37 and 42), the one for SAN.ARTI., art. 12 (pp. 42-43), and the base of the overtime, arts. 22 and 28 (pp. 118-119 and 147). | corrected | The 30.00 a month of the EBNA was paid as a sum apart: the overtime, the indemnities and the leave left did not hold it. It is now pay of the month. The 13th stays 30.00 and the TFR leaves it out.<br>Art. 12, the 25.00 for SAN.ARTI., was a sum apart too. It is now pay of the month, out of the TFR: the clause calls it E.a.r. 'così come previsto dal presente c.c.n.l.', the element art. 11 defines. A declared reading.<br>Arts. 22 and 28: the maggiorazioni are on the retribuzione di fatto, which holds the superminimi. The file did not say so and refused the overtime of a worker with an element of his own. |
 | 2026-12-25 | gpt-6-sol (ai) | The same clauses, on the text of the pages with open questions, without this file nor its answers. | flagged | Confirmed as the better grounded reading, arts. 11, 22 and 28: the 30.00 are in the pay of the overtime, 126.60 for ten hours, in the ferie and in the 13th once, and out of the TFR.<br>OPEN, art. 11 (p. 42): the amount of 2022 comes 'con le modalità previste dagli accordi interconfederali in essere' and does not repeat the words written for the 25.00 (p. 37). The reader keeps them, as the new text changes the sum and the date.<br>OPEN, art. 28 (p. 147): the list of the retribuzione di fatto does not name the element; on that list alone ten hours are 124.43.<br>OPEN, art. 12 (pp. 42-43): the 25.00 for SAN.ARTI. have not those words. The reader finds better grounded that they stay out of the retribuzione di fatto of the overtime, 124.43 for ten hours; the file takes the reading more favourable to the worker, 126.24, and says so. As one of the 'altri elementi retributivi' of art. 28 they would be in the retribuzione globale di fatto of the ferie.<br>Confirmed, arts. 22 and 28: a superminimo of 100 is in the hour and in the 25%, 26.33 for two hours. |
+| 2026-12-26 | claude-opus-5-6 (ai) | The general clauses of the CCNL and those of the sector Metalmeccanica ed installazione di impianti, EBNA print of 2026: arts. 11, 12, 18 to 24, 27 to 34, 42 to 55 bis, 57, 58, 63 to 65, 68 and allegato 1 p. 255 (PDF pp. 36-43, 107-125, 136-147, 155-181, 185-203, 255); the scan of the signed renewal of 2024 for art. 55 bis (p. 17). | corrected | The file did not enrol in SAN.ARTI. the fixed terms of at least twelve months, had no Fon.Te., no permits (32 and 16 hours), no premium of 10% for the part-timers and the flexible schedule, no on-call pay, no top-up in maternity, no cap of the fines, and kept the overtime in the TFR.<br>The impiegati have five more days of ferie past 18 years of service.<br>No clause prices a day of absence: it was read as 1/26 of the month, and is now the hours not worked over 173. |
 
 ## Salary table
 
@@ -346,7 +347,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     APPRENTICESHIP, OPERAI AND TECHNICAL EMPLOYEES (Art. 27 c. 7 and 9, signed text of 17 December 2021, CNEL 162281 p. 76, and the renewal of 19 November 2024, CNEL 197521 p. 6): 1st group (cat. 1, 2, 2bis, 3) and 2nd group (cat. 4, 5) of the Metalmeccanica e installazione di impianti sector, 5 years, by semester 70, 70, 75, 78, 80, 85, 88, 92, 100, 100% of the retribuzione tabellare of the destination level ('Per gli impiegati tecnici la durata massima è quella prevista dai rispettivi gruppi'). Track 'operai', destinations 5, 4, 3, 2bis, 2, 1. Since the 2015 reform level 6 cannot be a destination.
     
-    INPS OPERAI/IMPIEGATI: 2026-artigianato.json models both categories via employer_rate_by_category (operai default 26.93%; impiegati/quadri 24.71%). Pass Employee(category='impiegato') or Employee(category='quadro') to receive the lower rate; omitting category routes to operaio rate. Components: IVS 23.81% + NASpI 1.61% + CUAF 0.68% + malattia operai ~0.83% = 26.93%; malattia for impiegati is lower (hence ~24.71%). No CIGO/CIGS (D.Lgs. 148/2015 Art. 3, artigianato excluded). FSBA (0.45% employer + 0.15% employee) is bilateral, excluded from the tax file.
+    INPS: reuses 2026-artigianato.json (ARTIGIANATO sector), one table for the operai and one for the impiegati and quadri. The firm has no CIGO nor CIGS: the wage integration of the crafts is the FSBA (INPS circ. 152/2015 par. 1), 0.45% of the employer and 0.15% of the worker, outside the INPS rate.
     
     ADDITIONAL MONTHS: 13 (tredicesima). A quattordicesima is not provided for by the CCNL Artigianato Metalmeccanico.
     
@@ -364,7 +365,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     TERMINATION NOTICE, limits: the restoration of cultural heritage (art. 81, p. 223) and the dental laboratories (arts. 91 and 99, pp. 232, 242) have tables of their own and other pay scales, not in this bundle. Levels 3 to 6 hold operai and impiegati: Employment.category selects the ladder, and the indemnity is in the TFR base for the impiegati alone (art. 67, p. 202). Notices given to operai before 1 March 2025 had other terms, not encoded.
     
-    INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json).
+    INPS RATES: the employer and worker rates of the artigianato come from the INPS tables of 2007 (circ. 136/2007, allegato 2) and 2014 (circ. 194/2014, allegato 1, Tabella 4.1), with the Fondo di garanzia TFR at the 0.20% of circ. 70/2023. No INPS table of the sector later than 2014 was found: that the same rates hold in 2026 is a maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). The contributions of every run rest on them.
     
     SCHOOL OBJECTIVES NOT MET (accordo interconfederale 1 febbraio 2018, point 9, PDF p. 95): 'nel caso di mancato raggiungimento degli obiettivi formativi scolastici, all'apprendista non spetta, per il successivo anno di apprendistato, l'avanzamento delle percentuali retributive, ma riceverà anche per il successivo anno di apprendistato la percentuale retributiva percepita durante l'anno precedente'. The caller states Apprentice.advancement_held and the engine pays the year at the rate of the year before (dual_apprenticeship.primo_livello.school_objectives_hold).
     

@@ -100,7 +100,7 @@
       },
       {
         "kind": "info",
-        "text": "INPS OPERAI/IMPIEGATI: 2026-artigianato.json models both categories via employer_rate_by_category (operai default 26.93%; impiegati/quadri 24.71%). Pass Employee(category='impiegato') or Employee(category='quadro') to receive the lower rate; omitting category routes to operaio rate. Components: IVS 23.81% + NASpI 1.61% + CUAF 0.68% + malattia operai ~0.83% = 26.93%; malattia for impiegati is lower (hence ~24.71%). No CIGO/CIGS (D.Lgs. 148/2015 Art. 3, artigianato excluded). FSBA (0.45% employer + 0.15% employee) is bilateral, excluded from the tax file."
+        "text": "INPS: reuses 2026-artigianato.json (ARTIGIANATO sector), one table for the operai and one for the impiegati and quadri. The firm has no CIGO nor CIGS: the wage integration of the crafts is the FSBA (INPS circ. 152/2015 par. 1), 0.45% of the employer and 0.15% of the worker, outside the INPS rate."
       },
       {
         "kind": "info",
@@ -116,7 +116,7 @@
       },
       {
         "kind": "source",
-        "text": "INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json)."
+        "text": "INPS RATES: the employer and worker rates of the artigianato come from the INPS tables of 2007 (circ. 136/2007, allegato 2) and 2014 (circ. 194/2014, allegato 1, Tabella 4.1), with the Fondo di garanzia TFR at the 0.20% of circ. 70/2023. No INPS table of the sector later than 2014 was found: that the same rates hold in 2026 is a maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). The contributions of every run rest on them."
       },
       {
         "kind": "info",
@@ -262,28 +262,27 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-area-meccanica-artigianato-ebna",
-            "title": "CCNL Area Meccanica artigianato, testo EBNA del CCNL 17 dicembre 2021 (EBAT Trentino)",
+            "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+            "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
             "kind": "associazione",
-            "url": "https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf",
-            "published_on": "2024-02-01",
-            "sha256": "f8cd3c42582324aa4484bb2bb9465a5a0a442467aae64e3ea3a1c57e089f3151"
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
           },
-          "page": "135-136, 143-145",
-          "section": "Art. 60 (ex operai) and Art. 71 (ex impiegati), Aumenti periodici di anzianità, Settore Metalmeccanica ed Installazione di Impianti",
-          "quote": "I lavoratori che non hanno ancora maturato alla data del 27 novembre 1997 il primo scatto di anzianità, percepiranno per ogni scatto di anzianità i seguenti importi in cifra fissa: [...] Primo 32,94 Secondo 29,08 Secondo B 26,13 Terzo 24,29 Quarto 21,72 Quinto 20,24 Sesto 18,40"
+          "page": "185-187, 194-196",
+          "section": "Artt. 57 (ex operai) e 64 (ex impiegati) - Aumenti periodici di anzianità",
+          "quote": "I lavoratori che non hanno ancora maturato alla data del 27 novembre 1997 il primo scatto di anzianità, percepiranno per ogni scatto di anzianità i seguenti importi in cifra fissa: [...] Primo 32,94 Secondo 29,08 Secondo B 26,13 Terzo 24,29 Quarto 21,72 Quinto 20.24 Sesto 18,40"
         },
+        "transformation": "Every two years with the same employer, at most five, from the first day of the month after the biennio; the same amounts for the former operai and impiegati; 1Q takes the Primo livello. The staff in service on 27 November 1997 with a scatto matured by then keep the old one: at most 181.79, 160.62, 144.09, 133.76, 119.82, 111.55 and 101.22 euro a month from level 1 to 6 at 30 June 2000, beside what was frozen before ('escluso quanto congelato'), and those of 25 July 1979 the CCNL of 9 February 1993 (up to twelve increments for the impiegati). Their amount is on the payslip and not in the text: the run asks for it (SeniorityFact.earned).",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-15T10:58:37Z",
-          "verification_status": "verified",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T19:30:13Z",
           "effective_from": "2022-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-15T10:58:37Z",
-          "review_id": "2026-10-15-ai-texts"
-        },
-        "transformation": "Every two years of service with the same employer, at most five; fixed amounts for the workers without a scatto on 27 November 1997, the same for ex operai and ex impiegati; 1Q takes the amount of the Primo livello."
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T19:30:13Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+        }
       },
       "apprentice_amount": {
         "periods": [
@@ -327,6 +326,16 @@
             "review_id": "2026-12-23-ai-metalmeccanico-artigianato-sixth-to-fifth"
           }
         }
+      },
+      "apprentice_counted_from": "2025-01-01",
+      "former_training_excluded": true,
+      "frozen_cohort": {
+        "in_service_on": "1997-11-27",
+        "categories": [
+          "operaio",
+          "impiegato",
+          "quadro"
+        ]
       }
     },
     "accrual_rule": {
@@ -418,7 +427,7 @@
       {
         "code": "sanarti",
         "description": "SAN.ARTI., assistenza sanitaria integrativa dell'artigianato",
-        "permanent_only": true,
+        "permanent_only": false,
         "employer": {
           "monthly": {
             "periods": [
@@ -448,29 +457,29 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "ccnl-area-meccanica-artigianato-2021-ebna",
-              "title": "CCNL Area Meccanica artigianato 17 dicembre 2021, testo EBNA",
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
               "kind": "associazione",
-              "url": "https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf",
-              "published_on": "2021-12-17",
-              "sha256": "f8cd3c42582324aa4484bb2bb9465a5a0a442467aae64e3ea3a1c57e089f3151"
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
             },
-            "page": "31-32",
-            "section": "Art. 12 - SAN.ARTI.",
-            "quote": "a decorrere dal 1° febbraio 2013 sono iscritti al Fondo i dipendenti a tempo indeterminato [...] ivi compresi gli apprendisti [...] un contributo a carico dell'azienda pari a 10,42€ mensili per 12 mensilità [...] “elemento aggiuntivo della retribuzione” (E.a.r.) pari a 25€ lordi mensili per 13 mensilità"
+            "page": "42",
+            "section": "Art. 12 - Assistenza sanitaria integrativa, SAN.ARTI.",
+            "quote": "a decorrere dal 1° febbraio 2013 sono iscritti al Fondo i dipendenti a tempo indeterminato a cui trova applicazione il presente c.c.n.l., ivi compresi gli apprendisti. [...] un contributo a carico dell’azienda pari a 10,42 euro mensili per 12 mensilità. A decorrere dal 1° giugno 2014, sono iscritti al Fondo anche i lavoratori a tempo determinato se il rapporto ha una durata iniziale almeno pari a 12 mesi [...] “elemento aggiuntivo della retribuzione” (E.a.r.) pari a 25 € lordi mensili"
           },
-          "transformation": "EUR 10.42 a month on 12 months from the employer for the permanent workers, apprentices included, with the 10% INPS solidarity of a health fund (L. 166/1991 art. 9-bis); an employer that does not enrol them owes an E.A.R. of EUR 25 a month on 13 months. The fixed-term workers hired for at least 12 months, also enrolled, are not modelled. OUR READING, the one more favourable to the worker: the clause names the 'elemento aggiuntivo della retribuzione' (E.A.R.), as the one of the bilateralità, and adds 'così come previsto dal presente CCNL', so it has the same effects, 'su tutti gli istituti retributivi di legge e contrattuali [...] escluso il TFR'. alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month. The other reading, of the second model: art. 28 (p. 147) defines the retribuzione di fatto of the overtime with a list that does not name it, and art. 12 does not repeat the words of art. 11; ten hours at level 4 are then 124.43 in place of 126.24, and the element is in the retribuzione globale di fatto of the ferie alone.",
+          "transformation": "EUR 10.42 a month on 12 months from the employer for the permanent workers, apprentices included, with the 10% INPS solidarity of a health fund (L. 166/1991 art. 9-bis); an employer that does not enrol them owes an E.A.R. of EUR 25 a month on 13 months. A fixed term is enrolled from an initial length of 12 months; one hired for less and then extended past 12 months is not ('le iscrizioni non sono dovute'), so state the length at the hire. OUR READING, the one more favourable to the worker: the clause names the 'elemento aggiuntivo della retribuzione' (E.A.R.), as the one of the bilateralità, and adds 'così come previsto dal presente CCNL', so it has the same effects, 'su tutti gli istituti retributivi di legge e contrattuali [...] escluso il TFR'. alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month. The other reading, of the second model: art. 28 (p. 147) defines the retribuzione di fatto of the overtime with a list that does not name it, and art. 12 does not repeat the words of art. 11; ten hours at level 4 are then 124.43 in place of 126.24, and the element is in the retribuzione globale di fatto of the ferie alone.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T04:19:00Z",
+            "extraction_timestamp": "2026-12-26T19:27:18Z",
             "effective_from": "2022-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T04:19:00Z",
+            "verified_at": "2026-12-26T19:27:18Z",
             "verification_status": "verified",
-            "review_id": "2026-12-25-ai-metalmeccanico-artigianato-element-in-pay"
+            "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
           }
-        }
+        },
+        "minimum_fixed_term_months": 12
       }
     ],
     "solidarity_fund": {
@@ -533,7 +542,84 @@
           "quote": "2 bis 1773,08"
         }
       }
-    ]
+    ],
+    "employer_funds": [
+      {
+        "code": "FONTE",
+        "description": "Fon.Te., fondo pensione complementare dell'artigianato (già Artifond)",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2011-06-16",
+              "valid_until": null,
+              "value": "0.01"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2011-06-16",
+              "valid_until": null,
+              "value": "0.01"
+            }
+          ]
+        },
+        "contribution_base": "contractual_minimum",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "173",
+            "section": "Art. 42 - Previdenza complementare",
+            "quote": "Le parti concordano sulla estensione del diritto alla Previdenza complementare, ai sensi delle vigenti disposizioni in materia, anche ai lavoratori apprendisti, ai lavoratori con contratto a tempo determinato. La contribuzione al Fondo con riferimento alla retribuzione tabellare è così determinata: [...] 1% a carico del lavoratore; [...] 1% a carico dell’impresa."
+          },
+          "transformation": "For the workers enrolled in the fund, apprentices and fixed terms too, on the tabellare alone. The 1% of the firm is due to Fon.Te. alone (allegato 9, pp. 337-342).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T19:27:18Z",
+            "effective_from": "2011-06-16",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T19:27:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+          }
+        }
+      }
+    ],
+    "apprentice_net_cap": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+          "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+          "kind": "associazione",
+          "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+          "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+        },
+        "page": "141",
+        "section": "Art. 27, punto 9 - Retribuzione",
+        "quote": "in nessun caso la retribuzione globale di fatto dell’apprendista – per effetto delle minori trattenute contributive - potrà superare la retribuzione globale di fatto del lavoratore inquadrato nella categoria di destinazione, al netto delle ritenute previdenziali."
+      },
+      "transformation": "The cap binds an apprentice paid the whole tabellare (the last two semesters, 100%): it lowers the pay to the one that leaves, after the contributions, what the qualified worker keeps. The clause is of the apprentice and not of the worker kept on after the training.",
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2026-12-26T19:27:18Z",
+        "effective_from": "2024-11-19",
+        "verified_by": "claude-opus-5-6",
+        "verified_at": "2026-12-26T19:27:18Z",
+        "verification_status": "verified",
+        "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+      }
+    }
   },
   "levels": [
     {
@@ -811,7 +897,96 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% della retribuzione tabellare (art. 55 bis)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "181",
+              "section": "Art. 55 bis - Indennità di maneggio denaro",
+              "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della retribuzione tabellare."
+            },
+            "transformation": "6% of the tabellare alone, for the role maneggio_denaro of Employment.roles. Every worker, operaio or impiegato: the heading of the EBNA print says 'per Impiegati', the renewal signed on 19 November 2024 (p. 17 of the scan) 'per lavoratori', and the clause of both 'Il lavoratore'. The clause takes it out of no institute: it enters the thirteenth and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:30:13Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:30:13Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        },
+        {
+          "code": "LINEE_ITINERANTI",
+          "description": "Maggiorazione del 30% dei minimi degli addetti alla stesura di linee (art. 30, XI a)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "stesura_linee",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
+          "percentage_rate": "0.30",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "161",
+              "section": "Art. 30 punto XI a)",
+              "quote": "palificazione e stesura dei fili e cavi per linee elettriche, telefoniche, telegrafiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale saranno maggiorati del 30%."
+            },
+            "transformation": "30% of the tabellare for the role stesura_linee of Employment.roles, in the place of the trasferta. DECLARED READING: the clause names 'i minimi di paga base contrattuale' and since 16 June 2011 the only minimo is the tabellare, with the former contingenza and EDR inside it; the article was signed again in 2021 and 2024 on that table and takes nothing off, as the one of the small industry does ('al netto dell'ex indennità di contingenza'). At level 4 in March 2026 it is 497.09 a month; without a contingenza of some 520 euro it would be about 156 euro less.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:30:13Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:30:13Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {
@@ -1119,7 +1294,96 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% della retribuzione tabellare (art. 55 bis)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "181",
+              "section": "Art. 55 bis - Indennità di maneggio denaro",
+              "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della retribuzione tabellare."
+            },
+            "transformation": "6% of the tabellare alone, for the role maneggio_denaro of Employment.roles. Every worker, operaio or impiegato: the heading of the EBNA print says 'per Impiegati', the renewal signed on 19 November 2024 (p. 17 of the scan) 'per lavoratori', and the clause of both 'Il lavoratore'. The clause takes it out of no institute: it enters the thirteenth and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:30:13Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:30:13Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        },
+        {
+          "code": "LINEE_ITINERANTI",
+          "description": "Maggiorazione del 30% dei minimi degli addetti alla stesura di linee (art. 30, XI a)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "stesura_linee",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
+          "percentage_rate": "0.30",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "161",
+              "section": "Art. 30 punto XI a)",
+              "quote": "palificazione e stesura dei fili e cavi per linee elettriche, telefoniche, telegrafiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale saranno maggiorati del 30%."
+            },
+            "transformation": "30% of the tabellare for the role stesura_linee of Employment.roles, in the place of the trasferta. DECLARED READING: the clause names 'i minimi di paga base contrattuale' and since 16 June 2011 the only minimo is the tabellare, with the former contingenza and EDR inside it; the article was signed again in 2021 and 2024 on that table and takes nothing off, as the one of the small industry does ('al netto dell'ex indennità di contingenza'). At level 4 in March 2026 it is 497.09 a month; without a contingenza of some 520 euro it would be about 156 euro less.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:30:13Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:30:13Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1414,7 +1678,96 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% della retribuzione tabellare (art. 55 bis)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "181",
+              "section": "Art. 55 bis - Indennità di maneggio denaro",
+              "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della retribuzione tabellare."
+            },
+            "transformation": "6% of the tabellare alone, for the role maneggio_denaro of Employment.roles. Every worker, operaio or impiegato: the heading of the EBNA print says 'per Impiegati', the renewal signed on 19 November 2024 (p. 17 of the scan) 'per lavoratori', and the clause of both 'Il lavoratore'. The clause takes it out of no institute: it enters the thirteenth and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:30:13Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:30:13Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        },
+        {
+          "code": "LINEE_ITINERANTI",
+          "description": "Maggiorazione del 30% dei minimi degli addetti alla stesura di linee (art. 30, XI a)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "stesura_linee",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
+          "percentage_rate": "0.30",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "161",
+              "section": "Art. 30 punto XI a)",
+              "quote": "palificazione e stesura dei fili e cavi per linee elettriche, telefoniche, telegrafiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale saranno maggiorati del 30%."
+            },
+            "transformation": "30% of the tabellare for the role stesura_linee of Employment.roles, in the place of the trasferta. DECLARED READING: the clause names 'i minimi di paga base contrattuale' and since 16 June 2011 the only minimo is the tabellare, with the former contingenza and EDR inside it; the article was signed again in 2021 and 2024 on that table and takes nothing off, as the one of the small industry does ('al netto dell'ex indennità di contingenza'). At level 4 in March 2026 it is 497.09 a month; without a contingenza of some 520 euro it would be about 156 euro less.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:30:13Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:30:13Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1709,7 +2062,96 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% della retribuzione tabellare (art. 55 bis)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "181",
+              "section": "Art. 55 bis - Indennità di maneggio denaro",
+              "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della retribuzione tabellare."
+            },
+            "transformation": "6% of the tabellare alone, for the role maneggio_denaro of Employment.roles. Every worker, operaio or impiegato: the heading of the EBNA print says 'per Impiegati', the renewal signed on 19 November 2024 (p. 17 of the scan) 'per lavoratori', and the clause of both 'Il lavoratore'. The clause takes it out of no institute: it enters the thirteenth and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:30:13Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:30:13Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        },
+        {
+          "code": "LINEE_ITINERANTI",
+          "description": "Maggiorazione del 30% dei minimi degli addetti alla stesura di linee (art. 30, XI a)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "stesura_linee",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
+          "percentage_rate": "0.30",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "161",
+              "section": "Art. 30 punto XI a)",
+              "quote": "palificazione e stesura dei fili e cavi per linee elettriche, telefoniche, telegrafiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale saranno maggiorati del 30%."
+            },
+            "transformation": "30% of the tabellare for the role stesura_linee of Employment.roles, in the place of the trasferta. DECLARED READING: the clause names 'i minimi di paga base contrattuale' and since 16 June 2011 the only minimo is the tabellare, with the former contingenza and EDR inside it; the article was signed again in 2021 and 2024 on that table and takes nothing off, as the one of the small industry does ('al netto dell'ex indennità di contingenza'). At level 4 in March 2026 it is 497.09 a month; without a contingenza of some 520 euro it would be about 156 euro less.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:30:13Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:30:13Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1997,7 +2439,96 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% della retribuzione tabellare (art. 55 bis)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "181",
+              "section": "Art. 55 bis - Indennità di maneggio denaro",
+              "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della retribuzione tabellare."
+            },
+            "transformation": "6% of the tabellare alone, for the role maneggio_denaro of Employment.roles. Every worker, operaio or impiegato: the heading of the EBNA print says 'per Impiegati', the renewal signed on 19 November 2024 (p. 17 of the scan) 'per lavoratori', and the clause of both 'Il lavoratore'. The clause takes it out of no institute: it enters the thirteenth and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:30:13Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:30:13Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        },
+        {
+          "code": "LINEE_ITINERANTI",
+          "description": "Maggiorazione del 30% dei minimi degli addetti alla stesura di linee (art. 30, XI a)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "stesura_linee",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
+          "percentage_rate": "0.30",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "161",
+              "section": "Art. 30 punto XI a)",
+              "quote": "palificazione e stesura dei fili e cavi per linee elettriche, telefoniche, telegrafiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale saranno maggiorati del 30%."
+            },
+            "transformation": "30% of the tabellare for the role stesura_linee of Employment.roles, in the place of the trasferta. DECLARED READING: the clause names 'i minimi di paga base contrattuale' and since 16 June 2011 the only minimo is the tabellare, with the former contingenza and EDR inside it; the article was signed again in 2021 and 2024 on that table and takes nothing off, as the one of the small industry does ('al netto dell'ex indennità di contingenza'). At level 4 in March 2026 it is 497.09 a month; without a contingenza of some 520 euro it would be about 156 euro less.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:30:13Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:30:13Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -2292,7 +2823,96 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% della retribuzione tabellare (art. 55 bis)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "181",
+              "section": "Art. 55 bis - Indennità di maneggio denaro",
+              "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della retribuzione tabellare."
+            },
+            "transformation": "6% of the tabellare alone, for the role maneggio_denaro of Employment.roles. Every worker, operaio or impiegato: the heading of the EBNA print says 'per Impiegati', the renewal signed on 19 November 2024 (p. 17 of the scan) 'per lavoratori', and the clause of both 'Il lavoratore'. The clause takes it out of no institute: it enters the thirteenth and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:30:13Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:30:13Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        },
+        {
+          "code": "LINEE_ITINERANTI",
+          "description": "Maggiorazione del 30% dei minimi degli addetti alla stesura di linee (art. 30, XI a)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "stesura_linee",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
+          "percentage_rate": "0.30",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "161",
+              "section": "Art. 30 punto XI a)",
+              "quote": "palificazione e stesura dei fili e cavi per linee elettriche, telefoniche, telegrafiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale saranno maggiorati del 30%."
+            },
+            "transformation": "30% of the tabellare for the role stesura_linee of Employment.roles, in the place of the trasferta. DECLARED READING: the clause names 'i minimi di paga base contrattuale' and since 16 June 2011 the only minimo is the tabellare, with the former contingenza and EDR inside it; the article was signed again in 2021 and 2024 on that table and takes nothing off, as the one of the small industry does ('al netto dell'ex indennità di contingenza'). At level 4 in March 2026 it is 497.09 a month; without a contingenza of some 520 euro it would be about 156 euro less.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:30:13Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:30:13Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -2633,6 +3253,50 @@
               "quote": "Ai lavoratori inquadrati al livello 1Q spetta un’indennità quadri di 70,00€ mensili e ai lavoratori con funzioni direttive inquadrati al livello 1 spetta un’indennità mensile di 50€."
             },
             "note": "Role condition is stated in the CCNL; caller supplies Employment.roles funzioni_direttive. The apprenticeship salary percentage applies to the tabellare; the separate function allowance is kept whole if the apprentice actually has the duties (provisional: apprentice eligibility is not expressly specified)."
+          }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% della retribuzione tabellare (art. 55 bis)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "181",
+              "section": "Art. 55 bis - Indennità di maneggio denaro",
+              "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della retribuzione tabellare."
+            },
+            "transformation": "6% of the tabellare alone, for the role maneggio_denaro of Employment.roles. Every worker, operaio or impiegato: the heading of the EBNA print says 'per Impiegati', the renewal signed on 19 November 2024 (p. 17 of the scan) 'per lavoratori', and the clause of both 'Il lavoratore'. The clause takes it out of no institute: it enters the thirteenth and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:30:13Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:30:13Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
           }
         }
       ],
@@ -2976,6 +3640,50 @@
             },
             "note": "Level 1Q is the contractual condition; no separate role is required."
           }
+        },
+        {
+          "code": "MANEGGIO_DENARO",
+          "description": "Indennità di maneggio denaro, 6% della retribuzione tabellare (art. 55 bis)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "181",
+              "section": "Art. 55 bis - Indennità di maneggio denaro",
+              "quote": "Il lavoratore la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziario, ha diritto ad una particolare indennità mensile pari al 6% della retribuzione tabellare."
+            },
+            "transformation": "6% of the tabellare alone, for the role maneggio_denaro of Employment.roles. Every worker, operaio or impiegato: the heading of the EBNA print says 'per Impiegati', the renewal signed on 19 November 2024 (p. 17 of the scan) 'per lavoratori', and the clause of both 'Il lavoratore'. The clause takes it out of no institute: it enters the thirteenth and the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:30:13Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:30:13Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
         }
       ],
       "category": "quadro",
@@ -3052,7 +3760,36 @@
           "months_until": null,
           "percentage": "1.00"
         }
-      ]
+      ],
+      "training_months": 60,
+      "suspension_extension_over_days": 15,
+      "suspension_extension_total_days": 60,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+            "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "kind": "associazione",
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          },
+          "page": "139-140",
+          "section": "Art. 27, punti 7 e 8 - Durata e computo dei periodi di sospensione",
+          "quote": "la durata del rapporto di apprendistato è prorogata oltre la scadenza iniziale per un periodo pari a quello di sospensione, a condizione che questo abbia avuto una durata di almeno 60 giorni di calendario. Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario."
+        },
+        "transformation": "Five years for the operai and the technical impiegati of every level (p. 139), three for the administrative impiegati, two for the switchboard. The percentages by semester are those of p. 141. The training ends at those months, moved by the suspensions of more than 15 days that reach 60 days together (Apprentice.suspension_days); the suspensions count for the progress of the pay ('utili ai fini della determinazione della progressione retributiva'). The cuts of six months (a diploma, a stage of six months, twelve months with other firms) and of twelve (a degree, a dual apprenticeship before) are stated with Apprentice.training_ends_on: the end is brought forward ('nella parte finale del periodo'), the percentages do not move.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T19:27:18Z",
+          "effective_from": "2024-11-19",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T19:27:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+        }
+      }
     },
     {
       "type": "percentage",
@@ -3095,7 +3832,36 @@
           "months_until": null,
           "percentage": "1.00"
         }
-      ]
+      ],
+      "training_months": 36,
+      "suspension_extension_over_days": 15,
+      "suspension_extension_total_days": 60,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+            "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "kind": "associazione",
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          },
+          "page": "139-140",
+          "section": "Art. 27, punti 7 e 8 - Durata e computo dei periodi di sospensione",
+          "quote": "la durata del rapporto di apprendistato è prorogata oltre la scadenza iniziale per un periodo pari a quello di sospensione, a condizione che questo abbia avuto una durata di almeno 60 giorni di calendario. Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario."
+        },
+        "transformation": "Five years for the operai and the technical impiegati of every level (p. 139), three for the administrative impiegati, two for the switchboard. The percentages by semester are those of p. 141. The training ends at those months, moved by the suspensions of more than 15 days that reach 60 days together (Apprentice.suspension_days); the suspensions count for the progress of the pay ('utili ai fini della determinazione della progressione retributiva'). The cuts of six months (a diploma, a stage of six months, twelve months with other firms) and of twelve (a degree, a dual apprenticeship before) are stated with Apprentice.training_ends_on: the end is brought forward ('nella parte finale del periodo'), the percentages do not move.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T19:27:18Z",
+          "effective_from": "2024-11-19",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T19:27:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+        }
+      }
     },
     {
       "type": "percentage",
@@ -3124,7 +3890,36 @@
           "months_until": null,
           "percentage": "1.00"
         }
-      ]
+      ],
+      "training_months": 24,
+      "suspension_extension_over_days": 15,
+      "suspension_extension_total_days": 60,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+            "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "kind": "associazione",
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          },
+          "page": "139-140",
+          "section": "Art. 27, punti 7 e 8 - Durata e computo dei periodi di sospensione",
+          "quote": "la durata del rapporto di apprendistato è prorogata oltre la scadenza iniziale per un periodo pari a quello di sospensione, a condizione che questo abbia avuto una durata di almeno 60 giorni di calendario. Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario."
+        },
+        "transformation": "Five years for the operai and the technical impiegati of every level (p. 139), three for the administrative impiegati, two for the switchboard. The percentages by semester are those of p. 141. The training ends at those months, moved by the suspensions of more than 15 days that reach 60 days together (Apprentice.suspension_days); the suspensions count for the progress of the pay ('utili ai fini della determinazione della progressione retributiva'). The cuts of six months (a diploma, a stage of six months, twelve months with other firms) and of twelve (a degree, a dual apprenticeship before) are stated with Apprentice.training_ends_on: the end is brought forward ('nella parte finale del periodo'), the percentages do not move.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T19:27:18Z",
+          "effective_from": "2024-11-19",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T19:27:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+        }
+      }
     }
   ],
   "ruleset": {
@@ -3134,7 +3929,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "8ad744d9f9dbf4be25b8d20fd5677387cf6a9a0faaa7736d8e27151320649879",
+    "source_hash": "fdcf85c513429b56bb8e5307bdfaa1648a2c31bbc9dddc45081e3f0a1c8e5242",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3843,6 +4638,232 @@
           "hour_paid": false,
           "role": "funzioni_direttive",
           "hour_threshold_per_day": 3
+        },
+        {
+          "code": "OT_DOMENICA_IMPIEGATI",
+          "description": "Straordinario di domenica degli impiegati, con riposo in altro giorno",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "118",
+              "section": "Art. 22 - Lavoro straordinario, notturno e festivo",
+              "quote": "Per lavoro festivo si intende quello effettuato nelle domeniche o nei giorni di riposo compensativo o nelle festività. Non si considera lavoro festivo il lavoro prestato nei giorni di domenica dagli operai che godono del riposo compensativo in altro giorno della settimana"
+            },
+            "transformation": "The Sunday is a festive day for the impiegati even when their rest falls on another day; for the operai it is not, and their overtime on it is the ordinary one, 25%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:18Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:18Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          },
+          "levels": [
+            "6",
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ],
+          "categories": [
+            "impiegato"
+          ]
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Lavoro supplementare del part time: 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "124",
+              "section": "Art. 24 - Lavoro supplementare e straordinario",
+              "quote": "Il lavoro supplementare verrà compensato, salvo condizioni di miglior favore, con la maggiorazione del 10% per le ore svolte nei limiti delle ore giornaliere pattuite e delle 40 ore settimanali."
+            },
+            "transformation": "The hours of a part-timer beyond those agreed, up to 40 a week. The hours past the 40, and those past the daily hours of the days of whole work of a vertical part time, are overtime at the bands of art. 22: state them as such. READING of 'nei limiti delle ore giornaliere pattuite': the next sentence calls them 'i suddetti limiti del normale orario contrattuale', so the added hours of a horizontal part-timer inside the normal day of 8 hours are at 10%; at the 25% of art. 22 they would be 1.44 euro more an hour at level 4 in March 2026.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:18Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:18Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Part time: ore spostate per clausola flessibile, 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "123",
+              "section": "Art. 24 - Clausole flessibili ed elastiche",
+              "quote": "Le variazioni della collocazione temporale della prestazione lavorativa e le variazioni in aumento della durata della prestazione lavorativa comportano, per il periodo in cui le variazioni stesse vengono effettuate, una maggiorazione retributiva del 10%."
+            },
+            "transformation": "10% on the hours moved (already in the pay: the premium alone) and on the hours added.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:18Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:18Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO",
+          "description": "Part time: ore aggiunte per clausola elastica, 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "123",
+              "section": "Art. 24 - Clausole flessibili ed elastiche",
+              "quote": "Le variazioni della collocazione temporale della prestazione lavorativa e le variazioni in aumento della durata della prestazione lavorativa comportano, per il periodo in cui le variazioni stesse vengono effettuate, una maggiorazione retributiva del 10%."
+            },
+            "transformation": "10% on the hours moved (already in the pay: the premium alone) and on the hours added.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:18Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:18Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        },
+        {
+          "code": "OT_FLESSIBILITA",
+          "description": "Ore oltre l'orario contrattuale in regime di flessibilità, compensate con riposi: 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "113-114",
+              "section": "Art. 19 - Flessibilità dell'orario di lavoro",
+              "quote": "I lavoratori interessati percepiranno la retribuzione relativa all’orario contrattuale settimanale sia nei periodi di superamento che in quelli di corrispondente riduzione dell’orario contrattuale. [...] Per le ore prestate oltre l’orario contrattuale verrà corrisposta la maggiorazione del 10% da liquidare nei periodi di superamento dei medesimi."
+            },
+            "transformation": "The pay of the month does not move; the 10% is paid on the hours over the contract week, in the month they are worked.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:18Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:18Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
         }
       ],
       "hourly_base_provenance": {
@@ -4068,29 +5089,187 @@
             "review_id": "2026-12-25-ai-metalmeccanico-artigianato-element-in-pay"
           }
         }
+      },
+      "overtime_bank_share": "0",
+      "overtime_bank_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+            "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "kind": "associazione",
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          },
+          "page": "116-117",
+          "section": "Art. 21 - Banca ore individuale",
+          "quote": "il recupero delle ore di straordinario, compresa la traduzione in termini di quantità oraria delle maggiorazioni spettanti, possa avvenire per l’ intero ammontare delle ore straordinarie prestate [...] ha diritto al riconoscimento di un’ulteriore quantità di ore di permesso retribuito pari al 5% delle ore accumulate [...] Qualora eccezionalmente e per esigenze tecniche e produttive sia impossibile il recupero con riposo compensativo entro 12 mesi delle ore così accumulate, l’importo corrispondente verrà liquidato al lavoratore sulla base della paga oraria in atto a quella data."
+        },
+        "transformation": "The premium of a banked hour is turned into rest with the hour: nothing is paid now.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T19:27:18Z",
+          "effective_from": "2022-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T19:27:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+        }
       }
     },
     "absence_rules": {
-      "daily_divisor_method": "by_26",
-      "daily_hours": null,
+      "daily_divisor_method": "by_hourly",
+      "daily_hours": "8",
+      "hours": {
+        "method": "up_to_day",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "121, 147",
+            "section": "Artt. 23 bis e 28",
+            "quote": "L’assenza ancorché giustificata o autorizzata, non consente la decorrenza della retribuzione. [...] Il frazionamento della retribuzione mensile in rateo orario si ottiene con il divisore 173."
+          },
+          "transformation": "An hour of absence is the month over 173, 9.58 for a level 4 in March 2026. No clause stops the hours of a date at the day: that they do is our reading, the one more favourable to the worker; it moves nothing on five days.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T19:27:56Z",
+            "effective_from": "2022-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T19:27:56Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+          }
+        }
+      },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-metalmeccanico-artigianato-2021",
-            "title": "CCNL Metalmeccanica — Artigianato (CNA / Confartigianato) 2021",
-            "kind": "tabella_retributiva",
-            "url": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf"
+            "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+            "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "kind": "associazione",
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
           },
-          "section": "Art. orario — divisore mensile standard"
+          "page": "107, 147",
+          "section": "Artt. 18 e 28",
+          "quote": "in 40 ore distribuite di norma in 5 giorni lavorativi sulla base di 8 ore giornaliere [...] Il frazionamento della retribuzione mensile in rateo orario si ottiene con il divisore 173."
         },
+        "transformation": "DECLARED READING: no clause prices a day of absence. Its hours are deducted at the hourly pay, the month over 173: a day of the week on five days is 8 hours, 1/21.625 of the month. 1/26 is printed only for a holiday that falls on a Sunday (art. 18 bis, p. 110). By it a day of a level 4 in March 2026 (1,656.98) would be 63.73, not 76.62; five days would leave the worker 64.45 more than the hours not worked.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2021-06-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T19:27:56Z",
+          "effective_from": "2022-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T19:27:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
         }
-      }
+      },
+      "week_days_methods": [
+        {
+          "days": 6,
+          "method": "by_26",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "107, 110",
+              "section": "Artt. 18 e 18 bis",
+              "quote": "Per le imprese artigiane classificate ai punti 3 e 4 della sfera di applicazione del contratto, l’orario settimanale di 40 ore può essere distribuito in 6 giorni lavorativi. [...] pari a 1/26 della retribuzione stessa."
+            },
+            "transformation": "On six days a day is a sixth of 40 hours, 6.67 of the 173 of the month: 1/25.95, the 1/26 the CCNL prints for a day of holiday.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:56Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:56Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        }
+      ],
+      "reasons": [
+        {
+          "reason": "drug_rehabilitation",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "255",
+              "section": "Allegato 1, Tossicodipendenze, punto 2",
+              "quote": "va concessa l’aspettativa non retribuita comunque non influente ai fini dell’anzianità, per un periodo ritenuto congruo dalle suddette strutture, in aggiunta al periodo di comporto."
+            },
+            "transformation": "No pay and no seniority: no thirteenth, ferie, permits, increments. The caller states the days (AbsenceEvent.reason).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:56Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:56Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        },
+        {
+          "reason": "training_leave",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "176",
+              "section": "Art. 46 - Congedi per la formazione",
+              "quote": "Durante il congedo il dipendente ha diritto alla sola conservazione del posto. Tale periodo non è computabile nell’anzianità di servizio"
+            },
+            "transformation": "Eleven months at most in the working life, after five years in the firm: not counted by the run.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:56Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:56Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "20",
@@ -4104,28 +5283,368 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-area-meccanica-artigianato-ebna",
-            "title": "CCNL Area Meccanica artigianato, testo EBNA del CCNL 17 dicembre 2021 (EBAT Trentino)",
+            "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+            "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
             "kind": "associazione",
-            "url": "https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf",
-            "published_on": "2024-02-01",
-            "sha256": "f8cd3c42582324aa4484bb2bb9465a5a0a442467aae64e3ea3a1c57e089f3151"
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
           },
-          "page": "133",
-          "section": "Art. 58 (Ferie, ex operai, Settore Metalmeccanica)",
-          "quote": "un periodo di ferie di 160 ore retribuite, pari a 4 settimane"
+          "page": "110-111",
+          "section": "Art. 18 ter - Ferie, operai",
+          "quote": "Il Lavoratore ha diritto per ogni anno di servizio a un periodo di ferie di 160 ore retribuite, pari a 4 settimane. [...] In caso di licenziamento o di dimissioni al lavoratore spetterà il pagamento delle ferie in proporzione dei dodicesimi maturati. [...] Le ferie sono retribuite con la retribuzione globale di fatto. Le singole giornate di ferie si intendono ragguagliate ad 8 ore"
         },
+        "transformation": "160 hours, four weeks of five days of 8 hours: 20 days; 24 days for a week of six days (points 3 and 4 of art. 1; art. 18).",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-15T11:41:26Z",
-          "verification_status": "verified",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T19:27:18Z",
           "effective_from": "2022-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-15T11:41:26Z",
-          "review_id": "2026-10-15-ai-texts-leave"
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T19:27:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+        }
+      },
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "24",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "24"
+            }
+          ],
+          "ferie_divisor": "25.95",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "110-111",
+              "section": "Art. 18 ter - Ferie, operai",
+              "quote": "Il Lavoratore ha diritto per ogni anno di servizio a un periodo di ferie di 160 ore retribuite, pari a 4 settimane. [...] In caso di licenziamento o di dimissioni al lavoratore spetterà il pagamento delle ferie in proporzione dei dodicesimi maturati. [...] Le ferie sono retribuite con la retribuzione globale di fatto. Le singole giornate di ferie si intendono ragguagliate ad 8 ore"
+            },
+            "transformation": "160 hours, four weeks of five days of 8 hours: 20 days; 24 days for a week of six days (points 3 and 4 of art. 1; art. 18).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:18Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:18Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        }
+      ],
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "112",
+            "section": "Art. 18 ter - Ferie, impiegati",
+            "quote": "La frazione di mese superiore ai 15 giorni sarà considerata a questi effetti come mese intero"
+          },
+          "transformation": "Written for the impiegati; the clause of the operai gives a twelfth 'per ogni mese di servizio prestato' and is silent on the fraction: the same measure, by the general criterion on silent texts.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T19:27:18Z",
+            "effective_from": "2022-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T19:27:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+          }
+        }
+      },
+      "permits": [
+        {
+          "bucket": "rol",
+          "annual_hours": [
+            {
+              "hours": "16"
+            }
+          ],
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "114",
+              "section": "Art. 19 - Flessibilità dell'orario di lavoro",
+              "quote": "l’indennità pari a 16 ore annue [...] venga di norma fruita dai lavoratori sotto forma di permessi retribuiti [...] Le frazioni di anno verranno computate in dodicesimi. Tali permessi verranno utilizzati nel corso dell’anno; in caso essi siano in tutto o in parte inutilizzati saranno direttamente retribuiti al lavoratore."
+            },
+            "transformation": "16 hours a year for every worker, with or without a flexible schedule, in twelfths; those left are paid with the December pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:18Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:18Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          },
+          "extra_hours": [
+            {
+              "hours": "8",
+              "role": "flessibilita_oltre_40",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                    "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                    "kind": "associazione",
+                    "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                    "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+                  },
+                  "page": "114",
+                  "section": "Art. 19 - Flessibilità, Settore Metalmeccanica ed Installazione di Impianti",
+                  "quote": "venga attuato dal singolo lavoratore un regime di flessibilità superiore alle 40 ore, allo stesso lavoratore, per l’anno in cui viene effettuata la flessibilità, viene riconosciuta una ulteriore indennità pari a 8 ore."
+                },
+                "transformation": "State the role flessibilita_oltre_40 (Employment.roles) in the year of the flexible schedule.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T19:27:18Z",
+                  "effective_from": "2022-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T19:27:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+                }
+              }
+            },
+            {
+              "hours": "8",
+              "role": "flessibilita_oltre_48",
+              "subsectors": [
+                "orafi",
+                "odontotecnica"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                    "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                    "kind": "associazione",
+                    "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                    "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+                  },
+                  "page": "115",
+                  "section": "Art. 19 - Flessibilità, Settori Orafo, Argentiero ed Affini e Odontotecnico",
+                  "quote": "Qualora venga attuato dal singolo lavoratore un regime di flessibilità superiore alle 48 ore, allo stesso lavoratore, per l’anno in cui viene effettuata la flessibilità, viene riconosciuta una ulteriore indennità pari a 8 ore."
+                },
+                "transformation": "The goldsmiths and the dental laboratories: over 48 hours. State the role flessibilita_oltre_48.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T19:27:18Z",
+                  "effective_from": "2022-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T19:27:18Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+                }
+              }
+            }
+          ]
         },
-        "transformation": "160 hours, four weeks of five days: 20 days."
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "32"
+            }
+          ],
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "107-108",
+              "section": "Art. 18 - Ex festività",
+              "quote": "Vengono istituiti gruppi di 8 ore di permessi retribuiti in sostituzione delle 4 festività abolite [...] la maturazione delle 32 ore avverrà secondo i criteri di maturazione previsti per le ferie (in dodicesimi)."
+            },
+            "transformation": "32 hours a year, in Rome too, where the 29 June is a holiday again ('usufruiranno comunque di 4 giornate').",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:18Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:18Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        }
+      ],
+      "permit_deadline": {
+        "carry_until_month": 4,
+        "buckets": [
+          "ex_festivita"
+        ],
+        "carry_fixed": true,
+        "permits_hourly": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "108",
+            "section": "Art. 18 - Ex festività",
+            "quote": "I permessi maturati nell’arco dell’anno solare (1º gennaio-31 dicembre) potranno essere utilizzati entro il 30 aprile dell’anno successivo [...] Qualora ciò non avvenga saranno pagati con la retribuzione globale di fatto in atto al momento della loro scadenza."
+          },
+          "transformation": "The ex festività left are paid with the pay of April of the next year, at the hourly pay then in force. The bank of hours, at the request of the worker, is not modelled for them: it moves the payment and not the sum.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T19:27:18Z",
+            "effective_from": "2022-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T19:27:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+          }
+        },
+        "apart": {
+          "carry_until_month": 12,
+          "carry_years": 0,
+          "buckets": [
+            "rol"
+          ],
+          "carry_fixed": true,
+          "permits_hourly": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "114",
+              "section": "Art. 19 - Flessibilità dell'orario di lavoro",
+              "quote": "Tali permessi verranno utilizzati nel corso dell’anno; in caso essi siano in tutto o in parte inutilizzati saranno direttamente retribuiti al lavoratore."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:18Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:18Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        }
+      },
+      "termination": {
+        "ferie_divisor": "21.625",
+        "permits_hourly": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "111-112, 147",
+            "section": "Artt. 18 ter e 28",
+            "quote": "Le singole giornate di ferie si intendono ragguagliate ad 8 ore [...] L’indennità dovuta all’impiegato per giornate di ferie non godute è costituita dalla retribuzione globale di fatto. [...] Il frazionamento della retribuzione mensile in rateo orario si ottiene con il divisore 173."
+          },
+          "transformation": "A day is 8 hours over 173, that is the pay over 21.625; for a week of six days a day is 6 hours and 40 minutes, the pay over 25.95.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T19:27:18Z",
+            "effective_from": "2022-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T19:27:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+          }
+        }
+      },
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "hours_credited": {
+          "weekday": "1.3125",
+          "saturday": "1.3125",
+          "night": "1.6275",
+          "holiday": "1.5225",
+          "night_holiday": "1.6275"
+        },
+        "in_tfr": false,
+        "year_end": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "116-117",
+            "section": "Art. 21 - Banca ore individuale",
+            "quote": "il recupero delle ore di straordinario, compresa la traduzione in termini di quantità oraria delle maggiorazioni spettanti, possa avvenire per l’ intero ammontare delle ore straordinarie prestate [...] ha diritto al riconoscimento di un’ulteriore quantità di ore di permesso retribuito pari al 5% delle ore accumulate [...] Qualora eccezionalmente e per esigenze tecniche e produttive sia impossibile il recupero con riposo compensativo entro 12 mesi delle ore così accumulate, l’importo corrispondente verrà liquidato al lavoratore sulla base della paga oraria in atto a quella data."
+          },
+          "transformation": "One hour of overtime at 25% is 1.25 hours, with 5% more 1.3125; 1.5225 at 45%, 1.6275 at 55%. DECLARED READING: the account is by calendar year, so the hours left are paid with the December pay, always inside the twelve months of the clause. The hours of a Saturday past the third, at 50%, are credited as the first three: 0.2625 hours less each, to be stated apart. The overtime is out of the TFR (art. 63), its hours paid in money too.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T19:27:18Z",
+            "effective_from": "2022-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T19:27:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+          }
+        }
       }
     },
     "sickness_rules": {
@@ -4173,6 +5692,51 @@
           "verified_at": "2026-10-31T12:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-31-ai-sickness-comporto"
+        }
+      },
+      "holiday": {
+        "rate": "1",
+        "gross_basis": true,
+        "excluded_days": [
+          "01-01",
+          "01-06",
+          "easter_monday",
+          "04-25",
+          "05-01",
+          "06-02",
+          "08-15",
+          "10-04",
+          "11-01",
+          "12-08",
+          "12-25",
+          "12-26"
+        ],
+        "includes_patron_saint": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "109",
+            "section": "Art. 18 bis - Festività, operai, lett. d)",
+            "quote": "Nei casi di assenza dal lavoro nel giorno festivo di cui al punto d) per i quali i lavoratori percepiscono un trattamento a carico dei relativi istituti previdenziali (malattia, infortunio, gravidanza e puerperio, ecc.), l’impresa integrerà il trattamento corrisposto dagli istituti predetti fino a raggiungere la retribuzione normale che il lavoratore avrebbe percepito se non fosse stato assente."
+          },
+          "transformation": "The patron saint day alone (EmployerProfile states its date), for the operai: the whole normal pay, the share of the insurer inside it, on the days the top-up of the event does not already reach it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T19:27:56Z",
+            "effective_from": "2022-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T19:27:56Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+          }
         }
       }
     },
@@ -4505,7 +6069,8 @@
               "value": "12.25"
             }
           ]
-        }
+        },
+        "harsh_site_increase": "0.10"
       },
       "tfr_base": "none",
       "travel_hours_share": "0.85",
@@ -4522,22 +6087,56 @@
             "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
             "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
           },
-          "page": "153-156",
-          "section": "Art. 30 punti I-IV (Settore Metalmeccanica e Installazione di impianti)",
-          "quote": "agli operai competerà il seguente trattamento: I) [...] compete un’indennità di trasferta che per sua natura ha lo scopo di risarcire forfettariamente le spese dagli stessi sostenute nell’ interesse del datore di lavoro, relative al pernottamento ed ai pasti. Per tale motivo, detta indennità non ha carattere retributivo. La misura dell’indennità di trasferta è la seguente: - a partire dal 1-1-2000........................ Euro 30,99 - a partire dal 1-9-2018…………………Euro 35,00 - a partire dal 1-1-2022…………………Euro 36,75 Gli importi di cui sopra comprendono due pasti ed il pernottamento. II) [...] una indennità per ciascun pasto meridiano o serale e per il pernottamento, in misura pari ad un terzo dell’importo giornaliero dell’indennità di trasferta [...] III) [...] b) corresponsione di un importo pari all’ 85% per le ore eccedenti il normale orario di lavoro"
+          "page": "155-161",
+          "section": "Art. 30 - Trasferte per il Settore Metalmeccanica e Installazione di impianti",
+          "quote": "agli operai competerà il seguente trattamento: [...] Per tale motivo, detta indennità non ha carattere retributivo. [...] a partire dal 1-1-2022…………………Euro 36,75 Gli importi di cui sopra comprendono due pasti ed il pernottamento. [...] in misura pari ad un terzo dell’importo giornaliero dell’indennità di trasferta [...] corresponsione di un importo pari all’ 85% per le ore eccedenti il normale orario di lavoro [...] In caso di infortunio o malattia il trattamento di trasferta è dovuto per un periodo massimo di giorni 10 [...] verrà riconosciuta una maggiorazione del 10% sui minimi della indennità di trasferta."
         },
-        "transformation": "Operai only (the impiegati are refunded their costs): the whole day with both meals and the overnight stay 30,99 from 2000, 35,00 from September 2018, 36,75 from 2022; each meal and the overnight stay a third. Out of the pay (\"non ha carattere retributivo\"): no TFR. Travel hours past the normal hours paid at 85%. The odontotecnica (art. 30 bis) is not a sub-sector of this file.",
+        "transformation": "Operai only: the impiegati are refunded their costs, or have what is agreed. The whole day is two meals and the overnight stay, 36.75 from 2022 (35.00 from September 2018, 30.99 from 2000); each meal and the overnight stay is a third, 12.25. Out of the pay ('non ha carattere retributivo'), so out of the TFR; the travel hours past the normal ones at 85% without premiums. In a sickness or an injury away, ten days at most; the third of the days in hospital, fifteen at most, is an amount the caller states (TravelAllowanceEvent.amount). Point XI b): the installers and maintenance workers who by their work move from place to place in the same town have no trasferta: state no event for them.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-04T00:00:00Z",
-          "effective_from": "2026-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-04T00:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T19:30:13Z",
+          "effective_from": "2022-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T19:30:13Z",
           "verification_status": "verified",
-          "review_id": "2026-12-04-ai-metalmeccanico-artigianato-travel"
+          "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
         }
-      }
+      },
+      "sickness_days": 10,
+      "replaced": {
+        "role": "stesura_linee",
+        "work": "workers hired for a lot of works on power, telephone, telegraph or railway lines, always on the move",
+        "pay": "30% of the minimo",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "160-161",
+            "section": "Art. 30 punto XI a)",
+            "quote": "La disciplina di cui al presente articolo non si applica nei confronti dei lavoratori: [...] palificazione e stesura dei fili e cavi per linee elettriche, telefoniche, telegrafiche, ferroviarie e simili. Per questi lavoratori, peraltro, i minimi di paga base contrattuale saranno maggiorati del 30%."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T19:30:13Z",
+            "effective_from": "2022-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T19:30:13Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+          }
+        }
+      },
+      "absorbing_roles": [
+        "stesura_linee"
+      ]
     },
     "notice": {
       "bands": [
@@ -4852,6 +6451,211 @@
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-metalmeccanico-artigianato-work-injury-pay"
           }
+        },
+        "holiday": {
+          "rate": "1",
+          "gross_basis": true,
+          "excluded_days": [
+            "01-01",
+            "01-06",
+            "easter_monday",
+            "04-25",
+            "05-01",
+            "06-02",
+            "08-15",
+            "10-04",
+            "11-01",
+            "12-08",
+            "12-25",
+            "12-26"
+          ],
+          "includes_patron_saint": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "109",
+              "section": "Art. 18 bis - Festività, operai, lett. d)",
+              "quote": "Nei casi di assenza dal lavoro nel giorno festivo di cui al punto d) per i quali i lavoratori percepiscono un trattamento a carico dei relativi istituti previdenziali (malattia, infortunio, gravidanza e puerperio, ecc.), l’impresa integrerà il trattamento corrisposto dagli istituti predetti fino a raggiungere la retribuzione normale che il lavoratore avrebbe percepito se non fosse stato assente."
+            },
+            "transformation": "The patron saint day alone (EmployerProfile states its date), for the operai: the whole normal pay, the share of the insurer inside it, on the days the top-up of the event does not already reach it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:56Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:56Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        }
+      },
+      "maternity": {
+        "integration_rate": "1",
+        "integration_whole_leave": true,
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "180",
+            "section": "Art. 54 - Trattamento in caso di gravidanza e puerperio",
+            "quote": "alla lavoratrice assente nei due mesi prima del parto e nei tre mesi ad esso successivi, sarà corrisposta una integrazione del trattamento INPS fino a garantire il 100% della retribuzione di fatto netta. In caso di estensione a norma di legge oltre detti termini del periodo di assistenza obbligatoria si applicherà il trattamento complessivamente più favorevole"
+          },
+          "transformation": "The top-up to the whole net pay for the whole compulsory leave. DECLARED READING on the days past the five months (a late birth, an early interdiction): the more favourable treatment is the one of the clause, so the top-up goes on; the other reading leaves the 80% of the INPS, about a fifth of the pay (some 330 euro a month at level 4). The INPS indemnity holds the ratei of the thirteenth: they lower the top-up and the thirteenth is then paid whole (art. 29 bis: 'ad integrazione delle quote erogate dagli istituti'), for the same total.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T19:27:18Z",
+            "effective_from": "2022-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T19:27:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+          }
+        },
+        "holiday": {
+          "rate": "1",
+          "excluded_days": [
+            "01-01",
+            "01-06",
+            "easter_monday",
+            "04-25",
+            "05-01",
+            "06-02",
+            "08-15",
+            "10-04",
+            "11-01",
+            "12-08",
+            "12-25",
+            "12-26"
+          ],
+          "includes_patron_saint": true,
+          "categories": [
+            "operaio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "109",
+              "section": "Art. 18 bis - Festività, operai, lett. d)",
+              "quote": "Nei casi di assenza dal lavoro nel giorno festivo di cui al punto d) per i quali i lavoratori percepiscono un trattamento a carico dei relativi istituti previdenziali (malattia, infortunio, gravidanza e puerperio, ecc.), l’impresa integrerà il trattamento corrisposto dagli istituti predetti fino a raggiungere la retribuzione normale che il lavoratore avrebbe percepito se non fosse stato assente."
+            },
+            "transformation": "The patron saint day alone (EmployerProfile states its date), for the operai: the whole normal pay, the share of the insurer inside it, on the days the top-up of the event does not already reach it.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:56Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:56Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        }
+      },
+      "marriage_leave": {
+        "net_basis": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "179",
+            "section": "Art. 52 - Congedo matrimoniale",
+            "quote": "compete al lavoratore ed alla lavoratrice non in prova, un congedo matrimoniale di 15 giorni consecutivi remunerati con la retribuzione di fatto (pari a 80 ore) comprensiva di quanto corrisposto dall’INPS."
+          },
+          "transformation": "The pay of the month stays whole; the INPS allowance of the operai is inside it.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T19:27:18Z",
+            "effective_from": "2022-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T19:27:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+          }
+        }
+      },
+      "military_recall": {
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "180",
+            "section": "Art. 55 - Servizio militare e richiamo alle armi",
+            "quote": "Per il richiamo alle armi si fa riferimento alla legge 3 maggio 1955, n. 370."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T19:27:18Z",
+            "effective_from": "2022-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T19:27:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+          }
+        }
+      },
+      "parental_none": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+            "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "kind": "associazione",
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          },
+          "page": "180",
+          "section": "Art. 54 - Trattamento in caso di gravidanza e puerperio",
+          "quote": "In caso di gravidanza e puerperio si applicano le norme di legge."
+        },
+        "transformation": "The text gives a top-up in the compulsory leave alone and names no pay of the firm in the parental one: the INPS indemnity alone, at the shares of the law. The whole text of 2026 was searched for the word parentale: it names it for the affiancamento of the substitutes (p. 126) and the suspension of the apprentices (p. 140).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T19:27:18Z",
+          "effective_from": "2022-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T19:27:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
         }
       }
     },
@@ -4984,6 +6788,1096 @@
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-metalmeccanico-artigianato-work-injury-pay"
           }
+        }
+      }
+    },
+    "leave_rules_by_category": {
+      "impiegato": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "20"
+          },
+          {
+            "service_months_min": 216,
+            "annual_days": "25"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "111",
+            "section": "Art. 18 ter - Ferie, impiegati",
+            "quote": "per anzianità da 1 a 18 anni compiuti: 4 settimane retribuite; [...] per anzianità oltre i 18 anni: 4 settimane più 5 giorni retribuiti."
+          },
+          "transformation": "Four weeks are 20 days of a week of five, 24 of a week of six; over 18 years of service five days more. The quadro has the rules of the impiegati (art. 22, p. 120).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T19:27:18Z",
+            "effective_from": "2022-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T19:27:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+          }
+        },
+        "week_days_annual_days": [
+          {
+            "days": 6,
+            "annual_days": "24",
+            "entitlement_tiers": [
+              {
+                "service_months_min": 0,
+                "annual_days": "24"
+              },
+              {
+                "service_months_min": 216,
+                "annual_days": "29"
+              }
+            ],
+            "ferie_divisor": "25.95",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                  "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                  "kind": "associazione",
+                  "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                  "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+                },
+                "page": "111",
+                "section": "Art. 18 ter - Ferie, impiegati",
+                "quote": "per anzianità da 1 a 18 anni compiuti: 4 settimane retribuite; [...] per anzianità oltre i 18 anni: 4 settimane più 5 giorni retribuiti."
+              },
+              "transformation": "Four weeks are 20 days of a week of five, 24 of a week of six; over 18 years of service five days more. The quadro has the rules of the impiegati (art. 22, p. 120).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T19:27:18Z",
+                "effective_from": "2022-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T19:27:18Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+              }
+            }
+          }
+        ],
+        "ferie_accrual": {
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "112",
+              "section": "Art. 18 ter - Ferie, impiegati",
+              "quote": "La frazione di mese superiore ai 15 giorni sarà considerata a questi effetti come mese intero"
+            },
+            "transformation": "Written for the impiegati; the clause of the operai gives a twelfth 'per ogni mese di servizio prestato' and is silent on the fraction: the same measure, by the general criterion on silent texts.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:18Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:18Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        },
+        "permits": [
+          {
+            "bucket": "rol",
+            "annual_hours": [
+              {
+                "hours": "16"
+              }
+            ],
+            "month_credit": "more_than_half",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                  "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                  "kind": "associazione",
+                  "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                  "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+                },
+                "page": "114",
+                "section": "Art. 19 - Flessibilità dell'orario di lavoro",
+                "quote": "l’indennità pari a 16 ore annue [...] venga di norma fruita dai lavoratori sotto forma di permessi retribuiti [...] Le frazioni di anno verranno computate in dodicesimi. Tali permessi verranno utilizzati nel corso dell’anno; in caso essi siano in tutto o in parte inutilizzati saranno direttamente retribuiti al lavoratore."
+              },
+              "transformation": "16 hours a year for every worker, with or without a flexible schedule, in twelfths; those left are paid with the December pay.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T19:27:18Z",
+                "effective_from": "2022-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T19:27:18Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+              }
+            },
+            "extra_hours": [
+              {
+                "hours": "8",
+                "role": "flessibilita_oltre_40",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                      "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                      "kind": "associazione",
+                      "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                      "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+                    },
+                    "page": "114",
+                    "section": "Art. 19 - Flessibilità, Settore Metalmeccanica ed Installazione di Impianti",
+                    "quote": "venga attuato dal singolo lavoratore un regime di flessibilità superiore alle 40 ore, allo stesso lavoratore, per l’anno in cui viene effettuata la flessibilità, viene riconosciuta una ulteriore indennità pari a 8 ore."
+                  },
+                  "transformation": "State the role flessibilita_oltre_40 (Employment.roles) in the year of the flexible schedule.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-26T19:27:18Z",
+                    "effective_from": "2022-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-26T19:27:18Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+                  }
+                }
+              },
+              {
+                "hours": "8",
+                "role": "flessibilita_oltre_48",
+                "subsectors": [
+                  "orafi",
+                  "odontotecnica"
+                ],
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                      "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                      "kind": "associazione",
+                      "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                      "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+                    },
+                    "page": "115",
+                    "section": "Art. 19 - Flessibilità, Settori Orafo, Argentiero ed Affini e Odontotecnico",
+                    "quote": "Qualora venga attuato dal singolo lavoratore un regime di flessibilità superiore alle 48 ore, allo stesso lavoratore, per l’anno in cui viene effettuata la flessibilità, viene riconosciuta una ulteriore indennità pari a 8 ore."
+                  },
+                  "transformation": "The goldsmiths and the dental laboratories: over 48 hours. State the role flessibilita_oltre_48.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-26T19:27:18Z",
+                    "effective_from": "2022-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-26T19:27:18Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "bucket": "ex_festivita",
+            "annual_hours": [
+              {
+                "hours": "32"
+              }
+            ],
+            "month_credit": "more_than_half",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                  "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                  "kind": "associazione",
+                  "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                  "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+                },
+                "page": "107-108",
+                "section": "Art. 18 - Ex festività",
+                "quote": "Vengono istituiti gruppi di 8 ore di permessi retribuiti in sostituzione delle 4 festività abolite [...] la maturazione delle 32 ore avverrà secondo i criteri di maturazione previsti per le ferie (in dodicesimi)."
+              },
+              "transformation": "32 hours a year, in Rome too, where the 29 June is a holiday again ('usufruiranno comunque di 4 giornate').",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T19:27:18Z",
+                "effective_from": "2022-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T19:27:18Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+              }
+            }
+          }
+        ],
+        "permit_deadline": {
+          "carry_until_month": 4,
+          "buckets": [
+            "ex_festivita"
+          ],
+          "carry_fixed": true,
+          "permits_hourly": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "108",
+              "section": "Art. 18 - Ex festività",
+              "quote": "I permessi maturati nell’arco dell’anno solare (1º gennaio-31 dicembre) potranno essere utilizzati entro il 30 aprile dell’anno successivo [...] Qualora ciò non avvenga saranno pagati con la retribuzione globale di fatto in atto al momento della loro scadenza."
+            },
+            "transformation": "The ex festività left are paid with the pay of April of the next year, at the hourly pay then in force. The bank of hours, at the request of the worker, is not modelled for them: it moves the payment and not the sum.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:18Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:18Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          },
+          "apart": {
+            "carry_until_month": 12,
+            "carry_years": 0,
+            "buckets": [
+              "rol"
+            ],
+            "carry_fixed": true,
+            "permits_hourly": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                  "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                  "kind": "associazione",
+                  "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                  "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+                },
+                "page": "114",
+                "section": "Art. 19 - Flessibilità dell'orario di lavoro",
+                "quote": "Tali permessi verranno utilizzati nel corso dell’anno; in caso essi siano in tutto o in parte inutilizzati saranno direttamente retribuiti al lavoratore."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T19:27:18Z",
+                "effective_from": "2022-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T19:27:18Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+              }
+            }
+          }
+        },
+        "termination": {
+          "ferie_divisor": "21.625",
+          "permits_hourly": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "111-112, 147",
+              "section": "Artt. 18 ter e 28",
+              "quote": "Le singole giornate di ferie si intendono ragguagliate ad 8 ore [...] L’indennità dovuta all’impiegato per giornate di ferie non godute è costituita dalla retribuzione globale di fatto. [...] Il frazionamento della retribuzione mensile in rateo orario si ottiene con il divisore 173."
+            },
+            "transformation": "A day is 8 hours over 173, that is the pay over 21.625; for a week of six days a day is 6 hours and 40 minutes, the pay over 25.95.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:18Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:18Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        },
+        "banked_overtime": {
+          "bucket": "banca_ore",
+          "hours_credited": {
+            "weekday": "1.3125",
+            "saturday": "1.3125",
+            "night": "1.6275",
+            "holiday": "1.5225",
+            "night_holiday": "1.6275"
+          },
+          "in_tfr": false,
+          "year_end": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "116-117",
+              "section": "Art. 21 - Banca ore individuale",
+              "quote": "il recupero delle ore di straordinario, compresa la traduzione in termini di quantità oraria delle maggiorazioni spettanti, possa avvenire per l’ intero ammontare delle ore straordinarie prestate [...] ha diritto al riconoscimento di un’ulteriore quantità di ore di permesso retribuito pari al 5% delle ore accumulate [...] Qualora eccezionalmente e per esigenze tecniche e produttive sia impossibile il recupero con riposo compensativo entro 12 mesi delle ore così accumulate, l’importo corrispondente verrà liquidato al lavoratore sulla base della paga oraria in atto a quella data."
+            },
+            "transformation": "One hour of overtime at 25% is 1.25 hours, with 5% more 1.3125; 1.5225 at 45%, 1.6275 at 55%. DECLARED READING: the account is by calendar year, so the hours left are paid with the December pay, always inside the twelve months of the clause. The hours of a Saturday past the third, at 50%, are credited as the first three: 0.2625 hours less each, to be stated apart. The overtime is out of the TFR (art. 63), its hours paid in money too.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:18Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:18Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        }
+      },
+      "quadro": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "20"
+          },
+          {
+            "service_months_min": 216,
+            "annual_days": "25"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "111",
+            "section": "Art. 18 ter - Ferie, impiegati",
+            "quote": "per anzianità da 1 a 18 anni compiuti: 4 settimane retribuite; [...] per anzianità oltre i 18 anni: 4 settimane più 5 giorni retribuiti."
+          },
+          "transformation": "Four weeks are 20 days of a week of five, 24 of a week of six; over 18 years of service five days more. The quadro has the rules of the impiegati (art. 22, p. 120).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T19:27:18Z",
+            "effective_from": "2022-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T19:27:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+          }
+        },
+        "week_days_annual_days": [
+          {
+            "days": 6,
+            "annual_days": "24",
+            "entitlement_tiers": [
+              {
+                "service_months_min": 0,
+                "annual_days": "24"
+              },
+              {
+                "service_months_min": 216,
+                "annual_days": "29"
+              }
+            ],
+            "ferie_divisor": "25.95",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                  "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                  "kind": "associazione",
+                  "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                  "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+                },
+                "page": "111",
+                "section": "Art. 18 ter - Ferie, impiegati",
+                "quote": "per anzianità da 1 a 18 anni compiuti: 4 settimane retribuite; [...] per anzianità oltre i 18 anni: 4 settimane più 5 giorni retribuiti."
+              },
+              "transformation": "Four weeks are 20 days of a week of five, 24 of a week of six; over 18 years of service five days more. The quadro has the rules of the impiegati (art. 22, p. 120).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T19:27:18Z",
+                "effective_from": "2022-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T19:27:18Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+              }
+            }
+          }
+        ],
+        "ferie_accrual": {
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "112",
+              "section": "Art. 18 ter - Ferie, impiegati",
+              "quote": "La frazione di mese superiore ai 15 giorni sarà considerata a questi effetti come mese intero"
+            },
+            "transformation": "Written for the impiegati; the clause of the operai gives a twelfth 'per ogni mese di servizio prestato' and is silent on the fraction: the same measure, by the general criterion on silent texts.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:18Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:18Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        },
+        "permits": [
+          {
+            "bucket": "rol",
+            "annual_hours": [
+              {
+                "hours": "16"
+              }
+            ],
+            "month_credit": "more_than_half",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                  "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                  "kind": "associazione",
+                  "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                  "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+                },
+                "page": "114",
+                "section": "Art. 19 - Flessibilità dell'orario di lavoro",
+                "quote": "l’indennità pari a 16 ore annue [...] venga di norma fruita dai lavoratori sotto forma di permessi retribuiti [...] Le frazioni di anno verranno computate in dodicesimi. Tali permessi verranno utilizzati nel corso dell’anno; in caso essi siano in tutto o in parte inutilizzati saranno direttamente retribuiti al lavoratore."
+              },
+              "transformation": "16 hours a year for every worker, with or without a flexible schedule, in twelfths; those left are paid with the December pay.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T19:27:18Z",
+                "effective_from": "2022-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T19:27:18Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+              }
+            },
+            "extra_hours": [
+              {
+                "hours": "8",
+                "role": "flessibilita_oltre_40",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                      "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                      "kind": "associazione",
+                      "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                      "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+                    },
+                    "page": "114",
+                    "section": "Art. 19 - Flessibilità, Settore Metalmeccanica ed Installazione di Impianti",
+                    "quote": "venga attuato dal singolo lavoratore un regime di flessibilità superiore alle 40 ore, allo stesso lavoratore, per l’anno in cui viene effettuata la flessibilità, viene riconosciuta una ulteriore indennità pari a 8 ore."
+                  },
+                  "transformation": "State the role flessibilita_oltre_40 (Employment.roles) in the year of the flexible schedule.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-26T19:27:18Z",
+                    "effective_from": "2022-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-26T19:27:18Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+                  }
+                }
+              },
+              {
+                "hours": "8",
+                "role": "flessibilita_oltre_48",
+                "subsectors": [
+                  "orafi",
+                  "odontotecnica"
+                ],
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                      "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                      "kind": "associazione",
+                      "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                      "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+                    },
+                    "page": "115",
+                    "section": "Art. 19 - Flessibilità, Settori Orafo, Argentiero ed Affini e Odontotecnico",
+                    "quote": "Qualora venga attuato dal singolo lavoratore un regime di flessibilità superiore alle 48 ore, allo stesso lavoratore, per l’anno in cui viene effettuata la flessibilità, viene riconosciuta una ulteriore indennità pari a 8 ore."
+                  },
+                  "transformation": "The goldsmiths and the dental laboratories: over 48 hours. State the role flessibilita_oltre_48.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-26T19:27:18Z",
+                    "effective_from": "2022-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-26T19:27:18Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "bucket": "ex_festivita",
+            "annual_hours": [
+              {
+                "hours": "32"
+              }
+            ],
+            "month_credit": "more_than_half",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                  "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                  "kind": "associazione",
+                  "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                  "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+                },
+                "page": "107-108",
+                "section": "Art. 18 - Ex festività",
+                "quote": "Vengono istituiti gruppi di 8 ore di permessi retribuiti in sostituzione delle 4 festività abolite [...] la maturazione delle 32 ore avverrà secondo i criteri di maturazione previsti per le ferie (in dodicesimi)."
+              },
+              "transformation": "32 hours a year, in Rome too, where the 29 June is a holiday again ('usufruiranno comunque di 4 giornate').",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T19:27:18Z",
+                "effective_from": "2022-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T19:27:18Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+              }
+            }
+          }
+        ],
+        "permit_deadline": {
+          "carry_until_month": 4,
+          "buckets": [
+            "ex_festivita"
+          ],
+          "carry_fixed": true,
+          "permits_hourly": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "108",
+              "section": "Art. 18 - Ex festività",
+              "quote": "I permessi maturati nell’arco dell’anno solare (1º gennaio-31 dicembre) potranno essere utilizzati entro il 30 aprile dell’anno successivo [...] Qualora ciò non avvenga saranno pagati con la retribuzione globale di fatto in atto al momento della loro scadenza."
+            },
+            "transformation": "The ex festività left are paid with the pay of April of the next year, at the hourly pay then in force. The bank of hours, at the request of the worker, is not modelled for them: it moves the payment and not the sum.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:18Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:18Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          },
+          "apart": {
+            "carry_until_month": 12,
+            "carry_years": 0,
+            "buckets": [
+              "rol"
+            ],
+            "carry_fixed": true,
+            "permits_hourly": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                  "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                  "kind": "associazione",
+                  "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                  "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+                },
+                "page": "114",
+                "section": "Art. 19 - Flessibilità dell'orario di lavoro",
+                "quote": "Tali permessi verranno utilizzati nel corso dell’anno; in caso essi siano in tutto o in parte inutilizzati saranno direttamente retribuiti al lavoratore."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T19:27:18Z",
+                "effective_from": "2022-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T19:27:18Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+              }
+            }
+          }
+        },
+        "termination": {
+          "ferie_divisor": "21.625",
+          "permits_hourly": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "111-112, 147",
+              "section": "Artt. 18 ter e 28",
+              "quote": "Le singole giornate di ferie si intendono ragguagliate ad 8 ore [...] L’indennità dovuta all’impiegato per giornate di ferie non godute è costituita dalla retribuzione globale di fatto. [...] Il frazionamento della retribuzione mensile in rateo orario si ottiene con il divisore 173."
+            },
+            "transformation": "A day is 8 hours over 173, that is the pay over 21.625; for a week of six days a day is 6 hours and 40 minutes, the pay over 25.95.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:18Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:18Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        },
+        "banked_overtime": {
+          "bucket": "banca_ore",
+          "hours_credited": {
+            "weekday": "1.3125",
+            "saturday": "1.3125",
+            "night": "1.6275",
+            "holiday": "1.5225",
+            "night_holiday": "1.6275"
+          },
+          "in_tfr": false,
+          "year_end": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "116-117",
+              "section": "Art. 21 - Banca ore individuale",
+              "quote": "il recupero delle ore di straordinario, compresa la traduzione in termini di quantità oraria delle maggiorazioni spettanti, possa avvenire per l’ intero ammontare delle ore straordinarie prestate [...] ha diritto al riconoscimento di un’ulteriore quantità di ore di permesso retribuito pari al 5% delle ore accumulate [...] Qualora eccezionalmente e per esigenze tecniche e produttive sia impossibile il recupero con riposo compensativo entro 12 mesi delle ore così accumulate, l’importo corrispondente verrà liquidato al lavoratore sulla base della paga oraria in atto a quella data."
+            },
+            "transformation": "One hour of overtime at 25% is 1.25 hours, with 5% more 1.3125; 1.5225 at 45%, 1.6275 at 55%. DECLARED READING: the account is by calendar year, so the hours left are paid with the December pay, always inside the twelve months of the clause. The hours of a Saturday past the third, at 50%, are credited as the first three: 0.2625 hours less each, to be stated apart. The overtime is out of the TFR (art. 63), its hours paid in money too.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T19:27:18Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T19:27:18Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+            }
+          }
+        }
+      }
+    },
+    "standby_rules": {
+      "bands": [
+        {
+          "levels": [
+            "6",
+            "5",
+            "4",
+            "3",
+            "2bis",
+            "2",
+            "1",
+            "1Q"
+          ],
+          "rates": {
+            "worked_day": {
+              "periods": [
+                {
+                  "valid_from": "2022-01-01",
+                  "valid_until": null,
+                  "value": "7.35"
+                }
+              ]
+            },
+            "rest_day": {
+              "periods": [
+                {
+                  "valid_from": "2022-01-01",
+                  "valid_until": null,
+                  "value": "13.65"
+                }
+              ]
+            },
+            "holiday": {
+              "periods": [
+                {
+                  "valid_from": "2022-01-01",
+                  "valid_until": null,
+                  "value": "13.65"
+                }
+              ]
+            },
+            "week": {
+              "periods": [
+                {
+                  "valid_from": "2022-01-01",
+                  "valid_until": null,
+                  "value": "44.10"
+                }
+              ]
+            },
+            "week_holiday": {
+              "periods": [
+                {
+                  "valid_from": "2022-01-01",
+                  "valid_until": null,
+                  "value": "50.40"
+                }
+              ]
+            },
+            "week_holiday_rest_day": {
+              "periods": [
+                {
+                  "valid_from": "2022-01-01",
+                  "valid_until": null,
+                  "value": "56.70"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "hourly_divisor": "16",
+      "call_fee": {
+        "periods": [
+          {
+            "valid_from": "2022-01-01",
+            "valid_until": null,
+            "value": "0"
+          }
+        ]
+      },
+      "in_tfr_base": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+            "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "kind": "associazione",
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          },
+          "page": "167",
+          "section": "Art. 31 - Reperibilità per il Settore Metalmeccanica ed Installazione di impianti",
+          "quote": "Reperibilità 24 ore: 13,65 euro; [...] Reperibilità 16 ore: 7,35 euro. I compensi per il servizio di reperibilità saranno corrisposti mensilmente in base ai giorni di turno di reperibilità effettivamente impegnati e rapportati pro quota nel caso di prestazioni di durate diverse [...] Questi compensi, quale che sia la durata del servizio di reperibilità, non fanno parte della retribuzione ad alcun effetto, esclusi quelli fiscali ed assicurativi di legge"
+        },
+        "transformation": "The day of 16 hours is the working day, the one of 24 a rest day or a holiday ('di norma [...] 16 ore nei giorni feriali e di 24 ore nei giorni festivi', p. 166). The week of six days is the sum of its days: 44.10; 50.40 with a holiday; 56.70 with a holiday and a rest day. A shorter turn is a share of its band: hours at 1/16 of 7.35, or a decimal quantity of a day of 24. The intervention is overtime, night or holiday work from the call, stated with its own event. Metalworking and installation alone: the other sectors have no such clause.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T19:27:18Z",
+          "effective_from": "2022-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T19:27:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "6",
+          "5",
+          "4",
+          "3",
+          "2bis",
+          "2"
+        ],
+        "hours": "4",
+        "of_minimum": true,
+        "unjustified_absence": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "121",
+            "section": "Art. 23 bis - Assenze per Operai",
+            "quote": "L’assenza ingiustificata può essere punita con una multa variabile dal 5 al 20% della retribuzione corrispondente alle ore non lavorate. L’importo della multa non potrà mai superare 4 ore della retribuzione base."
+          },
+          "transformation": "The employer states the fine, from 5% to 20% of the pay of the hours missed; the run holds the cap of four hours. The clause is of the operai: the impiegati of those levels have the three hours of art. 34.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T19:27:18Z",
+            "effective_from": "2024-11-19",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T19:27:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+          }
+        }
+      },
+      {
+        "levels": [
+          "6",
+          "5",
+          "4",
+          "3",
+          "2bis",
+          "2",
+          "1",
+          "1Q"
+        ],
+        "hours": "3",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "169",
+            "section": "Art. 34 - Provvedimenti disciplinari",
+            "quote": "c) con una multa fino ad un massimo di 3 ore di retribuzione; [...] I proventi delle multe e le trattenute che non rappresentino risarcimento di danno dovranno essere versati all’ INPS."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T19:27:18Z",
+            "effective_from": "2024-11-19",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T19:27:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+          }
+        }
+      }
+    ],
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+            "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "kind": "associazione",
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          },
+          "page": "194, 203",
+          "section": "Artt. 63 e 68 - Trattamento di fine rapporto",
+          "quote": "a decorrere dal 27 novembre 1997 la retribuzione, comprensiva delle relative maggiorazioni, afferente le prestazioni di lavoro effettuate oltre il normale orario di lavoro, di cui all’art. 18, è esclusa dalla base di calcolo del trattamento di fine rapporto."
+        },
+        "transformation": "The same clause in the four sectors (arts. 76, 82 and 92, pp. 214, 224, 233). The premiums of the ordinary hours (night, Sunday, holiday, flexible schedule) are inside the normal hours: the law, in when not occasional.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T19:27:18Z",
+          "effective_from": "1997-11-27",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T19:27:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+        }
+      }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 3,
+        "part_time_proportional": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "174-175",
+            "section": "Art. 45 - Diritto allo studio",
+            "quote": "ogni lavoratore può usufruire di un massimo di 150 ore (centocinquanta) retribuite ogni tre anni, godibili anche in un solo anno fino ad esaurimento del monte-ore aziendale"
+          },
+          "transformation": "Firms of at least five employees; the pool of the firm and the number of workers a triennium are not checked. A part-timer in proportion (art. 24, p. 122).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T19:27:18Z",
+            "effective_from": "2022-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T19:27:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+          }
+        }
+      },
+      "exam_preparation": {
+        "hours": "20",
+        "years": 1,
+        "part_time_proportional": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+              "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "kind": "associazione",
+              "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+              "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+            },
+            "page": "174",
+            "section": "Art. 44 - Lavoratori studenti",
+            "quote": "oltre la corresponsione della retribuzione per i giorni di assenza per esami, a tutti i lavoratori studenti verranno concessi permessi retribuiti nella misura di 20 ore annue, previa certificazione."
+          },
+          "transformation": "The 20 hours a year beside the days of the exams, which are paid as worked.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T19:27:18Z",
+            "effective_from": "2022-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T19:27:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+          }
+        }
+      }
+    },
+    "piecework": {
+      "minimum": {
+        "periods": [
+          {
+            "valid_from": "2022-01-01",
+            "valid_until": null,
+            "value": "0.05"
+          }
+        ]
+      },
+      "apprentices": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+            "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "kind": "associazione",
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          },
+          "page": "141, 179",
+          "section": "Artt. 51 e 27 punto 9 - Lavoro a cottimo",
+          "quote": "un utile di cottimo non inferiore al 5% del minimo di paga tabellare. [...] la retribuzione gli verrà integrata fino al raggiungimento di detto minimo. [...] L’apprendista non può essere retribuito a cottimo."
+        },
+        "transformation": "The minimum profit of an operaio paid by the piece: 5% of the hourly tabellare.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T19:30:13Z",
+          "effective_from": "2022-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T19:30:13Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
         }
       }
     }
@@ -5770,6 +8664,51 @@
           "OPEN, art. 28 (p. 147): the list of the retribuzione di fatto does not name the element; on that list alone ten hours are 124.43.",
           "OPEN, art. 12 (pp. 42-43): the 25.00 for SAN.ARTI. have not those words. The reader finds better grounded that they stay out of the retribuzione di fatto of the overtime, 124.43 for ten hours; the file takes the reading more favourable to the worker, 126.24, and says so. As one of the 'altri elementi retributivi' of art. 28 they would be in the retribuzione globale di fatto of the ferie.",
           "Confirmed, arts. 22 and 28: a superminimo of 100 is in the hour and in the 25%, 26.33 for two hours."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-metal-crafts-general-clauses",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The general clauses of the CCNL and those of the sector Metalmeccanica ed installazione di impianti, EBNA print of 2026: arts. 11, 12, 18 to 24, 27 to 34, 42 to 55 bis, 57, 58, 63 to 65, 68 and allegato 1 p. 255 (PDF pp. 36-43, 107-125, 136-147, 155-181, 185-203, 255); the scan of the signed renewal of 2024 for art. 55 bis (p. 17).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds",
+          "parameters.employer_funds",
+          "parameters.apprentice_net_cap",
+          "parameters.seniority_increments",
+          "apprenticeship",
+          "work_rules.absence_rules",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules_by_category",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.standby_rules",
+          "work_rules.fine_caps",
+          "work_rules.supplement_tfr",
+          "work_rules.study_permits",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.marriage_leave",
+          "work_rules.insured_absence.military_recall",
+          "work_rules.insured_absence.parental_none",
+          "work_rules.travel_allowance",
+          "work_rules.piecework"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          },
+          {
+            "url": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/11/CCNL-MEC-ART.19.11.2425.11.24-BW.pdf",
+            "sha256": "6f8424cb05c74d81e1a9e58f2b6c972f6f3d61a9639ded36b4c316e13a4e00e1"
+          }
+        ],
+        "findings": [
+          "The file did not enrol in SAN.ARTI. the fixed terms of at least twelve months, had no Fon.Te., no permits (32 and 16 hours), no premium of 10% for the part-timers and the flexible schedule, no on-call pay, no top-up in maternity, no cap of the fines, and kept the overtime in the TFR.",
+          "The impiegati have five more days of ferie past 18 years of service.",
+          "No clause prices a day of absence: it was read as 1/26 of the month, and is now the hours not worked over 173."
         ]
       }
     ],

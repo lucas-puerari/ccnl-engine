@@ -15,8 +15,8 @@ nothing else.  End on 31 March 2026, hired on 1 January 2020:
   of two months at 25.00 x 13/12, 54.17 more: 88.60, 0.44.
 - Logistica, level 3: 30.00 + 7.50 + 3.80 = 41.30, 0.21; a notice of a month and a
   half at 32.50, 48.75 more: 90.05, 0.45.
-- Area Meccanica, level 4: 30.00 + 7.50 = 37.50, 0.19; a notice of a month and a half,
-  48.75 more: 86.25, 0.43.
+- Area Meccanica, level 4: 30.00 + 7.50 + 17.33 hours of ferie and permits of March,
+  3.00 = 40.50, 0.20; a notice of a month and a half, 48.75 more: 89.25, 0.45.
 
 Confapi, art. 24 (p. 95), pays the eight hours of the steel shifts with the
 thirteenth, at its value: 8 x 25.00 / 173 = 1.16 beside the 25.00 of the 13th, and
@@ -107,8 +107,8 @@ def _run(ccnl_id: str, omitted: str, *, notice: bool) -> PeriodResult:
         (_CONFAPI, "ebm", True, "88.60", "0.44"),
         (_LOGISTICA, "ebna", False, "41.30", "0.21"),
         (_LOGISTICA, "ebna", True, "90.05", "0.45"),
-        (_MECCANICA, "ebna", False, "37.50", "0.19"),
-        (_MECCANICA, "ebna", True, "86.25", "0.43"),
+        (_MECCANICA, "ebna", False, "40.50", "0.20"),
+        (_MECCANICA, "ebna", True, "89.25", "0.45"),
     ],
 )
 def test_the_indemnities_of_the_end_leave_it_out_of_the_tfr(
