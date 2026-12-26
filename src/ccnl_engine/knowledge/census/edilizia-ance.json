@@ -1091,11 +1091,11 @@
         "section": "National agreement 19 July 2012: conventional Cassa contribution base minimi, contingenza, EDR, ITS and lowest CCNL national level schedule"
       },
       "discriminant": "2012 Cassa assessment-base formula; annex table and following pages must be reviewed",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "rule": "ccnl/edilizia-ance:cassa_conventional_base",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Open. The conventional pay on which the Casse Edili take their contributions was last set by Allegato 17 (PDF p. 236: 9.67, 9.19, 8.52 and 7.74 an hour from 1 January 2015, 'fino alla determinazione di nuovi valori convenzionali'). Missing: the national accord with the values in force in 2026. The Casse use the minima in force: Vicenza in its example payslip of March 2026, and the 'retribuzione oraria convenzionale' of the ANCE Cremona table of 1 March 2026 (13.71, 12.95, 11.95 and 10.64: minimo, contingenza and ITS). The run does the same.",
+      "remediation": "Superseded: the conventional pay of 19 July 2012 was replaced from 1 January 2015 by Allegato 17 (PDF p. 236: 9.67, 9.19, 8.52 and 7.74 an hour, 'fino alla determinazione di nuovi valori convenzionali'). No national document with later values was found. The Casse take the contributions of 2026 on the minima in force: in words Basilicata ('Paga base, contingenza, indennità territoriale di settore, elemento economico territoriale, edr per le ore lavorate e festività'), Trento and Aosta; in figures Vicenza (payslip of March 2026) and Cremona (13.71, 12.95, 11.95 and 10.64). The run does the same.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1769,11 +1769,13 @@
         "section": "Allegato 49, FNAPE aliquote regionali ottobre 2025"
       },
       "discriminant": "Employee grade, effective date and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Open. The rate is in Allegato 49 (PDF pp. 333-336), but the engine has no table of a province of the region: a table with the A.P.E. alone would hide that its indennità territoriale di settore is missing. Missing: the pay table of one Cassa Edile of the region.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_ape_rate_of_the_region[abruzzo]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 49 (PDF pp. 333-336) when the text changes. The rate is in the tables of the provinces of the region that state the funds; for another province the caller states a BilateralFundEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1789,11 +1791,13 @@
         "section": "Allegato 49 accordo 8 ottobre 2025"
       },
       "discriminant": "Regional rate, 2025–2029 eligibility and Cassa benefit rules",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Open. The rate is in Allegato 49 (PDF pp. 333-336), but the engine has no table of a province of the region: a table with the A.P.E. alone would hide that its indennità territoriale di settore is missing. Missing: the pay table of one Cassa Edile of the region.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_ape_rate_of_the_region[aosta]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 49 (PDF pp. 333-336) when the text changes. The rate is in the tables of the provinces of the region that state the funds; for another province the caller states a BilateralFundEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1809,11 +1813,13 @@
         "section": "Allegato 49, FNAPE aliquote regionali ottobre 2025"
       },
       "discriminant": "Employee grade, effective date and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Open. The rate is in Allegato 49 (PDF pp. 333-336), but the engine has no table of a province of the region: a table with the A.P.E. alone would hide that its indennità territoriale di settore is missing. Missing: the pay table of one Cassa Edile of the region.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_ape_rate_of_the_region[basilicata]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 49 (PDF pp. 333-336) when the text changes. The rate is in the tables of the provinces of the region that state the funds; for another province the caller states a BilateralFundEvent. The firm pays 1.80%: the accord of 17 October 2025 of the region takes 0.31% of the 2.11% from the reserves of the Casse.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1829,11 +1835,13 @@
         "section": "Allegato 49, FNAPE aliquote regionali ottobre 2025"
       },
       "discriminant": "Employee grade, effective date and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Open. The rate is in Allegato 49 (PDF pp. 333-336), but the engine has no table of a province of the region: a table with the A.P.E. alone would hide that its indennità territoriale di settore is missing. Missing: the pay table of one Cassa Edile of the region.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_ape_rate_of_the_region[calabria]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 49 (PDF pp. 333-336) when the text changes. The rate is in the tables of the provinces of the region that state the funds; for another province the caller states a BilateralFundEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2003,11 +2011,13 @@
         "section": "Allegato 49, FNAPE aliquote regionali ottobre 2025"
       },
       "discriminant": "Employee grade, effective date and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Open. The rate is in Allegato 49 (PDF pp. 333-336), but the engine has no table of a province of the region: a table with the A.P.E. alone would hide that its indennità territoriale di settore is missing. Missing: the pay table of one Cassa Edile of the region.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_ape_rate_of_the_region[molise]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 49 (PDF pp. 333-336) when the text changes. The rate is in the tables of the provinces of the region that state the funds; for another province the caller states a BilateralFundEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2133,11 +2143,13 @@
         "section": "Allegato 49, FNAPE aliquote regionali ottobre 2025"
       },
       "discriminant": "Employee grade, effective date and territory as applicable",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Open. The rate is in Allegato 49 (PDF pp. 333-336), but the engine has no table of a province of the region: a table with the A.P.E. alone would hide that its indennità territoriale di settore is missing. Missing: the pay table of one Cassa Edile of the region.",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-ance.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: fund.health",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_ance_operai_cassa_edile_text.py::test_the_ape_rate_of_the_region[trentino_alto_adige]"
+      ],
+      "remediation": "Recheck the linked tests against Allegato 49 (PDF pp. 333-336) when the text changes. The rate is in the tables of the provinces of the region that state the funds; for another province the caller states a BilateralFundEvent.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -4392,12 +4404,13 @@
       "calculation": "src/ccnl_engine: holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_pay_text.py::test_a_holiday[level_3]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_fourth_november_text.py::test_the_fourth_of_november[level_3]",
         "tests/knowledge/ccnl_engine/compensation/test_ance_operai_pay_text.py::test_a_holiday[fourth_of_october]",
+        "tests/knowledge/ccnl_engine/compensation/test_ance_operai_pay_text.py::test_a_holiday[level_3]",
         "tests/knowledge/ccnl_engine/compensation/test_ance_operai_pay_text.py::test_a_holiday[row_b]",
         "tests/knowledge/ccnl_engine/compensation/test_ance_operai_pay_text.py::test_a_holiday_is_in_the_riposi_and_the_cassa_edile"
       ],
-      "remediation": "Recheck the linked tests against art. 17 (PDF pp. 18-19) when the text changes. The caller states the number of holidays due, 4 November included.",
+      "remediation": "Recheck the linked tests against art. 17 (PDF pp. 18-19) when the text changes. The caller states the number of holidays due; the run of November pays the 4 November by itself.",
       "origin": "text",
       "links": {
         "limitations": [],

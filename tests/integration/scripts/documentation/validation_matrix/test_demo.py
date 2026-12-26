@@ -65,9 +65,9 @@ def test_a_ccnl_without_independent_evidence_is_left_out() -> None:
 
     assert view["totals"] == list(AXES)
     assert "concia-unic" not in view["ccnl"]
-    ance = view["ccnl"]["edilizia-ance"]
-    assert ance["scenarios"] == []
-    assert ance["covered"]
+    table_only = view["ccnl"]["funzioni-locali-aran"]
+    assert table_only["scenarios"] == []
+    assert table_only["covered"]
 
 
 def test_the_committed_file_is_the_rendered_one() -> None:

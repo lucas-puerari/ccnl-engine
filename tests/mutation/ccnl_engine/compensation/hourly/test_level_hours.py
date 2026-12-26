@@ -29,11 +29,11 @@ def _amount(result: PeriodResult, name: str) -> Decimal:
 
 
 def test_the_percentages_are_on_the_pay_of_each_level() -> None:
-    """15% of (1,971.72 x 136 + 2,085.56 x 40) / 173, and 4.95% of the same."""
+    """15% of (1,971.72 x 136 + 2,085.56 x 40) / 173, and 4.95% of 2,032.40."""
     result = building_payslip(
         f"{_THIRD} armamento_ferroviario", hours=176, at_levels=_AT_4
     )
-    assert _amount(result, "base_salary") == Decimal("1503.59")
+    assert _amount(result, "base_salary") == Decimal("1504.00")
     assert _amount(result, "cantiere_ferroviario") == Decimal("304.83")
     assert _amount(result, "riposi_annui") == Decimal("100.60")
 

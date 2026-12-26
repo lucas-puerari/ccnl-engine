@@ -119,14 +119,8 @@
     },
     "known_differences": [
       {
-        "key": "period_gross",
-        "reason": "1.84 less: the example rounds the hourly minimo, contingenza and EDR to the cent (0.58, 0.85 and 0.05 on 176 hours), and the 4.95% and the 18.5% on them are 0.08 and 0.28.",
-        "owner": "maintainer",
-        "accepted_until": "2027-12-31"
-      },
-      {
         "key": "employee_contributions",
-        "reason": "0.15 less: 9.49% of 2,609, the base of the lower gross rounded to the euro, against 2,610.53.",
+        "reason": "0.04 more: 9.49% of 2,611, the printed base of 2,610.53 rounded to the euro.",
         "owner": "maintainer",
         "accepted_until": "2027-12-31"
       }

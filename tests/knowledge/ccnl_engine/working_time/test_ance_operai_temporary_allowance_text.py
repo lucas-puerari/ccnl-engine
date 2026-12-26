@@ -97,7 +97,7 @@ def test_it_is_ordinary_pay_out_of_the_tfr() -> None:
     ("event", "origin", "message"),
     [
         (replace(_AWAY, worked_hours=None), "IT-LE", "state worked_hours"),
-        (replace(_AWAY, host_province="IT-AO"), "IT-LE", "in the province IT-AO"),
+        (replace(_AWAY, host_province="IT-TP"), "IT-LE", "in the province IT-TP"),
         # the table of Firenze prints no amount before September 2026
         (replace(_AWAY, host_province="IT-FI"), "IT-LE", "in the province IT-FI"),
     ],

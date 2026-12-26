@@ -2,25 +2,26 @@
 
 Testo coordinato signed on 24 March 2026 (sha256
 22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08), PDF pages.
-March 2026, 176 hours, level 3: the monthly amounts over 173 (art. 11, p. 14)
-times 176 are 1,477.75 of minimo, 528.16 of ex contingenza and 10.51 of EDR.
+March 2026, 176 hours, level 3: the monthly amounts over 173 (art. 11, p. 14),
+in cents as the table of Allegato A prints them (p. 110: 8,40), times 176 are
+1,478.40 of minimo, 528.00 of ex contingenza and 10.56 of EDR.
 
 - Art. 5-bis (p. 12) and art. 18 (p. 19), on the elements of art. 24 nn. 3 and
-  4, 2,005.91 without the EDR: 4.95% for the riposi paid with the pay, 99.29;
-  18.5% for ferie and gratifica natalizia, 371.09, of which 14.2% net, 284.84,
+  4, 2,006.40 without the EDR: 4.95% for the riposi paid with the pay, 99.32;
+  18.5% for ferie and gratifica natalizia, 371.18, of which 14.2% net, 284.91,
   goes to the Cassa Edile (annex D, p. 114).  In Napoli the indennità
-  territoriale of 1.439 an hour, 253.26, is in the base: 111.83 and 417.95.
+  territoriale of 1.439 an hour, 253.26, is in the base: 111.85 and 418.04.
 - Art. 17 (pp. 18-19): a holiday pays eight hours, 9.6 to the levels b) and c):
-  67.17 of minimo at level 3, 5.81 x 9.6 = 55.78 at the row b).
+  67.20 of minimo at level 3, 5.81 x 9.6 = 55.78 at the row b).
 - Art. 77 (p. 68), caposquadra: 10% of the elements of n. 3, at level 4 208.56 a
   month, 212.18 on 176 hours.  At level 1 he may not have less than the operaio
   qualificato: 1,823.74 - 1,630.23 = 193.51, 196.87 on 176 hours, beside the 10%
   of his own elements, 163.02, 165.85.
 - Art. 33 (p. 35), a closed list: minimo, contingenza, the 4.95% and the 18.5%,
-  2,476.29 / 13.5 = 183.43, less the 0.50% of L. 297/1982 on the INPS base of
-  2,487, 12.44: 170.99.  Ten hours of overtime, 153.86, take the 0.50% off and
-  add nothing: 170.22.  The 10% of a caposquadra is not in the list, the 4.95% and
-  the 18.5% on it are: level 4, 2,669.03 / 13.5 - 14.46 = 183.25.
+  2,476.90 / 13.5 = 183.47, less the 0.50% of L. 297/1982 on the INPS base of
+  2,487, 12.44: 171.03.  Ten hours of overtime, 153.86, take the 0.50% off and
+  add nothing: 170.26.  The 10% of a caposquadra is not in the list, the 4.95% and
+  the 18.5% on it are: level 4, 2,667.88 / 13.5 - 14.46 = 183.16.
 - Art. 78 (p. 69), part time of 20 hours, ten hours at 11.397225: supplementary
   or added by an elastic clause 20%, 136.77; moved by a flexible clause the 10%
   alone, 11.40.
@@ -28,7 +29,7 @@ times 176 are 1,477.75 of minimo, 528.16 of ex contingenza and 10.51 of EDR.
   the hourly minimo printed, over 208.
 - Art. 12 (p. 15), EVR: Napoli pays 0.32 an hour at level 3 from October 2026,
   56.32 on 176 hours, and "non avrà incidenza sui singoli istituti": the riposi stay
-  on minimo, contingenza and 1.44 of indennità territoriale, 2,259.35 x 4.95%.
+  on minimo, contingenza and 1.44 of indennità territoriale, 2,259.84 x 4.95%.
 """
 
 from __future__ import annotations
@@ -87,30 +88,30 @@ def test_the_minimi_of_annex_a(level: str, monthly: tuple[str, ...]) -> None:
 
 
 def test_the_evr_of_napoli_has_no_incidence() -> None:
-    """Art. 12: paid for the hours, out of the 4.95% and of the 18.5%."""
+    """Art. 12: out of the 4.95% and of the 18.5%; Art. 38: on 173 hours at most."""
     items = _items(building_payslip(_LEVEL_3, 10, hours=176, province="IT-NA"))
-    assert items["allowance_evr"] == Decimal("56.32")
-    assert items["riposi_annui"] == Decimal("111.84")
+    assert items["allowance_evr"] == Decimal("55.36")
+    assert items["riposi_annui"] == Decimal("111.86")
 
 
 def test_the_hours_are_paid_over_173() -> None:
     """Art. 11: each monthly element over 173, times the hours worked."""
     items = _items(building_payslip(_LEVEL_3, hours=176))
-    assert items["base_salary"] == Decimal("1477.75")
-    assert items["allowance_CONTINGENZA"] == Decimal("528.16")
-    assert items["allowance_EDR"] == Decimal("10.51")
+    assert items["base_salary"] == Decimal("1478.40")
+    assert items["allowance_CONTINGENZA"] == Decimal("528.00")
+    assert items["allowance_EDR"] == Decimal("10.56")
 
 
 def test_the_row_b_is_paid_over_208() -> None:
-    """Art. 11: 160 hours at 5.81, the ex contingenza at 512.87 / 208."""
+    """Art. 11: 160 hours at 5.81, the ex contingenza at 512.87 / 208 = 2.47."""
     items = _items(building_payslip("edilizia-ance D1 operaio", hours=160))
     assert items["base_salary"] == Decimal("929.60")
-    assert items["allowance_CONTINGENZA"] == Decimal("394.52")
+    assert items["allowance_CONTINGENZA"] == Decimal("395.20")
 
 
 @pytest.mark.parametrize(
     ("province", "riposi", "ferie", "net"),
-    [(None, "99.29", "371.09", "284.84"), ("IT-NA", "111.83", "417.95", "320.80")],
+    [(None, "99.32", "371.18", "284.91"), ("IT-NA", "111.85", "418.04", "320.87")],
     ids=["national", "napoli"],
 )
 def test_the_riposi_and_the_cassa_edile(
@@ -133,7 +134,7 @@ def test_the_provincial_elements_of_an_hour() -> None:
 
 @pytest.mark.parametrize(
     ("level", "month", "minimo"),
-    [("3", 3, "67.17"), ("3", 10, "67.17"), ("D1", 3, "55.78")],
+    [("3", 3, "67.20"), ("3", 10, "67.20"), ("D1", 3, "55.78")],
     ids=["level_3", "fourth_of_october", "row_b"],
 )
 def test_a_holiday(level: str, month: int, minimo: str) -> None:
@@ -170,9 +171,9 @@ def test_a_caposquadra_has_the_pay_of_a_qualificato() -> None:
 @pytest.mark.parametrize(
     ("worker", "overtime", "quota"),
     [
-        (_LEVEL_3, False, "170.99"),
-        (_LEVEL_3, True, "170.22"),
-        ("edilizia-ance 4 operaio caposquadra", False, "183.25"),
+        (_LEVEL_3, False, "171.03"),
+        (_LEVEL_3, True, "170.26"),
+        ("edilizia-ance 4 operaio caposquadra", False, "183.16"),
     ],
     ids=["month", "overtime", "caposquadra"],
 )

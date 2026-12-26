@@ -50,6 +50,9 @@ class TerritorialElement(BaseModel):
             allowance that varies by level; a level it does not list is not
             owed the element.
         value: Amount of every level, for an allowance that does not vary.
+        month_hours_cap: Hours of a month an hourly allowance is paid for at
+            most (EVR of CCNL edilizia industria art. 38: "per un massimo di
+            173"); ``None`` pays every hour.
         employer_rate: Employer share of a fund, a fraction of the minimo of
             the run and of the ``rate_allowances``.
         employee_rate: Worker share of a fund, withheld from the pay.
@@ -97,6 +100,7 @@ class TerritorialElement(BaseModel):
     categories: frozenset[WorkerCategory] | None = Field(None, min_length=1)
     amount_by_level: dict[str, TimeSeries] | None = Field(None, min_length=1)
     value: TimeSeries | None = None
+    month_hours_cap: int | None = Field(None, ge=1)
     employer_rate: TimeSeries | None = None
     employee_rate: TimeSeries | None = None
     rate_allowances: frozenset[str] = frozenset()
@@ -126,8 +130,15 @@ class TerritorialElement(BaseModel):
         elif amounts or self.employer_rate is None:
             msg = f"{self.code}: a fund rate states employer_rate and no amount"
             raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _check_terms(self) -> Self:
         if self.percentage_base and self.kind not in _PAY_ALLOWANCES:
             msg = f"{self.code}: only a pay allowance joins the percentage base"
+            raise ValueError(msg)
+        if self.month_hours_cap is not None and self.kind != "hourly_allowance":
+            msg = f"{self.code}: only an hourly allowance has a cap of hours"
             raise ValueError(msg)
         if self.absence_day_divisor is not None and self.kind != "monthly_allowance":
             msg = f"{self.code}: only a monthly allowance loses days of absence"

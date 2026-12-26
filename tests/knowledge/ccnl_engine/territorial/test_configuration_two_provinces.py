@@ -2,8 +2,8 @@
 
 Operaio of level 2 hired on 1 March 2026, 168 ordinary hours and 21 days of
 presence in March, no paid holiday.  The national part is the same in every
-province: minimo 1,307.31 for 173 hours, paid for 168 (1,307.31 x 168 /
-173 = 1,269.53), contingenza 501.50, EDR 10.03.  The province adds its own
+province: minimo 1,307.31 for 173 hours, 7.56 an hour, paid for 168
+(1,270.08), contingenza 502.32, EDR 10.08.  The province adds its own
 elements (amounts of the Cassa Edile tables in force from 1 March 2026):
 
 - Milano (paghe dal 1 marzo 2026 p. 1): ITS 1.35 and EVR 0.29 an hour,
@@ -65,9 +65,9 @@ _OPERAIO = Employment(
     pension_fund=NoPensionFund(),
 )
 _NATIONAL = {
-    "base_salary": _D("1269.53"),
-    "allowance_CONTINGENZA": _D("501.50"),
-    "allowance_EDR": _D("10.03"),
+    "base_salary": _D("1270.08"),
+    "allowance_CONTINGENZA": _D("502.32"),
+    "allowance_EDR": _D("10.08"),
 }
 
 
@@ -117,7 +117,7 @@ def test_the_national_part_is_the_same_in_both_provinces(province: str) -> None:
         i.item_id.removesuffix(f"_{_RUN}"): i.amount for i in _march(province).pay_items
     }
 
-    assert _cent(_D("1307.31") * _HOURS / 173) == _NATIONAL["base_salary"]
+    assert _cent(_D("1307.31") / 173) * _HOURS == _NATIONAL["base_salary"]
     assert {k: items[k] for k in _NATIONAL} == _NATIONAL
 
 
@@ -134,15 +134,15 @@ def test_each_province_pays_its_own_elements(province: str) -> None:
 
 
 @pytest.mark.parametrize(
-    ("province", "gross"), [("IT-MI", _D("2836.29")), ("IT-AL", _D("2617.39"))]
+    ("province", "gross"), [("IT-MI", _D("2838.03")), ("IT-AL", _D("2619.14"))]
 )
 def test_the_gross_is_the_national_part_the_province_and_its_percentages(
     province: str, gross: Decimal
 ) -> None:
-    """Milano: base 1,997.83, riposi 98.89, Cassa 369.60, gross 2,836.29.
+    """Milano: base 1,999.20, riposi 98.96, Cassa 369.85, gross 2,838.03.
 
-    Alessandria: base 2,083.46 (the mensa and the EDR join it), riposi 103.13,
-    Cassa 385.44, gross 2,617.39.
+    Alessandria: base 2,084.88 (the mensa and the EDR join it), riposi 103.20,
+    Cassa 385.70, gross 2,619.14.
     """
     result = _march(province)
     items = {i.item_id.removesuffix(f"_{_RUN}"): i.amount for i in result.pay_items}
@@ -160,7 +160,7 @@ def test_the_gross_is_the_national_part_the_province_and_its_percentages(
 
 
 def test_the_two_provinces_differ_only_by_their_tables() -> None:
-    """2,836.29 - 2,617.39 = 218.90: elements and percentages of each table."""
+    """2,838.03 - 2,619.14 = 218.89: elements and percentages of each table."""
     milano, alessandria = _march("IT-MI"), _march("IT-AL")
 
     def own(province: str) -> Decimal:
@@ -197,8 +197,8 @@ def test_without_the_work_province_the_provincial_elements_block() -> None:
 
 
 def test_a_province_without_a_table_blocks() -> None:
-    """Aosta has no table in the bundle: its elements and funds are left out."""
-    result = _march("IT-AO")
+    """Trapani has no table in the bundle: its elements and funds are left out."""
+    result = _march("IT-TP")
 
     assert not result.is_payable
     assert ("territorial_table_missing", "territorial_supplement") in {

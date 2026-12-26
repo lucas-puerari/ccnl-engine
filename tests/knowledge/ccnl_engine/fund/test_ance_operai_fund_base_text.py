@@ -8,8 +8,8 @@ indennità territoriale di settore" and, by piecework, "utile minimo contrattual
 di cottimo (8% di cui all'art. 13)".  Sanedil is on "minimo; contingenza; edr;
 its" (verbale of 18 July 2018, p. 10).
 
-March 2026, 176 hours, level 3: 1,971.72 / 173 x 176 = 2,005.91, plus the
-Napoli ITS 1.439 x 176 = 253.26: 2,259.18.
+March 2026, 176 hours, level 3: (8.40 + 3.00) x 176 = 2,006.40, plus the
+Napoli ITS 1.439 x 176 = 253.26: 2,259.66.
 """
 
 from __future__ import annotations
@@ -37,12 +37,12 @@ def _element(code: str, monthly: str) -> tuple[IndividualElement, ...]:
 @pytest.mark.parametrize(
     ("code", "monthly", "province", "expected"),
     [
-        # 200 x 176 / 173 = 203.47 more: 2,462.65 x 1.875%, 0.375%, 0.22221%
-        ("superminimo", "200", "IT-NA", ("46.17", "9.23", "5.47")),
-        # 8% of 1,477.75 = 118.22, not the 203.47 paid: 2,377.40
-        ("utile_cottimo", "200", "IT-NA", ("44.58", "8.92", "5.28")),
-        # under the 8%, what is paid: 100 x 176 / 173 = 101.73: 2,360.91
-        ("utile_cottimo", "100", "IT-NA", ("44.27", "8.85", "5.25")),
+        # 200 x 176 / 173 = 203.47 more: 2,463.13 x 1.875%, 0.375%, 0.22221%
+        ("superminimo", "200", "IT-NA", ("46.18", "9.24", "5.47")),
+        # 8% of 1,478.40 = 118.27, not the 203.47 paid: 2,377.93
+        ("utile_cottimo", "200", "IT-NA", ("44.59", "8.92", "5.28")),
+        # under the 8%, what is paid: 100 x 176 / 173 = 101.73: 2,361.39
+        ("utile_cottimo", "100", "IT-NA", ("44.28", "8.86", "5.25")),
     ],
     ids=["superminimo", "profit_over_the_minimum", "profit_under_the_minimum"],
 )
@@ -62,8 +62,37 @@ def test_the_funds_read_the_actual_pay(
         "quota_nazionale_emp",
     )
     assert tuple(paid[c] for c in codes) == tuple(map(Decimal, expected))
-    # Sanedil: (2,259.18 + EDR 10.33 x 176 / 173) x 0.60%
+    # Sanedil: (2,259.66 + EDR 0.06 x 176) x 0.60%
     assert paid["sanedil_er"] == Decimal("13.62")
+
+
+@pytest.mark.parametrize(
+    ("province", "expected"),
+    [
+        # 13.41 x 176 = 2,360.16, + 203.47: 2,563.63 x 1.87% and 2.80%
+        ("IT-AL", ("47.94", "71.78")),
+        # 1.875% on 12.74 x 176 = 2,242.24 alone; 2.24% on 12.68 x 176 + 203.47
+        ("IT-LE", ("42.04", "54.55")),
+    ],
+)
+def test_the_cassa_and_the_ape_of_two_provinces(
+    province: str, expected: tuple[str, str]
+) -> None:
+    """The words of the two provinces on the superminimo.
+
+    Alessandria (contributi, note on "TOTALE 1"): "retribuzione imponibile del
+    lavoratore (compresi eventuali superminimi)".  Lecce (CIPL 6 December
+    2024, p. 5): the 2.25% on the "elementi della retribuzione del CCNL"; the
+    A.P.E. (p. 6) on those of "punto 3 dell'articolo 24".
+    """
+    result = building_payslip(
+        _WORKER, hours=176, province=province, individual=_element("superminimo", "200")
+    )
+    paid = {
+        i.item_id.replace("_2026-03-regular", ""): i.amount for i in result.pay_items
+    }
+    found = (paid["cassa_edile_contributi_er"], paid["ape_er"])
+    assert found == tuple(map(Decimal, expected))
 
 
 @pytest.mark.parametrize("province", ["IT-BA", "IT-VI"])

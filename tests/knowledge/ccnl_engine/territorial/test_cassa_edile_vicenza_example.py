@@ -21,12 +21,10 @@ Only what the engine computes on the same footing as the example is pinned:
   C.E. 11,96 x 176 x 18,50%" and "accantonamento netto Cassa Edile 14,20%",
   each on the four elements, the EDR in.
 
-Every other printed total is compared in ``test_every_printed_total``, its
-difference explained to the cent.  One cause moves them all: the example
-rounds each hourly element to the cent (minimo 7,56, contingenza 2,99, EDR
-0,06), the engine takes the monthly national amounts over 173: 1,329.98 +
-525.39 + 10.51 against 1,330.56 + 526.24 + 10.56, that is 1.48 less.  The
-others are:
+Every other printed total is compared in ``test_every_printed_total``.  The
+gross is the printed one, 2,598.58: minimo 7,56, contingenza 2,99 and EDR 0,06
+an hour, in cents as the example and Allegato A of the CCNL print them.  What
+differs is explained to the cent:
 
 - the INPS base: the engine rounds it to the euro.  Both add the 15% of
   L. 166/1991 on the same 6.285% of Cassa Edile rates (19.84);
@@ -226,25 +224,22 @@ def _monthly_tax(taxable: Decimal) -> Decimal:
 
 def test_every_printed_total(result: PeriodResult) -> None:
     """Pages 1 and 2, total by total: printed, computed, and why."""
-    # minimo 0.58, contingenza 0.85 and EDR 0.05 of cents in the hourly elements
-    elements = _D("0.58") + _D("0.85") + _D("0.05")
-    riposi = _D("104.20") - _item(result, "riposi_annui_2026-03-regular")
-    cassa = _D("389.42") - _item(result, "cassa_edile_2026-03-regular")
-    assert (riposi, cassa) == (_D("0.08"), _D("0.28"))
+    assert _item(result, "riposi_annui_2026-03-regular") == _D("104.20")
+    assert _item(result, "cassa_edile_2026-03-regular") == _D("389.42")
     gross = result.period_gross
-    assert _D("2598.58") - gross == elements + riposi + cassa
+    assert gross == _D("2598.58")
 
     inps = _item(result, "inps_employee_2026-03-regular")
-    # 2,596.74 - 7.89 + 19.84 = 2,608.69, to 2,609 x 9.49%; printed on 2,610.53
-    assert inps == _D("247.59")
-    assert _D("247.74") - inps == _cents((_D("2610.53") - 2609) * _D("0.0949"))
+    # 2,598.58 - 7.89 + 19.84 = 2,610.53, to 2,611 x 9.49%; printed on 2,610.53
+    assert inps == _D("247.78")
+    assert inps - _D("247.74") == _cents((2611 - _D("2610.53")) * _D("0.0949"))
 
     accrual = _item(result, "cassa_edile_accrual_2026-03-regular")
-    assert _D("298.90") - accrual == _cents(elements * _D("0.142"))
+    assert accrual == _D("298.90")
 
     quota = _item(result, "quota_nazionale_2026-03-regular_emp")
-    # 2,092.97 x 0.22221% against 2,104.96 x 0.22%
-    assert quota == _cents(_D("2092.97") * _D("0.0022221"))
+    # 2,094.40 x 0.22221% against 2,104.96 x 0.22%
+    assert quota == _cents(_D("2094.40") * _D("0.0022221"))
     assert quota - _D("4.63") == _D("0.02")
 
     printed_tax = _monthly_tax(_D("2350.84"))
@@ -252,9 +247,8 @@ def test_every_printed_total(result: PeriodResult) -> None:
     tax = _monthly_tax(gross - inps)
     fixed = _D("7.89") + _D("13.05")
     net = gross - inps - tax - accrual - quota - fixed
-    # 1.84 of gross, less 0.15 of INPS, 0.70 of IRPEF and 0.21 withheld for the
-    # Cassa, and 0.02 of the quota the other way
-    assert _D("1646.99") - net == _D("0.80")
+    # 0.04 of INPS and 0.02 of the quota more, 0.02 of IRPEF less
+    assert _D("1646.99") - net == _D("0.04")
     # the net of the engine differs from it by the tax of the year to date alone
     irpef = _item(result, "irpef_2026-03-regular")
     assert result.period_net == net + tax - irpef

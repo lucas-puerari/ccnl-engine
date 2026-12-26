@@ -6,6 +6,7 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.hourly.models import HourlyPay
+from ccnl_engine.compensation.hourly.rate.models import PrintedHour
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 
@@ -50,3 +51,35 @@ def test_the_percentages_name_the_allowances_of_the_ccnl() -> None:
 
     with pytest.raises(ValueError, match="names unknown allowances"):
         spec.check_names(set(), set())
+
+
+def test_a_percentage_is_named_in_the_error() -> None:
+    """The message says which percentage names the unknown allowance."""
+    spec = load_ccnl("edilizia-ance").parameters.hourly_pay
+    assert spec is not None
+
+    with pytest.raises(
+        ValueError,
+        match=r"hourly_pay percentage 'RIPOSI_ANNUI' names unknown allowances",
+    ):
+        spec.check_names(set(), {"EDR"})
+
+
+def test_the_printed_hour_names_the_allowances_of_the_ccnl() -> None:
+    """A code of the printed table the CCNL does not have stops the load."""
+    spec = _SPEC.model_copy(
+        update={
+            "printed_hour": PrintedHour(
+                allowances=("EDR", "OTHER"),
+                provenance=RuleProvenance(status=ProvenanceStatus.MISSING),
+            )
+        }
+    )
+    levels = {"B4", "D2"}
+    spec.check_names(levels, {"EDR", "OTHER"})
+
+    with pytest.raises(
+        ValueError,
+        match=r"hourly_pay printed_hour names unknown allowances \['OTHER'\]",
+    ):
+        spec.check_names(levels, {"EDR"})

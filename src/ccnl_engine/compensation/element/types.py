@@ -10,7 +10,7 @@ from ccnl_engine.compensation.allowance.rate import apprentice_share
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Collection
     from datetime import date
 
     from ccnl_engine.compensation.models import Allowance
@@ -60,21 +60,31 @@ class MonthlyPayChain:
             allowances=tuple((a, money(v * factor)) for a, v in self.allowances),
         )
 
-    def prorated(self, units: Decimal, divisor: Decimal) -> MonthlyPayChain:
+    def prorated(
+        self, units: Decimal, divisor: Decimal, in_cents: Collection[str] | None = None
+    ) -> MonthlyPayChain:
         """Pay ``units`` of the ``divisor`` units of a monthly pay.
 
         Each component is multiplied by ``units`` before the division, so a
-        quota such as fourteen twenty-sixths is rounded once, to the cent.
+        quota such as fourteen twenty-sixths is rounded once, to the cent;
+        a CCNL that prints the pay of one unit names in ``in_cents`` the
+        allowances whose unit, with that of the base, is itself in cents.
 
         Returns:
             A new chain with every component worth ``units / divisor`` of it.
         """
+
+        def paid(monthly: Decimal, *, printed: bool) -> Decimal:
+            hour = money(monthly / divisor) if printed else None
+            return money(monthly * units / divisor if hour is None else hour * units)
+
         return replace(
             self,
-            base=money(self.base * units / divisor),
-            seniority=money(self.seniority * units / divisor),
+            base=paid(self.base, printed=in_cents is not None),
+            seniority=paid(self.seniority, printed=False),
             allowances=tuple(
-                (a, money(v * units / divisor)) for a, v in self.allowances
+                (a, paid(v, printed=a.code in (in_cents or ())))
+                for a, v in self.allowances
             ),
         )
 
@@ -111,8 +121,7 @@ class MonthlyPayChain:
         Base salary and seniority are always proportionable.  Allowances are
         scaled only when
         :attr:`~ccnl_engine.compensation.models.Allowance.part_time_proportionable` is
-        ``True``; allowances with
-        ``part_time_proportionable=False`` retain their full contractual value.
+        ``True``; the others retain their full contractual value.
 
         Returns:
             A new chain with selectively scaled components.

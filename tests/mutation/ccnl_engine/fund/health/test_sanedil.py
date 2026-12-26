@@ -1,9 +1,9 @@
 """Sanedil, the national health fund of the Edilizia ANCE operai and impiegati.
 
 Level 2, Milano, March 2026.  Operaio, 160 hours: 0.60% of the minimo, the
-ex contingenza and the EDR of the hours, (1,307.31 + 516.43 + 10.33) / 173
-x 160 = 1,696.25, plus the indennità territoriale 1.35 x 160 = 216.00:
-1,912.25 x 0.60% = 11.47, and the INPS solidarity 10% of it, 1.15.  On 100
+ex contingenza and the EDR of the hours, (7.56 + 2.99 + 0.06)
+x 160 = 1,697.60, plus the indennità territoriale 1.35 x 160 = 216.00:
+1,913.60 x 0.60% = 11.48, and the INPS solidarity 10% of it, 1.15.  On 100
 hours the floor of 120 hours: (1,834.07 / 173 + 1.35) x 120 = 1,434.19,
 8.61 and 0.86.  Impiegato: 0.26% of minimo, contingenza, EDR and premio di
 produzione 215.94, 2,050.01 x 0.26% = 5.33 and 0.53.
@@ -106,10 +106,10 @@ def _codes(result: PeriodResult) -> set[str]:
 
 @pytest.mark.census("edilizia-ance")
 def test_the_operaio_share_and_its_solidarity() -> None:
-    """0.60% of 1,912.25 and 10% of it, paid by default with a notice."""
+    """0.60% of 1,913.60 and 10% of it, paid by default with a notice."""
     result = _run()
 
-    assert _sanedil(result) == {"er": Decimal("11.47"), "solidarity": Decimal("1.15")}
+    assert _sanedil(result) == {"er": Decimal("11.48"), "solidarity": Decimal("1.15")}
     (notice,) = [i for i in result.issues if i.code == BY_DEFAULT]
     assert not notice.blocks
     assert notice.fact == "contractual_funds"
@@ -134,13 +134,13 @@ def test_an_hour_short_of_the_floor() -> None:
 def test_the_hours_with_the_festivita_reach_the_floor() -> None:
     """112 hours and one festività of 8 are 120 paid hours: no floor.
 
-    (1,307.31 + 516.43 + 10.33) x 120 / 173 = 1,272.07 and 1.35 x 112 =
-    151.20 of territorial: 1,423.27 x 0.60% = 8.54; the floor would read
+    (7.56 + 2.99 + 0.06) x 120 = 1,273.20 and 1.35 x 112 =
+    151.20 of territorial: 1,424.40 x 0.60% = 8.55; the floor would read
     120 hours of the territorial too, 8.61.
     """
     result = _run(hours=Decimal(112), holidays=PaidHolidayDays(1))
 
-    assert _sanedil(result)["er"] == Decimal("8.54")
+    assert _sanedil(result)["er"] == Decimal("8.55")
 
 
 @pytest.mark.census("edilizia-ance-impiegati")
@@ -171,10 +171,10 @@ def test_the_impiegato_share_on_the_termination_ratei() -> None:
 
 
 def test_the_operaio_share_ignores_the_termination_ratei() -> None:
-    """Sanedil of the operai is not due on the extra months: 11.47 still."""
+    """Sanedil of the operai is not due on the extra months: 11.48 still."""
     result = _run(ended_on=date(2026, 3, 31))
 
-    assert _sanedil(result) == {"er": Decimal("11.47"), "solidarity": Decimal("1.15")}
+    assert _sanedil(result) == {"er": Decimal("11.48"), "solidarity": Decimal("1.15")}
 
 
 def test_an_employer_stating_its_funds_without_sanedil_pays_none() -> None:
@@ -182,7 +182,7 @@ def test_an_employer_stating_its_funds_without_sanedil_pays_none() -> None:
     named = _run(funds=frozenset({"sanedil"}))
     left_out = _run(funds=frozenset())
 
-    assert _sanedil(named) == {"er": Decimal("11.47"), "solidarity": Decimal("1.15")}
+    assert _sanedil(named) == {"er": Decimal("11.48"), "solidarity": Decimal("1.15")}
     assert BY_DEFAULT not in _codes(named)
     assert _sanedil(left_out) == {}
     assert BY_DEFAULT not in _codes(left_out)

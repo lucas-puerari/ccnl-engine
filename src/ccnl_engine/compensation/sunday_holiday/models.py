@@ -137,6 +137,9 @@ class SundayHolidayPay(BaseModel):
             absence and any other cause imputable to the worker).
         former_days: Days no longer a holiday whose service is paid a further
             daily quota (:mod:`~.further.rules`; Portieri art. 79, nota).
+        former_days_by_hour: Days no longer a holiday (``MM-DD``) paid as the hours
+            of one, out of the percentages, to a worker paid by the hour
+            (:mod:`~.former.services`; Edilizia ANCE art. 17: 4 November).
         paid_in_sickness: Whether a listed holiday in a sickness is paid a
             further daily quota beside the pay of the sickness (art. 79 c. 4).
         permit_on_request: Day codes whose further day the worker may take as a
@@ -177,6 +180,7 @@ class SundayHolidayPay(BaseModel):
     unpaid_in_suspension: tuple[str, ...] = ()
     unpaid_reasons: tuple[str, ...] = (DISCIPLINARY_SUSPENSION,)
     former_days: tuple[str, ...] = ()
+    former_days_by_hour: tuple[str, ...] = ()
     paid_in_sickness: bool = False
     permit_on_request: tuple[str, ...] = ()
     statutory_only_roles: tuple[str, ...] = ()

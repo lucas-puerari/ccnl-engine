@@ -143,6 +143,7 @@ def _hourly_basis(
             holiday_hours,
             paid,
             elements_unknown=rate is not None and request.hourly_pay_elements is None,
+            in_cents=printed.allowances if (printed := spec.printed_hour) else None,
         ),
     )
 

@@ -89,7 +89,7 @@ def with_level_hours(
         divisor = _divisor(level, request, contract, repo) or basis.divisor
         if chain.base / divisor <= own:
             _reject(f"level {level.code} pays no more than the level of the employment")
-        levels.append(LevelPay(level.code, item.hours, chain, divisor))
+        levels.append(LevelPay(level.code, item.hours, chain, divisor, basis.in_cents))
     ccnl = contract.ccnl
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     rule: Rule = (f"{name}:hourly_pay.higher_duties", spec.higher_duties)

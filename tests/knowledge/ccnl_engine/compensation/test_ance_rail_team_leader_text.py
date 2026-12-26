@@ -7,9 +7,9 @@ cui al punto 3) dell'art. 24 spettanti all'operaio specializzato [...] Quando la
 mansione di caposquadra si esercita su più gruppi di operai la maggiorazione è
 riconosciuta nella misura del 14%".
 
-March 2026, 176 hours at level 3: 1,971.72 / 173 x 176 = 2,005.91, and at Napoli
-253.26 more of indennità territoriale, 2,259.18.  Art. 24 n. 4 (p. 30) puts the
-supplement in the base of the 18.5%: 371.09 and 14% more, 423.05.
+March 2026, 176 hours at level 3: 11.40 x 176 = 2,006.40, and at Napoli
+253.26 more of indennità territoriale, 2,259.66.  Art. 24 n. 4 (p. 30) puts the
+supplement in the base of the 18.5%: 371.18 and 14% more, 423.14.
 """
 
 from __future__ import annotations
@@ -29,11 +29,11 @@ _SEVERAL = "caposquadra_armamento_piu_gruppi"
 @pytest.mark.parametrize(
     ("role", "province", "supplement", "cassa"),
     [
-        (_ONE, None, "200.59", "408.20"),
-        (_ONE, "IT-NA", "225.92", "459.74"),
-        (_SEVERAL, None, "280.83", "423.05"),
-        # 18.5% of 2,259.18 x 1.14 = 476.46
-        (_SEVERAL, "IT-NA", "316.28", "476.46"),
+        (_ONE, None, "200.59", "408.29"),
+        (_ONE, "IT-NA", "225.92", "459.83"),
+        (_SEVERAL, None, "280.83", "423.14"),
+        # 18.5% of 2,259.66 x 1.14 = 476.55
+        (_SEVERAL, "IT-NA", "316.28", "476.55"),
     ],
     ids=["one_group", "one_group_napoli", "several_groups", "several_groups_napoli"],
 )

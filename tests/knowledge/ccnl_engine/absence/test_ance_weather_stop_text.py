@@ -179,9 +179,9 @@ def test_the_advance_stops_at_150_hours(pending: int, advance: str) -> None:
 def test_the_contributions_are_on_the_pay_of_the_firm_alone() -> None:
     """The advance is out of the INPS base; the TFR counts the whole hour.
 
-    168 hours are 2,373.77 of pay and 176 are 2,486.81.  The TFR takes 176 hours
+    168 hours are 2,374.39 of pay and 176 are 2,487.46.  The TFR takes 176 hours
     in both months (art. 2120 c. 3 c.c.), less 0.50% of the contributions base:
-    0.57 less of it when 113.04 of pay are missing.
+    0.57 less of it when 113.07 of pay are missing.
     """
     whole = building_payslip(_THIRD, hours=176)
     stopped = building_payslip(_THIRD, hours=168, events=_stop((3, "8", "0")))
@@ -189,8 +189,8 @@ def test_the_contributions_are_on_the_pay_of_the_firm_alone() -> None:
     assert (
         stopped.contribution_breakdown.employee == short.contribution_breakdown.employee
     )
-    assert tfr_quota(whole) == Decimal("170.99")
-    assert tfr_quota(stopped) == Decimal("171.56")
+    assert tfr_quota(whole) == Decimal("171.03")
+    assert tfr_quota(stopped) == Decimal("171.60")
     assert stopped.period_net > short.period_net
 
 
