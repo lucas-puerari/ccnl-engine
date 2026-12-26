@@ -96,7 +96,7 @@
       {
         "kind": "info",
         "capability": "bilateral_funds",
-        "text": "CASSA EDILE: the operai are paid by the hour (Art. 25 point 1 and Art. 14: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 7 in cash and the 18.5% of Art. 21 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Cassa Edile, 14.20% of the base withheld from the net pay (Allegato B); both on the Art. 25 point 3 elements of the ordinary hours and of the 8 hours of each holiday of Art. 20 point 3. The impiegati are paid 14 months (Art. 63 and 64), the operai 12. The run pays the contributions the national text fixes (parameters.health_funds): 2.25% of Art. 43 (1.875% of the firm, 0.375% of the operaio), the quota nazionale of Allegato E, formazione e sicurezza 1%, qualificazione del settore 0.20%, prepensionamenti 0.20%, FIO 0.10%, FAQS 2.00 a month, Sanedil. An employer that names its funds in EmployerProfile.contractual_funds pays those alone. The A.P.E. contribution of Art. 31 (on 160 hours at least since 1 October 2024), the RLST, the territorial quota di adesione and the lower rates of the virtuous firms are of each territory: the caller states them with a BilateralFundEvent that names the fund."
+        "text": "CASSA EDILE: the operai are paid by the hour (Art. 25 point 1 and Art. 14: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 7 in cash and the 18.5% of Art. 21 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Cassa Edile, 14.20% of the base withheld from the net pay (Allegato B); both on the Art. 25 point 3 elements of the ordinary hours and of the 8 hours of each holiday of Art. 20 point 3. The impiegati are paid 14 months (Art. 63 and 64), the operai 12. The run pays the contributions the national text fixes (parameters.health_funds): 2.25% of Art. 43 (1.875% of the firm, 0.375% of the operaio), the quota nazionale of Allegato E, formazione e sicurezza 1%, qualificazione del settore 0.20%, prepensionamenti 0.20%, FIO 0.10% (nothing in 2026 and 2027, accord of 8 October 2025 point 10), FAQS 2.00 a month, Sanedil, and the A.P.E. of Art. 31 at the rate of the region of PeriodFacts.work_province (territorial tables edilizia-artigianato, on 160 hours at least). An employer that names its funds in EmployerProfile.contractual_funds pays those alone. The RLST, the territorial quota di adesione and the lower rates of the virtuous firms are of each territory: the caller states them with a BilateralFundEvent that names the fund."
       },
       {
         "kind": "info",
@@ -105,7 +105,7 @@
       },
       {
         "kind": "info",
-        "text": "INPS contribution rates from 2026-artigianato.json (artigianato sector). The 18.5% Cassa Edile accrual of the operai is in the INPS base (parameters.hourly_pay); the provincial Cassa Edile contributions are stated by the employer."
+        "text": "INPS contribution rates from 2026-artigianato.json (artigianato sector). The 18.5% Cassa Edile accrual of the operai is in the INPS base (parameters.hourly_pay); the contributions a province adds to the national ones are stated by the employer."
       },
       {
         "kind": "info",
@@ -121,7 +121,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of the sector is the FSBA, paid outside INPS (F24, code EBNA), not part of the INPS employer rate."
+        "text": "APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of a firm of the building activity is the CIGO (D.Lgs. 148/2015 art. 10 c. 1 lett. m: 'imprese industriali e artigiane dell'edilizia e affini'), charged when EmployerProfile.activity says so; without that fact the run charges the FSBA of the other crafts (paid outside INPS, F24, code EBNA) and says so with the issue cigo_activity_unknown."
       },
       {
         "kind": "info",
@@ -142,6 +142,14 @@
         "kind": "info",
         "text": "TERMINATION NOTICE: art. 33 (operai, 7 or 10 working days) and art. 72 (impiegati by level and service, from the middle or the end of the month with the days before it added, halved on resignation). Levels 1 to 5 hold operai and impiegati: Employment.category states the worker's (art. 77, PDF p. 102). Without it the run is priced as an impiegato, as in the other two CCNLs of the construction sector, and it is not payable: an issue asks for the category, and the notice is not computed. A greater notice ad personam kept from earlier contracts, and the receiving party's right to cut the notice short, are not modelled.",
         "capability": "termination_notice"
+      },
+      {
+        "kind": "info",
+        "text": "STATED BY THE EMPLOYER: the hours of union bodies and of assembly of an operaio (Art. 91, PDF pp. 134-135: eight a month and ten a year), counted in PeriodFacts.ordinary_hours_worked; the damages withheld (Arts. 32, 60 and 88 F, pp. 61, 90 and 133; at most a tenth of the stipendio minimo a month for an impiegato) and an advance of the wage guarantee refused by INPS (Art. 12, p. 35), as a PersonalWithholding of kind EMPLOYER_ADVANCE; the EVR and the allowances of the local agreement (Art. 42, pp. 72-75), as second-level elements; the integration up to the pay of the province of the works (Art. 24 A, p. 48), as the ITS of that province. The engine checks none of these limits."
+      },
+      {
+        "kind": "info",
+        "text": "CUSTODI, GUARDIANI, PORTINAI, FATTORINI, USCIERI, INSERVIENTI (Art. 8 A, PDF p. 33): their minimi are those of the lettera b) of the table, which no signed text after the one of 1 October 2004 prints. The engine pays them as the operaio comune of level 1, which in 2026 is about 1.13 an hour more than 90% of it on 208 hours, the measure of 2004."
       }
     ]
   },
@@ -5108,21 +5116,28 @@
             "valid_until": "2026-01-01",
             "value": "2147.21",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "edilizia-artigianato-cna",
-                  "title": "edilizia-artigianato-cna",
-                  "kind": "rivista",
-                  "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                  "document_id": "edilizia-artigianato-cna-tables-0c6e4b8d",
+                  "title": "edilizia-artigianato-cna: tabelle retributive (feneal-2025.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                  "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
                 },
-                "section": "Tabella retributiva"
+                "page": "156",
+                "section": "Allegato A — NUOVI MINIMI, importi mensili",
+                "quote": "7° 205          364,90        153,75         71,75        71,75        67,65       2.147,21       2.218,96       2.290,71       2.358,36"
               },
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "effective_from": "2025-05-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-11-07T20:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-07-ai-edilizia-artigianato-cna-tables"
               }
             }
           },
@@ -5131,21 +5146,28 @@
             "valid_until": "2027-01-01",
             "value": "2218.96",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "edilizia-artigianato-cna",
-                  "title": "edilizia-artigianato-cna",
-                  "kind": "rivista",
-                  "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                  "document_id": "edilizia-artigianato-cna-tables-0c6e4b8d",
+                  "title": "edilizia-artigianato-cna: tabelle retributive (feneal-2025.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                  "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
                 },
-                "section": "Tabella retributiva"
+                "page": "156",
+                "section": "Allegato A — NUOVI MINIMI, importi mensili",
+                "quote": "7° 205          364,90        153,75         71,75        71,75        67,65       2.147,21       2.218,96       2.290,71       2.358,36"
               },
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-11-07T20:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-07-ai-edilizia-artigianato-cna-tables"
               }
             }
           },
@@ -5154,21 +5176,28 @@
             "valid_until": "2028-01-01",
             "value": "2290.71",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "edilizia-artigianato-cna",
-                  "title": "edilizia-artigianato-cna",
-                  "kind": "rivista",
-                  "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                  "document_id": "edilizia-artigianato-cna-tables-0c6e4b8d",
+                  "title": "edilizia-artigianato-cna: tabelle retributive (feneal-2025.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                  "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
                 },
-                "section": "Tabella retributiva"
+                "page": "156",
+                "section": "Allegato A — NUOVI MINIMI, importi mensili",
+                "quote": "7° 205          364,90        153,75         71,75        71,75        67,65       2.147,21       2.218,96       2.290,71       2.358,36"
               },
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "effective_from": "2027-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-11-07T20:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-07-ai-edilizia-artigianato-cna-tables"
               }
             }
           },
@@ -5177,21 +5206,28 @@
             "valid_until": null,
             "value": "2358.36",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "edilizia-artigianato-cna",
-                  "title": "edilizia-artigianato-cna",
-                  "kind": "rivista",
-                  "url": "https://www.ediltecnico.it/ccnl-edilizia-artigianato-novita-su-campo-di-applicazione-classificazione-personale-e-apprendistato/"
+                  "document_id": "edilizia-artigianato-cna-tables-0c6e4b8d",
+                  "title": "edilizia-artigianato-cna: tabelle retributive (feneal-2025.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                  "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
                 },
-                "section": "Tabella retributiva"
+                "page": "156",
+                "section": "Allegato A — NUOVI MINIMI, importi mensili",
+                "quote": "7° 205          364,90        153,75         71,75        71,75        67,65       2.147,21       2.218,96       2.290,71       2.358,36"
               },
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "effective_from": "2028-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-11-07T20:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-07-ai-edilizia-artigianato-cna-tables"
               }
             }
           }
@@ -6414,7 +6450,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
     "verification_status": "unverified",
-    "source_hash": "7f37ff98dde4de4582a51f0e694251b4593ffa6a1778896e72781c8fe108a74b",
+    "source_hash": "5db9bc2e739424359901511ed9594de9ca35de1ab05a160f0c4b093528c53f55",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10968,6 +11004,72 @@
           "The 8% of the cash, the 25% of the direttivi, the 7.75 of the tunnels, the 5% of the graduates and the 8% of the diplomati were missing.",
           "DECLARED READING: the 8% of the diplomati is due at levels 3 and 4.",
           "OPEN: Art. 53 a gives the impiegati the caisson rates of the operai, which Art. 23 of this text does not print."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-edilizia-crafts-fnape",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The accord of 8 October 2025 (Allegato 49 of the coordinated text of the industry, PDF pp. 330-336), signed by the four crafts associations too: the regional rates of the APE and the FIO.",
+        "independence": "same_process",
+        "checked": [
+          "meta.territorial_family",
+          "parameters.health_funds.7.employer.rate"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "The APE contribution of the firm was stated by the caller alone: 107 provinces have now the rate of their region, 59.11 a month at level 3 in Veneto and 47.25 in Lazio.",
+          "The 0.10% of the FIO was charged in 2026: points 10 of the accord suspends it from 1 January 2026 to 31 December 2027.",
+          "DECLARED READING: the APE rate the firm pays to its Cassa Edile is the one the Cassa pays to the fund; no table of a crafts Cassa was read."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-edilizia-artigianato-cna-open-rows",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clauses with no census row or an open one, article by article on the print of 20 May 2025: Arts. 5 to 26, 32, 40 to 42, 48 to 62, 65, 77, 78, 80 to 91, Allegati F, L, M, Q, R, S and the annexes of 2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.fine_caps",
+          "parameters.hourly_pay.percentages.0.excluded",
+          "parameters.hourly_pay.percentages.1.excluded",
+          "parameters.hourly_pay.percentages.2.excluded",
+          "parameters.hourly_pay.holiday_hours_by_week",
+          "levels.7.base_salary",
+          "coverage.notes.3.text",
+          "coverage.notes.5.text",
+          "coverage.notes.9.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+            "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "The EVR and the allowances of the place entered the 4.95% and the 18.5% of an operaio: 20.28 on an EVR of 86.50.",
+          "A fine was cut to the four hours of the law, not to the three of Art. 88, nor to the three of the retribuzione base of Art. 87.",
+          "Note 9 named the FSBA as the fund of the sector: a building firm pays the CIGO.",
+          "OPEN: the minimi of the lettera b) of the table are in no signed text after 2004."
         ]
       }
     ]

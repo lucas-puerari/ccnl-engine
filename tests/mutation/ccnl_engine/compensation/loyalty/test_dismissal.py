@@ -26,6 +26,8 @@ from ccnl_engine.period.services import (
 from ccnl_engine.run.models import PayrollRun, RunKind
 from ccnl_engine.run.types import PeriodId
 
+pytestmark = pytest.mark.census("edilizia-artigianato-cna")
+
 
 def _run(
     cause: TerminationCause | None = TerminationCause.DISMISSAL,

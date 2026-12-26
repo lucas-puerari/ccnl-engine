@@ -113,7 +113,7 @@ def test_cna_sickness_accrues_the_cassa_on_the_sick_days() -> None:
         (_CNA, "13.35", "49.91", "38.31"),
         (_ANCPL, "13.49", "50.43", "38.71"),
     ],
-    ids=["cna", "ancpl"],
+    ids=[_CNA, _ANCPL],
 )
 def test_short_illness_pays_the_riposi_of_its_carenza(
     ccnl: str, riposi: str, cassa: str, accrual: str

@@ -12,7 +12,13 @@ CCNL edilizia artigianato, print of 20 May 2025 (PDF 0c6e4b8d8ade...), PDF pages
   suspension of over two weeks for another reason the operaio leaves "con diritto
   alla corresponsione dell'indennità sostitutiva del preavviso";
 - art. 91 (p. 134): up to eight hours a month for a union body at the "normale
-  retribuzione", ordinary hours of an operaio.
+  retribuzione", ordinary hours of an operaio;
+- art. 24 (p. 48): with the night away "l'operaio non ha diritto alla diaria", board
+  and lodging are refunded; the pay of the province of the site, when higher, is an
+  "indennità territoriale temporanea": its ITS, 0.30 an hour more here, in the 4.95%
+  and in the 18.5% as any ITS;
+- art. 16 (p. 37): the profit of a cottimo, 8% of the minimo, 5% for a concottimista;
+- art. 84 (p. 130): the cost of the territorial safety representative is set locally.
 """
 
 from __future__ import annotations
@@ -22,11 +28,19 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine import PayrollRun
+from ccnl_engine.compensation.individual.inputs import IndividualElement
 from ccnl_engine.employment.period.inputs import TerminationCause
-from ccnl_engine.events import DisciplinaryFineEvent
+from ccnl_engine.events import (
+    BilateralFundEvent,
+    DisciplinaryFineEvent,
+    TravelAllowanceEvent,
+)
 from ccnl_engine.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
+    SecondLevelAgreement,
+    SecondLevelElement,
     WorkerCategory,
 )
 from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
@@ -106,3 +120,90 @@ def test_the_hours_of_a_union_body_are_ordinary() -> None:
     """Eight hours of permit and 165 of work are the pay of 173."""
     permit = building_payslip(_THIRD, hours=165 + 8)
     assert permit.period_gross == Decimal("2410.91")
+
+
+@pytest.mark.parametrize("role", ["", " armamento_ferroviario"], ids=["site", "rail"])
+def test_a_night_away_pays_the_expenses_alone(role: str) -> None:
+    """90.00 of board and lodging refunded, no diaria."""
+    night = TravelAllowanceEvent(
+        date(2026, 3, 10),
+        1,
+        outside_municipality=True,
+        meals_lodging="both",
+        overnight=True,
+        documented_expenses=Decimal(90),
+        worked_hours=Decimal(8),
+    )
+    plain = building_payslip(_THIRD + role, hours=173)
+    paid = building_payslip(_THIRD + role, hours=173, events=(night,))
+    assert paid.period_gross == plain.period_gross
+
+
+@pytest.mark.parametrize(("site", "more"), [("1.10", "64.07"), ("0.80", "0.00")])
+def test_the_pay_of_the_province_of_the_site(site: str, more: str) -> None:
+    """The employer states the higher ITS: 0.30 x 173 = 51.90, and 23.45% of it."""
+
+    def month(hourly: str) -> Decimal:
+        its = SecondLevelElement(
+            code="its",
+            monthly=Decimal(hourly) * 173,
+            agreement=SecondLevelAgreement.TERRITORIAL,
+            valid_from=date(2025, 1, 1),
+        )
+        return building_payslip(_THIRD, hours=173, elements=(its,)).period_gross
+
+    assert month(site) - month("0.80") == Decimal(more)
+
+
+def test_the_safety_representative_costs_the_firm_alone() -> None:
+    """5.10 of the local agreement."""
+    local = BilateralFundEvent(date(2026, 3, 31), Decimal(0), Decimal("5.10"))
+    plain = building_payslip(_THIRD, hours=173)
+    paid = building_payslip(_THIRD, hours=173, events=(local,))
+    assert paid.period_gross == plain.period_gross
+    charged = {i.item_id: i.amount for i in paid.pay_items}
+    for item in plain.pay_items:
+        charged.pop(item.item_id)
+    assert list(charged.values()) == [Decimal(0), Decimal("5.10")]
+    assert paid.period_net == plain.period_net
+
+
+@pytest.mark.parametrize(
+    ("role", "profit", "least"),
+    [
+        ("", "114.13", "114.14"),
+        ("", "114.14", None),
+        (" concottimista", "71.33", "71.34"),
+        (" concottimista", "71.34", None),
+    ],
+    ids=["under_8", "at_8", "helper_under_5", "helper_at_5"],
+)
+def test_a_profit_under_the_minimum_is_said(
+    role: str, profit: str, least: str | None
+) -> None:
+    """Art. 16 (p. 37): 8% of 1,426.72, 5% for a concottimista."""
+    result = building_payslip(
+        _THIRD + role,
+        hours=173,
+        individual=(
+            IndividualElement("utile_cottimo", Decimal(profit), extra_months=False),
+        ),
+    )
+    said = [n.message for n in result.notices if n.code == "piecework_below_minimum"]
+    assert len(said) == (0 if least is None else 1)
+    assert all(f"guarantees {least} at full time" in m for m in said)
+
+
+def test_the_premio_di_produzione_of_the_place() -> None:
+    """Art. 50 (p. 85): 200.00 of the place, in the month and in the tredicesima."""
+    premio = SecondLevelElement(
+        code="premio_produzione",
+        monthly=Decimal(200),
+        agreement=SecondLevelAgreement.TERRITORIAL,
+        valid_from=date(2025, 1, 1),
+    )
+    for run in (None, PayrollRun.thirteenth(2026, 12)):
+        month = 3 if run is None else 12
+        plain = building_payslip(_FIFTH, month, run=run)
+        paid = building_payslip(_FIFTH, month, run=run, elements=(premio,))
+        assert paid.period_gross - plain.period_gross == Decimal(200)

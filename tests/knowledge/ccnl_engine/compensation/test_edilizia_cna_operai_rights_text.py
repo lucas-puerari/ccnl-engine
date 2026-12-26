@@ -108,17 +108,17 @@ def test_a_recovered_hour_is_an_ordinary_one() -> None:
 @pytest.mark.parametrize(
     ("role", "event", "quota"),
     [
-        ("", None, "166.51"),
-        ("", OvertimeEvent(event_date=_DAY, hours=Decimal(10)), "165.75"),
-        (" caposquadra", None, "168.68"),
-        (" armamento_ferroviario", None, "186.65"),
-        ("", HardshipWorkEvent(_DAY, Decimal(8), ("pioggia_neve",)), "166.50"),
+        ("", None, "166.48"),
+        ("", OvertimeEvent(event_date=_DAY, hours=Decimal(10)), "165.72"),
+        (" caposquadra", None, "168.65"),
+        (" armamento_ferroviario", None, "186.62"),
+        ("", HardshipWorkEvent(_DAY, Decimal(8), ("pioggia_neve",)), "166.46"),
         (
             "",
             HardshipWorkEvent(
                 _DAY, Decimal(8), (_GALLERY,), local_rates={_GALLERY: Decimal("0.18")}
             ),
-            "167.63",
+            "167.60",
         ),
     ],
     ids=["month", "overtime", "caposquadra", "rail_site", "rain", "gallery"],
@@ -126,7 +126,7 @@ def test_a_recovered_hour_is_an_ordinary_one() -> None:
 def test_the_tfr_of_the_list_of_art_38(
     role: str, event: WorkEvent | None, quota: str
 ) -> None:
-    """The elements of the list over 13.5, less the 0.50%."""
+    """The elements of the list over 13.5, less the 0.50% (the APE in its base)."""
     result = building_payslip(
         _THIRD + role,
         hours=173,
