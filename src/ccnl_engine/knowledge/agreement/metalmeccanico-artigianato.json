@@ -2843,7 +2843,44 @@
             }
           ]
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "4",
+          "category": "impiegato",
+          "after_months": 6,
+          "subsectors": [
+            "odontotecnica"
+          ],
+          "condition": "who are typists, switchboard operators or archivists and hold a certificate under L. 845/1978",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-www-ebna-it-wp-content-uploads-2026-05-ebna-ccnl-2026-pdf",
+                "title": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "kind": "associazione",
+                "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+                "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+              },
+              "page": "95",
+              "section": "Art. 17 quater - Classificazione Odontotecnica, 5a categoria",
+              "quote": "Dattilografi, centralinisti telefonici, archivisti che se in possesso di attestato ai sensi della legge n. 845/1978 passano automaticamente alla categoria superiore dopo 6 mesi."
+            },
+            "transformation": "Odontotecnica, office roles of category 5 alone. The job and the certificate are not facts of the run: from the month the six months end the run says so, and the caller states level 4 (1,584.00 against 1,517.02 a month in March 2026, 66.98 more).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-26T21:11:31Z",
+              "effective_from": "2024-11-19",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-26T21:11:31Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-26-ai-metal-crafts-uncovered-clauses"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "4",
@@ -8426,7 +8463,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "607f46faf7980d24c7bfaed0f439090318294b4aff2db932e147b92ee9932015",
+    "source_hash": "f8b2da4005522223530dc29396838140688de34a0bd3d5a391672a64124c6951",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10681,18 +10718,19 @@
               "section": "Art. 18 bis - Festività, operai",
               "quote": "Le festività che coincidono con la domenica saranno retribuite nella misura di 1/6 dell’orario contrattuale. Per quanto riguarda la festività la cui celebrazione è spostata alla domenica precedente (4 novembre), il lavoratore beneficerà del trattamento economico previsto per le festività che coincidono con la domenica. d) Il giorno del S. Patrono del luogo ove ha sede l’impresa. Qualora la festività del S. Patrono del luogo coincida con altra festività le parti stabiliranno lo spostamento delle festività ad altra data od il pagamento della stessa."
             },
-            "transformation": "Operai: each holiday on a Sunday, and 4 November, is paid a sixth of the contractual week (40 hours) at the hourly pay, the month over 173. DECLARED READING, the patron saint: the sentence on the Sundays names no point, and a patron saint that falls on another holiday, as a Sunday is (point a), is moved or paid; so it is paid too, 67.13 euro at level 4 in November 2026. The other reading ties the sentence to the points b) and c) of the one before it and pays none.",
+            "transformation": "Operai: each holiday on a Sunday, and 4 November, is paid a sixth of the contractual week (40 hours) at the hourly pay, the month over 173. DECLARED READING, the patron saint: the sentence on the Sundays names no point, and a patron saint that falls on another holiday, as a Sunday is (point a), is moved or paid; so it is paid too, 67.13 euro at level 4 in November 2026. The other reading ties the sentence to the points b) and c) of the one before it and pays none. The patron saint on another holiday of the list is paid at the same rate, since the run knows of no other date: the text names no rate for it, and eight hours in place of a sixth of the week would be 13.43 euro more at level 4 in December 2026. A holiday moved by the parties is not paid here: the caller states the new date as the day of the patron.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T20:30:52Z",
+              "extraction_timestamp": "2026-12-26T21:11:31Z",
               "effective_from": "2024-11-19",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T20:30:52Z",
+              "verified_at": "2026-12-26T21:11:31Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
+              "review_id": "2026-12-26-ai-metal-crafts-uncovered-clauses"
             }
-          }
+          },
+          "on_coincident_holiday": true
         }
       }
     },

@@ -211,6 +211,35 @@ def test_from_the_sixth_level_to_the_fifth(
 
 
 @pytest.mark.parametrize(
+    ("sector", "category", "hired", "told"),
+    [
+        ("odontotecnica", WorkerCategory.IMPIEGATO, date(2025, 9, 30), True),
+        ("odontotecnica", WorkerCategory.IMPIEGATO, date(2025, 10, 1), False),
+        ("odontotecnica", WorkerCategory.OPERAIO, date(2025, 9, 1), False),
+        ("metalmeccanica", WorkerCategory.IMPIEGATO, date(2025, 9, 1), False),
+    ],
+    ids=["six-months", "ends-on-1-april", "operaio", "another-sector"],
+)
+def test_the_dental_clerk_with_a_certificate(
+    sector: str, category: WorkerCategory, hired: date, *, told: bool
+) -> None:
+    """P. 95: to category 4 after 6 months, 1,584.00 against 1,517.02 in March.
+
+    The certificate is not a fact of the run: it says so and keeps level 5.
+    """
+    result = crafts_run(
+        sector=sector,
+        level="5",
+        category=category,
+        employment_period=EmploymentPeriod(hired, None),
+    )
+    found = [i.message for i in result.issues if i.code == "level_passage_reached"]
+
+    assert bool(found) is told
+    assert all("4 is 66.98 a month higher" in message for message in found)
+
+
+@pytest.mark.parametrize(
     ("hired", "asked"),
     [(date(2025, 6, 1), False), (date(2025, 5, 1), True), (date(2020, 1, 1), True)],
     ids=["nine-months", "ten-months", "years-later"],

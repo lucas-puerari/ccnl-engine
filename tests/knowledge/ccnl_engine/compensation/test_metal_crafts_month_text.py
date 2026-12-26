@@ -221,6 +221,11 @@ def test_the_thirteenth_of_an_apprentice() -> None:
         (11, _IMPIEGATO, "06-24", "1876.15"),
         (11, _OPERAIO, "11-08", "1943.54"),
         (11, _IMPIEGATO, "11-08", "1943.16"),
+        (11, _OPERAIO, "11-01", "1943.54"),
+        (11, _IMPIEGATO, "11-01", "1943.16"),
+        (12, _OPERAIO, "12-08", "1822.70"),
+        (12, _IMPIEGATO, "12-08", "1755.57"),
+        (12, _OPERAIO, "12-07", "1755.57"),
     ],
     ids=[
         "san-francesco-is-not-in-the-list",
@@ -228,6 +233,11 @@ def test_the_thirteenth_of_an_apprentice() -> None:
         "impiegato",
         "operaio-patron",
         "impiegato-patron",
+        "operaio-patron-on-the-same-sunday",
+        "impiegato-patron-on-the-same-sunday",
+        "operaio-patron-on-another-holiday",
+        "impiegato-patron-on-another-holiday",
+        "operaio-patron-on-a-monday",
     ],
 )
 def test_the_holidays_on_a_sunday(
@@ -236,7 +246,9 @@ def test_the_holidays_on_a_sunday(
     """1 November 2026 is a Sunday and keeps 4 November: two quotas.
 
     An operaio 2 x 40 / 6 x 10.070173 = 134.27; an impiegato 2 x 1,742.14 / 26 =
-    134.01; 67.13 and 67.01 more for a patron saint of Sunday 8 November.
+    134.01; 67.13 and 67.01 more for a patron saint of Sunday 8 November, or of 1
+    November itself.  On Tuesday 8 December the operaio has the pay of the saint
+    (p. 109), "lo spostamento ... od il pagamento"; the impiegato another day.
     """
     result = crafts_run(
         month=month, category=category, firm={"patron_saint_day": patron}
