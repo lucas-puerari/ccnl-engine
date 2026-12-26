@@ -68,7 +68,7 @@
       },
       {
         "kind": "info",
-        "text": "additional_months: 13, the tredicesima of art. 38, paid by 20 December. The CCNL names no quattordicesima."
+        "text": "additional_months: 13, the tredicesima of art. 38, paid by 20 December."
       },
       {
         "kind": "info",
@@ -84,7 +84,7 @@
       },
       {
         "kind": "info",
-        "text": "GAP OF 2025: the renewal of 2025 names a 'periodo di carenza contrattuale (dal 1° gennaio 2025 al 31 dicembre 2025)' (p. 6) and its increases start on 1 January 2026. The tabellare has no tranche between 1 December 2024 and 31 December 2025; the una tantum of the renewal covers that year. The renewal prints the seventh tranche of December 2029."
+        "text": "GAP OF 2025: the renewal of 2025 names a 'periodo di carenza contrattuale (dal 1° gennaio 2025 al 31 dicembre 2025)' (p. 6) and its increases start on 1 January 2026. The tabellare has no tranche between 1 December 2024 and 31 December 2025; the una tantum of the renewal is for that year, for the workers in force on the day of the signature (pp. 6-7). The renewal prints the seventh tranche of December 2029."
       },
       {
         "kind": "info",
@@ -103,11 +103,11 @@
       },
       {
         "kind": "info",
-        "text": "LEVEL 2 SCATTO: 26.85 EUR, read on the signed table of art. 39 (CCNL 18 settembre 2014, FILCAMS copy, PDF p. 22, scanned: '2° 26,85 EURO')."
+        "text": "LEVEL 2 SCATTO: 26.85 EUR, read on the signed table of art. 39 (CCNL 18 settembre 2014, PDF p. 22, scanned: '2° 26,85 EURO')."
       },
       {
         "kind": "source",
-        "text": "INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json)."
+        "text": "INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table read confirms: the INPS tables of 2007, 2012 and 2014 split them by component, and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2014 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json)."
       },
       {
         "kind": "info",
@@ -123,7 +123,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP TRACKS: a level with several candidate tracks (L5: tracks 1 and 3; L4: 3 and 4; L3: 2 and 4) raises OutOfScopeError ambiguous_track unless Apprentice.track names the track.",
+        "text": "APPRENTICESHIP TRACKS (accordo of 27 October 2022, PDF pp. 19-20): the text sets the length by the job, and by the level (4 to 2) only for the impiegati; the levels of the tracks of the other groups are a reading of the jobs. A level with several candidate tracks (L5: tracks 1 and 3; L4: 3 and 4; L3: 2 and 4) raises OutOfScopeError ambiguous_track unless Apprentice.track names the track.",
         "capability": "base_salary"
       },
       {
@@ -142,7 +142,7 @@
       },
       {
         "kind": "info",
-        "text": "TERMINATION NOTICE: art. 49 (impiegati and 3S, months by service from the middle or the end of the month) and art. 50 (operai, 6/8/10 days for acts to 31 January 2026, 12/16/20 from 1 February 2026). Levels 3 and 4 hold impiegati and operai: Employment.category selects the ladder. An operaio classified at levels 1, 2 or 3S takes the impiegati notice.",
+        "text": "TERMINATION NOTICE: art. 49 (PDF p. 29: impiegati and the workers of level 3S, months by service from the middle or the end of the month) and art. 50 (PDF p. 29: operai, 6/8/10 days for acts to 31 January 2026, 12/16/20 from 1 February 2026). Levels 3 and 4 hold impiegati and operai: Employment.category selects the ladder. A worker of level 3S takes the notice of art. 49 by its words. The file gives it to whoever is at levels 1 and 2 too: a reading in favour of the worker, as art. 50 names the operai without a level.",
         "capability": "termination_notice"
       }
     ]
@@ -6437,7 +6437,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "a1bb994df6f3bea914b296efa46dbfa92f2277389a0ffed42f47bcf2597ee2b4",
+    "source_hash": "761d1f113741a1f19e52af59c984ba1fc01e05131b9fd285a4e60ca6f76637fc",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

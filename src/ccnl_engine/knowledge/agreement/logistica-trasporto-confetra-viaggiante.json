@@ -92,7 +92,7 @@
       },
       {
         "kind": "info",
-        "text": "WORKING TIME: drivers work 39 hours a week (art. 11 c. 1) over up to 6 days, averaged over 4 weeks; the discontinuous drivers of art. 11 bis (qualifiche 3 A-C and 2 D-F, after the verification procedure) work 47 hours ordinary. The regime moves only the threshold beyond which an hour is overtime: the monthly pay is the same and the hourly pay divides it by 168 under every regime (art. 13 c. 8), so the request declares the overtime hours beyond the worker's own regime."
+        "text": "WORKING TIME: drivers work 39 hours a week (art. 11 c. 1) over up to 6 days, averaged over 4 weeks; the discontinuous drivers of art. 11 bis (qualifiche 3 A-C and 2 D-F, after the verification procedure) work 47 hours ordinary. For the pay the regime moves only the threshold beyond which an hour is overtime (it has weekly maximums of its own too, which the engine does not check): the monthly pay is the same and the hourly pay divides it by 168 under every regime (art. 13 c. 8), so the request declares the overtime hours beyond the worker's own regime."
       },
       {
         "kind": "info",
@@ -154,7 +154,7 @@
       },
       {
         "kind": "info",
-        "text": "TERZO ELEMENTO (art. 61, p. 86 of the consolidated text of 25 September 2025): a further element (EUR 17.52 at the 3rd level) is due only to workers with seniority up to 30 September 1981. A rare historical case, not modelled on the levels: the caller states it as an individual element (general criterion: rare cases through existing inputs)."
+        "text": "TERZO ELEMENTO (art. 61, p. 86 of the consolidated text of 25 September 2025): a further element (EUR 17.52 at level 3, 17.84 at 3 Super) is due only to workers with seniority up to 30 September 1981. A rare historical case, not modelled on the levels: the caller states it as an individual element (general criterion: rare cases through existing inputs)."
       },
       {
         "kind": "info",
@@ -10882,7 +10882,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "5628a40b742fc2dff161fd4bd0a30c61546d43e22d9ca297284e0921ef4bf9da",
+    "source_hash": "fc5735a2fc6c9590f8c37d6ffaab761f3cf740a0a567835b358d33662b924aee",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

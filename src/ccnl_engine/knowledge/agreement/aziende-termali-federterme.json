@@ -97,7 +97,7 @@
       },
       {
         "kind": "source",
-        "text": "BILATERAL FUNDS (art. 1 declaration, PDF p. 10; art. 77, PDF pp. 67-68): the Osservatorio levy of 0.20% of paga base and contingenza (0.10% worker, 0.10% employer) and the health contribution of 10 euro employer and 2 euro worker are accrued. No EBITERME contribution beyond the 0.20% Osservatorio levy is owed: the signed text names the payments to EBITERME but fixes no separate amount (maintainer decision of 2026-12-05). The 10 and 2 euro are a month's share: the fund takes 144 euro a year in advance. The 15 euro of art. 77 III are owed 'all'atto dell'iscrizione': a cost of the employer in the month of hiring, a reading, for a worker no earlier employer enrolled in the fund."
+        "text": "BILATERAL FUNDS (art. 1 declaration, PDF p. 10; art. 77, PDF pp. 67-68): the Osservatorio levy of 0.20% of paga base and contingenza (0.10% worker, 0.10% employer) and the health contribution of 10 euro employer and 2 euro worker are accrued. The engine accrues no contribution to EBITERME beyond the 0.20% of the Osservatorio: the signed text read sets no other amount (maintainer decision of 2026-12-05). The 10 and 2 euro are a month's share: the fund takes 144 euro a year in advance. The 15 euro of art. 77 III are owed 'all'atto dell'iscrizione': a cost of the employer in the month of hiring, a reading, for a worker no earlier employer enrolled in the fund."
       },
       {
         "kind": "simplification",
@@ -106,7 +106,7 @@
       },
       {
         "kind": "simplification",
-        "text": "The file starts on 1 October 2024: the pay of the months before, under the CCNL that expired on 31 December 2019, is not in it.",
+        "text": "The file starts on 1 October 2024, the first date of the pay tables (PDF p. 69): the pay of the months before is not in it.",
         "monetary_impact": "no"
       },
       {
@@ -143,7 +143,7 @@
       },
       {
         "kind": "source",
-        "text": "TRAVEL AND TRANSFERS (arts. 40 and 41; PDF pp. 49-50): the hours of travel within the working hours are in the monthly pay and use the first 8 of the day; the pay of the others is wage (\"normale retribuzione\"), taxed whole, not an allowance exempt under art. 51 c. 5 TUIR. The clause is not for the travelling staff of the transports (dichiarazione a verbale), nor art. 41 for who asks for the transfer (IX): no event is stated for them. The indennità of art. 41 is taxed under art. 51 c. 7 TUIR."
+        "text": "TRAVEL AND TRANSFERS (arts. 40 and 41; PDF pp. 49-50): the hours of travel are paid at the normal pay up to 8 a day and at 50% beyond; those within the working hours are in the monthly pay and use the first 8 of the day; the pay of the others is wage (\"normale retribuzione\"), taxed whole, not an allowance exempt under art. 51 c. 5 TUIR. The clause is not for the travelling staff of the transports (dichiarazione a verbale), nor art. 41 for who asks for the transfer (IX): no event is stated for them. The indennità of art. 41 is taxed under art. 51 c. 7 TUIR."
       },
       {
         "kind": "source",
@@ -4499,7 +4499,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "37158ec742fe7effd73b9fac49051157061de46f85f7fec9cfba41493866b517",
+    "source_hash": "aff5483aa78d4097d94dc4c0808bb936292ffac649d3e503ef25360f6c3b8b84",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },

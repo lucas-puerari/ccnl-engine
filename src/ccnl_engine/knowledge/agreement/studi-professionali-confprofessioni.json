@@ -76,7 +76,7 @@
       },
       {
         "kind": "info",
-        "text": "SOLIDARITY FUND: the studi professionali pay the Fondo di solidarietà bilaterale per le attività professionali (D.I. 21 May 2024 art. 6) in place of the FIS and owe no CIGS (D.Lgs. 148/2015 art. 20 c. 3-bis): parameters.solidarity_fund replaces the FIS and CIGS shares of the terziario rates with the thirds of 0.50%, 0.80% and 1% by headcount. Up to 15 employees the rates coincide; above 15 the employer pays 0.46 points and the worker 0.24 points less than the terziario rates."
+        "text": "SOLIDARITY FUND: the studi professionali pay the Fondo di solidarietà bilaterale per le attività professionali (D.I. 21 May 2024 art. 6) in place of the FIS and owe no CIGS (D.Lgs. 148/2015 art. 20 c. 3-bis): parameters.solidarity_fund replaces the FIS and CIGS shares of the terziario rates with the thirds of 0.50%, 0.80% and 1% by headcount. Up to 15 employees the ordinary rates coincide; above 15 the employer pays about 0.46 points and the worker about 0.24 points less than the terziario rates."
       },
       {
         "kind": "info",
@@ -110,7 +110,7 @@
       },
       {
         "kind": "info",
-        "text": "FLEXIBILITY PERMITS (Art. 92, pp. 47-48): in a yearly programme of flexibility (EmployerProfile.flexibility_programme_month) a week over 40 hours earns 30 minutes of permit up to 44 hours and 60 minutes up to 48 (FlexibilityWeekEvent: the hours worked), not absorbed by other reductions; the hours not taken are paid with the 15% overtime premium of Art. 95 (OT_DIURNO) 'entro e non oltre il sesto mese successivo' to the programme year: the engine pays them in the sixth month, or at the end of the employment. A week over 48 hours is outside the regime and earns nothing. The unused ROL and ex festività are paid at the deadline of Art. 91 c. 5 and the holidays on a Sunday by Art. 97 C.",
+        "text": "FLEXIBILITY PERMITS (Art. 92, pp. 47-48): in a yearly programme of flexibility (EmployerProfile.flexibility_programme_month) a week over 40 hours earns 30 minutes of permit up to 44 hours and 60 minutes up to 48 (FlexibilityWeekEvent: the hours worked), not absorbed by other reductions; the hours not taken are paid with the overtime premium of Art. 95 (the engine takes the daytime 15%, OT_DIURNO) 'entro e non oltre il sesto mese successivo' to the programme year: the engine pays them in the sixth month, or at the end of the employment. The clause gives no permit for a week over 48 hours, and the engine adds none. The unused ROL and ex festività are paid at the deadline of Art. 91 c. 5 and the holidays on a Sunday by Art. 97 C.",
         "capability": "leave"
       },
       {
@@ -2744,7 +2744,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "493f27ec6bc957fbe1643efd11941a54eb46ff3969840163f0538b31c64b1dd1",
+    "source_hash": "d65631f09ddeeb44525f3667e3b1b605e102d4558e24130933ba821163a0e767",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

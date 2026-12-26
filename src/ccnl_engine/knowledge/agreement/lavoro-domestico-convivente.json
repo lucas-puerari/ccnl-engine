@@ -231,7 +231,7 @@
       },
       {
         "kind": "simplification",
-        "text": "ANNUAL MINIMI: the minimi of the CCNL are updated every year from 1 January by the Commissione nazionale (Art. 38, ISTAT variation of the consumer prices); the bundle holds the table of 2026. Art. 55 c. 1 (PDF p. 47) also prints the increases of the renewal: for level B super of Tabella A 30.00 from 1 January 2027, 15.00 from 1 January 2028 and 15.00 from 1 September 2028, in proportion for the other levels and tables. They are not in the bundle, since the amounts of 2027 depend on the ISTAT variation too. From 1 January 2027 the amounts are those of 2026 until the 2027 table is published and added, so a 2027 run is not payable. The hourly values of work_rules.presence_work (Tabella C, art. 11 c. 2) are those of the 2026 table too.",
+        "text": "ANNUAL MINIMI: the minimi of the CCNL are updated every year from 1 January by the Commissione nazionale (Art. 38, ISTAT variation of the consumer prices); the bundle holds the table of 2026. Art. 55 c. 1 (PDF p. 47) also prints the increases of the renewal: for level B super of Tabella A 30.00 from 1 January 2027, 15.00 from 1 January 2028 and 15.00 from 1 September 2028, in proportion for the other levels and tables. They are not in the bundle, since the amounts of 2027 depend on the ISTAT variation too. The text asks the new amounts from 1 January 2027: until the table of 2027 is published and added, a run of 2027 shows those of 2026 and is not payable. The hourly values of work_rules.presence_work (Tabella C, art. 11 c. 2) are those of the 2026 table too.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -3341,7 +3341,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "771437577161263be8a5a9bba4f6b477dec5334c4461b81d011f9f6141c7e25d",
+    "source_hash": "02a88b5aa82b21daee072eb8c39756450ba3d7f143ac69b3f27e7fb8b38e25d7",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },

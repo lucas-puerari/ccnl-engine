@@ -4971,7 +4971,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Verbale of 30 November 2016 (CNEL 1537, scanned pp. 1-2): the relations established from 14 November 2016 reach the small-hotel paga base 'entro il 31 gennaio 2018', with lower tranches in November 2016 and August 2017 (and a lower extra/surroga table); the January 2018 column equals the April 2016 table of the 2014 renewal (A 2.196,97, 4 1.542,89), so from February 2018 the two cohorts are paid the same and the 2024 renewal sets one table for all. The ramp is not modelled: it concerns November 2016 to January 2018 only.",
+        "text": "Verbale of 30 November 2016 (CNEL 1537, scanned pp. 1-2): the relations established from 14 November 2016 reach the small-hotel paga base 'entro il 31 gennaio 2018', with lower tranches in November 2016 and August 2017 (and a lower extra/surroga table); the January 2018 column equals the April 2016 table of the 2014 renewal (A 2.196,97, 4 1.542,89), so from February 2018 the two cohorts are paid the same, and the 2024 renewal has no ramp. The ramp is not modelled: it concerns November 2016 to January 2018 only.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -5004,7 +5004,7 @@
       },
       {
         "kind": "info",
-        "text": "LEAVE AT TERMINATION: no clause of the texts read (2010, 2014 version, 2024 ipotesi) names the indemnity for the ferie and permits not taken; the daily pay of Art. 150 (monthly pay / 26, 'valido a tutti i fini contrattuali', p. 134) prices a residual day of ferie, and the hourly pay of Art. 151 (/ 172) a residual hour of ROL, the measure Art. 111 c.7 uses for the permits left at the deadline."
+        "text": "LEAVE AT TERMINATION: the clauses on the ferie, the permits and the pay (texts of 2010, 2014 and 2024) name no indemnity, at the end of the employment, for the ferie and permits not taken; the daily pay of Art. 150 (monthly pay / 26, 'valido a tutti i fini contrattuali', p. 134) prices a residual day of ferie, and the hourly pay of Art. 151 (/ 172) a residual hour of ROL, the measure Art. 111 c.7 uses for the permits left at the deadline."
       },
       {
         "kind": "info",
@@ -5051,7 +5051,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "2a8bc8fc2e889b9f0439e9364eeaaed47bc27a93376ec69489af0f7a98ad7f82",
+    "source_hash": "8893e7706867f8ffba6102168196c8ac47aeda79ee12cc5c4567f83e531e62cc",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },

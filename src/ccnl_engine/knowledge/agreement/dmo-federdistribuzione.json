@@ -61,7 +61,7 @@
       },
       {
         "kind": "info",
-        "text": "Altri elementi of level VII: EUR 5.16/month (lire 10,000), column 'altri elementi' of Allegato 11 (PDF p. 98); the Testo Unico names no article for it."
+        "text": "Altri elementi of level VII: EUR 5.16/month, column 'altri elementi' of Allegato 11 (PDF p. 98), which gives no article for it."
       },
       {
         "kind": "info",
@@ -122,7 +122,7 @@
       },
       {
         "kind": "source",
-        "text": "Art. 47 b): the employer pays 60% of the gross pay on the days of a hospital stay, read as added to the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente'); the text does not say whether the 60% is instead the whole treatment the employer tops the INPS share up to, which would pay 50 points of the gross daily pay less on days 4-20 (60% in all against 50% + 60%). The INPS indemnity during the stay is not reduced to 2/5 for a worker without family dependants. The 60% of the gross pay on the days of a hospital stay is paid on top of the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente', maintainer decision of 2026-12-05)."
+        "text": "Art. 47 b): the employer pays 60% of the gross pay on the days of a hospital stay, read as added to the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente'); the text does not say whether the 60% is instead the whole treatment the employer tops the INPS share up to, which would pay 50 points of the gross daily pay less on days 4-20 (60% in all against 50% + 60%). INPS pays its indemnity at 2/5 during the stay, but for the day of the discharge, to a worker without dependants: the caller states has_dependants. The 60% of the gross pay on the days of a hospital stay is paid on top of the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente', maintainer decision of 2026-12-05)."
       },
       {
         "kind": "info",
@@ -5338,7 +5338,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "814e73bf7f26eeb8dfb576904f5ed0fe217b2197205e7efac31c2d2fe24e2fb2",
+    "source_hash": "c8175bd14e297251ed52a42080cc5f51a268af7e75ad8587e9f48d071730ce41",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

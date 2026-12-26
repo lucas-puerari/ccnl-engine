@@ -74,7 +74,7 @@
     "notes": [
       {
         "kind": "source",
-        "text": "Salary tables: five tranches of the rinnovo 22/03/2024 (paga base dal 1/4/2024, 1/3/2025, 1/11/2025, 1/11/2026, 1/2/2027) taken from the official tabelle retributive as perfected by the Accordo integrativo 28/03/2024 (rounding fixes on Q, I, II, VI vs the 22/03 ipotesi) (pp. 63-65 of the signed text of 2024)."
+        "text": "Salary tables: five tranches of the rinnovo 22/03/2024 (paga base dal 1/4/2024, 1/3/2025, 1/11/2025, 1/11/2026, 1/2/2027) taken from the official tabelle retributive of the Accordo integrativo 28/03/2024 (pp. 63-65 of the signed text of 2024)."
       },
       {
         "kind": "source",
@@ -82,7 +82,7 @@
       },
       {
         "kind": "info",
-        "text": "'contingenza_edr' is the 'Contingenza + EDR' column of the tables; 'terzo_elemento_nazionale' is the 2,07 EUR element of Art. 215."
+        "text": "'contingenza_edr' is the 'Contingenza + EDR' column of the tables; 'terzo_elemento_nazionale' is the 2,07 EUR element of Art. 215, for the provinces that have no terzo elemento of their own."
       },
       {
         "kind": "info",
@@ -142,11 +142,11 @@
       },
       {
         "kind": "info",
-        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 69): modelled in dual_apprenticeship (first level 50/50/65/70% of the qualified worker's pay by year of the contract, on the hours at the employer beyond those of the training plan, third level two then one level below the destination by half of the programme; training at the employer 10%, school hours unpaid). The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer rate of INPS circ. 108/2018 par. 3.4 (5%, or the 1.5% and 3% of a firm with up to nine employees in the first two years), without NASpI, the 0.30% and the dismissal contribution."
+        "text": "FIRST- AND THIRD-LEVEL APPRENTICES (Art. 70 of the text of 2026): modelled in dual_apprenticeship (first level 50/50/65/70% of the qualified worker's pay by year of the contract, on the hours at the employer beyond those of the training plan, third level two then one level below the destination by half of the programme; training at the employer 10%, school hours unpaid). The INPS contributions of these apprentices are those of D.Lgs. 81/2015 artt. 43 and 45: a third-level apprentice pays those of the professionalising one, a first-level one the employer rate of INPS circ. 108/2018 par. 3.4 (5%, or the 1.5% and 3% of a firm with up to nine employees in the first two years), without NASpI, the 0.30% and the dismissal contribution."
       },
       {
         "kind": "source",
-        "text": "Art. 54 b): the employer pays 60% of the gross pay on the days of a hospital stay, read as added to the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente'); the text does not say whether the 60% is instead the whole treatment the employer tops the INPS share up to, which would pay 50 points of the gross daily pay less on days 4-20 (60% in all against 50% + 60%). The INPS indemnity during the stay is not reduced to 2/5 for a worker without family dependants. The 60% of the gross pay on the days of a hospital stay is paid on top of the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente', maintainer decision of 2026-12-05)."
+        "text": "Art. 54 b): the employer pays 60% of the gross pay on the days of a hospital stay, read as added to the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente'); the text does not say whether the 60% is instead the whole treatment the employer tops the INPS share up to, which would pay 50 points of the gross daily pay less on days 4-20 (60% in all against 50% + 60%). INPS pays its indemnity at 2/5 during the stay, but for the day of the discharge, to a worker without dependants: the caller states has_dependants. The 60% of the gross pay on the days of a hospital stay is paid on top of the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente', maintainer decision of 2026-12-05)."
       },
       {
         "kind": "info",
@@ -186,7 +186,7 @@
       },
       {
         "kind": "source",
-        "text": "Protocollo operatori di vendita art. 27: in firms with more than seven operatori di vendita a company premium of 10% of the \"minimi garantiti previsti dall’art. 38 CCNL 5 marzo 1975\" is due. Those minimi are not in the Testo Unico 2019 nor in the accordo integrativo of 28 March 2024, so the premium is not paid: a firm that pays it states it as an individual element (maintainer decision of 2026-12-05)."
+        "text": "Protocollo operatori di vendita art. 27: in firms with more than seven operatori di vendita a company premium of 10% of the \"minimi garantiti previsti dall’art. 38 CCNL 5 marzo 1975\" is due. Those minimi are not in the Testo Unico 2019 nor in the accordo integrativo of 28 March 2024, so its amount cannot be worked out and the engine does not pay it, though the text sets it up: a firm that owes it states it as an individual element (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "simplification",
@@ -216,7 +216,7 @@
         "kind": "simplification",
         "capability": "base_salary",
         "monetary_impact": "yes",
-        "text": "INDENNITÀ DI VACANZA CONTRATTUALE (art. 4, PDF pp. 26-27): the CCNL expires on 31 March 2027. Without a renewal, 'dopo un periodo di sei mesi dalla data di scadenza', or from the platform when later, the worker is owed for fourteen months 'un elemento provvisorio della retribuzione', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The forecast of 2027 is not published and the renewal is not known: the runs from 1 October 2027 do not hold it.",
+        "text": "INDENNITÀ DI VACANZA CONTRATTUALE (art. 4, PDF pp. 26-27): the CCNL expires on 31 March 2027. Without a renewal, 'dopo un periodo di sei mesi dalla data di scadenza', or from the platform when later, the worker is owed for fourteen months 'un elemento provvisorio della retribuzione', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The file holds neither a forecast for 2027 nor a renewal: the runs from 1 October 2027 do not have this element.",
         "limitation": {
           "variant": "vacancy_allowance_2027",
           "applies_when": {
@@ -5148,7 +5148,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "5a26179ba5699e5a5603661ad66105c6b5ec33215c59dc08693d20ab84f4d25f",
+    "source_hash": "22158e569e6f232c280b58e6d69220aad93c4d85316e77f8ec56c66be8676e34",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

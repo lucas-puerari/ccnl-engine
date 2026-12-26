@@ -5747,7 +5747,7 @@
       },
       {
         "kind": "source",
-        "text": "Salary tables 2023-2027: the official tabelle retributive of the Accordo integrativo 28/03/2024 (CNEL 20279, pp. 2-3), which perfected the Art. 213 increases of the ipotesi 22/03/2024 (CNEL 20260) 'con la sistemazione degli arrotondamenti' (Q, I, II and VI differ by 1-5 cents from the ipotesi). Tranches 01/04/2023 (the acconto of the Protocollo 12/12/2022, CNEL 19967), 01/04/2024, 01/03/2025, 01/11/2025, 01/11/2026, 01/02/2027. base_salary is the 'Paga base' column; 'Contingenza + EDR' and 'Altri el.' (Q 260.76 indennità di funzione, VII 5.16) are fixed allowances."
+        "text": "Salary tables 2023-2027: the official tabelle retributive of the Accordo integrativo 28/03/2024 (CNEL 20279, pp. 2-3), which perfected the Art. 213 increases of the ipotesi 22/03/2024 (CNEL 20260) 'con la sistemazione degli arrotondamenti' (p. 1). Tranches 01/04/2023 (the acconto of the Protocollo 12/12/2022, CNEL 19967), 01/04/2024, 01/03/2025, 01/11/2025, 01/11/2026, 01/02/2027. base_salary is the 'Paga base' column; 'Contingenza + EDR' and 'Altri el.' (Q 260.76 indennità di funzione, VII 5.16) are fixed allowances."
       },
       {
         "kind": "source",
@@ -5837,7 +5837,7 @@
       },
       {
         "kind": "info",
-        "text": "The una tantum of the Protocollo 12/12/2022 (EUR 200 + 150 at level IV with the January and March 2023 pay) is historic."
+        "text": "The una tantum of the Protocollo 12/12/2022 (CNEL 19967, p. 2: EUR 200 + 150 at level IV with the January and March 2023 pay) is not in the file: both dates are past."
       },
       {
         "kind": "info",
@@ -5863,7 +5863,7 @@
       },
       {
         "kind": "source",
-        "text": "Art. 55 b): the employer pays 60% of the gross pay on the days of a hospital stay, read as added to the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente'); the text does not say whether the 60% is instead the whole treatment the employer tops the INPS share up to, which would pay 50 points of the gross daily pay less on days 4-20 (60% in all against 50% + 60%). The INPS indemnity during the stay is not reduced to 2/5 for a worker without family dependants. The 60% of the gross pay on the days of a hospital stay is paid on top of the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente', maintainer decision of 2026-12-05)."
+        "text": "Art. 55 b): the employer pays 60% of the gross pay on the days of a hospital stay, read as added to the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente'); the text does not say whether the 60% is instead the whole treatment the employer tops the INPS share up to, which would pay 50 points of the gross daily pay less on days 4-20 (60% in all against 50% + 60%). INPS pays its indemnity at 2/5 during the stay, but for the day of the discharge, to a worker without dependants: the caller states has_dependants. The 60% of the gross pay on the days of a hospital stay is paid on top of the INPS indemnity ('oltre a quanto previsto dalla legislazione vigente', maintainer decision of 2026-12-05)."
       },
       {
         "kind": "info",
@@ -5873,7 +5873,7 @@
         "kind": "simplification",
         "capability": "base_salary",
         "monetary_impact": "yes",
-        "text": "INDENNITÀ DI VACANZA CONTRATTUALE (art. 4, pp. 17-18): the economic part of the CCNL expires on 31 March 2027 (art. 261), and the contract renews itself 'se non disdetto' six months before. Without a renewal, 'dopo un periodo di sei mesi dalla data di scadenza del CCNL', or from the platform when later, the worker is owed 'un elemento provvisorio della retribuzione (c.d. indennità di vacanza contrattuale), per quattordici mensilità', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The forecast of 2027 is not published and the renewal is not known: the runs from 1 October 2027 do not hold it.",
+        "text": "INDENNITÀ DI VACANZA CONTRATTUALE (art. 4, pp. 17-18): the economic part of the CCNL expires on 31 March 2027 (art. 261), and the contract renews itself 'se non disdetto' six months before. Without a renewal, 'dopo un periodo di sei mesi dalla data di scadenza del CCNL', or from the platform when later, the worker is owed 'un elemento provvisorio della retribuzione (c.d. indennità di vacanza contrattuale), per quattordici mensilità', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The file holds neither a forecast for 2027 nor a renewal: the runs from 1 October 2027 do not have this element.",
         "limitation": {
           "variant": "vacancy_allowance_2027",
           "applies_when": {
@@ -5911,7 +5911,7 @@
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
     "verification_status": "unverified",
-    "source_hash": "26736781c4f454afb44c70da93b35efca9c8582f825c1933bb054e46e6c76e89",
+    "source_hash": "48c4edd58ca8daf38c7abf1e3ebcaca583a73a3eb18af9d9ff49da887ff8cd58",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

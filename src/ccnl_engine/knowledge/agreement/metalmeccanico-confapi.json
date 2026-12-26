@@ -88,7 +88,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "CONSOLIDATED MINIMUMS: base_salary holds the 'minimi tabellari conglobati della classificazione unica' (Art. 38 p. 112 and Art. 40 p. 113 of the CCNL of 3 July 2017). Art. 50(2), PDF p. 123, separately lists 'minimi conglobati, EDR' in the FONDAPI base: EDR is not established as absorbed into the minimi. The EDR of EUR 10.33 (Protocollo 31 luglio 1992, 20,000 lire for 13 months, signed by CONFAPI) is a fixed allowance of every level; the existing quadri function allowances remain separate."
+        "text": "CONSOLIDATED MINIMUMS: base_salary holds the 'minimi tabellari conglobati della classificazione unica' (Art. 38 p. 112 and Art. 40 p. 113 of the CCNL of 3 July 2017). Art. 50(2), PDF p. 123, separately lists 'minimi conglobati, EDR' in the FONDAPI base: EDR is not established as absorbed into the minimi. The EDR of EUR 10.33 (Protocollo 31 luglio 1992, 20,000 lire for 13 months) is a fixed allowance of every level; the existing quadri function allowances remain separate."
       },
       {
         "kind": "info",
@@ -4862,7 +4862,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "e39869f926291868de11fb32b8221aa8de4bb990929d6efc9ea4c52c4fecc281",
+    "source_hash": "5877e4eb40ba59630f067c1013d913134b8e02656275a036c90c8778ad26aea5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

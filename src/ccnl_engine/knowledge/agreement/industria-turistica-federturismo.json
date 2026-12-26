@@ -102,7 +102,7 @@
       {
         "kind": "info",
         "capability": "base_salary",
-        "text": "PREMIO DI ANZIANITÀ of the hotels (Titolo X): art. 182 (PDF p. 160) abolishes the prize from 31 May 1986 and keeps it for the workers then in service; Allegato 9 (PDF p. 316) pays 1, 1.5, 2 and 3 monthly pays (the pay of art. 109) after 10, 15, 20 and 30 years of continuous service and, on a termination after the tenth year, \"i ratei ulteriori maturati in frazione di anni\". The renewal of 21 December 2024 leaves art. 182 and Allegato 9 untouched and keeps the agreement in force to 31 December 2027 (art. 152, PDF p. 37 of the renewal, scanned: \"L’articolo 152 del CCNL Industria Turistica 14 novembre 2016 è sostituito dal seguente: “Il presente CCNL decorre dal 1° gennaio 2025 e, fatte salve le specifiche decorrenze espressamente previste per i singoli istituti, avrà termine il 31 dicembre 2027\"; the quote is read from the OCR of the page). Every milestone of the protected cohort fell on or before 31 May 2016 (30 years from 31 May 1986 at the latest): no award falls due in the window of the engine. What can still arise is (a) an award of an earlier year left unpaid, a fact of the payroll history (ArrearsEvent, with the reference period of the year it fell due), and (b) the ratei on a termination, a sum paid once because of the termination (art. 17 c. 1 lett. a TUIR, taxed at the TFR rate of art. 19 c. 2). The text does not settle whether ratei accrue after the 30th year. The ratei of a termination are stated as ArrearsEvent with on_termination=True and the TFR rate as separate_tax_rate: taxed separately (art. 17 c. 1 lett. a TUIR), in the INPS base and, by the maintainer's decision of 2026-11-29, in the TFR base. New hires and recurring milestones are not paid."
+        "text": "PREMIO DI ANZIANITÀ of the hotels (Titolo X): art. 182 (PDF p. 160) abolishes the prize from 31 May 1986 and keeps it for the workers then in service; Allegato 9 (PDF p. 316) pays 1, 1.5, 2 and 3 monthly pays (on the pay worked out by the criteria of art. 109) after 10, 15, 20 and 30 years of continuous service and, on a termination after the tenth year, \"i ratei ulteriori maturati in frazione di anni\". The renewal of 21 December 2024 leaves art. 182 and Allegato 9 untouched and keeps the agreement in force to 31 December 2027 (art. 152, PDF p. 37 of the renewal, scanned: \"L’articolo 152 del CCNL Industria Turistica 14 novembre 2016 è sostituito dal seguente: “Il presente CCNL decorre dal 1° gennaio 2025 e, fatte salve le specifiche decorrenze espressamente previste per i singoli istituti, avrà termine il 31 dicembre 2027\"; the quote is read from the OCR of the page). Every milestone of the protected cohort fell on or before 31 May 2016 (30 years from 31 May 1986 at the latest): no award falls due in the window of the engine. What can still arise is (a) an award of an earlier year left unpaid, a fact of the payroll history (ArrearsEvent, with the reference period of the year it fell due), and (b) the ratei on a termination, a sum paid once because of the termination (art. 17 c. 1 lett. a TUIR, taxed at the TFR rate of art. 19 c. 2). The text does not settle whether ratei accrue after the 30th year. The ratei of a termination are stated as ArrearsEvent with on_termination=True and the TFR rate as separate_tax_rate: taxed separately (art. 17 c. 1 lett. a TUIR), in the INPS base and, by the maintainer's decision of 2026-11-29, in the TFR base. New hires and recurring milestones are not paid."
       },
       {
         "kind": "info",
@@ -121,10 +121,6 @@
           "remediation": "Resolved: the employer option seasonal_business selects the 15 days of art. 331 (notice.seasonal_bands).",
           "status": "resolved"
         }
-      },
-      {
-        "kind": "info",
-        "text": "TEXT NOT FOUND, no value depends on it. The agreement of 25 June 2019 is described by UILTuCS, which signed it (uiltucs.it, 26 June 2019), and by the Bollettino ADAPT as an 'avviso comune' on seasonal work: requests to the Government on the contribution of the seasonal contracts, the cover of the seasonal workers out of work and a longer season; no pay. It was searched on the sites of Federturismo and of the unions and in the archive of the CNEL (code H05B). The renewal of 21 December 2024 names the text of 2016 as the one it amends and rules seasonality itself. The agreement of 5 August 2021 gave a contribution of the bilateral body for the Covid emergency, once and closed."
       },
       {
         "kind": "info",
@@ -14280,7 +14276,7 @@
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
     "verification_status": "unverified",
-    "source_hash": "7a3a506cdd14bf7e0339a6ce4603f1e498ed81f25c33a047e8bf6446d0c88819",
+    "source_hash": "48205632c10035dccb3340a42b4b733366da10878d9fe2bc0752fab4622d12e5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

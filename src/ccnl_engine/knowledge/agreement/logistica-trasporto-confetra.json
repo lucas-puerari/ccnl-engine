@@ -222,7 +222,7 @@
       },
       {
         "kind": "info",
-        "text": "TERZO ELEMENTO (art. 61, p. 86 of the consolidated text of 25 September 2025): a further element (EUR 17.52 at the 3rd level) is due only to workers with seniority up to 30 September 1981. A rare historical case, not modelled on the levels: the caller states it as an individual element (general criterion: rare cases through existing inputs)."
+        "text": "TERZO ELEMENTO (art. 61, p. 86 of the consolidated text of 25 September 2025): a further element (EUR 17.52 at level 3, 17.84 at 3 Super) is due only to workers with seniority up to 30 September 1981. A rare historical case, not modelled on the levels: the caller states it as an individual element (general criterion: rare cases through existing inputs)."
       },
       {
         "kind": "info",
@@ -9745,7 +9745,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "3872084ffe06f47f720061c6f0f292423d123eacabb31a569950174626647166",
+    "source_hash": "b4c899464e3af56614c158f5997eedf07ec0a37cfea438d5f23825e8bd7587e4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
