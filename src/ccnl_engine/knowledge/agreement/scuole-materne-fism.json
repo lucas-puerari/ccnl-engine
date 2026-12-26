@@ -62,7 +62,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "CCNL FISM signed 28/05/2025 (sede ASI). Validity 01/01/2024-31/12/2027, normative part included (art. 2, PDF p. 2). The file starts there: the contract before is not read. Economic accord for 2026-2027 signed 07/07/2026."
+        "text": "CCNL FISM signed 28/05/2025 (sede ASI). Validity 01/01/2024-31/12/2027, normative part included (art. 2, PDF p. 2). The file starts there; the contracts of 2006, 2016 and 2021 (CNEL archive) are read for the sums they left to the staff in service. Economic accord for 2026-2027 signed 07/07/2026."
       },
       {
         "kind": "info",
@@ -103,6 +103,10 @@
       {
         "kind": "info",
         "text": "THE HOURS THE SCHOOL KEEPS: the 100 hours a year more of a teacher (art. 57) are rested as 22 or 26 days in proportion, and up to 40 hours of training out of the shift (art. 58) as permits. The monthly pay does not change: the run posts nothing for them, and an hour never rested is overtime the caller states."
+      },
+      {
+        "kind": "info",
+        "text": "REALIGNMENT (annex 7, PDF pp. 91-92): a school that leaves another CCNL and signs the annex may pay, for six school years from 2025/2026 or four from 2026/2027, the table it had and 15% or 20% a year of the difference to this one. The old table is of another contract: this file does not hold the path and pays the whole table, so a school on it is out of the scope of the file."
       }
     ]
   },
@@ -6591,7 +6595,7 @@
     "effective_until": null,
     "source": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
     "verification_status": "verified",
-    "source_hash": "a6f5b6e8d993ab1ab485b6fb2a29e9e3cbf5c94f3e48de40d4262e85a0c04343",
+    "source_hash": "43a908fd63b89b0c8ddb46e8907aca13fda7f03f88695fe1fd307a74dbae9a17",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -23,8 +23,11 @@ are two days of pay.
 
 from __future__ import annotations
 
+from datetime import date
+
 import pytest
 
+from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.period.facts.inputs import PeriodFacts
@@ -38,10 +41,13 @@ _COOP = "cooperative-sociali"
 def _paid(
     slug: str, level: str, *permits: str, rest: Weekday = Weekday.SUNDAY
 ) -> list[str]:
+    # FISM: a hire later than its salario di anzianità
+    hired = date(2024 if slug == _FISM else 2020, 1, 1)
     result = commercio_run(
         month=11,
         facts=PeriodFacts(holidays_as_permit=permits),
         ccnl_id=slug,
+        employment_period=EmploymentPeriod(hired),
         level_code=level,
         weekly_rest_day=rest,
     )

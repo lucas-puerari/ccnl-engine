@@ -35,6 +35,7 @@ from ccnl_engine.events import (
     BonusEvent,
     ExtraordinaryLeaveEvent,
     NightShiftEvent,
+    NoticeIndemnityEvent,
     PeriodId,
     SicknessEpisode,
     TerminationTFREvent,
@@ -223,6 +224,33 @@ def _panificazione(province: str | None) -> PeriodInput:
 
 #: The lifts of the building with the on-call duty a full-time contract includes.
 _ON_CALL = {"on_call": Decimal(1), "lifts": Decimal(2)}
+
+
+_TEACHER = replace(
+    CONCIA_D2,
+    ccnl_id="scuole-materne-fism",
+    level_code="VI",
+    category=None,
+    roles=frozenset(),
+)
+
+
+def _dismissed_on_call(worked: Decimal | None) -> PeriodInput:
+    """Build the January run of an intermittent teacher FISM lets go.
+
+    Returns:
+        The run whose notice is a tenth of the hours ``worked`` in a year.
+    """
+    ended = date(2026, 1, 31)
+    employment = replace(
+        _TEACHER,
+        roles=frozenset({"lavoro_intermittente"}),
+        employment_period=EmploymentPeriod(
+            date(2024, 1, 1), ended, TerminationCause.DISMISSAL, just_cause=False
+        ),
+    )
+    act = NoticeIndemnityEvent(ended, hours_worked_last_year=worked)
+    return _january(employment, events=(act,))
 
 
 def _portieri(
@@ -898,6 +926,16 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
                 competence_year(employment=replace(CONCIA_D2, employment_period=None)),
                 opening_state=fresh_tax_year(),
             ),
+        ),
+        _employment_pair(
+            _TEACHER, replace(_TEACHER, employment_period=None), "employment_period"
+        ),
+    ),
+    "NoticeIndemnityEvent.hours_worked_last_year": (
+        DefaultCase(
+            _dismissed_on_call(Decimal(400)),
+            _dismissed_on_call(None),
+            "hours_worked_last_year",
         ),
     ),
     "Employment.weekly_hours": (

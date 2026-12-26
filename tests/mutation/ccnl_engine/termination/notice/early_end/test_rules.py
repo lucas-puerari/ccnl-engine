@@ -7,6 +7,7 @@ act of 10 March 2026, to 30 March; out on 26 March leaves four.
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
@@ -123,10 +124,26 @@ def test_what_leaves_the_indemnity_out(
 
 def test_a_ccnl_that_does_not_say_owes_no_guess() -> None:
     """The clause is of the CCNL: its silence is an issue, never an amount."""
-    silent = _rules().model_copy(update={"early_end_indemnity": False})
+    silent = _rules().model_copy(update={"early_end_indemnity": None})
     effect = early_end_period(_EARLY, _commercio(rules=silent))
 
     assert isinstance(effect, EventEffect)
     (issue,) = effect.issues
     assert (issue.code, issue.fact) == ("notice_early_end_rule_missing", None)
     assert "does not say what an employer owes" in issue.message
+
+
+def test_a_ccnl_that_frees_the_employer_owes_nothing() -> None:
+    """FISM art. 88, 'senza obbligo di corresponsione': a nil decision."""
+    freed = _rules().model_copy(update={"early_end_indemnity": False})
+    effect = early_end_period(_EARLY, _commercio(rules=freed))
+
+    assert isinstance(effect, EventEffect)
+    (nil,) = effect.decisions
+    assert (nil.reason_code, nil.amount) == ("notice_not_owed", Decimal(0))
+    assert nil.inputs == {
+        "cause": "resignation",
+        "received_on": "2026-03-10",
+        "ended_by_employer": "true",
+    }
+    assert effect.issues == []

@@ -23,14 +23,13 @@ from ccnl_engine import PayrollRun
 from ccnl_engine.inputs import SeniorityFact, SenioritySource
 from ccnl_engine.seniority.earned import EarnedIncrements
 from tests.knowledge.ccnl_engine.fism_cases import (
-    CCNL_ID,
     NO_ROLES,
     item,
     items,
     school,
 )
 
-pytestmark = pytest.mark.census(CCNL_ID)
+pytestmark = pytest.mark.census("scuole-materne-fism")
 
 _I_IV = frozenset({"salario_anzianita_2025_i_iv"})
 _V_VIII = frozenset({"salario_anzianita_2025_v_viii"})

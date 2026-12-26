@@ -25,12 +25,12 @@ import pytest
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import WelfareEvent
 from ccnl_engine.inputs import Apprentice, FixedTerm, PensionFundEnrolment, Permanent
-from tests.knowledge.ccnl_engine.fism_cases import CCNL_ID, items, school
+from tests.knowledge.ccnl_engine.fism_cases import items, school
 
 if TYPE_CHECKING:
     from ccnl_engine.period.results import PeriodResult
 
-pytestmark = pytest.mark.census(CCNL_ID)
+pytestmark = pytest.mark.census("scuole-materne-fism")
 
 _JANUARY = date(2026, 1, 1)
 

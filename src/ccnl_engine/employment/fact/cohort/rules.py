@@ -28,7 +28,7 @@ def cohort_allowance_issue(ctx: RunContext) -> CalculationIssue | None:
         a.code
         for a in ctx.contract.level.fixed_allowances
         if a.in_service_on is not None
-        and not a.role_gated
+        and a.role is None
         and a.monthly.applies_on(competence)
     )
     if not codes:

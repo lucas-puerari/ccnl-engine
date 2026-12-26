@@ -34,7 +34,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Core payroll path** | ✅ |
 | **Limits of this contract** | — |
 
-1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
 
 ## Assurance
 
@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 65 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 105 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-05-28 |
-| **Last review** | 2026-12-23 |
+| **Last review** | 2026-12-26 |
 | **Latest salary tranche** | 2027-09-01 |
 
 ## Review history
@@ -80,6 +80,10 @@ Durata 24 mesi: QQ
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 51, 56 and 61 (PDF pp. 38, 39 and 42), on the page images: the hourly quota of each week and the overtime. | corrected | The weeks shorter than the one of the general divisor took that divisor with no warning: the hours of overtime, night and holiday work of those workers were underpaid.<br>The overtime was at 35%, 40%, 50% and 60% from an unverified source. Art. 61 d) sets 25% on a weekday, 40% at night, 75% on a holiday and 100% on a holiday at night: weekdays were overpaid, holidays underpaid. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 2, 34, 42, 44 and 56 (PDF pp. 2, 28-29, 33-34 and 39): the start of the contract, what rests on it, and the levels whose staff has a week shorter than 37 hours. | corrected | The contract runs from 1 January 2024 (art. 2), normative part included: the file starts there, no longer on 1 September 2023, and the night and holiday work no longer in 2000. The rules of the contract before are not read.<br>The first column of the pay table is of the contract before, in force from 1 September 2023: art. 42 prints it as the base until 31 May 2025 (p. 33), and it is kept from 1 January 2024 with its own date in the provenance.<br>Added: the levels of each week, for the notice of a week not stated. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.<br>The economic accord of 7 July 2026 is the second biennium of the same CCNL: its tranches are measured on the same minimo. |
+| 2026-12-26 | claude-opus-5-6 (ai) | Arts. 12, 20, 23, 25, 51, 60, 61 and 64-78 of the signed text of 28 May 2025, read on the page images: ferie, permits, absences, holidays, sickness, injury, maternity, recall, supplementary work. | corrected | Added: the ferie by leave year, the four former festivities, the bank of overtime, the injury top-up to the 180th day, the 90% of the maternity, the recall, the 15% of the supplementary hours, the 150 hours of study.<br>Corrected: 4 October joins the holidays paid on a Sunday; the 180 days of the sickness limit the pay of the calendar year, and the comporto is of 365 days in three calendar years.<br>The accord of 7 July 2026 amends none of these articles. |
+| 2026-12-26 | claude-opus-5-6 (ai) | Arts. 11, 45, 45 bis and 54 with annex 5 of the signed text and arts. 5 and 6 of the accord of 7 July 2026, read on the page images. | corrected | Added: 7.00 euro a month for the health cover from 1 September 2025 and 84.50 a year from 30 June 2026, the 1% of Espero, the welfare of 100 euro, the union dues. |
+| 2026-12-26 | claude-opus-5-6 (ai) | Arts. 27.5, 27.9, 82, 88, 90 and 93 and annex 4 of the signed text, read on the page images. | corrected | Added: the notice of who resigns from a fixed term, the two monthly pays of a death, the notice of an intermittent worker, the three days of an apprentice in the probation, the start of the notice after sickness and ferie, the fine up to four hours of the paga base. |
+| 2026-12-26 | claude-opus-5-6 (ai) | Art. 46 of the signed texts 2021-2023 (CNEL) and 2024-2027 and art. 48, read on the page images. | corrected | Corrected: 27.00 and 15.00 of the earlier renewals were left to the caller; they are paid by the day of the hire, as is the sum of 2025, which needed a role.<br>Added: the coordination allowance by level and number of sections. |
 
 ## Salary table
 
@@ -125,13 +129,6 @@ percentage: 1.00
 ## Known simplifications
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
-
-!!! note "scuole-materne-fism/salario_di_anzianita · seniority · impact yes · resolved"
-    SENIORITY (Arts. 40, 44-46): the scatti were frozen at 31/12/2015 and consolidated by the CCNL 2016-2018; those amounts and the salario di anzianità of the earlier renewals are the worker's own. Supply each preserved monthly balance as IndividualElement(code='legacy_scatti' or 'legacy_seniority_salary', monthly=<worker balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True). Art. 40 lists them as fixed pay, Art. 46 adds the new payment to the old amount, and Art. 49 includes gross pay in the thirteenth; Art. 93 includes recurring pay in the TFR base. No amount for an old worker is given in the current PDF. The salario di anzianità of Art. 46 from 1 September 2025 (15 EUR for the levels I-IV, 20 EUR for the levels V-VIII held on that day, 13 payments, two years of uninterrupted service with the same Ente on that day) is stated by a role of Employment.roles: 'salario_anzianita_2025_i_iv' or 'salario_anzianita_2025_v_viii' for the worker who qualified on 1 September 2025 at a level of that group, none for the others. Every level carries both allowances, so a later change of level keeps the amount of the level held on that day. A worker hired after 1 September 2023 is paid none; for the others, unknown roles leave the allowance out with a missing_fact roles blocker.
-
-    **Applies when:** a fact the request cannot express: never recorded on a run.
-
-    **Remediation:** Resolved (2026-11-28): the Art. 46 entitlement and the level group held on 1 September 2025 are worker facts, stated by the roles salario_anzianita_2025_i_iv and salario_anzianita_2025_v_viii; the preserved balances of the earlier renewals are worker facts (IndividualElement).
 
 !!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
     Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
@@ -310,7 +307,7 @@ Each simplification below is a model limitation of the registry. An open limitat
 | CCNL FISM 2024-2027, testo definitivo sottoscritto il 28 maggio 2025 | associazione | 2025-05-28 | [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) |
 
 ??? note "Coverage notes"
-    CCNL FISM signed 28/05/2025 (sede ASI). Validity 01/01/2024-31/12/2027, normative part included (art. 2, PDF p. 2). The file starts there: the contract before is not read. Economic accord for 2026-2027 signed 07/07/2026.
+    CCNL FISM signed 28/05/2025 (sede ASI). Validity 01/01/2024-31/12/2027, normative part included (art. 2, PDF p. 2). The file starts there; the contracts of 2006, 2016 and 2021 (CNEL archive) are read for the sums they left to the staff in service. Economic accord for 2026-2027 signed 07/07/2026.
     
     CONGLOBATED (Art. 43): indennita di contingenza maturata al 30/11/1991 inglobata nella retribuzione tabellare (Art. 42 lett. B). No separate contingenza column.
     
@@ -320,11 +317,19 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     ADDITIONAL MONTHS (Art. 49): tredicesima only, paid by 20 December.
     
+    SENIORITY (Arts. 40, 44-46). The salario di anzianità is paid by the day of the hire, thirteen months: 27.00 euro to who was hired before 31 December 2018, 15.00 to who was hired by 31 August 2023 (CCNL 2021-2023, art. 46, table) and, from 1 September 2025, 15.00 at levels I-IV or 20.00 at levels V-VIII to who was hired by 1 September 2023: 62.00 a month for a teacher hired before 2019. The service is of the same Ente without breaks: for a broken one state the last hire as EmploymentPeriod.started_on. The amount is of the level held on 1 September 2025: who has changed group since (I-IV, V-VIII) states the role of that day, 'salario_anzianita_2025_i_iv' or 'salario_anzianita_2025_v_viii'. The scatti were frozen at 31 December 2015 and the amount of each worker is on the payslip alone ('scatti di anzianità consolidati'): a worker in service since then states it as SeniorityFact.earned, and the run asks for it.
+    
     APPRENTICESHIP (art. 27.8, signed text of 28 May 2025, scanned p. 23 read on the image): 'Durata 24 mesi: primo semestre: 90% della retribuzione globale in atto; secondo semestre: 95% [...]; dal terzo semestre: 100% [...]; Durata 36 mesi: Primo anno: 90% [...]; dal secondo anno: 100%'. Art. 27.4: 24 months for levels I-III, 36 beyond level III (18 and 30 with a relevant diploma or degree, the same percentages up to the shorter end): tracks livelli_1_3 and livelli_4_8. The percentage reads the pay of the destination level with the allowances it applies to (retribuzione globale in atto).
     
     APPRENTICE SENIORITY: the aumenti periodici are abolished for every worker since the CCNL 2016-2018 (Art. 44, p. 34 of the CCNL 2024-2027), so an apprentice matures none (seniority_increments.apprentice_amount 0.00).
     
-    SICKNESS (Art. 69): the CCNL integrates up to 100% of the net monthly pay ('retribuzione mensile netta') without saying how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the measure of the gross daily quota; IRPEF is left out, as it falls on both. Day bands, carenza by event, the yearly comporto and the exclusion of apprentices are modelled. The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05).
+    COORDINATION (Art. 48): a role of Employment.roles, 'coordinatore_nido' at level V (20.00), 'coordinatore_N_sezioni' at level VI (25.00 for each of 1 to 4 sections) and at level VII (12.00 for each of 1 to 10 sections and nuclei), 'coordinatore' at level VIII (30.00). Roles not stated: the run names the allowance and pays none.
+    
+    THE HOURS THE SCHOOL KEEPS: the 100 hours a year more of a teacher (art. 57) are rested as 22 or 26 days in proportion, and up to 40 hours of training out of the shift (art. 58) as permits. The monthly pay does not change: the run posts nothing for them, and an hour never rested is overtime the caller states.
+    
+    REALIGNMENT (annex 7, PDF pp. 91-92): a school that leaves another CCNL and signs the annex may pay, for six school years from 2025/2026 or four from 2026/2027, the table it had and 15% or 20% a year of the difference to this one. The old table is of another contract: this file does not hold the path and pays the whole table, so a school on it is out of the scope of the file.
+    
+    SICKNESS (Art. 69): 100% of the net monthly pay ('retribuzione mensile netta') from the first day for 180 days of the calendar year, apprentices included. The text does not say how the net pay is computed. The engine grosses up the INPS indemnity by the worker's INPS rate (the 'lordizzazione' of payroll practice, Ordine dei Consulenti del Lavoro di Salerno) and tops it up to the gross daily quota; IRPEF is left out, as it falls on both (maintainer decision of 2026-12-05). The continuous illness of more than 180 days that runs over two calendar years keeps the top-up in the second: the run gives no notice that the 180 days which keep the job are over.
     
 
 ## Raw data

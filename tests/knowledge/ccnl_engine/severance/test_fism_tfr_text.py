@@ -27,12 +27,12 @@ from ccnl_engine.events import (
     WorkInjuryEvent,
 )
 from ccnl_engine.inputs import EmploymentPeriod, TerminationCause, TfrFundBalance
-from tests.knowledge.ccnl_engine.fism_cases import CCNL_ID, item, school
+from tests.knowledge.ccnl_engine.fism_cases import item, school
 
 if TYPE_CHECKING:
     from ccnl_engine.period.results import PeriodResult
 
-pytestmark = pytest.mark.census(CCNL_ID)
+pytestmark = pytest.mark.census("scuole-materne-fism")
 
 _HIRED, _END = date(2016, 1, 1), date(2026, 1, 31)
 _FIRST, _LAST = date(2026, 3, 1), date(2026, 3, 31)

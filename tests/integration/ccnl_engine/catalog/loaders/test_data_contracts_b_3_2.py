@@ -240,6 +240,9 @@ class TestLoadIstituzioniServiziSocioAssistenzialiAnaste:
         assert si.maximum_count == 10
 
 
+_YEARS = (2018, 2023, 2025)
+
+
 class TestLoadScuoleMaternieFism:
     """Tests for CCNL Scuole Materne FISM (T271)."""
 
@@ -287,22 +290,28 @@ class TestLoadScuoleMaternieFism:
         ccnl = load_ccnl("scuole-materne-fism")
         assert ccnl.parameters.hourly_divisor.value_at(date(2026, 9, 1)) == Decimal(160)
 
-    def test_fism_fixed_allowances_are_the_salario_di_anzianita(self) -> None:
-        """Conglobated pay: the only allowances are art. 46, by the group held."""
+    def test_fism_salario_di_anzianita_by_the_day_of_the_hire(self) -> None:
+        """Three sums of art. 46, the last by the group of the level."""
         ccnl = load_ccnl("scuole-materne-fism")
         for lv in ccnl.levels:
-            low, high = lv.fixed_allowances
-            assert (low.code, low.role) == (
-                "SALARIO_ANZIANITA_2025_I_IV",
-                "salario_anzianita_2025_i_iv",
-            )
-            assert (high.code, high.role) == (
-                "SALARIO_ANZIANITA_2025_V_VIII",
-                "salario_anzianita_2025_v_viii",
-            )
-            for allowance in (low, high):
-                assert not allowance.monthly.applies_on(date(2025, 8, 31))
-                assert allowance.monthly.applies_on(date(2025, 9, 1))
+            sums = {
+                a.code: a
+                for a in lv.fixed_allowances
+                if a.in_service_on is not None and a.role is None
+            }
+            high = lv.code in {"V", "VI", "VII", "VIII"}
+            day = date(2025, 9, 1)
+            assert [sums[f"SALARIO_ANZIANITA_{y}"].in_service_on for y in _YEARS] == [
+                date(2018, 12, 30),
+                date(2023, 8, 31),
+                date(2023, 9, 1),
+            ]
+            assert [
+                sums[f"SALARIO_ANZIANITA_{y}"].monthly.value_at(day) for y in _YEARS
+            ] == [Decimal(27), Decimal(15), Decimal(20 if high else 15)]
+            last = sums["SALARIO_ANZIANITA_2025"].monthly
+            assert not last.applies_on(date(2025, 8, 31))
+            assert last.applies_on(day)
 
     def test_fism_tax_sector(self) -> None:
         """Tax sector is terziario."""

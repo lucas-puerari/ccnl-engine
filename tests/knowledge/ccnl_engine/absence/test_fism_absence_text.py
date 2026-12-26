@@ -15,6 +15,8 @@ school of ten: 1,659.55 a month, a day 63.828846 (art. 51, over 26), an hour
   437.75), June to the 29th, the 180th day of 2026, and July has no pay.  The days
   of a life-saving therapy are paid whole and are out of every count: two of them in
   July, 127.65.
+- Same article, the place is kept for 365 days in three calendar years: the run says
+  when they are over.  The other limit, 180 days in a row, moves no pay.
 - The clause covers the apprentices and, within the term, a fixed term.
 - Art. 70 (p. 47): 100% from the first to the 180th day of an injury.  9 March is
   worked, 10 days off for 638.29, three whole 191.49, the other seven 446.80 less the
@@ -53,14 +55,13 @@ from ccnl_engine.events import (
 )
 from ccnl_engine.inputs import Apprentice, FixedTerm
 from tests.knowledge.ccnl_engine.fism_cases import (
-    CCNL_ID,
     balance,
     item,
     items,
     school,
 )
 
-pytestmark = pytest.mark.census(CCNL_ID)
+pytestmark = pytest.mark.census("scuole-materne-fism")
 
 _DAY = date(2026, 3, 10)
 _BORN = date(2025, 12, 1)
@@ -130,6 +131,15 @@ def test_the_days_of_a_life_saving_therapy() -> None:
     event = SicknessEpisode("ill", *_LONG, excluded_comporto_days=days)
 
     assert item(school(event, month=7), "_intg") == Decimal("127.65")
+
+
+@pytest.mark.parametrize(("month", "past"), [(9, False), (10, True)])
+def test_the_comporto_of_365_days(month: int, past: bool) -> None:
+    """From 1 October 2025 the 365th day is 30 September 2026."""
+    ill = SicknessEpisode("ill", date(2025, 10, 1), date(2026, 12, 31))
+    codes = {i.code for i in school(ill, month=month).issues}
+
+    assert ("sickness_beyond_comporto" in codes) is past
 
 
 def test_an_injury() -> None:

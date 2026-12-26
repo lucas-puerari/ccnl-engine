@@ -52,7 +52,7 @@ from tests.knowledge.ccnl_engine.fism_cases import (
 if TYPE_CHECKING:
     from ccnl_engine.period.results import PeriodResult
 
-pytestmark = pytest.mark.census(CCNL_ID)
+pytestmark = pytest.mark.census("scuole-materne-fism")
 
 _DAY = date(2026, 3, 10)
 _FERIE = LeaveBucket.FERIE

@@ -59,20 +59,20 @@ def school(
     Returns:
         The result of the regular run of ``month``.
     """
+    teacher: dict[str, Any] = {
+        "ccnl_id": CCNL_ID,
+        "level_code": level,
+        "category": WorkerCategory.IMPIEGATO,
+        "employment_period": EmploymentPeriod(hired, ended),
+        "full_time_weekly_hours": WeeklyHours(Decimal(week)),
+        "weekly_hours": WeeklyHours(Decimal(hours or week)),
+        "roles": NO_ROLES,
+    }
     return commercio_run(
         *events,
         month=month,
         employer=EmployerProfile(headcount=Headcount(10), **(employer or {})),
-        **{
-            "ccnl_id": CCNL_ID,
-            "level_code": level,
-            "category": WorkerCategory.IMPIEGATO,
-            "employment_period": EmploymentPeriod(hired, ended),
-            "full_time_weekly_hours": WeeklyHours(Decimal(week)),
-            "weekly_hours": WeeklyHours(Decimal(hours or week)),
-            "roles": NO_ROLES,
-        }
-        | worker,
+        **(teacher | worker),
     )
 
 

@@ -91,7 +91,7 @@ def _with_in_service_allowances(ccnl: CCNL, period: EmploymentPeriod | None) -> 
 
     One gated by a role stays: the pay chain leaves it out by the hire date.
     So does every one when the hire date is unknown, for
-    :func:`~ccnl_engine.employment.fact.cohort.cohort_allowance_issue` to name.
+    :func:`~ccnl_engine.employment.fact.cohort.rules.cohort_allowance_issue` to name.
 
     Returns:
         ``ccnl`` with the allowances whose ``in_service_on`` is unset or on

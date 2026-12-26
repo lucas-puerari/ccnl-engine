@@ -71,3 +71,24 @@ def test_a_day_without_an_episode_after_the_arc_opens_its_own() -> None:
     spans = [(date(2025, 1, 1), date(2025, 1, 10))]
 
     assert _YEAR.first_day(date(2026, 3, 1), spans) == date(2026, 3, 1)
+
+
+@pytest.mark.parametrize(
+    ("day", "months", "first"),
+    [
+        (date(2026, 1, 1), 36, date(2024, 1, 1)),
+        (date(2026, 12, 31), 36, date(2024, 1, 1)),
+        (date(2027, 1, 1), 36, date(2025, 1, 1)),
+        (date(2026, 7, 5), 12, date(2026, 1, 1)),
+    ],
+)
+def test_a_window_of_calendar_years(day: date, months: int, first: date) -> None:
+    """FISM art. 69: three "anni solari", the last that of the day."""
+    window = ComportoWindow(
+        seniority_months_from=0,
+        window_months=months,
+        comporto_days=365,
+        calendar_years=True,
+    )
+
+    assert window.first_day(day, _SPANS) == first

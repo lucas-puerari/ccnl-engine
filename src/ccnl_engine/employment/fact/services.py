@@ -48,7 +48,7 @@ from ccnl_engine.decision.models import (
 )
 from ccnl_engine.employment.fact.category.rules import step_category_issue
 from ccnl_engine.employment.fact.cigo import cigo_activity_issue
-from ccnl_engine.employment.fact.cohort import cohort_allowance_issue
+from ccnl_engine.employment.fact.cohort.rules import cohort_allowance_issue
 from ccnl_engine.employment.fact.entry_clause.rules import entry_clause_issue
 from ccnl_engine.employment.fact.passage.rules import passage_issues
 from ccnl_engine.employment.fact.pay_table.rules import pay_table_issue

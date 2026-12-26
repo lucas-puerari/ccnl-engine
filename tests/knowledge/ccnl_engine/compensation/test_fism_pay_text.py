@@ -5,6 +5,8 @@ Level VI is paid 1,659.55 a month, 1,699.55 from 1 September 2026; the hour of a
 teacher of 32 hours is 1,659.55 / 139 = 11.939209.
 
 - Art. 25 (p. 21): 15% on the supplementary hours, 8 x 11.939209 x 1.15 = 109.84.
+- Art. 27.8 (p. 23): an apprentice of levels I-III has 90% in the first six months,
+  95% in the second, then the whole; of levels IV-VIII 90% in the first year.
 - Art. 34 (p. 29): the educators of the spring sections are paid level VI, on the 35
   hours of art. 56 b: an hour of overtime is 1,659.55 / 152 x 1.25 = 13.65.
 - Art. 37 (p. 31): the pay of the higher level for the whole time, from six working
@@ -28,6 +30,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -40,7 +43,7 @@ from ccnl_engine.events import (
     OvertimeEvent,
     OvertimeKind,
 )
-from ccnl_engine.inputs import EmploymentChange, WeeklyHours
+from ccnl_engine.inputs import Apprentice, EmploymentChange, WeeklyHours
 from tests.knowledge.ccnl_engine.fism_cases import (
     CCNL_ID,
     item,
@@ -49,7 +52,7 @@ from tests.knowledge.ccnl_engine.fism_cases import (
     school_year,
 )
 
-pytestmark = pytest.mark.census(CCNL_ID)
+pytestmark = pytest.mark.census("scuole-materne-fism")
 
 _DAY = date(2026, 3, 10)
 _THIRTEENTH = PayrollRun.thirteenth(2026, 12)
@@ -84,6 +87,24 @@ def test_the_minimum_of_the_level(
 def test_a_part_timer_is_paid_in_proportion(hours: int, paid: str) -> None:
     """16 and 24 hours of 32."""
     assert school(hours=hours).period_gross == Decimal(paid)
+
+
+@pytest.mark.parametrize(
+    ("level", "track", "elapsed", "paid"),
+    [
+        ("I", "livelli_1_3", 5, "1303.16"),
+        ("I", "livelli_1_3", 6, "1375.55"),
+        ("I", "livelli_1_3", 12, "1447.95"),
+        ("VI", "livelli_4_8", 11, "1493.60"),
+        ("VI", "livelli_4_8", 12, "1659.55"),
+    ],
+)
+def test_an_apprentice(level: str, track: str, elapsed: int, paid: str) -> None:
+    """The last month of a step and the first of the next."""
+    contract = Apprentice(months_elapsed=elapsed, track=track)
+    result = school(level=level, contract_type=contract)
+
+    assert item(result, "base_salary") == Decimal(paid)
 
 
 def test_the_supplementary_hours() -> None:
@@ -197,7 +218,7 @@ def test_a_suspension_of_three_days() -> None:
 
 def test_the_union_dues() -> None:
     """The amount of the delegation, in the month and with the 13th."""
-    worker = {
+    worker: dict[str, Any] = {
         "union_dues_from": date(2025, 1, 1),
         "union_dues_amount": Decimal("8.30"),
     }

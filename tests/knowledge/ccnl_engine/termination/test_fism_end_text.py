@@ -30,7 +30,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import pytest
 
@@ -45,7 +45,6 @@ from ccnl_engine.inputs import (
     TerminationCause,
 )
 from tests.knowledge.ccnl_engine.fism_cases import (
-    CCNL_ID,
     NO_ROLES,
     item,
     school,
@@ -55,7 +54,7 @@ from tests.knowledge.ccnl_engine.termination.builders import decision
 if TYPE_CHECKING:
     from ccnl_engine.period.results import PeriodResult
 
-pytestmark = pytest.mark.census(CCNL_ID)
+pytestmark = pytest.mark.census("scuole-materne-fism")
 
 _ACT = date(2026, 3, 31)
 _DISMISSED = TerminationCause.DISMISSAL
@@ -88,7 +87,7 @@ def _leave(
         hours_worked_last_year=worked,
     )
     stated = None if cause is TerminationCause.DEATH or naspi_case else False
-    worker = {} if contract is None else {"contract_type": contract}
+    worker: dict[str, Any] = {} if contract is None else {"contract_type": contract}
     return school(
         notice,
         *events,

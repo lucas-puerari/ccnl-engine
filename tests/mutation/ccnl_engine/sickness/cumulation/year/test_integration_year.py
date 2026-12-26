@@ -346,3 +346,29 @@ def test_the_cap_alone_opens_the_counted_treatment(
     episode = _episode("a", date(2026, 6, 1), 10)
 
     assert (pay.year(episode, SicknessHistory((episode,))) is not None) is counted
+
+
+@pytest.mark.parametrize(
+    ("treatment", "listed", "paid"),
+    [(True, True, True), (True, False, False), (False, True, False)],
+)
+def test_a_treatment_day_past_the_180(
+    treatment: bool, listed: bool, paid: bool
+) -> None:
+    """FISM art. 69: the days of a life-saving therapy are out of the 180.
+
+    Day 181 of an illness from 1 January 2026 is 30 June.
+    """
+    day = date(2026, 6, 30)
+    whole = _episode("ill", date(2026, 1, 1), 200)
+    episode = SicknessEpisode(
+        "ill",
+        whole.started_on,
+        whole.ended_on,
+        excluded_comporto_days=(day,) if listed else (),
+    )
+    rules = _pulizia().model_copy(update={"excluded_treatment_days": treatment})
+    year = YearTreatment(rules, episode, (), SicknessWorker(), lambda _i: _ONE)
+
+    assert (year.day(181, day).rate > 0) is paid
+    assert year.day(182, day + timedelta(days=1)).rate == 0

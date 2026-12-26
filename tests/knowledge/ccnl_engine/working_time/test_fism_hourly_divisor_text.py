@@ -24,13 +24,14 @@ import pytest
 
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.events import NightShiftEvent, OvertimeEvent, OvertimeKind
-from ccnl_engine.inputs import WeeklyHours
+from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours
 from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 
 pytestmark = pytest.mark.census("scuole-materne-fism")
 
 _CCNL = "scuole-materne-fism"
 _DAY = date(2026, 3, 10)
+_HIRED = EmploymentPeriod(date(2024, 1, 1))  # no salario di anzianità
 
 
 def _hours(week: int | None) -> WeeklyHours | None:
@@ -52,6 +53,7 @@ def test_the_divisor_of_the_week(level: str, week: int | None, amount: str) -> N
     result = commercio_run(
         OvertimeEvent(_DAY, Decimal(2)),
         ccnl_id=_CCNL,
+        employment_period=_HIRED,
         level_code=level,
         full_time_weekly_hours=_hours(week),
     )
@@ -74,6 +76,7 @@ def test_the_overtime_of_art_61(kind: OvertimeKind, amount: str) -> None:
     result = commercio_run(
         OvertimeEvent(_DAY, Decimal(2), kind=kind),
         ccnl_id=_CCNL,
+        employment_period=_HIRED,
         level_code="VI",
         full_time_weekly_hours=_hours(32),
     )
@@ -86,6 +89,7 @@ def test_the_ordinary_night_hours_of_art_61() -> None:
     result = commercio_run(
         NightShiftEvent(_DAY, hours=Decimal(8)),
         ccnl_id=_CCNL,
+        employment_period=_HIRED,
         level_code="VI",
         full_time_weekly_hours=_hours(32),
     )
@@ -101,6 +105,7 @@ def test_the_pay_follows_the_week_of_the_teacher(hours: int, pay: str) -> None:
     result = commercio_run(
         OvertimeEvent(_DAY, Decimal(2)),
         ccnl_id=_CCNL,
+        employment_period=_HIRED,
         level_code="VI",
         weekly_hours=_hours(hours),
         full_time_weekly_hours=_hours(32),
@@ -116,6 +121,7 @@ def test_a_week_the_article_does_not_name() -> None:
         commercio_run(
             OvertimeEvent(_DAY, Decimal(2)),
             ccnl_id=_CCNL,
+            employment_period=_HIRED,
             level_code="VI",
             full_time_weekly_hours=_hours(30),
         )
