@@ -745,13 +745,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_no_run_is_payable_on_minimi_not_published[abrasivi]"
       ],
-      "remediation": "Chapter XVI, art. 15 B1 (p. 219): the EDR of the sector is out of the TFR. Nothing is due until June 2027: the EDR starts on 1 July 2027 with a table the parties have not published ('saranno diffusi non appena definiti', renewal of 15 April 2025, PDF p. 47). Searched: the renewal, the tables of Federchimica of July 2024, 2025 and 2026, the CNEL archive under B011 (26 December 2026). A run from that month is not payable: the limitation sector_tables_july_2027 blocks it until the table is added, out of the TFR (issue 3041 of the repository).",
-      "links": {
-        "limitations": [
-          "chimica-farmaceutica-federchimica/sector_tables_july_2027"
-        ],
-        "rules": []
-      }
+      "remediation": "Chapter XVI, art. 15 B1 (p. 219): the EDR of the sector is out of the TFR. Nothing is due until June 2027: the EDR starts on 1 July 2027 with a table the parties have not published ('saranno diffusi non appena definiti', renewal of 15 April 2025, PDF p. 47). Searched: the renewal, the tables of Federchimica of July 2024, 2025 and 2026, the CNEL archive under B011 (26 December 2026). A run from that month is not payable: the limitation sector_tables_july_2027 blocks it until the table is added, out of the TFR (issue 3041 of the repository)."
     },
     {
       "id": "fixed_allowance_ear_quadri_b",
@@ -859,13 +853,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_no_run_is_payable_on_minimi_not_published[lub-d]",
         "tests/knowledge/ccnl_engine/compensation/test_chimica_sector_pay_text.py::test_no_run_is_payable_on_minimi_not_published[lub-f]"
       ],
-      "remediation": "Chapter XVII, art. 15 B1 (p. 268): the EDR of the sector is out of the TFR. Nothing is due until June 2027: the EDR starts on 1 July 2027 with a table the parties have not published ('saranno diffusi non appena definiti', renewal of 15 April 2025, PDF p. 47). Searched: the renewal, the tables of Federchimica of July 2024, 2025 and 2026, the CNEL archive under B011 (26 December 2026). A run from that month is not payable: the limitation sector_tables_july_2027 blocks it until the table is added, out of the TFR (issue 3041 of the repository).",
-      "links": {
-        "limitations": [
-          "chimica-farmaceutica-federchimica/sector_tables_july_2027"
-        ],
-        "rules": []
-      }
+      "remediation": "Chapter XVII, art. 15 B1 (p. 268): the EDR of the sector is out of the TFR. Nothing is due until June 2027: the EDR starts on 1 July 2027 with a table the parties have not published ('saranno diffusi non appena definiti', renewal of 15 April 2025, PDF p. 47). Searched: the renewal, the tables of Federchimica of July 2024, 2025 and 2026, the CNEL archive under B011 (26 December 2026). A run from that month is not payable: the limitation sector_tables_july_2027 blocks it until the table is added, out of the TFR (issue 3041 of the repository)."
     },
     {
       "id": "fixed_allowance_lub_gpl_quadro_ear_180_158",

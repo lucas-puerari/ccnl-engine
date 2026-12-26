@@ -2938,7 +2938,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "2289a39d853c99dc419ed5e6f861dac2d764628a6c269dca669fa6e8a612e44a",
+      "source_hash": "ca754fec484bc88910ee38b80f1802229676a47ff4cd31630c7c854c9928f95c",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/chimica-farmaceutica-federchimica.json.gz",
