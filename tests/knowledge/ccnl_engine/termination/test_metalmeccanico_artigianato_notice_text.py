@@ -96,6 +96,17 @@ def test_what_the_articles_do_not_name() -> None:
     assert length(_ID, "4", 12, _OP, received_on=date(2025, 2, 28)) is None
 
 
+def _leaver(category: WorkerCategory) -> Leaver:
+    return Leaver(_ID, "4", _HIRED, category, subsector="metalmeccanica")
+
+
+def test_the_sector_is_asked() -> None:
+    """Odontotecnica and Restauro have a notice of their own."""
+    result = terminate(Leaver(_ID, "4", _HIRED, _OP), _ACT)
+
+    assert "notice_regime_unknown" in {issue.code for issue in result.issues}
+
+
 @pytest.mark.census("metalmeccanico-artigianato")
 @pytest.mark.parametrize(
     ("category", "amount", "first", "last"),
@@ -109,9 +120,7 @@ def test_the_indemnity(
     category: WorkerCategory, amount: str, first: str, last: str
 ) -> None:
     """The operaio from any day, the impiegato from the 16th."""
-    due = decision(
-        terminate(Leaver(_ID, "4", _HIRED, category), _ACT), "notice_indemnity_due"
-    )
+    due = decision(terminate(_leaver(category), _ACT), "notice_indemnity_due")
 
     assert due.amount == Decimal(amount)
     assert due.inputs["notice_first_day"] == first
@@ -121,7 +130,7 @@ def test_the_indemnity(
 @pytest.mark.census("metalmeccanico-artigianato")
 def test_a_dismissal_for_the_faults_of_art_36_owes_none() -> None:
     """The just cause leaves no indemnity."""
-    result = terminate(Leaver(_ID, "4", _HIRED, _OP), _ACT, just_cause=True)
+    result = terminate(_leaver(_OP), _ACT, just_cause=True)
 
     assert decision(result, "notice_not_owed").amount == 0
     assert not [i for i in result.pay_items if "notice" in i.item_id]
@@ -130,9 +139,7 @@ def test_a_dismissal_for_the_faults_of_art_36_owes_none() -> None:
 @pytest.mark.census("metalmeccanico-artigianato")
 def test_a_closure_keeps_the_notice() -> None:
     """Art. 40: the ordinary 25 days, 1495.88, and the TFR."""
-    result = terminate(
-        Leaver(_ID, "4", _HIRED, _OP), _ACT, ground=DismissalGround.CLOSURE
-    )
+    result = terminate(_leaver(_OP), _ACT, ground=DismissalGround.CLOSURE)
 
     assert decision(result, "notice_indemnity_due").amount == Decimal("1495.88")
     assert tfr_quota(result) > 0
@@ -152,7 +159,7 @@ def test_the_notice_of_the_impiegati_alone_counts_in_the_tfr(
     Impiegato 1795.06 / 13.5 = 132.97 less 0.50%, 8.98; operaio only the
     0.50% of 1495.88, 7.48, a cent off by the rounding of the month.
     """
-    leaver = Leaver(_ID, "4", _HIRED, category)
+    leaver = _leaver(category)
     paid = tfr_quota(terminate(leaver, _ACT))
     worked = tfr_quota(terminate(leaver, _ACT, just_cause=True))
 

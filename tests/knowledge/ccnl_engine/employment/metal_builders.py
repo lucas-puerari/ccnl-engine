@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from ccnl_engine import EmployerProfile, Headcount
 from ccnl_engine.inputs import WorkerCategory
@@ -25,7 +25,7 @@ def crafts_run(
     level: str = "4",
     category: WorkerCategory | None = WorkerCategory.OPERAIO,
     month: int = 3,
-    **fields: object,
+    **fields: Any,  # noqa: ANN401
 ) -> PeriodResult:
     """Return a run of a crafts firm of ten workers, hired on 1 January 2020.
 

@@ -8408,7 +8408,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "c52bb3d8b97e2eb23c294921e7b12a271aef85d49e4fd9e2fc12947796e776df",
+    "source_hash": "a99b87ed83077cc9d9bebe12bfc0fb0912b2b71d188b98dea4d648f2f57b3cc3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10339,13 +10339,6 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "tiers": [
-        {
-          "month_from": 6,
-          "month_until": null,
-          "integration_rate": "0"
-        }
-      ],
       "carenza_min_days": 7,
       "net_basis": true,
       "max_duration_days": 274,
@@ -10427,7 +10420,13 @@
             "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
           }
         }
-      }
+      },
+      "day_bands": [
+        {
+          "day_from": 151,
+          "integration_rate": "0"
+        }
+      ]
     },
     "sickness_rules_by_category": {
       "impiegato": {
@@ -14123,13 +14122,6 @@
         "sickness_rules": {
           "carenza_integration_rate": "1",
           "full_pay_integration_rate": "1",
-          "tiers": [
-            {
-              "month_from": 6,
-              "month_until": null,
-              "integration_rate": "0"
-            }
-          ],
           "carenza_min_days": 7,
           "net_basis": false,
           "max_duration_days": 274,
@@ -14210,7 +14202,13 @@
                 "review_id": "2026-12-26-ai-metal-crafts-general-clauses"
               }
             }
-          }
+          },
+          "day_bands": [
+            {
+              "day_from": 151,
+              "integration_rate": "0"
+            }
+          ]
         },
         "injury_rules": {
           "carenza_rate": "1",

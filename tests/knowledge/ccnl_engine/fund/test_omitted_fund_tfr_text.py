@@ -84,6 +84,9 @@ _ENDED = EmploymentPeriod(
 )
 
 
+_SECTORS = {_LOGISTICA: "artigianato", _MECCANICA: "metalmeccanica"}
+
+
 def _run(ccnl_id: str, omitted: str, *, notice: bool) -> PeriodResult:
     return commercio_run(
         *((NoticeIndemnityEvent(_END),) if notice else ()),
@@ -95,7 +98,7 @@ def _run(ccnl_id: str, omitted: str, *, notice: bool) -> PeriodResult:
             headcount=Headcount(20),
             contractual_funds=frozenset(_FUNDS[ccnl_id] - {omitted}),
             patron_saint_day="06-24",
-            subsector="artigianato" if ccnl_id == _LOGISTICA else None,
+            subsector=_SECTORS.get(ccnl_id),
         ),
     )
 
@@ -192,7 +195,7 @@ def test_a_holiday_on_a_sunday_leaves_it_out_of_the_tfr(
                 headcount=Headcount(20),
                 contractual_funds=frozenset(funds),
                 patron_saint_day="06-24",
-                subsector="artigianato" if ccnl_id == _LOGISTICA else None,
+                subsector=_SECTORS.get(ccnl_id),
             ),
         )
 

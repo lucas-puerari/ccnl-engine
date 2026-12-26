@@ -98,12 +98,12 @@ def test_a_probation_not_stated_is_asked() -> None:
 
 
 def test_the_open_band_of_the_injury_is_a_notice() -> None:
-    """From the 151st day the clause is open: 9 June, not in May."""
+    """From the 123rd day the clause is open: 12 May, not in April."""
     injury = WorkInjuryEvent(*_ALL_YEAR)
-    june, may = (_run(injury, m, "metalmeccanico-artigianato", "4") for m in (6, 5))
+    may, april = (_run(injury, m, "metalmeccanico-confimi-pmi", "4") for m in (5, 4))
 
-    assert "injury_top_up_open" in _codes(june)
-    assert "injury_top_up_open" not in _codes(may)
+    assert "injury_top_up_open" in _codes(may)
+    assert "injury_top_up_open" not in _codes(april)
 
 
 @pytest.mark.parametrize(
