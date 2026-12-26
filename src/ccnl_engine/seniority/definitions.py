@@ -1,6 +1,7 @@
 """Promotion repricing and tier definitions for seniority increments."""
 
 from collections.abc import Mapping
+from datetime import date
 from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -73,6 +74,24 @@ class PromotionRepricing(BaseModel):
         if self.categories is not None and category not in self.categories:
             return False
         return self.at_next_increment or self.kept_fixed
+
+
+class RaisedMaximum(BaseModel):
+    """A maximum count a renewal raised, for the increments priced as they mature.
+
+    Portieri art. 125 c. 1: "n. 8 scatti triennali di anzianità. Dal 1° gennaio
+    2004 il numero [...] è elevato a 12"; c. 10: "In ogni caso la decorrenza del
+    9° scatto non potrà essere antecedente il 1° gennaio 2004".
+
+    Attributes:
+        previous_count: The maximum before the renewal.
+        raised_on: First day a later increment can start.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    previous_count: int = Field(gt=0)
+    raised_on: date
 
 
 class SeniorityTier(BaseModel):

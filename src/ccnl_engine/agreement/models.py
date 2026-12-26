@@ -269,16 +269,11 @@ class CCNL(BaseModel):
                     raise ValueError(msg)
 
     def _assert_hourly_allowances(self) -> None:
-        hourly = self.parameters.hourly_pay
-        known = {a.code for lv in self.levels for a in lv.fixed_allowances}
-        for percentage in () if hourly is None else hourly.percentages:
-            unknown = sorted(set(percentage.base_allowances) - known)
-            if unknown:
-                msg = (
-                    f"hourly_pay percentage {percentage.code!r} names unknown "
-                    f"allowances {unknown}"
-                )
-                raise ValueError(msg)
+        if self.parameters.hourly_pay is not None:
+            self.parameters.hourly_pay.check_names(
+                {lv.code for lv in self.levels},
+                {a.code for lv in self.levels for a in lv.fixed_allowances},
+            )
 
     def _assert_provenance_complete(self) -> None:
         """Verify that every rule in a schema-0.5 file carries provenance.

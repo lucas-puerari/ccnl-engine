@@ -15,7 +15,11 @@ from ccnl_engine.seniority.age.models import SeniorityAge
 from ccnl_engine.seniority.cadence.models import CadenceChange
 from ccnl_engine.seniority.cohort.apprentice import ApprenticeCohort
 from ccnl_engine.seniority.cohort.models import FrozenCohort, InServiceCohort
-from ccnl_engine.seniority.definitions import PromotionRepricing, SeniorityTier
+from ccnl_engine.seniority.definitions import (
+    PromotionRepricing,
+    RaisedMaximum,
+    SeniorityTier,
+)
 from ccnl_engine.seniority.freeze.models import SeniorityFreeze
 from ccnl_engine.seniority.validators import (
     check_cadence_change,
@@ -98,6 +102,8 @@ class SeniorityIncrements(BaseModel):
     art. 22: "calcolata sulla retribuzione tabellare del livello di
     appartenenza in vigore al momento della maturazione dello scatto"); an
     increment matured before the series starts takes its first amount.
+    ``raised_maximum`` keeps the increments past an older maximum from starting,
+    and so from taking an amount, before the day it was raised.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -142,6 +148,7 @@ class SeniorityIncrements(BaseModel):
     counted_after: Mapping[str, int] = Field(default_factory=dict)
     mid_month_days: int | None = Field(default=None, ge=1, le=27)
     priced_at_maturation: bool = False
+    raised_maximum: RaisedMaximum | None = None
     provenance: RuleProvenance | None = None
 
     def requires_category(self, level_code: str) -> bool:

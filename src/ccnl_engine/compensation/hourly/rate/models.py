@@ -1,0 +1,50 @@
+"""Hourly rates selected by role and level, and their rise in some sub-sectors."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.provenance.source.rule.models import RuleProvenance
+
+__all__ = ["HourlyRate", "SubsectorRise"]
+
+_ZERO = Decimal(0)
+_ONE = Decimal(1)
+
+
+class HourlyRate(BaseModel):
+    """All-inclusive hourly rate for a caller-selected role and level.
+
+    The rate is used only when the caller states ``role`` in the worker's
+    roles. The rate series carries the validity and source of each amount.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    role: str
+    level: str
+    rate: TimeSeries
+
+
+class SubsectorRise(BaseModel):
+    """A rise of the selected hourly rates in some sub-sectors.
+
+    Pubblici esercizi art. 164 c. 4: "Il personale extra assunto negli
+    stabilimenti balneari [...] ha diritto alla retribuzione maggiorata del
+    20 per cento".
+
+    Attributes:
+        subsectors: Codes of the sub-sectors (``EmployerProfile.subsector``).
+        rate: Share of the hourly rate added to it, the elements the caller
+            states on top included.
+        provenance: Source of the clause.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    subsectors: tuple[str, ...] = Field(min_length=1)
+    rate: Decimal = Field(gt=_ZERO, le=_ONE)
+    provenance: RuleProvenance

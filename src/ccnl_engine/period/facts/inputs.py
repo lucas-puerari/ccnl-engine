@@ -55,7 +55,10 @@ class PeriodFacts:
             contractual contribution of an operaio.  ``None`` is unknown:
             an operaio then has a ``missing_fact`` blocker.  An
             ``AbsenceEvent`` of a worker paid by the hour is rejected: its
-            hours are already left out of them.
+            hours are already left out of them.  A CCNL that counts the month
+            from the calendar (Portieri, levels B, D2 and D4) reads them as the
+            hours to pay: the ferie and the paid permits in them, the holidays
+            left out; ``None`` counts them, less the absences of the run.
         earlier_ordinary_hours: Ordinary hours worked in each month of the
             employment before the one of the run, the oldest first, read for
             an operaio of the building CCNLs hired from 1 October 2025: in

@@ -43,61 +43,19 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.contribution.minimum_base.day.rules import span_dates, working_days
 from ccnl_engine.contribution.minimum_base.models import MonthPosition
+from ccnl_engine.contribution.minimum_base.month.rules import (
+    bound_days,
+    month_bound,
+    month_hours,
+)
 from ccnl_engine.contribution.minimum_base.results import MinimumBase, MinimumBaseReason
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from datetime import date
-
     from ccnl_engine.contribution.minimum_base.models import MinimumBaseRule
 
 __all__ = ["resolve_minimum_base"]
-
-#: Most days of a six-day week a calendar month holds (31 days from Monday).
-_MOST_MONTH_DAYS = 27
-
-
-def _bound_days(rule: MinimumBaseRule, span: tuple[date, date] | None) -> int:
-    """Return the most days the minimum of the month can be counted on.
-
-    A fully paid month counts the sourced monthly days.  Without them the
-    count is not known, even on a shorter normal week: INPS counts the days
-    of a six-day week also when the hours are spread on five, so the bound
-    is the most days of a six-day week a calendar month holds (27).  A
-    partly employed month counts no more than the days of a six-day week in
-    its employed span.
-
-    Returns:
-        The days the highest minimum of the month is counted on.
-    """
-    most = rule.monthly_days or _MOST_MONTH_DAYS
-    return most if span is None else min(most, working_days(span_dates(span)))
-
-
-def _bound(rule: MinimumBaseRule, position: MonthPosition) -> Decimal:
-    """Return the highest minimum the month of the run can have.
-
-    Full time: the daily minimum times the most days of the month.  Part
-    time: the hourly minimum (as published, or the daily minimum over the
-    full-time hours times the days of the normal week when none is) times
-    the contracted hours of those days.
-
-    Returns:
-        The bound, rounded to the cent.
-    """
-    days = _bound_days(rule, position.span)
-    daily = rule.daily_for(position.category)
-    part_time = position.part_time
-    if part_time is None:
-        return money(daily * days)
-    hours, full = part_time
-    published = (
-        rule.hourly_for(full) if rule.publishes_hourly_for(position.category) else None
-    )
-    hourly = published or daily * rule.week_days / full
-    return money(hourly * hours * days / rule.week_days)
 
 
 def _exclusion(position: MonthPosition) -> MinimumBaseReason | None:
@@ -139,7 +97,7 @@ def _undetermined_reason(
         (position.adds_to_month, MinimumBaseReason.PAY_ADDED_TO_MONTH),
         (position.hourly, MinimumBaseReason.PAID_BY_THE_HOUR),
         (position.unread is not None, position.unread),
-        (part_time and position.span is not None, MinimumBaseReason.PARTIAL_MONTH),
+        (part_time and position.part_unknown, MinimumBaseReason.PARTIAL_MONTH),
         (part_time and absent.hours is None, absent.reason),
         (rule.monthly_days is None, MinimumBaseReason.MONTHLY_DAYS_UNSOURCED),
     )
@@ -166,7 +124,7 @@ def _counted(
     reason, month = _undetermined_reason(rule, position), result.actual
     if reason is not None:
         return replace(result, reason=reason)
-    most = _bound_days(rule, position.span)
+    most = bound_days(rule, position)
     days: int | None = None
     hours: Decimal | None = None
     if position.part_time is None:
@@ -179,11 +137,13 @@ def _counted(
             return replace(result, reason=reason, counts=bases)
         minimum, days = minima[0], paid[0]
     else:
-        weekly, full = position.part_time
+        _, full = position.part_time
         hourly = rule.hourly_for(full)
         if hourly is None or not rule.publishes_hourly_for(position.category):
             return replace(result, reason=MinimumBaseReason.HOURLY_MINIMUM_UNSOURCED)
-        left = position.absent.hours_paid(weekly * most / rule.week_days)
+        left = month_hours(rule, position)
+        if position.counted_hours is None:
+            left = position.absent.hours_paid(left)
         minimum, hours = money(hourly * left), money(left)
     if month >= minimum:
         return replace(result, minimum=minimum)
@@ -215,7 +175,7 @@ def _daily_paid(
         return None
     days = position.presence_days
     if days is None:
-        bound, reason = _bound(rule, position), MinimumBaseReason.ABOVE_MINIMUM
+        bound, reason = month_bound(rule, position), MinimumBaseReason.ABOVE_MINIMUM
         if month < bound:
             reason = MinimumBaseReason.PRESENCE_DAYS_UNKNOWN
         return MinimumBase(month, bound, reason, compared=month)
@@ -241,7 +201,7 @@ def _monthly(
     compared = position.month_pay if position.adds_to_month else month
     result = MinimumBase(
         month,
-        _bound(rule, position),
+        month_bound(rule, position),
         MinimumBaseReason.ABOVE_MINIMUM,
         compared=compared,
     )

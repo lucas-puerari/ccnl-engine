@@ -79,7 +79,7 @@ def _shares(result: PeriodResult) -> list[str]:
     ("level", "category", "shares"),
     [
         ("A3", _OPERAIO, ["23.45", "5.52"]),
-        ("B4", _OPERAIO, ["5.48", "5.48"]),
+        ("B4", _OPERAIO, ["5.57", "5.57"]),
         ("C4", WorkerCategory.IMPIEGATO, ["26.17", "6.16"]),
         ("D1", _OPERAIO, ["24.82", "5.84"]),
     ],
@@ -121,7 +121,7 @@ def test_the_contribution_follows_the_pay_in_the_inps_base(
 
 
 @pytest.mark.parametrize(
-    ("first", "last", "shares"), [(2, 20, ["1.90", "1.90"]), (1, 31, [])]
+    ("first", "last", "shares"), [(2, 20, ["1.77", "1.77"]), (1, 31, [])]
 )
 def test_the_indemnity_of_inps_is_not_in_the_base(
     first: int, last: int, shares: list[str]

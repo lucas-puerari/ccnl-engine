@@ -73,16 +73,16 @@ def test_run_reports_withholding_and_credits_on_separate_lines() -> None:
 def test_year_offsets_the_whole_trattamento_under_1701() -> None:
     """The year offsets the 1,200 EUR of D.L. 3/2020 art. 1 c. 1 under 1701.
 
-    The worker qualifies for the full amount: 13 runs of 1,264.51 EUR of
-    CCNL pay less 9.19% employee INPS (116.21 a run) give a taxable income
-    of 13 x 1,148.30 = 14,927.90 EUR, within the 15,000 EUR of c. 1.  The
-    year summary is the sum of the run summaries, code by code.
+    The worker qualifies for the full amount: 13 runs of 1,240.42 EUR of
+    CCNL pay and the three former festivities, 47.71 each, less 8.84% of
+    employee INPS, at least 133.57 a run, stay within the 15,000 EUR of c. 1.
+    The year summary is the sum of the run summaries, code by code.
     """
     year = ENGINE.calculate_competence_year(
         CompetenceYearPlan(
             year=2026,
             employment=Employment(
-                ccnl_id=_PORTIERI, level_code="B5", contract_type=Permanent()
+                ccnl_id=_PORTIERI, level_code="A1", contract_type=Permanent()
             ),
             employer=EMPLOYER,
             prior_year=_PRIOR,
