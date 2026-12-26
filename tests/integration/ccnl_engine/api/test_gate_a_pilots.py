@@ -191,6 +191,7 @@ _UNDER_MILAN_THRESHOLD: Final = frozenset({
     "pubblici-esercizi-fipe-angem",
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
     "studi-professionali-confprofessioni",
+    "portieri-fabbricati-confedilizia",
     "pulizia-artigianato-confartigianato",
     "acconciatura-estetica-confartigianato",
     "multiservizi-cooperative-confapi",

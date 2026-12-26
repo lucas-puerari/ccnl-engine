@@ -351,7 +351,7 @@ _COMPLETE_CCNLS = [
 
 
 def test_the_complete_ccnls() -> None:
-    """127 CCNLs have a survey; the census of twenty-four files is closed."""
+    """127 CCNLs have a survey; the census of twenty-six files is closed."""
     built = report.build_report()
 
     assert [row.ccnl_id for row in built.complete] == [
@@ -373,6 +373,7 @@ def test_the_complete_ccnls() -> None:
         "metalmeccanico-confapi",
         "metalmeccanico-federmeccanica",
         "multiservizi-cooperative-confapi",
+        "portieri-fabbricati-confedilizia",
         "pubblici-esercizi-fipe-angem",
         "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
         "pulizia-artigianato-confartigianato",
