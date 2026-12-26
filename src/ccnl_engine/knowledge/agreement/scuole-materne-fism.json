@@ -572,6 +572,39 @@
         "checked": [
           "levels[].fixed_allowances"
         ]
+      },
+      {
+        "id": "2026-12-26-ai-fism-quotes-leaves-levels",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The quotes of the survey that the plain text did not hold, each on the image of its page; art. 34 (levels, pp. 27-30), arts. 69 b), 76 and 77 (unpaid leaves, pp. 46 and 49), the 180 days in a row of art. 69 b) 1, the signing days of the two agreements.",
+        "independence": "same_process",
+        "checked": [
+          "levels",
+          "parameters.seniority_increments",
+          "parameters.renewals",
+          "work_rules.absence_rules.reasons",
+          "work_rules.sickness_rules.continuous_comporto_days"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
+          },
+          {
+            "url": "https://fism.net/wp-content/uploads/2026/07/CCNL-FISM-ACCORDO-ECONOMICO-2026-2027.pdf",
+            "sha256": "860148c95c1a4133983bf0d706f645a4895301fc99b4a4bd8aa05afef7d2da26"
+          }
+        ],
+        "findings": [
+          "31 quotes had signs of the OCR in them: they now have the words of the page. No value changed with them.",
+          "The unpaid year of art. 77 was not in the file: 'Tale periodo non è computabile ad alcun effetto', so a month of it has no pay, no 13th, no ferie and no TFR; at level VI 1,659.55 of pay, 138.30 of 13th and 114.63 of TFR less. The leave after the comporto (art. 69 b) and that of the public offices (art. 76) are the same.",
+          "The run names the 180 days in a row past which the employer may end the employment; no amount changes.",
+          "The names of the levels III, IV, VII and VIII said other jobs than the declaratorie; no amount depends on them.",
+          "The agreement of 7 July 2026 calls itself 'il presente rinnovo': its increments, from September 2026, are of a renewal too. The 5% was already on them, from the table before the renewal of 28 May 2025."
+        ]
       }
     ]
   },
@@ -689,22 +722,32 @@
         }
       },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
-            "title": "28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
+            "document_id": "fism-ccnl-2024-2027-firmato",
+            "title": "CCNL FISM 2024-2027, testo definitivo sottoscritto il 28 maggio 2025",
             "kind": "associazione",
-            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf"
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "published_on": "2025-05-28",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
           },
-          "section": "Scatti di anzianità"
+          "page": "34",
+          "section": "Art. 44",
+          "quote": "Con la sottoscrizione del CCNL 2016-2018 è stato previsto: - ex art. 44: il superamento degli aumenti periodi di anzianità"
         },
+        "transformation": "No increment matures: the old scatti ended on 31 December 2015. What was earned until then is the caller's fact (frozen_cohort).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T05:20:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T05:20:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-fism-quotes-leaves-levels"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       },
       "apprentice_amount": {
         "periods": [
@@ -713,13 +756,14 @@
             "valid_until": null,
             "value": "0.00",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "fism-ccnl-2024-2027",
-                  "title": "CCNL FISM 2024-2027, firmato 28 maggio 2025 (scansione)",
+                  "document_id": "fism-ccnl-2024-2027-firmato",
+                  "title": "CCNL FISM 2024-2027, testo definitivo sottoscritto il 28 maggio 2025",
                   "kind": "associazione",
                   "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+                  "published_on": "2025-05-28",
                   "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
                 },
                 "page": "34",
@@ -730,10 +774,13 @@
               "note": "Read on the page image. The zero follows from the abolition for every worker, not from an apprentice clause.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
+                "model": "claude-opus-5-6",
                 "extraction_timestamp": "2026-11-02T13:32:50Z",
                 "effective_from": "2023-09-01",
-                "verification_status": "unverified"
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T05:20:00Z",
+                "review_id": "2026-12-26-ai-fism-quotes-leaves-levels"
               }
             }
           }
@@ -795,6 +842,23 @@
           "page": "33",
           "section": "Art. 42 lett. B, row 6; 'contratto sottoscritto in data 28 maggio 2025' (accord of 7 July 2026, sha256 860148c9..., p. 2)",
           "quote": "6 1.584,55 1.614,55 1.659,55"
+        }
+      },
+      {
+        "signed_on": "2026-07-07",
+        "tables_from": "2026-09-01",
+        "source": {
+          "source_document": {
+            "document_id": "fism-accordo-economico-2026-2027",
+            "title": "CCNL FISM 2024-2027, rinnovo parte economica e normativa, secondo biennio 2026-27, 7 luglio 2026",
+            "kind": "associazione",
+            "url": "https://fism.net/wp-content/uploads/2026/07/CCNL-FISM-ACCORDO-ECONOMICO-2026-2027.pdf",
+            "published_on": "2026-07-07",
+            "sha256": "860148c95c1a4133983bf0d706f645a4895301fc99b4a4bd8aa05afef7d2da26"
+          },
+          "page": "2-3",
+          "section": "Art. 2; the tables of the minimi",
+          "quote": "La retribuzione minima tabellare spettante riferita al VI livello (docenti) è incrementata complessivamente di euro 80,00 lorde al mese, con le seguenti decorrenze: - euro 40,00 dal 1° settembre 2026"
         }
       }
     ],
@@ -1155,7 +1219,7 @@
     {
       "code": "I",
       "order": 1,
-      "description": "Livello I — Personale ausiliario non qualificato",
+      "description": "Livello I — Ausiliari",
       "base_salary": {
         "periods": [
           {
@@ -1665,28 +1729,38 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
-            "title": "28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
+            "document_id": "fism-ccnl-2024-2027-firmato",
+            "title": "CCNL FISM 2024-2027, testo definitivo sottoscritto il 28 maggio 2025",
             "kind": "associazione",
-            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf"
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "published_on": "2025-05-28",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
           },
-          "section": "Livelli contrattuali"
+          "page": "27",
+          "section": "Art. 34 Classificazione. Aree dei servizi. Declaratorie. Livelli.",
+          "quote": "Ausiliari. Sono inquadrati lavoratori che effettuano lavori per i quali è richiesto il possesso di elementari e semplici conoscenze pratiche"
         },
+        "transformation": "The levels are the eight of the classification; the caller states the one of the worker.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T05:20:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T05:20:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-fism-quotes-leaves-levels"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       }
     },
     {
       "code": "II",
       "order": 2,
-      "description": "Livello II — Personale ausiliario qualificato / assistente",
+      "description": "Livello II — Personale esecutivo",
       "base_salary": {
         "periods": [
           {
@@ -2196,28 +2270,38 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
-            "title": "28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
+            "document_id": "fism-ccnl-2024-2027-firmato",
+            "title": "CCNL FISM 2024-2027, testo definitivo sottoscritto il 28 maggio 2025",
             "kind": "associazione",
-            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf"
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "published_on": "2025-05-28",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
           },
-          "section": "Livelli contrattuali"
+          "page": "27",
+          "section": "Art. 34 Classificazione. Aree dei servizi. Declaratorie. Livelli.",
+          "quote": "Personale esecutivo. Sono inquadrati lavoratori che effettuano lavori per i quali sono richieste normali conoscenze e adeguate capacità tecnico-pratiche, comunque conseguite"
         },
+        "transformation": "The levels are the eight of the classification; the caller states the one of the worker.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T05:20:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T05:20:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-fism-quotes-leaves-levels"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       }
     },
     {
       "code": "III",
       "order": 3,
-      "description": "Livello III — Personale amministrativo / ausiliario specializzato",
+      "description": "Livello III — Operatore qualificato: cura dei bambini, cuochi, assistenti di asilo nido",
       "base_salary": {
         "periods": [
           {
@@ -2727,28 +2811,38 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
-            "title": "28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
+            "document_id": "fism-ccnl-2024-2027-firmato",
+            "title": "CCNL FISM 2024-2027, testo definitivo sottoscritto il 28 maggio 2025",
             "kind": "associazione",
-            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf"
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "published_on": "2025-05-28",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
           },
-          "section": "Livelli contrattuali"
+          "page": "28",
+          "section": "Art. 34 Classificazione. Aree dei servizi. Declaratorie. Livelli.",
+          "quote": "Operatore qualificato. Sono inquadrati i lavoratori che effettuano lavori socio-assistenziali e attività connesse per minori per le quali sono richieste conoscenze specifiche"
         },
+        "transformation": "The levels are the eight of the classification; the caller states the one of the worker.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T05:20:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T05:20:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-fism-quotes-leaves-levels"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       }
     },
     {
       "code": "IV",
       "order": 4,
-      "description": "Livello IV — Educatore / personale qualificato",
+      "description": "Livello IV — Personale di concetto, operatore specializzato, assistenti al pre e post scuola",
       "base_salary": {
         "periods": [
           {
@@ -3258,28 +3352,38 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
-            "title": "28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
+            "document_id": "fism-ccnl-2024-2027-firmato",
+            "title": "CCNL FISM 2024-2027, testo definitivo sottoscritto il 28 maggio 2025",
             "kind": "associazione",
-            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf"
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "published_on": "2025-05-28",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
           },
-          "section": "Livelli contrattuali"
+          "page": "28",
+          "section": "Art. 34 Classificazione. Aree dei servizi. Declaratorie. Livelli.",
+          "quote": "Personale di concetto e/o operatore specializzato. Sono inquadrati lavoratori che svolgono mansioni di concetto o prevalentemente tali"
         },
+        "transformation": "The levels are the eight of the classification; the caller states the one of the worker.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T05:20:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T05:20:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-fism-quotes-leaves-levels"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       }
     },
     {
       "code": "V",
       "order": 5,
-      "description": "Livello V — Educatore di nido / personale specializzato",
+      "description": "Livello V — Educatore di asilo nido e di sezione primavera, personale con specializzazione",
       "base_salary": {
         "periods": [
           {
@@ -3861,28 +3965,38 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
-            "title": "28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
+            "document_id": "fism-ccnl-2024-2027-firmato",
+            "title": "CCNL FISM 2024-2027, testo definitivo sottoscritto il 28 maggio 2025",
             "kind": "associazione",
-            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf"
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "published_on": "2025-05-28",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
           },
-          "section": "Livelli contrattuali"
+          "page": "28",
+          "section": "Art. 34 Classificazione. Aree dei servizi. Declaratorie. Livelli.",
+          "quote": "Personale educativo e dei servizi per la prima infanzia. Sono inquadrati i lavoratori che svolgono o che concorrono a svolgere funzioni educative nei servizi per la prima infanzia"
         },
+        "transformation": "The levels are the eight of the classification; the caller states the one of the worker.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T05:20:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T05:20:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-fism-quotes-leaves-levels"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       }
     },
     {
       "code": "VI",
       "order": 6,
-      "description": "Livello VI — Insegnante di scuola dell'infanzia",
+      "description": "Livello VI — Docente di scuola dell'infanzia",
       "base_salary": {
         "periods": [
           {
@@ -4680,28 +4794,38 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
-            "title": "28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
+            "document_id": "fism-ccnl-2024-2027-firmato",
+            "title": "CCNL FISM 2024-2027, testo definitivo sottoscritto il 28 maggio 2025",
             "kind": "associazione",
-            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf"
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "published_on": "2025-05-28",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
           },
-          "section": "Livelli contrattuali"
+          "page": "29",
+          "section": "Art. 34 Classificazione. Aree dei servizi. Declaratorie. Livelli.",
+          "quote": "Personale docente nelle scuole dell'infanzia. Sono inquadrati i lavoratori con funzione docente nella scuola dell'infanzia forniti di adeguato titolo professionalizzante e/o abilitante"
         },
+        "transformation": "The levels are the eight of the classification; the caller states the one of the worker.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T05:20:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T05:20:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-fism-quotes-leaves-levels"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       }
     },
     {
       "code": "VII",
       "order": 7,
-      "description": "Livello VII — Coordinatore pedagogico / insegnante senior",
+      "description": "Livello VII — Coordinatore di scuola dell'infanzia con almeno 5 sezioni o di nido con almeno 3 nuclei, responsabile amministrativo",
       "base_salary": {
         "periods": [
           {
@@ -5931,28 +6055,38 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
-            "title": "28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
+            "document_id": "fism-ccnl-2024-2027-firmato",
+            "title": "CCNL FISM 2024-2027, testo definitivo sottoscritto il 28 maggio 2025",
             "kind": "associazione",
-            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf"
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "published_on": "2025-05-28",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
           },
-          "section": "Livelli contrattuali"
+          "page": "29",
+          "section": "Art. 34 Classificazione. Aree dei servizi. Declaratorie. Livelli.",
+          "quote": "a. Coordinatore di scuola dell'infanzia con almeno 5 sezioni."
         },
+        "transformation": "The levels are the eight of the classification; the caller states the one of the worker.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T05:20:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T05:20:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-fism-quotes-leaves-levels"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       }
     },
     {
       "code": "VIII",
       "order": 8,
-      "description": "Livello VIII — Dirigente scolastico / direttore",
+      "description": "Livello VIII — Coordinatore o direttore di reti di scuole a livello territoriale",
       "base_salary": {
         "periods": [
           {
@@ -6534,22 +6668,32 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
-            "title": "28-05-25-ccnl-24-27-definitivo-con-firme-pdf",
+            "document_id": "fism-ccnl-2024-2027-firmato",
+            "title": "CCNL FISM 2024-2027, testo definitivo sottoscritto il 28 maggio 2025",
             "kind": "associazione",
-            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf"
+            "url": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
+            "published_on": "2025-05-28",
+            "sha256": "07c84a5b92ff81e1d119ff08836972e8b1e382c7cce804e3eeb79234ec6b5a36"
           },
-          "section": "Livelli contrattuali"
+          "page": "30",
+          "section": "Art. 34 Classificazione. Aree dei servizi. Declaratorie. Livelli.",
+          "quote": "il personale che organizza e coordina scuole dell'infanzia e servizi socio-educativi della prima infanzia a livello territoriale e di reti di scuole dell'infanzia e/o nidi"
         },
+        "transformation": "The levels are the eight of the classification; the caller states the one of the worker.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T05:20:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T05:20:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-fism-quotes-leaves-levels"
+        },
+        "note": "Scanned PDF: the quote is read from the OCR of the page and checked on the page image."
       }
     }
   ],
@@ -6611,7 +6755,7 @@
     "effective_until": null,
     "source": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
     "verification_status": "verified",
-    "source_hash": "a132568120d409660015fcb7eb41c216606a53b81d34fa0e8061702c11dd72e0",
+    "source_hash": "df4f3acd62efc89819ed41884758a3f69a189b9d6710158b67da24ba4b5d52f8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
