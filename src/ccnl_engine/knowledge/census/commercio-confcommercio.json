@@ -1023,9 +1023,11 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_commission_averages_text.py::test_an_institute_of_the_month_holds_its_window[overtime]",
         "tests/knowledge/ccnl_engine/variable_pay/test_commercio_commission_averages_text.py::test_the_supplementary_hours_of_a_part_time_worker",
         "tests/knowledge/ccnl_engine/working_time/test_commercio_flexible_hours_text.py::test_the_hours_left_are_paid_with_the_overtime_premium",
-        "tests/mutation/ccnl_engine/compensation/individual/test_overtime_pilots.py::test_overtime_counts_the_superminimo_as_the_ccnl_says[commercio-confcommercio-4-24.39-26.77]",
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_night_holiday_text.py::test_four_hours_at_night[4-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_night_holiday_text.py::test_four_hours_at_night[4-sunday]",
         "tests/knowledge/ccnl_engine/working_time/test_commercio_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-38]",
-        "tests/knowledge/ccnl_engine/working_time/test_commercio_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-39]"
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_reduced_week_text.py::test_the_hour_of_a_reduced_week[overtime-39]",
+        "tests/mutation/ccnl_engine/compensation/individual/test_overtime_pilots.py::test_overtime_counts_the_superminimo_as_the_ccnl_says[commercio-confcommercio-4-24.39-26.77]"
       ],
       "remediation": "Recheck the linked supplements test against art. 152 when the text changes. Arts. 140 and 143: the hours not recovered are paid as overtime"
     },
@@ -1126,7 +1128,9 @@
         "tests/knowledge/ccnl_engine/compensation/test_commercio_quadri_overtime_text.py::test_the_overtime_of_the_quadri[Q-holiday-day2-multiplier2]",
         "tests/knowledge/ccnl_engine/compensation/test_commercio_quadri_overtime_text.py::test_the_overtime_of_the_quadri[Q-night-day3-multiplier3]",
         "tests/knowledge/ccnl_engine/compensation/test_commercio_quadri_overtime_text.py::test_the_overtime_of_the_quadri[Q-sunday-day1-multiplier1]",
-        "tests/knowledge/ccnl_engine/compensation/test_commercio_quadri_overtime_text.py::test_the_overtime_of_the_quadri[Q-weekday-day0-multiplier0]"
+        "tests/knowledge/ccnl_engine/compensation/test_commercio_quadri_overtime_text.py::test_the_overtime_of_the_quadri[Q-weekday-day0-multiplier0]",
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_night_holiday_text.py::test_four_hours_at_night[Q-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_commercio_night_holiday_text.py::test_four_hours_at_night[Q-sunday]"
       ],
       "remediation": "Recheck the linked test against arts. 129 and 149 when the text changes"
     },
