@@ -105,7 +105,7 @@
       "clause": "Art. 51",
       "text": 0,
       "page": 38,
-      "quote": "-_ peri dipendenti a 37 ore settimanali: retribuzione mensile diviso 160;",
+      "quote": "- per i dipendenti a 37 ore settimanali: retribuzione mensile diviso 160;",
       "requirement_ids": [
         "base_salary_hourly_divisors"
       ]
@@ -171,7 +171,7 @@
       "clause": "Annex 6, section F",
       "text": 0,
       "page": 87,
-      "quote": "Le assenze per malattia del figlio non sono retribuite. Il relativo periodo è computato solo nell'anzianità di servizio,",
+      "quote": "Le assenze per malattia del figlio non sono retribuite. Il relativo periodo è computato solo nell'anzianità di servizio.",
       "requirement_ids": [
         "child_sickness_leave_unpaid"
       ]
@@ -215,7 +215,7 @@
       "clause": "Art. 48",
       "text": 0,
       "page": 36,
-      "quote": "3. al personale del livello VII cui è attribuita la funzione di coordinatore di asilo nig@ cor almeho\n3 nuclei: €. 12,00 lordi mensili per il numero dei nuclei di nido;",
+      "quote": "3. al personale del livello VII cui è attribuita la funzione di coordinatore di asilo nido con almeno\n3 nuclei: €. 12,00 lordi mensili per il numero dei nuclei di nido;",
       "requirement_ids": [
         "coordination_allowance_nursery_vii"
       ]
@@ -226,7 +226,7 @@
       "clause": "Art. 48",
       "text": 0,
       "page": 37,
-      "quote": "4. al personale del livello VII cui è attribuita la funzione di coordinatore in scuole dell'infanzia fino a 4 sezioni con anche nuclei di nido: €, 12,00 lordi mensili per il numero delle sezioni di scuola dell’infanzia e dei nuclei di nido;",
+      "quote": "4. al personale del livello VII cui è attribuita la funzione di coordinatore in scuole dell'infanzia fino a 4 sezioni con anche nuclei di nido: €. 12,00 lordi mensili per il numero delle sezioni di scuola dell’infanzia e dei nuclei di nido;",
       "requirement_ids": [
         "coordination_allowance_school_nursery_vii"
       ]
@@ -259,7 +259,7 @@
       "clause": "Art. 90",
       "text": 0,
       "page": 55,
-      "quote": "una indennità pari a due mensilità, in conformità dell'art, 2118 c.c.",
+      "quote": "una indennità pari a due mensilità, in conformità dell'art. 2118 c.c.",
       "requirement_ids": [
         "death_indemnity_two_months"
       ]
@@ -292,7 +292,7 @@
       "clause": "Art. 21.10",
       "text": 0,
       "page": 18,
-      "quote": "AJ lavoratore assunto con contratto a tempo determinato spettano le ferie e la 13.ma mensilità, il T.F.R. e ogni altro trattamento in atto per i lavoratori con contratto a tempo indeterminato.",
+      "quote": "Al lavoratore assunto con contratto a tempo determinato spettano le ferie e la 13.ma mensilità, il T.F.R. e ogni altro trattamento in atto per i lavoratori con contratto a tempo indeterminato.",
       "requirement_ids": [
         "fixed_term_accrual_equal_treatment"
       ]
@@ -369,7 +369,7 @@
       "clause": "Art. 65",
       "text": 0,
       "page": 43,
-      "quote": "| dipendenti hanno diritto a 4 giorni di permesso retribuito per ciascun anno scolastico in relazione",
+      "quote": "I dipendenti hanno diritto a 4 giorni di permesso retribuito per ciascun anno scolastico in relazione",
       "requirement_ids": [
         "holidays_abolished_four_days"
       ]
@@ -402,7 +402,7 @@
       "clause": "Art. 65",
       "text": 0,
       "page": 43,
-      "quote": "La ricorrenza del Santo Patrono è giornata festiva, pertanto qualora fosse lavorata, o va recuperata con una giornata di permesso retribuito, anche in aggiunta alle ferie estive o, retribuita cory 1/26 della retribuzione globale mensile.",
+      "quote": "La ricorrenza del Santo Patrono è giornata festiva, pertanto qualora fosse lavorata, o va recuperata con una giornata di permesso retribuito, anche in aggiunta alle ferie estive o, retribuita con 1/26 della retribuzione globale mensile.",
       "requirement_ids": [
         "holidays_patron"
       ]
@@ -424,7 +424,7 @@
       "clause": "Annex 4, item 5",
       "text": 0,
       "page": 74,
-      "quote": "Il lavoratore intermittente, nei periodi in cui non viene utilizzata la prestazione, non matur;\nalcun trattamento economico e normativo.",
+      "quote": "Il lavoratore intermittente, nei periodi in cui non viene utilizzata la prestazione, non matura\nalcun trattamento economico e normativo.",
       "requirement_ids": [
         "intermittent_work_no_pay_between_calls"
       ]
@@ -446,7 +446,7 @@
       "clause": "Annex 6, section B(6)",
       "text": 0,
       "page": 83,
-      "quote": "| ratei di ferie maturano durante la fruizione dei periodi di congedo di maternità o di paternità $ alternativo.",
+      "quote": "I ratei di ferie maturano durante la fruizione dei periodi di congedo di maternità o di paternità alternativo.",
       "requirement_ids": [
         "maternity_leave_accrual"
       ]
@@ -633,7 +633,7 @@
       "clause": "Art. 59",
       "text": 0,
       "page": 41,
-      "quote": "Qualora la sospensione del servizio sia imputabile a causa di forza maggiore e/o per decisione dell'Ente gestore, il personale non è tenuto al recupero delie ore e/o dei giorni non prestati, mantenendo il diritto alla retribuzione.",
+      "quote": "Qualora la sospensione del servizio sia imputabile a causa di forza maggiore e/o per decisione dell'Ente gestore, il personale non è tenuto al recupero delle ore e/o dei giorni non prestati, mantenendo il diritto alla retribuzione.",
       "requirement_ids": [
         "paid_school_closure_force_majeure"
       ]
@@ -699,7 +699,7 @@
       "clause": "Annex 5, Art. 4",
       "text": 0,
       "page": 79,
-      "quote": "al 29 aprile 1993 è consentito versare una quota minima dei 50% del TFR in corso di\nmaturazione, con possibilità di incrementi successivi.",
+      "quote": "al 29 aprile 1993 è consentito versare una quota minima del 50% del TFR in corso di\nmaturazione, con possibilità di incrementi successivi.",
       "requirement_ids": [
         "pension_fund_tfr_pre_1993"
       ]
@@ -732,7 +732,7 @@
       "clause": "Annex 6, section G",
       "text": 0,
       "page": 87,
-      "quote": "| permessi sono interamente retribuiti, a carico del datore di lavoro.",
+      "quote": "I permessi sono interamente retribuiti, a carico del datore di lavoro.",
       "requirement_ids": [
         "prenatal_leave_paid"
       ]
@@ -809,7 +809,7 @@
       "clause": "Art. 46",
       "text": 0,
       "page": 36,
-      "quote": "= 15,00€ peri livelli I-41t-11}-1V",
+      "quote": "- 15,00 € per i livelli I-II-III-IV",
       "requirement_ids": [
         "seniority_cohort_2025_levels_1_4"
       ]
@@ -820,7 +820,7 @@
       "clause": "Art. 46",
       "text": 0,
       "page": 36,
-      "quote": "- 20,00 € per ii livelli V-VI-VII-VIH",
+      "quote": "- 20,00 € per i livelli V-VI-VII-VIII",
       "requirement_ids": [
         "seniority_cohort_2025_levels_5_8"
       ]
@@ -875,7 +875,7 @@
       "clause": "Art. 69",
       "text": 0,
       "page": 46,
-      "quote": "Per le giornate di assenza di cui al precedente comma il dipendente ha diritto all'intera retribuzione netta, (comprensiva) anche ad integrazione dell'indennità a carico dell'Istituto assicuratore,",
+      "quote": "Per le giornate di assenza di cui al precedente comma il dipendente ha diritto all'intera retribuzione netta, (comprensiva) anche ad integrazione dell'indennità a carico dell'Istituto assicuratore.",
       "requirement_ids": [
         "sickness_lifesaving_therapies"
       ]
@@ -941,7 +941,7 @@
       "clause": "Art. 88",
       "text": 0,
       "page": 54,
-      "quote": "Il personale assunto con contratto a tempo determinato che intenda rassegnare le proprie $ dimissioni, ha l'obbligo di dare un preavviso di un mese.",
+      "quote": "Il personale assunto con contratto a tempo determinato che intenda rassegnare le proprie dimissioni, ha l'obbligo di dare un preavviso di un mese.",
       "requirement_ids": [
         "termination_notice_fixed_term_resignation"
       ]
@@ -1029,7 +1029,7 @@
       "clause": "Art. 93",
       "text": 0,
       "page": 57,
-      "quote": "Il lavoratore dipendente, con almeno 8 anni di accantonamento, può chiedere, in costanza di Xx rapporto di lavoro, una anticipazione non superiore al 70% sul trattamento cui avrebbe diritto nel caso di cessazione del rapporto di lavoro alla data della richiesta.",
+      "quote": "Il lavoratore dipendente, con almeno 8 anni di accantonamento, può chiedere, in costanza di rapporto di lavoro, una anticipazione non superiore al 70% sul trattamento cui avrebbe diritto nel caso di cessazione del rapporto di lavoro alla data della richiesta.",
       "requirement_ids": [
         "termination_tfr_advance"
       ]
@@ -1040,7 +1040,7 @@
       "clause": "Art. 93",
       "text": 0,
       "page": 56,
-      "quote": "Tale trattamento si calcola sommando per ciascun anno di servizio una quota pari e comunque non superiore all'importo della retribuzione dovuta per l'anno stesso divisa per 13,5 computando per il mese intero le frazioni di mese superiori a 15 ge. e non considerando quelle fino a 15 88.",
+      "quote": "Tale trattamento si calcola sommando per ciascun anno di servizio una quota pari e comunque non superiore all'importo della retribuzione dovuta per l'anno stesso divisa per 13,5 computando per il mese intero le frazioni di mese superiori a 15 gg. e non considerando quelle fino a 15 gg.",
       "requirement_ids": [
         "termination_tfr_annual_accrual"
       ]
@@ -1051,7 +1051,7 @@
       "clause": "Art. 93",
       "text": 0,
       "page": 57,
-      "quote": "incrementato su base composta al 31 dicembre di ogni anno, con l'applicazione di un tasso costituito dall’ 1,5% in misura fissa e dal 75% dell'aumento dell'indice dei prezzi al consumo pelle famiglie di operai e impiegati accertato dall'ISTAT, rispetto al mese di dicembre dell'anno precedente.",
+      "quote": "incrementato su base composta al 31 dicembre di ogni anno, con l'applicazione di un tasso costituito dall' 1,5% in misura fissa e dal 75% dell'aumento dell'indice dei prezzi al consumo pelle famiglie di operai e impiegati accertato dall'ISTAT, rispetto al mese di dicembre dell'anno precedente.",
       "requirement_ids": [
         "termination_tfr_revaluation"
       ]
@@ -1084,7 +1084,7 @@
       "clause": "Art. 58",
       "text": 0,
       "page": 40,
-      "quote": "It recupero delle ore di formazione e/o aggiornamento promossi dall'ente gestore ed effettuati fuori dal normale orario di lavoro per un massimo di 40 ore annuali avverrà di comune intesa tra il lavoratore e la scuola come permessi retribuiti anche conglobati o in aggiunta alle ferie.",
+      "quote": "Il recupero delle ore di formazione e/o aggiornamento promossi dall'ente gestore ed effettuati fuori dal normale orario di lavoro per un massimo di 40 ore annuali avverrà di comune intesa tra il lavoratore e la scuola come permessi retribuiti anche conglobati o in aggiunta alle ferie.",
       "requirement_ids": [
         "training_leave_outside_hours"
       ]
@@ -1095,7 +1095,7 @@
       "clause": "Art. 50",
       "text": 0,
       "page": 37,
-      "quote": "Ha inoltre diritto ad una indennità di missione di €, 10,00 (dieci) giornaliere per missioni eccedenti le 8 ore e - fino a 24 ore giornaliere e di € 20,00 giornaliere per prestazioni eccedenti le 24 ore.",
+      "quote": "Ha inoltre diritto ad una indennità di missione di €. 10,00 (dieci) giornaliere per missioni eccedenti le 8 ore e fino a 24 ore giornaliere e di € 20,00 giornaliere per prestazioni eccedenti le 24 ore.",
       "requirement_ids": [
         "travel_allowance_eight_to_twentyfour_hours"
       ]
@@ -1139,7 +1139,7 @@
       "clause": "Art. 9",
       "text": 0,
       "page": 8,
-      "quote": "Ai Dirigenti delle 00.SS. vengono concessi complessivamente permessi retribuiti nel limite massimo\ndi 10 giorni cumulabili, per ogni anno scolastico.",
+      "quote": "Ai Dirigenti delle OO.SS. vengono concessi complessivamente permessi retribuiti nel limite massimo\ndi 10 giorni cumulabili, per ogni anno scolastico.",
       "requirement_ids": [
         "union_leave_officers"
       ]
@@ -1150,9 +1150,20 @@
       "clause": "Art. 7",
       "text": 0,
       "page": 7,
-      "quote": "Ogni rappresentanza sindacale, per lo svolgimento dei proprio mandato, ha diritto a permessi\nretribuiti pari a 75 ore per anno scolastico.",
+      "quote": "Ogni rappresentanza sindacale, per lo svolgimento del proprio mandato, ha diritto a permessi\nretribuiti pari a 75 ore per anno scolastico.",
       "requirement_ids": [
         "union_leave_rsa"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "after_comporto",
+      "clause": "Art. 69",
+      "text": 0,
+      "page": 46,
+      "quote": "con diritto alla sola conservazione del posto di lavoro fino ad un massimo di 6 mesi, dietro",
+      "requirement_ids": [
+        "unpaid_leave_after_comporto"
       ]
     },
     {
@@ -1164,6 +1175,28 @@
       "quote": "In caso di comprovati motivi, il lavoratore può usufruire di permessi non retribuiti nel limite di 10 giorni lavorativi nell'anno solare, previo accordo con il gestore.",
       "requirement_ids": [
         "unpaid_leave_personal_ten_days"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "public_office",
+      "clause": "Art. 76",
+      "text": 0,
+      "page": 49,
+      "quote": "Durante l'aspettativa continua a decorrere l'anzianità ai soli fini giuridici.",
+      "requirement_ids": [
+        "unpaid_leave_public_office"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "up_to_one_year",
+      "clause": "Art. 77",
+      "text": 0,
+      "page": 49,
+      "quote": "Tale periodo non è computabile ad alcun effetto.",
+      "requirement_ids": [
+        "unpaid_leave_up_to_one_year"
       ]
     },
     {
@@ -1183,7 +1216,7 @@
       "clause": "Art. 5",
       "text": 1,
       "page": 5,
-      "quote": "1 suddetti valori sono riproporzionati per i lavoratori part-time in base all'orario di lavoro alla data del 24 dicembre o delle dimissioni o licenziamento se fatti dal 01/09 al 24/12”",
+      "quote": "I suddetti valori sono riproporzionati per i lavoratori part-time in base all'orario di lavoro alla data del 24 dicembre o delle dimissioni o licenziamento se fatti dal 01/09 al 24/12”",
       "requirement_ids": [
         "welfare_part_time"
       ]
@@ -1194,7 +1227,7 @@
       "clause": "Art. 56",
       "text": 0,
       "page": 39,
-      "quote": "b. L'orario dî lavoro del personale educativo dei servizi della prima infanzia è di 35 ore settimanali",
+      "quote": "b. L'orario di lavoro del personale educativo dei servizi della prima infanzia è di 35 ore settimanali",
       "requirement_ids": [
         "work_hours_educators_35"
       ]
@@ -1216,7 +1249,7 @@
       "clause": "Art. 34, dichiarazione congiunta",
       "text": 0,
       "page": 29,
-      "quote": "il personale educativo delle sezioni primavera è inquadrato economicamente al VI livello, fermo restando quanto previsto dalla lett. b) dell'art. 56 del presente CCNI.",
+      "quote": "il personale educativo delle sezioni primavera è inquadrato economicamente al VI livello, fermo restando quanto previsto dalla lett. b) dell'art. 56 del presente CCNL.",
       "requirement_ids": [
         "worker_category_spring_section_vi"
       ]
@@ -1227,7 +1260,7 @@
       "clause": "Art. 70",
       "text": 0,
       "page": 47,
-      "quote": "Al lavoratore sarà riconosciuto per infortunio sul lavoro, a partire dal 1° giorno di assenza e fino al 180° giorno, un trattamento assistenziale ad integrazione di quanto corrisposto ‘dall'istituto assicuratore fino al raggiungimento del 100% della normale retribuzione.",
+      "quote": "Al lavoratore sarà riconosciuto per infortunio sul lavoro, a partire dal 1° giorno di assenza e fino al 180° giorno, un trattamento assistenziale ad integrazione di quanto corrisposto dall'istituto assicuratore fino al raggiungimento del 100% della normale retribuzione.",
       "requirement_ids": [
         "workplace_injury_first_180_days"
       ]
@@ -1255,7 +1288,7 @@
       "clause": "pp. 55-56",
       "text": 0,
       "page": 56,
-      "quote": "Quando in Enti con più di 15 dipendenti si dovesse procedere al licenziamento, nell'arco di 120 giorni, di almeno 5 dipendenti indipendentemente dal loro orario di lavoro, si applicherà la procedura di cui alla Legge 223/1991 e ss.mim.ii.",
+      "quote": "Quando in Enti con più di 15 dipendenti si dovesse procedere al licenziamento, nell'arco di 120 giorni, di almeno 5 dipendenti indipendentemente dal loro orario di lavoro, si applicherà la procedura di cui alla Legge 223/1991 e ss.mm.ii.",
       "reason": "Collective dismissal procedure, not employee pay formula; notice and TFR inventoried."
     },
     {
@@ -1327,7 +1360,7 @@
       "clause": "Arts. 3-4",
       "text": 1,
       "page": 4,
-      "quote": "La durata massima di ottantaquattro mesi sì intende comprensiva di rinnovi e/o proroghe",
+      "quote": "La durata massima di ottantaquattro mesi si intende comprensiva di rinnovi e/o proroghe",
       "reason": "Renewal/hiring eligibility, not a payroll entitlement."
     },
     {
@@ -1339,11 +1372,19 @@
       "reason": "Fund enrollment administration, separate from the employer contribution."
     },
     {
+      "institute": "illness_part_time",
+      "clause": "Art. 71",
+      "text": 0,
+      "page": 47,
+      "quote": "trasformazione del rapporto di lavoro da tempo pieno a tempo parziale.",
+      "reason": "A right to a part time, paid as every part time."
+    },
+    {
       "institute": "joint_commissions",
       "clause": "pp. 5-6",
       "text": 0,
       "page": 5,
-      "quote": "La Commissione Paritetica è l'organo preposto a garantire il rispetto delle intese intercorse e l'aggiornamento del Contratto in materia di classificazione dei personale, contrattazione decentrata, composizione delle controversie.",
+      "quote": "La Commissione Paritetica è l'organo preposto a garantire il rispetto delle intese intercorse e l'aggiornamento del Contratto in materia di classificazione del personale, contrattazione decentrata, composizione delle controversie.",
       "reason": "Dispute-resolution governance, not payroll."
     },
     {
@@ -1379,6 +1420,14 @@
       "reason": "Only 2022 and 2023: not owed in 2026-2027."
     },
     {
+      "institute": "polling_station_leave",
+      "clause": "Art. 68",
+      "text": 0,
+      "page": 45,
+      "quote": "Per il trattamento economico e normativo relativo alle giornate in cui si svolgono le operazioni",
+      "reason": "The pay of these days is of the law (L. 69/1992), not of the CCNL."
+    },
+    {
       "institute": "school_organisation",
       "clause": "Arts. 35, 39",
       "text": 0,
@@ -1411,6 +1460,22 @@
       "reason": "Employer eligibility/agency administration; staff pay governed by ordinary CCNL."
     },
     {
+      "institute": "unfitness_lower_duties",
+      "clause": "Art. 89",
+      "text": 0,
+      "page": 54,
+      "quote": "servizio il dipendente, anche adibendolo a mansioni diverse pure se inferiori a quelle già svolte; in",
+      "reason": "No sum: the caller states the level of the new duties."
+    },
+    {
+      "institute": "weekly_rest",
+      "clause": "Art. 62",
+      "text": 0,
+      "page": 42,
+      "quote": "Tutto il personale gode di un giorno di riposo settimanale normalmente coincidente con la",
+      "reason": "The day of rest; the work on a Sunday is paid by art. 61 and has its own rows."
+    },
+    {
       "institute": "workplace_safety_procedures",
       "clause": "Annex 1, pp. 59-63",
       "text": 0,
@@ -1419,6 +1484,6 @@
       "reason": "Safety elections/organisations; paid safety representative time inventoried separately."
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "The 92 pages of the text signed on 28 May 2025 and the 7 of the accord of 7 July 2026 are read, a scan and its OCR, the clauses with a figure on the page images. The three older texts of the CNEL archive are read for the clauses that still pay: art. 46 of 2021-2023 (the salario di anzianita by the day of the hire), arts. 44 to 46 of 2016-2018 (the scatti frozen on 31 December 2015) and art. 35 of 2006-2009. PagheOpen has no table of September 2026. Left before production: an independent recheck of the clauses that move money, and a payslip of another program."
+  "perimeter_verified": true,
+  "perimeter_reason": "The 92 pages of the text signed on 28 May 2025 and the 7 of the accord of 7 July 2026 are read, a scan and its OCR, the clauses with a figure on the page images; the articles no row cites once more on 26 December 2026 for a pay clause: none sets a sum of its own. The three older texts of the CNEL archive are read for the clauses that still pay: art. 46 of 2021-2023 (the salario di anzianita by the day of the hire), arts. 44 to 46 of 2016-2018 (the scatti frozen on 31 December 2015) and art. 35 of 2006-2009. Another model read the clauses that move money again without our values. PagheOpen, with its own table of September 2025, gives the same pay and TFR at levels I, VI and VII; it has no table of September 2026. Out of the file: the path of a school that comes from another CCNL (annex 7)."
 }

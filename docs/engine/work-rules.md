@@ -434,7 +434,9 @@ are paid at the CCNL rate only and a `provisional` issue
 not fix it. For most CCNLs the tier is the one of the month of sickness
 (30 days) the day falls in, so a month that crosses a tier threshold pays
 each day its own rate, and the comporto ends past `max_duration_days` of
-the episode and its relapses. A CCNL that counts several episodes sets a
+the episode and its relapses. Past the days of an unbroken absence some keep the
+job for (`continuous_comporto_days`) the run says so and pays the same:
+`sickness_continuous_comporto_passed`. A CCNL that counts several episodes sets a
 cumulation instead ([Sickness: episodes](work-rules-sickness.md#sickness-counted-over-several-episodes)).
 
 The payable days of each class are counted with the CCNL daily quota of an
@@ -540,8 +542,9 @@ The run that closes the employment pays every residual as a
 `leave_settlement_item` (ordinary IRPEF, INPS and TFR base) and decides
 `termination_residual_leave`: final, or provisional when a balance is
 inexact; incomplete with nothing paid when the CCNL accrues no leave
-(`leave_accrual_not_modelled`), gives no basis at all
-(`termination_basis_not_sourced`) or imported balances miss the leave
+(`leave_accrual_not_modelled`; final and nil when the ferie and the permits are
+paid with each hour of intermittent work: `leave_paid_with_hours`), gives no basis
+at all (`termination_basis_not_sourced`) or imported balances miss the leave
 (`missing_fact leave_balances`). Each bucket is settled on its own: one
 overdrawn (`leave_taken_beyond_accrual`: the recovery is not sourced) or
 without a basis (`permit_basis_not_sourced`) stays out, with a blocker whose

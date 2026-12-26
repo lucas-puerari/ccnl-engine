@@ -197,6 +197,17 @@ def _settled(
     }
 
 
+def _paid_with_hours(
+    terms: SettlementTerms, residuals: dict[LeaveBucket, Decimal]
+) -> bool:
+    """Return whether each hour of work paid the leave and none is left.
+
+    Returns:
+        True for a pay by the hour that holds the leave, with no residual.
+    """
+    return terms.leave.with_hours and not any(residuals.values())
+
+
 def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettlement:
     """Pay the residual leave of ``account`` on the run that closes the employment.
 
@@ -209,6 +220,10 @@ def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettleme
     inputs: dict[str, Decimal | str] = {
         f"{bucket}_residual": value / _TWELVE for bucket, value in residuals.items()
     }
+    if _paid_with_hours(terms, residuals):
+        code = "leave_paid_with_hours"
+        nil = _decision(terms, CalculationStatus.FINAL, code, inputs, _ZERO)
+        return LeaveSettlement(account=account, decision=nil)
     reason = _blocking_reason(rules, account, residuals, terms)
     if reason is not None or rules is None:
         return LeaveSettlement(

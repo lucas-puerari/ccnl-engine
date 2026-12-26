@@ -6,11 +6,11 @@ two Logistica Confetra), the Autoscuole, the Metalmeccanica Confapi, the
 Terme, the Studi professionali, the Industria turistica, the Pulizia
 artigianato, the Multiservizi of the cooperatives, the Terziario
 Confesercenti, the Distribuzione moderna, the Informatica Unimatica, the
-Acconciatura ed estetica, the Area comunicazione, the porters
-of Confedilizia and the three of domestic work, has
-a packet for each scenario of the minimum set of the validation review, ready to hand
-to a payroll provider.  Until a provider computes them they are
-``engine_provisional``: valid, covering nothing, and pinned to what the
+Acconciatura ed estetica, the Area comunicazione, the nursery schools of FISM, the
+porters of Confedilizia and the three of domestic work, has a packet for each scenario
+of the minimum set of the validation review, ready to hand to a payroll provider.
+Until a provider computes them they are ``engine_provisional``: valid, covering
+nothing, and pinned to what the
 engine computes today.  A packet a provider has computed covers the totals it matched.
 """
 
@@ -67,6 +67,7 @@ _PILOTS = (
     "comunicazione-artigianato-confartigianato",
     "portieri-fabbricati-confedilizia",
     "multiservizi-cooperative-confapi",
+    "scuole-materne-fism",
     "terziario-confesercenti",
     "dmo-federdistribuzione",
     "informatica-pmi-unimatica",
@@ -83,6 +84,8 @@ _EXTRA = {
     "portieri-fabbricati-confedilizia_ordinary_month_office",
     "industria-turistica-federturismo_ordinary_month_imprese_viaggi",
     "autoscuole-unasca_ordinary_month_own_table",
+    "scuole-materne-fism_ordinary_month_auxiliary",
+    "scuole-materne-fism_ordinary_month_coordinator",
     "aziende-termali-federterme_ordinary_month_own_table",
     "commercio-confcommercio_ordinary_month_own_table",
     "logistica-trasporto-confetra-viaggiante_ordinary_month_own_table",
@@ -124,6 +127,9 @@ _PROVIDED = {
     "informatica-pmi-unimatica_ordinary_month": tuple(READER_OF),
     "turismo-federalberghi-alberghi-minori_ordinary_month": tuple(READER_OF),
     "multiservizi-cooperative-confapi_ordinary_month": tuple(READER_OF),
+    "scuole-materne-fism_ordinary_month": tuple(READER_OF),
+    "scuole-materne-fism_ordinary_month_auxiliary": tuple(READER_OF),
+    "scuole-materne-fism_ordinary_month_coordinator": tuple(READER_OF),
     "autoscuole-unasca_ordinary_month": ("net", "tax", "tfr"),
     "autoscuole-unasca_ordinary_month_own_table": (
         "base_salary",

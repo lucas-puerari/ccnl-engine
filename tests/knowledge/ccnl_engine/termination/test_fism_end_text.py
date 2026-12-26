@@ -197,6 +197,8 @@ def test_the_notice_of_an_intermittent_worker() -> None:
 
     assert decision(paid, "notice_indemnity_due").amount == Decimal("517.37")
     assert "notice_intermittent_hours_unknown" in {i.code for i in asked.issues}
+    (end,) = (d for d in paid.decisions if d.reason_code == "leave_paid_with_hours")
+    assert end.amount == 0
 
 
 def test_a_resignation_in_the_protected_period() -> None:
