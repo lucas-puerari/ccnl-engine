@@ -23,7 +23,13 @@ import pytest
 
 from ccnl_engine import PayrollRun
 from ccnl_engine.events import OvertimeEvent
-from ccnl_engine.inputs import Apprentice, EmploymentPeriod, FixedTerm, WorkerCategory
+from ccnl_engine.inputs import (
+    Apprentice,
+    EmploymentPeriod,
+    FixedTerm,
+    TaxSector,
+    WorkerCategory,
+)
 from ccnl_engine.ledger.models import AccountKind
 from tests.knowledge.ccnl_engine.employment.metal_builders import (
     HALF_TIME,
@@ -72,6 +78,40 @@ def test_the_funds_or_the_pay_in_their_place(
 
     assert abs(_paid(result)) == Decimal(paid)
     assert result.period_gross == Decimal(gross)
+
+
+@pytest.mark.parametrize(
+    ("sector", "worker", "firm", "fsba"),
+    [
+        (None, "160.83", "471.49", ["2.58", "7.75"]),
+        (TaxSector.ARTIGIANATO, "160.83", "471.49", ["2.58", "7.75"]),
+        (TaxSector.INDUSTRIA, "158.25", "528.31", []),
+        (TaxSector.TERZIARIO, "162.84", "508.22", []),
+    ],
+)
+def test_the_firms_outside_the_fsba(
+    sector: TaxSector | None, worker: str, firm: str, fsba: list[str]
+) -> None:
+    """Pp. 41 and 360: a firm of Title I or of the FIS pays EBNA and no FSBA.
+
+    On 1,722: artigianato 9.34% and 27.38%; industria 9.19% and 30.68%; terziario
+    of ten workers 9.45667% and 29.51333%.
+    """
+    result = crafts_run(
+        firm={
+            "inps_sector": sector,
+            "contractual_funds": frozenset({"ebna", "sanarti"}),
+        }
+    )
+    components = result.contribution_breakdown.components
+    fund = [c.amount for c in components if c.name.startswith("solidarity_fund")]
+    notices = [i.blocks for i in result.issues if i.code == "inps_sector_unknown"]
+
+    assert posted(result)["inps_employee"] == Decimal(worker)
+    assert posted(result)["inps_employer"] == Decimal(firm)
+    assert fund == [Decimal(a) for a in fsba]
+    assert abs(_paid(result)) == Decimal("22.07")
+    assert notices == ([False] if sector is None else [])
 
 
 def test_the_solidarity_of_the_two_funds() -> None:

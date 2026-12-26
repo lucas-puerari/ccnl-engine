@@ -11,6 +11,12 @@
       "related": []
     },
     "tax_sector": "artigianato",
+    "inps_sectors": [
+      "artigianato",
+      "industria",
+      "terziario"
+    ],
+    "inps_sector_default": true,
     "signatories": [
       "Confartigianato Imprese",
       "CNA",
@@ -500,48 +506,53 @@
         "minimum_fixed_term_months": 12
       }
     ],
-    "solidarity_fund": {
-      "code": "FSBA",
-      "covers_fixed_term": true,
-      "top_up_tiers": [
-        {
-          "max_employees": 15,
-          "employer_rate": "0.0045",
-          "employee_rate": "0.0015"
-        },
-        {
-          "max_employees": null,
-          "employer_rate": "0.0075",
-          "employee_rate": "0.0025"
-        }
-      ],
-      "provenance": {
-        "status": "verified",
-        "location": {
-          "source_document": {
-            "document_id": "fsba-regolamento-2024",
-            "title": "Regolamento FSBA 11 settembre 2024",
-            "kind": "associazione",
-            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
-            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+    "solidarity_funds": [
+      {
+        "code": "FSBA",
+        "covers_fixed_term": true,
+        "top_up_tiers": [
+          {
+            "max_employees": 15,
+            "employer_rate": "0.0045",
+            "employee_rate": "0.0015"
           },
-          "page": "2",
-          "section": "Art. 3 Aliquote contributive",
-          "quote": "Datori di lavoro sino a 15 lavoratori 0,60% in relazione alla RIP – retribuzione imponibile ai fini previdenziali di cui 1/4 per il lavoratore e 3/4 per il datore di lavoro; Datori di lavoro - più di 15 lavoratori 0,60% + 0,40%"
-        },
-        "transformation": "Art. 3 c. 1 (from 1 January 2023): 0.60% of the INPS taxable pay up to 15 employees, 1.00% above, three quarters employer and one quarter worker; art. 1: employers of the artigianato (CSC 4, code 7B) are bound to FSBA, so every employee of the CCNL is charged, fixed terms included. Art. 3 c. 3 measures the headcount on the previous semester: the engine uses the employer headcount of the run. The additional 4% on the pay lost to ACIGS is not modelled.",
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T09:00:00Z",
-          "effective_from": "2023-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T09:00:00Z",
-          "verification_status": "verified",
-          "review_id": "2026-11-08-ai-metalmeccanico-artigianato-fsba"
+          {
+            "max_employees": null,
+            "employer_rate": "0.0075",
+            "employee_rate": "0.0025"
+          }
+        ],
+        "sectors": [
+          "artigianato"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fsba-regolamento-2024",
+              "title": "Regolamento FSBA 11 settembre 2024",
+              "kind": "associazione",
+              "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+              "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+            },
+            "page": "2",
+            "section": "Art. 3 Aliquote contributive",
+            "quote": "Datori di lavoro sino a 15 lavoratori 0,60% in relazione alla RIP – retribuzione imponibile ai fini previdenziali di cui 1/4 per il lavoratore e 3/4 per il datore di lavoro; Datori di lavoro - più di 15 lavoratori 0,60% + 0,40%"
+          },
+          "transformation": "Art. 3 c. 1 (from 1 January 2023): 0.60% of the INPS taxable pay up to 15 employees, 1.00% above, three quarters employer and one quarter worker; art. 1: employers of the artigianato (CSC 4, code 7B) are bound to FSBA, so every employee of an artisan firm is charged, fixed terms included; the firms of Title I of D.Lgs. 148/2015 and of the FIS that apply the CCNL pay EBNA its 139.80 a year and no FSBA (accord of 7 February 2018, point 3, EBNA print of 2026 p. 360; art. 11, p. 41), so the fund is of EmployerProfile.inps_sector artigianato alone. Art. 3 c. 3 measures the headcount on the previous semester: the engine uses the employer headcount of the run. The additional 4% on the pay lost to ACIGS is not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T21:14:35Z",
+            "effective_from": "2023-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T21:14:35Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-metal-crafts-uncovered-clauses"
+          }
         }
       }
-    },
+    ],
     "renewals": [
       {
         "signed_on": "2024-11-19",
@@ -8463,7 +8474,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "a029f451b347cdf55f288db32a2eb1b2ef29682ec9863dbf56c057cb521d0f76",
+    "source_hash": "8ac158b69ae71218d0b7bbabf555b8949a734d588c3031c98467e04a90c14d9f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -18671,6 +18682,36 @@
           "The supplements were measured on every allowance; art. 28 names the tabellare, the superminimi and the scatti: ten hours of overtime of a cash handler of level 4 were 131.62 and are 124.43.",
           "The eight hours of permits past forty flexible hours were given in every sector: they are of metalmeccanica alone, the other sectors have theirs past forty-eight.",
           "The trasferta of Odontotecnica had the amounts of metalmeccanica before September 2018, where the text prints 17.56 and 16.53: the older periods are out."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-metal-crafts-uncovered-clauses",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clauses a second reader found without a census row or covered in part, each read again on the print of EBNA: classification (pp. 48-104, whole), holidays (pp. 109-111), notice (pp. 192-243), firms outside FSBA (pp. 40-42, 360, 366). Written at 22:15.",
+        "independence": "same_process",
+        "checked": [
+          "levels.5.passages.0",
+          "work_rules.sunday_holidays.by_category.operaio.on_coincident_holiday",
+          "work_rules.notice.early_end_indemnity",
+          "work_rules.subsector_rules.odontotecnica.notice.early_end_indemnity",
+          "work_rules.subsector_rules.restauro.notice.early_end_indemnity",
+          "parameters.solidarity_funds.0.sectors",
+          "meta.inps_sectors"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf",
+            "sha256": "a59a04ea838a3ceef9e91ae843ba0902de24af7d1217b01f6c25a2da4148b936"
+          }
+        ],
+        "findings": [
+          "Odontotecnica, level 5 (p. 95): a typist, switchboard operator or archivist with a certificate passes to 4 after six months, 66.98 euro more a month: nothing said it, the run now does.",
+          "Operai (p. 109): the patron saint on another holiday was paid only on a Sunday; 67.13 euro at level 4 in December 2026.",
+          "Impiegati and Restauro (pp. 202, 222, 223, 242): who receives the notice may end it and owes nothing; the run said it had no rule.",
+          "A firm of Title I of D.Lgs. 148/2015 or of the FIS that applies the CCNL (pp. 41, 360) could not state its INPS sector and was charged FSBA."
         ]
       }
     ],
