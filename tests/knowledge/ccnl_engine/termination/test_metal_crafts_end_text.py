@@ -10,8 +10,8 @@ EBNA print of 2026, PDF pages.
   employed after 28 April 1993.
 - Art. 8 (p. 35): the union dues by a delegation, which states their amount.
 - Art. 36 (p. 171): "sara tenuto al risarcimento dei danni".
-- Art. 11 (p. 41): FSBA, 0.45% and 0.15%; above fifteen employees INPS adds the
-  rate of the regulation of the fund, 0.75% and 0.25% in all.
+- Annex 11, accord of 2 September 2022 (p. 366): FSBA, 0.60% to fifteen employees and
+  0.40% more above, a quarter from the worker.
 
 Level 4 hired in January 2020, March 2026: 1,722.14, with a twelfth 1,865.65.
 """
