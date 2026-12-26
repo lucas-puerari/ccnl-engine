@@ -5338,7 +5338,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "d8dc7b7c9c9c934cd0e9f5f62bc62945cc52eaef994cda7c3ef022cd0b6ec5ee",
+    "source_hash": "377634348e0a2b68d67d8fc0af655d87fd5377fe8312f9ae737ce7c6e20efa7f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10868,7 +10868,7 @@
         "date": "2026-12-26",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: dmo-blind (absence, end, extra, funds, operators, pay, time) (7 packets, 72 questions; blind); dmo with confesercenti (overtime, sickness) (3 packets, 10 questions; blind); dmo corrections (4 packets, 10 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: dmo-blind (absence, end, extra, funds, operators, pay, time) (7 packets, 72 questions; blind); dmo with confesercenti (overtime, sickness) (3 packets, 10 questions; blind); dmo corrections (4 packets, 10 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries. Added at 11:46: a blind reading of the points that were left out (packet leftovers-9, one question each).",
         "independence": "separate_model",
         "checked": [
           "apprenticeship",
@@ -10903,6 +10903,7 @@
           "parameters.employer_funds",
           "parameters.fourteenth_accrual",
           "parameters.fourteenth_prior_extra_offset",
+          "parameters.health_funds",
           "parameters.health_funds fondo_est",
           "parameters.health_funds[quas]",
           "parameters.renewals",
@@ -10968,7 +10969,9 @@
           "2026-12-23-ai-dmo-federdistribuzione-end-of-employment",
           "2026-12-23-ai-dmo-federdistribuzione-cash-role",
           "2026-12-24-ai-dmo-federdistribuzione-sickness-year",
+          "2026-12-24-ai-dmo-federdistribuzione-absences-apprentices",
           "2026-12-24-ai-dmo-federdistribuzione-leave-hours-of-accrual",
+          "2026-12-24-ai-dmo-federdistribuzione-census",
           "2026-12-24-ai-dmo-federdistribuzione-quas-first-year",
           "2026-12-24-ai-dmo-federdistribuzione-fourteenth-accrual",
           "2026-12-24-ai-dmo-federdistribuzione-absence-hour",
@@ -10999,13 +11002,13 @@
           }
         ],
         "findings": [
-          "parameters.health_funds[sanimpresa], not listed: the 11.00 a month of the file is on no page. The file declares it as not confirmed.",
           "Readings that the second model contradicts and the file keeps, declared; open: note 0: misprint of the table (1,112.46); the file keeps 1,122.46, which the other two columns give; declared; note 11: the 5% over the base is an average of up to a year; month by month the text asks the base only, with a final settlement; the file pays 105% each month.",
           "Words corrected on 26 December 2026, no value changed: work_rules.sickness_rules.provenance: the 60 paid days past day 180 need a request and certificates; note silent on the request.",
           "Names of earlier entries that the file no longer has, listed here under the current one: parameters.renewals (was renewals); work_rules.leave_rules.permits (was work_rules.leave_rules.permits.ex_festivita.month_credit, work_rules.leave_rules.permits.rol.month_credit, work_rules.leave_rules.permits[ex_festivita] 32, work_rules.leave_rules.permits[rol] 56 / 72 above 15, work_rules.leave_rules.permits[rol].ramp).",
-          "Not listed, read in part or not at all or a name that says nothing of the file today: parameters.health_funds.",
           "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it.",
-          "work_rules.sickness_rules: the second model did not find art. 78 c. 3 on PDF p. 30; read again, the page prints it in its right column, with the words of the file. That the 180 and the 240 days are counted over the 365 days that end on the sick day is our reading of 'anno solare', which no page says."
+          "work_rules.sickness_rules: the second model did not find art. 78 c. 3 on PDF p. 30; read again, the page prints it in its right column, with the words of the file. That the 180 and the 240 days are counted over the 365 days that end on the sick day is our reading of 'anno solare', which no page says.",
+          "parameters.health_funds[sanimpresa], read twice blind, DISAGREEMENT, open: the second model accepts the page (who omits the payment owes a twelfth of the yearly quota plus 5.00 for fourteen months) and not our 11.00 a month: the circular raises the quota from 11 to 14 for H011 alone and leaves the other agreements as they are, but names no amount for H008. The file keeps 11.00, and 16.00 for the firm that does not pay, for the province of Rome alone, and declares it.",
+          "parameters.health_funds: Ebidim, Fondo Est, QuAS and Quadrifor (voluntary) were read blind on 24 December. assistenza_contrattuale holds no amount, so none was compared."
         ]
       }
     ]

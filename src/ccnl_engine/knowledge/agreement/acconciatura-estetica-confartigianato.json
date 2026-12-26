@@ -121,7 +121,7 @@
       },
       {
         "kind": "source",
-        "text": "INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table read confirms: the INPS tables of 2007, 2012 and 2014 split them by component, and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2014 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json)."
+        "text": "INPS RATES: the employer and worker rates of the artigianato come from the INPS tables of 2007 (circ. 136/2007, allegato 2) and 2014 (circ. 194/2014, allegato 1, Tabella 4.1), with the Fondo di garanzia TFR at the 0.20% of circ. 70/2023. No INPS table of the sector later than 2014 was found: that the same rates hold in 2026 is a maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). The contributions of every run rest on them."
       },
       {
         "kind": "info",
@@ -1794,7 +1794,7 @@
     "effective_until": null,
     "source": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
     "verification_status": "unverified",
-    "source_hash": "8df27ee04a0b94d5e6935affc9303837a1f371117fc3c6f43f036343378fd8d9",
+    "source_hash": "68f31f8eca689ce84418080aab004b9282e3c95a8c6911b211c35f34e37c2d77",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4297,11 +4297,12 @@
         "date": "2026-12-26",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: accbl (4 packets, 21 questions; blind); accbl2 (7 packets, 70 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: accbl (4 packets, 21 questions; blind); accbl2 (7 packets, 70 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries. Added at 11:46: a blind reading of the points that were left out (packet leftovers-9, one question each).",
         "independence": "separate_model",
         "checked": [
           "apprenticeship",
           "apprenticeship[].training_months",
+          "coverage.notes",
           "coverage.notes.0.text",
           "coverage.notes.1.text",
           "coverage.notes.10.text",
@@ -4312,6 +4313,7 @@
           "coverage.notes.6.text",
           "coverage.notes.7.text",
           "coverage.notes.8.text",
+          "coverage.notes.9.text",
           "levels",
           "levels[].fixed_allowances",
           "parameters.accrual_rule",
@@ -4338,11 +4340,13 @@
         ],
         "rechecks": [
           "2026-11-08-ai-acconciatura-estetica-confartigianato-fsba",
+          "2026-11-14-ai-artigianato-apprentice-inps",
           "2026-12-11-ai-acconciatura-notice",
           "2026-12-23-ai-overtime-rates",
           "2026-12-23-ai-acconciatura-estetica-categories",
           "2026-12-25-ai-acconciatura-pay-clauses",
           "2026-12-25-ai-acconciatura-other-clauses",
+          "2026-12-25-ai-acconciatura-whole-text",
           "2026-12-25-ai-acconciatura-elastic-hours"
         ],
         "outcome": "corrected",
@@ -4380,7 +4384,7 @@
           "parameters.health_funds, EBNA: the reader gave 12.65 a month, the file has 11.65: read again on the image, 11.65 is printed. No money moves.",
           "The second model contradicts these notes; read again on the page, the file is right: note 1: the reader had single pages, not the whole texts; whether each was read whole is no fact of the pages; note 5: the note says the old tables are not in the file; the reader took it as not on the pages.",
           "Names of earlier entries that the file no longer has, listed here under the current one: parameters.renewals (was renewals).",
-          "Notes with a part that no page given to the second model confirms, not listed: 9 (INPS RATES)."
+          "INPS RATES, read blind: the tables of 2007 (circ. 136/2007, p. 14) and of 2014 (circ. 194/2014, Tabella 4.1) give the same figures: worker 9.19, employer 26.93 for an operaio and 24.71 for an impiegato; Fondo di garanzia 0.20 (circ. 70/2023). The second model finds no table of the sector after 2014: the continuity to 2026 is our decision, not on a page. The words of the note were corrected, no value changed."
         ]
       }
     ]

@@ -5051,7 +5051,7 @@
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
     "verification_status": "unverified",
-    "source_hash": "84ee6f5608a235bdfba74851114e1130d15b1aa6e1010324eca445260b822e09",
+    "source_hash": "ff196827a621b0c6d2f57deffa7d0f9b6efc1a147032fb97c7a43c52477e5cbf",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -7487,11 +7487,12 @@
           }
         ],
         "findings": [
-          "The 2016 ramp ends in January 2018 at the incumbent table: limitation hires_2016_ramp scoped to 2016-11-14 .. 2018-01-31, outside the declared window."
+          "The 2016 ramp ends in January 2018 at the incumbent table: limitation hires_2016_ramp scoped to 2016-11-14 .. 2018-01-31, outside the declared window.",
+          "Names of 26 December 2026, the file no longer has the old ones: 'coverage.notes.hires_2016_ramp' is coverage.notes.11.text."
         ],
         "independence": "same_process",
         "checked": [
-          "coverage.notes.hires_2016_ramp"
+          "coverage.notes.11.text"
         ]
       },
       {
@@ -8910,6 +8911,7 @@
           "2026-11-07-ai-turismo-federalberghi-alberghi-minori-tables",
           "2026-11-10-ai-turismo-federalberghi-alberghi-minori-extra-hourly",
           "2026-11-13-ai-turismo-federalberghi-alberghi-minori-quadri-absorption",
+          "2026-11-13-ai-turismo-federalberghi-alberghi-minori-2016-ramp",
           "2026-12-18-ai-turismo-federalberghi-alberghi-minori-fast-enrolment-fee",
           "2026-12-18-ai-turismo-federalberghi-alberghi-minori-part-time-clauses",
           "2026-12-18-ai-turismo-federalberghi-alberghi-minori-leave-twenty-sixths",

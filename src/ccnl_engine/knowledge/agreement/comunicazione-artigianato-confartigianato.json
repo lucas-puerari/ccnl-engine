@@ -150,7 +150,7 @@
       },
       {
         "kind": "source",
-        "text": "INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table read confirms: the INPS tables of 2007, 2012 and 2014 split them by component, and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2014 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json)."
+        "text": "INPS RATES: the employer and worker rates of the artigianato come from the INPS tables of 2007 (circ. 136/2007, allegato 2) and 2014 (circ. 194/2014, allegato 1, Tabella 4.1), with the Fondo di garanzia TFR at the 0.20% of circ. 70/2023. No INPS table of the sector later than 2014 was found: that the same rates hold in 2026 is a maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). The contributions of every run rest on them."
       },
       {
         "kind": "info",
@@ -172,7 +172,7 @@
       },
       {
         "kind": "info",
-        "text": "TEXT IN FORCE: the CCNL signed on 18 November 2024 was published whole, with the renewal inside, by CNA (sha256 68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700). The clauses cited here on the signed text of 27 February 2018 are printed there with the same measures: art. 32 p. 30, arts. 25-28 pp. 27-28, art. 39 pp. 45-46, arts. 41-46 pp. 53-57, arts. 53-55 pp. 58-61, arts. 58-64 pp. 62-66, arts. 65-71 pp. 66-71. It is in force until 31 December 2026 (art. 2, p. 7), and after it until the next renewal."
+        "text": "TEXT IN FORCE: the CCNL signed on 18 November 2024 was published whole, with the renewal inside, by CNA (sha256 68b590c4230eaae6abbb745dbcdfe1ecfd0560f7a05658fcabfca92744499700). The clauses cited here on the signed text of 27 February 2018 are printed there with the same measures, but for the 90 days more of comporto of a certified disability in art. 62: art. 32 p. 30, arts. 25-28 pp. 27-28, art. 39 pp. 45-46, arts. 41-46 pp. 53-57, arts. 53-55 pp. 58-61, arts. 58-64 pp. 62-66, arts. 65-71 pp. 66-71. It is in force until 31 December 2026 (art. 2, p. 7), and after it until the next renewal."
       }
     ]
   },
@@ -5447,7 +5447,7 @@
     "effective_until": null,
     "source": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
     "verification_status": "unverified",
-    "source_hash": "6e1724d1873894c6392b13a6a9058195e0d8982be899f51d5a7c119a751ee535",
+    "source_hash": "4d43922de2e60af94f94037c941e4e5dfd82c5d10b5c51f473511ed04e88f3ae",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9401,10 +9401,11 @@
         "date": "2026-12-26",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: comunicazione blind packets (11 packets, 104 questions; blind); comunicazione rest (2 packets, 8 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: comunicazione blind packets (11 packets, 104 questions; blind); comunicazione rest (2 packets, 8 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries. Added at 11:46: a blind reading of the points that were left out (packet leftovers-9, one question each).",
         "independence": "separate_model",
         "checked": [
           "apprenticeship",
+          "coverage.notes",
           "coverage.notes.0.text",
           "coverage.notes.1.text",
           "coverage.notes.10.text",
@@ -9414,11 +9415,13 @@
           "coverage.notes.14.text",
           "coverage.notes.15.text",
           "coverage.notes.16.text",
+          "coverage.notes.17.text",
           "coverage.notes.18.text",
           "coverage.notes.19.text",
           "coverage.notes.2.text",
           "coverage.notes.20.text",
           "coverage.notes.21.text",
+          "coverage.notes.22.text",
           "coverage.notes.3.text",
           "coverage.notes.4.text",
           "coverage.notes.5.text",
@@ -9460,7 +9463,9 @@
         "rechecks": [
           "2026-11-08-ai-comunicazione-artigianato-confartigianato-fsba",
           "2026-11-08-ai-comunicazione-artigianato-apprenticeship",
+          "2026-11-14-ai-apprenticeship-percentages",
           "2026-11-14-ai-function-allowance",
+          "2026-11-14-ai-artigianato-apprentice-inps",
           "2026-11-15-ai-comunicazione-artigianato-confartigianato-previgente-apprenticeship",
           "2026-11-29-ai-comunicazione-artigianato-sunday-holidays",
           "2026-12-16-ai-comunicazione-notice",
@@ -9469,7 +9474,8 @@
           "2026-12-25-ai-comunicazione-artigianato-absence-part-time",
           "2026-12-25-ai-comunicazione-artigianato-funds-seniority-other",
           "2026-12-25-ai-comunicazione-artigianato-entry-term-last-rows",
-          "2026-12-25-ai-comunicazione-artigianato-home-work-shifts-violence"
+          "2026-12-25-ai-comunicazione-artigianato-home-work-shifts-violence",
+          "2026-12-25-ai-comunicazione-artigianato-after-recheck"
         ],
         "outcome": "corrected",
         "sources": [
@@ -9514,8 +9520,9 @@
           "work_rules.union_dues: 1% on 173 hours was read; the text says monthly and gives no number of months (the file: 12).",
           "The second model contradicts these notes; read again on the page, the file is right: note 15: the nota a verbale of 15 July 2026 excludes arrears.",
           "Names of earlier entries that the file no longer has, listed here under the current one: work_rules.sickness_rules (was work_rules.sickness_rules.comporto_windows).",
-          "Notes with a part that no page given to the second model confirms, not listed: 17 (INPS RATES), 22 (TEXT IN FORCE).",
-          "Note 19: 12 months as 365 days is a reading. Note 6: the months of an apprenticeship before 2025 are left out of the increments alone; for the other rights art. 36 n. 16 counts them."
+          "Note 19: 12 months as 365 days is a reading. Note 6: the months of an apprenticeship before 2025 are left out of the increments alone; for the other rights art. 36 n. 16 counts them.",
+          "INPS RATES, read blind: the tables of 2007 (circ. 136/2007, p. 14) and of 2014 (circ. 194/2014, Tabella 4.1) give the same figures: worker 9.19, employer 26.93 for an operaio and 24.71 for an impiegato; Fondo di garanzia 0.20 (circ. 70/2023). The second model finds no table of the sector after 2014: the continuity to 2026 is our decision, not on a page. The words of the note were corrected, no value changed.",
+          "Note 22, read blind on the texts of 2018 and of 2024: in force until 31 December 2026 and after it until the renewal; the later pages are as cited. One measure differs, art. 62: 90 days more of comporto for a certified disability, which the note did not say and now says. Not compared by the second model, for gaps in the copy of 2018 or in the machine reading: arts. 32 and 71 beyond their first part, the levels of the table of art. 63."
         ]
       }
     ]

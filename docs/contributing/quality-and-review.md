@@ -348,8 +348,8 @@ fields:
 `checked` is written from the questions and the answers of the reading, never
 from the lists of earlier entries. One exception to the append-only rule: on 26
 December 2026 the `checked` and `rechecks` lists that had been copied from
-earlier entries were cut to what was read, and each entry says so in a dated
-finding.
+earlier entries were cut to what was read, and names the file no longer has
+were replaced with the present ones. Each entry says so in a dated finding.
 
 A divergence never stays open. Its `decision` is one of:
 

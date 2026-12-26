@@ -8178,7 +8178,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "9152963c4a9e3a2ad9a8bea4ef88813c2a4d2ddc285a1816748b1cd4d55a681a",
+    "source_hash": "83e4e3590a5f24c20333067c0091e6725510f3fe523a416c57197969b954cdad",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12995,10 +12995,11 @@
         "date": "2026-12-26",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: porters (absence, end, pay, rates, time) (5 packets, 58 questions; blind); porters pay tables a and b (2 packets, 13 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: porters (absence, end, pay, rates, time) (5 packets, 58 questions; blind); porters pay tables a and b (2 packets, 13 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries. Added at 11:46: a blind reading of the points that were left out (packet leftovers-9, one question each).",
         "independence": "separate_model",
         "checked": [
           "apprenticeship",
+          "coverage.notes",
           "coverage.notes.0.text",
           "coverage.notes.1.text",
           "coverage.notes.10.text",
@@ -13024,6 +13025,7 @@
           "coverage.notes.6.text",
           "coverage.notes.7.text",
           "coverage.notes.8.text",
+          "coverage.notes.9.text",
           "levels",
           "levels.A1-A9.base_salary",
           "levels.A2.fixed_allowances",
@@ -13069,6 +13071,12 @@
         ],
         "rechecks": [
           "2026-11-06-ai-portieri-art36",
+          "2026-11-09-ai-portieri-b5-short-schedule",
+          "2026-11-10-ai-c4-entry",
+          "2026-11-10-ai-a-profile-monthly",
+          "2026-11-10-ai-a-profile-hourly-divisor",
+          "2026-11-15-ai-portieri-fabbricati-confedilizia-comporto-window",
+          "2026-12-06-ai-portieri-fabbricati-confedilizia-closure",
           "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-weekly-thresholds",
           "2026-12-10-ai-portieri-fabbricati-confedilizia-overtime-rates",
           "2026-12-16-ai-portieri-notice",
@@ -13101,9 +13109,9 @@
           "The entry of the same day says that every amount that both could compute is the same: that was so for the amounts asked in its five packets. The tables a and b then read all the others.",
           "Readings that the second model contradicts and the file keeps, declared; open: note 12: no overtime for C1 and C2 is a decision of ours, not words of the text; declared; note 15: part time follows the average of six months in the text; declared limit; note 16: art. 6 c. 6 names the TFR among the items of the base; the file leaves it out (declared).",
           "The second model contradicts these notes; read again on the page, the file is right: note 2: the exception of C1 and C2 is in the file; note 14: the consent of A and D is declared as not checked; note 19: the pay is owed for the day worked, as the caller states it.",
-          "Notes with a part that no page given to the second model confirms, not listed: 9 (INPS).",
           "Notes 3 and 17: the energy substitute in the TFR base and one unit for two boilers in different rooms are readings, not settled by the words.",
-          "Note 24, the 5% of L. 199/2025: the law speaks of the increases paid under a renewal and not of the minimums alone. The file taxes in the ordinary way the new allowance for the keys and the 0.10 added to that for the parcels, and declares it: about 13.50 a month of net for five flats. OPEN, against the worker."
+          "Note 24, the 5% of L. 199/2025: the law speaks of the increases paid under a renewal and not of the minimums alone. The file taxes in the ordinary way the new allowance for the keys and the 0.10 added to that for the parcels, and declares it: about 13.50 a month of net for five flats. OPEN, against the worker.",
+          "Note 9, INPS, read blind on circ. 194/2014, Tabella 7.20, and circ. 9/1996: pension rate of the porters 32.30, 8.84 of it the worker's, 26.19 in all for the employer; the porters are named among who never owed the ex GESCAL contribution. No table after 2014 was found. Not on those pages: the comparison with PagheOpen and the 4.76 a month of the other reading, which is our arithmetic."
         ]
       }
     ],

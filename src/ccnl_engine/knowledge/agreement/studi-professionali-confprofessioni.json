@@ -2744,7 +2744,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "f5863b8eb06f0f6dc55263de18bac44d515e5fa4b2bbe0328e9359f38d5fa730",
+    "source_hash": "10eeb40fcdb2627d8d4c3a1618e1c3e6eac0883b4c505893e55aec95e16c8efa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4963,13 +4963,14 @@
           }
         ],
         "findings": [
-          "Art. 137 - Frazionamento della retribuzione (p. 70; same text in the 2026 testo ufficiale, p. 122): the indemnity for the ferie not taken is the monthly pay divided by 26: work_rules.leave_rules.termination. The ex festività left have a daily basis (Art. 98), not an hourly one: permits_hourly false."
+          "Art. 137 - Frazionamento della retribuzione (p. 70; same text in the 2026 testo ufficiale, p. 122): the indemnity for the ferie not taken is the monthly pay divided by 26: work_rules.leave_rules.termination. The ex festività left have a daily basis (Art. 98), not an hourly one: permits_hourly false.",
+          "Names of 26 December 2026, the file no longer has the old ones: 'work_rules.leave_rules.termination.permits_hourly false' is work_rules.leave_rules.termination; 'coverage.notes[LEAVE AT TERMINATION]' is coverage.notes.18.text. The value itself changed since: the entry of the same day on the accrual set permits_hourly to true."
         ],
         "independence": "same_process",
         "checked": [
           "work_rules.leave_rules.termination.ferie_divisor 26",
-          "work_rules.leave_rules.termination.permits_hourly false",
-          "coverage.notes[LEAVE AT TERMINATION]"
+          "work_rules.leave_rules.termination",
+          "coverage.notes.18.text"
         ]
       },
       {
@@ -4988,15 +4989,14 @@
         "findings": [
           "Art. 91 c.2 lett. A, cc.3, 6 (p. 47): 40 hours of ROL a year for the week of five days, by whole months, reduced for the hires within the term of the contract: work_rules.leave_rules.permits[rol].",
           "Art. 98 (p. 51): the ex festività not used are paid at the retribuzione normale giornaliera, one day for each festività of 8 hours: permits[ex_festivita].day_hours.",
-          "Art. 91 c.5 (p. 47) and Art. 137 (p. 70): the ROL left are paid at the monthly pay / 170: termination.permits_hourly true."
+          "Art. 91 c.5 (p. 47) and Art. 137 (p. 70): the ROL left are paid at the monthly pay / 170: termination.permits_hourly true.",
+          "Names of 26 December 2026, the file no longer has the old ones: 'work_rules.leave_rules.permits[rol] 40' is work_rules.leave_rules.permits; 'work_rules.leave_rules.permits[rol].ramp' is work_rules.leave_rules.permits; 'work_rules.leave_rules.permits[ex_festivita].day_hours 8' is work_rules.leave_rules.permits; 'coverage.notes[LEAVE AT TERMINATION]' is coverage.notes.18.text."
         ],
         "independence": "same_process",
         "checked": [
-          "work_rules.leave_rules.permits[rol] 40",
-          "work_rules.leave_rules.permits[rol].ramp",
-          "work_rules.leave_rules.permits[ex_festivita].day_hours 8",
+          "work_rules.leave_rules.permits",
           "work_rules.leave_rules.termination.permits_hourly true",
-          "coverage.notes[LEAVE AT TERMINATION]"
+          "coverage.notes.18.text"
         ]
       },
       {
@@ -6153,6 +6153,8 @@
           "work_rules.union_dues"
         ],
         "rechecks": [
+          "2026-10-31-ai-leave-termination",
+          "2026-10-31-ai-leave-accrual",
           "2026-11-01-ai-notice",
           "2026-11-05-ai-six-day-rol",
           "2026-11-08-ai-studi-professionali-confprofessioni-holiday-in-sickness",

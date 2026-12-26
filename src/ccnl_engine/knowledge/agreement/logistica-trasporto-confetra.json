@@ -9745,7 +9745,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "3a1c4b87bfd57ab0aba753ae3d9897f9f6e4666b6b3b599c6b88c04fcd57113a",
+    "source_hash": "2e9b80ff5f43a25c84a0e827a914d06225b545383098168c687b1b21d8e95f15",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -15197,7 +15197,8 @@
         "scope": "Cached Confetra consolidated text pp. 92-93, section-two eligibility and art. 71(5) injury holiday top-up.",
         "checked": [
           "work_rules.insured_absence.injury.holiday",
-          "coverage.notes.holiday_during_injury"
+          "coverage.notes.0.text",
+          "coverage.notes.19.text"
         ],
         "outcome": "confirmed",
         "sources": [
@@ -15207,7 +15208,8 @@
           }
         ],
         "findings": [
-          "The existing conditional injury holiday target reaches full actual daily pay; the separate art. 60 coincident-holiday payment remains unmodelled."
+          "The existing conditional injury holiday target reaches full actual daily pay; the separate art. 60 coincident-holiday payment remains unmodelled.",
+          "Names of 26 December 2026, the file no longer has the old ones: 'coverage.notes.holiday_during_injury' is coverage.notes.0.text and coverage.notes.19.text."
         ]
       },
       {
@@ -15219,7 +15221,7 @@
         "scope": "Art. 60(1)(b), (2-4) coincident national holiday quota, cached consolidated text pp. 84-85.",
         "checked": [
           "work_rules.sunday_holidays",
-          "coverage.notes.coincident_holiday_payment"
+          "coverage.notes.1.text"
         ],
         "outcome": "confirmed",
         "sources": [
@@ -15229,7 +15231,8 @@
           }
         ],
         "findings": [
-          "The national letter (b) holiday quota is 1/22 of monthly global pay on Saturday, Sunday or another holiday; local patron holidays are not calendared."
+          "The national letter (b) holiday quota is 1/22 of monthly global pay on Saturday, Sunday or another holiday; local patron holidays are not calendared.",
+          "Names of 26 December 2026, the file no longer has the old ones: 'coverage.notes.coincident_holiday_payment' is coverage.notes.1.text."
         ]
       },
       {
@@ -17717,6 +17720,8 @@
           "2026-11-08-ai-confetra-parental-sixth-month",
           "2026-11-09-ai-supplementary-boundary",
           "2026-11-09-ai-legacy-holiday",
+          "2026-11-10-ai-legacy-injury-holiday-check",
+          "2026-11-10-ai-coincident-holiday-staff",
           "2026-11-15-ai-logistica-trasporto-confetra-edr-2021",
           "2026-11-28-ai-logistica-close",
           "2026-12-16-ai-logistica-notice-resignation-operai",
