@@ -47,7 +47,7 @@ ELEMENT_CODES: dict[str, tuple[str, ...]] = {
 }
 #: Words of a pay element that reveal health, union membership or a court
 #: order (GDPR art. 9; Garante, docweb 1063659 on "pignoramento"): the
-#: element is dropped, not even sent as ``other``.
+#: element is dropped, not even kept as ``other``.
 SENSITIVE = (
     "malattia",
     "infortun",
