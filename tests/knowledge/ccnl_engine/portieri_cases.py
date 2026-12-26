@@ -48,6 +48,7 @@ def month(
     as_permit: tuple[str, ...] = (),
     opening: PeriodState | None = None,
     run: PayrollRun | None = None,
+    facts: PeriodFacts | None = None,
     **worker: object,
 ) -> PeriodResult:
     """Return the regular run of a month of 2026, or another ``run`` in it.
@@ -81,7 +82,7 @@ def month(
                 patron_saint_day=patron,
                 permit_carryover=carries,
             ),
-            facts=PeriodFacts(events=events, holidays_as_permit=as_permit),
+            facts=facts or PeriodFacts(events=events, holidays_as_permit=as_permit),
             opening_state=opening or PeriodState.zero(),
         )
     )

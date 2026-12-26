@@ -9,6 +9,7 @@ from ccnl_engine.catalog.services import resolve_ccnl
 from ccnl_engine.compensation.allowance.hourly import pay_hourly_allowances
 from ccnl_engine.compensation.proration.duties.models import LevelPay
 from ccnl_engine.compensation.proration.hourly_rules import hourly_ratio
+from ccnl_engine.compensation.proration.month.results import CountedHours
 from ccnl_engine.errors import InvalidInputError, UnknownLevelError
 from ccnl_engine.period.context.request.chain import base_chain
 
@@ -46,6 +47,9 @@ def with_level_hours(
 ) -> RunProration:
     """Return ``proration`` with the hours the request states at other levels.
 
+    The hours counted from the calendar take the hourly pay the CCNL prints
+    (:meth:`~ccnl_engine.compensation.proration.month.results.CountedHours.priced_on`).
+
     Returns:
         ``proration`` itself without such hours or when the run posts no
         monthly pay.  The hours are refused (``InvalidInputError``) for a
@@ -57,6 +61,13 @@ def with_level_hours(
     if other is not None and other.at_levels:
         _reject("state them in ordinary_hours_worked, not in contributable_hours")
     stated = request.ordinary_hours_worked
+    counted = proration.hourly
+    if isinstance(counted, CountedHours):
+        full, _ = base_chain(request, contract, worker_category, part_time=False)
+        pay = contract.tctx.pay
+        divisor = contract.ccnl.parameters.hourly_divisor.value_at(pay)
+        hours = counted.priced_on(full.base, divisor)
+        proration = replace(proration, hourly=hours)
     if stated is None or not stated.at_levels or not proration.posts_pay:
         return proration
     spec, basis = contract.ccnl.parameters.hourly_pay, proration.hourly

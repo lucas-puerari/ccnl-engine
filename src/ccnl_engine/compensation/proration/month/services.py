@@ -118,12 +118,11 @@ def counted_month(
         request.full_time_week_days,
         request.weekly_rest_day.number,
     )
-    time = month_time(
-        span or (first, first.replace(day=last)),
-        week,
-        _holidays(request, ccnl),
-        request.events,
-    )
+    month_days = first, first.replace(day=last)
+    holidays = _holidays(request, ccnl)
+    time = month_time(span or month_days, week, holidays, request.events)
+    full = month_time(month_days, week, holidays, ())
+    tasks = ccnl.parameters.task_allowances
     stated = request.ordinary_hours_worked
     holiday_day = week.total / rules.holiday_week_days
     basis = CountedHours(
@@ -137,6 +136,8 @@ def counted_month(
         leave=any(isinstance(e, LeaveTakenEvent) for e in request.events),
         kept=time.kept + holiday_day * time.kept_holidays,
         base_places=rules.base_places,
+        whole=full.hours + holiday_day * full.holidays,
+        monthly=frozenset(() if tasks is None else (t.code for t in tasks.tasks)),
     )
     return RunProration(
         span=span,

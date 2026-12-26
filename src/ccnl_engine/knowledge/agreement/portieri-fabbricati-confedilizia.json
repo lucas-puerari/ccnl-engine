@@ -106,7 +106,7 @@
       },
       {
         "kind": "info",
-        "text": "HOURLY DIVISOR: 173 h/month (40 h/week x 52/12). Applicable to profiles B (B1-B5), C3, C4, D (D1-D4) per Art. 60 (B profiles), Art. 62 comma 1 (C3/C4), Art. 69 commi 1-2 (D profiles) — all 40 h/week standard schedule."
+        "text": "HOURLY DIVISOR: 173 h/month (40 h/week x 52/12). Applicable to profiles B (B1-B5), C3, C4, D (D1-D4) per Art. 60 (B profiles), Art. 62 comma 1 (C3/C4), Art. 69 commi 1-2 (D profiles) — all 40 h/week standard schedule. It is also the divisor of the pay by the hour of B, D2 and D4: see HOURLY PAY."
       },
       {
         "kind": "source",
@@ -124,7 +124,7 @@
       },
       {
         "kind": "info",
-        "text": "SENIORITY INCREMENTS (arts. 125 to 129, PDF pp. 75-78): one every 36 months, 12 at most, each at the amount of the day it matured: EUR 7.75 up to 31 December 2003 and 10.00 later for the profiles A, the two columns of arts. 126 and 127 for B and C, 10.00 for D. The service counts from the first day of art. 129 for the profile at the earliest, so a seniority stated from the hire is enough (SeniorityFact.since); what the payslip shows as matured is SeniorityFact.earned, and prevails. A porter A1 to A4 hired before 1980 states it: the eight increments that were the maximum up to 2003, the 40% of the service after the eighth (art. 125 c. 10) and the EUR 1.03 of before 1974 are not computed, and the run does not say so. The increments of a B5 below 8 hours a week take the 15% of art. 122 c. 2 (art. 126 c. 4)."
+        "text": "SENIORITY INCREMENTS (arts. 125 to 129, PDF pp. 75-78): one every 36 months, 12 at most, each at the amount of the day it matured: EUR 7.75 up to 31 December 2003 and 10.00 later for the profiles A, the two columns of arts. 126 and 127 for B and C, 10.00 for D. The service counts from the first day of art. 129 for the profile at the earliest, so a seniority stated from the hire is enough (SeniorityFact.since); what the payslip shows as matured is SeniorityFact.earned, and prevails. A porter A1 to A4 hired before 1980 had the eight increments that were the maximum up to 2003: the four later ones are at 10.00 (art. 125 c. 10), and those matured before 1974 at 1.03. Hired in 1975: 8 x 7.75 + 4 x 10.00 = 102.00. The increments of a B5 below 8 hours a week take the 15% of art. 122 c. 2 (art. 126 c. 4)."
       },
       {
         "kind": "info",
@@ -208,6 +208,11 @@
         "kind": "info",
         "capability": "base_salary",
         "text": "THIRD ELEMENT (art. 116, PDF p. 72): a third element of the provincial agreements still in payment is personal and stays, less EUR 5.16: the caller states it, already lowered, as an Employment.individual_elements entry that is not absorbable."
+      },
+      {
+        "kind": "info",
+        "capability": "base_salary",
+        "text": "HOURLY PAY (arts. 122 and 124, PDF pp. 74-75; tables B and D, pp. 10 and 12): the profiles B, D2 and D4 are paid by the hour, at the hourly values printed under the tables (B4 7,759 in 2026: 1,342.34 / 173 cut to the third decimal); the scatti and the other monthly elements at 1/173 without a cut, so that the 15% of a B5 below 8 hours a week can be a cent or two above the printed 8,405. The engine counts the hours to pay from the calendar: the week of the worker (Employment.weekly_hours, work_pattern, full_time_week_days, weekly_rest_day; five days when not stated) on the days of the month, less the holidays and the absences the run holds, with the notice hourly_pay_hours_counted, which does not block; PeriodFacts.ordinary_hours_worked takes its place, with the ferie and the paid permits in it and the holidays left out. Full time in 2026: a B4 has 1,241.44 in February (160 hours) and 1,365.58 in March (176), not 1,342.34. A holiday is a sixth of the hours of the week (art. 79 c. 3 b), on a free Saturday too: declared reading, 51.73 a B4 for 25 April 2026. The ferie, the marriage leave, the bereavement, the prenatal visits and the day of prevention stay in the hours. The time a sickness, an injury, a maternity or an unpaid absence takes leaves them, and the TFR keeps the pay of the first three (art. 2120 c. 3 c.c.). The allowances of the tasks on the building are \"indennità minime mensili\" (art. 118): whole in a whole month. The thirteenth is a month of 173 hours (art. 130). A holiday in an INAIL leave is still 1/26 of the month: 0.10 less than the sixth on a B4. A change of level or of hours inside the month is refused. PagheOpen 02.80.34, an independent payroll program, holds 1,342.48 for a B4 and 1,518.94 for a B1, 173 times the hourly value rounded to the cent (7.76 and 8.78): 0.18 more than here on a B4 in March; the printed tables decide."
       }
     ]
   },
@@ -253,6 +258,38 @@
       "amount_by_level": {
         "A1": {
           "periods": [
+            {
+              "valid_from": "1961-07-01",
+              "valid_until": "1974-01-01",
+              "value": "1.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "portieri-ipotesi-2025",
+                    "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+                    "kind": "altro",
+                    "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                    "published_on": "2025-10-30",
+                    "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+                  },
+                  "page": "75-76",
+                  "section": "Art. 125 cc. 2-3 - Scatti di anzianità",
+                  "quote": "Resta ferma la data del 1° luglio 1961, di cui all'accordo aggiuntivo 26 luglio 1963, per l'applicazione degli scatti ai lavoratori con profili professionali da A1) ad A4) [...] 3. [...] a) per gli scatti maturati a tutto il 31 dicembre 1973: € 1,03 (L. 2.000) cadauno;"
+                },
+                "transformation": "EUR 1.03 for each increment matured up to 31 December 1973; cc. 5-7 revalue to 7.75 only the later ones.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T02:09:56Z",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T02:09:56Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
+                  "effective_from": "2025-11-01"
+                }
+              }
+            },
             {
               "valid_from": "1974-01-01",
               "valid_until": "2004-01-01",
@@ -321,6 +358,38 @@
         "A2": {
           "periods": [
             {
+              "valid_from": "1961-07-01",
+              "valid_until": "1974-01-01",
+              "value": "1.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "portieri-ipotesi-2025",
+                    "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+                    "kind": "altro",
+                    "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                    "published_on": "2025-10-30",
+                    "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+                  },
+                  "page": "75-76",
+                  "section": "Art. 125 cc. 2-3 - Scatti di anzianità",
+                  "quote": "Resta ferma la data del 1° luglio 1961, di cui all'accordo aggiuntivo 26 luglio 1963, per l'applicazione degli scatti ai lavoratori con profili professionali da A1) ad A4) [...] 3. [...] a) per gli scatti maturati a tutto il 31 dicembre 1973: € 1,03 (L. 2.000) cadauno;"
+                },
+                "transformation": "EUR 1.03 for each increment matured up to 31 December 1973; cc. 5-7 revalue to 7.75 only the later ones.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T02:09:56Z",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T02:09:56Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
+                  "effective_from": "2025-11-01"
+                }
+              }
+            },
+            {
               "valid_from": "1974-01-01",
               "valid_until": "2004-01-01",
               "value": "7.75",
@@ -388,6 +457,38 @@
         "A3": {
           "periods": [
             {
+              "valid_from": "1961-07-01",
+              "valid_until": "1974-01-01",
+              "value": "1.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "portieri-ipotesi-2025",
+                    "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+                    "kind": "altro",
+                    "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                    "published_on": "2025-10-30",
+                    "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+                  },
+                  "page": "75-76",
+                  "section": "Art. 125 cc. 2-3 - Scatti di anzianità",
+                  "quote": "Resta ferma la data del 1° luglio 1961, di cui all'accordo aggiuntivo 26 luglio 1963, per l'applicazione degli scatti ai lavoratori con profili professionali da A1) ad A4) [...] 3. [...] a) per gli scatti maturati a tutto il 31 dicembre 1973: € 1,03 (L. 2.000) cadauno;"
+                },
+                "transformation": "EUR 1.03 for each increment matured up to 31 December 1973; cc. 5-7 revalue to 7.75 only the later ones.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T02:09:56Z",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T02:09:56Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
+                  "effective_from": "2025-11-01"
+                }
+              }
+            },
+            {
               "valid_from": "1974-01-01",
               "valid_until": "2004-01-01",
               "value": "7.75",
@@ -454,6 +555,38 @@
         },
         "A4": {
           "periods": [
+            {
+              "valid_from": "1961-07-01",
+              "valid_until": "1974-01-01",
+              "value": "1.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "portieri-ipotesi-2025",
+                    "title": "CCNL Dipendenti da proprietari di fabbricati, ipotesi di accordo 30 ottobre 2025",
+                    "kind": "altro",
+                    "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+                    "published_on": "2025-10-30",
+                    "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+                  },
+                  "page": "75-76",
+                  "section": "Art. 125 cc. 2-3 - Scatti di anzianità",
+                  "quote": "Resta ferma la data del 1° luglio 1961, di cui all'accordo aggiuntivo 26 luglio 1963, per l'applicazione degli scatti ai lavoratori con profili professionali da A1) ad A4) [...] 3. [...] a) per gli scatti maturati a tutto il 31 dicembre 1973: € 1,03 (L. 2.000) cadauno;"
+                },
+                "transformation": "EUR 1.03 for each increment matured up to 31 December 1973; cc. 5-7 revalue to 7.75 only the later ones.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T02:09:56Z",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T02:09:56Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
+                  "effective_from": "2025-11-01"
+                }
+              }
+            },
             {
               "valid_from": "1974-01-01",
               "valid_until": "2004-01-01",
@@ -1325,17 +1458,17 @@
           },
           "page": "75-78",
           "section": "Artt. 125-129 - Scatti di anzianità",
-          "quote": "1. Per l'anzianità di servizio maturata presso lo stesso datore di lavoro [...] avranno diritto a n. 8 scatti triennali di anzianità. Dal 1° gennaio 2004 il numero degli scatti triennali di anzianità maturabili è elevato a 12. [...] Art. 129 [...] 1. Le anzianità utili ai fini della decorrenza della maturazione degli scatti per i vari profili professionali dei lavoratori non possono essere antecedenti alle seguenti: a) portieri con profili professionali da A1) ad A4): 1.07.1961 b) portieri con profilo professionale A5): 1.01.1984 c) lavoratori con profilo professionale B5): 1.09.1991 d) lavoratori con profili professionali B2) e B4): 1.01.1984 e) lavoratori con profili professionali C3) e C4): 1.01.1995 f) lavoratori con profili professionali B1), B3), C1) e C2): 1.01.2000 g) lavoratori con profili professionali A6), A7), A8) e A9): 1.12.2003 h) lavoratori con profilo professionale D1): 1.12.2003 i) lavoratori con profili professionali D2) ex C.C.N.L. 21.4.2008 e D3): 1.04.2008 j) lavoratori con profili professionali D2 ex C.C.N.L. 12.11.2012 e D4): 1.01.2013"
+          "quote": "1. Per l'anzianità di servizio maturata presso lo stesso datore di lavoro [...] avranno diritto a n. 8 scatti triennali di anzianità. Dal 1° gennaio 2004 il numero degli scatti triennali di anzianità maturabili è elevato a 12. [...] 10. Ai lavoratori che al 31 dicembre 2003 abbiano già ultimato la maturazione della serie di 8 scatti, in vigore fino a tale data, verrà ricostruita l'anzianità utile per la maturazione del 9° scatto valutando al 40% l'anzianità decorsa dopo la maturazione dell'8° scatto, con arrotondamento matematico della frazione di mese. In ogni caso la decorrenza del 9° scatto non potrà essere antecedente il 1° gennaio 2004. [...] Art. 129 [...] 1. Le anzianità utili ai fini della decorrenza della maturazione degli scatti per i vari profili professionali dei lavoratori non possono essere antecedenti alle seguenti: a) portieri con profili professionali da A1) ad A4): 1.07.1961 b) portieri con profilo professionale A5): 1.01.1984 c) lavoratori con profilo professionale B5): 1.09.1991 d) lavoratori con profili professionali B2) e B4): 1.01.1984 e) lavoratori con profili professionali C3) e C4): 1.01.1995 f) lavoratori con profili professionali B1), B3), C1) e C2): 1.01.2000 g) lavoratori con profili professionali A6), A7), A8) e A9): 1.12.2003 h) lavoratori con profilo professionale D1): 1.12.2003 i) lavoratori con profili professionali D2) ex C.C.N.L. 21.4.2008 e D3): 1.04.2008 j) lavoratori con profili professionali D2 ex C.C.N.L. 12.11.2012 e D4): 1.01.2013"
         },
-        "transformation": "Twelve increments of three years, each at the amount of the day it matured, on the service from the day of art. 129 at the earliest. READING: a D2 counts from 1 April 2008, the older of its two dates. NOT COMPUTED: the increments matured before 1974 (EUR 1.03) and the ninth of who had eight by the end of 2003 (art. 125 c. 10): a porter hired before 1980 states SeniorityFact.earned.",
+        "transformation": "Twelve increments of three years, each at the amount of the day it matured, on the service from the day of art. 129 at the earliest. READING: a D2 counts from 1 April 2008, the older of its two dates. RAISED MAXIMUM: the increments past the eighth start on 1 January 2004 at the earliest and take EUR 10.00 (arts. 125 c. 1 and c. 10). Art. 125 c. 10 counts at 40% the months between the eighth increment and the end of 2003: that moves the ninth between January 2004 and January 2007 and the twelfth between 2013 and January 2016 at the latest, so who had eight by then has all twelve in every month of this file, and the dates are not computed.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T01:38:27Z",
+          "extraction_timestamp": "2026-12-26T02:09:56Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T01:38:27Z",
+          "verified_at": "2026-12-26T02:09:56Z",
           "verification_status": "verified",
-          "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-leave-and-absences",
+          "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
           "effective_from": "2025-11-01"
         }
       },
@@ -1401,6 +1534,10 @@
         "D2": "2008-04-01",
         "D3": "2008-04-01",
         "D4": "2013-01-01"
+      },
+      "raised_maximum": {
+        "previous_count": 8,
+        "raised_on": "2004-01-01"
       }
     },
     "accrual_rule": {
@@ -2776,9 +2913,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-26T01:57:04Z",
+            "extraction_timestamp": "2026-12-26T02:09:56Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-26T01:57:04Z",
+            "verified_at": "2026-12-26T02:09:56Z",
             "verification_status": "verified",
             "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
             "effective_from": "2025-11-01"
@@ -2803,9 +2940,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-26T01:57:04Z",
+            "extraction_timestamp": "2026-12-26T02:09:56Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-26T01:57:04Z",
+            "verified_at": "2026-12-26T02:09:56Z",
             "verification_status": "verified",
             "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
             "effective_from": "2025-11-01"
@@ -2831,9 +2968,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-26T01:57:04Z",
+          "extraction_timestamp": "2026-12-26T02:09:56Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-26T01:57:04Z",
+          "verified_at": "2026-12-26T02:09:56Z",
           "verification_status": "verified",
           "review_id": "2026-12-26-ai-portieri-fabbricati-confedilizia-hourly-pay",
           "effective_from": "2025-11-01"
@@ -7972,7 +8109,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "1a601e7a15f64c33eac92966f44c52ade44721af62bfad1a0c59eb31c307936c",
+    "source_hash": "7c446f8c1e311118f065697c7c07f2babc9277046a0c23e1138659f5897bfe21",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

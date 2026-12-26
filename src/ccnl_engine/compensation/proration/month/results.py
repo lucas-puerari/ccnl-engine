@@ -38,6 +38,11 @@ class CountedHours(HourlyBasis):
         kept: Hours of the time away whose pay the TFR keeps, the shares of the
             holidays in it included.
         base_places: Decimal places the hourly base salary is cut to.
+        base_hour: The hourly base salary so cut (:meth:`priced_on`).
+        whole: Hours of the whole month without an absence, holidays included.
+        monthly: Codes of the allowances owed by the month and not by the hour
+            (Portieri art. 118: "indennità minime mensili"): whole on the hours of
+            a whole month, in proportion on fewer.
     """
 
     week: WorkerWeek = field(kw_only=True)
@@ -47,6 +52,27 @@ class CountedHours(HourlyBasis):
     leave: bool = False
     kept: Decimal = Decimal(0)
     base_places: int | None = None
+    base_hour: Decimal | None = None
+    whole: Decimal = Decimal(0)
+    monthly: frozenset[str] = frozenset()
+
+    def priced_on(self, full_time: Decimal, divisor: Decimal) -> CountedHours:
+        """Return these hours with the hourly base salary the CCNL prints.
+
+        Args:
+            full_time: Monthly base salary at full time, so that the cent a part
+                time rounds does not move the hour.
+            divisor: Hourly divisor of the CCNL.
+
+        Returns:
+            The hours with ``full_time / divisor`` cut to :attr:`base_places`;
+            unchanged for a CCNL that prints no hour.
+        """
+        if self.base_places is None:
+            return self
+        unit = Decimal(1).scaleb(-self.base_places)
+        hour = (full_time / divisor).quantize(unit, rounding=ROUND_DOWN)
+        return replace(self, base_hour=hour)
 
     @property
     def of_week(self) -> Mapping[int, Decimal]:
@@ -117,11 +143,18 @@ class CountedHours(HourlyBasis):
 
     def _on(self, chain: MonthlyPayChain, hours: Decimal) -> MonthlyPayChain:
         paid = chain.prorated(hours, self.divisor)
-        if self.base_places is None:
+        if self.monthly:
+            part = min(hours / self.whole, Decimal(1))
+            allowances = tuple(
+                (a, money(whole * part) if a.code in self.monthly else v)
+                for (a, whole), (_, v) in zip(
+                    chain.allowances, paid.allowances, strict=True
+                )
+            )
+            paid = replace(paid, allowances=allowances)
+        if self.base_hour is None:
             return paid
-        unit = Decimal(1).scaleb(-self.base_places)
-        hour = (chain.base / self.divisor).quantize(unit, rounding=ROUND_DOWN)
-        return replace(paid, base=money(hour * hours))
+        return replace(paid, base=money(self.base_hour * hours))
 
 
 _LEAVE_NOTICE = CalculationIssue(
