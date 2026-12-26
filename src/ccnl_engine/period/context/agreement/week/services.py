@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.working_time.flat_pay.rules import flat_pay_divisor
 from ccnl_engine.working_time.overtime.role.rules import with_role_overtime
+from ccnl_engine.working_time.overtime.supplementary import with_daily_share
 from ccnl_engine.working_time.rota.rules import with_rota
 from ccnl_engine.working_time.week.role.rules import with_role_week
 from ccnl_engine.working_time.week.rules import (
@@ -15,9 +16,14 @@ from ccnl_engine.working_time.week.rules import (
 )
 
 if TYPE_CHECKING:
+    from decimal import Decimal
+
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.period.requests import PeriodCalculationRequest
+
+#: Days of the full-time week when the request does not state them.
+_WEEK_DAYS = 5
 
 __all__ = ["with_role_hours", "with_worker_week"]
 
@@ -44,7 +50,7 @@ def with_worker_week(
 def with_role_hours(
     ccnl: CCNL, request: PeriodCalculationRequest, category: WorkerCategory | None
 ) -> CCNL:
-    """Return the CCNL with the week and the overtime of the held roles.
+    """Return the CCNL with the week and the overtime of the role and the day.
 
     It comes after the rules of the sub-sector, whose pay, divisor and bands are
     those the role changes.
@@ -56,4 +62,21 @@ def with_role_hours(
     week = with_role_week(
         ccnl, request.full_time_weekly_hours, roles, request.employer.subsector
     )
-    return with_role_overtime(week, roles, category)
+    own = with_role_overtime(week, roles, category)
+    return with_daily_share(own, _daily_hours(request))
+
+
+def _daily_hours(request: PeriodCalculationRequest) -> Decimal | None:
+    """Return the mean hours of a working day of the worker.
+
+    Returns:
+        The weekly hours over the days of the pattern, else over those of the
+        full-time week, five when not stated; ``None`` without weekly hours.
+    """
+    if request.weekly_hours is None:
+        return None
+    pattern = request.work_pattern
+    hours = None if pattern is None else pattern.weekday_hours
+    worked = 0 if hours is None else sum(1 for h in hours if h)
+    days = worked or request.full_time_week_days or _WEEK_DAYS
+    return request.weekly_hours.value / days

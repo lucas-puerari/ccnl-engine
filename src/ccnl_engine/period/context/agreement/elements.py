@@ -17,6 +17,7 @@ from ccnl_engine.compensation.accrual_rule.rules import with_fixed_term_accrual
 from ccnl_engine.compensation.elastic_allowance.rules import with_elastic_allowance
 from ccnl_engine.compensation.individual.rules import with_individual_elements
 from ccnl_engine.compensation.option_element.rules import with_option_elements
+from ccnl_engine.compensation.part_time.rules import with_part_time_pay
 from ccnl_engine.compensation.provincial_element.services import (
     without_replaced_elements,
 )
@@ -80,7 +81,8 @@ def with_pay_elements(
     (:func:`with_fixed_term_accrual`), one extended by the rest of its
     overtime by the clause of the extension (:func:`with_rest_extension`); an allowance
     agreed in place of the clause premiums is paid and takes them out
-    (:func:`with_elastic_allowance`).
+    (:func:`with_elastic_allowance`), as are the clauses on the pay of a part time
+    (:func:`with_part_time_pay`).
 
     Returns:
         The CCNL, with the facts its elements leave open.
@@ -92,6 +94,7 @@ def with_pay_elements(
         ccnl, request.contract_type, request.employment_period, employer.options
     )
     ccnl = with_elastic_allowance(ccnl, request.elastic_clause_allowance)
+    ccnl = with_part_time_pay(ccnl, request, competence)
     ccnl, provincial_unknown = without_replaced_elements(
         ccnl,
         level_code,

@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.full_time.rules import is_vertical
 from ccnl_engine.sickness.integration.band.models import SicknessDayBand
+from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from ccnl_engine.sickness.cumulation.vertical.models import VerticalWeek
@@ -17,6 +18,7 @@ __all__ = ["counts_agreed_days", "with_vertical_limits"]
 
 _SHORT_WEEK = 5
 _MONTHS = 12
+_YEAR_DAYS = 365
 
 
 def counts_agreed_days(cumulation: SicknessCumulation, worker: SicknessWorker) -> bool:
@@ -24,11 +26,33 @@ def counts_agreed_days(cumulation: SicknessCumulation, worker: SicknessWorker) -
 
     Returns:
         Whether the CCNL has limits for a vertical part time and the worker
-        states a pattern of one.
+        states a pattern of one; ``False`` for a cap of calendar days.
     """
-    return cumulation.vertical is not None and is_vertical(
-        worker.work_pattern, worker.week_days
+    rule = cumulation.vertical
+    table = rule is not None and rule.weeks is not None
+    return table and is_vertical(worker.work_pattern, worker.week_days)
+
+
+def _capped(cumulation: SicknessCumulation, share: Decimal) -> SicknessCumulation:
+    """Return the cumulation whose comporto is at most ``share`` of a year.
+
+    Returns:
+        The seniority bands with the comporto, and the days it pays, cut there.
+    """
+    most = int(share * _YEAR_DAYS)
+    bands = tuple(
+        band.model_copy(
+            update={
+                "comporto_days": min(band.comporto_days, most),
+                "steps": tuple(
+                    step.model_copy(update={"day_from": min(step.day_from, most + 1)})
+                    for step in band.steps
+                ),
+            }
+        )
+        for band in cumulation.bands
     )
+    return cumulation.model_copy(update={"bands": bands})
 
 
 def _share(worker: SicknessWorker) -> Decimal:
@@ -66,8 +90,10 @@ def with_vertical_limits(
         ``cumulation`` itself for any other worker.
     """
     rule = cumulation.vertical
-    if rule is None or not counts_agreed_days(cumulation, worker):
+    if rule is None or not is_vertical(worker.work_pattern, worker.week_days):
         return cumulation
+    if rule.weeks is None:
+        return _capped(cumulation, present(rule.year_share))
     share = _share(worker)
     week: VerticalWeek = rule.weeks[(worker.week_days or _SHORT_WEEK) - _SHORT_WEEK]
     band = cumulation.bands[0]

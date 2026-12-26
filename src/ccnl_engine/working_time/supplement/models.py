@@ -124,8 +124,7 @@ class SupplementWork(StrEnum):
 class SupplementBand(BaseModel):
     """CCNL supplement on ordinary night, holiday, Sunday or shift hours.
 
-    The supplement of ``hours`` is ``rate * hours * hourly base``: the
-    maggiorazione only, eligible for the work-time substitute tax.
+    ``rate * hours * hourly base``: the maggiorazione only, for the substitute tax.
 
     Attributes:
         code: Identifier of the band, unique in the CCNL.
@@ -136,8 +135,7 @@ class SupplementBand(BaseModel):
         per_shift: Whether the rate is an absolute EUR amount per turn
             worked (scuola Tabella E1.8), paid on the turns of the event.
         half_day_hours: With ``shift_divisor``, the hours of half a day: an event is
-            one turn, paid half when shorter (Chimica art. 21 c. 9: "1/50 o [...]
-            1/25 [...] rispettivamente inferiore e pari o superiore a 1/2 giornata").
+            one turn, half when shorter (Chimica art. 21 c. 9: "1/50 o [...] 1/25").
         shift_divisor: With ``per_shift``, the rate is a share of the monthly
             base salary of the level, paid for each turn over this divisor
             (Igiene ambientale art. 32 lett. g: 1/22), ``None`` for an amount;
@@ -184,6 +182,7 @@ class SupplementBand(BaseModel):
         periodic_shift_rate: Rate of the rotating-shift hours the band
             excludes (Edilizia ANCE art. 54: the holiday and the periodic
             night shift combined); ``None`` pays them nothing.
+        sunday_rate: Rate of an event of a Sunday (Chimica art. 3 D 17).
         premium_on_actual_pay: Whether the maggiorazione is on the
             retribuzione di fatto, the individual elements of the worker
             included, where the CCNL keeps them out of the other premiums
@@ -233,6 +232,7 @@ class SupplementBand(BaseModel):
     categories: tuple[WorkerCategory, ...] = ()
     excludes_periodic_shift: bool = False
     periodic_shift_rate: Decimal | None = Field(default=None, ge=0, le=1)
+    sunday_rate: Decimal | None = Field(default=None, ge=0, le=2)
     no_premium_days: tuple[str, ...] = ()
     added: bool = False
     sunday_apart: bool = False

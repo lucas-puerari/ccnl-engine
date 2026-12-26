@@ -22,6 +22,7 @@ from ccnl_engine.compensation.board.live_in.models import LiveInBoardShares
 from ccnl_engine.compensation.board.price.models import BoardPrices
 from ccnl_engine.compensation.duties.models import HigherDutiesPay
 from ccnl_engine.compensation.legacy_holiday.models import LegacyHolidayPayment
+from ccnl_engine.compensation.part_time.models import PartTimePay
 from ccnl_engine.compensation.probation_exit.models import ProbationExitPay
 from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
@@ -199,7 +200,8 @@ class CCNLWorkRules(BaseModel):
     regular shifts in the normal pay (Unimatica arts. 114 and 115);
     ``shift_averages`` the average shift premium of the days not worked, by
     sub-sector (Chimica art. 10);
-    ``higher_duties`` the difference owed for the duties of a higher level.
+    ``higher_duties`` the difference owed for the duties of a higher level;
+    ``part_time_pay`` what a part time is paid besides its hours (Chimica art. 3 D).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -256,6 +258,7 @@ class CCNLWorkRules(BaseModel):
     separate_work: SeparateWork | None = None
     study_permits: StudyPermits | None = None
     probation_exit: ProbationExitPay | None = None
+    part_time_pay: PartTimePay | None = None
     fixed_term_probation: FixedTermProbation | None = None
     tfr_advance: TfrAdvanceRule | None = None
     presence_work: PresenceWork | None = None
