@@ -57,6 +57,7 @@ FIXED_TERM_DEFAULTS: Mapping[str, FieldDefault] = {
         "inps_seasonal_payer_unknown notice",
     ),
     "FixedTerm.entry_pay": absence_is_fact("the pay of the level, no entry pay"),
+    "FixedTerm.first_term_ends_on": absence_is_fact("the term was never extended"),
     "FixedTerm.planned_months": requires_fact(
         "sickness",
         "employment.contract_type.planned_months",

@@ -35,6 +35,18 @@ pytestmark = pytest.mark.census("scuole-materne-fism")
 _JANUARY = date(2026, 1, 1)
 
 
+def _extended(first_end: date) -> FixedTerm:
+    """Return a fixed term made longer after ``first_end``.
+
+    Accord of 2026, art. 6 (p. 6): "inferiore a tre mesi, anche se seguita da
+    proroga di qualsiasi durata, rimane escluso".
+
+    Returns:
+        The contract of the run.
+    """
+    return FixedTerm(renewals=0, first_term_ends_on=first_end)
+
+
 @pytest.mark.parametrize(("month", "paid"), [(3, "7.00"), (6, "7.00"), (7, "7.04")])
 def test_the_health_cover(month: int, paid: str) -> None:
     """Of the employer alone, and whole on half the hours."""
@@ -50,8 +62,19 @@ def test_the_health_cover(month: int, paid: str) -> None:
         (Apprentice(months_elapsed=0, track="livelli_4_8"), None, ["7.00", "0.70"]),
         (FixedTerm(renewals=0), date(2026, 3, 31), ["7.00", "0.70"]),
         (FixedTerm(renewals=0), date(2026, 3, 30), []),
+        (_extended(date(2026, 2, 28)), date(2026, 6, 30), []),
+        (_extended(date(2026, 2, 28)), None, []),
+        (_extended(date(2026, 3, 31)), date(2026, 6, 30), ["7.00", "0.70"]),
     ],
-    ids=["permanent", "apprentice", "three-months", "a-day-less"],
+    ids=[
+        "permanent",
+        "apprentice",
+        "three-months",
+        "a-day-less",
+        "two-months-extended",
+        "two-months-extended-without-end",
+        "three-months-extended",
+    ],
 )
 def test_who_has_the_health_cover(
     contract: Permanent | Apprentice | FixedTerm, ended: date | None, paid: list[str]

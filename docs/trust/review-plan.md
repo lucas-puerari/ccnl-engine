@@ -67,7 +67,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`portieri-fabbricati-confedilizia`](../contracts/portieri-fabbricati-confedilizia.md) | 40 000 | production | 0 | 3 | 129 | party or official | maintainer | 2027-01-31 |
 | [`vigilanza-privata-assiv-sf`](../contracts/vigilanza-privata-assiv-sf.md) | 40 000 | exploratory | 0 | 0 | 66 | party or official | none | none |
 | [`impianti-sportivi-sport`](../contracts/impianti-sportivi-sport.md) | 35 533 | exploratory | 0 | 5 | 52 | party or official | none | none |
-| [`scuole-materne-fism`](../contracts/scuole-materne-fism.md) | 30 000 | exploratory | 0 | 1 | 106 | party or official | none | none |
+| [`scuole-materne-fism`](../contracts/scuole-materne-fism.md) | 30 000 | production | 0 | 1 | 106 | party or official | maintainer | 2027-01-31 |
 | [`agenzie-viaggio-fiavet`](../contracts/agenzie-viaggio-fiavet.md) | 25 000 | exploratory | 0 | 9 | 64 | party or official | none | none |
 | [`scuole-private-laiche-aninsei`](../contracts/scuole-private-laiche-aninsei.md) | 25 000 | exploratory | 0 | 67 | 45 | party or official | none | none |
 | [`ced-assoced`](../contracts/ced-assoced.md) | 22 000 | exploratory | 0 | 4 | 66 | party or official | none | none |

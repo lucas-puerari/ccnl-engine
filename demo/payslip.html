@@ -68,7 +68,7 @@
     <p class="section-note" data-i18n="payslip.review.note">Correggi i campi sbagliati e completa quelli che non sono stati trovati. Accanto a ogni campo c'è il testo da cui è stato letto: resta in questa pagina.</p>
     <div><table class="table table-sm stack-table"><tbody id="ps-fields"></tbody></table></div>
     <p><strong data-i18n="payslip.review.elements">Voci</strong>: <span id="ps-elements"></span></p>
-    <p><strong data-i18n="payslip.review.discarded">Scartati, mai inviati</strong>: <span id="ps-discarded"></span></p>
+    <p><strong data-i18n="payslip.review.discarded">Dati personali scartati</strong>: <span id="ps-discarded"></span></p>
     <p><strong data-i18n="payslip.review.missing">Da completare a mano</strong>: <span id="ps-missing"></span></p>
     <button id="ps-compare-btn" class="btn btn-primary btn-sm" data-i18n="payslip.compare.button">Confronta con il motore</button>
     <p id="ps-compare-failed" class="field-error" role="alert"></p>
@@ -84,21 +84,7 @@
     <p id="ps-compare-blockers"></p>
     <p><strong data-i18n="payslip.compare.assumptions">Dati usati dal motore</strong></p>
     <ul id="ps-compare-assumptions"></ul>
-    <p id="ps-sample-note" class="section-note" data-i18n="payslip.sample.note" hidden>Questa è la busta paga d'esempio, inventata: non si può inviare. Per contribuire un caso, apri un tuo PDF.</p>
-  </section>
-
-  <section class="app-card app-card-pad step" id="ps-send" hidden>
-    <h2><span class="step-num">4</span> <span data-i18n="payslip.send.title">Contribuisci il caso (facoltativo)</span></h2>
-    <p data-i18n="payslip.send.what">Questo è tutto ciò che verrebbe inviato: numeri, un mese e codici, nessun testo della busta paga.</p>
-    <pre class="snippet"><code id="ps-case-json"></code></pre>
-    <button id="ps-download-btn" class="btn btn-ghost btn-sm" data-i18n="payslip.send.download">Scarica il caso</button>
-    <div id="ps-send-form" hidden>
-      <p class="section-note" data-i18n="payslip.send.notice">L'invio va dal tuo browser a Google Forms, che riceve anche il tuo indirizzo IP. Il progetto conserva i casi al massimo 90 giorni per validare il motore; potrebbero comunque identificarti per chi ha la tua busta paga. Conserva il codice del caso mostrato dopo l'invio per chiederne la cancellazione.</p>
-      <a id="ps-notice-link" href="#" target="_blank" rel="noopener" data-i18n="payslip.send.notice_link">Informativa completa</a>
-      <label class="consent"><input type="checkbox" id="ps-consent" class="checkbox checkbox-sm"> <span data-i18n="payslip.send.consent">Acconsento all'invio di questi campi per validare il motore</span></label>
-      <button id="ps-send-btn" class="btn btn-primary btn-sm" disabled data-i18n="payslip.send.button">Acconsento e invio</button>
-      <p id="ps-send-status" role="status"></p>
-    </div>
+    <p id="ps-sample-note" class="section-note" data-i18n="payslip.sample.note" hidden>Questa è la busta paga d'esempio, inventata.</p>
   </section>
 
   </fieldset>
@@ -116,7 +102,7 @@
     <a href="../docs/trust/" data-i18n="footer.trust">Affidabilità</a>
   </div>
   <div data-i18n="footer.disclaimer">Stime calcolate nel browser · Non è consulenza fiscale o del lavoro</div>
-  <div data-i18n="footer.privacy.payslip">I dati inseriti restano nel browser, come la busta paga letta: ne esce solo un caso che scegli di inviare. La pagina carica i caratteri da Google Fonts e il runtime Python da jsDelivr.</div>
+  <div data-i18n="footer.privacy.payslip">I dati inseriti e la busta paga letta restano nel browser: la pagina non raccoglie dati. Carica i caratteri da Google Fonts e il runtime Python da jsDelivr.</div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.27.0/full/pyodide.js" integrity="sha384-Jbsp01bfi5QMUu9TQeO+5kXvBTqk5CQkcSgbSP9rSEDuQnaamwBF7YDKrSsBmfXw" crossorigin="anonymous"></script>

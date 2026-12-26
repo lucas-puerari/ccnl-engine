@@ -1,28 +1,12 @@
-// Read a payslip PDF in the browser, show what was found, compare it with
-// the engine and, on explicit consent, send the typed case to the project
-// form.  The PDF and its text never leave the page; only the case built by
-// payslip.py::payload (numbers, a year-month, codes) is sent, with no
-// cookie and no referrer.  Relies on page.js and engine.js.
-//
-// What is sent is what is shown: a case becomes sendable only once its
-// JSON is on the page, the send, the download and the confirmation use
-// that same text and its id, and any change (a field, a new file, an
-// error) withdraws it with the consent.  The example payslip of the page is
-// read and compared like any other and never becomes sendable.
+// Read a payslip PDF in the browser, show what was found and compare it with
+// the engine.  Nothing leaves the page: neither the PDF, nor its text, nor
+// the fields.  Any change (a field, a new file, an error) clears the
+// comparison.  Relies on page.js and engine.js.
 
 const PDFJS = "./vendor/pdfjs/pdf.min.mjs?build=WHEEL_BUILD";
 const PDFJS_WORKER = "./vendor/pdfjs/pdf.worker.min.mjs?build=WHEEL_BUILD";
 // An invented payslip, for a visitor who has none at hand.
 const SAMPLE = "./sample-payslip.pdf?build=WHEEL_BUILD";
-// The form the cases go to: its action URL, the entry id of its single
-// question, and its page, which holds the full privacy notice.  Empty
-// values hide the send button.
-const PAYSLIP_FORM = {
-  action: "https://docs.google.com/forms/d/e/1FAIpQLSeD96lpPcGn9E09PFR1sX5Fi5CBG8J0ZfQFqwAptKyuti3NuQ/formResponse",
-  entry: "entry.1002228569",
-  notice: "https://docs.google.com/forms/d/e/1FAIpQLSeD96lpPcGn9E09PFR1sX5Fi5CBG8J0ZfQFqwAptKyuti3NuQ/viewform",
-};
-
 // payslip.py runs as its own module, so its helpers never replace those
 // of app.py in the globals the simulator uses.
 const LOAD_PAYSLIP = [
@@ -39,9 +23,6 @@ let _reading = null;
 let _compared = null;
 // The last message of the reader: { key, vars }.
 let _status = null;
-// The case on the page: { text, id }, null when none may be sent.
-let _shown = null;
-let _sending = false;
 // Each file chosen gets the next number; a reading that finishes after a
 // later one started is discarded, its fields, errors and scans alike.
 let _readId = 0;
@@ -55,17 +36,12 @@ async function payslipModule() {
   _payslipReady = true;
 }
 
-// Withdraw the case on the page and the consent given to it.
-function withdrawCase() {
-  _shown = null;
+// Clear the comparison on the page.
+function clearComparison() {
   _compared = null;
   document.getElementById("ps-compare-failed").textContent = "";
-  document.getElementById("ps-consent").checked = false;
-  document.getElementById("ps-send-btn").disabled = true;
-  document.getElementById("ps-case-json").textContent = "";
   document.getElementById("ps-compare-assumptions").innerHTML = "";
   show("ps-compare", false);
-  show("ps-send", false);
 }
 
 function setStatus(key, vars) {
@@ -184,7 +160,6 @@ function confirmedFields() {
     const value = document.getElementById(`ps-${name}`).value.trim();
     if (value !== "") fields[name] = value;
   }
-  fields.elements = _reading.elements;
   return fields;
 }
 
@@ -196,14 +171,6 @@ function closedLists(fields) {
     region: _lists.regioni.map(r => r.code),
   };
 }
-
-// A comparison ends one of four ways.  Compared, or refused by the engine
-// (an answer worth collecting): the case is shown and can be sent.
-// Incomplete (no CCNL, level, month or totals): the reason is shown, there
-// is nothing to send.  Failed (an exception): only the status says why.
-// The example payslip is compared the same way, with nothing to send.
-// Each starts by withdrawing the consent given to the case before it.
-const UNSENDABLE = new Set(["missing_facts", "no_totals"]);
 
 // The value of a fact as a person writes it: the engine names a contract by
 // its code, a full time as 1.0000.
@@ -219,13 +186,15 @@ function showAssumptions(assumptions) {
     ` <em>${esc(t(`payslip.assumption.source.${a.source}`))}</em></li>`).join("");
 }
 
+// Compared, refused by the engine or incomplete: the page says which.  Failed
+// (an exception): only the status says why.
 function comparePayslip() {
-  withdrawCase();
-  let candidate, result;
+  clearComparison();
+  let result;
   try {
     const fields = confirmedFields();
-    candidate = py("_payslip.payload_json", JSON.stringify(fields), JSON.stringify(closedLists(fields)));
-    result = py("_payslip.compare_payslip", JSON.stringify(candidate));
+    const facts = py("_payslip.typed_facts_json", JSON.stringify(fields), JSON.stringify(closedLists(fields)));
+    result = py("_payslip.compare_payslip", JSON.stringify(facts));
   } catch (err) {
     document.getElementById("ps-compare-failed").textContent = t("payslip.compare.failed", { detail: String(err) });
     return;
@@ -235,14 +204,6 @@ function comparePayslip() {
   show("ps-compare", true);
   document.getElementById("ps-compare").scrollIntoView({ behavior: "smooth", block: "start" });
   show("ps-sample-note", Boolean(_reading.sample));
-  if (_reading.sample || UNSENDABLE.has(result.error)) return;
-  const text = JSON.stringify(candidate, null, 2);
-  document.getElementById("ps-case-json").textContent = text;
-  _shown = { text, id: candidate.case_id };
-  show("ps-send", true);
-  const configured = PAYSLIP_FORM.action && PAYSLIP_FORM.entry;
-  show("ps-send-form", Boolean(configured));
-  if (PAYSLIP_FORM.notice) document.getElementById("ps-notice-link").href = PAYSLIP_FORM.notice;
 }
 
 // The label shows on a narrow screen, where the table has no header.
@@ -266,44 +227,11 @@ function renderComparison(result) {
   showAssumptions(result.assumptions ?? []);
 }
 
-async function sendCase() {
-  const sending = _shown;
-  if (!sending || _sending || !document.getElementById("ps-consent").checked) return;
-  _sending = true;
-  const button = document.getElementById("ps-send-btn");
-  button.disabled = true;
-  const status = document.getElementById("ps-send-status");
-  const body = new URLSearchParams({ [PAYSLIP_FORM.entry]: sending.text });
-  try {
-    // An opaque reply: the page cannot tell a success from a failure.
-    await fetch(PAYSLIP_FORM.action, {
-      method: "POST", mode: "no-cors", credentials: "omit",
-      referrerPolicy: "no-referrer", body,
-    });
-    status.textContent = t("payslip.send.done", { id: sending.id });
-  } catch (err) {
-    status.textContent = t("payslip.send.failed");
-  }
-  _sending = false;
-  document.getElementById("ps-consent").checked = false;
-  button.disabled = true;
-}
-
-function downloadCase() {
-  if (!_shown) return;
-  const blob = new Blob([_shown.text], { type: "application/json" });
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(blob);
-  link.download = `payslip-case-${_shown.id.slice(0, 8)}.json`;
-  link.click();
-  URL.revokeObjectURL(link.href);
-}
-
 // ``file`` is a File, or anything with its arrayBuffer().
 async function readPayslip(file, sample = false) {
   const id = ++_readId;
   const current = () => id === _readId;
-  withdrawCase();
+  clearComparison();
   show("ps-review", false);
   setStatus("payslip.reading");
   try {
@@ -335,8 +263,7 @@ function readSample() {
   }, true);
 }
 
-// Redraw what this script wrote; the fields keep what the visitor corrected
-// and the case keeps its consent.
+// Redraw what this script wrote; the fields keep what the visitor corrected.
 function redrawPayslip() {
   if (_status) setStatus(_status.key, _status.vars);
   if (_reading) renderReadingNotes();
@@ -350,13 +277,8 @@ function wirePayslip() {
   });
   document.getElementById("ps-sample-btn").addEventListener("click", readSample);
   document.getElementById("ps-compare-btn").addEventListener("click", comparePayslip);
-  // Any edit of a field withdraws the case compared before it.
+  // Any edit of a field clears the comparison made before it.
   for (const kind of ["input", "change"]) {
-    document.getElementById("ps-fields").addEventListener(kind, withdrawCase);
+    document.getElementById("ps-fields").addEventListener(kind, clearComparison);
   }
-  document.getElementById("ps-consent").addEventListener("change", e => {
-    document.getElementById("ps-send-btn").disabled = !(e.target.checked && _shown && !_sending);
-  });
-  document.getElementById("ps-send-btn").addEventListener("click", sendCase);
-  document.getElementById("ps-download-btn").addEventListener("click", downloadCase);
 }
