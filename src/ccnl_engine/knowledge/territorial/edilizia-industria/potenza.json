@@ -2317,17 +2317,17 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "cassa-edile-basilicata-potenza-costo-2026-03",
-            "title": "Costo mano d'opera edile in vigore nella provincia di Potenza dal 1° marzo 2026",
+            "document_id": "cassa-edile-basilicata-potenza-operai-2026-03",
+            "title": "Cassa Edile Basilicata: tabella retributiva oraria operai, provincia di Potenza, dal 1° marzo 2026",
             "kind": "tabella_retributiva",
-            "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/COSTO-MANO-DOPERA-1.pdf",
-            "sha256": "91943225dfaf68f7c2102b70487d95da3cb6fd25f44c976a96b46a892183f611"
+            "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/OPERAI.pdf",
+            "sha256": "e9ad85d465dd6ef7372fa4ea430048890f7a6b6603422b0a515b1be1054855c5"
           },
           "page": "1",
           "section": "Percentuali del 4,95% e del 18,50%",
-          "quote": "Riposi annui e f. 4,95% su 7"
+          "quote": "2° TOTALE 13,60 12,84 11,85 10,54"
         },
-        "transformation": "Art. 24 point 3 of the CCNL does not name the EDR, and its note keeps the 'eventuali specifiche discipline in atto a livello locale'. Here both are on row 7 of the cost table, whose total holds the EDR of row 4.",
+        "transformation": "Art. 24 point 3 of the CCNL does not name the EDR, and its note keeps the 'eventuali specifiche discipline in atto a livello locale'. Here the 18.5% is on the second total, with the EDR: 12.84 at level 3 gives 2.38 (12.78 would give 2.36). The cost table puts the 4.95% on the same total. The contributions table of the same Cassa (January 2026) lists the base of the 18.5% without the EDR; the pay table is followed, the higher of the two.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",

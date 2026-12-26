@@ -2484,7 +2484,7 @@
           "section": "Percentuali del 4,95% e del 18,50%",
           "quote": "operaio qualificato € 7,56 € 2,99 € 1,30 € 0,06 € 11,91 € 2,20 € 0,59"
         },
-        "transformation": "Art. 24 point 3 of the CCNL does not name the EDR, and its note keeps the 'eventuali specifiche discipline in atto a livello locale'. Here both are on TOTALE1, with the EDR: 11.91 at level 2 gives 2.20 and 0.59.",
+        "transformation": "Art. 24 point 3 of the CCNL does not name the EDR, and its note keeps the 'eventuali specifiche discipline in atto a livello locale'. Here both are on TOTALE1, with the EDR: 11.91 at level 2 gives 2.20 and 0.59. The contributions table of the same Cassa (January 2026) lists the base of the 18.5% without the EDR; the pay table is followed, the higher of the two.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
