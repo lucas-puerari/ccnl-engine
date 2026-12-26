@@ -130,6 +130,10 @@ class TerritorialElement(BaseModel):
         elif amounts or self.employer_rate is None:
             msg = f"{self.code}: a fund rate states employer_rate and no amount"
             raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _check_terms(self) -> Self:
         if self.percentage_base and self.kind not in _PAY_ALLOWANCES:
             msg = f"{self.code}: only a pay allowance joins the percentage base"
             raise ValueError(msg)

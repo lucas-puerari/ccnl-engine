@@ -66,6 +66,35 @@ def test_the_funds_read_the_actual_pay(
     assert paid["sanedil_er"] == Decimal("13.62")
 
 
+@pytest.mark.parametrize(
+    ("province", "expected"),
+    [
+        # 13.41 x 176 = 2,360.16, + 203.47: 2,563.63 x 1.87% and 2.80%
+        ("IT-AL", ("47.94", "71.78")),
+        # 1.875% on 12.74 x 176 = 2,242.24 alone; 2.24% on 12.68 x 176 + 203.47
+        ("IT-LE", ("42.04", "54.55")),
+    ],
+)
+def test_the_cassa_and_the_ape_of_two_provinces(
+    province: str, expected: tuple[str, str]
+) -> None:
+    """The words of the two provinces on the superminimo.
+
+    Alessandria (contributi, note on "TOTALE 1"): "retribuzione imponibile del
+    lavoratore (compresi eventuali superminimi)".  Lecce (CIPL 6 December
+    2024, p. 5): the 2.25% on the "elementi della retribuzione del CCNL"; the
+    A.P.E. (p. 6) on those of "punto 3 dell'articolo 24".
+    """
+    result = building_payslip(
+        _WORKER, hours=176, province=province, individual=_element("superminimo", "200")
+    )
+    paid = {
+        i.item_id.replace("_2026-03-regular", ""): i.amount for i in result.pay_items
+    }
+    found = (paid["cassa_edile_contributi_er"], paid["ape_er"])
+    assert found == tuple(map(Decimal, expected))
+
+
 @pytest.mark.parametrize("province", ["IT-BA", "IT-VI"])
 def test_a_cassa_on_the_minimum_pay_leaves_the_superminimo_out(province: str) -> None:
     """Bari: "Retribuzioni orarie minime utili"; Vicenza: "paga base"."""

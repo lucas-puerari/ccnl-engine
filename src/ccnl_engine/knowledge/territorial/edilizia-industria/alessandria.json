@@ -1179,6 +1179,7 @@
         "its",
         "mensa"
       ],
+      "rate_individual": true,
       "employee_rate": {
         "periods": [
           {
@@ -1413,6 +1414,7 @@
         "its",
         "mensa"
       ],
+      "rate_individual": true,
       "floor": {
         "base": "1600",
         "started_after": 13,
@@ -1583,6 +1585,7 @@
         "its",
         "mensa"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -1720,6 +1723,7 @@
         "its",
         "mensa"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -1857,6 +1861,7 @@
         "its",
         "mensa"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -1994,6 +1999,7 @@
         "its",
         "mensa"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2131,6 +2137,7 @@
         "its",
         "mensa"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2211,6 +2218,7 @@
         "its",
         "mensa"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2348,6 +2356,7 @@
         "its",
         "mensa"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2485,6 +2494,7 @@
         "its",
         "mensa"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {

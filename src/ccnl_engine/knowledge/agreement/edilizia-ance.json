@@ -97,7 +97,7 @@
       },
       {
         "kind": "info",
-        "text": "OPERAI: twelve payments a year, no extra month: one payslip a month, as Art. 25 asks (coordinated text of 2025, PDF p. 30: 'La retribuzione deve essere corrisposta mensilmente'); paid by the hour worked (Allegato A, parameters.hourly_pay; state PeriodFacts.ordinary_hours_worked); ferie and gratifica natalizia are the 18.5% of the paga base and ex contingenza accrued with the Cassa Edile net of the withholdings (Art. 16 and 18, Allegato D: 14.2% withheld from the net pay), not extra months; the riposi annui are the 4.95% paid with the pay (Art. 5 B). No scatti di anzianità: the operai receive the APE through the Cassa Edile (Art. 29). The TFR is paid by the employer under L. 297/1982 (Art. 33). Prevedi: the contractual contribution of an operaio is an amount per ordinary hour worked (state PeriodFacts.ordinary_hours_worked); for a hire from 1 July 2025 it is paid from the fourth month, with the first three (accord of 4 July 2025), and for a shorter employment it goes to the Cassa Edile."
+        "text": "OPERAI: twelve payments a year, no extra month: one payslip a month, as Art. 25 asks (coordinated text of 2025, PDF p. 30: 'La retribuzione deve essere corrisposta mensilmente'); paid by the hour worked (Allegato A, parameters.hourly_pay; state PeriodFacts.ordinary_hours_worked); ferie and gratifica natalizia are the 18.5% of the paga base and ex contingenza accrued with the Cassa Edile net of the withholdings (Art. 16 and 18, Allegato D: 14.2% withheld from the net pay), not extra months; the riposi annui are the 4.95% paid with the pay (Art. 5 B). No scatti di anzianità: the operai receive the APE through the Cassa Edile (Art. 29). The TFR is paid by the employer under L. 297/1982 (Art. 33). Prevedi: the contractual contribution of an operaio is an amount per ordinary hour worked (state PeriodFacts.ordinary_hours_worked); for a hire from 1 October 2025 it is paid from the fourth month, with the first three (accord of 4 July 2025, moved on by the addendum of 15 July, Allegato 48), and for a shorter employment it goes to the Cassa Edile."
       },
       {
         "kind": "info",
@@ -182,7 +182,7 @@
       {
         "kind": "info",
         "capability": "bilateral_funds",
-        "text": "CASSA EDILE CONTRIBUTIONS BEYOND THE TABLES (maintainer decision of 2026-12-07). Modelled: Sanedil, the national health fund (verbale 18 luglio 2018, Allegato 1, PDF p. 10; rate confirmed by the verbale of 21 February 2025, p. 23), 0.60% of the minimo, ex contingenza, EDR and indennità territoriale on at least 120 hours, all employer, with the INPS solidarity contribution of 10% on it (L. 166/1991 art. 9-bis; Assimpredil ANCE, minimali INPS 2026, p. 2, names Sanedil), paid by default with a non-blocking notice (parameters.health_funds). The quota nazionale di adesione contrattuale (art. 36 lett. c, coordinated text of 2025, PDF p. 37) is a fund of the same list, 0.22221% from the firm and withheld from the worker alike, by default too, on the superminimo as well: an employer not registered with a Cassa Edile (our reading: Art. 36 binds to it 'con l’iscrizione alla Cassa Edile') leaves it out of EmployerProfile.contractual_funds. Stated by the caller through a BilateralFundEvent of the month, because no signed document read states their base, or their condition is a fact of the firm, or the run does not compute them yet: the territorial quota di adesione contrattuale (art. 36 lett. c: agreed in each territory; on the whole gross in Alessandria); the RLST contributions owed only by a firm without an internal RLS (Roma, Napoli, Modena; Genova 0.23% for up to 15 employees), since a share of the employer cannot zero a fund rate; the Milano APE by requisiti A or B and the fondo sicurezza capped at 1,500 EUR a year; the reduced Torino oneri mutualizzati of a compliant firm; every contribution but the A.P.E. of Modena, Verona, Venezia, Bergamo, Catania, Cagliari, Perugia, Varese, Reggio Emilia, Parma, Udine and Campobasso (no base for the Cassa Edile funds), of Ancona (a 'massa salariale' not defined) and of Bologna (more than one Cassa Edile), whose A.P.E. is at the regional rate of the national accord of 8 October 2025 (Allegato 49, PDF pp. 333-336); the Salerno funds but the Gestione and the A.P.E.; the Lecce fondo prepensionamenti and FTS; the reductions of the quota for association members of Vicenza and Padova (the table posts the full quota, the member states the difference). Missing gaps the run names unpriced: the Lecce APE of October to December 2025 and the Palermo rates of April to August 2026. Read through the closest input (general criterion of 2026-12-06 on rare cases): the rounding of the base to the euro of Alessandria, and the fondo incentivo all'occupazione of Genova, Brescia and Como to December 2025 on the hours worked only (the table reads the base of the run; the employer states the difference of the festività hours with a BilateralFundEvent). The Rovigo Assistedil contributions use the base of the C.E.I.V. table and the Como funds the base the Cassa states for the accantonamento and 'gli altri contributi' (paga base, contingenza, ITS, EDR). SUPERMINIMO AND PIECEWORK IN THE BASES: Art. 36 (PDF p. 37) and Art. 29 (p. 33) take the contributions on the elements of Art. 24 n. 3 (pp. 30-31), whose 'paga base di fatto' holds the superminimo and, for a pieceworker, the minimum profit of 8%. So the national quota and the rates of the tables whose Cassa says so read the individual elements of the worker, a profit up to the minimum of Art. 13. In words the Casse of Trento, Teramo, Cosenza, Genova, Milano, Roma, Padova, Treviso, Rovigo, Brescia and Como say so, and Napoli, Torino and Palermo by reference to Art. 24; Vicenza, Salerno, Aosta and Matera and Potenza write 'paga base' and Lecce 'elementi della retribuzione del CCNL', Bari and Alessandria publish minimum hourly amounts: those eight leave the superminimo out, as Allegato 17 (pp. 235-236) does, which set in 2015 a conventional base of national minima, contingenza, EDR and ITS 'fino alla determinazione di nuovi valori convenzionali' (its values of 2026 were not found). A firm whose Cassa takes the contributions on the superminimo there states the difference with a BilateralFundEvent without a fund code. Sanedil names the minimo and leaves both out. A.P.E. MINIMUM: 160 hours (Allegato 34, p. 296), that is 1,600 euro times the rate, rounded to the euro, as the accord of 31 January 2018 and the tables of Torino, Brescia and Bari show; whole for a part time; not owed for a hire after the 13th, an end before the 19th or 60 hours of absence in the month (point 4 of the accord), read as the hours of the worker's week the run does not pay. A fund the caller names in BilateralFundEvent.fund is paid at the amount stated, so a firm with a reduction of the Cassa (Art. 108, Allegato 47) states what it owes. EDR IN THE 4.95% AND THE 18.5%: Art. 24 n. 3 does not name it, and its note (p. 31) keeps the 'eventuali specifiche discipline in atto a livello locale'. It is counted in the provinces whose document shows it (Alessandria, Aosta, Matera, Potenza, Brescia, Cagliari, Lecce, Padova, Palermo, Rovigo, Salerno, Treviso, Udine, Varese, Venezia, Vicenza; Como, Trento and Campobasso in the 18.5% alone), about 2.46 euro a month of gross, and left out in Napoli, whose cost table computes the 18.5% without it, in Torino, whose Cassa names the elements of Art. 24, and where no document read settles it (Ancona, Bari, Bergamo, Bologna, Catania, Firenze, Genova, Milano, Modena, Parma, Perugia, Reggio Emilia, Roma, Verona, Teramo, Cosenza: Bari, Genova and Roma put it in the base of the contributions alone). Torino counts the mensa in the 18.5% (accord of 31 May 2023, p. 12): the amount read ends with 2025, a year the engine does not compute, so no run pays it. SEVEN TABLES OF 26 DECEMBER 2026: Aosta puts the contribution of the Ente, the school, the qualification fund and the RLST on the INPS base with the 23.45%, Teramo and Cosenza state no base for the smaller funds: BilateralFundEvent. In Basilicata the firm pays an A.P.E. of 1.80%, not the regional 2.11%: the accord of 17 October 2025 takes 0.31% from the reserves of the Casse."
+        "text": "CASSA EDILE CONTRIBUTIONS BEYOND THE TABLES (maintainer decision of 2026-12-07). Modelled: Sanedil, the national health fund (verbale 18 luglio 2018, Allegato 1, PDF p. 10; rate confirmed by the verbale of 21 February 2025, p. 23), 0.60% of the minimo, ex contingenza, EDR and indennità territoriale on at least 120 hours, all employer, with the INPS solidarity contribution of 10% on it (L. 166/1991 art. 9-bis; Assimpredil ANCE, minimali INPS 2026, p. 2, names Sanedil), paid by default with a non-blocking notice (parameters.health_funds). The quota nazionale di adesione contrattuale (art. 36 lett. c, coordinated text of 2025, PDF p. 37) is a fund of the same list, 0.22221% from the firm and withheld from the worker alike, by default too, on the superminimo as well: an employer not registered with a Cassa Edile (our reading: Art. 36 binds to it 'con l’iscrizione alla Cassa Edile') leaves it out of EmployerProfile.contractual_funds. Stated by the caller through a BilateralFundEvent of the month, because no signed document read states their base, or their condition is a fact of the firm, or the run does not compute them yet: the territorial quota di adesione contrattuale (art. 36 lett. c: agreed in each territory; on the whole gross in Alessandria); the RLST contributions owed only by a firm without an internal RLS (Roma, Napoli, Modena; Genova 0.23% for up to 15 employees), since a share of the employer cannot zero a fund rate; the Milano APE by requisiti A or B and the fondo sicurezza capped at 1,500 EUR a year; the reduced Torino oneri mutualizzati of a compliant firm; every contribution but the A.P.E. of Modena, Verona, Venezia, Bergamo, Catania, Cagliari, Perugia, Varese, Reggio Emilia, Parma, Udine and Campobasso (no base for the Cassa Edile funds), of Ancona (a 'massa salariale' not defined) and of Bologna (more than one Cassa Edile), whose A.P.E. is at the regional rate of the national accord of 8 October 2025 (Allegato 49, PDF pp. 333-336); the Salerno funds but the Gestione and the A.P.E.; the Lecce fondo prepensionamenti and FTS; the reductions of the quota for association members of Vicenza and Padova (the table posts the full quota, the member states the difference). Missing gaps the run names unpriced: the Lecce APE of October to December 2025 and the Palermo rates of April to August 2026. Read through the closest input (general criterion of 2026-12-06 on rare cases): the rounding of the base to the euro of Alessandria, and the fondo incentivo all'occupazione of Genova, Brescia and Como to December 2025 on the hours worked only (the table reads the base of the run; the employer states the difference of the festività hours with a BilateralFundEvent). The Rovigo Assistedil contributions use the base of the C.E.I.V. table and the Como funds the base the Cassa states for the accantonamento and 'gli altri contributi' (paga base, contingenza, ITS, EDR). SUPERMINIMO AND PIECEWORK IN THE BASES: Art. 36 (PDF p. 37) and Art. 29 (p. 33) take the contributions on the elements of Art. 24 n. 3 (pp. 30-31), whose 'paga base di fatto' holds the superminimo and, for a pieceworker, the minimum profit of 8%. So the national quota and the rates of the tables whose Cassa says so read the individual elements of the worker, a profit up to the minimum of Art. 13. In words the Casse of Trento, Teramo, Cosenza, Genova, Milano, Roma, Padova, Treviso, Rovigo, Brescia, Como and Alessandria ('retribuzione imponibile del lavoratore (compresi eventuali superminimi)') say so, and Napoli, Torino, Palermo and Lecce (but for its 2.25%) by reference to Art. 24; Vicenza, Salerno, Aosta and Matera and Potenza write 'paga base' (Vicenza 'paga base di fatto' for the 0.375% of the worker alone), Lecce 'elementi della retribuzione del CCNL' for the 2.25%, and Bari publishes minimum hourly amounts: those leave the superminimo out, as Allegato 17 (pp. 235-236) does, which set in 2015 a conventional base of national minima, contingenza, EDR and ITS 'fino alla determinazione di nuovi valori convenzionali' (its values of 2026 were not found). A firm whose Cassa takes the contributions on the superminimo there states the difference with a BilateralFundEvent without a fund code. Sanedil names the minimo and leaves both out. A.P.E. MINIMUM: 160 hours (Allegato 34, p. 296), that is 1,600 euro times the rate, rounded to the euro, as the accord of 31 January 2018 and the tables of Torino, Brescia and Bari show; whole for a part time; not owed for a hire after the 13th, an end before the 19th or 60 hours of absence in the month (point 4 of the accord), read as the hours of the worker's week the run does not pay. A fund the caller names in BilateralFundEvent.fund is paid at the amount stated, so a firm with a reduction of the Cassa (Art. 108, Allegato 47) states what it owes. EDR IN THE 4.95% AND THE 18.5%: Art. 24 n. 3 does not name it, and its note (p. 31) keeps the 'eventuali specifiche discipline in atto a livello locale'. It is counted in the provinces whose document shows it (Alessandria, Aosta, Matera, Potenza, Brescia, Cagliari, Lecce, Padova, Palermo, Rovigo, Salerno, Treviso, Udine, Varese, Venezia, Vicenza; Como, Trento and Campobasso in the 18.5% alone), about 2.46 euro a month of gross, and left out in Napoli, whose cost table computes the 18.5% without it, in Torino, whose Cassa names the elements of Art. 24, and where no document read settles it (Ancona, Bari, Bergamo, Bologna, Catania, Firenze, Genova, Milano, Modena, Parma, Perugia, Reggio Emilia, Roma, Verona, Teramo, Cosenza: Bari, Genova and Roma put it in the base of the contributions alone). Torino counts the mensa in the 18.5% (accord of 31 May 2023, p. 12): the amount read ends with 2025, a year the engine does not compute, so no run pays it. SEVEN TABLES OF 26 DECEMBER 2026: Aosta puts the contribution of the Ente, the school, the qualification fund and the RLST on the INPS base with the 23.45%, Teramo and Cosenza state no base for the smaller funds: BilateralFundEvent. In Basilicata the firm pays an A.P.E. of 1.80%, not the regional 2.11%: the accord of 17 October 2025 takes 0.31% from the reserves of the Casse."
       },
       {
         "kind": "info",
@@ -3429,7 +3429,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "a7f6b72b451b04ac3129014785d5f477a0db21ae13e7da52bd3a1da1d559064b",
+    "source_hash": "90d401a809817944ec6e1f6c838f3820def3f202f5da7bc76a0f71f6dd81d91e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5346,12 +5346,12 @@
           }
         ],
         "findings": [
-          "Calculate the national supplement dynamically and lift base pay to the level 2 ordinary pay where required. Provincial, individual and piecework components remain unavailable."
+          "Calculate the national supplement dynamically and lift base pay to the level 2 ordinary pay where required. Provincial, individual and piecework components remain unavailable.",
+          "Names of 26 December 2026 for what the entry listed: 'compensation.element.rules' is code, whose value here is levels.fixed_allowances[CAPOSQUADRA]."
         ],
         "independence": "same_process",
         "checked": [
-          "levels.fixed_allowances[CAPOSQUADRA]",
-          "compensation.element.rules"
+          "levels.fixed_allowances[CAPOSQUADRA]"
         ]
       },
       {
@@ -5368,13 +5368,13 @@
           }
         ],
         "findings": [
-          "The level-2 shortfall is a separate earning, not a contractual base-pay increase; own individual elements reduce it and enter the special supplement and Art. 17–18 bases."
+          "The level-2 shortfall is a separate earning, not a contractual base-pay increase; own individual elements reduce it and enter the special supplement and Art. 17–18 bases.",
+          "Names of 26 December 2026 for what the entry listed: 'compensation.element.rules' is code, whose value here is levels.fixed_allowances[CAPOSQUADRA]."
         ],
         "independence": "same_process",
         "checked": [
           "levels.fixed_allowances[CAPOSQUADRA]",
-          "parameters.hourly_pay.percentages",
-          "compensation.element.rules"
+          "parameters.hourly_pay.percentages"
         ]
       },
       {
@@ -5439,12 +5439,12 @@
           }
         ],
         "findings": [
-          "The employer pays direct coefficients on a separate hourly base, not a target net of INPS. Waiting coefficients depend on the full episode; six payable days exclude holidays. Cassa Edile accruals and short-episode annual rest remain unmodelled."
+          "The employer pays direct coefficients on a separate hourly base, not a target net of INPS. Waiting coefficients depend on the full episode; six payable days exclude holidays. Cassa Edile accruals and short-episode annual rest remain unmodelled.",
+          "Names of 26 December 2026 for what the entry listed: 'sickness.pay.handlers' is code, whose value here is work_rules.sickness_rules.hourly_employer_integration."
         ],
         "independence": "same_process",
         "checked": [
-          "work_rules.sickness_rules.hourly_employer_integration",
-          "sickness.pay.handlers"
+          "work_rules.sickness_rules.hourly_employer_integration"
         ]
       },
       {
@@ -5498,7 +5498,7 @@
         "independence": "same_process",
         "checked": [
           "work_rules.time_supplements.overtime_bands",
-          "coverage.notes"
+          "coverage.notes.25.text"
         ],
         "scope": "Art. 78 scope of the supplementary rate for manual and clerical workers.",
         "outcome": "corrected",
@@ -5509,7 +5509,8 @@
           }
         ],
         "findings": [
-          "Art. 78, printed pp. 90-91: 'Per il personale operaio, le eventuali ore di lavoro supplementare ... maggiorata di una percentuale del 20%'; the subsequent paragraph gives clerical workers a distinct Art. 44 base and excludes TFR. Restricted the existing direct-pay band to manual workers; clerical base and manual-worker accrual incidence remain open."
+          "Art. 78, printed pp. 90-91: 'Per il personale operaio, le eventuali ore di lavoro supplementare ... maggiorata di una percentuale del 20%'; the subsequent paragraph gives clerical workers a distinct Art. 44 base and excludes TFR. Restricted the existing direct-pay band to manual workers; clerical base and manual-worker accrual incidence remain open.",
+          "Names of 26 December 2026 for what the entry listed: 'coverage.notes' is coverage.notes.25.text."
         ]
       },
       {
@@ -6203,12 +6204,13 @@
         "findings": [
           "The engine kept the worker's share of a Cassa Edile sum in the INPS base in full, already in the gross it is withheld from, and added 15% of it on top: 85% of it too much in the base. Art. 12 c. 6 subjects the sums 'a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo' at 15% only; the worker's share now leaves the base and enters at the share, on the provincial fund rates and on the BilateralFundEvent alike.",
           "c. 6 is the special rule of the Casse edili: c. 4 lett. f keeps in the ordinary base the worker's quotas to the other casse, fondi and gestioni, and a sum out of the 15% (a line the provincial Cassa leaves out, the quote di adesione contrattuale) keeps the worker's share in the base in full.",
-          "The Cassa Edile di Vicenza example, p. 1: '( 2.598,58 - 7,89 + 19,84) 2.610,53', the 0.375% (7.89) deducted, the 15% of the 6.285% of Cassa rates (19.84) added, the quote di adesione contrattuale (4.63 and 13.05) not deducted; note (*): 'sommando alla retribuzione imponibile del mese l'importo derivante dalla moltiplicazione dei primi 4 elementi della paga per il coefficiente percentuale 0,56775%', which is 15% of 6.285% less 0.375%."
+          "The Cassa Edile di Vicenza example, p. 1: '( 2.598,58 - 7,89 + 19,84) 2.610,53', the 0.375% (7.89) deducted, the 15% of the 6.285% of Cassa rates (19.84) added, the quote di adesione contrattuale (4.63 and 13.05) not deducted; note (*): 'sommando alla retribuzione imponibile del mese l'importo derivante dalla moltiplicazione dei primi 4 elementi della paga per il coefficiente percentuale 0,56775%', which is 15% of 6.285% less 0.375%.",
+          "Names of 26 December 2026 for what the entry listed: 'coverage.notes' is coverage.notes.21.text."
         ],
         "independence": "same_process",
         "checked": [
           "parameters.cassa_edile_inps_base_share",
-          "coverage.notes"
+          "coverage.notes.21.text"
         ]
       },
       {
@@ -6260,12 +6262,14 @@
           "Art. 92 (2019) p. 7: 'percentuali della retribuzione calcolata su minimo di paga base o stipendio mensile, ex indennità di contingenza, indennità territoriale di settore per gli operai o premio di produzione per gli impiegati, EDR, eventuale elemento variabile della retribuzione'. Caposquadra is outside this enumerated base; worker-favourable reading pays the role allowance whole (maintainer decision of 2026-12-06, general criterion: worker-favourable reading).",
           "2010 classification p. 103: 'è riconosciuta, per tale particolare incarico e limitatamente alla durata dello stesso, una maggiorazione del 10% da computarsi sugli elementi della retribuzione di cui al punto 3) dell’art. 24'. This defines the allowance base, not an additional apprentice discount.",
           "2019 p. 8: 'per i contratti di apprendistato stipulati antecedentemente all’entrata in vigore della presente regolamentazione, resta fermo il trattamento economico per gli apprendisti così come definito dalle tabelle retributive condivise con il Ccnl 18 luglio 2018 e in vigore dal 1° luglio 2018'. See coverage note for caller-supplied historical case.",
-          "2025 coordinated CCNL PDF pp. 85-88 repeats Art. 92 including the p. 7 base and p. 8 safeguard; signed 2025 renewal is scanned, and 2022 signed text not independently located."
+          "2025 coordinated CCNL PDF pp. 85-88 repeats Art. 92 including the p. 7 base and p. 8 safeguard; signed 2025 renewal is scanned, and 2022 signed text not independently located.",
+          "Names of 26 December 2026 for what the entry listed: 'coverage.notes' is coverage.notes.0.text and coverage.notes.10.text."
         ],
         "independence": "same_process",
         "checked": [
           "apprenticeship",
-          "coverage.notes"
+          "coverage.notes.0.text",
+          "coverage.notes.10.text"
         ]
       },
       {
@@ -6391,7 +6395,8 @@
           "Riposi annui 4.95% and Cassa Edile 18.5% / 14.2% with their bases (Art. 5 B, 18, 24 point 4, Allegato D): match. Holiday hours: 8 for the ordinary operai, also on a Saturday or Sunday, in both bases, proportional for part time; the 9.6 hours of the discontinuous operai and the 4 November are stated by the caller, now said in the provenance notes.",
           "Dual apprenticeship failed-title extension (Art. 92, p. 6) for both first-level tracks: match. Apprenticeship percentages, durations, base and the 2018 safeguard: match; whether role allowances of an apprentice are reduced is not settled by Art. 92, and the worker-favourable reading of 2026-12-11 (paid whole) stands (general criterion of 2026-12-06).",
           "Cassa Edile sums in the INPS base (L. 153/1969 art. 12 c. 6) and the coverage notes the rechecked entries concern (pay elements, part time, apprenticeship, stale-note wording): match after the corrections of 2026-12-13.",
-          "Notice, caposquadra, sickness and the absence reduction: corrected in the two entries of 2026-12-13 named in the scope; the 42-month comporto boundary kept as worker-favourable."
+          "Notice, caposquadra, sickness and the absence reduction: corrected in the two entries of 2026-12-13 named in the scope; the 42-month comporto boundary kept as worker-favourable.",
+          "Of 26 December 2026: this entry named the notes as a whole; the recheck of 2026-11-09-ai-supplementary-scope, 2026-12-10-ai-edilizia-ance-cassa-worker-share, 2026-12-11-ai-edilizia-ance-apprentice-roles is now in 2026-12-26-gpt-edilizia-ance-read-values, which names each note read."
         ],
         "independence": "separate_model",
         "checked": [
@@ -6430,10 +6435,7 @@
           "2026-11-09-ai-hourly-sickness",
           "2026-11-09-ai-ance-failed-title-extension",
           "2026-11-09-ai-ance-shift-exclusion",
-          "2026-11-09-ai-supplementary-scope",
-          "2026-12-10-ai-edilizia-ance-stale-notes",
-          "2026-12-10-ai-edilizia-ance-cassa-worker-share",
-          "2026-12-11-ai-edilizia-ance-apprentice-roles"
+          "2026-12-10-ai-edilizia-ance-stale-notes"
         ]
       },
       {
@@ -6450,15 +6452,13 @@
           }
         ],
         "findings": [
-          "p. 7: 72%, 72%, 78%, 78%, 85%, 90% by semester for levels 2 to 7 on 'minimo di paga base o stipendio mensile, ex indennità di contingenza, indennità territoriale di settore [...], EDR, eventuale elemento variabile della retribuzione': match with apprenticeship[standard] and its base. The caposquadra maggiorazione is outside that base and the percentages are a floor ('non può essere inferiore'): paying it whole stands (worker-favourable reading). p. 8: the 2018 tables of the contracts signed before 1 April 2019 stay: match with the coverage note."
+          "p. 7: 72%, 72%, 78%, 78%, 85%, 90% by semester for levels 2 to 7 on 'minimo di paga base o stipendio mensile, ex indennità di contingenza, indennità territoriale di settore [...], EDR, eventuale elemento variabile della retribuzione': match with apprenticeship[standard] and its base. The caposquadra maggiorazione is outside that base and the percentages are a floor ('non può essere inferiore'): paying it whole stands (worker-favourable reading). p. 8: the 2018 tables of the contracts signed before 1 April 2019 stay: match with the coverage note.",
+          "Of 26 December 2026: this entry named the notes as a whole; the recheck of 2026-12-11-ai-edilizia-ance-apprentice-roles is now in 2026-12-26-gpt-edilizia-ance-read-values, which names each note read."
         ],
         "independence": "separate_model",
         "checked": [
           "apprenticeship",
           "coverage.notes"
-        ],
-        "rechecks": [
-          "2026-12-11-ai-edilizia-ance-apprentice-roles"
         ]
       },
       {
@@ -6719,7 +6719,6 @@
         "scope": "The renewal of 21 February 2025 and the minimo before it, for the 5% of L. 199/2025 art. 1 c. 7, read on the page images of the two signed agreements.",
         "independence": "same_process",
         "checked": [
-          "renewals",
           "parameters.renewals[*].allowances"
         ],
         "outcome": "corrected",
@@ -6745,7 +6744,8 @@
           "The renewal was not listed: a worker with employment income of 2025 up to 33,000 had ordinary IRPEF on the whole minimo and a provisional result.",
           "The minimo before is that of 1 July 2023. At each of the four levels it adds up with the tranche of 1 February 2025 to the table in force from that day (level 4: 1,382.31 + 112.00 = 1,494.31).",
           "OPEN: the hourly minimo of the custodi and guardiani (levels D1 and D2) on 1 July 2023 is in neither signed agreement: the two levels are left out and their result stays provisional.",
-          "DECLARED LIMIT: the 18.5% for ferie and gratifica natalizia and the 4.95% for the riposi, paid with the hourly pay of the operai, also rise with the minimo; the 5% is counted only on the increment in the minimo of the hours paid."
+          "DECLARED LIMIT: the 18.5% for ferie and gratifica natalizia and the 4.95% for the riposi, paid with the hourly pay of the operai, also rise with the minimo; the 5% is counted only on the increment in the minimo of the hours paid.",
+          "Names of 26 December 2026 for what the entry listed: 'renewals' is now parameters.renewals."
         ]
       },
       {
@@ -7164,7 +7164,9 @@
         "independence": "same_process",
         "checked": [
           "work_rules.paid_training",
-          "coverage.notes"
+          "coverage.notes.27.text",
+          "coverage.notes.28.text",
+          "coverage.notes.29.text"
         ],
         "outcome": "corrected",
         "sources": [
@@ -7175,7 +7177,8 @@
         ],
         "findings": [
           "The inputs that pay each clause are named; the Saturday course was refused for the operai and is paid at the normal hour.",
-          "The clauses the run does not compute are listed with what is missing."
+          "The clauses the run does not compute are listed with what is missing.",
+          "Names of 26 December 2026 for what the entry listed: 'coverage.notes' is coverage.notes.27.text and coverage.notes.28.text and coverage.notes.29.text."
         ]
       },
       {
@@ -7439,11 +7442,17 @@
           }
         ],
         "checked": [
-          "coverage.notes"
+          "coverage.notes.8.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.20.text"
         ],
         "findings": [
           "In Basilicata the A.P.E. of the firm is 1.80% and not the regional 2.11%: 0.31% comes from the reserves of the Casse, with a least contribution of 34 euro all the same (accord of 17 October 2025).",
-          "The other rates equal Allegato 49: 2.99% Aosta, 3.06% Trento, 2.63% Abruzzo, 2.33% Molise, 1.66% Calabria."
+          "The other rates equal Allegato 49: 2.99% Aosta, 3.06% Trento, 2.63% Abruzzo, 2.33% Molise, 1.66% Calabria.",
+          "Names of 26 December 2026 for what the entry listed: 'coverage.notes' is coverage.notes.8.text and coverage.notes.15.text and coverage.notes.16.text and coverage.notes.18.text and coverage.notes.19.text and coverage.notes.20.text."
         ]
       },
       {
@@ -7465,6 +7474,207 @@
         ],
         "findings": [
           "The hours were paid on the unrounded amounts: 1,329.98 of minimo for 176 hours of level 2 in March 2026, where the table gives 7.56 an hour, 1,330.56."
+        ]
+      },
+      {
+        "id": "2026-12-26-ai-edilizia-ance-november-evr",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 4 November of the operai (Art. 17, PDF p. 19; Cassa Edile di Vicenza, circular 1/2026, p. 4), the hours the EVR is paid on (Art. 38, p. 39), the base of the contributions of the Casse of Alessandria and Lecce, and the words of the notes that a second reading found wrong or short.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays",
+          "parameters.hourly_pay.percentages",
+          "territorial edilizia-industria month_hours_cap",
+          "territorial edilizia-industria rate_individual",
+          "coverage.notes.4.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.17.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.23.text",
+          "coverage.notes.25.text",
+          "coverage.notes.26.text",
+          "coverage.notes.27.text"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          {
+            "url": "https://cassaediledicomolecco.azurewebsites.net/Home/Document/GetDocumentoId?p1=10179",
+            "sha256": "7a1b6f3a3eefb50124b56078e31be53276c0d28290bcc9b07d331235492c2baa"
+          }
+        ],
+        "findings": [
+          "The caller stated the 4 November as one more holiday, which put it in the 4.95%, in the 18.5% and in the contributions of the Cassa Edile: about 21 euro a year too much at level 2. The run of November pays its hours by itself, also to a sick or injured worker.",
+          "The EVR was paid on every ordinary hour: the clause stops at 173, read as the hours of a month ('quote mensili'; the agreements of Udine, Modena, Napoli and Veneto say it). At 0.35 an hour, 3.85 euro too much in a month of 184 hours.",
+          "The Cassa of Alessandria counts the superminimi in the base of its contributions, and the agreement of Lecce refers five of its six contributions to Art. 24 point 3: they left the superminimo out."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-edilizia-ance-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources on 26 December 2026. Six packets, blind: the pages and the questions, without our values (provincial tables; Casse Edili; hours, holidays and premiums; pay and absences; team leaders, apprentices, funds and paid leaves; maternity, EVR and 4 November). Then the notes of this file one by one, as statements, with our words in view (three packets), and the notes of the hourly pay and of the holidays (a fourth). Entry written on 26 December 2026 at 12:22. The list is of what was read, not of the lists of earlier entries.",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship",
+          "dual_apprenticeship",
+          "dual_apprenticeship[diploma_ifts].failed_title_extension",
+          "dual_apprenticeship[qualifica_altri].failed_title_extension",
+          "levels.base_salary",
+          "levels.fixed_allowances",
+          "levels.fixed_allowances[CAPOSQUADRA]",
+          "levels.fixed_allowances[CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI]",
+          "levels[*].fixed_allowances[CAPOSQUADRA]",
+          "levels[D1]",
+          "levels[D2]",
+          "parameters.cassa_edile_inps_base_share",
+          "parameters.contractual_fund_contribution",
+          "parameters.health_funds",
+          "parameters.hourly_pay.hardship",
+          "parameters.hourly_pay.higher_duties",
+          "parameters.hourly_pay.holiday_hours",
+          "parameters.hourly_pay.holiday_hours_by_level",
+          "parameters.hourly_pay.holiday_provenance",
+          "parameters.hourly_pay.percentages",
+          "parameters.hourly_pay.printed_hour",
+          "parameters.hourly_pay.provenance.note",
+          "parameters.hourly_pay.weekly_hours_by_level",
+          "parameters.renewals[*].allowances",
+          "parameters.site_meal_codes",
+          "parameters.territorial_conditions",
+          "territorial edilizia-industria ape",
+          "territorial edilizia-industria counted_allowances",
+          "territorial edilizia-industria month_hours_cap",
+          "territorial edilizia-industria rate_individual",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.injury.hourly_integration",
+          "work_rules.insured_absence.marriage_leave",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.weather_stop",
+          "work_rules.notice",
+          "work_rules.paid_training",
+          "work_rules.piecework",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.hourly_employer_integration",
+          "work_rules.sickness_rules.owed",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.annual_limits",
+          "work_rules.time_supplements.hourly_base_elements",
+          "work_rules.time_supplements.hourly_base_excluded",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.supplement_bands[ANCE_DOMENICA_RIPOSO]",
+          "work_rules.travel_allowance.by_category.operaio",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.2.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.23.text",
+          "coverage.notes.24.text",
+          "coverage.notes.25.text",
+          "coverage.notes.26.text",
+          "coverage.notes.27.text",
+          "coverage.notes.28.text",
+          "coverage.notes.29.text"
+        ],
+        "rechecks": [
+          "2026-10-31-ai-sickness-comporto",
+          "2026-11-01-ai-notice",
+          "2026-11-02-ai-ordinary-premiums",
+          "2026-11-02-ai-night-holiday",
+          "2026-11-08-ai-edilizia-ance-saturday",
+          "2026-11-08-ai-edilizia-ance-capisquadra",
+          "2026-11-08-ai-capisquadra-floor",
+          "2026-11-08-ai-capisquadra-integration",
+          "2026-11-09-ai-holiday-hours",
+          "2026-11-09-ai-holiday-hours-part-time",
+          "2026-11-09-ai-hourly-sickness",
+          "2026-11-09-ai-ance-failed-title-extension",
+          "2026-11-09-ai-ance-shift-exclusion",
+          "2026-11-09-ai-supplementary-scope",
+          "2026-12-10-ai-edilizia-ance-stale-notes",
+          "2026-12-10-ai-edilizia-ance-cassa-worker-share",
+          "2026-12-11-ai-edilizia-ance-apprentice-roles",
+          "2026-12-16-ai-edilizia-ance-annual-limits",
+          "2026-12-17-ai-edilizia-ance-discontinuous",
+          "2026-12-22-ai-edilizia-ance-apprentice-end",
+          "2026-12-23-ai-patron-saint-holiday",
+          "2026-12-23-ai-edilizia-ance-maternity-length",
+          "2026-12-23-ai-edilizia-ance-paternity",
+          "2026-12-24-ai-edilizia-ance-prevedi",
+          "2026-12-24-ai-edilizia-ance-renewal",
+          "2026-12-24-ai-edilizia-ance-premium-base",
+          "2026-12-24-ai-edilizia-ance-tfr-list",
+          "2026-12-24-ai-edilizia-ance-discontinuous-notice",
+          "2026-12-24-ai-edilizia-ance-diaria-base",
+          "2026-12-24-ai-edilizia-ance-discontinuous-week",
+          "2026-12-24-ai-edilizia-ance-notice-base",
+          "2026-12-24-ai-edilizia-ance-adhesion-quota",
+          "2026-12-24-ai-edilizia-ance-missed-check",
+          "2026-12-24-ai-edilizia-ance-injury-cut",
+          "2026-12-24-ai-edilizia-ance-marriage-leave",
+          "2026-12-24-ai-edilizia-ance-rail-leader",
+          "2026-12-24-ai-edilizia-ance-temporary-allowance",
+          "2026-12-24-ai-edilizia-ance-operai-inputs",
+          "2026-12-24-ai-edilizia-ance-paga-di-fatto",
+          "2026-12-24-ai-edilizia-ance-fnape",
+          "2026-12-24-ai-edilizia-ance-edr-percentages",
+          "2026-12-24-ai-edilizia-ance-higher-duties",
+          "2026-12-24-ai-edilizia-ance-weather-stops",
+          "2026-12-26-ai-edilizia-provincial-tables-5",
+          "2026-12-26-ai-edilizia-hour-in-cents",
+          "2026-12-26-ai-edilizia-ance-november-evr"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "DISAGREEMENT, parameters.hourly_pay.printed_hour: the second model reads 'dividendo per 173' without a rounding of the hour. The file keeps the hour in cents, as Allegato A prints the minimo and the Casse the other two elements, and as the worked payslips of Vicenza pay it; from -0.88 to +1.48 euro a month.",
+          "DISAGREEMENT, order of the percentages of the national quota (0.18%): the second model leaves open how the 18.5% and the 4.95% are added; the file adds them on the same base, 23.45%.",
+          "OPEN, the 4 November in the TFR base: Art. 33 lists its elements 'esclusivamente' and does not name the day, as it does not name the other holidays; the file counts its hours as the minimo and the contingenza they are made of, which favours the worker.",
+          "OPEN, words that two readings fit: a job of exactly three months (Prevedi), the start of the ten days of Art. 98, the overtime of the discontinui, the hardships of two groups at once, the 173 hours of the EVR by month or by year, the 'paga base' of five Casse with or without the superminimo.",
+          "OPEN, the week of 48 hours of D1 and D2 when the worker states none: Art. 6 sets it as the most, on a yearly average, and no page makes it the week of an absence; the file takes it because the 9.6 hours of a holiday are a fifth of it. The 4 November without the EDR and the holidays with it are readings of Art. 24.",
+          "The least A.P.E. is 160 hours of contribution: the second model holds that 1,600 euro has no general source; the accord of 31 January 2018 and the minimums printed by Torino (45), Bari (36) and Brescia give 10 euro an hour.",
+          "Notes whose words changed after the reading: 4, 6, 7, 8, 9, 10, 11, 14, 15, 17, 20, 21, 23, 25, 26, 27.",
+          "Not listed, no page given settles it: note 22 (the table of Modena). In the other notes these parts stay unconfirmed: the signature of 24 March 2026, the absence of a decree of 2026 on the contributory reduction, the Casse web pages of Milano and Roma, the agreement of Napoli of 2022, L. 208/2015 art. 1 c. 182."
         ]
       }
     ],

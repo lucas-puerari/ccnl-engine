@@ -2172,6 +2172,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "floor": {
         "base": "1600",
         "started_after": 13,
@@ -2277,6 +2278,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2348,6 +2350,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2419,6 +2422,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -2490,6 +2494,7 @@
         "CONTINGENZA",
         "its"
       ],
+      "rate_individual": true,
       "provenance": {
         "status": "verified",
         "location": {
