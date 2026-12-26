@@ -522,7 +522,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Accords of 10 December 2015, art. 6, and 7 February 2018, point 6 (EBNA 2026, pp. 355 and 360): The contribution to INPS on the benefits of FSBA, which the firm advances and the fund refunds ('con la possibilità di rivalsa dello stesso datore sul Fondo'): it is on the benefit of the fund and not on the pay, and in the end not of the firm. The run has no event of the benefit."
+      "remediation": "Accords of 10 December 2015, art. 6, and 7 February 2018, point 6 (EBNA 2026, pp. 355 and 360): The contribution to INPS on the benefits of FSBA, which in 2015 the firm advanced and the fund refunded ('con la possibilità di rivalsa dello stesso datore sul Fondo') and which since the Regolamento of 2024 (art. 6) FSBA pays to INPS itself: it is on the benefit of the fund and not on the pay, and not of the firm. The run has no event of the benefit."
     },
     {
       "id": "bilateral_funds_part_time_under_20h",
@@ -1711,7 +1711,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 7 (EBNA 2026, pp. 34-35): 'l'obbligo, per il datore di lavoro, di applicare anche il contratto collettivo di lavoro regionale': the clause only sends to a regional agreement and owes no amount by itself. No table of the regions is held; the caller states the amount as an IndividualElement."
+      "remediation": "Art. 7 (EBNA 2026, pp. 34-35): 'l'obbligo, per il datore di lavoro, di applicare anche il contratto collettivo di lavoro regionale': the clause owes no amount by itself, but the regional agreement it makes binding may. No table of the regions is held; the caller states the amount as an IndividualElement."
     },
     {
       "id": "seniority_after_promotion",
@@ -2648,7 +2648,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 68 (EBNA 2026, p. 203): The TFR of the service before June 1982 is the sum matured on that day, which the law revalues (art. 5 L. 297/1982): it is in the balance the caller states, and no run of 2026 or 2027 adds to it."
+      "remediation": "Art. 68 (EBNA 2026, p. 203): The TFR of the service before June 1982 is the sum matured on that day, which the law revalues (art. 5 L. 297/1982): it is in the balance the caller states, and no run of 2026 or 2027 adds to it. The clause values it on the pay at the end of the employment (p. 203): the law of 1982 froze it on 31 May of that year."
     },
     {
       "id": "termination_tfr_operai_post_1982",
@@ -2681,7 +2681,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 63 (EBNA 2026, p. 194): The TFR of the service before June 1982 is the sum matured on that day, which the law revalues (art. 5 L. 297/1982): it is in the balance the caller states, and no run of 2026 or 2027 adds to it."
+      "remediation": "Art. 63 (EBNA 2026, p. 194): The TFR of the service before June 1982 is the sum matured on that day, which the law revalues (art. 5 L. 297/1982): it is in the balance the caller states, and no run of 2026 or 2027 adds to it. The clause values it on the pay at the end of the employment (p. 193): the law of 1982 froze it on 31 May of that year."
     },
     {
       "id": "thirteenth_month_apprentice",
@@ -2966,7 +2966,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Arts. 18 ter, 30 and 30 bis (EBNA 2026, pp. 112, 157, 159-160 and 165): Sums given back to the worker on their documents, not pay, with no amount in the contract: the fares and the other costs of a trasferta (p. 159), the journey for a family emergency (p. 160), a dearer meal in the canteen of another firm (p. 157), the journey of who is called back from the ferie (p. 112), the kilometres of the delivery workers of Odontotecnica 'secondo le tabelle A.C.I.' (p. 165). The run posts the trasferta and the hours of travel."
+      "remediation": "Arts. 18 ter, 30 and 30 bis (EBNA 2026, pp. 112, 157, 159-160 and 165): Expenses given back to the worker, not pay: the run posts none and the caller adds what is settled 'unitamente al saldo della retribuzione' (p. 159) to the net. They are the fares and the other costs of a trasferta (p. 159), the journey for a family emergency (p. 160), a dearer meal in the canteen of another firm, up to the meal share of the trasferta, 12.25 (p. 157), the journey of who is called back from the ferie (p. 112), the kilometres of the delivery workers of Odontotecnica 'secondo le tabelle A.C.I.' (p. 165). The run posts the trasferta and the hours of travel."
     },
     {
       "id": "travel_allowance_travel_home",
@@ -3050,7 +3050,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Annex 1 point 3 (EBNA 2026, p. 255): 'permessi non retribuiti' the firm may grant to who assists a relative in rehabilitation: no right to days nor any pay. An absence granted is stated without pay."
+      "remediation": "Annex 1 point 3 (EBNA 2026, p. 255): 'permessi non retribuiti' the firm may grant to the parents and guardians of a drug addict in therapy: no right to days nor any pay. An absence granted is stated without pay."
     },
     {
       "id": "unpaid_absence_addiction_rehabilitation",
@@ -3116,7 +3116,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 37 (EBNA 2026, p. 171): Art. 37 of 2024 has no rule of its own any more: 'trova applicazione quanto previsto dalla normativa vigente in materia di assenza ingiustificata protratta nel tempo' (art. 26 c. 7-bis D.Lgs. 151/2015). The six months of suspension of the text of 2021 are gone. The days not worked are an unpaid absence and the end is a resignation, both stated by the caller."
+      "remediation": "Art. 37 (EBNA 2026, p. 171): Art. 37 of 2024 has no rule of its own any more: 'trova applicazione quanto previsto dalla normativa vigente in materia di assenza ingiustificata protratta nel tempo' (art. 26 c. 7-bis D.Lgs. 151/2015). The six months of suspension of the text of 2021 are gone. The days not worked are an unpaid absence and the end is a resignation, both stated by the caller; the notice not given is owed by who resigns (arts. 62 and 67), in the row of the notice."
     },
     {
       "id": "unpaid_absence_irregular_resignation_accruals",
@@ -3131,7 +3131,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 37 (EBNA 2026, p. 171): Art. 37 of 2024 has no rule of its own any more: 'trova applicazione quanto previsto dalla normativa vigente in materia di assenza ingiustificata protratta nel tempo' (art. 26 c. 7-bis D.Lgs. 151/2015). The six months of suspension of the text of 2021 are gone. The days not worked are an unpaid absence and the end is a resignation, both stated by the caller."
+      "remediation": "Art. 37 (EBNA 2026, p. 171): the days of the unjustified absence are not among those that count for the thirteenth (art. 29 bis, p. 155): the caller states the absence as one that suspends the accruals (AbsenceEvent.suspends_accrual) and the month loses its twelfth by the general rule. Art. 37 of 2024 has no rule of its own on them."
     },
     {
       "id": "unpaid_absence_permit_in_trasferta",
