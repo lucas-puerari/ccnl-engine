@@ -151,7 +151,7 @@ def test_the_pay_stated_is_an_amount(name: str, value: object) -> None:
     with pytest.raises(InvalidInputError) as raised:
         WorkInjuryEvent(day, day, **{name: value})  # type: ignore[arg-type]
     assert raised.value.field == f"WorkInjuryEvent.{name}"
-    stated = WorkInjuryEvent(day, day, **{name: Decimal(0)})
+    stated = WorkInjuryEvent(day, day, **{name: Decimal(0)})  # type: ignore[arg-type]
     assert getattr(stated, name) == 0
 
 
