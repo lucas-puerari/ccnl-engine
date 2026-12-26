@@ -1,0 +1,209 @@
+{
+  "_description": "terziario-confesercenti level VI, 2026: Ordinary month, full time, an employer that pays the funds, on the Commercio pay table and the INPS row of an independent payroll program, synthetic data.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/terziario-confesercenti/VI-2026-03-commercio-table",
+    "kind": "provider_output",
+    "sha256": "db64ea4c55e470434630b63ebb9b196d973504ea77dac9f2073877bc5a26b073"
+  },
+  "provenance": {
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 117 ('Commercio e terziario', CNEL H011), level 6, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-26",
+    "independence": "Independent software with its own pay table, INPS row, IRPEF and TFR, not derived from ccnl-engine. No amount of pay and no rate was entered by us. The table is of ANOTHER contract: the program has none in force for this one (CNEL H012), and the packet uses its Commercio Confcommercio table (CNEL H011) because the amounts are the same at the date and level of the case. It proves those amounts and the rules of contributions, tax and TFR; it does not prove the clauses of this contract. Its rows of 1 November 2025 were compared with ours level by level: equal at I, III, IV, V, VI, VII and at the two categories of sales operators, minimo, contingenza and terzo elemento; NOT equal at II, where the program has 1701.07 and the contract 1701.04, and at the function allowance of the quadri, 260.77 against 260.76. Its increments of seniority are the signed ones at the ten levels. INPS on its own row 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "terziario-confesercenti",
+    "level_code": "VI",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 40,
+    "full_time_weekly_hours": 40,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [
+      "ebt",
+      "aster"
+    ],
+    "provincial_pay_element": false,
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1019.94",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "PagheOpen 1019.94, the row of level 6 from 1 November 2025 in its own Commercio table, read in its database and not entered by us. The Confesercenti agreement signs the same amount for level VI (supplementary accord of 28 March 2024, table 'Paga base dal 2025-11-01', p. 3). The packet proves the amount, not that the program has this contract."
+    },
+    {
+      "output": "gross",
+      "value": "1541.77",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "PagheOpen 1541.77, one daily line of 59.29885 x 26: paga base 1019.94, contingenza 519.76 and terzo elemento 2.07, all three from its table. The employer pays the funds, so the contract adds no element in their place."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "150.45",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 145.10 = 1542 x 9.41%, engine 150.45 = 1542 x 9.75667%. The 5.35 is 0.34667% of rates later than the 2019 row of the program, from 1 January 2022, for an employer outside the CIGO and the bilateral funds (D.Lgs. 148/2015): FIS, art. 29 c. 8, 'allo 0,80 per cento, per i datori di lavoro che [...] abbiano occupato mediamente più di cinque dipendenti', a third to the worker (art. 33 c. 1); CIGS above fifteen employees, art. 23 c. 1-bis, 'nella misura dello 0,90 per cento [...] di cui lo 0,30 per cento è a carico del lavoratore'."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "465.65",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 453.50 = 1542 x 29.41%, engine 465.65. Of the 12.15, 10.85 is 0.70333% of rates later than the 2019 row of the program, from 1 January 2022, for an employer outside the CIGO and the bilateral funds (D.Lgs. 148/2015): FIS, art. 29 c. 8, 'allo 0,80 per cento, per i datori di lavoro che [...] abbiano occupato mediamente più di cinque dipendenti', a third to the worker (art. 33 c. 1); CIGS above fifteen employees, art. 23 c. 1-bis, 'nella misura dello 0,90 per cento [...] di cui lo 0,30 per cento è a carico del lavoratore'; 1.30 is the 10% INPS solidarity contribution (art. 9-bis D.L. 103/1991, converted by L. 166/1991) on the 13.00 of Fondo ASTER, which the program does not know. Neither side has INAIL."
+    },
+    {
+      "output": "tax",
+      "value": "59.41",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 93.35 against 59.41 (53.93 of IRPEF + 5.48 of substitute tax). Four causes. (1) -1.82, the 5.35 of later INPS rates out of the taxable pay and of the income of the year. (2) -37.10, the 109.50 of the renewal of 22 March 2024 (1019.94 less the 910.44 in force before it) out of the IRPEF base and of the income that measures the deductions (AdE circ. 2/E of 24 February 2026, p. 7: 'i redditi assoggettati a tassazione con l'imposta sostitutiva non concorrono alla formazione del reddito complessivo e, pertanto, non rilevano ai fini della determinazione delle detrazioni a esso commisurate'), and (3) +5.48, the 5% on it (L. 199/2025 art. 1 c. 7): the program computes no substitute tax by itself. (4) -0.50, the 2.00 of the worker to Fondo ASTER, out of the taxable pay (art. 51 c. 2 a TUIR)."
+    },
+    {
+      "output": "net",
+      "value": "1390.57",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 1381.53 = 1541.77 - 145.10 - 93.35 + 78.21, engine 1390.57 = 1541.77 - 150.45 - 59.41 - 2.00 - 0.77 + 61.43. The +9.04 is +33.94 of tax, -5.35 of contributions, -2.00 of Fondo ASTER (art. 106, pp. 69-70) and -0.77 of the EBT (0.05% of paga base and contingenza, art. 24, p. 33), and -16.78 in the last term, the somma esente of art. 1 c. 4 L. 207/2024, 4.8% on both sides: -11.17 because the program pays a twelfth of the income of the year, thirteenth and fourteenth included, and the engine the month, as AdE circ. 4/E of 16 May 2025, pp. 14-15 (the employer 'riconosce la somma spettante applicando tale percentuale al reddito effettivamente corrisposto mensilmente'), and pays the rest with the extra months; -5.25 for the 109.50 taxed at 5%, out of the income it is measured on, -0.26 for the INPS and -0.10 for the 2.00 of the fund."
+    },
+    {
+      "output": "tfr",
+      "value": "106.50",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "1541.77 / 13.5 - 0.5% = 106.495 in the program, 106.50 to the cent on both sides (art. 2120 c.c., INPS adjustment of art. 3 L. 297/1982)."
+    },
+    {
+      "output": "employer_cost",
+      "value": "2128.46",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider total by components 2101.77 = gross 1541.77 + INPS 453.50 + TFR 106.50: the sum is ours, not a figure of the program, which stores no employer cost, and it computes neither the funds nor INAIL. Engine 2128.46 = 1541.77 + 465.65 + 106.50 + 13.00 of Fondo ASTER (art. 106, pp. 69-70) + 1.54 of the EBT, 0.10% of paga base and contingenza (art. 24, p. 33). The 26.69 is 12.15 of INPS and the 14.54 of the two funds."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-26",
+    "owner": "maintainer",
+    "review_by": "2027-06-26"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "base_salary": "1019.94",
+      "gross": "1541.77",
+      "employee_contributions": "145.10",
+      "employer_contributions": "453.50",
+      "tax": "93.35",
+      "net": "1381.53",
+      "tfr": "106.50",
+      "employer_cost": "2101.77"
+    },
+    "pending": [],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "no contract of its own in the program: the pay table is the one of Commercio Confcommercio",
+      "no fund, no INAIL and no employer cost total in the program: the cost is the sum of its components"
+    ],
+    "perimeter": {
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tax": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "net": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "employer_cost": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run"
+    },
+    "tolerances": {
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01",
+      "employer_cost": "0.01"
+    },
+    "date": "2026-12-26",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "Base salary, gross and TFR equal from the Commercio table of the program; the contributions differ by the later FIS and CIGS rates and the solidarity contribution, tax and net by them, by the 5% on the renewal and by the quotas of the funds, each to the cent",
+    "artifact_sha256": "db64ea4c55e470434630b63ebb9b196d973504ea77dac9f2073877bc5a26b073",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "limits": [
+    {
+      "limit": "the case is level VI in March 2026; the other levels were compared on the rows of the table and not run, and levels II and Q differ by 0.03 and 0.01 EUR",
+      "text_evidence": "supplementary accord of 28 March 2024, table 'Paga base dal 2025-11-01', p. 3"
+    },
+    {
+      "limit": "the funds: Fondo ASTER in place of Fondo EST, at the same amounts and with 30.00 EUR of enrolment; Hygeia for the quadri, whose fee due once at the enrolment is raised by 38.00 EUR in the text with no amount to raise, so it is not computed (285.90 in Commercio, a cost of the employer); no Sanimpresa; the 0.10% of CO.RE.SI. charged to the worker",
+      "text_evidence": "art. 24, p. 33; art. 46, p. 46; artt. 106-108, pp. 69-71"
+    },
+    {
+      "limit": "the estate agents, who follow the ANAMA protocol and not the FIMAA one, at the same percentages",
+      "text_evidence": "protocol 4, artt. 7-8, pp. 359-360"
+    },
+    {
+      "limit": "what Commercio has and this contract does not: the Ascom and Covelco contributions",
+      "text_evidence": "no such clause in the 423 pages of the text of 27 February 2026"
+    },
+    {
+      "limit": "overtime, absences, part time, apprentices, extra months, the cash allowance and the end of the employment were not run in the program: they rest on the text and on amounts worked out by hand",
+      "text_evidence": "the tests the census of this contract names, clause by clause"
+    },
+    {
+      "limit": "the program knows neither the EBT nor Fondo ASTER: their amounts rest on the text",
+      "text_evidence": "art. 24, p. 33; art. 106, pp. 69-70"
+    }
+  ]
+}

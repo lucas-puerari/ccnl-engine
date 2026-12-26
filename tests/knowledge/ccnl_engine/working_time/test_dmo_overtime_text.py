@@ -4,6 +4,7 @@ Testo Unico of 29 September 2025 (PDF pages).  Art. 132 (p. 42): the hour "con l
 quota oraria della retribuzione di fatto di cui all'art. 191" and the premium "sulla
 quota oraria della normale retribuzione di cui all'art. 189", 15% from the 41st to
 the 48th hour of the week, 20% beyond, 30% on holidays and Sundays, 50% at night.
+The premiums do not cumulate (c. 5): 50% on a holiday at night, our reading.
 Art. 138 (p. 44) pays a worked holiday the same way; arts. 136 and 139 (pp. 43-44)
 pay "la sola maggiorazione del 30%" on a Sunday of ordinary work and on the day of
 rest; art. 140 (p. 44) "la sola maggiorazione del 10%" at a motorway fuel station:
@@ -67,8 +68,9 @@ def _paid(event: OvertimeEvent | HolidayWorkEvent, **worker: Any) -> Decimal:  #
         (_SUNDAY, OvertimeKind.SUNDAY, 40, "56.43", "61.19"),
         (_EASTER_MONDAY, OvertimeKind.HOLIDAY, 40, "56.43", "61.19"),
         (_TUESDAY, OvertimeKind.NIGHT, 40, "65.11", "69.87"),
+        (_EASTER_MONDAY, OvertimeKind.NIGHT_HOLIDAY, 40, "65.11", "69.87"),
     ],
-    ids=["41-48", "past-48", "sunday", "holiday", "night"],
+    ids=["41-48", "past-48", "sunday", "holiday", "night", "night-holiday"],
 )
 def test_the_overtime_of_art_132(
     day: date, kind: OvertimeKind, before: int, plain: str, superminimo: str

@@ -13,7 +13,9 @@ mensilità".
   156.06.  C3: 1,971.61 less (1,931.46 less 90.34) = 130.49, and 50.00: 180.49.
   With the cash indemnity, 5% of the pay (art. 15): 5% of 156.06 = 7.80.
 - Commercio art. 218, 5% of the paga base: level 4 from November 2026, 1,292.46
-  less 1,122.46 = 170.00, and 8.50.
+  less 1,122.46 = 170.00, and 8.50.  Confesercenti art. 222 and DMO art. 202 say
+  the same on the same minimi: level IV, in January 1,257.46 less 1,122.46 =
+  135.00, and 6.75.
 - Autoscuole art. 14, 5% of the minimo, "non concorre al computo [...] della
   tredicesima e quattordicesima": level 4 from November 2026, 140.00 and 7.00
   in the month, 140.00 in the thirteenth.
@@ -66,6 +68,8 @@ pytestmark = pytest.mark.legal_scenario
 _STAFF = "logistica-trasporto-confetra"
 _DRIVERS = "logistica-trasporto-confetra-viaggiante"
 _COMMERCIO = "commercio-confcommercio"
+_CONFESERCENTI = "terziario-confesercenti"
+_DMO = "dmo-federdistribuzione"
 _AUTOSCUOLE = "autoscuole-unasca"
 _TERME = "aziende-termali-federterme"
 _UNIMATICA = "informatica-pmi-unimatica"
@@ -159,6 +163,66 @@ def test_the_cash_indemnity_of_logistica_rises_with_both() -> None:
             _THIRTEENTH,
             ("170.00", "8.50"),
             ("178.50", "8.93"),
+        ),
+        pytest.param(
+            _CONFESERCENTI,
+            "IV",
+            "cassiere",
+            PayrollRun.regular(2026, 1),
+            ("135.00", "6.75"),
+            ("141.75", "7.09"),
+            marks=pytest.mark.census("terziario-confesercenti"),
+            id="confesercenti-january",
+        ),
+        pytest.param(
+            _CONFESERCENTI,
+            "IV",
+            "cassiere",
+            PayrollRun.regular(2026, 11),
+            ("170.00", "8.50"),
+            ("178.50", "8.93"),
+            marks=pytest.mark.census("terziario-confesercenti"),
+            id="confesercenti-november",
+        ),
+        pytest.param(
+            _CONFESERCENTI,
+            "IV",
+            "cassiere",
+            _THIRTEENTH,
+            ("170.00", "8.50"),
+            ("178.50", "8.93"),
+            marks=pytest.mark.census("terziario-confesercenti"),
+            id="confesercenti-thirteenth",
+        ),
+        pytest.param(
+            _DMO,
+            "IV",
+            "cassiere",
+            PayrollRun.regular(2026, 1),
+            ("135.00", "6.75"),
+            ("141.75", "7.09"),
+            marks=pytest.mark.census("dmo-federdistribuzione"),
+            id="dmo-january",
+        ),
+        pytest.param(
+            _DMO,
+            "IV",
+            "cassiere",
+            PayrollRun.regular(2026, 11),
+            ("170.00", "8.50"),
+            ("178.50", "8.93"),
+            marks=pytest.mark.census("dmo-federdistribuzione"),
+            id="dmo-november",
+        ),
+        pytest.param(
+            _DMO,
+            "IV",
+            "cassiere",
+            _THIRTEENTH,
+            ("170.00", "8.50"),
+            ("178.50", "8.93"),
+            marks=pytest.mark.census("dmo-federdistribuzione"),
+            id="dmo-thirteenth",
         ),
         (
             _AUTOSCUOLE,

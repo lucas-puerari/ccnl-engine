@@ -4,11 +4,11 @@ Signed text of 27 February 2026.  Art. 152 (pp. 116-117): the hour "con la
 quota oraria della retribuzione di fatto di cui all'art. 212" and the premium
 "sulla quota oraria della normale retribuzione di cui all'art. 210", 15% from
 the 41st to the 48th hour of the week, 20% beyond, 30% on holidays and Sundays,
-50% at night.  Art. 158 (p. 120) pays a worked holiday the same way; arts. 156
-and 159 (pp. 119-120) pay "la sola maggiorazione del 30%" on a Sunday of
-ordinary work and on the day of rest; art. 160 (p. 120) "la sola maggiorazione
-del 10%" at a motorway fuel station: 4.34 for four hours.  Art. 215: 168, or 195
-for 45 hours.
+50% at night; "non sono cumulabili tra loro", so 50% on a holiday at night, our
+reading.  Art. 158 (p. 120) pays a worked holiday the same way; arts. 156 and 159
+(pp. 119-120) pay "la sola maggiorazione del 30%" on a Sunday of ordinary work and
+on the day of rest; art. 160 (p. 120) "la sola maggiorazione del 10%" at a motorway
+fuel station: 4.34 for four hours.  Art. 215: 168, or 195 for 45 hours.
 
 Level IV with two scatti, 1,823.00 a month, 10.8512 an hour; with a superminimo
 of 200 the hour is 2,023.00 / 168 = 12.0417 and the premium does not move.  Four
@@ -67,8 +67,9 @@ def _paid(event: OvertimeEvent | HolidayWorkEvent, **worker: Any) -> Decimal:  #
         (_SUNDAY, OvertimeKind.SUNDAY, 40, "56.43", "61.19"),
         (_EASTER_MONDAY, OvertimeKind.HOLIDAY, 40, "56.43", "61.19"),
         (_TUESDAY, OvertimeKind.NIGHT, 40, "65.11", "69.87"),
+        (_EASTER_MONDAY, OvertimeKind.NIGHT_HOLIDAY, 40, "65.11", "69.87"),
     ],
-    ids=["41-48", "past-48", "sunday", "holiday", "night"],
+    ids=["41-48", "past-48", "sunday", "holiday", "night", "night-holiday"],
 )
 def test_the_overtime_of_art_152(
     day: date, kind: OvertimeKind, before: int, plain: str, superminimo: str
