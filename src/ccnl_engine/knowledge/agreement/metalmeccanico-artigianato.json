@@ -8463,7 +8463,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "f8b2da4005522223530dc29396838140688de34a0bd3d5a391672a64124c6951",
+    "source_hash": "a029f451b347cdf55f288db32a2eb1b2ef29682ec9863dbf56c057cb521d0f76",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11139,6 +11139,7 @@
         }
       ],
       "starts": "first_or_sixteenth",
+      "early_end_indemnity": false,
       "provenance": {
         "status": "verified",
         "location": {
@@ -11151,17 +11152,17 @@
           },
           "page": "120, 192, 202",
           "section": "Art. 62 (operai) e art. 67 (impiegati) - Preavviso di licenziamento e dimissioni",
-          "quote": "potranno aver luogo in qualunque giorno della settimana con un preavviso di: 5° e 6° livello con anzianità fino a 5 anni: 20 giorni di calendario; 3° e 4° livello con anzianità fino a 5 anni: 25 giorni di calendario [...] Per i lavoratori inquadrati nel livello 2 bis (seconda categoria bis) trovano applicazione i medesimi periodi di preavviso previsti per i lavoratori inquadrati nella terza e quarta categoria. [...] I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+          "quote": "potranno aver luogo in qualunque giorno della settimana con un preavviso di: 5° e 6° livello con anzianità fino a 5 anni: 20 giorni di calendario; 3° e 4° livello con anzianità fino a 5 anni: 25 giorni di calendario [...] Per i lavoratori inquadrati nel livello 2 bis (seconda categoria bis) trovano applicazione i medesimi periodi di preavviso previsti per i lavoratori inquadrati nella terza e quarta categoria. [...] I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. [...] É in facoltà della parte che riceve la disdetta ai sensi del 1º comma di troncare il rapporto, sia all'inizio o sia nel corso del preavviso senza che da ciò derivi alcun obbligo di indennizzo per il periodo di preavviso non compiuto."
         },
-        "transformation": "Either party, up to 5 years, over 5 and up to 10, over 10. Operai (art. 62, p. 192; art. 75, p. 212, the same for the goldsmiths) in calendar days from any day: levels 6 and 5 20, 25, 30; 4, 3 and 2 bis 25, 30, 35, for the notices given from 1 March 2025 (nota a verbale; acts_from). Impiegati (art. 67, p. 202; art. 80, p. 222, the same for the goldsmiths) in months from the next 1st or 16th: categories 1 and 2 1 1/2, 2, 2 1/2; 3 to 6 1, 1 1/2, 2, a half month 15 days. The quadri of 1Q take the terms of the impiegati of level 1 (p. 120: 'al quadro trovano applicazione quelli previsti per gli impiegati di 1 livello'). No term is set for an operaio of level 2 nor for an impiegato of 2 bis: no band, the run says so. Art. 67 closes: 'Il periodo di preavviso anche se sostituito dalla corrispondente indennità, è computato nell'anzianità agli effetti del trattamento di fine rapporto', read as the indemnity in the TFR base (tfr_base of the bands of the impiegati and quadri), as for Federterme and Assaeroporti: the sentence names the service and not the pay, and the worker-favourable reading is taken, since under art. 2120 c.c. a period adds to the TFR through its pay alone. Art. 62 of the operai has no such sentence: their bands say nothing and the indemnity stays out. At the end of an apprenticeship the withdrawal is the one of art. 2118 c.c. (art. 27 point 19, p. 145), so with the notice of the level, which the law starts on the day after the training (D.Lgs. 81/2015 art. 42 c. 4).",
+        "transformation": "Either party, up to 5 years, over 5 and up to 10, over 10. Operai (art. 62, p. 192; art. 75, p. 212, the same for the goldsmiths) in calendar days from any day: levels 6 and 5 20, 25, 30; 4, 3 and 2 bis 25, 30, 35, for the notices given from 1 March 2025 (nota a verbale; acts_from). Impiegati (art. 67, p. 202; art. 80, p. 222, the same for the goldsmiths) in months from the next 1st or 16th: categories 1 and 2 1 1/2, 2, 2 1/2; 3 to 6 1, 1 1/2, 2, a half month 15 days. The quadri of 1Q take the terms of the impiegati of level 1 (p. 120: 'al quadro trovano applicazione quelli previsti per gli impiegati di 1 livello'). No term is set for an operaio of level 2 nor for an impiegato of 2 bis: no band, the run says so. Art. 67 closes: 'Il periodo di preavviso anche se sostituito dalla corrispondente indennità, è computato nell'anzianità agli effetti del trattamento di fine rapporto', read as the indemnity in the TFR base (tfr_base of the bands of the impiegati and quadri), as for Federterme and Assaeroporti: the sentence names the service and not the pay, and the worker-favourable reading is taken, since under art. 2120 c.c. a period adds to the TFR through its pay alone. Art. 62 of the operai has no such sentence: their bands say nothing and the indemnity stays out. At the end of an apprenticeship the withdrawal is the one of art. 2118 c.c. (art. 27 point 19, p. 145), so with the notice of the level, which the law starts on the day after the training (D.Lgs. 81/2015 art. 42 c. 4). Art. 67 (p. 202) and art. 80 (p. 222) let the party that receives the notice of an impiegato end at once and owe nothing: no indemnity when the firm ends the notice of a resignation early (early_end_indemnity). Arts. 62 and 75 of the operai do not say it: there the indemnity is of 'la parte che risolve il rapporto', so of the worker who resigned and not of the firm that waives the days, 1,865.65 euro at level 4 with six years; to the same effect Cass. ord. 27934/2021, known here from summaries and not read.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-22T21:45:01Z",
+          "extraction_timestamp": "2026-12-26T21:13:25Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-22T21:45:01Z",
+          "verified_at": "2026-12-26T21:13:25Z",
           "verification_status": "verified",
-          "review_id": "2026-12-22-ai-metalmeccanico-artigianato-notice-tfr"
+          "review_id": "2026-12-26-ai-metal-crafts-uncovered-clauses"
         }
       },
       "apprentice_end_by_level": true
@@ -15833,6 +15834,7 @@
             }
           ],
           "starts": "first_or_sixteenth",
+          "early_end_indemnity": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -15850,14 +15852,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T19:41:44Z",
+              "extraction_timestamp": "2026-12-26T21:13:25Z",
               "effective_from": "2024-11-19",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T19:41:44Z",
+              "verified_at": "2026-12-26T21:13:25Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-metal-crafts-sectors"
+              "review_id": "2026-12-26-ai-metal-crafts-uncovered-clauses"
             },
-            "transformation": "At the end of an apprenticeship as in the general rule."
+            "transformation": "At the end of an apprenticeship as in the general rule. Art. 99 (pp. 242-243) lets the party that receives the notice end at once 'senza che da ciò derivi alcun obbligo di indennizzo'; art. 91 of the operai (p. 232) puts the indemnity on 'la parte che risolve il rapporto': the firm that ends the notice of a resignation early owes nothing."
           },
           "apprentice_end_by_level": true
         },
@@ -17437,6 +17439,7 @@
             }
           ],
           "starts": "first_or_sixteenth",
+          "early_end_indemnity": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -17452,16 +17455,16 @@
               "section": "Art. 81 - Preavviso di licenziamento e di dimissioni per il Settore Restauro Beni culturali",
               "quote": "Quadro Super 3 mesi, Quadro 3 mesi, 1 2 mesi e 2 settimane, 2 2 mesi, 3 2 mesi, 4 1 mese e 2 settimane, 5 1 mese e 2 settimane, 6 1 mese"
             },
-            "transformation": "The table is a picture in the print of EBNA (p. 223), read on the signed text. It has no steps of seniority and no difference between operai and impiegati. \"I termini di disdetta decorrono dal 1° o dal 16° giorno di ciascun mese\". Two weeks are 14 days. At the end of an apprenticeship as in the general rule.",
+            "transformation": "The table is a picture in the print of EBNA (p. 223), read on the signed text. It has no steps of seniority and no difference between operai and impiegati. \"I termini di disdetta decorrono dal 1° o dal 16° giorno di ciascun mese\". Two weeks are 14 days. At the end of an apprenticeship as in the general rule. Art. 81 (print of EBNA, p. 223): the party that receives the notice may end at once 'senza che da ciò derivi alcun obbligo di indennizzo', operai and impiegati alike: the firm that ends the notice of a resignation early owes nothing.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T19:41:44Z",
+              "extraction_timestamp": "2026-12-26T21:13:25Z",
               "effective_from": "2024-11-19",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T19:41:44Z",
+              "verified_at": "2026-12-26T21:13:25Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-metal-crafts-sectors"
+              "review_id": "2026-12-26-ai-metal-crafts-uncovered-clauses"
             }
           },
           "apprentice_end_by_level": true

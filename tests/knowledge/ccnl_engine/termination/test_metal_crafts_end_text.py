@@ -25,6 +25,7 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from ccnl_engine import EmployerProfile, Headcount
+from ccnl_engine.employment.period.inputs import DismissalGround
 from ccnl_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
@@ -75,6 +76,42 @@ def test_the_notice_not_worked(
 
     assert decision(result, "notice_indemnity_due").amount == Decimal(owed)
     assert amounts(result, "tfr") > [Decimal(0)]
+
+
+@pytest.mark.parametrize(
+    ("category", "owed"), [(_OPERAIO, "1865.65"), (_IMPIEGATO, "2798.48")]
+)
+def test_the_notice_after_the_place_is_no_longer_kept(
+    category: WorkerCategory, owed: str
+) -> None:
+    """Art. 65 (p. 200): the impiegato dismissed past the comporto has the notice.
+
+    Art. 58 (p. 189) names the TFR alone for the operai: art. 2110 of the civil code
+    sends to the notice of art. 2118.
+    """
+    ground = DismissalGround.INCAPACITY
+    result = terminate(_worker(category), date(2026, 3, 31), ground=ground)
+
+    assert decision(result, "notice_indemnity_due").amount == Decimal(owed)
+
+
+@pytest.mark.parametrize("category", [_OPERAIO, _IMPIEGATO])
+@pytest.mark.parametrize(
+    "sector", ["metalmeccanica", "orafi", "odontotecnica", "restauro"]
+)
+def test_the_firm_that_ends_the_notice_of_a_resignation(
+    sector: str, category: WorkerCategory
+) -> None:
+    """Pp. 202, 222, 223, 242: who receives the notice may end it and owes nothing."""
+    leaver = Leaver(METAL_CRAFTS, "4", _HIRED, category, subsector=sector)
+    result = terminate(
+        leaver, date(2026, 3, 31), TerminationCause.RESIGNATION, early_end=True
+    )
+    kinds = {i.kind for i in result.pay_items}
+    codes = {i.code for i in result.issues}
+
+    assert not [k for k in kinds if "notice" in k]
+    assert "notice_early_end_rule_missing" not in codes
 
 
 def test_no_notice_in_the_probation() -> None:
