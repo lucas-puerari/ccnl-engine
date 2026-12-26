@@ -114,7 +114,7 @@
       },
       {
         "kind": "info",
-        "text": "FONCHIM: two payments of the employer on the TFR base, a contribution of 2.10% (art. 61 point 3 B 2, p. 156) and a further one for the insurance of death and invalidity, 0.20% in the text of 2018 (point 3 B 3), 0.25% in the fund's opuscolo 2026: 2.35% in one line. The worker pays at least 1.20%. From 1/1/2027 the contribution is 2.3% (2025 renewal p. 47), 2.55% with the insurance (derived). OPEN READING, a worker who pays in the TFR alone: the contract owes the insurance 'per ogni lavoratore dipendente iscritto a Fonchim', who pays in the TFR alone included; the fund lists it among the payments of who enrols with all the contributions, and for the others 'il SOLO TFR, rinunciando alle aliquote di contribuzione previste dal CCNL di riferimento'. The engine follows the fund and posts neither payment; 0.25% of a D1 is 6.05 EUR a month, a cost of the employer."
+        "text": "FONCHIM: two payments of the employer on the TFR base, a contribution of 2.10% (art. 61 point 3 B 2, p. 156) and a further one for the insurance of death and invalidity, 0.20% in the text of 2018 (point 3 B 3), 0.25% in the fund's opuscolo 2026: 2.35% in one line. The worker pays at least 1.20%. From 1/1/2027 the contribution is 2.3% (2025 renewal p. 47), 2.55% with the insurance (derived). OPEN READING, a worker who pays in the TFR alone: the contract owes the insurance 'per ogni lavoratore dipendente iscritto a Fonchim', who pays in the TFR alone included; the fund lists it among the payments of who enrols with all the contributions, and for the others 'non avrà i versamenti previsti dal CCNL (contributo aderente, contributo azienda, contributo assicurativo)' (opuscolo 2026, p. 9). The engine follows the fund and posts neither payment; 0.25% of a D1 is 6.05 EUR a month, a cost of the employer."
       },
       {
         "kind": "simplification",
@@ -135,7 +135,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 9 point 1 and art. 8 E: the 5% premium from 37h45 to 40 weekly hours (OvertimeEvent.weekly_hours_before), at night 50%, or 34% for a worker on shifts (pp. 52-53); the calendared hours of a multi-period schedule compensated within the programme are not excess work (art. 8 E 4). The premium is paid in the month and the hour is paid or rested as the worker states (OvertimeEvent.banked, overtime_bank_share 1; the 50/50 option is two events). The non-collective hours added to a multi-period programme between 37h45 and 40 take 10% in place of 5% (art. 9 E, p. 50; 38 hours and p. 213 in the Abrasivi, p. 261 in the Lubrificanti e GPL): the worker of such a programme holds the role orario_pluriperiodale, whose weekday bands are in role_overtime_bands.",
+        "text": "Art. 9 point 1 and art. 8 F: the 5% premium from 37h45 to 40 weekly hours (OvertimeEvent.weekly_hours_before), at night, in the Chimica and the Fibre, 50%, or 34% for a worker on shifts (pp. 52-53); the calendared hours of a multi-period schedule compensated within the programme are not excess work (art. 8 F 4). The premium is paid in the month and the hour is paid or rested as the worker states (OvertimeEvent.banked, overtime_bank_share 1; the 50/50 option is two events). The non-collective hours added to a multi-period programme between 37h45 and 40 take 10% in place of 5% (art. 9 E, p. 50; 38 hours and p. 213 in the Abrasivi, p. 261 in the Lubrificanti e GPL): the worker of such a programme holds the role orario_pluriperiodale, whose weekday bands are in role_overtime_bands.",
         "capability": "overtime",
         "monetary_impact": "yes",
         "limitation": {
@@ -219,7 +219,7 @@
       },
       {
         "kind": "info",
-        "text": "WHO HAS THE OVERTIME PREMIUMS: the premiums are measured on the elements of art. 14 point 1 (art. 9 C, p. 50), superminimi included. Art. 9 B (p. 49) leaves out 'i lavoratori quadri o impiegati direttivi (in quanto non soggetti a limitazione di orario)', without naming a category. Art. 15 B 3 (p. 70) ties them: 190 EUR to the 'lavoratori con qualifica di quadro, inquadrati nella categoria A' and 100 to the category B 'in relazione alla non applicabilità della disciplina legislativa e contrattuale in materia di lavoro eccedente e/o straordinario', neither to be cumulated with the pay of arts. 8 and 9 for overtime. So the overtime bands are of the levels F to C1. That EAR is out of the hourly quota of art. 16. The holiday and shift premiums of art. 9 set no limit and apply to every level."
+        "text": "WHO HAS THE OVERTIME PREMIUMS: in the Chimica and the Fibre the premiums are measured on the elements of art. 14 point 1 (art. 9 C, p. 50), superminimi included. Art. 9 B (p. 49) leaves out 'i lavoratori quadri o impiegati direttivi (in quanto non soggetti a limitazione di orario)', without naming a category. Art. 15 B 3 (p. 70) ties them: 190 EUR to the 'lavoratori con qualifica di quadro, inquadrati nella categoria A' and 100 to the category B 'in relazione alla non applicabilità della disciplina legislativa e contrattuale in materia di lavoro eccedente e/o straordinario', neither to be cumulated with the pay of arts. 8 and 9 for overtime. So the overtime bands of the Chimica and the Fibre are of the levels F to C1. The Abrasivi, whose art. 9 (pp. 211-213) excludes nobody by itself, have them from F to B1, the EAR being there of the A alone (p. 220). In the Lubrificanti e GPL they are of the levels I to B, the level A being that of the 'lavoratori con funzioni direttive' (p. 238), whom art. 21 (p. 78) leaves out of the overtime too. Its 'riconoscimento del lavoro effettuato', at night and on holidays when the firm asks for it, has no measure of its own: the engine pays level A and the quadri the premiums of the ordinary holiday and night work of p. 258, our reading. The EAR is out of the hourly quota of art. 16. The holiday and shift premiums of art. 9 set no limit and apply to every level."
       },
       {
         "kind": "simplification",
@@ -381,7 +381,7 @@
       {
         "kind": "info",
         "capability": "overtime",
-        "text": "HOURS BY ROLE (Employment.roles). CONTINUOUS CYCLE (turno_3x7, turno_2x7; Chimica and Fibre, art. 9 F, p. 50, and the scheme of p. 53): the hours added to the programme of the week take 10, 25 and 35% (4, 8 hours), at night 50, 60 and 75%, on a holiday 54 (4+50) and 70%, at night on a holiday 96% (46+50), whatever the hours worked before. OTHER SHIFTS (turno_semicontinuo for the 3x5 and 3x6, due_turni for the 2x5 and 2x6; table of p. 53): the overtime of the day workers, but 34% for the night hours from 37h45 to 40, 54 and 70% on a holiday, 84% (34+50) at night on a holiday. These figures hold the premium of the shift: the overtime hour is one OvertimeEvent, with no ShiftWorkEvent, which would pay the shift twice; the amount in cifra of the night shift (art. 9 H) is added by the engine. The whole of it stays out of the TFR base, as overtime (art. 42), our reading: the 34% of the shift in it, 4.70 an hour for a D1, would be 0.35 of TFR. A worker on shifts who states no role has the table of the day workers. Our reading: the added hours of the week are counted together whatever their kind; four of the day and then four of the night are 149.36 for a D1 (the amount in cifra apart), 143.83 if each kind had its own four hours. The Abrasivi and the Lubrificanti e GPL, whose chapters replace art. 9 without this clause, count from the 41st hour. An extra day past the 232.5 of the programme (art. 8 B 3, p. 43) is overtime of its week. DISCONTINUI (role discontinuo, art. 22, pp. 78-79): the week of the firm, up to 48 hours (Employment.full_time_weekly_hours), is paid by its hours over the 37h45 of the others (38 in the Abrasivi), then 10% to the 60th and 35% past it or past ten a day; night and festive overtime keep art. 9. Our reading: the hour stays the 175th of the month, so 48 hours are 48 / 37.75 of the pay, D1 3,077.42; measured on 40 hours they would be 2,904.31, 173.11 less. Lubrificanti e GPL: 30% past the 45th hour, or the 44th for a driver of tankers, an 'autobottista' or an 'autista kilolitrico' (p. 79), who holds autista_autobotte too: a longer week is stated as 45 hours (44) with the others as overtime. NIGHT WATCHMAN (role guardiano): 10% of the hour in place of the 50% of the night work, art. 22 A replacing the general clauses: eight hours 11.06 for a D1, 55.32 with the 50%. QUADRI AND DIRETTIVI (categories A and B; A alone in the Abrasivi; not in the Lubrificanti e GPL, art. 21, p. 78): a service asked at night or on a rest day is 1/25 of the TEM, 1/50 when shorter than half a day, which we read as four hours: one NightShiftEvent or one HolidayWorkEvent of kind rest_day each. Work on a public holiday stays on art. 11. 24 AND 31 DECEMBER in the Lubrificanti e GPL (p. 263): the hours past the first four, stated as holiday work of those days, are paid once more without a premium; nothing to the continuous cycle."
+        "text": "HOURS BY ROLE (Employment.roles). CONTINUOUS CYCLE (turno_3x7, turno_2x7; Chimica and Fibre, art. 9 F, p. 50, and the scheme of p. 53): the hours added to the programme of the week take 10, 25 and 35% (4, 8 hours), at night 50, 60 and 75%, on a holiday 54 (4+50) and 70%, at night on a holiday 96% (46+50), whatever the hours worked before. OTHER SHIFTS (turno_semicontinuo for the 3x5 and 3x6, due_turni for the 2x5 and 2x6; table of p. 53): the overtime of the day workers, but 34% for the night hours from 37h45 to 40, 54 and 70% on a holiday, 84% (34+50) at night on a holiday. These figures hold the premium of the shift: the overtime hour is one OvertimeEvent, with no ShiftWorkEvent, which would pay the shift twice; the amount in cifra of the night shift (art. 9 H) is added by the engine. The whole of it stays out of the TFR base, as overtime (art. 42), our reading: the 34% of the shift in it, 4.70 an hour for a D1, would be 0.35 of TFR. A worker on shifts who states no role has the table of the day workers. Our reading: the added hours of the week are counted together whatever their kind; four of the day and then four of the night are 149.36 for a D1 (the amount in cifra apart), 143.83 if each kind had its own four hours. The Abrasivi and the Lubrificanti e GPL, whose chapters replace art. 9 without this clause, count the overtime from the 41st hour; but the hours added to the programme of the continuous cycle (turno_3x7) are overtime from the first, 26 and 30%, for art. 8 B 3 (p. 43) stays theirs. An extra day past the 232.5 of the programme (art. 8 B 3, p. 43) is overtime of its week. DISCONTINUI (role discontinuo, art. 22, pp. 78-79): the week of the firm, up to 48 hours (Employment.full_time_weekly_hours), is paid by its hours over the 37h45 of the others (38 in the Abrasivi), then 10% to the 60th and 35% past it or past ten a day; night and festive overtime keep art. 9. Our reading: the hour stays the 175th of the month, so 48 hours are 48 / 37.75 of the pay, D1 3,077.42; measured on 40 hours they would be 2,904.31, 173.11 less. Lubrificanti e GPL: 30% past the 45th hour, or the 44th for a driver of tankers, an 'autobottista' or an 'autista kilolitrico' (p. 79), who holds autista_autobotte too: a longer week is stated as 45 hours (44) with the others as overtime. NIGHT WATCHMAN (role guardiano): 10% of the hour in place of the 50% of the night work, art. 22 A replacing the general clauses: eight hours 11.06 for a D1, 55.32 with the 50%. QUALIFICHE SPECIALI of the Abrasivi: they have the overtime of the impiegati (p. 212 B), so they state the category impiegato with the role qualifica_speciale. QUADRI AND DIRETTIVI (categories A and B; A alone in the Abrasivi; not in the Lubrificanti e GPL, art. 21, p. 78): a service asked at night or on a rest day is 1/25 of the TEM, 1/50 when shorter than half a day, which we read as four hours: one NightShiftEvent or one HolidayWorkEvent of kind rest_day each. Work on a public holiday stays on art. 11. 24 AND 31 DECEMBER in the Lubrificanti e GPL (p. 263): the hours past the first four, stated as holiday work of those days, are paid once more without a premium; nothing to the continuous cycle."
       },
       {
         "kind": "info",
@@ -794,6 +794,67 @@
           "page": "31",
           "section": "Settore Chimico e Chimico-farmaceutico, 'Incrementi in Euro del Trattamento Economico Minimo (TEM)', column 01/06/2025 (Min. and IPO), row D1; Fibre p. 33, Abrasivi p. 35, Lubrificanti e GPL p. 37. The value is the table of July 2024 plus this tranche, which the renewal of 15 April 2025 (p. 46) pays with its own first tranche: 'L'ultima tranche di aumento del TEM di euro 20 (alla D1) prevista per il 2025 dall'Accordo di rinnovo del 13 giugno 2022 sarà erogata unitamente alle decorrenze economiche del presente Accordo da luglio 2025.'",
           "quote": "D1 | 39,00 | 11,00 | 22,00 | 8,00 | 27,00 | 9,00 | 51,00 | 17,00 | 15,00 | 5,00 | 154,00 | 50,00"
+        }
+      }
+    ],
+    "health_funds": [
+      {
+        "code": "faschim",
+        "description": "FASCHIM, assistenza sanitaria settoriale, Art. 62",
+        "minimum_fixed_term_months": 6,
+        "minimum_weekly_hours": "20",
+        "excludes_probation": true,
+        "employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2020-01-01",
+                "valid_until": null,
+                "value": "270.00"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2020-01-01",
+                "valid_until": null,
+                "value": "48.00"
+              }
+            ]
+          }
+        },
+        "employee_deductible": true,
+        "solidarity_rate": "0.10",
+        "on_statement": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "faschim-estratto-ccnl-2025-2028",
+              "title": "CCNL chimico-farmaceutico 2025-2028, estratti su FASCHIM (published by the fund)",
+              "kind": "altro",
+              "url": "https://www.faschim.it/pdf/pdf_pdf_380104576.pdf",
+              "sha256": "b84d7c2a9979627d88e1403f307de39c7ffedf47f46d102047033d7683c599d8"
+            },
+            "page": "2-3",
+            "section": "Art. 62, points 1 and 4",
+            "quote": "Il contributo annuale a FASCHIM a far data dal 1° gennaio 2020 è pari a: a carico delle imprese 270 euro annui da corrispondere al Fondo con rate trimestrali di 67,5 euro; a carico dei lavoratori 48 euro annui da corrispondere al Fondo con rate mensili di 4 euro."
+          },
+          "transformation": "A twelfth a month: 22.50 EUR of the employer and 4.00 of the worker. Only for the worker who joins ('con espressa manifestazione di volontà'), whose fund the employer names: past the probation, at 20 weekly hours or more ('pari o superiore al 50% dell'orario normale legale') and, on a fixed term, of six months or more, extensions counted and probation apart. The employer share carries the 10% INPS solidarity contribution (L. 166/1991 art. 9-bis), 2.25, and the worker share leaves the IRPEF base (TUIR art. 51 c. 2 lett. a). The family shares, set by the fund, are not modelled. A firm with a scheme of its own, whose cost the contract does not add to that of FASCHIM (point 6), does not name the fund.",
+          "note": "The text of 19 July 2018 (PDF p. 160) still prints 252 and 36 EUR. The agreement of 15 July 2019 raised them from January 2020 by 1.50 a month for the firm and 1.00 for the worker (https://www.faschim.it/pdf/pdf_pdf_193055805.pdf, sha256 1dc005fada56402ba53a8e4f8c4f4cc5e39e8ea4bbd8842418ef999173dd50e7). Both are scans: the figures were read by OCR and on the page image. The Lubrificanti and GPL list the fund too (p. 269).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-26T14:54:23Z",
+            "effective_from": "2020-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-26T14:54:23Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-26-ai-chimica-health-fund-and-cycle"
+          }
         }
       }
     ],
@@ -15933,7 +15994,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "377a68ccde73241cc4159e6449e7099a73b07eabaf340e531ddf472f6972001d",
+    "source_hash": "1b3c797e8709c70ce5a33422874794d58462a570a50f8c1f016af3adfdf1bc13",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -24262,6 +24323,192 @@
                   "review_id": "2026-12-26-ai-chimica-hours-by-role"
                 }
               }
+            },
+            {
+              "code": "OT_ABR_CICLO",
+              "description": "Straordinario del ciclo continuo, ore aggiunte al programma",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0.26"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "weekday"
+              ],
+              "levels": [
+                "F",
+                "E3",
+                "E2",
+                "E1",
+                "D3",
+                "D2",
+                "D1",
+                "C3",
+                "C2",
+                "C1",
+                "B2",
+                "B1"
+              ],
+              "role": "turno_3x7",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "42-43, 211-212",
+                  "section": "Art. 8 B 3; Settore Abrasivi, art. 9 A e B",
+                  "quote": "Per i lavoratori a ciclo continuo, [...] si considera prestazione straordinaria quella aggiuntiva alla prestazione effettuata sulla base del programma || 2) lavoro straordinario oltre 40 ore settimanali 26%"
+                },
+                "transformation": "The hours added to the programme of the cycle are overtime whatever the week holds: the rate of the overtime, not the 5% of the hours up to the 40th.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T14:56:06Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T14:56:06Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-chimica-health-fund-and-cycle"
+                }
+              }
+            },
+            {
+              "code": "OT_ABR_CICLO_48",
+              "description": "Straordinario del ciclo continuo, oltre 48 ore",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0.30"
+                  }
+                ]
+              },
+              "hour_threshold_per_week": "48",
+              "applies_to_kinds": [
+                "weekday"
+              ],
+              "levels": [
+                "F",
+                "E3",
+                "E2",
+                "E1",
+                "D3",
+                "D2",
+                "D1",
+                "C3",
+                "C2",
+                "C1",
+                "B2",
+                "B1"
+              ],
+              "categories": [
+                "operaio"
+              ],
+              "role": "turno_3x7",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "42-43, 211-212",
+                  "section": "Art. 8 B 3; Settore Abrasivi, art. 9 A e B",
+                  "quote": "Per i lavoratori a ciclo continuo, [...] si considera prestazione straordinaria quella aggiuntiva alla prestazione effettuata sulla base del programma || 2 bis) lavoro straordinario oltre le 48 ore settimanali 30%"
+                },
+                "transformation": "The hours added to the programme of the cycle are overtime whatever the week holds: the rate of the overtime, not the 5% of the hours up to the 40th.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T14:56:06Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T14:56:06Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-chimica-health-fund-and-cycle"
+                }
+              }
+            },
+            {
+              "code": "OT_ABR_CICLO_44",
+              "description": "Straordinario del ciclo continuo, oltre 44 ore",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0.30"
+                  }
+                ]
+              },
+              "hour_threshold_per_week": "44",
+              "applies_to_kinds": [
+                "weekday"
+              ],
+              "levels": [
+                "F",
+                "E3",
+                "E2",
+                "E1",
+                "D3",
+                "D2",
+                "D1",
+                "C3",
+                "C2",
+                "C1",
+                "B2",
+                "B1"
+              ],
+              "categories": [
+                "impiegato",
+                "quadro"
+              ],
+              "role": "turno_3x7",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "42-43, 211-212",
+                  "section": "Art. 8 B 3; Settore Abrasivi, art. 9 A e B",
+                  "quote": "Per i lavoratori a ciclo continuo, [...] si considera prestazione straordinaria quella aggiuntiva alla prestazione effettuata sulla base del programma || 3) lavoro straordinario ore successive 30%"
+                },
+                "transformation": "The hours added to the programme of the cycle are overtime whatever the week holds: the rate of the overtime, not the 5% of the hours up to the 40th.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T14:56:06Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T14:56:06Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-chimica-health-fund-and-cycle"
+                }
+              }
             }
           ],
           "role_week": {
@@ -26724,7 +26971,6 @@
                 "weekday"
               ],
               "levels": [
-                "A",
                 "B",
                 "C",
                 "D",
@@ -26780,7 +27026,6 @@
                 "weekday"
               ],
               "levels": [
-                "A",
                 "B",
                 "C",
                 "D",
@@ -26835,7 +27080,6 @@
                 "weekday"
               ],
               "levels": [
-                "A",
                 "B",
                 "C",
                 "D",
@@ -26891,7 +27135,6 @@
                 "night"
               ],
               "levels": [
-                "A",
                 "B",
                 "C",
                 "D",
@@ -26946,7 +27189,6 @@
                 "holiday"
               ],
               "levels": [
-                "A",
                 "B",
                 "C",
                 "D",
@@ -27001,7 +27243,6 @@
                 "night_holiday"
               ],
               "levels": [
-                "A",
                 "B",
                 "C",
                 "D",
@@ -27828,7 +28069,6 @@
                 "weekday"
               ],
               "levels": [
-                "A",
                 "B",
                 "C",
                 "D",
@@ -27885,7 +28125,6 @@
                 "weekday"
               ],
               "levels": [
-                "A",
                 "B",
                 "C",
                 "D",
@@ -27942,7 +28181,6 @@
                 "weekday"
               ],
               "levels": [
-                "A",
                 "B",
                 "C",
                 "D",
@@ -27998,7 +28236,6 @@
                 "weekday"
               ],
               "levels": [
-                "A",
                 "B",
                 "C",
                 "D",
@@ -28055,7 +28292,6 @@
                 "weekday"
               ],
               "levels": [
-                "A",
                 "B",
                 "C",
                 "D",
@@ -28111,7 +28347,6 @@
                 "weekday"
               ],
               "levels": [
-                "A",
                 "B",
                 "C",
                 "D",
@@ -28168,7 +28403,6 @@
                 "weekday"
               ],
               "levels": [
-                "A",
                 "B",
                 "C",
                 "D",
@@ -28204,6 +28438,61 @@
                   "verified_at": "2026-12-26T13:56:36Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-26-ai-chimica-second-reading"
+                }
+              }
+            },
+            {
+              "code": "OT_LUB_CICLO",
+              "description": "Straordinario del ciclo continuo, ore aggiunte al programma",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2019-01-01",
+                    "valid_until": null,
+                    "value": "0.30"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "weekday"
+              ],
+              "levels": [
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I"
+              ],
+              "role": "turno_3x7",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+                    "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+                    "kind": "associazione",
+                    "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+                    "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+                    "published_on": "2018-07-19"
+                  },
+                  "page": "42-43, 258",
+                  "section": "Art. 8 B 3; Settori Lubrificanti e GPL, artt. 9/10 A",
+                  "quote": "Per i lavoratori a ciclo continuo, [...] si considera prestazione straordinaria quella aggiuntiva alla prestazione effettuata sulla base del programma || 2) oltre la 40a ora settimanale (lavoro straordinario) 30%"
+                },
+                "transformation": "The hours added to the programme of the cycle are overtime whatever the week holds: the rate of the overtime, not the 5% of the hours up to the 40th.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T14:56:06Z",
+                  "effective_from": "2019-01-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T14:56:06Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-chimica-health-fund-and-cycle"
                 }
               }
             }
@@ -39717,12 +40006,55 @@
           }
         }
       }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2019-01-01",
+            "valid_until": null,
+            "value": "0.01"
+          }
+        ]
+      },
+      "reference": "december",
+      "payments": 12,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fulc-ccnl-chimico-farmaceutico-2019",
+            "title": "CCNL chimico, chimico-farmaceutico, fibre chimiche e settori abrasivi, lubrificanti e GPL, testo coordinato 19 luglio 2018 (Federchimica, Farmindustria, Filctem, Femca, Uiltec)",
+            "kind": "associazione",
+            "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+            "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
+            "published_on": "2018-07-19"
+          },
+          "page": "140",
+          "section": "Art. 56 - Versamento dei contributi sindacali",
+          "quote": "della percentuale dell’1% da calcolare sul TEM in vigore al 31 dicembre dell’anno precedente [...] Le trattenute ed i relativi versamenti dovranno essere effettuati mensilmente."
+        },
+        "transformation": "1% of the minimo and the IPO of the level (the TEM) in force on 31 December of the year before, on the twelve monthly payslips, from the month of the delegation the caller states. Our readings, the article being silent: nothing on the extra months ('mensilmente'), and a part-time worker pays it on the pay of the hours agreed. In 2026 23.60 EUR for a D1 of the Chimica. The renewals of 2022 and 2025 do not touch the article.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T15:10:45Z",
+          "effective_from": "2019-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T15:10:45Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-chimica-health-fund-and-cycle"
+        }
+      }
     }
   },
   "verification": {
     "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "production",
     "verified_cases": 0,
+    "owner": "maintainer",
+    "review_due": "2027-04-30",
+    "generated_cases": 1,
     "reviews": [
       {
         "id": "2026-10-13-ai-production",
@@ -39899,12 +40231,13 @@
           }
         ],
         "findings": [
-          "The daily coefficient 1/25 of Art. 20 is restricted by its chiarimento a verbale to the festività on a Sunday and to the clauses that refer to it expressly; Art. 14 does not. No termination basis is recorded."
+          "The daily coefficient 1/25 of Art. 20 is restricted by its chiarimento a verbale to the festività on a Sunday and to the clauses that refer to it expressly; Art. 14 does not. No termination basis is recorded.",
+          "Names of 26 December 2026 for what the entry listed: 'work_rules.leave_rules.termination absent' is work_rules.leave_rules.termination; 'coverage.notes[LEAVE AT TERMINATION]' is coverage.notes.26.text."
         ],
         "independence": "same_process",
         "checked": [
-          "work_rules.leave_rules.termination absent",
-          "coverage.notes[LEAVE AT TERMINATION]"
+          "work_rules.leave_rules.termination",
+          "coverage.notes.26.text"
         ]
       },
       {
@@ -39963,12 +40296,13 @@
           }
         ],
         "findings": [
-          "Moved the EAR of categories A (190) and B (100) out of the base salary into the allowance EAR, outside the hourly quota."
+          "Moved the EAR of categories A (190) and B (100) out of the base salary into the allowance EAR, outside the hourly quota.",
+          "Names of 26 December 2026 for what the entry listed: 'levels.fixed_allowances[EAR]' is levels.fixed_allowances.EAR."
         ],
         "independence": "same_process",
         "checked": [
           "levels.base_salary",
-          "levels.fixed_allowances[EAR]"
+          "levels.fixed_allowances.EAR"
         ]
       },
       {
@@ -40008,11 +40342,12 @@
           }
         ],
         "findings": [
-          "The 5% tier applies after 37h45 through 40 hours; the later amendments do not change point 1."
+          "The 5% tier applies after 37h45 through 40 hours; the later amendments do not change point 1.",
+          "Names of 26 December 2026 for what the entry listed: 'coverage.notes' is coverage.notes.12.text."
         ],
         "checked": [
           "work_rules.time_supplements.overtime_bands",
-          "coverage.notes"
+          "coverage.notes.12.text"
         ]
       },
       {
@@ -40053,7 +40388,8 @@
           "Overtime: rested hours keep the whole premium (art. 8 E 2, bank share 1); 10% on 37h45-40 for the non-collective hours of a multi-period schedule through the event multiplier; multi-period hours beyond the 8th or on Saturday 10% premium only; the premio presenza is abolished from 31/12/2016 (renewal of 2015 p. 9).",
           "Una tantum withholding of July 2025: a net deduction for non-members, stated as a PersonalWithholding (general criterion for rare or historical cases).",
           "Sunday holidays: the holidays of art. 11 on the art. 15 punto 1 pay without EAR and EDR; Easter (art. 12) and the ex 4 November of art. 13 on the fixed retribuzione di fatto, EAR included; the shift supplements of the Easter base stay open.",
-          "Premi: the premio di partecipazione and the premio variabile PMI are company-agreement facts; the elemento perequativo of the employers without them (2015 renewal, p. 22: A 41 to F 21 from 1/1/2018) is the allowance ELEMENTO_PEREQUATIVO, replaced by a second-level premium."
+          "Premi: the premio di partecipazione and the premio variabile PMI are company-agreement facts; the elemento perequativo of the employers without them (2015 renewal, p. 22: A 41 to F 21 from 1/1/2018) is the allowance ELEMENTO_PEREQUATIVO, replaced by a second-level premium.",
+          "Names of 26 December 2026 for what the entry listed: 'coverage.notes' is every note, coverage.notes.0.text to coverage.notes.40.text."
         ],
         "checked": [
           "work_rules.time_supplements",
@@ -40061,8 +40397,47 @@
           "work_rules.sunday_holidays",
           "work_rules.leave_rules.permits",
           "levels.fixed_allowances",
-          "coverage.notes",
-          "levels.fixed_allowances"
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.2.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.22.text",
+          "coverage.notes.23.text",
+          "coverage.notes.24.text",
+          "coverage.notes.25.text",
+          "coverage.notes.26.text",
+          "coverage.notes.27.text",
+          "coverage.notes.28.text",
+          "coverage.notes.29.text",
+          "coverage.notes.30.text",
+          "coverage.notes.31.text",
+          "coverage.notes.32.text",
+          "coverage.notes.33.text",
+          "coverage.notes.34.text",
+          "coverage.notes.35.text",
+          "coverage.notes.36.text",
+          "coverage.notes.37.text",
+          "coverage.notes.38.text",
+          "coverage.notes.39.text",
+          "coverage.notes.40.text"
         ]
       },
       {
@@ -40098,7 +40473,8 @@
           "Injury: top-up in full for 90, 120 or 150 days and at half to day 240, 300 or 360 by seniority, apart from the sickness.",
           "Sickness: short-contract scales by planned length, comporto +30% for a certified disability, therapy days out up to 100% of the comporto, stays out up to 40 days per continuous event, restart of an exhausted treatment on a stay over 10 days; the half pay ends with the scale.",
           "Other sectors: Fibre on its July 2024 rows (sub-sector fibre); the post-July-2025 sector tables awaited, Abrasivi and Lubrificanti e GPL not modelled.",
-          "Trasferta (art. 25): 50% of 1/25 of the art. 15 punto 1 pay past 12 hours, 35% and 20% after the first and second month, 20% if frequent, the pay net of 232.41 without an overnight stay, no TFR."
+          "Trasferta (art. 25): 50% of 1/25 of the art. 15 punto 1 pay past 12 hours, 35% and 20% after the first and second month, 20% if frequent, the pay net of 232.41 without an overnight stay, no TFR.",
+          "Names of 26 December 2026 for what the entry listed: 'coverage.notes' is every note, coverage.notes.0.text to coverage.notes.40.text."
         ],
         "checked": [
           "apprenticeship",
@@ -40108,7 +40484,47 @@
           "work_rules.travel_allowance",
           "levels.base_salary_by_subsector",
           "levels.fixed_allowances",
-          "coverage.notes"
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.2.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.22.text",
+          "coverage.notes.23.text",
+          "coverage.notes.24.text",
+          "coverage.notes.25.text",
+          "coverage.notes.26.text",
+          "coverage.notes.27.text",
+          "coverage.notes.28.text",
+          "coverage.notes.29.text",
+          "coverage.notes.30.text",
+          "coverage.notes.31.text",
+          "coverage.notes.32.text",
+          "coverage.notes.33.text",
+          "coverage.notes.34.text",
+          "coverage.notes.35.text",
+          "coverage.notes.36.text",
+          "coverage.notes.37.text",
+          "coverage.notes.38.text",
+          "coverage.notes.39.text",
+          "coverage.notes.40.text"
         ]
       },
       {
@@ -40144,8 +40560,48 @@
           "levels.base_salary_by_subsector.fibre",
           "levels.base_salary_by_subsector.abrasivi",
           "levels.base_salary_by_subsector.lubrificanti",
-          "levels.subsectors",
-          "coverage.notes"
+          "levels.base_salary_by_subsector",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.2.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.22.text",
+          "coverage.notes.23.text",
+          "coverage.notes.24.text",
+          "coverage.notes.25.text",
+          "coverage.notes.26.text",
+          "coverage.notes.27.text",
+          "coverage.notes.28.text",
+          "coverage.notes.29.text",
+          "coverage.notes.30.text",
+          "coverage.notes.31.text",
+          "coverage.notes.32.text",
+          "coverage.notes.33.text",
+          "coverage.notes.34.text",
+          "coverage.notes.35.text",
+          "coverage.notes.36.text",
+          "coverage.notes.37.text",
+          "coverage.notes.38.text",
+          "coverage.notes.39.text",
+          "coverage.notes.40.text"
         ],
         "outcome": "corrected",
         "sources": [
@@ -40172,7 +40628,8 @@
         ],
         "findings": [
           "Fibre, Abrasivi and Lubrificanti/GPL TEM tables acquired for four effective dates; sector-specific non-monthly rules remain limited.",
-          "2006 text, art. 20 specificità settoriali: Ceramica e Abrasivi divide actual pay by 173; art. 52: Lubrificanti/GPL receive a fourteenth month at end of June (1 July to 30 June accrual)."
+          "2006 text, art. 20 specificità settoriali: Ceramica e Abrasivi divide actual pay by 173; art. 52: Lubrificanti/GPL receive a fourteenth month at end of June (1 July to 30 June accrual).",
+          "Names of 26 December 2026 for what the entry listed: 'levels.subsectors' is levels.base_salary_by_subsector; 'coverage.notes' is every note, coverage.notes.0.text to coverage.notes.40.text."
         ]
       },
       {
@@ -40230,7 +40687,8 @@
         ],
         "findings": [
           "R1 — MATCH: null termination formula/limitation; actual daily divisor unverified. R2 — MATCH: 50/34/46/33% ordinary premiums (also 4/50% bands). R3 — MISMATCH: Saturday 10% wrongly restricted to `turno_3x7` (EUR 10 lost per EUR 100 hourly base hour). R4 — MATCH: A/B TEM excludes separate EUR 190/100 EAR from art. 20 quota. R5 — MISMATCH: Abrasivi exempt from Easter 1/25, JSON pays it (at least EUR 68.5112 on July-2026 F TEM alone). R6 — MATCH numerical 5%/overtime tiers; UNVERIFIABLE complete 2012–2022 amendment survey. R7 — UNVERIFIABLE completeness: 30% art. 9(11) abolition and Easter numerator not proven; R5 mismatch persists. R8 — MISMATCH at exactly 12h last travel fraction (conditional on strict engine boundary); apprenticeship add-ons and injury interpretation UNVERIFIABLE. R9 — MATCH stale-note removal; Easter night/shift inclusion remains UNVERIFIABLE. R10 — UNVERIFIABLE four-PDF assertion (December HTTP 403); 162/162 direct dated row matches and 54/54 December indirect matches.",
-          "Corrected: the Saturday 10% of art. 9 point 10 is every worker's, not the 3x7 only; no Easter quota in the abrasivi (art. 12, specificità settoriali); the last fraction of 12 hours or more of a mission over 24 hours is a day of trasferta (art. 25). Kept: no daily divisor of the leave at termination (art. 20 limits 1/25 to the Sunday holiday)."
+          "Corrected: the Saturday 10% of art. 9 point 10 is every worker's, not the 3x7 only; no Easter quota in the abrasivi (art. 12, specificità settoriali); the last fraction of 12 hours or more of a mission over 24 hours is a day of trasferta (art. 25). Kept: no daily divisor of the leave at termination (art. 20 limits 1/25 to the Sunday holiday).",
+          "Said on 26 December 2026: the list of this entry is the sum of the lists of the entries it named, wider than what the model compared, which is in the scope and the findings. So it no longer counts as their second reading: 2026-10-31-ai-leave-termination, 2026-11-02-ai-ordinary-premiums, 2026-11-08-ai-chimica-farmaceutica-federchimica-saturday, 2026-11-08-ai-federchimica-ear-hourly-quota, 2026-11-08-ai-federchimica-easter, 2026-11-10-ai-excess-hours, 2026-12-07-ai-chimica-farmaceutica-federchimica-completeness, 2026-12-07-ai-chimica-farmaceutica-federchimica-closure, 2026-12-10-ai-chimica-farmaceutica-federchimica-stale-notes, 2026-12-11-federchimica-comparti are read again in 2026-12-26-gpt-chimica-read-values."
         ],
         "independence": "separate_model",
         "checked": [
@@ -40258,18 +40716,6 @@
           "levels.base_salary_by_subsector.abrasivi",
           "levels.base_salary_by_subsector.lubrificanti",
           "levels.subsectors"
-        ],
-        "rechecks": [
-          "2026-10-31-ai-leave-termination",
-          "2026-11-02-ai-ordinary-premiums",
-          "2026-11-08-ai-chimica-farmaceutica-federchimica-saturday",
-          "2026-11-08-ai-federchimica-ear-hourly-quota",
-          "2026-11-08-ai-federchimica-easter",
-          "2026-11-10-ai-excess-hours",
-          "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness",
-          "2026-12-07-ai-chimica-farmaceutica-federchimica-closure",
-          "2026-12-10-ai-chimica-farmaceutica-federchimica-stale-notes",
-          "2026-12-11-federchimica-comparti"
         ]
       },
       {
@@ -40425,7 +40871,7 @@
         "scope": "Art. 15 B 2 on the EDR, from the quote stored in the file (renewal of 19 July 2018, p. 14). Whether each is owed in a month wholly without pay.",
         "independence": "same_process",
         "checked": [
-          "levels[*].fixed_allowances EDR"
+          "levels.fixed_allowances.EDR"
         ],
         "outcome": "corrected",
         "sources": [
@@ -40435,7 +40881,8 @@
           }
         ],
         "findings": [
-          "EDR: The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for."
+          "EDR: The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.",
+          "Names of 26 December 2026 for what the entry listed: 'levels[*].fixed_allowances EDR' is levels.fixed_allowances.EDR."
         ]
       },
       {
@@ -40446,7 +40893,7 @@
         "scope": "The minimo before the renewal of 15 April 2025 of every level and sub-sector: tranche of June 2025 in the tables of the renewal of 13 June 2022, pp. 31, 33, 35 and 37, read on the page images.",
         "independence": "same_process",
         "checked": [
-          "renewals"
+          "parameters.renewals"
         ],
         "outcome": "corrected",
         "sources": [
@@ -40460,7 +40907,8 @@
           }
         ],
         "findings": [
-          "Only D1 of the chemical sector had its minimo before the renewal, and a D1 of the fibre and abrasivi sectors was measured against it: increment of March 2026 41.00 instead of 96.00 (fibre) and 0.00 instead of 88.00 (abrasivi). Every level and sub-sector now has its own."
+          "Only D1 of the chemical sector had its minimo before the renewal, and a D1 of the fibre and abrasivi sectors was measured against it: increment of March 2026 41.00 instead of 96.00 (fibre) and 0.00 instead of 88.00 (abrasivi). Every level and sub-sector now has its own.",
+          "Names of 26 December 2026 for what the entry listed: 'renewals' is parameters.renewals."
         ]
       },
       {
@@ -40545,9 +40993,7 @@
         "independence": "same_process",
         "checked": [
           "work_rules.subsector_rules",
-          "levels[Q1].fixed_allowances",
-          "levels[Q2].fixed_allowances",
-          "levels[C3].fixed_allowances"
+          "levels.fixed_allowances"
         ],
         "outcome": "corrected",
         "sources": [
@@ -40565,7 +41011,8 @@
           "The overtime of the Lubrificanti e GPL was refused at every level but F, which took the chemical 10%; two hours beyond the 40th are 30%.",
           "The EAR of the quadri Q1 and Q2, 180 and 158 EUR a month, was missing.",
           "Left open: the monthly shift premiums of the Lubrificanti e GPL (18.5%, 11.5%, 10.5%, 4.5% of the pay), and the allowances of the levels the sectors share: an Abrasivi of category B is paid the EAR of 100 EUR its table does not have.",
-          "Overtime that is both festive and at night was refused in every sector: the summary table of p. 52 pays 50% to the 44th weekly hour, 70% to the 48th and 75% beyond."
+          "Overtime that is both festive and at night was refused in every sector: the summary table of p. 52 pays 50% to the 44th weekly hour, 70% to the 48th and 75% beyond.",
+          "Names of 26 December 2026 for what the entry listed: 'levels[Q1].fixed_allowances' is levels.fixed_allowances; 'levels[Q2].fixed_allowances' is levels.fixed_allowances; 'levels[C3].fixed_allowances' is levels.fixed_allowances."
         ]
       },
       {
@@ -40578,7 +41025,7 @@
         "checked": [
           "work_rules.supplement_tfr",
           "work_rules.time_supplements.supplement_bands",
-          "levels[*].fixed_allowances ELEMENTO_PEREQUATIVO"
+          "levels.fixed_allowances.ELEMENTO_PEREQUATIVO"
         ],
         "outcome": "corrected",
         "sources": [
@@ -40589,7 +41036,8 @@
         ],
         "findings": [
           "The shift premiums of 4%, 34% and 46% were out of the TFR base, which lists the indennità di turno.",
-          "The elemento perequativo was in the TFR base and is not in the closed list."
+          "The elemento perequativo was in the TFR base and is not in the closed list.",
+          "Names of 26 December 2026 for what the entry listed: 'levels[*].fixed_allowances ELEMENTO_PEREQUATIVO' is levels.fixed_allowances.ELEMENTO_PEREQUATIVO."
         ]
       },
       {
@@ -40601,7 +41049,7 @@
         "independence": "same_process",
         "checked": [
           "work_rules.leave_rules",
-          "work_rules.leave_rules_by_level",
+          "work_rules.subsector_rules.lubrificanti.leave_rules",
           "work_rules.hire_cohorts",
           "work_rules.travel_allowance",
           "work_rules.probation_exit",
@@ -40626,7 +41074,8 @@
           "Art. 13 points 10 and 11 (p. 58): the ferie left at the end of the employment were not paid; a day is 8/175 of the monthly pay.",
           "Art. 2 (pp. 11-12), art. 20 (p. 75), art. 3 A 10 (p. 17), art. 3 D 8 and 11 (p. 23): the pay of an exit in probation, the transfer allowance, the notice at the end of an apprenticeship and the part-time premiums, missing.",
           "No sub-sector named the main sector, so the notice indemnity of a chemical employer was never computed: chimica is now one.",
-          "The rules that cited the text of 2006 now cite the text of 2018, whose words are the same."
+          "The rules that cited the text of 2006 now cite the text of 2018, whose words are the same.",
+          "Names of 26 December 2026 for what the entry listed: 'work_rules.leave_rules_by_level' is work_rules.subsector_rules.lubrificanti.leave_rules."
         ]
       },
       {
@@ -40660,7 +41109,7 @@
         "checked": [
           "work_rules.absence_rules.part_month_less_hours",
           "work_rules.sunday_holidays.statutory_only_roles",
-          "apprenticeship[0].excluded_elements"
+          "apprenticeship"
         ],
         "outcome": "corrected",
         "sources": [
@@ -40672,7 +41121,8 @@
         "findings": [
           "A month of hire or end paid the hours worked: a D1 employed until 12 February 2026 had 971.08 EUR in place of 1,173.39, one hired on 16 July 1,327.69 in place of 1,203.21.",
           "Every worker had the 25th of a contractual holiday on a Sunday: a turnista D1 of 3x5, 3x6, 2x7 or 3x7 was paid 96.81 EUR too much on 1 November 2026.",
-          "The EDR of July 2027 was paid to the apprentices too: 26.00 EUR a month too much for a D1 in the second half."
+          "The EDR of July 2027 was paid to the apprentices too: 26.00 EUR a month too much for a D1 in the second half.",
+          "Names of 26 December 2026 for what the entry listed: 'apprenticeship[0].excluded_elements' is apprenticeship."
         ]
       },
       {
@@ -40687,8 +41137,8 @@
           "work_rules.subsector_rules.abrasivi",
           "work_rules.subsector_rules.lubrificanti",
           "parameters.employer_options.oil_sector",
-          "levels[*].base_salary_by_subsector",
-          "levels[*].base_salary (abrasivi, lubrificanti)"
+          "levels.base_salary_by_subsector",
+          "levels.base_salary"
         ],
         "outcome": "corrected",
         "sources": [
@@ -40704,7 +41154,8 @@
           "The GPL had no elemento perequativo but at level F, 21.00 EUR in place of 22.00; the Lubrificanti had it at level F, which art. 50 does not owe them.",
           "From July 2027 the three sectors were paid the minimi of July 2026, with the EDR of the chemical sector in the Fibre, the Abrasivi and the level F of the Lubrificanti e GPL. The renewal of 15 April 2025 leaves their tables to a later publication (PDF p. 47): those runs keep the minimi of July 2026, without the EDR, and are not payable until the tables are published.",
           "The Abrasivi on 3x5 and 3x6 had 8 hours of permits too many; their day of ferie left at the end was the pay over 21.875 in place of 21.625.",
-          "The level F of the Lubrificanti e GPL had the leave of the chemical sector: 25 days past ten years in place of 23, and 27 past eighteen."
+          "The level F of the Lubrificanti e GPL had the leave of the chemical sector: 25 days past ten years in place of 23, and 27 past eighteen.",
+          "Names of 26 December 2026 for what the entry listed: 'levels[*].base_salary_by_subsector' is levels.base_salary_by_subsector; 'levels[*].base_salary (abrasivi, lubrificanti)' is levels.base_salary."
         ]
       },
       {
@@ -40715,8 +41166,7 @@
         "scope": "The minimi of the apprentices of the Fibre and the Abrasivi, on the sector tables of July 2024 to July 2026 the levels already cite.",
         "independence": "same_process",
         "checked": [
-          "apprenticeship[1].minimum_by_group",
-          "apprenticeship[2].minimum_by_group"
+          "apprenticeship"
         ],
         "outcome": "corrected",
         "sources": [
@@ -40742,7 +41192,8 @@
           }
         ],
         "findings": [
-          "CORRECTED: the apprentices of the two sectors were paid the chemical minimo, for category D from 1 July 2026 2,053.03 in place of 1,998.03 (Fibre) and 1,828.44 (Abrasivi)."
+          "CORRECTED: the apprentices of the two sectors were paid the chemical minimo, for category D from 1 July 2026 2,053.03 in place of 1,998.03 (Fibre) and 1,828.44 (Abrasivi).",
+          "Names of 26 December 2026 for what the entry listed: 'apprenticeship[1].minimum_by_group' is apprenticeship; 'apprenticeship[2].minimum_by_group' is apprenticeship."
         ]
       },
       {
@@ -40799,7 +41250,7 @@
         "independence": "same_process",
         "checked": [
           "work_rules.shift_averages",
-          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands ABR_DOMENICA_QUALIFICHE_SPECIALI"
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_DOMENICA_QUALIFICHE_SPECIALI"
         ],
         "outcome": "corrected",
         "sources": [
@@ -40819,7 +41270,8 @@
         "findings": [
           "CORRECTED: the average was in none of the three. D1 on the 3x7 from July 2026: a month of notice 3,093.90 in place of 2,621.95, a day of ferie left 130.56 in place of 110.64, a month of maternity 2,855.91 in place of 2,420.26.",
           "CORRECTED: the Sunday with compensatory rest was refused to the qualifiche speciali of the Abrasivi stated as impiegati: 12%, 12.02 EUR for eight hours of a D1.",
-          "The judgment of the Court of Justice was read on a copy published by a third party: EUR-Lex did not answer an automated request."
+          "The judgment of the Court of Justice was read on a copy published by a third party: EUR-Lex did not answer an automated request.",
+          "Names of 26 December 2026 for what the entry listed: 'work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands ABR_DOMENICA_QUALIFICHE_SPECIALI' is work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_DOMENICA_QUALIFICHE_SPECIALI."
         ]
       },
       {
@@ -40844,13 +41296,6 @@
           "work_rules.subsector_rules.lubrificanti.allowances_by_level",
           "work_rules.subsector_rules.lubrificanti.accrual_rule"
         ],
-        "rechecks": [
-          "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-premiums",
-          "2026-12-24-ai-chimica-farmaceutica-federchimica-tfr-items",
-          "2026-12-24-ai-chimica-farmaceutica-federchimica-part-month",
-          "2026-12-24-ai-chimica-shift-average",
-          "2026-12-25-ai-chimica-lubrificanti-shift-indemnity"
-        ],
         "outcome": "flagged",
         "sources": [
           {
@@ -40865,7 +41310,8 @@
           "OPEN for it, against the file: the elemento perequativo of the GPL, 27.00 or 42.00 EUR, and the EAR of the quadri Q1 and Q2 of the Lubrificanti, 180.00 and 158.00 EUR, in the 13th and 14th. It prefers to leave them out; the file pays them, the reading more favourable to the worker.",
           "DIFFERENT: a worker of 55 years who also has 28 years of contributions keeps for it the sum less 25%; the file reads the 28 years as a second way in, the whole sum staying to whoever has the 55 years.",
           "CORRECTED on its reading: the Sunday of the qualifiche speciali of the Abrasivi (p. 212, point 7), and the note on the 'dodicesimi interi' of the Lubrificanti e GPL.",
-          "Not compared: the minimi by sector, the travel and transfer allowances, the hire cohorts and the sickness periods."
+          "Not compared: the minimi by sector, the travel and transfer allowances, the hire cohorts and the sickness periods.",
+          "Said on 26 December 2026: the list of this entry is the sum of the lists of the entries it named, wider than what the model compared, which is in the scope and the findings. So it no longer counts as their second reading: 2026-12-24-ai-chimica-farmaceutica-federchimica-sector-premiums, 2026-12-24-ai-chimica-farmaceutica-federchimica-tfr-items, 2026-12-24-ai-chimica-farmaceutica-federchimica-part-month, 2026-12-24-ai-chimica-shift-average, 2026-12-25-ai-chimica-lubrificanti-shift-indemnity are read again in 2026-12-26-gpt-chimica-read-values."
         ]
       },
       {
@@ -40878,23 +41324,23 @@
         "checked": [
           "work_rules.time_supplements.role_overtime_bands",
           "work_rules.time_supplements.role_week",
-          "work_rules.time_supplements.supplement_bands CHIM_GUARDIANO_NOTTURNO",
-          "work_rules.time_supplements.supplement_bands CHIM_DIRETTIVI_NOTTE",
-          "work_rules.time_supplements.supplement_bands CHIM_DIRETTIVI_SOSTA",
+          "work_rules.time_supplements.supplement_bands.CHIM_GUARDIANO_NOTTURNO",
+          "work_rules.time_supplements.supplement_bands.CHIM_DIRETTIVI_NOTTE",
+          "work_rules.time_supplements.supplement_bands.CHIM_DIRETTIVI_SOSTA",
           "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands",
           "work_rules.subsector_rules.fibre.time_supplements.role_week",
-          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands CHIM_GUARDIANO_NOTTURNO",
-          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands CHIM_DIRETTIVI_NOTTE",
-          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands CHIM_DIRETTIVI_SOSTA",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_GUARDIANO_NOTTURNO",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_DIRETTIVI_NOTTE",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_DIRETTIVI_SOSTA",
           "work_rules.subsector_rules.abrasivi.time_supplements.role_overtime_bands",
           "work_rules.subsector_rules.abrasivi.time_supplements.role_week",
-          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands ABR_GUARDIANO_NOTTURNO",
-          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands ABR_DIRETTIVI_NOTTE",
-          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands ABR_DIRETTIVI_SOSTA",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_GUARDIANO_NOTTURNO",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_DIRETTIVI_NOTTE",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_DIRETTIVI_SOSTA",
           "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands",
           "work_rules.subsector_rules.lubrificanti.time_supplements.role_week",
-          "work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands LUB_GUARDIANO_NOTTURNO",
-          "work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands LUB_FESTIVO_LAVORATO no_premium_days",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands.LUB_GUARDIANO_NOTTURNO",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands.LUB_FESTIVO_LAVORATO",
           "coverage.notes.12.text",
           "coverage.notes.34.text"
         ],
@@ -40909,7 +41355,8 @@
           "CORRECTED: the overtime of the continuous cycle counts the hours added to the week: eight hours of a D1 130.00 in place of 121.70 with nothing stated, 123.78 after 37h45.",
           "CORRECTED: a discontinuo with a week of 48 hours has the month of his hours, D1 3,077.42 in place of 2,420.26, and plain hours to the 48th.",
           "CORRECTED: eight hours of a night watchman 11.06 in place of 55.32 (D1); a service of an A1 at night 133.54, or 66.77 under half a day, in place of 76.31 (eight hours) and 33.38 (three and a half); on a rest day it was refused.",
-          "CORRECTED: the hours added to a multi-period programme take 10% by the role orario_pluriperiodale, no longer by a multiplier of the caller."
+          "CORRECTED: the hours added to a multi-period programme take 10% by the role orario_pluriperiodale, no longer by a multiplier of the caller.",
+          "Names of 26 December 2026 for what the entry listed: 'work_rules.time_supplements.supplement_bands CHIM_GUARDIANO_NOTTURNO' is work_rules.time_supplements.supplement_bands.CHIM_GUARDIANO_NOTTURNO; 'work_rules.time_supplements.supplement_bands CHIM_DIRETTIVI_NOTTE' is work_rules.time_supplements.supplement_bands.CHIM_DIRETTIVI_NOTTE; 'work_rules.time_supplements.supplement_bands CHIM_DIRETTIVI_SOSTA' is work_rules.time_supplements.supplement_bands.CHIM_DIRETTIVI_SOSTA; 'work_rules.subsector_rules.fibre.time_supplements.supplement_bands CHIM_GUARDIANO_NOTTURNO' is work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_GUARDIANO_NOTTURNO; 'work_rules.subsector_rules.fibre.time_supplements.supplement_bands CHIM_DIRETTIVI_NOTTE' is work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_DIRETTIVI_NOTTE; 'work_rules.subsector_rules.fibre.time_supplements.supplement_bands CHIM_DIRETTIVI_SOSTA' is work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_DIRETTIVI_SOSTA; 'work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands ABR_GUARDIANO_NOTTURNO' is work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_GUARDIANO_NOTTURNO; 'work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands ABR_DIRETTIVI_NOTTE' is work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_DIRETTIVI_NOTTE; 'work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands ABR_DIRETTIVI_SOSTA' is work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_DIRETTIVI_SOSTA; 'work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands LUB_GUARDIANO_NOTTURNO' is work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands.LUB_GUARDIANO_NOTTURNO; 'work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands LUB_FESTIVO_LAVORATO no_premium_days' is work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands.LUB_FESTIVO_LAVORATO."
         ]
       },
       {
@@ -40920,19 +41367,19 @@
         "scope": "The apprentices of the Lubrificanti e GPL, the exit in the probation, the EAR, the money handling, the change of owner and the further ferie of the 3x7, read on the text of 19 July 2018 (PDF pp. 11-12, 16-17, 70, 76, 97, 261, 269, 364-366) and on the CCNL of 3 June 1994 (art. 22) and its renewal of 23 July 1998, both of the CNEL archive.",
         "independence": "same_process",
         "checked": [
-          "apprenticeship professionalizzante_lubrificanti",
-          "apprenticeship professionalizzante_lubrificanti_h",
+          "apprenticeship.professionalizzante_lubrificanti",
+          "apprenticeship.professionalizzante_lubrificanti_h",
           "work_rules.probation_exit.roles",
-          "levels B2-A1, Q1, Q2 fixed_allowances EAR",
-          "work_rules.subsector_rules.fibre.allowances_by_level EAR",
-          "work_rules.subsector_rules.abrasivi.allowances_by_level.A1 EAR",
-          "work_rules.subsector_rules.lubrificanti.allowances_by_level EAR",
-          "levels fixed_allowances INDENNITA_MANEGGIO_DENARO_VENDITA",
-          "work_rules.subsector_rules.fibre.allowances_by_level INDENNITA_MANEGGIO_DENARO_VENDITA",
-          "work_rules.subsector_rules.abrasivi.allowances_by_level INDENNITA_MANEGGIO_DENARO_VENDITA",
+          "levels.fixed_allowances.EAR",
+          "work_rules.subsector_rules.fibre.allowances_by_level.EAR",
+          "work_rules.subsector_rules.abrasivi.allowances_by_level.EAR",
+          "work_rules.subsector_rules.lubrificanti.allowances_by_level.EAR",
+          "levels.fixed_allowances.INDENNITA_MANEGGIO_DENARO_VENDITA",
+          "work_rules.subsector_rules.fibre.allowances_by_level.INDENNITA_MANEGGIO_DENARO_VENDITA",
+          "work_rules.subsector_rules.abrasivi.allowances_by_level.INDENNITA_MANEGGIO_DENARO_VENDITA",
           "work_rules.notice.ownership_change",
           "work_rules.subsector_rules.lubrificanti.notice.ownership_change",
-          "work_rules.subsector_rules.lubrificanti.leave_rules.entitlement_tiers of the roles turno_3x7_oltre_15_anni and turno_3x7_oltre_22_anni",
+          "work_rules.subsector_rules.lubrificanti.leave_rules",
           "coverage.notes.0.text",
           "coverage.notes.11.text",
           "coverage.notes.29.text",
@@ -40958,7 +41405,8 @@
           "CORRECTED: an apprentice of the Lubrificanti e GPL is paid; the run refused him.",
           "CORRECTED: a qualifica speciale dismissed in the probation past the first month is paid to the half or to the end of the month, as the quadri and the impiegati.",
           "CORRECTED: the EAR the firm absorbs in the superminimo, the 6% of the money handling of the operatori di vendita, the third of the notice at a change of owner and the further ferie of the 3x7 of 2002 were not computed.",
-          "FOUND: the CCNL of the petrolio privato, lubrificanti e GPL of 1994 and its renewal of 1998 are in the CNEL archive under the code B251."
+          "FOUND: the CCNL of the petrolio privato, lubrificanti e GPL of 1994 and its renewal of 1998 are in the CNEL archive under the code B251.",
+          "Names of 26 December 2026 for what the entry listed: 'apprenticeship professionalizzante_lubrificanti' is apprenticeship.professionalizzante_lubrificanti; 'apprenticeship professionalizzante_lubrificanti_h' is apprenticeship.professionalizzante_lubrificanti_h; 'levels B2-A1, Q1, Q2 fixed_allowances EAR' is levels.fixed_allowances.EAR; 'work_rules.subsector_rules.fibre.allowances_by_level EAR' is work_rules.subsector_rules.fibre.allowances_by_level.EAR; 'work_rules.subsector_rules.abrasivi.allowances_by_level.A1 EAR' is work_rules.subsector_rules.abrasivi.allowances_by_level.EAR; 'work_rules.subsector_rules.lubrificanti.allowances_by_level EAR' is work_rules.subsector_rules.lubrificanti.allowances_by_level.EAR; 'levels fixed_allowances INDENNITA_MANEGGIO_DENARO_VENDITA' is levels.fixed_allowances.INDENNITA_MANEGGIO_DENARO_VENDITA; 'work_rules.subsector_rules.fibre.allowances_by_level INDENNITA_MANEGGIO_DENARO_VENDITA' is work_rules.subsector_rules.fibre.allowances_by_level.INDENNITA_MANEGGIO_DENARO_VENDITA; 'work_rules.subsector_rules.abrasivi.allowances_by_level INDENNITA_MANEGGIO_DENARO_VENDITA' is work_rules.subsector_rules.abrasivi.allowances_by_level.INDENNITA_MANEGGIO_DENARO_VENDITA; 'work_rules.subsector_rules.lubrificanti.leave_rules.entitlement_tiers of the roles turno_3x7_oltre_15_anni and turno_3x7_oltre_22_anni' is work_rules.subsector_rules.lubrificanti.leave_rules."
         ]
       },
       {
@@ -41127,9 +41575,616 @@
           "CORRECTED: the amount in cifra of the night shift (art. 9 H) was not paid on the night overtime of the workers on shifts; the text leaves it open.",
           "OPEN: the insurance payment of FONCHIM for a member who pays in the TFR alone; the contract and the fund do not agree."
         ]
+      },
+      {
+        "id": "2026-12-26-ai-chimica-health-fund-and-cycle",
+        "date": "2026-12-26",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 62, the health fund FASCHIM, missing so far: the extract of the text 2025-2028 and the agreement of 15 July 2019 on the contributions, both published by the fund, and pp. 158-160 and 269 of the text of 19 July 2018. The overtime of the continuous cycle in the Abrasivi and the Lubrificanti e GPL: art. 8 B 3 (pp. 42-43), pp. 211-212 and 258. Who has overtime in them: pp. 77-78 and 238. The union dues: art. 56 (p. 140).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds",
+          "work_rules.subsector_rules.abrasivi.time_supplements.role_overtime_bands.OT_ABR_CICLO",
+          "work_rules.subsector_rules.abrasivi.time_supplements.role_overtime_bands.OT_ABR_CICLO_48",
+          "work_rules.subsector_rules.abrasivi.time_supplements.role_overtime_bands.OT_ABR_CICLO_44",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands.OT_LUB_CICLO",
+          "coverage.notes.10.text",
+          "coverage.notes.12.text",
+          "coverage.notes.34.text",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.overtime_bands.levels",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands.levels",
+          "coverage.notes.18.text",
+          "work_rules.union_dues"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.faschim.it/pdf/pdf_pdf_380104576.pdf",
+            "sha256": "b84d7c2a9979627d88e1403f307de39c7ffedf47f46d102047033d7683c599d8"
+          },
+          {
+            "url": "https://www.faschim.it/pdf/pdf_pdf_193055805.pdf",
+            "sha256": "1dc005fada56402ba53a8e4f8c4f4cc5e39e8ea4bbd8842418ef999173dd50e7"
+          },
+          {
+            "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+            "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519"
+          }
+        ],
+        "findings": [
+          "CORRECTED: FASCHIM was left out of the survey as a promotional leaflet of 2018, though art. 62 point 4 fixes the shares. It is now a fund the employer names for the worker who joined: 22.50 EUR a month of the firm and 4.00 of the worker.",
+          "The same agreement of 15 July 2019 raises the insurance of Fonchim by 0.05% from January 2020: with the 0.20% of the text of 2018 it is the 0.25% already in parameters.employer_funds.",
+          "CORRECTED: the weekday hours added to the programme of the continuous cycle, in the Abrasivi and the Lubrificanti e GPL, took 5% up to the 40th hour of the week; they are overtime from the first, 26 and 30%.",
+          "CORRECTED: note 12 cited letter E of art. 8 for letter F, and note 10 quoted words the opuscolo of Fonchim does not print; its p. 9 says the same more plainly.",
+          "CORRECTED: the level A of the Lubrificanti e GPL, 'lavoratori con funzioni direttive' (p. 238), had the overtime bands, which art. 21 (p. 78) denies it.",
+          "ADDED after a second reader went through the four texts article by article for forgotten clauses: the union dues of art. 56. The other clauses it named are computed already, or are paid permits of a monthly-paid worker, and have now a census row each; the 36 months of the new ISF at C1 or C2 are a rule on the level, which the caller states.",
+          "Names of 26 December 2026 for what the entry listed: 'coverage.notes[10]' is coverage.notes.10.text; 'coverage.notes[12]' is coverage.notes.12.text; 'coverage.notes[34]' is coverage.notes.34.text; 'coverage.notes[18]' is coverage.notes.18.text."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-chimica-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources on 26 December 2026, with our values and words in view as statements to be tried: the levels, the hours and premiums, the rest of the general rules, the chapters of the Fibre, the Abrasivi and the Lubrificanti e GPL, the 41 notes, the pay tables on their page images, and twelve notes again after their words changed. Entry written on 26 December 2026 at 16:18. The list is of the headings it was given.",
+        "independence": "separate_model",
+        "checked": [
+          "levels.base_salary",
+          "levels.base_salary_by_subsector",
+          "levels.base_salary_by_subsector.fibre",
+          "levels.base_salary_by_subsector.abrasivi",
+          "levels.base_salary_by_subsector.lubrificanti",
+          "levels.fixed_allowances",
+          "levels.fixed_allowances.EAR",
+          "levels.fixed_allowances.EDR",
+          "levels.fixed_allowances.ELEMENTO_PEREQUATIVO",
+          "levels.fixed_allowances.INDENNITA_MANEGGIO_DENARO_VENDITA",
+          "parameters.hourly_divisor",
+          "parameters.additional_months",
+          "parameters.seniority_increments",
+          "parameters.employer_funds",
+          "parameters.accrual_rule",
+          "parameters.thirteenth_payment_day",
+          "parameters.renewals",
+          "parameters.employer_options",
+          "parameters.employer_options.oil_sector",
+          "apprenticeship",
+          "apprenticeship.professionalizzante",
+          "apprenticeship.professionalizzante_fibre",
+          "apprenticeship.professionalizzante_abrasivi",
+          "apprenticeship.professionalizzante_lubrificanti",
+          "apprenticeship.professionalizzante_lubrificanti_h",
+          "work_rules.absence_rules",
+          "work_rules.leave_rules",
+          "work_rules.sickness_rules",
+          "work_rules.insured_absence",
+          "work_rules.sunday_holidays",
+          "work_rules.notice",
+          "work_rules.hire_cohorts",
+          "work_rules.probation_exit",
+          "work_rules.absence_rules.reasons",
+          "work_rules.absence_rules.part_month_less_hours",
+          "work_rules.leave_rules.termination",
+          "work_rules.leave_rules.permits",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.paternity",
+          "work_rules.insured_absence.injury",
+          "work_rules.sunday_holidays.holidays",
+          "work_rules.sunday_holidays.statutory_only_roles",
+          "work_rules.sunday_holidays.provenance.note",
+          "work_rules.notice.apprentice_end_days",
+          "work_rules.notice.ownership_change",
+          "work_rules.probation_exit.roles",
+          "work_rules.sickness_rules.cumulation.vertical",
+          "work_rules.time_supplements",
+          "work_rules.shift_averages",
+          "work_rules.commission_levels",
+          "work_rules.travel_allowance",
+          "work_rules.part_time_pay",
+          "work_rules.supplement_tfr",
+          "work_rules.travel_allowance.agreed_diaria",
+          "work_rules.travel_allowance.by_subsector.lubrificanti.agreed_diaria",
+          "work_rules.part_time_pay.permit_indemnity",
+          "work_rules.part_time_pay.weekend",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.role_overtime_bands",
+          "work_rules.time_supplements.role_week",
+          "work_rules.time_supplements.supplementary_excess",
+          "work_rules.time_supplements.overtime_bands.OT_ECCEDENTE",
+          "work_rules.time_supplements.overtime_bands.OT_DIURNO",
+          "work_rules.time_supplements.overtime_bands.OT_DIURNO_WEEKLY",
+          "work_rules.time_supplements.overtime_bands.OT_DIURNO_EXTRA",
+          "work_rules.time_supplements.overtime_bands.OT_DIURNO_OLTRE_48",
+          "work_rules.time_supplements.overtime_bands.OT_NOTTURNO",
+          "work_rules.time_supplements.overtime_bands.OT_NOTTURNO_45",
+          "work_rules.time_supplements.overtime_bands.OT_NOTTURNO_49",
+          "work_rules.time_supplements.overtime_bands.OT_FESTIVO",
+          "work_rules.time_supplements.overtime_bands.OT_FESTIVO_45",
+          "work_rules.time_supplements.overtime_bands.OT_PLURI_OLTRE_8",
+          "work_rules.time_supplements.overtime_bands.OT_PLURI_SABATO",
+          "work_rules.time_supplements.overtime_bands.OT_NOTTURNO_FESTIVO",
+          "work_rules.time_supplements.overtime_bands.OT_NOTTURNO_FESTIVO_45",
+          "work_rules.time_supplements.overtime_bands.OT_NOTTURNO_FESTIVO_49",
+          "work_rules.time_supplements.overtime_bands.OT_SUPPLEMENTARE",
+          "work_rules.time_supplements.overtime_bands.OT_ELASTICA_COLLOCAZIONE",
+          "work_rules.time_supplements.overtime_bands.OT_ELASTICA_COLLOCAZIONE_BREVE",
+          "work_rules.time_supplements.overtime_bands.OT_ELASTICA_AUMENTO",
+          "work_rules.time_supplements.overtime_bands.OT_ELASTICA_AUMENTO_BREVE",
+          "work_rules.time_supplements.supplement_bands.CHIM_FESTIVO",
+          "work_rules.time_supplements.supplement_bands.CHIM_FESTIVO_RIPOSO",
+          "work_rules.time_supplements.supplement_bands.CHIM_DOMENICA",
+          "work_rules.time_supplements.supplement_bands.CHIM_TURNO_DIURNO",
+          "work_rules.time_supplements.supplement_bands.CHIM_NOTTURNO",
+          "work_rules.time_supplements.supplement_bands.CHIM_GUARDIANO_NOTTURNO",
+          "work_rules.time_supplements.supplement_bands.CHIM_DIRETTIVI_NOTTE",
+          "work_rules.time_supplements.supplement_bands.CHIM_DIRETTIVI_SOSTA",
+          "work_rules.time_supplements.supplement_bands.CHIM_TURNO_NOTTURNO",
+          "work_rules.time_supplements.supplement_bands.CHIM_TURNO_NOTTURNO_3X7",
+          "work_rules.time_supplements.supplement_bands.CHIM_DOMENICA_3X7",
+          "work_rules.time_supplements.supplement_bands.CHIM_SABATO",
+          "work_rules.time_supplements.supplement_bands.CHIM_TURNO_NOTTURNO_CIFRA",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7_FESTIVO",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7_FESTIVO_4",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7_NOTTE_FESTIVO",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_2X7_FESTIVO",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_2X7_FESTIVO_4",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_2X7_NOTTE_FESTIVO",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7_4",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7_8",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7_NOTTE",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7_NOTTE_4",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7_NOTTE_8",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_2X7",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_2X7_4",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_2X7_8",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_2X7_NOTTE",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_2X7_NOTTE_4",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_2X7_NOTTE_8",
+          "work_rules.time_supplements.role_overtime_bands.OT_PLURI_ECCEDENTE",
+          "work_rules.time_supplements.role_overtime_bands.OT_PLURI_44",
+          "work_rules.time_supplements.role_overtime_bands.OT_PLURI_48",
+          "work_rules.time_supplements.role_overtime_bands.OT_DISCONTINUI",
+          "work_rules.time_supplements.role_overtime_bands.OT_DISCONTINUI_48",
+          "work_rules.time_supplements.role_overtime_bands.OT_DISCONTINUI_60",
+          "work_rules.time_supplements.role_overtime_bands.OT_DISCONTINUI_GIORNO",
+          "work_rules.subsector_rules",
+          "work_rules.subsector_rules.fibre",
+          "work_rules.subsector_rules.fibre.time_supplements",
+          "work_rules.subsector_rules.fibre.allowances_by_level",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands",
+          "work_rules.subsector_rules.fibre.time_supplements.role_week",
+          "work_rules.subsector_rules.fibre.time_supplements.supplementary_excess",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_ECCEDENTE",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_DIURNO",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_DIURNO_WEEKLY",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_DIURNO_EXTRA",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_DIURNO_OLTRE_48",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_NOTTURNO",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_NOTTURNO_45",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_NOTTURNO_49",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_FESTIVO",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_FESTIVO_45",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_PLURI_OLTRE_8",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_PLURI_SABATO",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_NOTTURNO_FESTIVO",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_NOTTURNO_FESTIVO_45",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_NOTTURNO_FESTIVO_49",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_SUPPLEMENTARE",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_ELASTICA_COLLOCAZIONE",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_ELASTICA_COLLOCAZIONE_BREVE",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_ELASTICA_AUMENTO",
+          "work_rules.subsector_rules.fibre.time_supplements.overtime_bands.OT_ELASTICA_AUMENTO_BREVE",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_FESTIVO",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_FESTIVO_RIPOSO",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_DOMENICA",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_TURNO_DIURNO",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_NOTTURNO",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_GUARDIANO_NOTTURNO",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_DIRETTIVI_NOTTE",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_DIRETTIVI_SOSTA",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_TURNO_NOTTURNO",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_TURNO_NOTTURNO_3X7",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_DOMENICA_3X7",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_SABATO",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_TURNO_NOTTURNO_CIFRA",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_3X7_FESTIVO",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_3X7_FESTIVO_4",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_3X7_NOTTE_FESTIVO",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_2X7_FESTIVO",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_2X7_FESTIVO_4",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_2X7_NOTTE_FESTIVO",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_3X7",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_3X7_4",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_3X7_8",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_3X7_NOTTE",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_3X7_NOTTE_4",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_3X7_NOTTE_8",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_2X7",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_2X7_4",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_2X7_8",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_2X7_NOTTE",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_2X7_NOTTE_4",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_2X7_NOTTE_8",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_PLURI_ECCEDENTE",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_PLURI_44",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_PLURI_48",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_DISCONTINUI",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_DISCONTINUI_48",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_DISCONTINUI_60",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_DISCONTINUI_GIORNO",
+          "work_rules.subsector_rules.fibre.allowances_by_level.EAR",
+          "work_rules.subsector_rules.fibre.allowances_by_level.INDENNITA_MANEGGIO_DENARO_VENDITA",
+          "work_rules.subsector_rules.abrasivi",
+          "work_rules.subsector_rules.abrasivi.hourly_divisor_by_category",
+          "work_rules.subsector_rules.abrasivi.time_supplements",
+          "work_rules.subsector_rules.abrasivi.allowances_by_level",
+          "work_rules.subsector_rules.abrasivi.holiday_bonus",
+          "work_rules.subsector_rules.abrasivi.leave_rules",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands",
+          "work_rules.subsector_rules.abrasivi.time_supplements.role_overtime_bands",
+          "work_rules.subsector_rules.abrasivi.time_supplements.role_week",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplementary_excess",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_ABR_ECCEDENTE",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_ABR_DIURNO",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_ABR_DIURNO_40",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_ABR_DIURNO_OLTRE_48",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_ABR_DIURNO_OLTRE_44",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_ABR_NOTTURNO_OPERAI",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_ABR_NOTTURNO_OPERAI_48",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_ABR_NOTTURNO_IMPIEGATI",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_ABR_FESTIVO_OPERAI",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_ABR_FESTIVO_IMPIEGATI",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_ABR_PLURI_OLTRE_8",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_ABR_PLURI_SABATO",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_ABR_NOTTURNO_FESTIVO_OPERAI",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_ABR_NOTTURNO_FESTIVO_OPERAI_48",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_ABR_NOTTURNO_FESTIVO_IMPIEGATI",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_SUPPLEMENTARE",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_ELASTICA_COLLOCAZIONE",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_ELASTICA_COLLOCAZIONE_BREVE",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_ELASTICA_AUMENTO",
+          "work_rules.subsector_rules.abrasivi.time_supplements.overtime_bands.OT_ELASTICA_AUMENTO_BREVE",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_FESTIVO_LAVORATO",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_FESTIVO_RIPOSO",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_DOMENICA_OPERAI",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_DOMENICA_QUALIFICHE_SPECIALI",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_DOMENICA_TURNI_3X7",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_DOMENICA_TURNI_2X7",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_NOTTURNO_NON_IN_TURNI",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_GUARDIANO_NOTTURNO",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_DIRETTIVI_NOTTE",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_DIRETTIVI_SOSTA",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_TURNO_NOTTURNO",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_TURNO_NOTTURNO_DUE",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_TURNO_NOTTURNO_3X7",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_DUE_TURNI",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_TURNO_DIURNO_3X5",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_TURNO_DIURNO_3X7",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_SABATO",
+          "work_rules.subsector_rules.abrasivi.time_supplements.role_overtime_bands.OT_ABR_PLURI",
+          "work_rules.subsector_rules.abrasivi.time_supplements.role_overtime_bands.OT_ABR_PLURI_ECCEDENTE",
+          "work_rules.subsector_rules.abrasivi.time_supplements.role_overtime_bands.OT_ABR_PLURI_40",
+          "work_rules.subsector_rules.abrasivi.time_supplements.role_overtime_bands.OT_ABR_PLURI_48",
+          "work_rules.subsector_rules.abrasivi.time_supplements.role_overtime_bands.OT_ABR_PLURI_44",
+          "work_rules.subsector_rules.abrasivi.time_supplements.role_overtime_bands.OT_ABR_DISCONTINUI",
+          "work_rules.subsector_rules.abrasivi.time_supplements.role_overtime_bands.OT_ABR_DISCONTINUI_48",
+          "work_rules.subsector_rules.abrasivi.time_supplements.role_overtime_bands.OT_ABR_DISCONTINUI_60",
+          "work_rules.subsector_rules.abrasivi.time_supplements.role_overtime_bands.OT_ABR_DISCONTINUI_GIORNO",
+          "work_rules.subsector_rules.abrasivi.allowances_by_level.EAR",
+          "work_rules.subsector_rules.abrasivi.allowances_by_level.INDENNITA_MANEGGIO_DENARO_VENDITA",
+          "work_rules.subsector_rules.lubrificanti",
+          "work_rules.subsector_rules.lubrificanti.additional_months",
+          "work_rules.subsector_rules.lubrificanti.notice",
+          "work_rules.subsector_rules.lubrificanti.time_supplements",
+          "work_rules.subsector_rules.lubrificanti.leave_rules",
+          "work_rules.subsector_rules.lubrificanti.allowances_by_level",
+          "work_rules.subsector_rules.lubrificanti.accrual_rule",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.overtime_bands",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.role_week",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.supplementary_excess",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.overtime_bands.OT_LUB_ECCEDENTE",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.overtime_bands.OT_LUB_DIURNO",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.overtime_bands.OT_LUB_DIURNO_40",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.overtime_bands.OT_LUB_NOTTURNO",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.overtime_bands.OT_LUB_FESTIVO",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.overtime_bands.OT_LUB_NOTTURNO_FESTIVO",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.overtime_bands.OT_LUB_PLURIPERIODALE",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.overtime_bands.OT_SUPPLEMENTARE",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.overtime_bands.OT_ELASTICA_COLLOCAZIONE",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.overtime_bands.OT_ELASTICA_COLLOCAZIONE_BREVE",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.overtime_bands.OT_ELASTICA_AUMENTO",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.overtime_bands.OT_ELASTICA_AUMENTO_BREVE",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands.LUB_FESTIVO_LAVORATO",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands.LUB_FESTIVO_CICLO_3X7",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands.LUB_FESTIVO_CICLO_2X7",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands.LUB_NOTTURNO_FESTIVO_LAVORATO",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands.LUB_NOTTURNO_FESTIVO_CICLO_3X7",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands.LUB_NOTTURNO_NON_IN_TURNI",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands.LUB_GUARDIANO_NOTTURNO",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands.LUB_TURNO_DIURNO",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands.LUB_TURNO_NOTTURNO",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands.LUB_TURNO_NOTTURNO_3X7",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands.OT_LUB_PLURI",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands.OT_LUB_PLURI_ECCEDENTE",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands.OT_LUB_PLURI_40",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands.OT_LUB_DISCONTINUI",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands.OT_LUB_DISCONTINUI_45",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands.OT_LUB_AUTOBOTTE",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands.OT_LUB_AUTOBOTTE_44",
+          "work_rules.subsector_rules.lubrificanti.allowances_by_level.EAR",
+          "work_rules.subsector_rules.lubrificanti.notice.ownership_change",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.2.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.22.text",
+          "coverage.notes.23.text",
+          "coverage.notes.24.text",
+          "coverage.notes.25.text",
+          "coverage.notes.26.text",
+          "coverage.notes.27.text",
+          "coverage.notes.28.text",
+          "coverage.notes.29.text",
+          "coverage.notes.30.text",
+          "coverage.notes.31.text",
+          "coverage.notes.32.text",
+          "coverage.notes.33.text",
+          "coverage.notes.34.text",
+          "coverage.notes.35.text",
+          "coverage.notes.36.text",
+          "coverage.notes.37.text",
+          "coverage.notes.38.text",
+          "coverage.notes.39.text",
+          "coverage.notes.40.text"
+        ],
+        "rechecks": [
+          "2026-10-31-ai-leave-termination",
+          "2026-11-02-ai-ordinary-premiums",
+          "2026-11-08-ai-chimica-farmaceutica-federchimica-saturday",
+          "2026-11-08-ai-federchimica-ear-hourly-quota",
+          "2026-11-08-ai-federchimica-easter",
+          "2026-11-10-ai-excess-hours",
+          "2026-12-07-ai-chimica-farmaceutica-federchimica-completeness",
+          "2026-12-07-ai-chimica-farmaceutica-federchimica-closure",
+          "2026-12-10-ai-chimica-farmaceutica-federchimica-stale-notes",
+          "2026-12-11-federchimica-comparti",
+          "2026-12-13-ai-chimica-farmaceutica-federchimica-lubrificanti-fourteenth",
+          "2026-12-13-ai-chimica-farmaceutica-federchimica-abrasivi-divisor",
+          "2026-12-16-ai-chimica-notice",
+          "2026-12-22-ai-chimica-farmaceutica-federchimica-fonchim-enrolment-fee",
+          "2026-12-23-ai-patron-saint-holiday",
+          "2026-12-23-ai-chimica-paternity-days",
+          "2026-12-23-ai-chimica-farmaceutica-federchimica-month-without-pay",
+          "2026-12-23-ai-chimica-farmaceutica-federchimica-renewal-increase",
+          "2026-12-23-ai-chimica-farmaceutica-federchimica-sunday-rest",
+          "2026-12-24-ai-chimica-farmaceutica-federchimica-maternity-months",
+          "2026-12-24-ai-chimica-farmaceutica-federchimica-easter-abolished",
+          "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-premiums",
+          "2026-12-24-ai-chimica-farmaceutica-federchimica-tfr-items",
+          "2026-12-24-ai-chimica-farmaceutica-federchimica-leave-by-sector",
+          "2026-12-24-ai-chimica-farmaceutica-federchimica-family-permits",
+          "2026-12-24-ai-chimica-farmaceutica-federchimica-part-month",
+          "2026-12-24-ai-chimica-farmaceutica-federchimica-sector-pay-and-leave",
+          "2026-12-24-ai-chimica-sector-apprentices",
+          "2026-12-24-ai-chimica-shift-average",
+          "2026-12-25-ai-chimica-lubrificanti-shift-indemnity",
+          "2026-12-25-ai-chimica-shift-average-notice-ferie-maternity",
+          "2026-12-26-ai-chimica-hours-by-role",
+          "2026-12-26-ai-chimica-pay-and-end",
+          "2026-12-26-ai-chimica-sales-operators",
+          "2026-12-26-ai-chimica-part-time"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+            "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+            "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+          }
+        ],
+        "findings": [
+          "CORRECTED on its reading: the festive and night overtime of the workers on shifts, the cash allowance of 2024 (6% of the pay in force on 1 January), the apprentices of the Lubrificanti and of level H, the night of a holiday or a Sunday in the Abrasivi, several notes. The corrected values and notes were read again, by another model, in 2026-12-26-claude-sonnet-chimica-corrected-values.",
+          "DISAGREEMENT, the discontinui: it reads 48 hours as the normal week, with no 37h45 to compare; the file pays the hours of the longer week over the 37h45 of the others, a reading declared in note 34.",
+          "DISAGREEMENT, the quadri and direttivi: it finds no words that make half a day four hours; declared in note 34.",
+          "DISAGREEMENT, the insurance of Fonchim for who pays in the TFR alone: the text says every member; the file follows the fund. Declared in note 10.",
+          "DISAGREEMENT, the ferie: exactly ten or eighteen years are for it not yet 'oltre'; the file counts from the day the years are complete, one day of difference.",
+          "DISAGREEMENT, the holiday work and the quota of a holiday on a Sunday: it would not leave out the elements the file leaves out of their base.",
+          "Its other objections are to how the file writes a value, not to the value: the fourteenth of the Lubrificanti, the notice of category C in the Abrasivi, the 0% bands, the ferie of who was hired by 31 August 1990 after eighteen years are where the text puts them.",
+          "The provider ended the packet of the hours after all its rows were written, and refused the one of the corrected values, which it did not read.",
+          "Not given to it: work_rules.parental_hourly, the health fund and the overtime of the continuous cycle in the Abrasivi and the Lubrificanti e GPL."
+        ]
+      },
+      {
+        "id": "2026-12-26-claude-sonnet-chimica-corrected-values",
+        "date": "2026-12-26",
+        "reviewer": "claude-sonnet-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What another model compared with the sources on 26 December 2026, with our values in view as statements to be tried and without the reports of the first reader: the values and notes corrected that day, the health fund, the overtime of the continuous cycle in two sectors. Entry written on 26 December 2026 at 16:18. The list is of the headings it was given.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands.CHIM_NOTTE_DOMENICA",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_NOTTE_DOMENICA",
+          "work_rules.time_supplements.supplement_bands.CHIM_NOTTE_FESTIVO",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_NOTTE_FESTIVO",
+          "work_rules.time_supplements.supplement_bands.CHIM_NOTTE_FESTIVO_RIPOSO",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_NOTTE_FESTIVO_RIPOSO",
+          "work_rules.time_supplements.supplement_bands.CHIM_TURNO_NOTTURNO_2X7",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_TURNO_NOTTURNO_2X7",
+          "work_rules.time_supplements.supplement_bands.CHIM_TURNO_NOTTURNO_CIFRA.overtime",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_TURNO_NOTTURNO_CIFRA.overtime",
+          "work_rules.time_supplements.supplement_bands.CHIM_TURNO_NOTTURNO_CIFRA",
+          "work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_TURNO_NOTTURNO_CIFRA",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7_FESTIVO",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_3X7_FESTIVO",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7_FESTIVO_4",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_3X7_FESTIVO_4",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7_NOTTE_FESTIVO",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_3X7_NOTTE_FESTIVO",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_2X7_FESTIVO",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_2X7_FESTIVO",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_2X7_FESTIVO_4",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_2X7_FESTIVO_4",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_2X7_NOTTE_FESTIVO",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_2X7_NOTTE_FESTIVO",
+          "work_rules.time_supplements.role_overtime_bands.OT_TURNO_3X5_NOTTE",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_TURNO_3X5_NOTTE",
+          "work_rules.time_supplements.role_overtime_bands.OT_TURNO_3X5_NOTTE_ECCEDENTE",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_TURNO_3X5_NOTTE_ECCEDENTE",
+          "work_rules.time_supplements.role_overtime_bands.OT_TURNO_3X5_NOTTE_40",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_TURNO_3X5_NOTTE_40",
+          "work_rules.time_supplements.role_overtime_bands.OT_TURNO_3X5_NOTTE_44",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_TURNO_3X5_NOTTE_44",
+          "work_rules.time_supplements.role_overtime_bands.OT_TURNO_3X5_NOTTE_48",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_TURNO_3X5_NOTTE_48",
+          "work_rules.time_supplements.role_overtime_bands.OT_TURNO_3X5_FESTIVO",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_TURNO_3X5_FESTIVO",
+          "work_rules.time_supplements.role_overtime_bands.OT_TURNO_3X5_FESTIVO_44",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_TURNO_3X5_FESTIVO_44",
+          "work_rules.time_supplements.role_overtime_bands.OT_TURNO_3X5_NOTTE_FESTIVO",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_TURNO_3X5_NOTTE_FESTIVO",
+          "work_rules.time_supplements.role_overtime_bands.OT_TURNO_2X5_NOTTE",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_TURNO_2X5_NOTTE",
+          "work_rules.time_supplements.role_overtime_bands.OT_TURNO_2X5_NOTTE_ECCEDENTE",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_TURNO_2X5_NOTTE_ECCEDENTE",
+          "work_rules.time_supplements.role_overtime_bands.OT_TURNO_2X5_NOTTE_40",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_TURNO_2X5_NOTTE_40",
+          "work_rules.time_supplements.role_overtime_bands.OT_TURNO_2X5_NOTTE_44",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_TURNO_2X5_NOTTE_44",
+          "work_rules.time_supplements.role_overtime_bands.OT_TURNO_2X5_NOTTE_48",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_TURNO_2X5_NOTTE_48",
+          "work_rules.time_supplements.role_overtime_bands.OT_TURNO_2X5_FESTIVO",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_TURNO_2X5_FESTIVO",
+          "work_rules.time_supplements.role_overtime_bands.OT_TURNO_2X5_FESTIVO_44",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_TURNO_2X5_FESTIVO_44",
+          "work_rules.time_supplements.role_overtime_bands.OT_TURNO_2X5_NOTTE_FESTIVO",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_TURNO_2X5_NOTTE_FESTIVO",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_3X7",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7_4",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_3X7_4",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7_8",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_3X7_8",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7_NOTTE",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_3X7_NOTTE",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7_NOTTE_4",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_3X7_NOTTE_4",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_3X7_NOTTE_8",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_3X7_NOTTE_8",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_2X7",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_2X7",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_2X7_4",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_2X7_4",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_2X7_8",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_2X7_8",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_2X7_NOTTE",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_2X7_NOTTE",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_2X7_NOTTE_4",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_2X7_NOTTE_4",
+          "work_rules.time_supplements.role_overtime_bands.OT_CICLO_2X7_NOTTE_8",
+          "work_rules.subsector_rules.fibre.time_supplements.role_overtime_bands.OT_CICLO_2X7_NOTTE_8",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_NOTTE_DOMENICA",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_GUARDIANO_NOTTE_DOMENICA",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_NOTTE_FESTIVO",
+          "work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_NOTTE_FESTIVO_RIPOSO",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands.OT_LUB_AUTOBOTTE",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands.OT_LUB_AUTOBOTTE_44",
+          "work_rules.part_time_pay.weekend.supplement_bands.FINE_SETTIMANA_NOTTE",
+          "work_rules.part_time_pay.weekend.supplement_bands.FINE_SETTIMANA_NOTTE_DOMENICA",
+          "work_rules.part_time_pay.weekend.supplement_bands.FINE_SETTIMANA_NOTTE_FESTIVO",
+          "work_rules.part_time_pay.weekend.supplement_bands.FINE_SETTIMANA_NOTTE_FESTIVO_RIPOSO",
+          "levels.fixed_allowances.INDENNITA_MANEGGIO_DENARO_VENDITA",
+          "work_rules.subsector_rules.fibre.allowances_by_level.INDENNITA_MANEGGIO_DENARO_VENDITA",
+          "work_rules.subsector_rules.abrasivi.allowances_by_level.INDENNITA_MANEGGIO_DENARO_VENDITA",
+          "apprenticeship.professionalizzante",
+          "apprenticeship.professionalizzante_fibre",
+          "apprenticeship.professionalizzante_abrasivi",
+          "apprenticeship.professionalizzante_lubrificanti",
+          "apprenticeship.professionalizzante_lubrificanti_h",
+          "work_rules.travel_allowance.by_subsector.lubrificanti",
+          "coverage.notes.6.text",
+          "coverage.notes.8.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.14.text",
+          "coverage.notes.18.text",
+          "coverage.notes.24.text",
+          "coverage.notes.25.text",
+          "coverage.notes.28.text",
+          "coverage.notes.34.text",
+          "coverage.notes.36.text",
+          "parameters.health_funds",
+          "work_rules.subsector_rules.abrasivi.time_supplements.role_overtime_bands.OT_ABR_CICLO",
+          "work_rules.subsector_rules.abrasivi.time_supplements.role_overtime_bands.OT_ABR_CICLO_48",
+          "work_rules.subsector_rules.abrasivi.time_supplements.role_overtime_bands.OT_ABR_CICLO_44",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands.OT_LUB_CICLO",
+          "work_rules.union_dues",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.overtime_bands.levels",
+          "work_rules.subsector_rules.lubrificanti.time_supplements.role_overtime_bands.levels"
+        ],
+        "rechecks": [
+          "2026-12-26-ai-chimica-second-reading",
+          "2026-12-26-ai-chimica-health-fund-and-cycle"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://fulcservizi.it/CCNL-chimico-farmaceutico-2019-2022.pdf",
+            "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
+            "sha256": "00f87d6fbef42494d47d90dab50146e353b31cbef4ca1f03d6f7ea37d97546ee"
+          },
+          {
+            "url": "https://www.faschim.it/pdf/pdf_pdf_380104576.pdf",
+            "sha256": "b84d7c2a9979627d88e1403f307de39c7ffedf47f46d102047033d7683c599d8"
+          },
+          {
+            "url": "https://www.faschim.it/pdf/pdf_pdf_193055805.pdf",
+            "sha256": "1dc005fada56402ba53a8e4f8c4f4cc5e39e8ea4bbd8842418ef999173dd50e7"
+          }
+        ],
+        "findings": [
+          "CORRECTED on its reading: the hours added to the programme of the continuous cycle in the Abrasivi and the Lubrificanti e GPL are overtime from the first (art. 8 B 3); the letter of art. 8 cited in note 12; a quotation in note 10. It read the three again.",
+          "CHOICE, declared in the notes: the 46% of the night for the 2x7, though art. 9 names the 3x7 alone; the amount in cifra also on the night overtime of the workers on shifts; the added hours of a week in one count; the overtime of the shifts whole out of the TFR; the 10% of the night watchman in place of the 50%; the 232.41 taken off in the Lubrificanti too; the month of an apprentice that holds the passage, paid at the second period.",
+          "INCOMPLETE, conditions of the sectors the notes do not repeat: they are in the rules of the sector.",
+          "CORRECTED on its reading: the level A of the Lubrificanti e GPL had the overtime bands (p. 78). It read the levels again.",
+          "It went through the four texts in force article by article for a clause with no row: 18 named, the union dues added, the others computed already or paid permits; the profiles of the classification were skimmed.",
+          "CHOICE, declared: the 20 hours of FASCHIM as half of the legal week of 40; 26 and 30% on the hours added to the cycle below the 40th, for which the chapters print no rate of their own; the role of the 3x7 alone for them.",
+          "CHOICE, declared: the union dues on the twelve months alone and in proportion for a part time; the premiums of p. 258 for the level A and the quadri of the Lubrificanti. INCOMPLETE and then completed: note 18 now says which sector each sentence is of.",
+          "The 10% INPS solidarity contribution on FASCHIM and the deduction of the share of the worker are of the law, not on the pages it was given."
+        ]
       }
-    ],
-    "owner": "maintainer",
-    "review_due": "2027-04-30"
+    ]
   }
 }

@@ -456,7 +456,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/chimica-farmaceutica-federchimica",
       "ruleset_version": "2026.2",
-      "source_hash": "377a68ccde73241cc4159e6449e7099a73b07eabaf340e531ddf472f6972001d",
+      "source_hash": "1b3c797e8709c70ce5a33422874794d58462a570a50f8c1f016af3adfdf1bc13",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/chimica-farmaceutica-federchimica.json.gz"
@@ -2938,7 +2938,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "d3e5ccfae00aa72bcfd80d666b7e1804201416da84131eb97905eddae6f82aed",
+      "source_hash": "2289a39d853c99dc419ed5e6f861dac2d764628a6c269dca669fa6e8a612e44a",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/chimica-farmaceutica-federchimica.json.gz",

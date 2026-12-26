@@ -25,6 +25,9 @@ Text of 19 July 2018; TEM of July 2026.  The hour of a D1 is 2,420.26 / 175 =
   Abrasivi have it for the A1 alone, 3,046.98: 121.88.
 - Art. 9 E (p. 50), p. 213 and p. 261: 10%, not 5%, for the hours added to a
   multi-period programme from 37h45 (38) to 40: 30.43, 27.55 and 31.24.
+- Art. 8 B 3 (p. 43), the continuous cycle of the Abrasivi and the Lubrificanti e
+  GPL: "si considera prestazione straordinaria quella aggiuntiva" to the programme,
+  so 26 and 30% before the 40th hour too: two hours 31.56 and 36.92.
 - Chapter XVII, art. 11 (p. 263): the hours of 24 and 31 December past the first
   four are paid once more, with no premium: four hours of a D 56.80, nothing to the
   workers of the continuous cycle.
@@ -318,3 +321,20 @@ def test_the_afternoon_of_24_and_31_december(
     assert _paid(
         work, role=role, level="D", sector="lubrificanti", number=12
     ) == Decimal(paid)
+
+
+@pytest.mark.parametrize(
+    ("sector", "level", "role", "paid"),
+    [
+        pytest.param("abrasivi", "D1", "turno_3x7", "31.56", id="abrasivi"),
+        pytest.param("abrasivi", "D1", "turno_semicontinuo", "26.30", id="abrasivi-5"),
+        pytest.param("lubrificanti", "D", "turno_3x7", "36.92", id="lubrificanti"),
+    ],
+)
+def test_the_hours_added_to_the_cycle_of_a_sector(
+    sector: str, level: str, role: str, paid: str
+) -> None:
+    """Overtime from the first hour, whatever the week holds."""
+    event = _extra(2, before="38")
+
+    assert _paid(event, role=role, level=level, sector=sector) == Decimal(paid)

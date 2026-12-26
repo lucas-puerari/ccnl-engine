@@ -44,6 +44,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
@@ -277,6 +278,23 @@ def test_the_overtime_of_the_lubrificanti(
 ) -> None:
     """Two hours of a level D at 14.20 (p. 258)."""
     assert _paid(_overtime(kind, before), "D", "lubrificanti") == Decimal(paid)
+
+
+@pytest.mark.parametrize(
+    ("level", "sector", "category"),
+    [
+        ("B1", None, "impiegato"),
+        ("A1", "abrasivi", "quadro"),
+        ("A", "lubrificanti", "impiegato"),
+    ],
+    ids=["chimica", "abrasivi", "lubrificanti"],
+)
+def test_the_direttivi_have_no_overtime(
+    level: str, sector: str | None, category: str
+) -> None:
+    """Art. 21 (p. 78): no rate of the CCNL, the caller states what is agreed."""
+    with pytest.raises(MissingRuleError):
+        _paid(_overtime(_O.WEEKDAY, "40"), level, sector, category=category)
 
 
 @pytest.mark.parametrize(

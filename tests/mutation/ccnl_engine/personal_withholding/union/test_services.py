@@ -158,6 +158,12 @@ def test_the_june_reference_starts_in_july(day: date, read_on: date) -> None:
     assert UnionDuesReference.JUNE.on(day) == read_on
 
 
+@pytest.mark.parametrize("day", [date(2026, 1, 1), date(2026, 12, 31)])
+def test_the_december_reference_is_the_end_of_the_year_before(day: date) -> None:
+    """The table of 31 December 2025 counts for the whole of 2026."""
+    assert UnionDuesReference.DECEMBER.on(day) == date(2025, 12, 31)
+
+
 def test_the_june_reference_values_the_base_on_1_june() -> None:
     """1600.00 paid in July at the June table: 16.00."""
     june = _dues(UnionDuesReference.JUNE)

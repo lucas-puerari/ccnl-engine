@@ -1,7 +1,6 @@
 {
   "verification": "verified",
   "axes": [
-    "base_salary",
     "gross",
     "employee_contributions",
     "tax",
