@@ -62,7 +62,7 @@ def yearly_payments(ccnl: CCNL, day: date, *, by_hour: bool) -> Decimal:
     if not by_hour or pay is None:
         return paid
     ratei = (p.rate.value_at(day) for p in pay.percentages if p.code == _RATEI)
-    return paid + (_TWELVE * sum(ratei, _ZERO)).quantize(_CENT)
+    return paid + (_TWELVE * sum(ratei, _ZERO)).quantize(_CENT, ROUND_HALF_UP)
 
 
 def _service_months(hired_on: date, month: date) -> int:
