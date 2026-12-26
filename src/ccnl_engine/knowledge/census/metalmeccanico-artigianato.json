@@ -522,7 +522,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Accords of 10 December 2015, art. 6, and 7 February 2018, point 6 (EBNA 2026, pp. 355 and 360): The contribution to INPS on the benefits of FSBA, which in 2015 the firm advanced and the fund refunded ('con la possibilità di rivalsa dello stesso datore sul Fondo') and which since the Regolamento of 2024 (art. 6) FSBA pays to INPS itself: it is on the benefit of the fund and not on the pay, and not of the firm. The run has no event of the benefit."
+      "remediation": "Accords of 10 December 2015, art. 6, and 7 February 2018, point 6 (EBNA 2026, pp. 355 and 360): The contribution to INPS on the benefits of FSBA, which in 2015 the firm advanced and the fund refunded ('con la possibilità di rivalsa dello stesso datore sul Fondo') and which by the Regolamento of the fund (art. 6, copy of 11 September 2024) FSBA pays to INPS itself: it is on the benefit of the fund and not on the pay, and not of the firm. The run has no event of the benefit."
     },
     {
       "id": "bilateral_funds_part_time_under_20h",
@@ -2966,7 +2966,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Arts. 18 ter, 30 and 30 bis (EBNA 2026, pp. 112, 157, 159-160 and 165): Expenses given back to the worker, not pay: the run posts none and the caller adds what is settled 'unitamente al saldo della retribuzione' (p. 159) to the net. They are the fares and the other costs of a trasferta (p. 159), the journey for a family emergency (p. 160), a dearer meal in the canteen of another firm, up to the meal share of the trasferta, 12.25 (p. 157), the journey of who is called back from the ferie (p. 112), the kilometres of the delivery workers of Odontotecnica 'secondo le tabelle A.C.I.' (p. 165). The run posts the trasferta and the hours of travel."
+      "remediation": "Arts. 18 ter, 30 and 30 bis (EBNA 2026, pp. 112, 157, 159-160 and 165): Expenses given back to the worker, not pay: the run posts none and the caller adds what is settled 'unitamente al saldo della retribuzione' (p. 159) to the net. Among them the fares and the other costs of a trasferta (p. 159), the journey for a family emergency (p. 160), a dearer meal in the canteen of another firm, up to the meal share of the trasferta, 12.25 (p. 157), the journey of who is called back from the ferie (p. 112), the kilometres of the delivery workers of Odontotecnica 'secondo le tabelle A.C.I.' (p. 165). The run posts the trasferta and the hours of travel."
     },
     {
       "id": "travel_allowance_travel_home",
@@ -3116,7 +3116,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 37 (EBNA 2026, p. 171): Art. 37 of 2024 has no rule of its own any more: 'trova applicazione quanto previsto dalla normativa vigente in materia di assenza ingiustificata protratta nel tempo' (art. 26 c. 7-bis D.Lgs. 151/2015). The six months of suspension of the text of 2021 are gone. The days not worked are an unpaid absence and the end is a resignation, both stated by the caller; the notice not given is owed by who resigns (arts. 62 and 67), in the row of the notice."
+      "remediation": "Art. 37 (EBNA 2026, p. 171): Art. 37 of 2024 has no rule of its own any more: 'trova applicazione quanto previsto dalla normativa vigente in materia di assenza ingiustificata protratta nel tempo' (art. 26 c. 7-bis D.Lgs. 151/2015). The six months of suspension of the text of 2021 are gone. The days not worked are an unpaid absence and the end is a resignation, both stated by the caller; the notice not given is owed by who resigns (arts. 62 and 67, and those of the other sectors), in the row of the notice."
     },
     {
       "id": "unpaid_absence_irregular_resignation_accruals",
@@ -3131,7 +3131,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 37 (EBNA 2026, p. 171): the days of the unjustified absence are not among those that count for the thirteenth (art. 29 bis, p. 155): the caller states the absence as one that suspends the accruals (AbsenceEvent.suspends_accrual) and the month loses its twelfth by the general rule. Art. 37 of 2024 has no rule of its own on them."
+      "remediation": "Art. 37 (EBNA 2026, p. 171): the days of the unjustified absence are not among those that count for the thirteenth of the operai (art. 29 bis, p. 155), and art. 29 ter names none for the impiegati: the caller states the absence as one that suspends the accruals (AbsenceEvent.suspends_accrual) and the month loses its twelfth by the general rule. Art. 37 of 2024 has no rule of its own on them."
     },
     {
       "id": "unpaid_absence_permit_in_trasferta",
