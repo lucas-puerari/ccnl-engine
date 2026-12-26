@@ -70,7 +70,7 @@ def test_the_individual_pay_is_in_the_hour_and_not_in_the_premium(
     ("ccnl_id", "level", "paid"),
     [
         ("dmo-federdistribuzione", "IV", "12.00"),
-        ("chimica-affini-pmi-unionchimica", "H", "13.44"),
+        ("chimica-affini-pmi-unionchimica", "H", "12.67"),
     ],
 )
 def test_a_stated_share_of_the_hour_is_the_premium_alone(
@@ -79,8 +79,7 @@ def test_a_stated_share_of_the_hour_is_the_premium_alone(
     """A multiplier of 0.30 stated for four hours, with the superminimo of 168.
 
     DMO leaves the superminimo out of the maggiorazione: 4 x 30% x 1680 / 168.
-    Unionchimica art. 17 divides the whole 1848 of a quadro by 165, not 175:
-    4 x 30% x 11.20.
+    Unionchimica art. 17 counts it, over 175 for a quadro too: 4 x 30% x 1848 / 175.
     """
     ccnl = load_ccnl(ccnl_id)
     chain = MonthlyPayChain(

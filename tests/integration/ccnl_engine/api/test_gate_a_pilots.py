@@ -156,6 +156,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "pulizia-artigianato-confartigianato": frozenset(),
     "acconciatura-estetica-confartigianato": frozenset(),
     "comunicazione-artigianato-confartigianato": frozenset(),
+    "chimica-affini-pmi-unionchimica": frozenset(),
     "informatica-pmi-unimatica": frozenset(),
     "multiservizi-cooperative-confapi": frozenset(),
     "scuole-materne-fism": frozenset(),

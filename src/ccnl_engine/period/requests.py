@@ -103,6 +103,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
         full_time_weekly_hours: Full-time weekly hours, at least ``weekly_hours``;
             ``full_time_week_days`` its days, 5 or 6; ``rota`` a guard's rota.
         qualifying_shifts: Worker in a rotation of 15 ``weekly_shifts``, if known.
+        legacy_pay_element: Whether it keeps an element of a past day, if known.
         work_pattern: Vertical or mixed part time: weekday hours summing to
             ``weekly_hours`` and the months worked.  A regular or termination run of a
             month not worked posts no monthly pay, and the months not worked accrue no
@@ -196,6 +197,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     full_time_week_days: int | None = None
     rota: Rota | None = None
     qualifying_shifts: bool | None = None
+    legacy_pay_element: bool | None = None
     weekly_shifts: int | None = None
     work_pattern: WorkPattern | None = None
     weekly_rest_day: Weekday = Weekday.SUNDAY

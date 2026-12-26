@@ -159,12 +159,12 @@ class TestLoadChimicaAffiniPmiUnionichimica:
         assert ccnl.parameters.hourly_divisor.value_at(date(2026, 9, 1)) == Decimal(175)
 
     def test_chimica_pmi_fixed_allowances(self) -> None:
-        """H has IND_FUN=160.00; E-G AGG_PERSONALE; all art. 32, B-H the cash."""
+        """H has IND_FUN=160.00; all art. 32, B-H the cash; no AGG_PERSONALE."""
         ccnl = load_ccnl("chimica-affini-pmi-unionchimica")
         by_code = {lv.code: lv for lv in ccnl.levels}
         h_val = by_code["H"].fixed_allowances[0].monthly.value_at(date(2026, 9, 1))
         assert h_val == Decimal("160.00")
-        own = {"H": ["IND_FUN"], **{key: ["AGG_PERSONALE"] for key in "EFG"}}
+        own = {"H": ["IND_FUN"]}
         for code, level in by_code.items():
             cash = [] if code == "A" else ["IND_CASSA"]
             expected = [*own.get(code, []), "ELEMENTO_PEREQUATIVO", *cash]

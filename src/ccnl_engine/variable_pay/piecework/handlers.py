@@ -1,7 +1,8 @@
 """Handler of the piecework: the profit, topped up to the minimum of the CCNL.
 
 The profit is pay of the period: it enters the INPS and IRPEF bases and, being
-no occasional sum, the TFR base (art. 2120 c. 2 c.c.).
+no occasional sum, the TFR base (art. 2120 c. 2 c.c.), but for a CCNL that leaves it
+out.
 """
 
 from __future__ import annotations
@@ -25,6 +26,7 @@ from ccnl_engine.pay_item.services import (
 )
 from ccnl_engine.variable_pay.piecework.inputs import FEATURE
 from ccnl_engine.variable_pay.piecework.rules import piecework_floor, piecework_rules
+from ccnl_engine.variable_pay.tfr.rules import piecework_in_tfr
 
 if TYPE_CHECKING:
     from datetime import date
@@ -194,7 +196,7 @@ def _handle_piecework(event: PieceworkEvent, ctx: _EventHandlerCtx) -> EventEffe
             for item in items
         ],
         inps_delta=inps,
-        tfr_delta=tfr,
+        tfr_delta=tfr if piecework_in_tfr(ctx.hourly.ccnl) else _ZERO,
         irpef_delta=irpef,
         decisions=[decision],
         issues=[

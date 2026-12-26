@@ -162,7 +162,7 @@ does not report its gap as well.
 
 A `derived` rule (taken from a cited document location, with no recorded
 human check) lowers the evidence axis but does not block on its own. Only
-<!-- trust:rules-verified -->9981<!-- /trust:rules-verified --> payable rules of
+<!-- trust:rules-verified -->9983<!-- /trust:rules-verified --> payable rules of
 the bundle are `verified`, so requiring `verified` would block almost every
 result; the evidence axis keeps the difference visible instead.
 
@@ -291,7 +291,7 @@ blocks the runs after it and the conguaglio of its year
 ## Model limitations
 
 A known simplification of the model is data, not a comment. The registry has
-<!-- trust:limitations-total -->215<!-- /trust:limitations-total --> `ModelLimitation`
+<!-- trust:limitations-total -->213<!-- /trust:limitations-total --> `ModelLimitation`
 entries: one per `simplification` note of a CCNL file that can move an
 amount, and <!-- trust:limitations-engine -->36<!-- /trust:limitations-engine -->
 engine limitations of code paths several CCNLs share
@@ -308,12 +308,12 @@ limits, the `rulesets` and dates it affects, a `monetary_impact` (`yes`,
 `no`, `unknown`), a `status` (`open`, `resolved`), its `source` and a
 `remediation`.
 
-The <!-- trust:simplification-notes -->228<!-- /trust:simplification-notes -->
+The <!-- trust:simplification-notes -->225<!-- /trust:simplification-notes -->
 simplification notes of the bundle each state their impact on what the engine
 computes from the bundle:
 <!-- trust:simplification-yes -->118<!-- /trust:simplification-yes --> `yes`,
-<!-- trust:simplification-unknown -->61<!-- /trust:simplification-unknown --> `unknown`
-and <!-- trust:simplification-no -->49<!-- /trust:simplification-no --> `no` (the
+<!-- trust:simplification-unknown -->59<!-- /trust:simplification-unknown --> `unknown`
+and <!-- trust:simplification-no -->48<!-- /trust:simplification-no --> `no` (the
 engine refuses the case, or takes the value from the caller). A file whose
 note can move an amount without declaring a limitation does not load, so the
 bundle build fails on an unmapped note.
@@ -330,7 +330,8 @@ classifies it by obligation:
   limitation needs an overtime event);
 - the run date, contract type, level, worker category, run kind and seniority
   fall within its `applies_when` scope (an unknown category or seniority does
-  not rule a run out);
+  not rule a run out; one scoped by `hired_by` concerns only who was hired by
+  that day, or whose `Employment.legacy_pay_element` is `True`);
 - an engine limitation applies only when the run takes its code path, and the
   run records the traversal (an apprentice in a midpoint period of a CCNL
   whose midpoint components are unsourced);
@@ -480,7 +481,7 @@ Both modes compute the same amounts.
 
 An operational engine returns the result with its blockers instead of
 refusing before the calculation, so the amounts and every other blocker stay
-inspectable. With <!-- trust:readiness-production -->27<!-- /trust:readiness-production -->
+inspectable. With <!-- trust:readiness-production -->28<!-- /trust:readiness-production -->
 `production` rulesets, only those CCNLs are payable in operational mode: the
 gate opens one CCNL at a time, as each is promoted.
 

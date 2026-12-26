@@ -14,7 +14,6 @@ from ccnl_engine.event.facade import OvertimeEvent
 from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.variable_pay.travel.agreed.rules import clause_of
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from ccnl_engine.working_time.week.role.rules import role_week_of
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
@@ -255,40 +254,11 @@ def fund_subsector_issue(ctx: RunContext) -> CalculationIssue | None:
     )
 
 
-def role_week_subsector_issue(ctx: RunContext) -> CalculationIssue | None:
-    """Return the notice of a role whose clause a sub-sector has elsewhere.
-
-    Returns:
-        A notice naming the text not held, for a worker of the role whose
-        employer states no sub-sector, else ``None``: the run pays him by the
-        clause of the CCNL, and one of that sub-sector is refused.
-    """
-    week = role_week_of(ctx.contract.ccnl)
-    if week is None or not week.elsewhere or ctx.request.employer.subsector:
-        return None
-    if week.role not in ctx.request.held_roles:
-        return None
-    names = "; ".join(f"{code}: {text}" for code, text in week.elsewhere.items())
-    return CalculationIssue(
-        code="role_week_subsector_unstated",
-        capability="worker_category",
-        message=(
-            f"the week and the rates of a {week.role!r} worker are those of "
-            f"{ctx.contract.ccnl.meta.ccnl_id}; a sub-sector has its own in a text "
-            f"that is not held ({names}): state EmployerProfile.subsector when "
-            "the employer is of it, and the run is refused"
-        ),
-        status=CalculationStatus.FINAL,
-        cause=IssueCause.CONDITION,
-        blocks=False,
-    )
-
-
 def subsector_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
     """Return the sub-sector issues of the run.
 
     Returns:
-        Those of the premiums, trasferta, sickness, funds and role week.
+        Those of the premiums, trasferta, sickness and funds.
     """
     return (
         subsector_issue(ctx),
@@ -296,5 +266,4 @@ def subsector_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         travel_role_issue(ctx),
         sickness_subsector_issue(ctx),
         fund_subsector_issue(ctx),
-        role_week_subsector_issue(ctx),
     )

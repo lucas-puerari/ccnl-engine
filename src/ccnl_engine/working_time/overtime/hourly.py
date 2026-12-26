@@ -8,11 +8,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.event.standard.handlers import _standard_event_gross
 from ccnl_engine.variable_pay.piecework.rules import piecework_in_premiums
-from ccnl_engine.working_time.hourly.components import (
-    holds_hour_only,
-    on_shift,
-    premium_divisor,
-)
+from ccnl_engine.working_time.hourly.components import holds_hour_only, on_shift
 from ccnl_engine.working_time.hourly.policies import BASE_PATH
 
 #: Reason of the decision of an overtime hourly rate derived from the CCNL.
@@ -35,8 +31,7 @@ def _restated(multiplier: Decimal, day: date, hourly: HourlyTerms) -> Decimal:
     Commercio art. 149 pays the hour at the retribuzione di fatto (the
     individual elements included) and the maggiorazione on the normale
     retribuzione (without them): ``hours x rate x restated`` is the hour
-    plus the maggiorazione on its own base.  Unionchimica art. 17 divides
-    the pay of the quadri by 165 for the maggiorazione, 175 for the hour.
+    plus the maggiorazione on its own base.
 
     Returns:
         :func:`_on_premium_base` of ``normale / fatto``, unrounded.
@@ -53,14 +48,13 @@ def _premium_apart(
     """Return whether the maggiorazione is measured on another rate than the hour.
 
     Returns:
-        ``True`` with a divisor of the maggiorazioni for the level, or with
-        elements the CCNL counts in the hour only, or for a
+        ``True`` with elements the CCNL counts in the hour only, or for a
         pieceworker, whose minimum profit is in the maggiorazione; ``False`` when
         ``band`` puts the maggiorazione on the pay of the hour.
     """
     if band is not None and band.premium_on_actual_pay:
         return False
-    if premium_divisor(hourly.level, day) or piecework_in_premiums(hourly, day):
+    if piecework_in_premiums(hourly, day):
         return True
     return holds_hour_only(hourly.supplements, base)
 

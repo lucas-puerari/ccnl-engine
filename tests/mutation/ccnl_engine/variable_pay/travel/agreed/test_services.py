@@ -58,6 +58,7 @@ def _request(
         "PeriodCalculationRequest",
         SimpleNamespace(
             level_code=level,
+            roles=None,
             agreed_diaria_average=Decimal(average),
             agreed_diaria_days=None if days is None else Decimal(days),
             events=events,

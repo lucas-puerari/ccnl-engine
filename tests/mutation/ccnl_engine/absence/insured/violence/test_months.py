@@ -260,3 +260,12 @@ def test_a_quota_by_the_hour_has_no_saturdays_to_add() -> None:
     hours, _ = part_month_of_leave(_pay(), firm, others=inps)
     month, _ = part_month_of_leave(_pay(), whole, others=(date(2026, 7, 1),))
     assert (hours, month) == (Decimal(120), Decimal(173))
+
+
+def test_the_tfr_holds_the_piecework_unless_the_ccnl_leaves_it_out() -> None:
+    """The pay of the days keeps it in both cases."""
+    out = replace(_pay(), piecework_in_tfr=False)
+
+    assert _pay().tfr_piecework == {_MARCH: Decimal(12)}
+    assert out.tfr_piecework == {}
+    assert out.piecework == {_MARCH: Decimal(12)}

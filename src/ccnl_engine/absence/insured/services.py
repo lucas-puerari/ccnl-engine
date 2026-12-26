@@ -25,6 +25,7 @@ from ccnl_engine.variable_pay.reflection.services import (
     run_shift_average,
     suspension_share,
 )
+from ccnl_engine.variable_pay.tfr.rules import piecework_in_tfr
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -225,6 +226,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
             agreed_share=run_pay_share(ctx),
             tfr_share=suspension_share(ctx),
             piecework=sick.piecework,
+            piecework_in_tfr=piecework_in_tfr(ccnl),
         )
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     record = None

@@ -12,7 +12,11 @@ import pytest
 from pydantic import ValidationError
 
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.sickness.cumulation.exclusions import CountExclusions, excluded_days
+from ccnl_engine.sickness.cumulation.exclusions import (
+    CountExclusions,
+    excluded_days,
+    therapy_in_full,
+)
 from ccnl_engine.sickness.models import SicknessEpisode
 
 _RULES = load_ccnl("esercizi-cinematografici-anec").work_rules
@@ -120,3 +124,27 @@ def test_the_days_of_a_serious_illness_go_together(
             serious_max_days=most,
             provenance=_OTHER.provenance,
         )
+
+
+def test_a_therapy_day_in_full_needs_the_clause_and_the_day() -> None:
+    """Only a stated day of a CCNL that pays it whole."""
+    assert _OTHER is not None
+    whole = _OTHER.model_copy(update={"therapy_in_full": True})
+    day, other_day = date(2026, 3, 6), date(2026, 3, 7)
+    episode = _episode(date(2026, 3, 1), date(2026, 3, 31), therapy=(day,))
+    plain = _episode(date(2026, 3, 1), date(2026, 3, 31))
+
+    assert therapy_in_full(whole, episode, day)
+    assert not therapy_in_full(whole, episode, other_day)
+    assert not therapy_in_full(whole, plain, day)
+    assert not therapy_in_full(_OTHER, episode, day)
+    assert not therapy_in_full(None, episode, day)
+
+
+def test_therapies_in_full_are_therapies_left_out() -> None:
+    """The pay in full needs the days out of the counts."""
+    assert _OTHER is not None
+    data = _OTHER.model_dump() | {"therapy_days": False, "therapy_in_full": True}
+
+    with pytest.raises(ValidationError, match="therapy_in_full needs therapy_days"):
+        CountExclusions.model_validate(data)
