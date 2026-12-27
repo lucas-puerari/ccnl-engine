@@ -337,11 +337,13 @@
         "section": "2023 Congedo malattia figlio"
       },
       "discriminant": "unpaid",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules.reasons",
+      "calculation": "Unpaid absence excludes ferie, extra months and TFR",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_child_sickness_text.py::test_a_month_caring_for_a_sick_child_excludes_deferred_pay"
+      ],
+      "remediation": "Recheck the linked test against the cited clause when the text changes",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1191,11 +1193,13 @@
         "section": "Art. 125"
       },
       "discriminant": "ordinary_comporto_240_days",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Bundle records 240 days; collect a specific comporto cap test distinct from the 180 paid days.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.sickness_rules",
+      "calculation": "240 calendar-year days of job preservation, 180 paid days",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_comporto_text.py::test_ordinary_comporto_outlasts_the_paid_period"
+      ],
+      "remediation": "Recheck the linked test against the cited clause when the text changes",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1747,9 +1751,9 @@
       "discriminant": "documented_costs",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Reimburse documented eligible fares, meals and lodging and extra travel distance, without treating reimbursement as wages.",
+      "remediation": "Art. 100, 2013 PDF p. 69: 'al rimborso delle spese effettive di viaggio con i mezzi autorizzati;' and 'al rimborso delle spese vive di vitto regolarmente documentate'. These are reimbursement of actual documented third-party costs, not compensation or a computable contractual wage rate; analytic reimbursements remain outside the payroll calculation. The distinct 30% mission allowance is implemented separately.",
       "origin": "text",
       "links": {
         "limitations": [],

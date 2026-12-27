@@ -1504,6 +1504,28 @@
           "The signed 2023 p. 38 table gives the seven minima before the 2024 renewal. Level 6 changes by EUR 242.38 at December 2026, versus EUR 200 for level 4."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-assiv-child-sickness",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Replacement child illness leave on signed renewal page 42 versus the unpaid absence treatment",
+        "checked": [
+          "work_rules.absence_rules",
+          "census.child_sickness_leave_unpaid"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "The signed text excludes ferie, extra months and TFR accrual, not seniority. It states no salary during the leave."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -3741,7 +3763,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "f6528390d3cb483f0b91e7f7dcee492fb2e3b588e957ba3f55712e46547ee8be",
+    "source_hash": "6fe778158d86675205d19c8c8caa57b8a72a4a8365f74495163139b269472705",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4282,6 +4304,36 @@
               "verified_at": "2026-12-27T15:28:45.183188+00:00",
               "verification_status": "verified",
               "review_id": "2026-12-10-ai-vigilanza-privata-assiv-hv17-texts"
+            }
+          }
+        },
+        {
+          "reason": "child_sickness",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+                "title": "Renewal 30 May 2023, replacement articles, CNEL 229029",
+                "kind": "altro",
+                "url": "https://www.cnel.it/Archivio-Contratti",
+                "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+              },
+              "page": "42",
+              "section": "Articolo ... - Congedo per la malattia del figlio",
+              "quote": "(1) Entrambi i genitori, alternativamente, hanno diritto di assentarsi dal lavoro per periodi corrispondenti alle malattie di ciascun figlio di età non superiore a tre anni. (2) Ciascun genitore, alternativamente, ha altresì diritto di assentarsi dal lavoro, nel limite di cinque giorni lavorativi all'anno, per le malattie di ogni figlio di età compresa fra i tre e gli otto anni. (3) | periodi di congedo per malattia del bambino sono computati nell’anzianità di servizio, esclusi gli effetti relativi alle ferie, alle mensilità supplementari e al trattamento di fine rapporto."
+            },
+            "transformation": "No salary is stipulated for this leave: deduct days without pay. Keep service seniority, but suspend ferie and extra-month accrual, and exclude these days from the TFR base. The caller verifies the child age and five-day annual limit for ages three through eight.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T16:46:14.536120+00:00",
+              "effective_from": "2023-06-01",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T16:46:14.536120+00:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-assiv-child-sickness"
             }
           }
         }
