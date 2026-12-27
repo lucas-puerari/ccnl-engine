@@ -1237,6 +1237,17 @@
       "requirement_ids": [
         "renewal_2024_pre_tranche_minima"
       ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "stone_personal_family",
+      "clause": "Arts. 67 and 69 bis",
+      "text": 0,
+      "page": 65,
+      "quote": "I periodi di aspettativa di cui agli articoli 67 e 68 non sono retribuiti e non devono comportare alcun onere per l’azienda, incluso il trattamento di fine rapporto.",
+      "requirement_ids": [
+        "unpaid_leave_stone_personal_family"
+      ]
     }
   ],
   "exclusions": [

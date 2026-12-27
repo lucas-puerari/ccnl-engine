@@ -1837,6 +1837,23 @@
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_renewal_text.py::test_renewal_keeps_the_minimum_before_the_first_tranche[5-pmi-1584.71-1639.71]"
       ],
       "remediation": ""
+    },
+    {
+      "id": "unpaid_leave_stone_personal_family",
+      "institute": "unpaid_leave",
+      "variant": "stone_personal_family",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Arts. 67 and 69 bis, PDF p. 65"
+      },
+      "discriminant": "documented and approved stone personal or family leave, caller states unpaid dates and accrual suspension",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.leave_rules.ferie_accrual",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_stone_personal_family_leave_excludes_ferie_and_tfr"
+      ],
+      "remediation": ""
     }
   ]
 }

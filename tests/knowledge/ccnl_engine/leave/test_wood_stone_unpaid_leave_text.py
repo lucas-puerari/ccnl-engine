@@ -54,3 +54,37 @@ def test_rehabilitation_leave_does_not_accrue_ferie(sector: str, level: str) -> 
     )
     (earned,) = [b for b in ordinary.leave_balances if b.bucket is LeaveBucket.FERIE]
     assert Decimal(earned.accrued).quantize(Decimal("0.0001")) == Decimal("1.6667")
+
+
+def test_stone_personal_family_leave_excludes_ferie_and_tfr() -> None:
+    """Art. 67 and 69 bis p. 65: no wage or TFR on a full unpaid month.
+
+    Stone level 5 is EUR 1,718.71 in March 2026; without the leave it
+    earns 160/12/8 = 1.6667 ferie days. The employer pays no wages for
+    the 22 working days away and has no TFR cost on those wages.
+    """
+    employer = EmployerProfile(headcount=Headcount(20), subsector="lapidei")
+    period = EmploymentPeriod(date(2024, 1, 1))
+    leave = AbsenceEvent(
+        date(2026, 3, 1),
+        Decimal(176),
+        end_date=date(2026, 3, 31),
+        working_days=22,
+        no_pay_due=True,
+        suspends_accrual=True,
+    )
+    result = commercio_run(
+        leave,
+        month=3,
+        employer=employer,
+        ccnl_id=_ID,
+        level_code="5",
+        category=WorkerCategory.OPERAIO,
+        employment_period=period,
+    )
+    (ferie,) = [b for b in result.leave_balances if b.bucket is LeaveBucket.FERIE]
+    assert Decimal(ferie.accrued) == 0
+    assert sum(
+        (e.amount for e in result.ledger_entries if e.account == "tfr_accrual"),
+        Decimal(0),
+    ) == 0
