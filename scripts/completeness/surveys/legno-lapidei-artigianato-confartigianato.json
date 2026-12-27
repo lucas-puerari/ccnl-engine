@@ -1458,6 +1458,17 @@
       "requirement_ids": [
         "entry_pay_lapidei_reinsertion_2018"
       ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "delegated_2022",
+      "clause": "Art. 12 - Delega sindacale",
+      "text": 7,
+      "page": 6,
+      "quote": "La delega dovrà specificare le generalità del lavoratore, l’indicazione dell’organizzazione sindacale cui l’azienda dovrà versare il contributo nonché la misura dello stesso che è commisurato all’1% di paga basa e contingenza in vigore al 1° Gennaio di ogni anno.",
+      "requirement_ids": [
+        "union_dues_delegated_2022"
+      ]
     }
   ],
   "exclusions": [

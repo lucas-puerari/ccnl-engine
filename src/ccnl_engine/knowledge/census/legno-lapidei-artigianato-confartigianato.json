@@ -2158,6 +2158,24 @@
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_reinsertion_text.py::test_reinsertion_sector_ladder[lapidei]"
       ],
       "remediation": "2018 renewal PDF p. 20: \"Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto.\" Caller attests the reinsertion contract; only the lapidei ladder is used."
+    },
+    {
+      "id": "union_dues_delegated_2022",
+      "institute": "union_dues",
+      "variant": "delegated_2022",
+      "source": {
+        "document_id": "cnel-151126-legno-lapidei-2022",
+        "section": "Art. 12 PDF p. 6"
+      },
+      "discriminant": "delegated_2022",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.union_dues",
+      "calculation": "union_dues",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_wood_stone_union_dues_text.py::test_signed_delegation_withholds_the_stated_january_amount",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_wood_stone_union_dues_text.py::test_unknown_delegation_amount_blocks_withholding"
+      ],
+      "remediation": "2022 renewal Art. 12 PDF p. 6: \"La delega dovrà specificare le generalità del lavoratore, l’indicazione dell’organizzazione sindacale cui l’azienda dovrà versare il contributo nonché la misura dello stesso che è commisurato all’1% di paga basa e contingenza in vigore al 1° Gennaio di ogni anno.\" The caller supplies EUR 16.40 for wood D in January 2026 (1% of EUR 1,639.71). Withhold only when a delegation exists; ask for an unstated amount."
     }
   ]
 }
