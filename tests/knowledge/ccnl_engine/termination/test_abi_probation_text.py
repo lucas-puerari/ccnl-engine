@@ -12,6 +12,7 @@ from datetime import date
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.period.inputs import DismissalGround
 from ccnl_engine.inputs import TerminationCause, WorkerCategory
 from tests.knowledge.ccnl_engine.termination.builders import Leaver, decision, terminate
 
@@ -47,7 +48,7 @@ def test_employer_notice_by_area_and_service(
         TerminationCause.DISMISSAL,
         years * 12,
         WorkerCategory.QUADRO if level.startswith("QD") else WorkerCategory.IMPIEGATO,
-        ground="justified_reason",
+        ground=DismissalGround.JUSTIFIED_REASON,
     )
     assert band is not None
     assert (band.months, band.days) == (months, days)
