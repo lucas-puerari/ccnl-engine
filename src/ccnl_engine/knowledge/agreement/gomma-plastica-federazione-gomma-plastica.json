@@ -157,7 +157,7 @@
       },
       {
         "kind": "info",
-        "text": "Art. 32, base PDF pp. 60-61: paid interruption at most 60 minutes and paid retained presence beyond 60 minutes; caller omits unpaid absence events for these hours. Recoverable hours within 30 days are stated as OvertimeEvent with multiplier 1. EUR 9.33 per recovered hour at level I in January 2026. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4. Transformation: normal hourly pay (EUR 1,614.73 / 173); no overtime premium.",
+        "text": "Art. 32, base PDF pp. 60-61: at most 60 minutes of force-majeure interruption stays paid ONLY for Gruppo 3; if kept at the plant during an interruption longer than 60 minutes all presence hours are paid without a group restriction; caller omits unpaid absence events only for eligible hours. Recoverable hours within 30 days are stated as OvertimeEvent with multiplier 1. EUR 9.33 per recovered hour at level I in January 2026. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4. Transformation: normal hourly pay (EUR 1,614.73 / 173); no overtime premium.",
         "capability": "base_salary",
         "provenance": {
           "status": "verified",
@@ -173,7 +173,7 @@
             "section": "Art. 32 cc. 1-3",
             "quote": "È ammesso per tutti i lavoratori il recupero a regime normale delle ore di\nlavoro perdute per causa di forza maggiore o per interruzioni di lavoro con-\ncordate tra le Organizzazioni sindacali periferiche di categoria."
           },
-          "transformation": "Keep base pay for short force-majeure interruptions or worker held on site; caller records recovery within 30 days as an ordinary-rate event with multiplier 1; EUR 9.33 per hour at level I.",
+          "transformation": "Keep base pay for short force-majeure interruptions only for Gruppo 3; pay presence over 60 minutes when held on site for any group. Caller records recovery within 30 days as an ordinary-rate event with multiplier 1; EUR 9.33 per hour at level I.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -1674,7 +1674,7 @@
           }
         ],
         "findings": [
-          "An hour paid while retained on site does not reduce regular pay; one hour recovered at normal rate adds EUR 9.33 at level I."
+          "Art. 32 c. 1 restricts paid interruptions of at most 60 minutes to Gruppo 3; c. 2 pays retained presence beyond 60 minutes without that restriction. Other workers' short interruption is not automatically paid. An hour recovered at normal rate adds EUR 9.33 at level I."
         ],
         "outcome": "confirmed"
       },
@@ -6592,7 +6592,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "ac4a935c04266bdcfa98194e4d816da520575e67f015641ae1ec5c7362209a95",
+    "source_hash": "b2477afd66f5efbf7ef1b4488661c4877f9d4c3e658fd2e05359231c0c5e5804",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

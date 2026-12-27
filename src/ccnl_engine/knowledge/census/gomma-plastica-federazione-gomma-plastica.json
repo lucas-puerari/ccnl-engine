@@ -290,7 +290,7 @@
         "tests/knowledge/ccnl_engine/absence/test_rubber_interruption_text.py::test_a_worker_kept_at_the_plant_retains_whole_pay",
         "tests/knowledge/ccnl_engine/absence/test_rubber_interruption_text.py::test_recovered_force_majeure_hour_is_at_normal_rate"
       ],
-      "remediation": "Signed base Art. 32 PDF pp. 60-61: retained presence paid; short interruption does not reduce salary; caller states recovery hours at normal rate within 30 days."
+      "remediation": "Signed base Art. 32 cc. 1-2 PDF pp. 60-61: 'Per i lavoratori di cui al Gruppo 3)' qualifies only the at-most-60-minute force-majeure interruption; Gruppi 1-2 are not automatically paid for that short interruption. When held in the plant for an interruption beyond 60 minutes, all groups receive pay for every hour present. Recovery for all workers within 30 days, at most one hour daily, is at normal rate (EUR 9.33 at I in January 2026)."
     },
     {
       "id": "bonus_pdr_company",
