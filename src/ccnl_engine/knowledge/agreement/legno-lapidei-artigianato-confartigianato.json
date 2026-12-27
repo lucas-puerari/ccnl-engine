@@ -1990,6 +1990,22 @@
           "Only the wood article awards 8% on up to four ordinary Saturday hours. The stone article has no such line; remove EUR 3.95 per four stone 5 hours at January 2026 salary EUR 1,718.71 / 174. Stone sixth-day overtime at 28%/50% remains distinct."
         ],
         "sources": []
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-night-holiday-overtime",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Signed 2014 art. 29 p. 32, wood festive night overtime, compared with art. 29 bis stone.",
+        "outcome": "corrected",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.subsector_rules"
+        ],
+        "findings": [
+          "Wood says 'lavoro straordinario festivo notturno 60%'; previously night-holiday overtime without a caller multiplier was blocked, while a caller using the holiday overtime 50% would get EUR 14.14. One D hour in January 2026 now earns EUR 15.08 (EUR 1,639.71 / 174). Stone has no combined night-festivo band and still requires a caller multiplier; 1.50 gives EUR 14.82 at level 5."
+        ],
+        "sources": []
       }
     ]
   },
@@ -9098,7 +9114,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "c6a0dcee75c1fb2f866bb805c3b1bd9405c576476d83fdd9f9d9706c9183b0ca",
+    "source_hash": "41bddf817958d0094a63c43417d40fed45ed9d09ced055edd36f8c0e47e075f0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9353,6 +9369,52 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+            }
+          }
+        },
+        {
+          "code": "OT_LEGNO_FESTIVO_NOTTURNO",
+          "description": "Legno: straordinario festivo notturno, 60%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-25",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "legno"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-f060-83",
+                "title": "CCNL Legno e Lapidei artigianato 25 marzo 2014",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+              },
+              "page": "32",
+              "section": "Art. 29, settore Legno",
+              "quote": "- lavoro straordinario festivo 50%; - lavoro straordinario festivo notturno 60%."
+            },
+            "transformation": "Wood only: pay the night-holiday overtime hour plus 60% of hourly pay; stone has no corresponding combined band and retains its separate 50% lines.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T15:28:03Z",
+              "effective_from": "2014-03-25",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T15:28:03Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-wood-stone-night-holiday-overtime"
             }
           }
         },
@@ -11692,6 +11754,52 @@
                   "verified_at": "2026-12-04T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+                }
+              }
+            },
+            {
+              "code": "OT_LEGNO_FESTIVO_NOTTURNO",
+              "description": "Legno: straordinario festivo notturno, 60%",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2014-03-25",
+                    "valid_until": null,
+                    "value": "0.60"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "night_holiday"
+              ],
+              "subsectors": [
+                "legno"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno e Lapidei artigianato 25 marzo 2014",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "32",
+                  "section": "Art. 29, settore Legno",
+                  "quote": "- lavoro straordinario festivo 50%; - lavoro straordinario festivo notturno 60%."
+                },
+                "transformation": "Wood only: pay the night-holiday overtime hour plus 60% of hourly pay; stone has no corresponding combined band and retains its separate 50% lines.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T15:28:03Z",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T15:28:03Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-night-holiday-overtime"
                 }
               }
             },

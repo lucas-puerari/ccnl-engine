@@ -200,6 +200,27 @@ def test_stone_ordinary_overtime_does_not_take_wood_tier() -> None:
     assert _difference("5", event) == Decimal("50.57")
 
 
+def test_wood_night_holiday_overtime_sixty_percent() -> None:
+    """Signed art. 29 p. 32: 'lavoro straordinario festivo notturno 60%'.
+
+    One D hour, EUR 1639.71 / 174 * 1.60 = EUR 15.08, formerly
+    EUR 14.14 at the default 50%; not the stone art. 29 bis rate.
+    """
+    event = OvertimeEvent(
+        date(2026, 1, 6), hours=Decimal(1), kind=OvertimeKind.NIGHT_HOLIDAY
+    )
+    assert _difference("D", event) == Decimal("15.08")
+    with pytest.raises(MissingRuleError):
+        _difference("5", event)
+    stone = OvertimeEvent(
+        date(2026, 1, 6),
+        hours=Decimal(1),
+        kind=OvertimeKind.NIGHT_HOLIDAY,
+        multiplier=Decimal("1.50"),
+    )
+    assert _difference("5", stone) == Decimal("14.82")
+
+
 def test_wood_weekday_overtime() -> None:
     """Art. 29: 8 * (1639.71 / 174) * 1.28 = EUR 96.50."""
     assert _difference("D", OvertimeEvent(_DAY, hours=Decimal(8))) == Decimal("96.50")
