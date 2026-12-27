@@ -117,6 +117,37 @@
           "remediation": "Resolved: art. 39 bands by seniority and category (review of 2026-12-04).",
           "status": "resolved"
         }
+      },
+      {
+        "kind": "info",
+        "text": "SHIFT RETENTION (Art. 26, signed base PDF p. 58): Ai lavoratori che si siano avvicendati su tre o su due turni per oltre 20 anni, qualora vengano definitivamente spostati ad orari diurni, sarà riconosciuto “ad personam” un importo in cifra corrispondente all'80% dell'eventuale conseguente perdita di guadagno calcolata in base alla maggiorazione a tale titolo mediamente realizzata negli ultimi tre anni precedenti la decorrenza dell'“ad personam” stesso. After over 20 years on two or three shifts and six months permanently on days, the caller states 80% of the lost three-year average as IndividualElement(code=\"ad_personam_turni\", extra_months=True, tfr_relevant=True). Art. 57 p. 87 includes this amount in TFR. EUR 100 monthly lost at level I: EUR 80 retained. On renewed shifts the caller states only the higher sum. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4. Transformation: three-year average and employment history are caller-stated, not invented by payroll.",
+        "capability": "base_salary",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b371-138012",
+              "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+              "kind": "cnel",
+              "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+              "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+            },
+            "page": "58, 87",
+            "section": "Art. 26, Mantenimento delle maggiorazioni per lavoro a turni; Art. 57",
+            "quote": "Ai lavoratori che si siano avvicendati su tre o su due turni per oltre 20 anni, qualora vengano definitivamente spostati ad orari diurni, sarà riconosciuto “ad personam” un importo in cifra corrispondente all'80% dell'eventuale conseguente perdita di guadagno calcolata in base alla maggiorazione a tale titolo mediamente realizzata negli ultimi tre anni precedenti la decorrenza dell'“ad personam” stesso."
+          },
+          "transformation": "The caller states the qualified lost average of the prior three years and the resulting 80% as an IndividualElement with extra_months and TFR relevance; EUR 100 lost means EUR 80 paid at level I.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T15:39:35+01:00",
+            "effective_from": "2020-09-16",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T15:39:35+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-rubber-shift-retained"
+          }
+        }
       }
     ]
   },
@@ -1247,6 +1278,27 @@
         ],
         "findings": [
           "After over 15 years, once the move has lasted six months, 80% of the caller-stated loss on a three-year average is retained, in the 13th and TFR. EUR 100 lost produces EUR 80 monthly, EUR 60 for nine twelfths of the 13th. No stacking with piecework on return."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-shift-retained",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T15:38:45+01:00 with signed base Art. 26, PDF p. 58, and Art. 57 p. 87.",
+        "checked": [
+          "coverage.notes[-1]"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "More than 20 years of shifts, permanent removal after six months, 80% of loss measured from the preceding three years. EUR 100 monthly loss yields EUR 80 as an individual element."
         ],
         "outcome": "confirmed"
       }
@@ -5285,7 +5337,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "840fed354a02e7a05701ee4a8877e3d28449025253c25691607a05942fce1868",
+    "source_hash": "ac1e35dc5c64bfa05167491df67460bb1b5cfb672e8bee3583d37f3ba8c60810",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

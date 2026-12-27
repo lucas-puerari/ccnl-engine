@@ -796,9 +796,9 @@
       "id": "shift_work",
       "variant": "retained_80_percent",
       "clause": "Art. 26",
-      "text": 0,
-      "page": 40,
-      "quote": "sarà riconosciuto “ad personam” un importo in cifra corrispondente all'80%",
+      "text": 3,
+      "page": 58,
+      "quote": "Ai lavoratori che si siano avvicendati su tre o su due turni per oltre 20 anni, qualora vengano definitivamente spostati ad orari diurni, sarà riconosciuto “ad personam” un importo in cifra corrispondente all'80% dell'eventuale conseguente perdita di guadagno calcolata in base alla maggiorazione a tale titolo mediamente realizzata negli ultimi tre anni precedenti la decorrenza dell'“ad personam” stesso.",
       "requirement_ids": [
         "shift_work_retained_80_percent"
       ]

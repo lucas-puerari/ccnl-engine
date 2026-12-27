@@ -1143,9 +1143,11 @@
       "discriminant": "retained_80_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 26 variant retained_80_percent and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_shift_retention_text.py::test_eighty_percent_of_lost_shift_pay_survives"
+      ],
+      "remediation": "Signed base Art. 26, PDF p. 58, Art. 57 p. 87: caller supplies the qualified three-year average loss, 80% of which is retained as a non-absorbable, extra-month and TFR-relevant IndividualElement."
     },
     {
       "id": "sickness_apprentice",
