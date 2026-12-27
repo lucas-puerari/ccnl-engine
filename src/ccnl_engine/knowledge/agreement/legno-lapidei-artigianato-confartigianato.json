@@ -2166,7 +2166,7 @@
             "published_on": "2024-03-21",
             "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
           },
-          "page": "2-5",
+          "page": "3",
           "section": "Nuovo Art. 44 Salario Minimo Contrattuale Nazionale, Retribuzione tabellare - Imprese Artigiane",
           "quote": "D 1494,71 55 1549,71"
         },
@@ -2215,8 +2215,8 @@
             "published_on": "2024-03-21",
             "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
           },
-          "page": "2, 5, 7, 10",
-          "section": "Retribuzione tabellare - Imprese Artigiane e Piccole e Medie Imprese, column Tabellare al 29/02/2024",
+          "page": "2-3, 5, 7-8, 10",
+          "section": "Retribuzione tabellare - artisan and PMI, before first tranche column",
           "quote": "D 1494,71 55 1549,71; 5 1573,71 55 1628,71; D 1505,71 55 1560,71; 5 1584,71 55 1639,71"
         }
       }
@@ -7960,7 +7960,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "d5fa2ebd336866ad8933fbfc2aae61d9c93dc0446b4d697ff966da3487fe6754",
+    "source_hash": "e09bd03790cc3ea87d1c1faf2ffa1443c5cb46f4388393f6f731659bb99b5cdd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
