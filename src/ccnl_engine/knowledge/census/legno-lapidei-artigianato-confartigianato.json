@@ -800,11 +800,14 @@
         "section": "Art. 56 comma 5"
       },
       "discriminant": "homeworkers",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.legno.home_work",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add homeworker 22% substitution for leave, holidays and thirteenth; 2% expenses and 7.4% TFR."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_home_work_text.py::test_wood_home_worker_receives_indirect_pay_and_expenses",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_home_work_text.py::test_stone_cannot_receive_wood_home_worker_clause"
+      ],
+      "remediation": ""
     },
     {
       "id": "piecework_wood_minimum_five_percent",

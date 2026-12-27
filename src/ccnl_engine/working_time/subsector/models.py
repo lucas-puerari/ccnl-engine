@@ -20,6 +20,7 @@ from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
 from ccnl_engine.compensation.allowance.models import Allowance
 from ccnl_engine.compensation.entry.models import EntryPay
 from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
+from ccnl_engine.compensation.home_work.models import HomeWorkRules
 from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.leave.flexibility.models import FlexibilityPermits
@@ -45,6 +46,7 @@ class SubsectorRules(BaseModel):
     """The rules of a sub-sector that replace the CCNL's.
 
     Attributes:
+        home_work: Home worker tariffs of this sub-sector alone.
         sickness_rules: Sickness rules of the sub-sector, ``None`` to keep
             the CCNL's.
         sickness_rules_by_category: Sickness rules of the workers of a
@@ -125,6 +127,7 @@ class SubsectorRules(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
+    home_work: HomeWorkRules | None = None
     sickness_rules: SicknessRules | None = None
     sickness_rules_by_category: dict[WorkerCategory, SicknessRules] = Field(
         default_factory=dict
