@@ -3352,7 +3352,7 @@
       "calculation": "unpaid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Signed art. 64 c. 3, PDF p. 168: \"una aspettativa non retribuita per motivi di studio, familiari e personali [...] fino ad un massimo di un anno utilizzabile anche in modo frazionato, di massima in non più di due periodi\". One approved unpaid day withholds EUR 99.03 at 3A1, tested, but the twelve-month aggregate and normally two-period cap and accrual effects remain unenforced. Not implemented."
+      "remediation": "Signed art. 64 c. 3, PDF p. 168: \"una aspettativa non retribuita per motivi di studio, familiari e personali [...] fino ad un massimo di un anno utilizzabile anche in modo frazionato, di massima in non più di due periodi\". One approved unpaid day withholds EUR 99.03 at 3A1; a complete March withholds all EUR 2,742.34 (test_abi_unpaid_hours_text.py). The twelve-month aggregate and normally two-period cap and accrual effects remain unenforced. Not implemented."
     },
     {
       "id": "wage_bridge_expired_ccnl",

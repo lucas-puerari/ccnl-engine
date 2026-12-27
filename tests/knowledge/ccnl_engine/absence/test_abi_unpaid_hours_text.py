@@ -41,6 +41,21 @@ def test_one_day_of_approved_unpaid_family_leave() -> None:
     assert result.unpaid_absence_deduction == Decimal("99.03")
 
 
+def test_a_whole_month_of_unpaid_family_leave_loses_the_whole_salary() -> None:
+    """Art. 64 c. 3, p. 168: March leave is unpaid: EUR 2,742.34 lost."""
+    leave = AbsenceEvent(
+        date(2026, 3, 1),
+        Decimal("162.8"),
+        end_date=date(2026, 3, 31),
+        working_days=22,
+        no_pay_due=True,
+        suspends_accrual=True,
+        reason="unpaid_family_leave",
+    )
+    result = _run("3A1", PayrollRun.regular(2026, 3), leave)
+    assert result.unpaid_absence_deduction == Decimal("2742.34")
+
+
 def test_a_disciplinary_suspension_withholds_one_day() -> None:
     """Art. 49 c. 1(c), p. 123: one unpaid day; 13 * 2742.34 / 360 = EUR 99.03."""
     day = date(2026, 3, 12)
