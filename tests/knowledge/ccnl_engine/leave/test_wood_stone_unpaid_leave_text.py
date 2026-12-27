@@ -46,6 +46,11 @@ def test_rehabilitation_leave_does_not_accrue_ferie(sector: str, level: str) -> 
     (ferie,) = [b for b in result.leave_balances if b.bucket is LeaveBucket.FERIE]
     assert Decimal(ferie.accrued) == 0
     # Art. 62 p. 64: no direct, indirect or deferred employer cost.
+    # Wood D: 1,639.71 + round(14.296) = 1,654.01; stone 5:
+    # 1,718.71 + 12.75 = 1,731.46 (2024 pay tables and art. 45/45 bis).
+    assert result.unpaid_absence_deduction == Decimal(
+        "1654.01" if sector == "legno" else "1731.46"
+    )
     # Art. 69 bis p. 65: the same exclusion for stone.
     assert (
         sum(
@@ -74,8 +79,8 @@ def test_educational_leave_excludes_wages_ferie_and_tfr(
 
     At wood D EUR 1,639.71 or stone 5 EUR 1,718.71 in March 2026,
     the stated unpaid absence excludes contractual TFR accrual and ferie
-    rather than earning 160/12/8 = 1.6667 days. This test does not
-    establish the final net wage on a whole-month absence.
+    rather than earning 160/12/8 = 1.6667 days. The employer offsets
+    EUR 1,654.01 or EUR 1,731.46 in contractual salary and seniority.
     """
     result = commercio_run(
         AbsenceEvent(
@@ -95,6 +100,9 @@ def test_educational_leave_excludes_wages_ferie_and_tfr(
     )
     (ferie,) = [b for b in result.leave_balances if b.bucket is LeaveBucket.FERIE]
     assert Decimal(ferie.accrued) == 0
+    assert result.unpaid_absence_deduction == Decimal(
+        "1654.01" if sector == "legno" else "1731.46"
+    )
     assert (
         sum(
             (e.amount for e in result.ledger_entries if e.account == "tfr_accrual"),
