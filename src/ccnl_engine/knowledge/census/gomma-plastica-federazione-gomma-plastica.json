@@ -1080,9 +1080,12 @@
       "discriminant": "average_for_leave",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "shift_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Signed base Art. 14, PDF p. 40, Art. 19 p. 45: the last twelve-month shift average is payable on ferie and additional rest. PeriodFacts.shift_premium_average now pays the 13th and sickness, but the test with a day of LeaveTakenEvent yields EUR 0.00 of the EUR 100 monthly premium. Do not mark the leave variant implemented until its paid-day path is tested and fixed."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_shift_average_text.py::test_five_days_of_ferie_hold_the_shift_average",
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_shift_average_text.py::test_a_month_without_ferie_gets_no_leave_average"
+      ],
+      "remediation": "Signed base Art. 14 PDF p. 40: the caller-stated last-twelve-month average enters ferie and additional rest. Five days at EUR 100 / 21.625 pay EUR 23.12, five hours at EUR 100 / 173 pay EUR 2.89."
     },
     {
       "id": "shift_work_cumulation",

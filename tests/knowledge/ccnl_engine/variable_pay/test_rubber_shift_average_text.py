@@ -13,7 +13,8 @@ from functools import partial
 
 import pytest
 
-from ccnl_engine.events import SicknessEpisode
+from ccnl_engine.events import LeaveTakenEvent, SicknessEpisode
+from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.run.models import PayrollRun
 from tests.knowledge.ccnl_engine.federmeccanica_cases import OPERAIO
 from tests.knowledge.ccnl_engine.variable_pay import (
@@ -37,6 +38,24 @@ def test_the_yearly_average_in_the_thirteenth() -> None:
     found, plain = run(month, _AVERAGE), run(month, Decimal(0))
 
     assert found.period_gross - plain.period_gross == Decimal(100)
+
+
+def test_five_days_of_ferie_hold_the_shift_average() -> None:
+    """Art. 14: five days of EUR 100 / 21.625 = EUR 23.12."""
+    ferie = LeaveTakenEvent(date(2026, 6, 15), LeaveBucket.FERIE, Decimal(5))
+    month = PayrollRun.regular(2026, 6)
+    found, plain = run(month, _AVERAGE, ferie), run(month, Decimal(0), ferie)
+
+    difference = (found.period_gross - plain.period_gross).quantize(Decimal("0.01"))
+    assert difference == Decimal("23.12")
+
+
+def test_a_month_without_ferie_gets_no_leave_average() -> None:
+    """An average stated without leave is not a second monthly salary."""
+    month = PayrollRun.regular(2026, 6)
+    found, plain = run(month, _AVERAGE), run(month, Decimal(0))
+
+    assert found.period_gross - plain.period_gross == Decimal(0)
 
 
 def test_the_average_in_a_month_of_sickness() -> None:

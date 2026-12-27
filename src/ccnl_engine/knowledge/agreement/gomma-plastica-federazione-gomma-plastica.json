@@ -1582,6 +1582,28 @@
           "At level I the monthly minimum and EUR 30 result substitute enter; EUR 80 shift retention and EUR 20 meal pay enter; EUR 20 expense reimbursement does not."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-shift-leave",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T16:14:05+01:00 with signed base Art. 14 PDF p. 40.",
+        "checked": [
+          "work_rules.shift_premiums_on_leave",
+          "census.shift_work_average_for_leave"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Five ferie days on EUR 100 monthly average pay EUR 23.12; five ROL hours pay EUR 2.89."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -5618,7 +5640,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "4e2077be0f860ceab88080fbb0ab0976ab0f57e5d58d2f9842b1ff900406f620",
+    "source_hash": "50615287bc1ac2b38ba6c907059edfe386e24abd457aeec5bbbd6800c5f8bf77",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9384,7 +9406,33 @@
         "section": "Art. 14, Computo delle maggiorazioni per il lavoro a turni; Art. 19 c. 2; Art. 57",
         "quote": "Per i lavoratori che prestano normalmente la loro opera a turni avvicendati, le maggiorazioni di cui al 4° comma, punto 7) dell'art. 12 ed all'art. 13 saranno computate nella retribuzione agli effetti delle festività, delle ferie, della tredicesima mensilità, del trattamento di malattia o di infortunio e dei riposi aggiuntivi di cui all'art.9, sulla base della maggiorazione media realizzata negli ultimi dodici mesi. Restano salvi altri eventuali periodi di riferimento aziendalmente concordati."
       },
-      "transformation": "The caller states the average monthly premium paid for regular shifts over the preceding twelve months (or a company-agreed alternative period) in PeriodFacts.shift_premium_average. The run carries it into the 13th and insured absence. OPEN: a paid day of ferie without a worked shift gets no part of the stated average; the Art. 14 leave and additional-rest rule still needs a payable path. For EUR 100 monthly average at level I: EUR 100 in a complete 13th and a whole month sick. Art. 57 p. 87 includes shift premiums in TFR. DECLARED READING: the same pay is carried to other insured leave and residual leave where the text does not explicitly name them, EUR 100 in a whole month of maternity at level I.",
+      "transformation": "The caller states the average monthly premium paid for regular shifts over the preceding twelve months (or a company-agreed alternative period) in PeriodFacts.shift_premium_average. The run carries it into the 13th and insured absence. Paid ferie and additional rest are computed separately under shift_premiums_on_leave. For EUR 100 monthly average at level I: EUR 100 in a complete 13th and a whole month sick. Art. 57 p. 87 includes shift premiums in TFR. DECLARED READING: the same pay is carried to other insured leave and residual leave where the text does not explicitly name them, EUR 100 in a whole month of maternity at level I.",
+      "extraction": {
+        "method": "ai",
+        "model": "gpt-6-sol",
+        "extraction_timestamp": "2026-12-27T15:41:29+01:00",
+        "effective_from": "2020-09-16",
+        "verified_by": "gpt-6-sol",
+        "verified_at": "2026-12-27T15:41:29+01:00",
+        "verification_status": "verified",
+        "review_id": "2026-12-27-ai-rubber-shift-average"
+      }
+    },
+    "shift_premiums_on_leave": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "cnel-b371-138012",
+          "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+          "kind": "cnel",
+          "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+          "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+        },
+        "page": "40, 45, 87",
+        "section": "Art. 14, Computo delle maggiorazioni per il lavoro a turni; Art. 19 c. 2; Art. 57",
+        "quote": "Per i lavoratori che prestano normalmente la loro opera a turni avvicendati, le maggiorazioni di cui al 4° comma, punto 7) dell'art. 12 ed all'art. 13 saranno computate nella retribuzione agli effetti delle festività, delle ferie, della tredicesima mensilità, del trattamento di malattia o di infortunio e dei riposi aggiuntivi di cui all'art.9, sulla base della maggiorazione media realizzata negli ultimi dodici mesi. Restano salvi altri eventuali periodi di riferimento aziendalmente concordati."
+      },
+      "transformation": "A stated EUR 100 monthly average pays five working days of ferie at 100 * 5 / 21.625 = EUR 23.12, or five hours of additional ROL rest at 100 * 5 / 173 = EUR 2.89. Only a CCNL with this explicit field pays the average on taken leave.",
       "extraction": {
         "method": "ai",
         "model": "gpt-6-sol",
