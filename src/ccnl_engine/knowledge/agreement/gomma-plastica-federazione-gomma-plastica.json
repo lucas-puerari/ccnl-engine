@@ -2418,7 +2418,7 @@
         ],
         "sources": [],
         "findings": [
-          "Art. 2 c. 26 sets fixed-term retention to one quarter of contract duration (max six months); Art. 39 c. 9 ties sick pay to the retention limits 'sopra indicati'. Declared worker-favourable reference to the limits immediately above in Art. 39 c. 8 rather than importing Art. 2's cap into pay. Under the alternative a D sick day 92 in a 12-month fixed term could lose EUR 55.44 daily after the three-month job-retention cap, if employment has actually ended; declared reading never overrides a real contract end. No engine payout on unstated facts."
+          "Art. 2 c. 26 sets fixed-term retention to one quarter of contract duration (max six months); Art. 39 c. 9 ties sick pay to the retention limits 'sopra indicati'. Declared worker-favourable reference to the limits immediately above in Art. 39 c. 8 rather than importing Art. 2's cap into pay. Under the alternative a D sick day 92 in a 12-month fixed term could lose EUR 55.44 daily after the three-month job-retention cap, if employment continues despite the expiry of mandatory job retention; neither reading overrides a real contract end. No engine payout on unstated facts."
         ],
         "outcome": "confirmed"
       },
@@ -6868,7 +6868,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "5dbebfeffe9f170d6ee8b2c73e58dffbf7f443513d7edd308e1574ae0e931886",
+    "source_hash": "6b287c1f6f76c2b05d723480cb8a3d84c3e9fe0a7a0517f625c2bae293ff5625",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

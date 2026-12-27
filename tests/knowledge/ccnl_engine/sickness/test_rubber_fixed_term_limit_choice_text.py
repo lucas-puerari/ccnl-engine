@@ -15,7 +15,7 @@ pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
 
 def test_fixed_term_pay_limit_is_declared_not_an_unconditional_award() -> None:
-    """D after 36 months: hypothetical day 92, 55.44 vs 0 if job ended."""
+    """D after 36 months: day 92, job continues despite retention expiry."""
     path = Path(
         "src/ccnl_engine/knowledge/census/"
         "gomma-plastica-federazione-gomma-plastica.json"
