@@ -1577,7 +1577,7 @@
         ],
         "sources": [],
         "findings": [
-          "Art. 16 c. 5 says 'Per gli adolescenti che non hanno compiuto i 16 anni, il periodo di cui al 1° comma è stabilito in 30 giorni di calendario.' No apprenticeship condition. Art. 2 c. 10 separately names apprentices. An ordinary level I adolescent on a five-day schedule earns 150/7 rather than 20 working days, about EUR 106.67 more on a EUR 1,614.73 minimum. Converting calendar to five-day working days is a declared schedule reading, not an exclusion of other adolescents."
+          "Art. 16 c. 5 says 'Per gli adolescenti che non hanno compiuto i 16 anni, il periodo di cui al 1° comma è stabilito in 30 giorni di calendario.' No apprenticeship condition. Art. 2 c. 10 separately names apprentices. An ordinary level I adolescent on a five-day schedule earns 150/7 rather than 20 working days, about EUR 106.67 more on a EUR 1,614.73 minimum. Converting calendar to 150/7 five-day working days is a declared schedule reading rather than awarding 30 working days: the latter would overstate annual leave by 60/7 working days. The signed entitlement itself is mandatory for every adolescent, not just apprentices."
         ],
         "outcome": "corrected"
       },
@@ -2013,7 +2013,7 @@
         "independence": "same_process",
         "scope": "Forklift logistics progression at H, signed 2025 renewal PDF p. 26.",
         "checked": [
-          "levels.H.role_transitions.0",
+          "levels.base_salary",
           "census.classification_logistics_forklift_h_to_g_2027"
         ],
         "sources": [
@@ -2028,7 +2028,7 @@
         ],
         "findings": [
           "From January 2027 an eligible H logistics forklift operator moves to G after twelve completed months at H; an unstated role has no automatic passage.",
-          "DECLARED READING: the express January 2027 forklift date prevails over the general June 2028 cutoff for new positions at employers with 30 or fewer workers; EUR 87.34 monthly minimum difference at H."
+          "DECLARED READING: 'A partire dal 1° gennaio 2027' for carrellisti prevails even at employers with 30 or fewer workers; alternative: the earlier 'Per le aziende ... fino a 30 ... 1° giugno 2028' defers this as a new position. In January 2027 G EUR 1,883.45 vs H EUR 1,796.11, EUR 87.34 monthly minimum difference, EUR 89.34 including the result substitute. This applies only after twelve months at H."
         ],
         "outcome": "confirmed"
       },
@@ -6902,7 +6902,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "69fe644a523fc2959a1e0cf3718f3f3e8df2356eb1514b7a8014830b782b7760",
+    "source_hash": "1de04c3d0c20b89b36f0b56ba74993ebdb2c2a5df0b4db1a7a9b1a3802ea0803",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
