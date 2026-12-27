@@ -140,6 +140,21 @@
       "remediation": "Preserve 1999 tabular-restructuring personal allowance without absorption and include in legacy performance pay, TFR and company pension bases; test cohort and earnings components."
     },
     {
+      "id": "base_salary_2023_una_tantum",
+      "institute": "base_salary",
+      "variant": "2023_una_tantum",
+      "source": {
+        "document_id": "cnel-173022",
+        "section": "Renewal art. 20, signed PDF p. 41"
+      },
+      "discriminant": "in_service_at_2023_signing",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#parameters.renewals",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Signed renewal art. 20, PDF p. 41: \"Gli aumenti mensili per il periodo intercorrente tra il 1° luglio 2023 e il 30 novembre 2023 vengono riconosciuti sotto forma di importo “una tantum”\"; \"spetta alle lavoratrici/lavoratori in servizio alla data di sottoscrizione del presente Accordo\"; \"è sterilizzato ai fini degli istituti contrattuali, tranne che per il trattamento di fine rapporto e per i trattamenti di quiescenza e/o di previdenza aziendale.\" At 3A1 the signed table gives EUR 966.60 for full paid service, reduced for less paid service or part-time. This is a one-off and is NOT five recurring monthly increments; signed amount, eligibility and TFR inclusion remain uncomputed."
+    },
+    {
       "id": "base_salary_all_levels",
       "institute": "base_salary",
       "variant": "all_levels",
@@ -624,6 +639,21 @@
       "remediation": "Pay annual EUR 103.29 until child turns 26 on certification. Add variant-specific test."
     },
     {
+      "id": "disciplinary_fine",
+      "institute": "disciplinary_fine",
+      "variant": "pecuniary_sanction",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 49 c. 1, signed PDF p. 123"
+      },
+      "discriminant": "pecuniary_sanction",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.absence_rules",
+      "calculation": "disciplinary_fine",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 49 c. 1, signed PDF p. 123: \"I provvedimenti disciplinari applicabili, in relazione alla gravità o recidività della mancanza o al grado della colpa valutato tenendo conto delle circostanze di fatto, sono: a) il rimprovero verbale; b) il rimprovero scritto; c) la sospensione dal servizio e dal trattamento economico per un periodo non superiore a 10 giorni; d) il licenziamento per notevole inadempimento degli obblighi contrattuali del prestatore di lavoro (giustificato motivo); e) il licenziamento per una mancanza così grave da non consentire la prosecuzione anche provvisoria del rapporto (giusta causa).\". The exhaustive disciplinary sanctions do not include a pecuniary fine, so no work_rules.fine_caps amount is owed. The unpaid suspension remains open until its ten-day limit is computed."
+    },
+    {
       "id": "disciplinary_suspension_unpaid",
       "institute": "disciplinary_suspension",
       "variant": "unpaid",
@@ -1089,6 +1119,21 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Art. 54 c. 1, signed PDF p. 134: \"un buono giornaliero per la consumazione del pasto di € 4,00.\". Add EUR 4 meal voucher per qualifying shift with QD3/QD4 and mission exceptions; collect test."
+    },
+    {
+      "id": "military_recall_seniority_and_suspension",
+      "institute": "military_recall",
+      "variant": "seniority_and_suspension",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 68 cc. 1-2, signed PDF p. 178"
+      },
+      "discriminant": "seniority_and_suspension",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.insured_absence.military_recall",
+      "calculation": "military_recall",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Signed art. 68 cc. 1-2, PDF p. 178: \"La chiamata alle armi per adempiere agli obbli-\nghi di leva e il richiamo alle armi non risolvono il rapporto\ndi lavoro, ma lo sospendono a tutti gli effetti fino alla\ndata di effettiva ripresa del servizio.\" \"I periodi di cui sopra vengono computati ai fini\ndegli scatti di anzianità, nonché della maturazione degli\nscaglioni previsti per la determinazione dei trattamenti\ndi ferie, di malattia e di preavviso.\" Count the recalled period for scatti and SERVICE BANDS determining ferie, sickness and notice, NOT for accrual of ferie days or extra-month quotas: service otherwise suspends. The signed CCNL does not identify who pays or advances any statutory recall indemnity. Do not invent a payer or set insured_absence.military_recall without a source; statutory payer and default worker category must be independently verified. The two monthly sums in c. 6 concern conscription, not recall."
     },
     {
       "id": "night_work_annex_night_shift",
@@ -3247,6 +3292,54 @@
       "remediation": "Compute underground work allowance for majority underground working hours. Add variant-specific test."
     },
     {
+      "id": "union_leave_equality_commission_substitutes",
+      "institute": "union_leave",
+      "variant": "equality_commission_substitutes",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 17 c. 5 PDF p. 40"
+      },
+      "discriminant": "equality_commission_substitutes",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Paid leave for an appointed substitute to the equality commission, up to 25 hours per year; test annual cap and paid hours. Signed quote: ciascuno di detti sostituti può, comunque, fruire di permessi retribuiti, per ogni tipo di impegno correlativo, nei limiti di 25 ore per ogni anno di calendario."
+    },
+    {
+      "id": "union_leave_union_meetings",
+      "institute": "union_leave",
+      "variant": "union_meetings",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 14 c. 2 and Art. 15 c. 6 PDF p. 37"
+      },
+      "discriminant": "union_meetings",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Paid time at annual and semiannual union meetings; confirm participant and duration and test ordinary wage retention. Signed quote: A detti dirigenti le imprese accordano permessi retribuiti per la partecipazione ai suddetti incontri."
+    },
+    {
+      "id": "unpaid_absence_day_hour",
+      "institute": "unpaid_absence",
+      "variant": "day_hour",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 114 c. 15; Art. 60 c. 12, PDF pp. 271 and 155"
+      },
+      "discriminant": "day_hour",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.absence_rules",
+      "calculation": "unpaid_absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_unpaid_hours_text.py::test_an_unpaid_absence_uses_the_common_hour[one-hour]",
+        "tests/knowledge/ccnl_engine/absence/test_abi_unpaid_hours_text.py::test_an_unpaid_absence_uses_the_common_hour[one-day]"
+      ],
+      "remediation": ""
+    },
+    {
       "id": "unpaid_leave_personal_family",
       "institute": "unpaid_leave",
       "variant": "personal_family",
@@ -3459,84 +3552,6 @@
         "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_abi"
       ],
       "remediation": "Recheck art. 62 at the next renewal"
-    },
-    {
-      "id": "unpaid_absence_day_hour",
-      "institute": "unpaid_absence",
-      "variant": "day_hour",
-      "source": {
-        "document_id": "cnel-221747",
-        "section": "Art. 114 c. 15; Art. 60 c. 12, PDF pp. 271 and 155"
-      },
-      "discriminant": "day_hour",
-      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.absence_rules",
-      "calculation": "unpaid_absence",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_abi_unpaid_hours_text.py::test_an_unpaid_absence_uses_the_common_hour[one-hour]",
-        "tests/knowledge/ccnl_engine/absence/test_abi_unpaid_hours_text.py::test_an_unpaid_absence_uses_the_common_hour[one-day]"
-      ],
-      "remediation": ""
-    },
-    {
-      "id": "union_leave_union_meetings",
-      "institute": "union_leave",
-      "variant": "union_meetings",
-      "source": {
-        "document_id": "cnel-221747",
-        "section": "Art. 14 c. 2 and Art. 15 c. 6 PDF p. 37"
-      },
-      "discriminant": "union_meetings",
-      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules",
-      "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Paid time at annual and semiannual union meetings; confirm participant and duration and test ordinary wage retention. Signed quote: A detti dirigenti le imprese accordano permessi retribuiti per la partecipazione ai suddetti incontri."
-    },
-    {
-      "id": "union_leave_equality_commission_substitutes",
-      "institute": "union_leave",
-      "variant": "equality_commission_substitutes",
-      "source": {
-        "document_id": "cnel-221747",
-        "section": "Art. 17 c. 5 PDF p. 40"
-      },
-      "discriminant": "equality_commission_substitutes",
-      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules",
-      "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Paid leave for an appointed substitute to the equality commission, up to 25 hours per year; test annual cap and paid hours. Signed quote: ciascuno di detti sostituti può, comunque, fruire di permessi retribuiti, per ogni tipo di impegno correlativo, nei limiti di 25 ore per ogni anno di calendario."
-    },
-    {
-      "id": "disciplinary_fine",
-      "institute": "disciplinary_fine",
-      "variant": "pecuniary_sanction",
-      "source": {
-        "document_id": "cnel-221747",
-        "section": "Art. 49 c. 1, signed PDF p. 123"
-      },
-      "discriminant": "pecuniary_sanction",
-      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.absence_rules",
-      "calculation": "disciplinary_fine",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 49 c. 1, signed PDF p. 123: \"I provvedimenti disciplinari applicabili, in relazione alla gravità o recidività della mancanza o al grado della colpa valutato tenendo conto delle circostanze di fatto, sono: a) il rimprovero verbale; b) il rimprovero scritto; c) la sospensione dal servizio e dal trattamento economico per un periodo non superiore a 10 giorni; d) il licenziamento per notevole inadempimento degli obblighi contrattuali del prestatore di lavoro (giustificato motivo); e) il licenziamento per una mancanza così grave da non consentire la prosecuzione anche provvisoria del rapporto (giusta causa).\". The exhaustive disciplinary sanctions do not include a pecuniary fine, so no work_rules.fine_caps amount is owed. The unpaid suspension remains open until its ten-day limit is computed."
-    },
-    {
-      "id": "military_recall_seniority_and_suspension",
-      "institute": "military_recall",
-      "variant": "seniority_and_suspension",
-      "source": {
-        "document_id": "cnel-221747",
-        "section": "Art. 68 cc. 1-2, signed PDF p. 178"
-      },
-      "discriminant": "seniority_and_suspension",
-      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.insured_absence.military_recall",
-      "calculation": "military_recall",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed art. 68 cc. 1-2, PDF p. 178: \"La chiamata alle armi per adempiere agli obbli-\nghi di leva e il richiamo alle armi non risolvono il rapporto\ndi lavoro, ma lo sospendono a tutti gli effetti fino alla\ndata di effettiva ripresa del servizio.\" \"I periodi di cui sopra vengono computati ai fini\ndegli scatti di anzianità, nonché della maturazione degli\nscaglioni previsti per la determinazione dei trattamenti\ndi ferie, di malattia e di preavviso.\" Count the recalled period for scatti and SERVICE BANDS determining ferie, sickness and notice, NOT for accrual of ferie days or extra-month quotas: service otherwise suspends. The signed CCNL does not identify who pays or advances any statutory recall indemnity. Do not invent a payer or set insured_absence.military_recall without a source; statutory payer and default worker category must be independently verified. The two monthly sums in c. 6 concern conscription, not recall."
     }
   ]
 }

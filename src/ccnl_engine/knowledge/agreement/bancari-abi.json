@@ -1909,7 +1909,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "66e42d357db676f64f6dea0796c97d5000bc17dbba17115c24672b71cde456b7",
+    "source_hash": "61b3923c759729dbc3b0df5bc304e33c609633572d2af80ba2a93cbe40f1f972",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5148,6 +5148,27 @@
         ],
         "findings": [
           "The EUR 10 employee contribution is default-on from 2023, withheld from the thirteenth unless the worker opts out; the employer pays EUR 10 per participating worker. The existing row remains absent until these payroll effects are computed."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-renewal-one-off-audit",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.base_salary_2023_una_tantum"
+        ],
+        "scope": "Compared the new one-off wage row with signed renewal art. 20 p. 41 at 2026-12-27T18:18:36+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022",
+            "sha256": "144b070a9c43abad31923ad7932a6cf39dd5c1cd591138546b15b87059e096d2"
+          }
+        ],
+        "findings": [
+          "Full-service 3A1 receives EUR 966.60 once; it is prorated for paid service and part-time and included in TFR but excluded from other contractual institutes. No computed rule yet."
         ],
         "outcome": "flagged"
       }

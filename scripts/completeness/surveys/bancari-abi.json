@@ -2563,6 +2563,17 @@
       "requirement_ids": [
         "military_recall_seniority_and_suspension"
       ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "2023_una_tantum",
+      "clause": "Renewal art. 20, signed PDF p. 41",
+      "text": 1,
+      "page": 41,
+      "quote": "Gli aumenti mensili per il periodo intercorrente tra il 1° luglio 2023 e il 30 novembre 2023 vengono riconosciuti sotto forma di importo “una tantum”",
+      "requirement_ids": [
+        "base_salary_2023_una_tantum"
+      ]
     }
   ],
   "exclusions": [
