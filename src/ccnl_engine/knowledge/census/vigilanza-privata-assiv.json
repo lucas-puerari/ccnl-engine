@@ -1040,11 +1040,14 @@
         "section": "Art. 108, tabella"
       },
       "discriminant": "administrative",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add EUR 0.63 per day administrative presence allowance and thirteenth-month basis.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.daily_presence_allowances[PRESENZA_AMMINISTRATIVA]",
+      "calculation": "0.63 euros per administrative presence day",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_presence_text.py::test_administrative_presence_for_ten_days",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_presence_text.py::test_no_administrative_presence_without_qualifying_days"
+      ],
+      "remediation": "Verified against art. 108, PDF p. 75: \"Indennità presenza (giornaliera) Euro 0,63\".",
       "origin": "text",
       "links": {
         "limitations": [],
