@@ -1414,6 +1414,28 @@
       "requirement_ids": [
         "entry_pay_lapidei_art22_trainee"
       ]
+    },
+    {
+      "id": "union_renewal_fee",
+      "variant": "y2014",
+      "clause": "Art. 13",
+      "text": 0,
+      "page": 14,
+      "quote": "le aziende effettueranno una ritenuta di Euro 25 sulla retribuzione del mese di giugno 2014",
+      "requirement_ids": [
+        "y2014_union_renewal_fee"
+      ]
+    },
+    {
+      "id": "union_renewal_fee",
+      "variant": "y2018",
+      "clause": "Art. 13",
+      "text": 6,
+      "page": 25,
+      "quote": "le aziende effettueranno una ritenuta di Euro 25 sulla retribuzione del mese di giugno 2018",
+      "requirement_ids": [
+        "y2018_union_renewal_fee"
+      ]
     }
   ],
   "exclusions": [
@@ -1648,6 +1670,14 @@
       "page": 1,
       "quote": "CONTRATTO COLLETTIVO",
       "reason": "Alternate signed reproduction of same 2014 agreement, corresponding payable clauses cited from searchable text 0."
+    },
+    {
+      "institute": "y2018_union_renewal_fee",
+      "clause": "Art. 13",
+      "text": 6,
+      "page": 25,
+      "quote": "le aziende effettueranno una ritenuta di Euro 25 sulla retribuzione del mese di giugno 2018",
+      "reason": "One-time June 2018 payroll deduction, not due in current payroll; union members and workers who opted out were exempt."
     }
   ],
   "perimeter_verified": false,

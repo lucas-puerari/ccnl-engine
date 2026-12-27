@@ -2094,6 +2094,36 @@
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_trainee_text.py::test_six_month_trainee_minimum[lapidei-5]"
       ],
       "remediation": "2014 art. 59 PDF p. 62: \"I lavoratori assunti ai sensi dell' art. 22 della legge 56/87 saranno inquadrati nella categoria D nel Settore Legno e nel Livello V° nel Settore Lapidei. Gli stessi percepiranno per un periodo di 6 mesi una retribuzione tabellare mensile ridotta del 10%.\" Only caller-confirmed art. 22 hires receive the 10% reduction for six months; lapidei level 5 only."
+    },
+    {
+      "id": "y2014_union_renewal_fee",
+      "institute": "union_renewal_fee",
+      "variant": "y2014",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 13 PDF p. 14"
+      },
+      "discriminant": "y2014",
+      "rule": "not_applicable",
+      "calculation": "personal_withholding",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 13, 2014 PDF p. 14: \"le aziende effettueranno una ritenuta di Euro 25 sulla retribuzione del mese di giugno 2014\". A historical one-time June 2014 fee, subject to union membership and individual opt-out, is no longer due in the current payroll period; it must not be deducted from later pay."
+    },
+    {
+      "id": "y2018_union_renewal_fee",
+      "institute": "union_renewal_fee",
+      "variant": "y2018",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "Art. 13 PDF p. 25"
+      },
+      "discriminant": "y2018",
+      "rule": "not_applicable",
+      "calculation": "personal_withholding",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 13, 2018 PDF p. 25: \"le aziende effettueranno una ritenuta di Euro 25 sulla retribuzione del mese di giugno 2018\". A historical one-time June 2018 fee, subject to union membership and individual opt-out, is no longer due in the current payroll period; it must not be deducted from later pay."
     }
   ]
 }
