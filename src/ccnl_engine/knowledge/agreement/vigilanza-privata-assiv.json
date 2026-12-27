@@ -2170,6 +2170,29 @@
           "The caller's stated multiplier 1.50 pays two level-4 overtime hours EUR 25.47, EUR 3.39 more than normal overtime. Employer must establish the missed 30-day deadline."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-190451-assiv-risk",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 108 PDF pp. 74-75, GPG risk assignment daily rates",
+        "checked": [
+          "parameters.daily_presence_allowances",
+          "census.risk_allowance_fixed_watch_count_room",
+          "census.risk_allowance_road_zone_escort"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Risk on ten fixed-watch days is EUR 6.50; road-zone days EUR 31.20 at any GPG level. Other risk assignments in the same table cannot be cumulated."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -2806,6 +2829,92 @@
             "verified_at": "2026-12-27T17:18:23.114526+01:00",
             "verification_status": "verified",
             "review_id": "2026-12-27-assiv-administrative-presence"
+          }
+        }
+      },
+      {
+        "code": "RISCHIO_FISSO",
+        "description": "GPG art. 108 risk assignment per actual worked day",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2013-02-01",
+              "valid_until": null,
+              "value": "0.65"
+            }
+          ]
+        },
+        "role": "rischio_fisso",
+        "uncommon_role": true,
+        "exclusive_group": "GPG_RISK",
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "kind": "altro",
+              "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+              "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+            },
+            "page": "75",
+            "section": "Art. 108 - Indennità relative ai servizi prestati, tabella rischio",
+            "quote": "Piantonamento fisso, sala                     Euro 0,65"
+          },
+          "transformation": "Pay EUR 0.65 for each actual day of the stated GPG risk assignment. Assignments within the risk table are mutually exclusive; art. 108 reserves these daily rates to the thirteenth and not to TFR.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T19:04:51.154722+01:00",
+            "effective_from": "2013-02-01",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T19:04:51.154722+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-190451-assiv-risk"
+          }
+        }
+      },
+      {
+        "code": "RISCHIO_STRADA",
+        "description": "GPG art. 108 risk assignment per actual worked day",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2013-02-01",
+              "valid_until": null,
+              "value": "3.12"
+            }
+          ]
+        },
+        "role": "rischio_strada",
+        "uncommon_role": true,
+        "exclusive_group": "GPG_RISK",
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "kind": "altro",
+              "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+              "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+            },
+            "page": "74",
+            "section": "Art. 108 - Indennità relative ai servizi prestati, tabella rischio",
+            "quote": "Zona stradale trasporto                    Euro 3,12"
+          },
+          "transformation": "Pay EUR 3.12 for each actual day of the stated GPG risk assignment. Assignments within the risk table are mutually exclusive; art. 108 reserves these daily rates to the thirteenth and not to TFR.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T19:04:51.154722+01:00",
+            "effective_from": "2013-02-01",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T19:04:51.154722+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-190451-assiv-risk"
           }
         }
       }
@@ -4511,7 +4620,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "0111108bd1649e90b131d826f9b31e5e9f63f13c121da77b9793862b37c5edb0",
+    "source_hash": "06a1b341256201f95bebbe3d2f5a82e5771128d2ae742508727ed6f547988f2b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

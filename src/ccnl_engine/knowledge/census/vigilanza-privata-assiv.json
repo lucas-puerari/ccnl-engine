@@ -151,7 +151,9 @@
       "rule": "src/ccnl_engine/inputs.py#Employment.individual_elements",
       "calculation": "Employer states the already matured and indexed individual amount using IndividualElement(code='assegno_ad_personam'); it enters the monthly and extra-month pay",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_assiv_legacy_personal_text.py::test_a_declared_legacy_element_enters_normal_and_extra_pay[classification-gap]"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_legacy_personal_text.py::test_a_declared_legacy_element_enters_normal_and_extra_pay[classification-gap]"
+      ],
       "remediation": "2013 art. 31, PDF p. 41: \"Gli importi degli ad personam di cui al presente articolo, seguiranno la dinamica dei futuri aumenti contrattuali\". The employer must supply the already indexed personal amount: neither the old classification table nor individual history is in the signed texts.",
       "origin": "text",
       "links": {
@@ -193,7 +195,9 @@
       "rule": "src/ccnl_engine/inputs.py#Employment.individual_elements",
       "calculation": "Employer states the surviving capped amount using IndividualElement(code='terzo_elemento'); it enters normal and extra-month pay",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_assiv_legacy_personal_text.py::test_a_declared_legacy_element_enters_normal_and_extra_pay[third-element]"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_legacy_personal_text.py::test_a_declared_legacy_element_enters_normal_and_extra_pay[third-element]"
+      ],
       "remediation": "2013 art. 110, PDF p. 76: \"ove esistenti, e fino ad un massimo di 20,66 Euro sono trasformati in assegno ad personam da corrispondersi esclusivamente al personale in forza alla data del 31 dicembre 1995.\" Employer verifies cohort and amount before supplying the individual element; this test uses EUR 20.66.",
       "origin": "text",
       "links": {
@@ -711,7 +715,9 @@
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.insured_absence.maternity.holiday",
       "calculation": "Employer tops up listed holidays inside maternity or parental leave to 100% of daily actual pay net of INPS indemnity",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/absence/test_assiv_maternity_text.py::test_a_month_with_two_maternity_holidays_has_the_daily_top_up"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_maternity_text.py::test_a_month_with_two_maternity_holidays_has_the_daily_top_up"
+      ],
       "remediation": "Signed renewal 2023 p. 41: \"per le festività cadenti nel periodo di congedo di maternità e congedo parentale, il genitore ha diritto a un'indennità integrativa di quella a carico dell’INPS ... in modo da raggiungere complessivamente il cento per cento della quota giornaliera della retribuzione di fatto\". Two April holidays yield EUR 21.60 extra at level 4; 4 October is not in the closed contractual holiday list.",
       "origin": "text",
       "links": {
@@ -864,7 +870,9 @@
       "rule": "src/ccnl_engine/working_time/inputs.py#OvertimeEvent.multiplier",
       "calculation": "Caller verifies noncompliance for 30 days and states multiplier=1.50 on each overtime event instead of the ordinary CCNL band",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/working_time/test_assiv_union_overtime_text.py::test_union_data_noncompliance_replaces_the_overtime_premium"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_assiv_union_overtime_text.py::test_union_data_noncompliance_replaces_the_overtime_premium"
+      ],
       "remediation": "2013 art. 80, PDF p. 59: \"della normale maggiorazione prevista dal CCNL, quella del 50% su tutte le ore di straordinario effettuate.\" The union request and missed deadline are employer facts. Two level-4 hours pay EUR 25.47 rather than EUR 22.08, a gain of EUR 3.39.",
       "origin": "text",
       "links": {
@@ -1077,11 +1085,13 @@
         "section": "Art. 108, tabella"
       },
       "discriminant": "fixed_watch_count_room",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add EUR 0.65 daily fixed-watch/count-room/control-room risk allowance, applying the noncumulation rule.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.daily_presence_allowances",
+      "calculation": "EUR 0.65 per actual day on caller-stated role rischio_fisso",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_risk_text.py::test_ten_days_of_risk[rischio_fisso-RISCHIO_FISSO-0.65-6.50]"
+      ],
+      "remediation": "Verify the actual risk assignment and noncumulation; the caller states the role.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1097,11 +1107,13 @@
         "section": "Art. 108, tabella"
       },
       "discriminant": "road_zone_escort",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add EUR 3.12 daily risk allowance for road-zone/escort/anti-robbery service, noncumulative with other art. 108 allowance.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.daily_presence_allowances",
+      "calculation": "EUR 3.12 per actual day on caller-stated role rischio_strada",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_risk_text.py::test_ten_days_of_risk[rischio_strada-RISCHIO_STRADA-3.12-31.20]"
+      ],
+      "remediation": "Verify the actual risk assignment and noncumulation; the caller states the role.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1142,7 +1154,9 @@
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.seniority_increments",
       "calculation": "Pre-2013 hire at six steps receives the revalued level-4 maximum: 6 times EUR 21.13; employer supplies any atypical historical residual as an individual element",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_a_pre_2013_hire_at_the_six_step_maximum"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_a_pre_2013_hire_at_the_six_step_maximum"
+      ],
       "remediation": "2013 art. 111, PDF p. 77: \"In occasione del nuovo scatto, l’importo degli scatti già maturati è ricalcolato in base ai valori indicati nel comma precedente senza liquidazione di arretrati\"; \"Fermo restando che il tetto massimo degli scatti è la risultante del valore unitario relativo ad ogni livello moltiplicato per il numero degli stessi (sei)\". Any fraction arising from older lower ceilings must be stated by employer; the six-step ceiling is paid.",
       "origin": "text",
       "links": {
@@ -1852,7 +1866,9 @@
       "rule": "src/ccnl_engine/inputs.py#PeriodFacts.events",
       "calculation": "Paid elected-representative time remains ordinary pay; employer checks annual hours and election; no unpaid AbsenceEvent",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[safety-representative]"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[safety-representative]"
+      ],
       "remediation": "2023 replacement p. 32: \"Ogni componente avrà a disposizione il seguente monte ore di permessi retribuiti\". OCR reads '300re'/'400ore'; 30/40 hours is not treated as a verified limit. Employer validates the elected representative and signed quota before reporting paid hours. Two paid hours at level 4 preserve EUR 16.98.",
       "origin": "text",
       "links": {
@@ -2108,7 +2124,9 @@
       "rule": "src/ccnl_engine/inputs.py#PeriodFacts.events",
       "calculation": "Caller declares employer-elected unpaid absence; after 180 calendar days the employer may choose termination without notice unless local agreement changes the term",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/absence/test_assiv_licence_loss_text.py::test_a_month_of_employer_elected_licence_suspension_is_unpaid"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_licence_loss_text.py::test_a_month_of_employer_elected_licence_suspension_is_unpaid"
+      ],
       "remediation": "2013 art. 120, PDF p. 82: \"il datore di lavoro potrà sospendere dal servizio e dalla retribuzione il lavoratore\"; \"Trascorso un periodo di 180 giorni di calendario ... potrà risolvere il rapporto di lavoro per tale motivo senza preavviso o indennità sostitutiva. Diversi termini potranno essere concordati in sede locale.\" Optional end and local term are employer facts, not an automatic payroll event; caller declares the end when exercised.",
       "origin": "text",
       "links": {
