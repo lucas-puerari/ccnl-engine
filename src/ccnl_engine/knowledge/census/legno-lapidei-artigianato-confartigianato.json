@@ -1747,6 +1747,23 @@
         "tests/knowledge/ccnl_engine/fund/test_wood_stone_sanarti_text.py::test_unspecified_sanarti_enrolment_is_incomplete_not_free"
       ],
       "remediation": null
+    },
+    {
+      "id": "supplementary_pension_without_enrolment",
+      "institute": "supplementary_pension",
+      "variant": "without_enrolment",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 77"
+      },
+      "discriminant": "without_enrolment",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.employer_funds",
+      "calculation": "supplementary_pension",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py::test_fonte_without_worker_enrolment_does_not_withhold_contributions"
+      ],
+      "remediation": ""
     }
   ]
 }

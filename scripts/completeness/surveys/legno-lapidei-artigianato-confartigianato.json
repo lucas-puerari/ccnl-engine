@@ -1182,6 +1182,17 @@
       "requirement_ids": [
         "health_fund_sanarti_unstated"
       ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "without_enrolment",
+      "clause": "Art. 77",
+      "text": 0,
+      "page": 66,
+      "quote": "La contribuzione al Fondo con riferimento alla retribuzione tabellare è così determinata:",
+      "requirement_ids": [
+        "supplementary_pension_without_enrolment"
+      ]
     }
   ],
   "exclusions": [
