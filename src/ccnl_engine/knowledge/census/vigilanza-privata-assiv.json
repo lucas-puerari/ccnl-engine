@@ -1193,11 +1193,13 @@
         "section": "Art. 93"
       },
       "discriminant": "exam_six_days",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.study_permits.exam_preparation",
+      "calculation": "Paid study hours with individual entitlement cap",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_assiv_study_text.py::test_paid_study_hours[exam_preparation]"
+      ],
+      "remediation": "Employer verifies available pool, course duration and probation before entering the event.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1213,11 +1215,13 @@
         "section": "Art. 92"
       },
       "discriminant": "triennial_150_hours",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 150-hour per-person triennial study leave subject to 2% simultaneous headcount and course-hour constraint.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.study_permits.right_to_study",
+      "calculation": "Paid study hours with individual entitlement cap",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_assiv_study_text.py::test_paid_study_hours[right_to_study]"
+      ],
+      "remediation": "Individual ceiling tested, but the art. 92 employer-wide pool (10 hours per year per employee), two-percent simultaneous limit and minimum course length are not computed; implement these before closing.",
       "origin": "text",
       "links": {
         "limitations": [],
