@@ -1519,11 +1519,13 @@
         "section": "Art. 33"
       },
       "discriminant": "quadri_quas",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds",
+      "calculation": "annual QuAS fund employer and employee shares for level Q",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_assiv_quas_text.py::test_quadri_quas_is_not_fasiv"
+      ],
+      "remediation": "Recheck art. 33 PDF p. 43 and the 2023 exclusion of Quadri from FASIV when the text changes",
       "origin": "text",
       "links": {
         "limitations": [],
