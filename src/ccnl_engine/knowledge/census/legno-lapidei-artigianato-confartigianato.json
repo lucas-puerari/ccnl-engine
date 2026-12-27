@@ -2060,6 +2060,40 @@
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_wood_rol_january_settlement_default"
       ],
       "remediation": "2014 Art. 37 PDF p. 36: \"nel caso essi non siano del tutto o in parie utilizzati saranno direttamente retribuiti al lavoratore entro il 31 gennaio dell'anno successivo oppure gestiti secondo quanto previsto dall'art 34\". January settlement by default, EUR 153.80 for 16h at wood D with three steps. Worker choice of the bank is not computed unless the caller moves the hours."
+    },
+    {
+      "id": "entry_pay_legno_art22_trainee",
+      "institute": "entry_pay",
+      "variant": "legno_art22_trainee",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 59 PDF p. 62"
+      },
+      "discriminant": "legno_art22_trainee",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.legno.entry_pay",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_trainee_text.py::test_six_month_trainee_minimum[legno-D]"
+      ],
+      "remediation": "2014 art. 59 PDF p. 62: \"I lavoratori assunti ai sensi dell' art. 22 della legge 56/87 saranno inquadrati nella categoria D nel Settore Legno e nel Livello V° nel Settore Lapidei. Gli stessi percepiranno per un periodo di 6 mesi una retribuzione tabellare mensile ridotta del 10%.\" Only caller-confirmed art. 22 hires receive the 10% reduction for six months; legno level D only."
+    },
+    {
+      "id": "entry_pay_lapidei_art22_trainee",
+      "institute": "entry_pay",
+      "variant": "lapidei_art22_trainee",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 59 PDF p. 62"
+      },
+      "discriminant": "lapidei_art22_trainee",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.entry_pay",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_trainee_text.py::test_six_month_trainee_minimum[lapidei-5]"
+      ],
+      "remediation": "2014 art. 59 PDF p. 62: \"I lavoratori assunti ai sensi dell' art. 22 della legge 56/87 saranno inquadrati nella categoria D nel Settore Legno e nel Livello V° nel Settore Lapidei. Gli stessi percepiranno per un periodo di 6 mesi una retribuzione tabellare mensile ridotta del 10%.\" Only caller-confirmed art. 22 hires receive the 10% reduction for six months; lapidei level 5 only."
     }
   ]
 }

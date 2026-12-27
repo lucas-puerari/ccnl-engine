@@ -1392,6 +1392,28 @@
       "requirement_ids": [
         "paid_leave_wood_rol_january_settlement"
       ]
+    },
+    {
+      "id": "entry_pay",
+      "variant": "legno_art22_trainee",
+      "clause": "Art. 59",
+      "text": 0,
+      "page": 62,
+      "quote": "I lavoratori assunti ai sensi dell' art. 22 della legge 56/87 saranno inquadrati nella categoria D nel Settore Legno e nel Livello V° nel Settore Lapidei. Gli stessi percepiranno per un periodo di 6 mesi una retribuzione tabellare mensile ridotta del 10%.",
+      "requirement_ids": [
+        "entry_pay_legno_art22_trainee"
+      ]
+    },
+    {
+      "id": "entry_pay",
+      "variant": "lapidei_art22_trainee",
+      "clause": "Art. 59",
+      "text": 0,
+      "page": 62,
+      "quote": "I lavoratori assunti ai sensi dell' art. 22 della legge 56/87 saranno inquadrati nella categoria D nel Settore Legno e nel Livello V° nel Settore Lapidei. Gli stessi percepiranno per un periodo di 6 mesi una retribuzione tabellare mensile ridotta del 10%.",
+      "requirement_ids": [
+        "entry_pay_lapidei_art22_trainee"
+      ]
     }
   ],
   "exclusions": [

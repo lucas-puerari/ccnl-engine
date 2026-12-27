@@ -1596,6 +1596,28 @@
           "Art. 37 PDF p. 36 says unused hours are paid by 31 January or managed under art. 34. Default is payment; caller must move hours for the worker-elected bank. EUR 153.80 is the difference at wood D with three steps."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-traineeship",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 59 six-month art. 22 trainee pay, checked 2026-12-27T15:12:54+01:00",
+        "checked": [
+          "work_rules.subsector_rules.legno.entry_pay",
+          "work_rules.subsector_rules.lapidei.entry_pay"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "Only hires under art. 22 of law 56/87 qualify, wood D and stone 5. Permanent.entry_pay must be explicitly stated by the caller; a regular permanent hire keeps full pay."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -8596,7 +8618,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "832e8974c8a436410ddf9a8b26964e94530ad116f0e8ee889fa1ea727e9ee8c7",
+    "source_hash": "91c5987191782e9d20ff7c87751ac19d0e6bada99750feb1e4b509d2c7e49695",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12373,7 +12395,50 @@
               }
             }
           }
-        ]
+        ],
+        "entry_pay": {
+          "periods": [
+            {
+              "months_from": 0,
+              "months_until": 6,
+              "levels_below": 0,
+              "percentage": "0.90"
+            }
+          ],
+          "excluded_levels": [
+            "7",
+            "6",
+            "4",
+            "3",
+            "2",
+            "1"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+                "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+              },
+              "page": "62",
+              "section": "Art. 59 Tirocinio",
+              "quote": "I lavoratori assunti ai sensi dell' art. 22 della legge 56/87 saranno inquadrati nella categoria D nel Settore Legno e nel Livello V° nel Settore Lapidei. Gli stessi percepiranno per un periodo di 6 mesi una retribuzione tabellare mensile ridotta del 10%."
+            },
+            "transformation": "Only a caller-confirmed hire under art. 22 of law 56/87 qualifies. State Permanent(entry_pay=True) and the proper sector and level, D for wood and 5 for stone; other permanent hires receive the entire minimum. For months 0 through 5 pay 90% of the tabular minimum, then 100%. Other pay elements are not reduced. At March 2024 wood D EUR 1,549.71 the reduction is EUR 154.97 per month; stone 5 EUR 1,628.71 loses EUR 162.87. The eligibility is not inferable from a hire date; it is a caller-attested legal basis.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T15:12:54+01:00",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T15:12:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-wood-stone-traineeship"
+            }
+          }
+        }
       },
       "legno": {
         "home_work": {
@@ -12518,6 +12583,50 @@
               "verified_at": "2026-12-27T15:09:40+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-probation-settlement"
+            }
+          }
+        },
+        "entry_pay": {
+          "periods": [
+            {
+              "months_from": 0,
+              "months_until": 6,
+              "levels_below": 0,
+              "percentage": "0.90"
+            }
+          ],
+          "excluded_levels": [
+            "F",
+            "E",
+            "C",
+            "CS",
+            "B",
+            "A",
+            "AS"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+                "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+              },
+              "page": "62",
+              "section": "Art. 59 Tirocinio",
+              "quote": "I lavoratori assunti ai sensi dell' art. 22 della legge 56/87 saranno inquadrati nella categoria D nel Settore Legno e nel Livello V° nel Settore Lapidei. Gli stessi percepiranno per un periodo di 6 mesi una retribuzione tabellare mensile ridotta del 10%."
+            },
+            "transformation": "Only a caller-confirmed hire under art. 22 of law 56/87 qualifies. State Permanent(entry_pay=True) and the proper sector and level, D for wood and 5 for stone; other permanent hires receive the entire minimum. For months 0 through 5 pay 90% of the tabular minimum, then 100%. Other pay elements are not reduced. At March 2024 wood D EUR 1,549.71 the reduction is EUR 154.97 per month; stone 5 EUR 1,628.71 loses EUR 162.87. The eligibility is not inferable from a hire date; it is a caller-attested legal basis.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T15:12:54+01:00",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T15:12:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-wood-stone-traineeship"
             }
           }
         }
