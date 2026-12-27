@@ -37,6 +37,29 @@ def test_the_signed_gpg_minima(level: str, april: str, december: str) -> None:
         assert result.period_gross == Decimal(due)
 
 
+@pytest.mark.parametrize(
+    ("level", "april", "december"),
+    [
+        ("6", "1293.87", "1350.44"),
+        ("5", "1393.87", "1450.44"),
+        ("4", "1468.88", "1528.88"),
+        ("3", "1651.31", "1723.31"),
+        ("2", "1860.38", "1946.09"),
+        ("1", "1992.60", "2086.89"),
+        ("Q", "2319.03", "2434.74"),
+    ],
+)
+def test_the_2026_tranches_at_each_level(level: str, april: str, december: str) -> None:
+    """2024 agreement p. 2: IV gains 50 and 60, VI gains 47.14 and 56.57.
+
+    Other levels use 2013 p. 74 parameters 132, 168, 200, 220, 270
+    against IV 140; for example III: 1,591.31 + 50*168/140 = 1,651.31.
+    """
+    category = WorkerCategory.QUADRO if level == "Q" else WorkerCategory.OPERAIO
+    assert _run(month=4, level_code=level, category=category).period_gross == Decimal(april)
+    assert _run(month=12, level_code=level, category=category).period_gross == Decimal(december)
+
+
 def test_a_half_time_guard_gets_half_the_minimum() -> None:
     """Art. 56 c. 3: 1,468.88 times 20 / 40 is 734.44."""
     result = _run(

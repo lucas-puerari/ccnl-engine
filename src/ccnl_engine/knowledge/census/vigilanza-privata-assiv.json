@@ -121,9 +121,17 @@
       "discriminant": "gpg_levels_2026_2027",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#levels[*].base_salary",
       "calculation": "base salary by level",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Amounts match the agreement table (e.g. IV EUR 1468.88 April 2026 and 1528.88 December 2026); add a collected GPG payroll test for every level and tranche.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[6-1293.87-1350.44]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[5-1393.87-1450.44]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[4-1468.88-1528.88]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[3-1651.31-1723.31]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[2-1860.38-1946.09]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[1-1992.60-2086.89]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_the_2026_tranches_at_each_level[Q-2319.03-2434.74]"
+      ],
+      "remediation": "Recheck the 2024 table and 2013 parameters when amended",
       "origin": "text",
       "links": {
         "limitations": [],

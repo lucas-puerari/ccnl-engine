@@ -899,7 +899,29 @@
         "findings": [
           "Two half days each four hours deduct EUR 67.93 at level 4 April 2026. INPS indemnity unresolved: insured_absence_ccnl_not_modelled; keep census open."
         ],
-        "outcome": "partial"
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-162129-gpt-assiv-tranches",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "April and December 2026 GPG level minima, 2024 p. 2 and 2013 p. 74, 16:21:29 +0100",
+        "checked": [
+          "levels.base_salary",
+          "census.base_salary_gpg_levels_2026_2027"
+        ],
+        "sources": [
+          {
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "sha256": "d98f968443033cd953e1a50f6019004eb576292532aea6a89d1c8b105e454d5b"
+          }
+        ],
+        "findings": [
+          "IV EUR 1468.88 and EUR 1528.88, VI EUR 1293.87 and EUR 1350.44; other levels scaled using printed 2013 parameters. Seven level pairs pass."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -2931,7 +2953,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "39d51d3510b59e6faaba74926e46149d087c3d7708bf6ce29011f3b7ccaeb3a4",
+    "source_hash": "4864478e4eb0514d590a37ffac70a8202006651901d524afa00596c8608942de",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
