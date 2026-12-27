@@ -1062,12 +1062,9 @@
       "discriminant": "average_for_leave",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "shift_work",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_shift_average_text.py::test_the_yearly_average_in_the_thirteenth",
-        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_shift_average_text.py::test_the_average_in_a_month_of_sickness"
-      ],
-      "remediation": "Signed base Art. 14, PDF p. 40, Art. 19 p. 45: the caller states the average of the past twelve months, or the company-agreed period, as PeriodFacts.shift_premium_average. It enters leave and the other listed institutes."
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Signed base Art. 14, PDF p. 40, Art. 19 p. 45: the last twelve-month shift average is payable on ferie and additional rest. PeriodFacts.shift_premium_average now pays the 13th and sickness, but the test with a day of LeaveTakenEvent yields EUR 0.00 of the EUR 100 monthly premium. Do not mark the leave variant implemented until its paid-day path is tested and fixed."
     },
     {
       "id": "shift_work_cumulation",
