@@ -19,13 +19,21 @@ __all__ = ["BOARD_KINDS", "LIVE_IN_KINDS", "STATED_VALUES", "BoardTakenEvent"]
 
 FEATURE = "board_price"
 #: The kinds of board, in the order the event states them.
-BOARD_KINDS = ("meal", "breakfast", "overnight")
+BOARD_KINDS = ("meal", "breakfast", "overnight", "lodging_month")
+#: The counts of the event, one for each kind.
+COUNTS = ("meals", "breakfasts", "overnights", "lodging_months")
 #: The board of a live-in worker a CCNL values by the month (Commercio
 #: art. 233 a-d): board and lodging, board of two meals, of one meal,
 #: lodging.
 LIVE_IN_KINDS = ("board_and_lodging", "two_meals", "one_meal", "lodging")
 #: The fields whose value stands in for the CCNL one.
-STATED_VALUES = ("meal_price", "breakfast_price", "overnight_price", "live_in_value")
+STATED_VALUES = (
+    "meal_price",
+    "breakfast_price",
+    "overnight_price",
+    "lodging_month_price",
+    "live_in_value",
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,12 +52,15 @@ class BoardTakenEvent:
         meals: Meals (pranzo or cena) taken.
         breakfasts: Breakfasts taken.
         overnights: Overnight stays taken.
+        lodging_months: Months of a lodging the CCNL prices by the month
+            (UNEBA art. 49: "€ 23,00 mensili per l'alloggio").
         meal_price: Price of a meal the employer applies in place of the
             CCNL one, as a higher provincial or company price the CCNL
             keeps (Turismo Allegato 1, nota a verbale; FIPE Allegato C c.
             2); ``None`` takes the CCNL price.
         breakfast_price: The same for a breakfast.
         overnight_price: The same for an overnight stay.
+        lodging_month_price: The same for a month of lodging.
         live_in: The board a live-in worker takes for the whole month, one
             of :data:`LIVE_IN_KINDS`; ``None`` for counted meals.  One meal
             with lodging is no kind of the CCNL: state it as
@@ -72,19 +83,21 @@ class BoardTakenEvent:
     meals: int = 0
     breakfasts: int = 0
     overnights: int = 0
+    lodging_months: int = 0
     meal_price: Decimal | None = None
     breakfast_price: Decimal | None = None
     overnight_price: Decimal | None = None
+    lodging_month_price: Decimal | None = None
     live_in: str | None = None
     live_in_charged: bool | None = None
     live_in_value: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_date(self.event_date, "BoardTakenEvent.event_date", feature=FEATURE)
-        for name in ("meals", "breakfasts", "overnights"):
+        for name in COUNTS:
             field = f"BoardTakenEvent.{name}"
             require_int(getattr(self, name), field, feature=FEATURE, minimum=0)
-        counted = bool(self.meals + self.breakfasts + self.overnights)
+        counted = any(getattr(self, name) for name in COUNTS)
         if self.live_in is None:
             self._check_counted(counted)
         else:
@@ -136,7 +149,7 @@ class BoardTakenEvent:
         Returns:
             ``(kind, count, price)`` for every kind with a count above zero.
         """
-        counts = (self.meals, self.breakfasts, self.overnights)
+        counts = tuple(getattr(self, name) for name in COUNTS)
         return tuple(
             (kind, count, getattr(self, f"{kind}_price"))
             for kind, count in zip(BOARD_KINDS, counts, strict=True)

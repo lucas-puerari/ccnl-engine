@@ -11,9 +11,19 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.cumulation.rules import CcnlDay
     from ccnl_engine.sickness.day.models import SickPayRules
 
-__all__ = ["day_conditions", "in_probation"]
+__all__ = ["day_conditions", "in_probation", "starts_after_probation"]
 
 _ZERO = Decimal(0)
+
+
+def starts_after_probation(rules: SickPayRules) -> bool:
+    """Return whether the CCNL pays this worker only after the probation.
+
+    Returns:
+        False for a clause of the apprentices alone and another contract.
+    """
+    scope = rules.ccnl.after_probation
+    return rules.worker.apprentice if scope == "apprentices" else scope
 
 
 def in_probation(rules: SickPayRules, day: date) -> bool:
@@ -23,7 +33,7 @@ def in_probation(rules: SickPayRules, day: date) -> bool:
         False when the CCNL has no such condition or its end is not stated.
     """
     until = rules.worker.probation_until
-    return rules.ccnl.after_probation and until is not None and day <= until
+    return starts_after_probation(rules) and until is not None and day <= until
 
 
 def day_conditions(

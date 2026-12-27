@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.sickness.cumulation.hospital_issues import HOSPITAL_STAY_UNKNOWN
+from ccnl_engine.sickness.day.condition import starts_after_probation
 from ccnl_engine.sickness.day.rules import SickDayKind
 from ccnl_engine.sickness.issue.probation.rules import Probation, probation_at
 
@@ -56,7 +57,8 @@ def condition_issues(
         return ()
     name = f"sickness episode '{episode.episode_id}'"
     issues: list[CalculationIssue] = []
-    until = rules.worker.probation_until if rules.ccnl.after_probation else None
+    after = starts_after_probation(rules)
+    until = rules.worker.probation_until if after else None
     stays_unknown = (
         rules.ccnl.hospital_employer_share is not None
         and episode.hospital_stays is None
@@ -88,11 +90,7 @@ def condition_issues(
                 cause=IssueCause.CONDITION,
             )
         )
-    if (
-        rules.ccnl.after_probation
-        and rules.worker.probation_until is None
-        and (paid or stays_unknown)
-    ):
+    if after and rules.worker.probation_until is None and (paid or stays_unknown):
         issues.extend(_probation(episode, terms, rules.worker, name))
     issues.extend(_wage_guarantee(episode, terms, name))
     return tuple(issues)

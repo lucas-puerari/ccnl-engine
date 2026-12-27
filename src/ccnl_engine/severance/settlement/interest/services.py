@@ -10,7 +10,6 @@ INPS base.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -77,9 +76,10 @@ def late_interest(
         tax_rate: Rate the computed settlement taxed the TFR with.
 
     Returns:
-        The interest on the TFR for the days after the term, on a year of
-        365 days; a notice that does not block without the official rate;
-        nothing for a TFR paid within the term, or not paid.
+        The interest on the TFR for the days after the term, or after the
+        end of the employment for a CCNL that says so, on a year of 365 days;
+        a notice that does not block without the official rate; nothing for a
+        TFR paid within the term, or not paid.
     """
     event = next(
         (e for e in ctx.request.events if isinstance(e, TerminationTFREvent)), None
@@ -88,12 +88,14 @@ def late_interest(
     if event is None or rule is None:
         return LateInterest()
     paid = sum((i.amount for i in items if i.kind == _KIND), _ZERO)
-    term = event.event_date + timedelta(days=rule.within_days)
+    term = rule.term(event.event_date)
     days = (ctx.contract.tctx.payment - term).days
     if days <= 0 or not paid:
         return LateInterest()
     if event.official_rate is None:
         return LateInterest(issues=(_unstated(rule, term, days),))
+    if rule.legal_from_end:
+        days = (ctx.contract.tctx.payment - event.event_date).days
     rate = event.official_rate + rule.points
     amount = money(paid * rate * days / _YEAR)
     separate = event.separate_tax_rate if tax_rate is None else tax_rate
@@ -123,13 +125,17 @@ def late_interest(
 
 
 def _unstated(rule: LateTfrInterest, term: date, days: int) -> CalculationIssue:
+    owed = (
+        "the legal interest from the end of the employment"
+        if rule.legal_from_end
+        else f"an interest at the official rate plus {rule.points * 100} points"
+    )
     return CalculationIssue(
         code=RATE_UNSTATED,
         capability=_CAPABILITY,
         message=(
             f"the TFR is paid {days} days past its term of {term}: when the delay "
-            "is not of the worker the CCNL owes an interest at the official rate "
-            f"plus {rule.points * 100} points; state "
+            f"is not of the worker the CCNL owes {owed}; state "
             "TerminationTFREvent.official_rate, none is posted"
         ),
         status=CalculationStatus.PROVISIONAL,
