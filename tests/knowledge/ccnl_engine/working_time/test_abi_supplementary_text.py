@@ -43,12 +43,10 @@ def test_two_supplementary_hours_use_the_full_time_hourly_rate(
 
 @pytest.mark.parametrize(
     ("before", "warn"),
-    [(Decimal("49"), False), (Decimal("50"), True)],
+    [(Decimal(49), False), (Decimal(50), True)],
     ids=["fiftieth-hour", "fifty-first-hour"],
 )
-def test_the_annual_supplementary_limit_is_noticed(
-    before: Decimal, warn: bool
-) -> None:
+def test_the_annual_supplementary_limit_is_noticed(before: Decimal, warn: bool) -> None:
     """Art. 38 c. 16, signed p. 99: at most 50 hours January to December.
 
     One hour at 3A1 is 2,742.34 x 13 / 360 / 7.4 = EUR 13.38.
@@ -69,4 +67,5 @@ def test_the_annual_supplementary_limit_is_noticed(
         (item.amount for item in result.pay_items if "_evt0" in item.item_id),
         Decimal(0),
     ) == Decimal("13.38")
-    assert ("supplementary_annual_limit_passed" in {i.code for i in result.issues}) is warn
+    issues = {i.code for i in result.issues}
+    assert ("supplementary_annual_limit_passed" in issues) is warn
