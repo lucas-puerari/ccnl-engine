@@ -111,11 +111,13 @@
         "section": "Art. 38"
       },
       "discriminant": "discontinuous_50_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[*].base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.role_week",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add 50h continuous-discontinuous occupation pay multiplier 217.5/174."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_discontinuous_text.py::test_wood_discontinuous_50_hour_pay_and_stone_isolation"
+      ],
+      "remediation": "2014 CCNL art. 38 PDF p. 36: \"Per ottenere la retribuzione minima mensile per il lavoratore che effettui 50 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare più indennità di contingenza) prevista per la corrispondente categoria degli operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per 217,5.\" The wood role alone receives 1.25 times the 40-hour salary for a 50-hour full-time normal week; no stone override carries the wood role rule."
     },
     {
       "id": "base_salary_higher_duties",

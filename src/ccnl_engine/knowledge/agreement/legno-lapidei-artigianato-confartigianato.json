@@ -7589,7 +7589,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "cd676bc69c5009365f2a8938020fe42b1dffc257a920b5e976ef5687f66b7da7",
+    "source_hash": "7d9b72f6cdb819a4afc142fea45e5e3075a7f0eeefa458f14f373ecef30009ad",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8712,6 +8712,35 @@
           "verified_at": "2026-12-27T13:30:05+01:00",
           "verification_status": "verified"
         }
+      },
+      "role_week": {
+        "role": "discontinuo_legno",
+        "weekly_hours": "40",
+        "up_to": "60",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-83-legno-lapidei-2014",
+              "title": "CCNL Legno, arredamento, mobili ed escavazione e lavorazione lapidei, aziende artigiane, testo firmato 25 marzo 2014 (CNEL 83)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+              "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+            },
+            "page": "36",
+            "section": "Art. 38, Lavori discontinui o di semplice attesa o custodia per il settore Legno",
+            "quote": "Per ottenere la retribuzione minima mensile per il lavoratore che effettui 50 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare più indennità di contingenza) prevista per la corrispondente categoria degli operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per 217,5."
+          },
+          "transformation": "The worker whose wood discontinuous duties are stated by the role has a 50-hour normal week. Monthly tabellare 50/40 = 217.5/174 = 1.25 of the corresponding 40-hour operaio, with hourly divisor 217.5, not a 25% premium on stone pay. The 60-hour resident guard has the same proportional hourly rate (weekly 60/40) but the text prints the 217.5 conversion only for 50 hours; the caller must check residence.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T13:33:53+01:00",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T13:33:53+01:00",
+            "verification_status": "verified"
+          }
+        }
       }
     },
     "absence_rules": {
@@ -9447,6 +9476,1126 @@
                 "verified_at": "2026-12-27T13:30:05+01:00",
                 "verification_status": "verified"
               }
+            }
+          }
+        },
+        "time_supplements": {
+          "annual_limits": {
+            "supplementary_hours": "520",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-f060-83",
+                  "title": "CCNL Legno e Lapidei artigianato 25 marzo 2014",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                  "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                },
+                "page": "51",
+                "section": "Art. 53, lett. c, lavoro supplementare",
+                "quote": "è consentita, con il consenso del lavoratore, la prestazione di lavoro supplementare fino al raggiungimento del 25% del normale orario di lavoro annuo."
+              },
+              "transformation": "Forty normal weekly hours (arts. 27 and 27 bis) over 52 weeks yields 2080 annual hours; 25% is 520 supplementary hours in a year. Crossing that cap raises a notice, not forfeiture of pay for hours actually worked.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-27T12:32:13+01:00",
+                "effective_from": "2014-03-25",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-27T12:32:13+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-wood-stone-part-time-premiums"
+              }
+            }
+          },
+          "hourly_base_method": "gross_incl_allowances",
+          "overtime_bands": [
+            {
+              "code": "OT_SUPPLEMENTARE",
+              "description": "Part-time supplementary hours: 10% up to 25% of annual ordinary hours",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2014-03-25",
+                    "valid_until": null,
+                    "value": "0.10"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "supplementare"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno e Lapidei artigianato 25 marzo 2014",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "51",
+                  "section": "Art. 53, lett. c, lavoro supplementare",
+                  "quote": "è consentita, con il consenso del lavoratore, la prestazione di lavoro supplementare fino al raggiungimento del 25% del normale orario di lavoro annuo. Tale lavoro supplementare, verrà compensato, salvo condizioni di miglior favore, con la maggiorazione del 10%."
+                },
+                "transformation": "On the caller's supplementary hours in either sector, pay the hour and 10% of its hourly pay; up to 25% of ordinary annual hours. Vertical part-time days at full-time hours instead follow arts. 29 and 29 bis.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T12:32:13+01:00",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T12:32:13+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-part-time-premiums"
+                }
+              }
+            },
+            {
+              "code": "OT_ELASTICA_COLLOCAZIONE",
+              "description": "Part-time hours moved in time: 8% premium",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2014-03-25",
+                    "valid_until": null,
+                    "value": "0.08"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "elastica_collocazione"
+              ],
+              "premium_on_actual_pay": true,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno e Lapidei artigianato 25 marzo 2014",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "51",
+                  "section": "Art. 53, lett. b, collocazione temporale",
+                  "quote": "Le variazioni della collocazione temporale della prestazione lavorativa comportano, per il periodo in cui la variazione stessa viene effettuata, una maggiorazione retributiva dell'8%."
+                },
+                "transformation": "Pay 8% of each hour worked at a moved time in either sector, premium alone; the ordinary hour remains in monthly part-time pay.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T12:32:13+01:00",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T12:32:13+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-part-time-premiums"
+                }
+              }
+            },
+            {
+              "code": "OT_LAPIDEI_FLESSIBILITA",
+              "description": "Stone flexibility beyond the normal week, recovered as rest: 10%",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2014-03-25",
+                    "valid_until": null,
+                    "value": "0.10"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "plurisettimanale"
+              ],
+              "subsectors": [
+                "lapidei"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno e Lapidei artigianato 25 marzo 2014",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "33",
+                  "section": "Art. 30 bis, flessibilità lapidei",
+                  "quote": "Per le ore prestate oltre l'orario contrattuale verrà corrisposta una maggiorazione del 10% da calcolarsi sulla retribuzione oraria normale di fatto, da liquidare nei periodi di superamento dell'orario."
+                },
+                "transformation": "Stone only: pay 10% premium in the month the flexible hours are worked, up to 88 in the year; the ordinary hours are repaid in compensatory rest and not paid again.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T12:32:13+01:00",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T12:32:13+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-flexibility"
+                }
+              }
+            },
+            {
+              "code": "OT_DIURNO",
+              "description": "Straordinario feriale diurno",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2022-01-01",
+                    "value": "0.28",
+                    "provenance": null,
+                    "valid_until": null
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "weekday"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "32",
+                  "section": "Art. 29 (legno) e art. 29 bis (lapidei)",
+                  "quote": "Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione di fatto. - lavoro straordinario 28%; - lavoro notturno 35%; - lavoro notturno a turni 25%; - lavoro straordinario notturno 50%; - lavoro festivo 40%; - lavoro straordinario festivo 50%; - lavoro straordinario festivo notturno 60%. [...] Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione oraria normale di fatto: - lavoro straordinario: 28% - lavoro notturno in turni avvicendati: 18% - lavoro notturno non compreso in turni avvicendati: 50% - lavoro festivo: 50% - lavoro festivo con riposo compensativo: 12% - lavoro straordinario festivo: 50% - lavoro straordinario notturno: 50% - lavoro straordinario effettuato nel sesto giorno: prime due ore : 28% ore successive: 50% Le percentuali di cui sopra non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+                },
+                "transformation": "Overtime 28% in both sectors (the file had 25%).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+                }
+              }
+            },
+            {
+              "code": "OT_NOTTURNO",
+              "description": "Straordinario feriale notturno",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2022-01-01",
+                    "value": 0.5,
+                    "provenance": null,
+                    "valid_until": null
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "night"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "32",
+                  "section": "Art. 29 (legno) e art. 29 bis (lapidei)",
+                  "quote": "Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione di fatto. - lavoro straordinario 28%; - lavoro notturno 35%; - lavoro notturno a turni 25%; - lavoro straordinario notturno 50%; - lavoro festivo 40%; - lavoro straordinario festivo 50%; - lavoro straordinario festivo notturno 60%. [...] Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione oraria normale di fatto: - lavoro straordinario: 28% - lavoro notturno in turni avvicendati: 18% - lavoro notturno non compreso in turni avvicendati: 50% - lavoro festivo: 50% - lavoro festivo con riposo compensativo: 12% - lavoro straordinario festivo: 50% - lavoro straordinario notturno: 50% - lavoro straordinario effettuato nel sesto giorno: prime due ore : 28% ore successive: 50% Le percentuali di cui sopra non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+                },
+                "transformation": "OT_NOTTURNO 50% in both sectors.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+                }
+              }
+            },
+            {
+              "code": "OT_FESTIVO",
+              "description": "Straordinario festivo",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2022-01-01",
+                    "value": 0.5,
+                    "provenance": null,
+                    "valid_until": null
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "holiday"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "32",
+                  "section": "Art. 29 (legno) e art. 29 bis (lapidei)",
+                  "quote": "Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione di fatto. - lavoro straordinario 28%; - lavoro notturno 35%; - lavoro notturno a turni 25%; - lavoro straordinario notturno 50%; - lavoro festivo 40%; - lavoro straordinario festivo 50%; - lavoro straordinario festivo notturno 60%. [...] Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione oraria normale di fatto: - lavoro straordinario: 28% - lavoro notturno in turni avvicendati: 18% - lavoro notturno non compreso in turni avvicendati: 50% - lavoro festivo: 50% - lavoro festivo con riposo compensativo: 12% - lavoro straordinario festivo: 50% - lavoro straordinario notturno: 50% - lavoro straordinario effettuato nel sesto giorno: prime due ore : 28% ore successive: 50% Le percentuali di cui sopra non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+                },
+                "transformation": "OT_FESTIVO 50% in both sectors.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+                }
+              }
+            },
+            {
+              "code": "OT_LAPIDEI_SIXTH_DAY_FROM_1",
+              "description": "Lapidei: overtime on the sixth day, from hour 1",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2022-01-01",
+                    "value": "0.28",
+                    "provenance": null,
+                    "valid_until": null
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "saturday"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "32",
+                  "section": "Art. 29 bis, sixth day",
+                  "quote": "- lavoro straordinario effettuato nel sesto giorno: prime due ore : 28% ore successive: 50% Le percentuali di cui sopra non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+                },
+                "transformation": "Only lapidei sixth-day overtime, hours 1 and later: 0.28 on the normal hourly pay, plus the worked hour.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+                }
+              },
+              "subsectors": [
+                "lapidei"
+              ]
+            },
+            {
+              "code": "OT_LAPIDEI_SIXTH_DAY_FROM_3",
+              "description": "Lapidei: overtime on the sixth day, from hour 3",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2022-01-01",
+                    "value": "0.50",
+                    "provenance": null,
+                    "valid_until": null
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "saturday"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "32",
+                  "section": "Art. 29 bis, sixth day",
+                  "quote": "- lavoro straordinario effettuato nel sesto giorno: prime due ore : 28% ore successive: 50% Le percentuali di cui sopra non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+                },
+                "transformation": "Only lapidei sixth-day overtime, hours 3 and later: 0.50 on the normal hourly pay, plus the worked hour.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+                }
+              },
+              "subsectors": [
+                "lapidei"
+              ],
+              "hour_threshold_per_day": 2
+            },
+            {
+              "code": "OT_LEGNO_AFTER_40",
+              "description": "Wood: weekly hours beyond 40, ordinary weekday",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2022-01-01",
+                    "value": "0.25",
+                    "provenance": null,
+                    "valid_until": null
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "weekday"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "31",
+                  "section": "Art. 27, supplementary work",
+                  "quote": "Per ogni ora di lavoro prestata dal lavoratore oltre l'orario settimanale sopra indicato e sino a 44\nore settimanali, in aggiunta alla normale retribuzione, l'azienda corrisponderà, ai soli effetti\ncontrattuali, una maggiorazione del 25% sulla retribuzione, globale di fatto."
+                },
+                "transformation": "For the wood subsector alone, 0.25 premium for weekday hours above 40 weekly hours; pay the hour as well. Weekly hours must be stated to select the tier.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+                }
+              },
+              "subsectors": [
+                "legno"
+              ],
+              "hour_threshold_per_week": 40
+            },
+            {
+              "code": "OT_LEGNO_AFTER_44",
+              "description": "Wood: weekly hours beyond 44, ordinary weekday",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2022-01-01",
+                    "value": "0.28",
+                    "provenance": null,
+                    "valid_until": null
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "weekday"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "32",
+                  "section": "Art. 29, ordinary overtime",
+                  "quote": "- lavoro straordinario 28%;"
+                },
+                "transformation": "For the wood subsector alone, 0.28 premium for weekday hours above 44 weekly hours; pay the hour as well. Weekly hours must be stated to select the tier.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+                }
+              },
+              "subsectors": [
+                "legno"
+              ],
+              "hour_threshold_per_week": 44
+            },
+            {
+              "code": "OT_LEGNO_FLESSIBILITA_0",
+              "description": "Wood flexible programme premium 0.10, 2018 art. 30",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2018-03-13",
+                    "valid_until": null,
+                    "value": "0.10"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "plurisettimanale"
+              ],
+              "subsectors": [
+                "legno"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-84966-legno-lapidei-2018",
+                    "title": "Rinnovo CCNL Area Legno-Lapidei 2018",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+                    "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+                  },
+                  "page": "11",
+                  "section": "Art. 30 - Flessibilità dell’orario di lavoro per il Settore Legno, Arredamento, Mobili",
+                  "quote": "Per le ore prestate oltre l'orario contrattuale verrà corrisposta la maggiorazione del 10%, da calcolarsi sulla retribuzione di fatto da liquidare nei periodi di superamento dei medesimi, per un massimo di 104 ore nell'anno; per le ore di flessibilità eccedenti le ottanta e fino al massimo delle novantasei ore verrà riconosciuta una maggiorazione del 15%; per le ore di flessibilità eccedenti le novantasei e fino ad un massimo di centoquattro, verrà riconosciuta una maggiorazione del 18%."
+                },
+                "transformation": "For wood alone, pay only the premium on flexible hours (ordinary pay continues while compensatory rest replaces the hours): 10% through 80 programme hours, 15% for hours 81-96, 18% for hours 97-104. The caller supplies cumulative flexible programme hours as yearly_overtime_hours_before; hours beyond 104 are outside the agreed flexible programme.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T13:19:39+01:00",
+                  "effective_from": "2018-03-13",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T13:19:39+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-flex-2018"
+                }
+              }
+            },
+            {
+              "code": "OT_LEGNO_FLESSIBILITA_1",
+              "description": "Wood flexible programme premium 0.15, 2018 art. 30",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2018-03-13",
+                    "valid_until": null,
+                    "value": "0.15"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "plurisettimanale"
+              ],
+              "subsectors": [
+                "legno"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-84966-legno-lapidei-2018",
+                    "title": "Rinnovo CCNL Area Legno-Lapidei 2018",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+                    "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+                  },
+                  "page": "11",
+                  "section": "Art. 30 - Flessibilità dell’orario di lavoro per il Settore Legno, Arredamento, Mobili",
+                  "quote": "Per le ore prestate oltre l'orario contrattuale verrà corrisposta la maggiorazione del 10%, da calcolarsi sulla retribuzione di fatto da liquidare nei periodi di superamento dei medesimi, per un massimo di 104 ore nell'anno; per le ore di flessibilità eccedenti le ottanta e fino al massimo delle novantasei ore verrà riconosciuta una maggiorazione del 15%; per le ore di flessibilità eccedenti le novantasei e fino ad un massimo di centoquattro, verrà riconosciuta una maggiorazione del 18%."
+                },
+                "transformation": "For wood alone, pay only the premium on flexible hours (ordinary pay continues while compensatory rest replaces the hours): 10% through 80 programme hours, 15% for hours 81-96, 18% for hours 97-104. The caller supplies cumulative flexible programme hours as yearly_overtime_hours_before; hours beyond 104 are outside the agreed flexible programme.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T13:19:39+01:00",
+                  "effective_from": "2018-03-13",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T13:19:39+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-flex-2018"
+                }
+              },
+              "hour_threshold_per_year": 80
+            },
+            {
+              "code": "OT_LEGNO_FLESSIBILITA_2",
+              "description": "Wood flexible programme premium 0.18, 2018 art. 30",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2018-03-13",
+                    "valid_until": null,
+                    "value": "0.18"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "plurisettimanale"
+              ],
+              "subsectors": [
+                "legno"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-84966-legno-lapidei-2018",
+                    "title": "Rinnovo CCNL Area Legno-Lapidei 2018",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+                    "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+                  },
+                  "page": "11",
+                  "section": "Art. 30 - Flessibilità dell’orario di lavoro per il Settore Legno, Arredamento, Mobili",
+                  "quote": "Per le ore prestate oltre l'orario contrattuale verrà corrisposta la maggiorazione del 10%, da calcolarsi sulla retribuzione di fatto da liquidare nei periodi di superamento dei medesimi, per un massimo di 104 ore nell'anno; per le ore di flessibilità eccedenti le ottanta e fino al massimo delle novantasei ore verrà riconosciuta una maggiorazione del 15%; per le ore di flessibilità eccedenti le novantasei e fino ad un massimo di centoquattro, verrà riconosciuta una maggiorazione del 18%."
+                },
+                "transformation": "For wood alone, pay only the premium on flexible hours (ordinary pay continues while compensatory rest replaces the hours): 10% through 80 programme hours, 15% for hours 81-96, 18% for hours 97-104. The caller supplies cumulative flexible programme hours as yearly_overtime_hours_before; hours beyond 104 are outside the agreed flexible programme.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T13:19:39+01:00",
+                  "effective_from": "2018-03-13",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T13:19:39+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-flex-2018"
+                }
+              },
+              "hour_threshold_per_year": 96
+            }
+          ],
+          "hourly_base_provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+                "title": "https://www.filleacgil.net/images/cannata/LAPIDEI/2014_CcnlLegnoLapideiArtigiani.pdf",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/cannata/LAPIDEI/2014_CcnlLegnoLapideiArtigiani.pdf",
+                "sha256": "d5b66672860a63bf6e51adacccf6030ea09ddabaa88fc036f08bbb3bfcbbd6ef"
+              },
+              "page": "37",
+              "section": "Artt. 42-43; per la base delle maggiorazioni, art. 29 (pag. 32) e art. 29 bis (pag. 32)",
+              "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 174."
+            },
+            "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-28T00:00:00Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-11-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-28-ai-legno-lapidei-artigianato-confartigianato-time-supplements"
+            }
+          },
+          "supplement_bands": [
+            {
+              "code": "LEGNO_NIGHT",
+              "description": "Legno: ordinary night work 22-6 at 35%, only the maggiorazione on top.",
+              "work": "night",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2014-03-25",
+                    "valid_until": null,
+                    "value": "0.35"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "subsectors": [
+                "legno"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "32",
+                  "section": "Art. 29 (Settore Legno, Arredamento, Mobili)",
+                  "quote": "Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione di fatto. - lavoro straordinario 28%; - lavoro notturno 35%; - lavoro notturno a turni 25%; - lavoro straordinario notturno 50%; - lavoro festivo 40%; - lavoro straordinario festivo 50%; - lavoro straordinario festivo notturno 60%."
+                },
+                "transformation": "Legno: ordinary night work 22-6 at 35%, only the maggiorazione on top.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+                }
+              }
+            },
+            {
+              "code": "LEGNO_NIGHT_SHIFT",
+              "description": "Legno: night work in shifts at 25%.",
+              "work": "night_shift",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2014-03-25",
+                    "valid_until": null,
+                    "value": "0.25"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "subsectors": [
+                "legno"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "32",
+                  "section": "Art. 29 (Settore Legno, Arredamento, Mobili)",
+                  "quote": "Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione di fatto. - lavoro straordinario 28%; - lavoro notturno 35%; - lavoro notturno a turni 25%; - lavoro straordinario notturno 50%; - lavoro festivo 40%; - lavoro straordinario festivo 50%; - lavoro straordinario festivo notturno 60%."
+                },
+                "transformation": "Legno: night work in shifts at 25%.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+                }
+              }
+            },
+            {
+              "code": "LEGNO_HOLIDAY",
+              "description": "Legno: festivo 40%, the hours paid apart.",
+              "work": "holiday",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2014-03-25",
+                    "valid_until": null,
+                    "value": "0.40"
+                  }
+                ]
+              },
+              "hours_paid_apart": true,
+              "subsectors": [
+                "legno"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "32",
+                  "section": "Art. 29 (Settore Legno, Arredamento, Mobili)",
+                  "quote": "Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione di fatto. - lavoro straordinario 28%; - lavoro notturno 35%; - lavoro notturno a turni 25%; - lavoro straordinario notturno 50%; - lavoro festivo 40%; - lavoro straordinario festivo 50%; - lavoro straordinario festivo notturno 60%."
+                },
+                "transformation": "Legno: festivo 40%, the hours paid apart.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+                }
+              }
+            },
+            {
+              "code": "LAPIDEI_NIGHT",
+              "description": "Lapidei: night work outside rotating shifts at 50%.",
+              "work": "night",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2014-03-25",
+                    "valid_until": null,
+                    "value": "0.50"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "subsectors": [
+                "lapidei"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "32",
+                  "section": "Art. 29 bis (Settore Escavazione e Lavorazione di materiali Lapidei)",
+                  "quote": "Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione oraria normale di fatto: - lavoro straordinario: 28% - lavoro notturno in turni avvicendati: 18% - lavoro notturno non compreso in turni avvicendati: 50% - lavoro festivo: 50% - lavoro festivo con riposo compensativo: 12% - lavoro straordinario festivo: 50% - lavoro straordinario notturno: 50% - lavoro straordinario effettuato nel sesto giorno: prime due ore : 28% ore successive: 50% Le percentuali di cui sopra non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+                },
+                "transformation": "Lapidei: night work outside rotating shifts at 50%.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+                }
+              }
+            },
+            {
+              "code": "LAPIDEI_NIGHT_SHIFT",
+              "description": "Lapidei: night work in rotating shifts at 18%.",
+              "work": "night_shift",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2014-03-25",
+                    "valid_until": null,
+                    "value": "0.18"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "subsectors": [
+                "lapidei"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "32",
+                  "section": "Art. 29 bis (Settore Escavazione e Lavorazione di materiali Lapidei)",
+                  "quote": "Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione oraria normale di fatto: - lavoro straordinario: 28% - lavoro notturno in turni avvicendati: 18% - lavoro notturno non compreso in turni avvicendati: 50% - lavoro festivo: 50% - lavoro festivo con riposo compensativo: 12% - lavoro straordinario festivo: 50% - lavoro straordinario notturno: 50% - lavoro straordinario effettuato nel sesto giorno: prime due ore : 28% ore successive: 50% Le percentuali di cui sopra non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+                },
+                "transformation": "Lapidei: night work in rotating shifts at 18%.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+                }
+              }
+            },
+            {
+              "code": "LAPIDEI_HOLIDAY",
+              "description": "Lapidei: festivo 50%, the hours paid apart.",
+              "work": "holiday",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2014-03-25",
+                    "valid_until": null,
+                    "value": "0.50"
+                  }
+                ]
+              },
+              "hours_paid_apart": true,
+              "subsectors": [
+                "lapidei"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "32",
+                  "section": "Art. 29 bis (Settore Escavazione e Lavorazione di materiali Lapidei)",
+                  "quote": "Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione oraria normale di fatto: - lavoro straordinario: 28% - lavoro notturno in turni avvicendati: 18% - lavoro notturno non compreso in turni avvicendati: 50% - lavoro festivo: 50% - lavoro festivo con riposo compensativo: 12% - lavoro straordinario festivo: 50% - lavoro straordinario notturno: 50% - lavoro straordinario effettuato nel sesto giorno: prime due ore : 28% ore successive: 50% Le percentuali di cui sopra non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+                },
+                "transformation": "Lapidei: festivo 50%, the hours paid apart.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+                }
+              }
+            },
+            {
+              "code": "LAPIDEI_HOLIDAY_COMPENSATORY_REST",
+              "description": "Lapidei: festivo with compensatory rest 12%, only the maggiorazione.",
+              "work": "holiday_compensatory_rest",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2014-03-25",
+                    "valid_until": null,
+                    "value": "0.12"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "subsectors": [
+                "lapidei"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "32",
+                  "section": "Art. 29 bis (Settore Escavazione e Lavorazione di materiali Lapidei)",
+                  "quote": "Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione oraria normale di fatto: - lavoro straordinario: 28% - lavoro notturno in turni avvicendati: 18% - lavoro notturno non compreso in turni avvicendati: 50% - lavoro festivo: 50% - lavoro festivo con riposo compensativo: 12% - lavoro straordinario festivo: 50% - lavoro straordinario notturno: 50% - lavoro straordinario effettuato nel sesto giorno: prime due ore : 28% ore successive: 50% Le percentuali di cui sopra non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+                },
+                "transformation": "Lapidei: festivo with compensatory rest 12%, only the maggiorazione.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+                }
+              }
+            },
+            {
+              "code": "U_SATURDAY_SIXTH_DAY_7",
+              "description": "Sabato ordinario in settimana distribuita su sei giorni, massimo quattro ore",
+              "work": "saturday_sixth_day",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2014-03-25",
+                    "valid_until": null,
+                    "value": "0.08"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+                    "title": "2014 CcnlLegnoLapideiArtigiani",
+                    "kind": "associazione",
+                    "url": "https://www.filleacgil.net/images/cannata/LAPIDEI/2014_CcnlLegnoLapideiArtigiani.pdf",
+                    "sha256": "d5b66672860a63bf6e51adacccf6030ea09ddabaa88fc036f08bbb3bfcbbd6ef"
+                  },
+                  "page": "31",
+                  "section": "Art. 27, comma 2",
+                  "quote": "maggiorazione dell'8% da calcolarsi sulla retribuzione globale di fatto e le ore normali contrattuali nella giornata di sabato potranno essere massimo 4."
+                },
+                "transformation": "Sabato ordinario in settimana distribuita su sei giorni, massimo quattro ore",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-11-15T00:00:00Z",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-15T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-15-ai-legno-lapidei-artigianato-confartigianato-time-supplements"
+                }
+              }
+            },
+            {
+              "code": "LEGNO_REST_DAY",
+              "description": "Legno: weekly rest day worked, festive 40%, the hours paid apart.",
+              "work": "rest_day",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2014-03-25",
+                    "valid_until": null,
+                    "value": "0.40"
+                  }
+                ]
+              },
+              "hours_paid_apart": true,
+              "subsectors": [
+                "legno"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "32",
+                  "section": "Art. 29 (Settore Legno, Arredamento, Mobili)",
+                  "quote": "Per lavoro festivo si intende quello effettuato nelle domeniche o nei giorni di riposo compensativo 0\nnelle festività di cui all'art. 35 o 36."
+                },
+                "transformation": "Apply the sector festive-work premium to work on the weekly rest day (including Sunday); the ordinary hour is paid apart. No premium for Sunday when rest is taken another day.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+                }
+              }
+            },
+            {
+              "code": "LAPIDEI_REST_DAY",
+              "description": "Lapidei: weekly rest day worked, festive 50%, the hours paid apart.",
+              "work": "rest_day",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2014-03-25",
+                    "valid_until": null,
+                    "value": "0.50"
+                  }
+                ]
+              },
+              "hours_paid_apart": true,
+              "subsectors": [
+                "lapidei"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "32",
+                  "section": "Art. 29 bis (Settore Escavazione e Lavorazione di materiali Lapidei)",
+                  "quote": "Per lavoro festivo si intende quello effettuato nelle domeniche o nei giorni di riposo compensativo 0\nnelle festività di cui agli art. 35 e 36."
+                },
+                "transformation": "Apply the sector festive-work premium to work on the weekly rest day (including Sunday); the ordinary hour is paid apart. No premium for Sunday when rest is taken another day.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-04T00:00:00Z",
+                  "effective_from": "2014-03-25",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-12-04T00:00:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+                }
+              }
+            }
+          ],
+          "overtime_bank_share": "0",
+          "overtime_bank_provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-83-legno-lapidei-2014",
+                "title": "CCNL Legno, arredamento, mobili ed escavazione e lavorazione lapidei, aziende artigiane, testo firmato 25 marzo 2014 (CNEL 83)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+              },
+              "page": "34",
+              "section": "Art. 33, Flessibilità individuale, Settore Legno",
+              "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuite pari al 4% delle ore accumulate come previsto dal comma precedente."
+            },
+            "transformation": "When the signed individual choice banks overtime and its premium, add 4% of the entire converted hours; pay the hours left at the current hourly rate. DECLARED READING: the annual account settles in December, no later than twelve months for hours accrued in the year. A weekday hour at 28% becomes 1.3312 hours; where the weekly tier pays 25%, the 28% bank credit is EUR 0.30 more per 8-hour day at wood D, January 2026.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T13:30:05+01:00",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T13:30:05+01:00",
+              "verification_status": "verified"
             }
           }
         }
