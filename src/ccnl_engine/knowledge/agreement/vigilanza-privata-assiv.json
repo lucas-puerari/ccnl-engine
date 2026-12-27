@@ -672,6 +672,37 @@
           "Not settled by the clause: it gives no day of the pay the quattordicesima equals. Its own reading is the pay at the payment, with low confidence; the file declares the same.",
           "MATCH: paid by 15 July."
         ]
+      },
+      {
+        "id": "2026-12-27-gpt-assiv-five-pay-rows",
+        "date": "2026-12-27T15:58:41+01:00",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "GPG monthly minimum, part-time, seniority, fourteenth, Sunday and holiday rest overlap",
+        "checked": [
+          "levels[4].base_salary",
+          "levels[6].base_salary",
+          "parameters.seniority_increments.amount_by_level[4]",
+          "parameters.fourteenth_accrual",
+          "work_rules.time_supplements.supplement_bands[U_SUNDAY_3]",
+          "work_rules.sunday_holidays"
+        ],
+        "sources": [
+          {
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Integrativo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "sha256": "fd68b1595ce13a6013a9d37035311d2466d681eab93c85659ff3e9e0061ab14c"
+          },
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "2024 p. 2 prints 4th level EUR 1468.88 and 1528.88 and 6th EUR 1293.87 and 1350.44 for April and December 2026; payroll test passes.",
+          "2013 p. 77 prints 21.13 per triennium at level 4, six steps at most; p. 81 awards a normal month for the fourteenth; pp. 74-75 print 0.71 per Sunday hour; p. 62 grants a daily quota for holiday overlapping weekly rest without substitute. Five corresponding census tests pass."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -2508,7 +2539,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "ecebab66d587ee3fc843579ffff4e25ab0cad4d20046b0ca9c99d2d183180a6c",
+    "source_hash": "0dcf533f78a38e5f73a59e57d48fe1c55bb422acf66ba82943784c443076d845",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

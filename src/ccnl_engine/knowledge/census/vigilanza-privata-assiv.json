@@ -161,9 +161,11 @@
       "discriminant": "part_time",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters",
       "calculation": "monthly pay prorating",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test proportional monthly base pay against a part-time GPG employment.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_a_half_time_guard_gets_half_the_minimum"
+      ],
+      "remediation": "Recheck the linked test against the cited clause when the text changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -441,9 +443,11 @@
       "discriminant": "gpg_normal_pay",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.additional_months",
       "calculation": "additional monthly pay",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect GPG 14th payment on July 15 and 1 July–30 June accrual, including partial-year fractions.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_the_fourteenth_pays_the_normal_month"
+      ],
+      "remediation": "Recheck the linked test against the cited clause when the text changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1091,9 +1095,11 @@
       "discriminant": "six_steps_by_level",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.seniority_increments",
       "calculation": "seniority increments",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Values match Q 31.30, 1 26.12, 2 23.83, 3 22.46, 4 21.13, 5 20.52, 6 19.66; collect a level-specific scenario.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_six_triennial_steps_at_most[hired1-6]"
+      ],
+      "remediation": "Recheck the linked test against the cited clause when the text changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1253,9 +1259,11 @@
       "discriminant": "holiday_rest_overlap",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.sunday_holidays",
       "calculation": "holiday rest-day pay",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect overlap/no-substitute-rest scenario, confirm exact holiday list and EUR /26.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_the_holiday_on_the_weekly_rest_day_pays_one_daily_quota"
+      ],
+      "remediation": "Recheck the linked test against the cited clause when the text changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1317,9 +1325,11 @@
       "discriminant": "sunday_hourly",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_3]",
       "calculation": "Sunday hourly EUR 0.71",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect GPG Sunday EUR 0.71/hour test; bundle has value but no matching collected scenario identified.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_sunday_hours_pay_the_printed_hourly_allowance"
+      ],
+      "remediation": "Recheck the linked test against the cited clause when the text changes.",
       "origin": "text",
       "links": {
         "limitations": [],
