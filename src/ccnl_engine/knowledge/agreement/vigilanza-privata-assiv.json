@@ -319,6 +319,10 @@
       {
         "kind": "info",
         "text": "2013 Art. 102 - Sospensione cautelare, PDF p. 72, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"Durante il periodo di sospensione cautelare il lavoratore avrà comunque diritto alla normale retribuzione.\" Transformation: the precautionary absence retains the full monthly normal wage (no unpaid AbsenceEvent). Unlike an unpaid disciplinary suspension of six days, level 4 April 2026 keeps EUR 338.97 more. Caller distinguishes the two suspensions."
+      },
+      {
+        "kind": "info",
+        "text": "2013 Art. 74 - Pause, PDF p. 56, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"Qualora l’orario giornaliero ecceda il limite di sei ore consecutive, il personale del ruolo tecnico operativo, beneficerà di un intervallo per pausa retribuita da fruirsi sul posto di lavoro della durata di minuti dieci\"; \"al lavoratore dovranno essere concessi riposi compensativi di pari durata, da godersi entro i trenta giorni successivi.\" Transformation: for a GPG shift exceeding six consecutive hours the ten-minute break remains paid: submit no unpaid absence. If interrupted without later break on the shift, ten minutes of compensatory rest are due within 30 days. For level 4 April 2026 retaining ten minutes of pay is EUR 1.42 compared to unpaid time. The engine does not track the compensatory-rest deadline; the caller must track it."
       }
     ]
   },
@@ -1776,6 +1780,28 @@
         ],
         "findings": [
           "Precautionary suspension keeps EUR 338.97 more than six unpaid disciplinary days at level 4 in April 2026; no absence deduction is submitted for precautionary time."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-assiv-paid-break",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 74 p. 56 GPG paid break and interrupted-break recovery.",
+        "checked": [
+          "coverage.notes.38",
+          "census.break_paid_ten_minutes"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "A ten-minute break on a shift longer than six hours does not deduct EUR 1.42 at level 4 April 2026; the 30-day compensatory rest requires separate scheduling."
         ],
         "outcome": "confirmed"
       }
@@ -4119,7 +4145,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "db45c61ad3c66d309c1a582ba6581335934027731802594ff3bd684eb76f458b",
+    "source_hash": "b4b2d753c680e46786c45bf919b89791c1238dad8255aa554394c51a4a721ab3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

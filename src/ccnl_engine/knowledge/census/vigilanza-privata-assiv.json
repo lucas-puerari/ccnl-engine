@@ -297,11 +297,13 @@
         "section": "Art. 74"
       },
       "discriminant": "paid_ten_minutes",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.38",
+      "calculation": "paid ten-minute break retained in monthly wage; interrupted break earns ten minutes of compensatory rest within 30 days",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_assiv_paid_break_text.py::test_a_shift_break_is_paid_without_reducing_the_month"
+      ],
+      "remediation": "The caller schedules recovery of a break interrupted by service within 30 days; this does not change the wage.",
       "origin": "text",
       "links": {
         "limitations": [],
