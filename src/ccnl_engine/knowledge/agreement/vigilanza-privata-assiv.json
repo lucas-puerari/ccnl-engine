@@ -2360,7 +2360,7 @@
           },
           "page": "40",
           "section": "Art. 31, Tabella B",
-          "quote": "responsabile del servizio e/o caposcorta (già capo macchina) nell’attività di trasporto e scorta valori Euro 0,50 Oraria"
+          "quote": "Euro 0,50              Oraria"
         },
         "transformation": "The caller states only actual head-escort service hours as assigned_tasks. Pay EUR 0.50 for each hour, levels 4-6 only. Do not include the allowance in extra months or the base of legal and contractual institutes, including TFR. Do not scale it again for part time.",
         "extraction": {
@@ -3986,7 +3986,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "4392ad86d8870beb65be60cd307a15b351b8628b47ab3793f4056fa1ab577932",
+    "source_hash": "f4ddf30391dfd0c43ff5522fa4a37b7e4d48b136a05aa4537a1b9e76b8c42f5b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
