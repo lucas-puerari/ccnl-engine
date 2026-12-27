@@ -96,6 +96,18 @@ def test_groups_one_two_full_then_two_thirds_then_half() -> None:
         assert [b.steps[0].integration_rate for b in sick.cumulation.bands] == [
             Decimal("0.6667")
         ] * 3
+    # Art. 39 c. 9 b-c, p. 66: "sempreché non risultino superati i
+    # limiti temporali"; otherwise "metà quando non risulti applicabile".
+    # The current rule cannot yet select half based on insurer time limits.
+    for sick in categories.values():
+        assert sick.provenance is not None
+        assert sick.provenance.transformation is not None
+        assert "insurer-time-limit proviso is not modelled" in (
+            sick.provenance.transformation
+        )
+    d_day = Decimal("2162.08") / 26
+    assert (d_day * 2 / 3).quantize(Decimal("0.01")) == Decimal("55.44")
+    assert (d_day / 2).quantize(Decimal("0.01")) == Decimal("41.58")
     daily = Decimal("1614.73") / 26
     assert (daily * 2 / 3).quantize(Decimal("0.01")) == Decimal("41.40")
     assert (daily / 2).quantize(Decimal("0.01")) == Decimal("31.05")
