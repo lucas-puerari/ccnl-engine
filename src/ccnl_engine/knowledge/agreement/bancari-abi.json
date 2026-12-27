@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "129194da98aae64f7edbf5f1af96fa1d6845c4cc963cd424ebabbc2b8c7cc4bf",
+    "source_hash": "985f011e3026fb3199b23717ca1701f0ca5888ca4433e02ad0cabf77471f966e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4255,6 +4255,27 @@
         ],
         "findings": [
           "Art. 115 cc. 3-5 p. 273: four hours at 3A1 earn EUR 10.71 on an ordinary Sunday, EUR 66.91 on the weekly rest day, EUR 69.59 on a worked holiday; the holiday may instead be banked as paid leave."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-probation",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.termination_notice_probation_none"
+        ],
+        "scope": "Art. 41 c. 3, signed coordinated PDF p. 112, checked at 2026-12-27T17:00:41+01:00",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Durante il periodo di prova ciascuna delle Parti può recedere senza preavviso. This verifies zero notice only; art. 41 c. 4 employer pay through month-end is still not computed, EUR 1828.23 more than ten thirtieths at March 2026 3A1."
         ],
         "outcome": "confirmed"
       }

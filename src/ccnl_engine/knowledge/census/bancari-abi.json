@@ -2782,15 +2782,18 @@
       "institute": "termination_notice",
       "variant": "probation_none",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 40 comma 3, at-will termination during trial"
+        "document_id": "cnel-221747",
+        "section": "Art. 41 c. 3, PDF p. 112"
       },
       "discriminant": "probation_none",
       "rule": "ccnl/bancari-abi:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Waive ordinary notice and substitute indemnity when either side terminates during valid probation; test event and probation end-date."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_no_notice_on_end_during_probation[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_no_notice_on_end_during_probation[resignation]"
+      ],
+      "remediation": ""
     },
     {
       "id": "termination_notice_resignation",
