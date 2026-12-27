@@ -1259,11 +1259,13 @@
         "section": "Art. 34 bis"
       },
       "discriminant": "stone_individual",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.leave_rules.banked_overtime",
       "calculation": "time_bank",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement optional stone hours bank, 4% extra leave and 12-month cash settlement."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_bank_text.py::test_stone_individual_bank"
+      ],
+      "remediation": "2014 signed CCNL Art. 34 bis PDF p. 35: \"Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore permesso retribuito pari al 4% delle ore accumulate come previsto dal comma precedente.\" The worker opts in by a signed agreement, stated by OvertimeEvent.banked. December settlement is a declared reading, earlier than the 12-month individual deadline; monthly rate depends on the hours actually converted."
     },
     {
       "id": "time_bank_wood_individual",
@@ -1274,11 +1276,13 @@
         "section": "Arts. 33-34"
       },
       "discriminant": "wood_individual",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.banked_overtime",
       "calculation": "time_bank",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement optional overtime bank with 4% added paid rest and 12-month settlement."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_bank_text.py::test_wood_individual_bank"
+      ],
+      "remediation": "2014 signed CCNL Art. 33 PDF p. 34: \"Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuite pari al 4% delle ore accumulate come previsto dal comma precedente.\" The worker opts in by a signed agreement, stated by OvertimeEvent.banked. December settlement is a declared reading, earlier than the 12-month individual deadline; monthly rate depends on the hours actually converted."
     },
     {
       "id": "tools_allowance_wood_personal_tools",
