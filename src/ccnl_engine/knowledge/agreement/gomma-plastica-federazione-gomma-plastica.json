@@ -6643,7 +6643,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "56427d1be07386ea9af2257bcf7f7bcd343d575d46ea4473f464cfd0ce65b8cd",
+    "source_hash": "fe5cb6144c92ba229378bfba6905dba032d7eb65525e30d3a3809b62966f4205",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9114,12 +9114,12 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-27T14:23:42+01:00",
+          "extraction_timestamp": "2026-12-27T18:21:51+01:00",
           "effective_from": "2020-09-16",
           "verified_by": "gpt-6-sol",
-          "verified_at": "2026-12-27T15:26:48+01:00",
+          "verified_at": "2026-12-27T18:21:51+01:00",
           "verification_status": "verified",
-          "review_id": "2026-12-27-ai-rubber-category-leave"
+          "review_id": "2026-12-27-ai-rubber-adolescent-leave"
         }
       },
       "banked_overtime": {
