@@ -1782,6 +1782,23 @@
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_death_text.py::test_heirs_receive_notice_indemnity[lapidei-5-1875.75]"
       ],
       "remediation": null
+    },
+    {
+      "id": "resignation_just_cause_notice",
+      "institute": "termination_notice",
+      "variant": "resignation_just_cause",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 86 PDF p. 69"
+      },
+      "discriminant": "resignation_just_cause",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_just_cause_text.py::test_just_cause_resignation_receives_notice_indemnity"
+      ],
+      "remediation": null
     }
   ]
 }

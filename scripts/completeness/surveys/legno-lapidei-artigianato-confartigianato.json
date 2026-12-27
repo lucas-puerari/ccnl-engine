@@ -1204,6 +1204,17 @@
       "requirement_ids": [
         "death_notice_heirs"
       ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "resignation_just_cause",
+      "clause": "Art. 86",
+      "text": 0,
+      "page": 69,
+      "quote": "La parte che risolve il rapporto di lavoro senza l'osservanza dei predetti termini di preavviso deve corrispondere all'altra una indennità pari all'importo della retribuzione per il periodo di mancato preavviso.",
+      "requirement_ids": [
+        "resignation_just_cause_notice"
+      ]
     }
   ],
   "exclusions": [
