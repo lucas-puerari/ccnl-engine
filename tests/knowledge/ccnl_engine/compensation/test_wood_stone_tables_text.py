@@ -83,7 +83,7 @@ def test_stone_pmi_2026() -> None:
         assert {
             code: agreement
             .level_by_code(code)
-            .base_salary_by_subsector["pmi"]
+            .base_salary_by_subsector["lapidei_pmi"]
             .value_at(day)
             for code in _STONE_PMI
         } == _printed(index, _STONE_PMI)
@@ -91,7 +91,7 @@ def test_stone_pmi_2026() -> None:
         ccnl_id=_ID,
         level_code="5",
         category=WorkerCategory.OPERAIO,
-        employer=EmployerProfile(headcount=Headcount(20), subsector="pmi"),
+        employer=EmployerProfile(headcount=Headcount(20), subsector="lapidei_pmi"),
     )
     assert any(
         i.item_id.startswith("base_salary") and i.amount == Decimal("1729.71")
@@ -106,7 +106,7 @@ def test_wood_pmi_2026() -> None:
         assert {
             code: agreement
             .level_by_code(code)
-            .base_salary_by_subsector["pmi"]
+            .base_salary_by_subsector["legno_pmi"]
             .value_at(day)
             for code in _WOOD_PMI
         } == _printed(index, _WOOD_PMI)
@@ -114,7 +114,7 @@ def test_wood_pmi_2026() -> None:
         ccnl_id=_ID,
         level_code="D",
         category=WorkerCategory.OPERAIO,
-        employer=EmployerProfile(headcount=Headcount(20), subsector="pmi"),
+        employer=EmployerProfile(headcount=Headcount(20), subsector="legno_pmi"),
     )
     assert any(
         i.item_id.startswith("base_salary") and i.amount == Decimal("1650.71")

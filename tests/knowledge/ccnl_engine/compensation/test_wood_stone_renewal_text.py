@@ -20,8 +20,8 @@ pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
     [
         ("D", "legno", "1494.71", "1549.71"),
         ("5", "lapidei", "1573.71", "1628.71"),
-        ("D", "pmi", "1505.71", "1560.71"),
-        ("5", "pmi", "1584.71", "1639.71"),
+        ("D", "legno_pmi", "1505.71", "1560.71"),
+        ("5", "lapidei_pmi", "1584.71", "1639.71"),
     ],
 )
 def test_renewal_keeps_the_minimum_before_the_first_tranche(
@@ -34,4 +34,5 @@ def test_renewal_keeps_the_minimum_before_the_first_tranche(
     assert minimum == Decimal(before)
     assert Decimal(first) - minimum == Decimal(55)
     assert len(renewal.minimum_before) == 15
-    assert len(renewal.minimum_before_by_subsector["pmi"]) == 15
+    assert len(renewal.minimum_before_by_subsector["legno_pmi"]) == 8
+    assert len(renewal.minimum_before_by_subsector["lapidei_pmi"]) == 7
