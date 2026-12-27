@@ -1905,6 +1905,24 @@
         "tests/knowledge/ccnl_engine/absence/test_wood_stone_suspension_text.py::test_disciplinary_suspension_withholds_only_the_authorised_days[lapidei-5-operaio-3-198.31]"
       ],
       "remediation": ""
+    },
+    {
+      "id": "unpaid_leave_education_both_sectors",
+      "institute": "unpaid_leave",
+      "variant": "education_both_sectors",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 60 PDF pp. 62-63"
+      },
+      "discriminant": "education_both_sectors",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_educational_leave_excludes_wages_ferie_and_tfr[legno-D]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_educational_leave_excludes_wages_ferie_and_tfr[lapidei-5]"
+      ],
+      "remediation": null
     }
   ]
 }

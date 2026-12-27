@@ -1281,6 +1281,17 @@
       "requirement_ids": [
         "disciplinary_suspension_stone_three_days"
       ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "education_both_sectors",
+      "clause": "Art. 60",
+      "text": 0,
+      "page": 63,
+      "quote": "Durante il congedo il dipendente ha diritto alla sola conservazione del posto.",
+      "requirement_ids": [
+        "unpaid_leave_education_both_sectors"
+      ]
     }
   ],
   "exclusions": [
