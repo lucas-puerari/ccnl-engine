@@ -97,15 +97,15 @@
       "institute": "annual_leave",
       "variant": "sickness_absence",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 60 comma 13"
+        "document_id": "cnel-221747",
+        "section": "Art. 60 c. 13, signed PDF p. 155"
       },
       "discriminant": "sickness_absence",
       "rule": "ccnl/bancari-abi:annual_leave",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Account for sickness exceptions in leave accrual. Add variant-specific test."
+      "remediation": "Signed Art. 60 c. 13, signed PDF p. 155: \"la riduzione di cui sopra non si applica se l’assenza non supera i sei mesi\". Account for sickness exceptions in leave accrual. Add variant-specific test."
     },
     {
       "id": "annual_leave_termination_payout",
@@ -232,15 +232,15 @@
       "institute": "base_salary",
       "variant": "criminal_case_detention",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 47 comma 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 47 c. 3, signed PDF p. 120"
       },
       "discriminant": "criminal_case_detention",
       "rule": "ccnl/bancari-abi:base_salary",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Continue contractual wages during deprivation of liberty for qualifying job-related criminal proceedings, except termination for another cause; test conditions and payment."
+      "remediation": "Signed Art. 47 c. 3, signed PDF p. 120: \"alla lavoratrice/lavoratore che sia privato della libertà personale verrà conservato il posto di lavoro con diritto alla retribuzione\". Continue contractual wages during deprivation of liberty for qualifying job-related criminal proceedings, except termination for another cause; test conditions and payment."
     },
     {
       "id": "base_salary_higher_level_substitution",
@@ -1022,15 +1022,15 @@
       "institute": "legal_costs",
       "variant": "work_related_advance",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 46 comma 9, advance all legal fees"
+        "document_id": "cnel-221747",
+        "section": "Art. 47 c. 9, signed PDF p. 121"
       },
       "discriminant": "work_related_advance",
       "rule": "ccnl/bancari-abi:legal_costs",
       "calculation": "legal_costs",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Advance legal defence costs for qualifying work-related proceedings on objective evidence at every stage (do not wait for final outcome); test eligibility, advance and recovery."
+      "remediation": "Signed Art. 47 c. 9, signed PDF p. 121: \"tutte le spese legali saranno anticipate dalle imprese nelle situazioni caratterizzate da significativi elementi oggettivi di riscontro\". Advance legal defence costs for qualifying work-related proceedings on objective evidence at every stage (do not wait for final outcome); test eligibility, advance and recovery."
     },
     {
       "id": "legal_costs_work_related_prosecution",

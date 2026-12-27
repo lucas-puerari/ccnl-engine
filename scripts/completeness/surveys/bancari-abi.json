@@ -114,9 +114,9 @@
     {
       "id": "annual_leave",
       "variant": "sickness_absence",
-      "clause": "Art. 60 comma 13",
-      "text": 0,
-      "page": 90,
+      "clause": "Art. 60 c. 13",
+      "text": 5,
+      "page": 155,
       "quote": "la riduzione di cui sopra non si applica se l’assenza non supera i sei mesi",
       "requirement_ids": [
         "annual_leave_sickness_absence"
@@ -180,10 +180,10 @@
     {
       "id": "base_salary",
       "variant": "criminal_case_detention",
-      "clause": "Art. 47 comma 3",
-      "text": 0,
-      "page": 72,
-      "quote": "Nei casi di cui sopra, alla lavoratrice/lavoratore che sia privato della libertà per-\n              sonale verrà conservato il posto di lavoro con diritto alla retribuzione fermi restando i\n              casi di risoluzione del rapporto da imputare a causa diversa.",
+      "clause": "Art. 47 c. 3",
+      "text": 5,
+      "page": 120,
+      "quote": "alla lavoratrice/lavoratore che sia privato della libertà personale verrà conservato il posto di lavoro con diritto alla retribuzione",
       "requirement_ids": [
         "base_salary_criminal_case_detention"
       ]
@@ -752,10 +752,10 @@
     {
       "id": "legal_costs",
       "variant": "work_related_advance",
-      "clause": "2019 Art. 46 comma 9, advance all legal fees",
-      "text": 2,
-      "page": 107,
-      "quote": "tutte le spese legali saranno anticipate dalle imprese\nnelle situazioni caratterizzate da significativi elementi\noggettivi di riscontro e per tutti i gradi di giudizio.",
+      "clause": "Art. 47 c. 9",
+      "text": 5,
+      "page": 121,
+      "quote": "tutte le spese legali saranno anticipate dalle imprese nelle situazioni caratterizzate da significativi elementi oggettivi di riscontro",
       "requirement_ids": [
         "legal_costs_work_related_advance"
       ]
