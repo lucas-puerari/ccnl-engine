@@ -1,4 +1,4 @@
-"""Signed 2023 replacement p. 6: "all’1% della paga base e contingenza in atto al primo gennaio".
+"""Signed 2023 replacement p. 6 sets a January wage basis for union dues.
 
 Level 4 January 2026 pays 1418.88: one per cent rounds to EUR 14.19,
 even after the April increase to EUR 1468.88. Fourteen contractual payments.
@@ -17,7 +17,11 @@ from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.inputs import EmploymentPeriod
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import bundled_policies, bundled_repository, calculate_period
+from ccnl_engine.period.services import (
+    bundled_policies,
+    bundled_repository,
+    calculate_period,
+)
 from ccnl_engine.run.types import PeriodId
 
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
@@ -45,7 +49,11 @@ def _run(start: date | None, run: PayrollRun | None = None) -> PeriodResult:
 
 def _dues(result: PeriodResult) -> Decimal:
     return sum(
-        (e.amount for e in result.ledger_entries if e.source_item_id.startswith("union_dues_")),
+        (
+            e.amount
+            for e in result.ledger_entries
+            if e.source_item_id.startswith("union_dues_")
+        ),
         Decimal(0),
     )
 
@@ -53,7 +61,13 @@ def _dues(result: PeriodResult) -> Decimal:
 @pytest.mark.parametrize("extra", [None, "thirteenth", "fourteenth"])
 def test_delegated_dues_on_fourteen_payments(extra: str | None) -> None:
     """The January wage sets EUR 14.19 on each of fourteen payments."""
-    run = getattr(PayrollRun, extra)(year=2026, payment_month=6 if extra == "fourteenth" else 4) if extra else None
+    run = (
+        getattr(PayrollRun, extra)(
+            year=2026, payment_month=6 if extra == "fourteenth" else 4
+        )
+        if extra
+        else None
+    )
     plain = _run(None, run)
     delegated = _run(date(2026, 1, 1), run)
     assert _dues(plain) == Decimal(0)
