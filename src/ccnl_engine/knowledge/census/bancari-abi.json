@@ -3312,14 +3312,14 @@
       "variant": "union_meetings",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 14 c. 2 and Art. 15 c. 6 PDF p. 37"
+        "section": "Art. 14 c. 2, PDF p. 35; Art. 15 cc. 5-6, PDF p. 37"
       },
       "discriminant": "union_meetings",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules",
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Paid time at annual and semiannual union meetings; confirm participant and duration and test ordinary wage retention. Signed quote: A detti dirigenti le imprese accordano permessi retribuiti per la partecipazione ai suddetti incontri."
+      "remediation": "Signed art. 14 c. 2, PDF p. 35: \"in numero non superiore a tre, componenti degli organismi sindacali aziendali cui le imprese accordano permessi retribuiti per la partecipazione ai suddetti incontri.\" Signed art. 15 cc. 5-6, PDF p. 37: \"in numero non superiore a tre ovvero a quattro per ogni organizzazione\" and \"A detti dirigenti le imprese accordano permessi retribuiti per la partecipazione ai suddetti incontri.\" Compute paid meeting hours for eligible participants, distinguishing annual and semiannual meeting limits; no rule yet."
     },
     {
       "id": "unpaid_absence_day_hour",

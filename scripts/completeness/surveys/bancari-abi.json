@@ -2523,10 +2523,10 @@
     {
       "id": "union_leave",
       "variant": "union_meetings",
-      "clause": "Art. 14 c. 2 and Art. 15 c. 6",
+      "clause": "Art. 14 c. 2; Art. 15 cc. 5-6",
       "text": 0,
-      "page": 37,
-      "quote": "A detti dirigenti le imprese accordano permessi retribuiti per la partecipazione ai suddetti incontri.",
+      "page": 35,
+      "quote": "in numero non superiore a tre, componenti degli organismi sindacali aziendali cui le imprese accordano permessi retribuiti per la partecipazione ai suddetti incontri.",
       "requirement_ids": [
         "union_leave_union_meetings"
       ]

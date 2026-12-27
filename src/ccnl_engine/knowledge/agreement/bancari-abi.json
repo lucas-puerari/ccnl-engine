@@ -1909,7 +1909,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "ea6afa38cf982b9df18d1cfea65c640689a7e470cfcdcfcbeb2d752b513f3465",
+    "source_hash": "4550fcae24c78354664371199b521a1afa10b1e90eba4404fea507bb32edf8c3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5211,6 +5211,27 @@
         ],
         "findings": [
           "A normal unpaid absence deducts EUR 1,089.33 for eleven March workdays after rounding EUR 99.03 daily; no marriage-leave entitlement or 15-calendar-day validation exists. Do not mark the clause implemented."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-union-meetings-audit",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.union_leave_union_meetings"
+        ],
+        "scope": "Compared annual and semiannual union meeting eligibility and paid permits to the signed coordinated text pp. 35 and 37 at 2026-12-27T18:26:52+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Both clauses have an existing census row; annual meetings permit up to three, semiannual meetings three or four per union depending on 300-worker threshold. No computed entitlement yet."
         ],
         "outcome": "flagged"
       }
