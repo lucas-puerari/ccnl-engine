@@ -1706,7 +1706,7 @@
           }
         ],
         "findings": [
-          "The later sentence pays impiegati to the half or end of the month after first two months of group A or first month of B/C. The explicit mention of resignations conflicts with the earlier service-only language; the worker-favourable reading pays both.",
+          "The later sentence pays impiegati to the half or end of the month after first two months of group A or first month of B/C. The earlier 'qualora ... per dimissioni' suggests service-only pay even on later resignations; the final 'le dimissioni' suggests half/end-month settlement. Keep the declared worker-favourable later reading: wood A EUR 377.92 extra on April 10 versus EUR 0 under the strict first sentence.",
           "Checked: work_rules.subsector_rules.legno.probation_exit."
         ],
         "outcome": "confirmed"
@@ -9166,7 +9166,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "f7dfd558c164e54b6cbea4773ddba260b86009f6fbbb8cbf2380d99dea70306e",
+    "source_hash": "89ee3d0753854344bbb5b717800d833e89037bf050da64aa2dac9d80f030c326",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13272,7 +13272,7 @@
               "section": "Art. 25, Periodo di prova per il Settore Legno",
               "quote": "In tutti gli altri casi l'azienda è tenuta a corrispondere la retribuzione fino alla metà o alla fine del mese in corso, a seconda che il licenziamento o le dimissioni avvengano entro la prima o entro la seconda quindicina del mese stesso."
             },
-            "transformation": "Wood impiegati only: after two elapsed months for group A (levels A and AS), after one for groups B/C, pay to the 15th for exit on days 1-15 or to month end for exit on days 16-end. No payment past service on earlier exits. DECLARED READING: the last sentence explicitly names both dismissal and resignation although an earlier sentence limits resignation to service; follow the later worker-favourable wording. At a monthly EUR 1,965.19 (wood A, April 2024) an exit on April 10 adds five days at monthly /26, EUR 377.92. Stone retains its separate art. 25 bis; this clause never reaches stone.",
+            "transformation": "Wood impiegati only: after two elapsed months for group A (levels A and AS), after one for groups B/C, pay to the 15th for exit on days 1-15 or to month end for exit on days 16-end. No payment past service on earlier exits. DECLARED READING against the strict first sentence ('qualora la risoluzione sia avvenuta per dimissioni'): the final sentence also names 'le dimissioni' among exits reaching the half/end of month. Keep the worker-favourable later-sentence reading for resignations after the initial two/one months; strict service-only resignation would pay no extra days. At a monthly EUR 1,965.19 (wood A, April 2024) a resignation on April 10 adds five days at monthly /26, EUR 377.92 rather than EUR 0. Stone retains its separate art. 25 bis; this clause never reaches stone.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
