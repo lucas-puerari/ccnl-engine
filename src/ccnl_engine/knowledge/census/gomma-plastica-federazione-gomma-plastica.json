@@ -1205,9 +1205,11 @@
       "discriminant": "sickness during thirteenth-month accrual",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement contribution to thirteenth-month sickness integration and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_thirteenth_text.py::test_insured_sickness_preserves_the_full_christmas_month"
+      ],
+      "remediation": ""
     },
     {
       "id": "sunday_holiday_coincidence",
