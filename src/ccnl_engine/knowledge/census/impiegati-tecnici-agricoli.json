@@ -13,9 +13,11 @@
       "discriminant": "thirty_workdays",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_overtime_banking_and_annual_leave"
+      ],
+      "remediation": ""
     },
     {
       "id": "base_salary_daily_divisor",
@@ -28,9 +30,11 @@
       "discriminant": "daily_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.absence_rules",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines"
+      ],
+      "remediation": ""
     },
     {
       "id": "base_salary_first_employment",
@@ -43,9 +47,13 @@
       "discriminant": "first_employment",
       "rule": "ccnl/impiegati-tecnici-agricoli:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/first_employment from Art. 12 (PDF p. 18); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_first_employment_fifteen_months[2-852.06]",
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_first_employment_fifteen_months[6-973.78]",
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_first_employment_fifteen_months[11-1095.51]"
+      ],
+      "remediation": ""
     },
     {
       "id": "base_salary_higher_duties",
@@ -73,9 +81,11 @@
       "discriminant": "hourly_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.hourly_divisor",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines"
+      ],
+      "remediation": ""
     },
     {
       "id": "base_salary_national_2024",
@@ -88,9 +98,11 @@
       "discriminant": "national_2024",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_national_minimum_and_biennial_increment[6-1217.23-22.21]"
+      ],
+      "remediation": ""
     },
     {
       "id": "base_salary_territorial_minimum",
@@ -118,9 +130,9 @@
       "discriminant": "tranche_2025",
       "rule": "ccnl/impiegati-tecnici-agricoli:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement base_salary/tranche_2025 from Art. 31 (PDF p. 34); add input facts and a collected test."
+      "remediation": "Art. 31, PDF p. 34: \"Gli stipendi contrattuali vigenti nei contratti territoriali al 31 dicembre 2023 [...] sono incrementati: [...] a decorrere dal 1° gennaio 2025 del 1,9 per cento.\" The 2025 increase is of territorial wages, not a second national table; Tab. 1 on PDF p. 35 prints national minima only from 01/07/2024."
     },
     {
       "id": "bilateral_funds_cac",
@@ -242,9 +254,12 @@
       "discriminant": "impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.additional_months",
       "calculation": "fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines",
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_leaver_at_end_of_fourteenth_year_receives_all_twelve_twelfths"
+      ],
+      "remediation": ""
     },
     {
       "id": "health_funds_fia",
@@ -274,9 +289,11 @@
       "discriminant": "employer_topup",
       "rule": "ccnl/impiegati-tecnici-agricoli:maternity",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement maternity/employer_topup from Art. 40 lett. c (PDF p. 41); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_agri_staff_maternity_text.py::test_mandatory_maternity_top_up_reaches_full_pay"
+      ],
+      "remediation": ""
     },
     {
       "id": "night_work_holiday",
@@ -309,6 +326,23 @@
         "tests/mutation/ccnl_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[impiegati-tecnici-agricoli-5-event4-night_work-30.26]"
       ],
       "remediation": "Recheck exact values against the signed text and linked test."
+    },
+    {
+      "id": "overtime_bank_premium",
+      "institute": "overtime",
+      "variant": "bank_premium",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 20, PDF p. 27"
+      },
+      "discriminant": "premium_on_bank",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements.overtime_bank_share",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_bank_pays_only_the_premium"
+      ],
+      "remediation": ""
     },
     {
       "id": "overtime_holiday",
@@ -538,9 +572,11 @@
       "discriminant": "biennial",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_national_minimum_and_biennial_increment[6-1217.23-22.21]"
+      ],
+      "remediation": ""
     },
     {
       "id": "seniority_conventional_war",
@@ -568,9 +604,11 @@
       "discriminant": "under_five_years",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_notice_and_sickness_thresholds"
+      ],
+      "remediation": ""
     },
     {
       "id": "sunday_holiday_sunday",
@@ -583,9 +621,11 @@
       "discriminant": "sunday",
       "rule": "ccnl/impiegati-tecnici-agricoli:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/sunday from Art. 21 (PDF p. 27); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_sunday_national_holidays_are_a_closed_list"
+      ],
+      "remediation": ""
     },
     {
       "id": "sunday_holiday_suppressed_festivals",
@@ -679,9 +719,11 @@
       "discriminant": "resignation",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_notice_and_sickness_thresholds"
+      ],
+      "remediation": ""
     },
     {
       "id": "termination_tfr_post_1982",
@@ -724,9 +766,11 @@
       "discriminant": "impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.additional_months",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines"
+      ],
+      "remediation": ""
     },
     {
       "id": "travel_allowance_domestic",

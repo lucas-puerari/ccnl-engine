@@ -668,6 +668,17 @@
       "requirement_ids": [
         "workplace_injury_enpaia_4_to_90"
       ]
+    },
+    {
+      "id": "overtime",
+      "variant": "bank_premium",
+      "clause": "Art. 20",
+      "text": 0,
+      "page": 27,
+      "quote": "optare per il percepimento delle sole maggiorazioni previste, maturando correlativamente il diritto a riposi compensativi",
+      "requirement_ids": [
+        "overtime_bank_premium"
+      ]
     }
   ],
   "exclusions": [

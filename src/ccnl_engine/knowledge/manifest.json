@@ -1173,7 +1173,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/impiegati-tecnici-agricoli",
       "ruleset_version": "2026.2",
-      "source_hash": "0197c0fd76fbb5ae33dfaa62c975f42cb81ff9658ebfb4b1a715f854ac1439cc",
+      "source_hash": "33bdc5ab9de8a0dbb573ee6a6ae6feb781b6c5a24f1a8cd5ab7bfbd95a0fac08",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/impiegati-tecnici-agricoli.json.gz"
@@ -3778,7 +3778,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "31fb24f250088dcea96c5f7c99b51988dbd1c5cb28626342e56be3720a9b0488",
+      "source_hash": "8b36fb3473fdc298afdb16e4e08b68356cf5ea5e8d93c1116947a2f4fffabf11",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/impiegati-tecnici-agricoli.json.gz",

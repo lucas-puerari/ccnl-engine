@@ -58,7 +58,12 @@ def test_first_employment_fifteen_months(month: int, expected: str) -> None:
 
 
 def test_notice_and_sickness_thresholds() -> None:
+    """The notice indemnity enters TFR; first three sick months pay in full."""
     agreement = load_ccnl("impiegati-tecnici-agricoli")
+    assert agreement.work_rules is not None
+    assert agreement.work_rules.notice is not None
+    assert agreement.work_rules.sickness_rules is not None
+    assert agreement.work_rules.sickness_rules.cumulation is not None
     assert agreement.work_rules.notice.tfr_base is True
     assert agreement.work_rules.notice.starts == "first_or_sixteenth"
     band = agreement.work_rules.sickness_rules.cumulation.bands[0]

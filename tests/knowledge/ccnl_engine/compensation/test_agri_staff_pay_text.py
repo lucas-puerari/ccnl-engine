@@ -14,7 +14,17 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
 
 pytestmark = pytest.mark.census("impiegati-tecnici-agricoli")
 
@@ -34,6 +44,7 @@ pytestmark = pytest.mark.census("impiegati-tecnici-agricoli")
 def test_national_minimum_and_biennial_increment(
     level: str, minimum: str, increment: str
 ) -> None:
+    """The seven national minima and their fixed biennial increments."""
     agreement = load_ccnl("impiegati-tecnici-agricoli")
     category = next(item for item in agreement.levels if item.code == level)
     assert category.base_salary.value_at(date(2024, 7, 1)) == Decimal(minimum)
@@ -46,11 +57,16 @@ def test_national_minimum_and_biennial_increment(
 
 
 def test_divisors_and_extra_month_deadlines() -> None:
+    """The 26-day and 169-hour bases and the two payment deadlines."""
     agreement = load_ccnl("impiegati-tecnici-agricoli")
     params = agreement.parameters
     assert params.hourly_divisor.value_at(date(2025, 1, 1)) == Decimal(169)
+    assert agreement.work_rules is not None
+    assert agreement.work_rules.absence_rules is not None
     assert agreement.work_rules.absence_rules.daily_divisor_method == "by_26"
     assert params.additional_months.value_at(date(2025, 1, 1)) == Decimal(14)
+    assert params.thirteenth_payment_day is not None
+    assert params.fourteenth_payment_day is not None
     assert (params.thirteenth_payment_day.month, params.thirteenth_payment_day.day) == (
         12,
         15,
@@ -59,3 +75,24 @@ def test_divisors_and_extra_month_deadlines() -> None:
         8,
         10,
     )
+
+
+def test_leaver_at_end_of_fourteenth_year_receives_all_twelve_twelfths() -> None:
+    """September through August is twelve months: level 6 gets 1217.23 EUR."""
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.fourteenth(2026, 8),
+            payment_date=date(2026, 8, 10),
+            employment=Employment(
+                ccnl_id="impiegati-tecnici-agricoli",
+                level_code="6",
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(date(2025, 9, 1), date(2026, 8, 31)),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+            facts=PeriodFacts(),
+        )
+    )
+    assert result.period_gross == Decimal("1217.23")

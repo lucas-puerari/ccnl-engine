@@ -60,7 +60,7 @@
       },
       {
         "kind": "info",
-        "text": "RENEWAL: CCNL signed 18/06/2024 (quadriennio 2024-2027). One salary tranche modelled, effective 01/07/2024; the +1.9% tranche of 01/01/2025 is not modelled (tranche_2025_01_missing) (review of 2026-10-30)"
+        "text": "NATIONAL MINIMA: Art. 31, PDF pp. 34-35 has one table from 1 July 2024. The increase of 1 January 2025 applies to territorial wages, not the national minima; territorial renewal timing varies (up to 1 January 2027)."
       },
       {
         "kind": "info",
@@ -72,11 +72,11 @@
       },
       {
         "kind": "info",
-        "text": "HOURLY DIVISOR: 169 hours/month. Formula: 39 h/week x 52 weeks / 12 = 169.00. Consistent with operai-agricoli-florovivaisti (A011) which also uses 169 for the 39h/week agricultural regime."
+        "text": "HOURLY DIVISOR: Art. 31, PDF p. 34: monthly pay divided by 169 for the contractual hourly quota; daily pay is divided by 26."
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS: 14 (tredicesima + quattordicesima). Standard for impiegati in the agricultural sector."
+        "text": "ADDITIONAL MONTHS: Art. 35, PDF p. 37: 13th by 15 December, 14th by 10 August, using December and August pay respectively."
       },
       {
         "kind": "info",
@@ -660,6 +660,28 @@
         ],
         "findings": [
           "First employment under art. 12 has 70/80/90 percent in three five-month periods, previously absent. Notice is calendar months starting at half or end of month and its indemnity contributes to TFR. Sickness pays whole then half wages over rolling twelve months."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-maternity",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Checked at 2026-12-27T10:59:12+01:00. Art. 40 lett. c, PDF p. 41: mandatory maternity top-up.",
+        "checked": [
+          "work_rules.insured_absence.maternity.integration_rate",
+          "work_rules.insured_absence.maternity.integration_whole_leave"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "Compulsory maternity is integrated to 100% of normal pay for the whole compulsory absence, not optional parental leave; previously missing."
         ],
         "outcome": "corrected"
       }
@@ -1875,7 +1897,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "0197c0fd76fbb5ae33dfaa62c975f42cb81ff9658ebfb4b1a715f854ac1439cc",
+    "source_hash": "33bdc5ab9de8a0dbb573ee6a6ae6feb781b6c5a24f1a8cd5ab7bfbd95a0fac08",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3216,6 +3238,36 @@
           "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-28-ai-impiegati-tecnici-agricoli-close"
+        }
+      }
+    },
+    "insured_absence": {
+      "maternity": {
+        "integration_rate": "1",
+        "integration_whole_leave": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+              "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+              "published_on": "2024-06-18",
+              "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+            },
+            "page": "41",
+            "section": "Art. 40 lett. c - Tutela della maternità",
+            "quote": "A decorrere dal 1° dicembre 2012 il datore di lavoro è tenuto ad integrare l’indennità riconosciuta dall’INPS nel periodo di astensione obbligatoria fino al raggiungimento del 100 per cento della retribuzione alla quale la lavoratrice/il lavoratore avrebbe avuto diritto in caso di normale prestazione."
+          },
+          "transformation": "Top up the INPS maternity indemnity to the whole gross normal pay for the complete compulsory leave, including extensions; no integration is owed in the optional parental leave. At level 6 the target for a whole normal month is EUR 1217.23.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T10:59:12+01:00",
+            "effective_from": "2024-07-01",
+            "verification_status": "unverified"
+          }
         }
       }
     }
