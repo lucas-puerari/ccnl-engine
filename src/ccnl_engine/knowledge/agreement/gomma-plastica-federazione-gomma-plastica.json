@@ -1976,6 +1976,22 @@
           "The firm pays EUR 3.62 per employee in force unless already paid, in addition to the worker's EUR 3.62 at enrolment. Contributions start in the month after delivery of the application, not necessarily the month after joining; first employed after 28 April 1993 remit all TFR, whereas earlier workers select 33/50/75/100%. The payroll fee is placed in the joining month."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-health-2023",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read signed 2020 Titolo IV pp. 14-15 in full and signed 2023 renewal Titolo IV pp. 6-7: 2020 contribution retained in 2023, replaced in January 2024.",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "sources": [],
+        "findings": [
+          "For a stated 2023 member: EUR 8 of the employer and EUR 8 of the worker monthly; not automatic. The signed EUR 2.50 one-off each remains unmodelled pending an enrolment date and worker-fee support for health funds."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -2396,6 +2412,72 @@
       }
     ],
     "health_funds": [
+      {
+        "code": "fasg_p_2023",
+        "description": "Optional FASG&P membership in 2023, 2020 Titolo IV",
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "8.00"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2024-01-01",
+                "value": "8.00"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          }
+        },
+        "minimum_fixed_term_months": 12,
+        "apprentices_permanent": true,
+        "excludes_probation": true,
+        "on_statement": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b371-138012",
+              "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+              "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+            },
+            "page": "14-15",
+            "section": "Titolo IV, paragrafi A e C cc. 1, 6-8; 2023 renewal p. 7 c. 3",
+            "quote": "€ 8,00 mensili a carico del lavoratore aderente; € 8,00 mensili a carico dell'azienda; I contributi ... decorreranno dalla data di adesione dei singoli lavoratori al Fondo costituito ed operante."
+          },
+          "transformation": "In 2023 only, membership is voluntary: the employer states fasg_p_2023 in contractual_funds for an eligible member and pays EUR 8, with EUR 8 withheld from the worker. From January 2024 the separate compulsory fasg_p entry pays EUR 14 of the employer alone. The EUR 2.50 one-off per party on first enrolment is not represented by this monthly entry; do not infer a 2023 enrolment for a worker who does not state it.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T17:35:30+01:00",
+            "effective_from": "2023-01-01",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T17:35:30+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-rubber-health-2023"
+          }
+        }
+      },
       {
         "code": "fasg_p",
         "description": "Industry supplementary health scheme, mandatory employer EUR 14 from January 2024",
@@ -6325,7 +6407,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "14c64ff217a4820bbfbb09356fdc875b68f0feec62f3c13a6eea949d8023abba",
+    "source_hash": "fa3bf3e0404d258c15453faf62321f25e8f937e467697705d13425a532ea30a3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

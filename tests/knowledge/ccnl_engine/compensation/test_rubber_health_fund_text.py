@@ -3,7 +3,10 @@
 From January 2024 the employer owes EUR 14 monthly for either the industry
 health scheme or a qualifying company scheme. A worker choosing the upgraded
 industry plan also has EUR 7 per month withheld. The base plan does not
-require an optional statement from the worker.
+require an optional statement from the worker. In 2023 the signed 2020
+Titolo IV pp. 14-15 still applied: «€ 8,00 mensili a carico del lavoratore
+aderente; € 8,00 mensili a carico dell'azienda». The 2023 renewal p. 7
+explicitly keeps that rule for 2023.
 """
 
 from dataclasses import replace
@@ -26,6 +29,21 @@ def _funds() -> dict[str, ContractualFund]:
             "gomma-plastica-federazione-gomma-plastica"
         ).parameters.health_funds
     }
+
+
+def test_2023_opted_in_worker_and_employer_each_pay_eight_euro() -> None:
+    """The former 8+8 scheme applies only to a member in 2023."""
+    fund = _funds()["fasg_p_2023"]
+    assert fund.on_statement
+    assert not fund.default_paid
+    assert fund.employer is not None
+    assert fund.employee is not None
+    assert fund.employer.monthly is not None
+    assert fund.employee.monthly is not None
+    assert fund.employer.monthly.value_at(date(2023, 6, 1)) == Decimal(8)
+    assert fund.employee.monthly.value_at(date(2023, 6, 1)) == Decimal(8)
+    assert fund.employer.monthly.value_at(date(2024, 1, 1)) == Decimal(0)
+    assert fund.employee.monthly.value_at(date(2024, 1, 1)) == Decimal(0)
 
 
 def test_fasg_p_employer_pays_without_a_worker_option() -> None:
