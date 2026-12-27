@@ -3092,9 +3092,9 @@
       "discriminant": "unpaid_hours",
       "rule": "ccnl/bancari-abi:training",
       "calculation": "training",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Signed Art. 80 c. 3, PDF p. 201: \"le residue 13 non retribuite (18 fino al 31 dicembre 2023), da svolgere fuori dal normale orario di lavoro\". These 13 training hours are outside the normal schedule and unpaid, not 13 deductions from ordinary monthly pay; computation and a boundary test are still absent."
+      "remediation": "Signed art. 80 c. 3, PDF p. 201: \"le residue 13 non retribuite (18 fino al 31 dicembre 2023), da svolgere fuori dal normale orario di lavoro\". These unpaid training hours are expressly outside the ordinary schedule: they neither add wages nor deduct an ordinary scheduled hour; no payroll calculation is applicable. The separate 13 paid training hours during the schedule remain open under training_pay_extra_thirteen_hours."
     },
     {
       "id": "transport_allowance_city_over_200000",
