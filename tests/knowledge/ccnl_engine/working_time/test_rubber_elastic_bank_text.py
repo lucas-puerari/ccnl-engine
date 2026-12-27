@@ -12,6 +12,7 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.events import OvertimeEvent, OvertimeKind
+from ccnl_engine.inputs import WorkerCategory
 from ccnl_engine.leave.types import LeaveBucket
 from tests.knowledge.ccnl_engine.turismo_cases import amount, run
 
@@ -108,3 +109,26 @@ def test_a_banked_night_shift_hour_keeps_the_28_percent_tier() -> None:
     assert amount(result, "_evt1") == Decimal("47.79")
     (bank,) = (b for b in result.leave_balances if b.bucket is LeaveBucket.BANCA_ORE)
     assert bank.accrued == Decimal(4)
+
+
+def test_night_overtime_of_an_operaio_outside_shifts_uses_30_not_28() -> None:
+    """Art. 12 c. 4 nn. 5, 7, p. 38: non-shift 30%, shift 28%.
+
+    Four level-I operaio hours: 1614.73 / 173 * 4 * 1.30 = EUR 48.54,
+    against 1614.73 / 173 * 4 * 1.28 = EUR 47.79 on shifts.
+    """
+    result = run(
+        "regular",
+        1,
+        ccnl="gomma-plastica-federazione-gomma-plastica",
+        employment={"level_code": "I", "category": WorkerCategory.OPERAIO},
+        events=(
+            OvertimeEvent(
+                date(2026, 1, 8),
+                Decimal(4),
+                kind=OvertimeKind.NIGHT,
+                in_periodic_shift=False,
+            ),
+        ),
+    )
+    assert amount(result, "_evt0") == Decimal("48.54")
