@@ -1,14 +1,14 @@
 """Post the percentages of the absence days into the effect of their event.
 
-Each amount is an ``hourly_percentage_earning`` in the bases its policy
-names (TFR only for a ``tfr_relevant`` clause); one settled with the Cassa
-Edile also withholds its ``accrual`` from the net pay as an
-``employee_withholding_item`` (the Allegato on the withholdings).  Each
-amount records a decision of the capability of the event.  In a pay
-period without any hour worked the conventional net does not apply
+Each amount is an ``hourly_percentage_earning`` in the bases its policy names
+but the TFR, which takes the whole pay of the hours away (the ``suspension``
+domain); one settled with the Cassa Edile also withholds its ``accrual`` from
+the net pay as an ``employee_withholding_item`` (the Allegato on the
+withholdings). Each amount records a decision of the capability of the event.
+In a pay period without any hour worked the conventional net does not apply
 (Allegato, point 4): the accrual posted here is replaced, once the
-contributions and the IRPEF of the run are known, by the gross percentage
-less its real share of them
+contributions and the IRPEF of the run are known, by the gross percentage less
+its real share of them
 (:mod:`~ccnl_engine.compensation.hourly.absence.services`).
 """
 
@@ -54,7 +54,11 @@ _ZERO = Decimal(0)
 _ONE = Decimal(1)
 _EARNING = "hourly_percentage_earning"
 _WITHHELD = "employee_withholding_item"
-_CAPABILITY = {"sickness": "sickness", "injury": "workplace_injury"}
+_CAPABILITY = {
+    "sickness": "sickness",
+    "injury": "workplace_injury",
+    "maternity": "maternity",
+}
 
 
 def _decision(
@@ -107,10 +111,10 @@ def post_absence(
         effect: Effect of the event, extended in place with the items,
             intents, base deltas and decisions.
         terms: The terms of the run, ``None`` when no percentage applies.
-        kind: Whether the event is a sickness or an injury.
+        kind: Whether the event is a sickness, an injury or a maternity leave.
         days: Each absence day of the run with its index in the absence.
         length: Days of the illness, its relapses counted; ``None``
-            for an injury.
+            for another absence.
         ctx: Context of the event.
         kept: Share of a day a missed medical check leaves, by its date.
     """
@@ -172,8 +176,7 @@ def post_absence(
             )
         effect.items.extend(items)
         effect.intents.extend(intents)
-        inps, tfr, irpef = _treatment_deltas(treatment, amount.amount)
+        inps, _, irpef = _treatment_deltas(treatment, amount.amount)
         effect.inps_delta += inps
-        effect.tfr_delta += tfr if clause.tfr_relevant else _ZERO
         effect.irpef_delta += irpef
         effect.decisions.append(_decision(amount, terms, kind, item_id))

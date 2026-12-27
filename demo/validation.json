@@ -464,6 +464,108 @@
       ],
       "uncovered": []
     },
+    "edilizia-artigianato-cna": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "4",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "base_salary",
+            "gross",
+            "employee_contributions",
+            "tfr"
+          ],
+          "explained": [
+            "employer_contributions",
+            "tax",
+            "net",
+            "employer_cost"
+          ],
+          "not_compared": []
+        }
+      ],
+      "covered": [
+        "base_salary",
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ],
+      "uncovered": []
+    },
+    "edilizia-cooperative-ancpl": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "4",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "base_salary",
+            "gross",
+            "employee_contributions"
+          ],
+          "explained": [
+            "employer_contributions",
+            "tax",
+            "net",
+            "tfr",
+            "employer_cost"
+          ],
+          "not_compared": []
+        }
+      ],
+      "covered": [
+        "base_salary",
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ],
+      "uncovered": []
+    },
+    "edilizia-pmi-confapi-aniem": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "4",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34, tables of 2026-10-15",
+          "matched": [
+            "base_salary",
+            "gross",
+            "employee_contributions"
+          ],
+          "explained": [
+            "employer_contributions",
+            "tax",
+            "net",
+            "tfr",
+            "employer_cost"
+          ],
+          "not_compared": []
+        }
+      ],
+      "covered": [
+        "base_salary",
+        "gross",
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr",
+        "employer_cost"
+      ],
+      "uncovered": []
+    },
     "funzioni-locali-aran": {
       "scenarios": [],
       "covered": [

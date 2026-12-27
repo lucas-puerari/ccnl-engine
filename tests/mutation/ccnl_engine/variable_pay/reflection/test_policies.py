@@ -28,7 +28,7 @@ def _terms(share: str, **piecework: str) -> InsuredTerms:
             for name, value in piecework.items()
         },
     )
-    return cast("InsuredTerms", SimpleNamespace(pay=pay))
+    return cast("InsuredTerms", SimpleNamespace(pay=pay, absence=None))
 
 
 @pytest.mark.parametrize(

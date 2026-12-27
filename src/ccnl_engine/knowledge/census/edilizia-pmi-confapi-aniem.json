@@ -882,9 +882,12 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_building_maternity_text.py::test_a_month_of_leave_is_topped_up_to_the_whole_pay[edilizia-pmi-confapi-aniem-impiegato]",
-        "tests/knowledge/ccnl_engine/absence/test_building_maternity_text.py::test_a_month_of_leave_is_topped_up_to_the_whole_pay[edilizia-pmi-confapi-aniem-operaio]"
+        "tests/knowledge/ccnl_engine/absence/test_building_maternity_text.py::test_a_month_of_leave_is_topped_up_to_the_whole_pay[edilizia-pmi-confapi-aniem-operaio]",
+        "tests/knowledge/ccnl_engine/absence/test_building_maternity_percentage_text.py::test_a_whole_month_accrues_it[edilizia-pmi-confapi-aniem]",
+        "tests/knowledge/ccnl_engine/absence/test_building_maternity_percentage_text.py::test_part_of_the_month_accrues_the_conventional_net[edilizia-pmi-confapi-aniem]",
+        "tests/knowledge/ccnl_engine/severance/test_hourly_suspension_text.py::test_a_whole_month_on_leave[edilizia-pmi-confapi-aniem]"
       ],
-      "remediation": "100% for the whole leave. A father in place of the mother is stated with the same event."
+      "remediation": "100% for the whole leave. A father in place of the mother is stated with the same event. The operaie accrue the 18.5% in the leave too (Art. 18, PDF p. 43)."
     },
     {
       "id": "night_work_night_guard",
@@ -1132,7 +1135,7 @@
       "calculation": "src/ccnl_engine: paid_training",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 94 M (PDF p. 167): 80 hours a year of training on average, half for who was hired at 26 years of age or more. In the hours of work they are paid as they are; the firm that holds them at other hours states these with the hours of the month. The text sets no pay apart."
+      "remediation": "Art. 94 M (PDF p. 167): 80 hours a year of training of an apprentice on average, half for who was hired at 26 years of age or more. In the hours of work they are paid as they are; the firm that holds them at other hours states these with the hours of the month. The text sets no pay apart."
     },
     {
       "id": "paid_training_entry_site_16_hours",
@@ -1246,7 +1249,7 @@
       "calculation": "src/ccnl_engine: part_time",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 96 bis (PDF p. 172): the part-time contracts of the operai over the 3% (one operaio is always allowed, within 30% of those full time) 'si considerano a tempo pieno': the caller, who alone knows the quota, states a full-time contract. No rule of pay of its own."
+      "remediation": "Art. 96 bis (PDF p. 172): the part-time contracts of the operai over the 3% (one operaio is always allowed, within 30% of those full time) 'si considerano a tempo pieno', once every Cassa has adopted the rule and but for the exempt workers (impiegati, operai not of production, level 4 and others): the caller, who alone knows the quota, states a full-time contract. No rule of pay of its own."
     },
     {
       "id": "pension_fund_contribution_contractual_operai_hourly_18_5pct",
@@ -1645,7 +1648,7 @@
       "calculation": "src/ccnl_engine: sickness",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allegato F: when the Edilcassa refunds the firm the sick pay it paid (450 hours registered in the half year before, in proportion under them). A settlement of the firm with the Edilcassa: the payslip does not change."
+      "remediation": "Allegato F: when the Edilcassa refunds the firm for the sick and injury pay, at lower coefficients of its own (450 hours registered in the half year before, in proportion under them). A settlement of the firm with the Edilcassa: the payslip does not change."
     },
     {
       "id": "sickness_impiegati",
@@ -2095,7 +2098,7 @@
       "calculation": "src/ccnl_engine: worker_category",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 93 (PDF p. 160): level 2 after 36 months certified by the Casse, level 3 after 48, in both cases 12 of them with the same employer and a course passed that the firm proposed, within 60 days of the certificate: the level the caller states. No amount of its own."
+      "remediation": "Art. 93 (PDF p. 160): level 2 after 36 months certified by the Casse, level 3 after 48 for who is already of level 2, in both cases 12 of them with the same employer and a course passed that the firm proposed, within 60 days of the certificate: the level the caller states. No amount of its own."
     },
     {
       "id": "worker_category_impiegati_first_job_level_1",

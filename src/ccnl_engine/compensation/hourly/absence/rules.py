@@ -5,7 +5,8 @@ worked alone (:mod:`~ccnl_engine.compensation.hourly.services`); a sick or
 injury day is not among them.  The clauses with an ``absence`` rule earn,
 on each such day, the hours of a normal day at the rate of the band the
 day falls in: the sickness handler passes the sick days within the
-comporto, the injury handler the days of the inability.
+comporto, the injury handler the days of the inability, the maternity
+handler those of the leave.
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING, Literal
 
 from ccnl_engine.compensation.hourly.base import (
+    hour_pay,
     percentage_due,
     percentage_hourly_base,
 )
@@ -45,7 +47,7 @@ __all__ = [
 
 _ZERO = Decimal(0)
 _ONE = Decimal(1)
-Kind = Literal["sickness", "injury"]
+Kind = Literal["sickness", "injury", "maternity"]
 
 
 @dataclass(frozen=True)
@@ -96,6 +98,7 @@ class AbsenceTerms:
             apply to (Allegato on the withholdings, point 4).
         on_trial: Sick days in a probation the CCNL pays after: only a band
             owed ``in_probation`` holds them.
+        tfr_hour: What an hour of work adds to the TFR base, every percentage in.
     """
 
     percentages: tuple[tuple[HourlyPercentage, AbsencePercentage], ...]
@@ -109,6 +112,7 @@ class AbsenceTerms:
     day: date
     worked: bool = True
     on_trial: frozenset[date] = frozenset()
+    tfr_hour: Decimal = _ZERO
 
     def daily_hours(self, clause: AbsencePercentage) -> Decimal:
         """Return the hours of a normal working day under ``clause``.
@@ -159,26 +163,29 @@ def absence_terms(ctx: RunContext) -> AbsenceTerms | None:
     if spec is None or hourly is None:
         return None
     day = ctx.contract.tctx.competence
-    percentages = tuple(
-        (p, p.absence)
+    request = ctx.request
+    due = tuple(
+        p
         for p in spec.percentages
-        if p.absence is not None
-        and percentage_due(p, ctx.request.contract_type, day, ctx.request.roles)
+        if percentage_due(p, request.contract_type, day, request.roles)
     )
+    percentages = tuple((p, p.absence) for p in due if p.absence is not None)
     if not percentages:
         return None
-    ruleset = ccnl.ruleset
+    ruleset, chain = ccnl.ruleset, ctx.full_time_chain
+    divisor = ccnl.parameters.hourly_divisor.value_at(day)
     return AbsenceTerms(
         percentages=percentages,
-        chain=ctx.full_time_chain,
-        divisor=ccnl.parameters.hourly_divisor.value_at(day),
+        chain=chain,
+        divisor=divisor,
         weekly_hours=contract_week(ctx),
-        week_days=ctx.request.full_time_week_days,
+        week_days=request.full_time_week_days,
         holidays=ctx.repo.load_national_holidays(),
         rule=f"ccnl/{ccnl.meta.ccnl_id}" if ruleset is None else ruleset.id,
         rule_version=str(day.year) if ruleset is None else ruleset.version,
         day=day,
         worked=bool(hourly.hours),
+        tfr_hour=hour_pay(chain, due, divisor, day, in_tfr=True),
     )
 
 
@@ -226,10 +233,10 @@ def absence_amounts(
 
     Args:
         terms: The terms of the run, ``None`` when no percentage applies.
-        kind: Whether the days are sick or injury days.
+        kind: Whether the days are of a sickness, an injury or a maternity.
         days: Each day with its index in the absence.
         length: Days of the illness, its relapses counted; ``None``
-            for an injury, which no band limits by length.
+            for another absence, which no band limits by length.
         kept: Share of a day a missed medical check leaves; a day out of it
             is whole.
 
@@ -242,7 +249,7 @@ def absence_amounts(
     listed = tuple(days)
     amounts: list[AbsenceAmount] = []
     for percentage, clause in terms.percentages:
-        bands = clause.sickness if kind == "sickness" else clause.injury
+        bands: tuple[AbsenceBand, ...] = getattr(clause, kind)
         hourly = percentage_hourly_base(
             terms.chain, percentage, terms.divisor, terms.day
         )

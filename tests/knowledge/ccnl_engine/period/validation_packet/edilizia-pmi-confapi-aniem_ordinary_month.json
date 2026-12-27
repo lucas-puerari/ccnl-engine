@@ -1,0 +1,180 @@
+{
+  "_description": "edilizia-pmi-confapi-aniem impiegato level 4, 2026: Ordinary month, full time, compared with an independent payroll program on synthetic data, on the pay table of the program itself.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/edilizia-pmi-confapi-aniem/impiegato-4-2026-03",
+    "kind": "provider_output",
+    "sha256": "1af676e1d3c7c15e4b6d2e554aa3b17c8d73f5475963a975d3c49f428f983507"
+  },
+  "provenance": {
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 344 (Impiegati edili Roma e Lazio), level 4, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-27",
+    "independence": "Independent software with its own pay table, INPS row, IRPEF and TFR, not derived from ccnl-engine. No rate was entered in the program: the five elements are rows of its table of 1 April 2025 (minimo 1523.17, contingenza 522.15, EDR 10.33, and two sums of the province, 263.17 and 48.18), and the INPS row is its own for the clerks of the building industry up to 15 employees (9.19% and 28.46%). The two sums of the province were stated to the engine from that table, so it is no evidence of their amount. The operai, paid by the hour, are not compared.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "edilizia-pmi-confapi-aniem",
+    "level_code": "4",
+    "year": 2026,
+    "month": 3,
+    "headcount": 10,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 40,
+    "full_time_weekly_hours": 40,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "work_province": "IT-RM",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [],
+    "opening": "zero_balances_at_january",
+    "provincial_pay_element": true,
+    "territorial_elements": {
+      "premio_produzione": "263.17",
+      "evr": "48.18"
+    },
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    }
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1523.17",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "The minimo of the program is the same 1523.17: a row of its own pay table (contract detail 344, level 4, element 5, valid from 1 April 2025), read in its database and not entered by us. The seven levels of the table have the minimo, the contingenza and the EDR of the CCNL."
+    },
+    {
+      "output": "gross",
+      "value": "2367.00",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "PagheOpen 2367.00, from its own table: the sum of 1523.17, 522.15, 10.33, 263.17 and 48.18. The last two, sums of the province that the CCNL does not print, are stated to the engine as the premio di produzione and the EVR from the table of the program: only the first three are a comparison."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "217.53",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match"
+    },
+    {
+      "output": "employer_contributions",
+      "value": "675.05",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 673.65 on its own row, 28.46% of 2367 (building industry, clerks, up to 15 employees), against 675.05: the same rate to the cent and the 1.40 of the 10% INPS solidarity contribution on the 14.00 of the contractual pension contribution, which the provider does not know."
+    },
+    {
+      "output": "tax",
+      "value": "217.50",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 224.56 against 217.50 (210.50 + substitute tax 7.00). The renewal of 15 April 2025 pays 140.00 of the month (1523.17 - 1383.17): with 30,000 of employment income in 2025 it is out of the IRPEF base and taxed at 5% (L. 199/2025 art. 1 c. 7), which the program does not apply. Provider: 23% of 2149.47 is 494.38, less 84.93 (ulteriore detrazione, 1,000 x 31/365) and 184.89 (art. 13 TUIR on 12 months of 2149.47). Engine: 23% of 2009.47 is 462.18, less 84.93 and 166.75, on the 14 months of Arts. 63 and 64 of the CCNL. So 32.20 less, 18.14 and 7.00 more."
+    },
+    {
+      "output": "net",
+      "value": "1931.97",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 1924.91 against 1931.97: the 7.06 less of the tax output. Gross and contributions are equal."
+    },
+    {
+      "output": "tfr",
+      "value": "162.73",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 163.50 on the whole 2367.00 against 162.73: the engine leaves the EDR of 10.33 out of the monthly base, (2367.00 - 10.33) / 13.5 - 0.5% of 2367. Arts. 33 and 72 of the CCNL (PDF pp. 67 and 101) make the base of a closed list that does not name it. The sum of 48.18, the EVR of the program, is in the base on both sides: the CCNL leaves the EVR out of it (Art. 12), and an employer states so with tfr_relevant false."
+    },
+    {
+      "output": "employer_cost",
+      "value": "3218.78",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider total by components 3204.15 = gross 2367.00 + INPS 673.65 + TFR 163.50: the sum is ours, as the program stores no employer cost, and it computes neither the contractual pension contribution nor INAIL. Engine 3218.78: 14.00 of that contribution and 1.40 of the solidarity contribution on it, and the 0.76 less of TFR. INAIL is outside both: the inputs give no premium rate."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-27",
+    "owner": "maintainer",
+    "review_by": "2027-06-27"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "base_salary": "1523.17",
+      "gross": "2367.00",
+      "employee_contributions": "217.53",
+      "employer_contributions": "673.65",
+      "tax": "224.56",
+      "net": "1924.91",
+      "tfr": "163.50"
+    },
+    "pending": [],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "no Prevedi and no INAIL in the provider payslip"
+    ],
+    "perimeter": {
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tax": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "net": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund"
+    },
+    "tolerances": {
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01"
+    },
+    "date": "2026-12-27",
+    "reason": "Same synthetic inputs computed by an independent payroll program on its own pay table",
+    "closure_evidence": "Gross and worker contributions equal to the cent; employer contributions equal on the rate, plus the solidarity contribution on the pension contribution; tax by the 5% on the renewal increment and the months of pay; net by the tax; TFR by the EDR; the cost by the pension contribution",
+    "artifact_sha256": "1af676e1d3c7c15e4b6d2e554aa3b17c8d73f5475963a975d3c49f428f983507",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  }
+}

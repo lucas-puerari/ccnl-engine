@@ -357,7 +357,7 @@
       "calculation": "src/ccnl_engine: base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Accord of 3 March 2022 (PDF p. 6): the operaio comune with 36 months certified by the Casse Edili, or the qualificato with 48, 12 of them with the same firm and a course passed that the firm proposed, passes to the level above within 60 days of the certificate: the level the caller states. The clause sets no amount."
+      "remediation": "Accord of 3 March 2022 (PDF p. 6): the operaio comune with 36 months certified by the Casse Edili, or the qualificato with 48, 12 of them with the same firm and a course passed that the firm proposed, passes to the level above within 60 days of the certificate: the level the caller states. A new hire with 48 months and the certificates is never an operaio comune. The clause sets no amount."
     },
     {
       "id": "bilateral_funds_ctp_territorial",
@@ -519,7 +519,7 @@
       "calculation": "src/ccnl_engine: board_lodging",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 25: lodging free, on a site far from any town or hard to reach, and meals at cost when twenty workers ask for them: the price withheld is stated by the employer as a personal withholding. No pay of the CCNL."
+      "remediation": "Art. 25: lodging free for who cannot go home because of the distance, on a site far from any town or hard to reach, and meals at cost when twenty workers ask for them: the price withheld is stated by the employer as a personal withholding. No pay of the CCNL."
     },
     {
       "id": "board_lodging_territorial_meals",
@@ -1579,9 +1579,10 @@
         "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_the_month_has_no_edr[op]",
         "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[group_a-coop]",
         "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[group_c-coop]",
-        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[overtime-coop]"
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[overtime-coop]",
+        "tests/knowledge/ccnl_engine/severance/test_hourly_suspension_text.py::test_a_whole_month_on_leave[edilizia-cooperative-ancpl]"
       ],
-      "remediation": "Recheck Art. 36 a)."
+      "remediation": "Recheck Art. 36 a). The hours away of art. 2110 c.c. are in the base as if worked (art. 2120 c. 3 c.c.)."
     },
     {
       "id": "territorial_allowance_frozen",
