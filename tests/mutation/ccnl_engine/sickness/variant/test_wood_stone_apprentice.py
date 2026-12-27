@@ -37,4 +37,5 @@ def test_without_category_keeps_fallback_sickness_rule() -> None:
     chosen, _ = with_subsector(load_ccnl(_ID), "lapidei", None)
     selected = with_sickness_variant(chosen, None, Apprentice(6))
     assert selected.work_rules is not None
+    assert chosen.work_rules is not None
     assert selected.work_rules.sickness_rules is chosen.work_rules.sickness_rules
