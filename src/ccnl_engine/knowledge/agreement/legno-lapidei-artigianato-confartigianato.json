@@ -1280,7 +1280,7 @@
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
         "independence": "same_process",
-        "scope": "2014 art. 55 section 13 PDF p. 58 checked 2026-12-27T13:51:52.584760+01:00",
+        "scope": "Complete signed art. 55 sections 4 and 13 pp. 54–59, checked 2026-12-27T17:15:28+01:00; worker's sickness pay during probation versus separate one-month job preservation.",
         "checked": [
           "work_rules.apprentice_sickness_rules_by_category",
           "work_rules.subsector_rules"
@@ -1293,7 +1293,7 @@
         ],
         "findings": [
           "Declared conversion of nine calendar months to 270 comporto days.",
-          "Checked: Wood apprentice nine months in twelve, stone nine months in eighteen, qualified category sickness pay through day 180."
+          "Corrected the probation pay error: 'non in prova' qualifies only job preservation, not treatment under letter b; both sectors pay the qualified category through day 180 also during probation. On EUR 100 net/day, day eight is EUR 100 rather than zero. During probation the caller separately tracks one-month job preservation under section 4; outside probation the declared 270-day conversion applies."
         ],
         "outcome": "flagged"
       },
@@ -9249,7 +9249,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "69067228927f3c44cba64f477ccda8385559dc4ec78668633af3de50c73c0fb3",
+    "source_hash": "6f898244219b3b0fc8384ffda359c4483d9dfe079188ea1159555a6a4d8229a8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12928,11 +12928,11 @@
                 "section": "Art. 55, comma 13, lapidei, trattamento malattia ed infortunio degli apprendisti",
                 "quote": "In caso di malattia e/o infortunio non sul lavoro l'apprendista non in prova avrà diritto alla conservazione del posto per un periodo massimo di 9 mesi consecutivi, oppure, nel caso di più malattie o di ricadute della stessa malattia, per un periodo di 9 mesi nell'arco di 18 mesi consecutivi. [...] Agli apprendisti trova applicazione il trattamento economico di malattia previsto per i lavoratori non apprendisti inquadrati nelle categorie di rierimentà fino al 180° \"5 vento morboso."
               },
-              "transformation": "Apprentice operaio in lapidei: retain the sickness pay of the qualified operaio through day 180, no employer top-up from day 181 (statutory INPS remains); preserve the job for 270 days of continuous sickness or 270 days over 18 months. The waiting-day threshold remains that of the qualified category. The apprentice in probation receives no contractual employer sickness pay. DECLARED READING: nine months is expressed as 270 days; one day beyond costs EUR 0 in employer pay after day 180.",
+              "transformation": "Apprentice operaio in lapidei: qualified-category sickness pay through day 180, including probation; no employer top-up from day 181 (statutory INPS remains). Job preservation is 270 days continuous or over 18 months outside probation, but during probation art. 55(4) preserves the job for one month only; caller monitors that limit. The waiting-day threshold is that of the qualified category. DECLARED READING: nine months is 270 days; one day beyond costs EUR 0 in employer pay after day 180.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
-                "extraction_timestamp": "2026-12-27T12:51:52.584744+00:00",
+                "extraction_timestamp": "2026-12-27T17:15:28+01:00",
                 "effective_from": "2022-05-03",
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-12-27T12:51:52.584744+00:00",
@@ -12941,7 +12941,7 @@
               }
             },
             "carenza_min_days": 6,
-            "after_probation": "apprentices",
+            "after_probation": false,
             "serious_therapy_only": true,
             "therapy_comporto_days": 365,
             "other_serious_comporto_days": 630,
@@ -13045,11 +13045,11 @@
                 "section": "Art. 55, comma 13, lapidei, trattamento malattia ed infortunio degli apprendisti",
                 "quote": "In caso di malattia e/o infortunio non sul lavoro l'apprendista non in prova avrà diritto alla conservazione del posto per un periodo massimo di 9 mesi consecutivi, oppure, nel caso di più malattie o di ricadute della stessa malattia, per un periodo di 9 mesi nell'arco di 18 mesi consecutivi. [...] Agli apprendisti trova applicazione il trattamento economico di malattia previsto per i lavoratori non apprendisti inquadrati nelle categorie di rierimentà fino al 180° \"5 vento morboso."
               },
-              "transformation": "Apprentice impiegato in lapidei: retain the sickness pay of the qualified impiegato through day 180, no employer top-up from day 181 (statutory INPS remains); preserve the job for 270 days of continuous sickness or 270 days over 18 months. The waiting-day threshold remains that of the qualified category. The apprentice in probation receives no contractual employer sickness pay. DECLARED READING: nine months is expressed as 270 days; one day beyond costs EUR 0 in employer pay after day 180.",
+              "transformation": "Apprentice impiegato in lapidei: qualified-category sickness pay through day 180, including probation; no employer top-up from day 181 (statutory INPS remains). Job preservation is 270 days continuous or over 18 months outside probation, but during probation art. 55(4) preserves the job for one month only; caller monitors that limit. The waiting-day threshold is that of the qualified category. DECLARED READING: nine months is 270 days; one day beyond costs EUR 0 in employer pay after day 180.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
-                "extraction_timestamp": "2026-12-27T12:51:52.584757+00:00",
+                "extraction_timestamp": "2026-12-27T17:15:28+01:00",
                 "effective_from": "2022-05-03",
                 "verified_by": "claude-opus-5-5",
                 "verified_at": "2026-12-27T12:51:52.584757+00:00",
@@ -13057,7 +13057,7 @@
                 "review_id": "2026-12-27-ai-wood-stone-apprentice-sickness"
               }
             },
-            "after_probation": "apprentices",
+            "after_probation": false,
             "serious_therapy_only": true,
             "therapy_comporto_days": 365,
             "other_serious_comporto_days": 630,
@@ -14149,11 +14149,11 @@
             "section": "Art. 55, comma 13, legno, trattamento malattia ed infortunio degli apprendisti",
             "quote": "L'apprendista non in prova avrà diritto alla conservazione del posto per un periodo massimo di 9 mesi consecutivi, oppure nel caso di ricaduta per un periodo di 9 mesi nell'arco dei 12 mesi consecutivi. [...] Agli apprendisti trova applicazione il trattamento economico di malattia previsto per i lavoratori non apprendisti inquadrati nelle categorie di riferimento, fino al 180° giorno di evento morboso."
           },
-          "transformation": "Apprentice operaio in legno: retain the sickness pay of the qualified operaio through day 180, no employer top-up from day 181 (statutory INPS remains); preserve the job for 270 days of continuous sickness or 270 days over 12 months. The waiting-day threshold remains that of the qualified category. The apprentice in probation receives no contractual employer sickness pay. DECLARED READING: nine months is expressed as 270 days; one day beyond costs EUR 0 in employer pay after day 180.",
+          "transformation": "Apprentice operaio in legno: qualified-category sickness pay through day 180, including probation; no employer top-up from day 181 (statutory INPS remains). Job preservation is 270 days continuous or over 12 months outside probation, but during probation art. 55(4) preserves the job for one month only; caller monitors that limit. The waiting-day threshold is that of the qualified category. DECLARED READING: nine months is 270 days; one day beyond costs EUR 0 in employer pay after day 180.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-12-27T12:51:52.584425+00:00",
+            "extraction_timestamp": "2026-12-27T17:15:28+01:00",
             "effective_from": "2022-05-03",
             "verified_by": "claude-opus-5-5",
             "verified_at": "2026-12-27T12:51:52.584425+00:00",
@@ -14162,7 +14162,7 @@
           }
         },
         "carenza_min_days": 7,
-        "after_probation": "apprentices",
+        "after_probation": false,
         "serious_therapy_only": true,
         "therapy_comporto_days": 365,
         "other_serious_comporto_days": 630,
@@ -14266,11 +14266,11 @@
             "section": "Art. 55, comma 13, legno, trattamento malattia ed infortunio degli apprendisti",
             "quote": "L'apprendista non in prova avrà diritto alla conservazione del posto per un periodo massimo di 9 mesi consecutivi, oppure nel caso di ricaduta per un periodo di 9 mesi nell'arco dei 12 mesi consecutivi. [...] Agli apprendisti trova applicazione il trattamento economico di malattia previsto per i lavoratori non apprendisti inquadrati nelle categorie di riferimento, fino al 180° giorno di evento morboso."
           },
-          "transformation": "Apprentice impiegato in legno: retain the sickness pay of the qualified impiegato through day 180, no employer top-up from day 181 (statutory INPS remains); preserve the job for 270 days of continuous sickness or 270 days over 12 months. The waiting-day threshold remains that of the qualified category. The apprentice in probation receives no contractual employer sickness pay. DECLARED READING: nine months is expressed as 270 days; one day beyond costs EUR 0 in employer pay after day 180.",
+          "transformation": "Apprentice impiegato in legno: qualified-category sickness pay through day 180, including probation; no employer top-up from day 181 (statutory INPS remains). Job preservation is 270 days continuous or over 12 months outside probation, but during probation art. 55(4) preserves the job for one month only; caller monitors that limit. The waiting-day threshold is that of the qualified category. DECLARED READING: nine months is 270 days; one day beyond costs EUR 0 in employer pay after day 180.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-12-27T12:51:52.584726+00:00",
+            "extraction_timestamp": "2026-12-27T17:15:28+01:00",
             "effective_from": "2022-05-03",
             "verified_by": "claude-opus-5-5",
             "verified_at": "2026-12-27T12:51:52.584726+00:00",
@@ -14278,7 +14278,7 @@
             "review_id": "2026-12-27-ai-wood-stone-apprentice-sickness"
           }
         },
-        "after_probation": "apprentices",
+        "after_probation": false,
         "serious_therapy_only": true,
         "therapy_comporto_days": 365,
         "other_serious_comporto_days": 630,
