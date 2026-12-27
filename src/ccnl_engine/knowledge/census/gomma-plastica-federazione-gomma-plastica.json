@@ -1183,7 +1183,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_rubber_saturday_text.py::test_flexible_saturday_daily_allowance"
       ],
-      "remediation": "Signed base Art. 12 c. 11, PDF p. 39; checked against the clause and test."
+      "remediation": "Signed base Art. 12 c. 11, PDF p. 39: 'salvo diversa disposizione aziendale, non è computabile agli effetti di alcun istituto contrattuale, ivi compreso il TFR'. EUR 5.16 Saturday cash is excluded by default, not if a different company rule provides inclusion. Company exceptions require caller facts and are not invented. Art. 12 c. 8 uses Art. 19 c. 1 hourly pay: its express Q function allowance of EUR 50 adds EUR 0.65 to a 28% night premium on eight hours (50 / 173 * 8 * .28), before cent rounding. The currently modelled default cash is unchanged."
     },
     {
       "id": "shift_work_minor_paid_break",
