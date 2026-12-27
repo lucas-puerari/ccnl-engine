@@ -64,11 +64,11 @@
       },
       {
         "kind": "info",
-        "text": "CNEL CODE: A021. Source: contratticcnl.it/ccnl/a021/."
+        "text": "CNEL CODE: A021; signed CCNL of 18 June 2024."
       },
       {
         "kind": "info",
-        "text": "LEVELS: 7 levels (1Q, 1, 2, 3, 4, 5, 6). Level 1Q = Quadri (managerial cadre). Levels 1-6 = Impiegati/Tecnici from senior professional to entry-level clerk. Level 6 corresponds to first-year apprentice destination baseline."
+        "text": "LEVELS: 7 levels (1Q, 1, 2, 3, 4, 5, 6). Level 1Q = Quadri (managerial cadre). Levels 1-6 = Impiegati/Tecnici from senior professional to entry-level clerk."
       },
       {
         "kind": "info",
@@ -92,11 +92,11 @@
       },
       {
         "kind": "info",
-        "text": "INDENNITA DI FUNZIONE: level 1Q receives +100.00 EUR/month additive to base_salary 1788.38. Modelled as fixed_allowance code IND_FUN. Source: lavoro-economia.it/ccnl/ccnl.aspx?c=3 (total 1888.38 'with function allowance')."
+        "text": "INDENNITA DI FUNZIONE: art. 18(b), PDF p. 24 (https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf, sha256 94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076): \"una indennità mensile pari a 100 euro, da corrispondersi per 14 mensilità\". Level 1Q receives EUR 100.00/month in IND_FUN, outside the art. 31 hourly base."
       },
       {
         "kind": "info",
-        "text": "INPS CONTRIBUTION BASE: operai agricoli use their separate regime, not the impiegati base. For impiegati the 2026 statutory daily minimum is EUR 67.84 (contribution/2026/agricoltura.json): 26 days give EUR 1763.84, greater than the national level 6 EUR 1217.23. The engine charges employee INPS EUR 155.94 and employer INPS EUR 452.11 on that minimum in a whole month, not on EUR 1217.23. ENPAIA contributions are separate from INPS. Declared reading: ENPAIA uses actual EUR 1217.23 at level 6, not the INPS minimum of EUR 1763.84; the manual does not state whether the INPS daily minimum holds for ENPAIA."
+        "text": "INPS CONTRIBUTION BASE: operai agricoli use their separate regime, not the impiegati base. For impiegati the 2026 statutory daily minimum is EUR 67.84 (contribution/2026/agricoltura.json): 26 days give EUR 1763.84, greater than the national level 6 EUR 1217.23. The engine charges employee INPS EUR 155.94 and employer INPS EUR 452.11 on that minimum in a whole month, not on EUR 1217.23. ENPAIA contributions are separate from INPS. Art. 40, PDF p. 41: \"I contributi sono calcolati dall’Ente in base alla retribuzione lorda anzidetta e, comunque, in base ad una retribuzione non inferiore a quella minima contrattuale\". ENPAIA uses actual pay, at least the contractual minimum (EUR 1217.23 for level 6), not the INPS minimum of EUR 1763.84."
       },
       {
         "kind": "simplification",
@@ -171,7 +171,43 @@
       },
       {
         "kind": "info",
-        "text": "ENPAIA Manuale contributi, October 2025, section 11 Aliquote, printed p. 8 (PDF p. 10), https://www.enpaia.it/wp-content/uploads/2025/11/Manuale-Contributi-per-aziende-iscritti-consulenti-ottobre-2025.pdf, sha256 6954efa5ae4bab40aa77f43071555eb84e0adfb295534aa66beedf60c37390ea: \"Impiegati e quadri 6% 4% 1% 11%\"; \"FP 2,5% 1,5%\"; \"INF. 0,5% 0,5%\"; \"Alla contribuzione complessiva va aggiunto il contributo addizionale del 4% sui contributi, a totale carico del datore di lavoro\"; section 12: \"dal giorno del compimento del 65mo anno d’età si interrompe l’accantonamento del fondo di previdenza\". Declared reading: actual EUR 1217.23 level 6 pay, not INPS EUR 1763.84 minimum; suspended figurative income has no ENPAIA base. A birthday month splits the actual paid calendar span; without a supplied birth date the rate remains the under-65 rate. The ENPAIA TFR fund contribution replaces the TFR accrual in employer cost; the accrual remains informational. Section 25 excludes sending the TFR to a pension fund."
+        "text": "ENPAIA Manuale contributi, October 2025, section 11 Aliquote, printed p. 8 (PDF p. 10), https://www.enpaia.it/wp-content/uploads/2025/11/Manuale-Contributi-per-aziende-iscritti-consulenti-ottobre-2025.pdf, sha256 6954efa5ae4bab40aa77f43071555eb84e0adfb295534aa66beedf60c37390ea: \"Impiegati e quadri 6% 4% 1% 11%\"; \"FP 2,5% 1,5%\"; \"INF. 0,5% 0,5%\"; \"Alla contribuzione complessiva va aggiunto il contributo addizionale del 4% sui contributi, a totale carico del datore di lavoro\"; section 12: \"dal giorno del compimento del 65mo anno d’età si interrompe l’accantonamento del fondo di previdenza\". Art. 40, PDF p. 41: \"I contributi sono calcolati dall’Ente in base alla retribuzione lorda anzidetta e, comunque, in base ad una retribuzione non inferiore a quella minima contrattuale\"; actual level 6 pay EUR 1217.23, not INPS EUR 1763.84 minimum; suspended figurative income has no ENPAIA base. A birthday month splits the actual paid calendar span; without a supplied birth date the rate remains the under-65 rate. The ENPAIA TFR fund contribution replaces the TFR accrual in employer cost; the accrual remains informational. Section 25 excludes sending the TFR to a pension fund."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 19, PDF p. 26: the normal week can reach 44 hours, within 85 variable hours a year, without overtime. The caller states only true overtime (EUR 0 premium for five variable level 6 hours)."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 37, PDF pp. 37-38, and art. 48, p. 45: car expenses are reimbursed according to territorial contracts or at one fifth of the petrol price per km; transfer expenses are reimbursed with 15% extra. The caller states refunds; no national fixed car amount (EUR 0 without input)."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 20, PDF p. 27, and art. 11, p. 17: territorial agreements may substitute specific indemnities for overtime or part-time premiums; the caller states the replacement (EUR 0 without it)."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 46, PDF p. 45: military recall preserves lodging and goods for three months, or equivalent compensation if not possible; the caller states their value (EUR 0 if not supplied)."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 20, PDF p. 27: DECLARED READING: night overtime 50% and night holiday overtime 65%, since no separate combined overtime rows are printed. At level 6, one hour is EUR 10.80 or EUR 11.88 including the hour (1217.23 / 169 x 1.50 or 1.65), versus EUR 12.96 or EUR 14.04 for summed 30+50 or 30+65."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 21, PDF p. 27: ordinary Sunday work with rest elsewhere in the week pays only a 50% premium (eight level 6 hours: EUR 28.81); night Sunday pays 65% (EUR 37.45)."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 22, PDF p. 28: 4 November is observed on the first Sunday of November and grants one additional daily quota (level 6: EUR 46.82)."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 31, PDF p. 34: the hourly base includes the caller-supplied territorial integrative minimum but excludes the function and cashier allowances. A caller-supplied individual superminimo is excluded by gross_incl_allowances; if it is instead classified as a non-individual allowance it enters the base. Clarify its contractual classification before calculation."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 9, PDF p. 15: a probation exit by either party pays the entire exit month plus accrued leave, extra months and TFR. Level 6 on 10 March receives EUR 1217.23 rather than EUR 374.53 (eight payable Monday-to-Saturday days / 26) for the salary month; the longest probation is six months."
       }
     ]
   },
@@ -938,6 +974,33 @@
           "The increments of the apprentices had no rule: whole, like the other workers.",
           "A note said the agreement has no apprentice percentages: Allegato F has them and the file computes them."
         ]
+      },
+      {
+        "id": "2026-12-27-gpt-agri-staff-second-reading",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Second reading of signed arts. 9, 20-22, 31 and 40, PDF pp. 15, 27-28, 34, 41.",
+        "checked": [
+          "coverage.notes",
+          "parameters.occupational_fund.provenance",
+          "work_rules.probation_exit",
+          "work_rules.time_supplements.hourly_base_excluded",
+          "work_rules.time_supplements.hourly_base_provenance",
+          "work_rules.time_supplements.supplement_bands[AG_SUNDAY]",
+          "work_rules.time_supplements.supplement_bands[AG_NIGHT_SUNDAY]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "Sunday compensatory rest pays only the premium; art. 31 excludes cashier and function allowances but includes territorial stipendio; probation exits pay through month end; art. 40 sets the ENPAIA contractual floor, not the INPS minimum."
+        ]
       }
     ]
   },
@@ -1698,7 +1761,7 @@
           "section": "11. Aliquote (printed p. 8); 12. Denunce mensili (printed p. 9)",
           "quote": "Impiegati e quadri 6% 4% 1% 11%"
         },
-        "transformation": "The five ENPAIA shares on actual contributable pay, not the INPS daily minimum: pension 2.5% firm and 1.5% worker until the 65th birthday, injury 0.5% each, TFR 6% firm, surcharge 4% of all shares on the firm. Section 12: \"dal giorno del compimento del 65mo anno d’età si interrompe l’accantonamento del fondo di previdenza\". Declared reading: the birthday month apportions actual pay by calendar days; ENPAIA does not state whether the INPS minimum applies to its contributions.",
+        "transformation": "The five ENPAIA shares on actual contributable pay, not the INPS daily minimum: pension 2.5% firm and 1.5% worker until the 65th birthday, injury 0.5% each, TFR 6% firm, surcharge 4% of all shares on the firm. Section 12: \"dal giorno del compimento del 65mo anno d’età si interrompe l’accantonamento del fondo di previdenza\". Art. 40 of the signed CCNL, PDF p. 41: \"I contributi sono calcolati dall’Ente in base alla retribuzione lorda anzidetta e, comunque, in base ad una retribuzione non inferiore a quella minima contrattuale\". The birthday month apportions actual pay by calendar days (declared reading).",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -2736,7 +2799,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "15f93375cb2ef540d37f91bd657131db58ffbdeb868175955fa4c9766b985ee9",
+    "source_hash": "4c729825eb62613a410961cd0a427585e2e3c4046bdb49fcb8a6031f26f59924",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3052,17 +3115,18 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "https-pub-44429b7b330a431e94aea589bd6b8bed-r2-dev-a021-216332-pdf",
-            "title": "216332",
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
             "kind": "associazione",
-            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/A021/216332.pdf",
-            "sha256": "b251e33ea1f92bdd5572933f14dbbc89603cbeef5e5be2a2f3bee37c17067ab1"
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
           },
           "page": "34",
-          "section": "Art. 31, commi 1–2",
-          "quote": "La retribuzione degli impiegati agricoli è così composta: Minimo di stipendio-base mensile (art. 70) Indennità di contingenza (art. 33) Elemento distinto della retribuzione (EDR) Minimo di stipendio integrativo Aumenti periodici di anzianità (art. 34) Agli effetti del computo dei vari istituti economici contrattuali, la quota di retribuzione giornaliera si ottiene dividendo quella mensile per 26, mentre la quota di retribuzione oraria si ottiene dividendo l'importo mensile per 169."
+          "section": "Art. 31, paragraphs 1 and 4",
+          "quote": "Il calcolo degli istituti economici contrattuali quali, ad esempio, le mensilità aggiuntive, il lavoro straordinario, etc., si dovrà effettuare sugli elementi della retribuzione indicati al primo comma del presente articolo."
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "transformation": "Include national minimum, seniority and territorial integrative minimum; exclude function and cashier allowances from the hourly base (169 divisor).",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -3195,6 +3259,84 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "AG_SUNDAY",
+          "description": "Ordinary Sunday with compensatory rest",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "27",
+              "section": "Art. 21",
+              "quote": "Nel caso di lavoro prestato di domenica, all’impiegato spetta la sola maggiorazione prevista dall’art. 20 per il lavoro festivo."
+            },
+            "transformation": "Only the premium, since ordinary Sunday hours are paid in the normal salary; weekly rest is taken another day.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:09:51+01:00",
+              "effective_from": "2024-07-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "AG_NIGHT_SUNDAY",
+          "description": "Ordinary night Sunday with compensatory rest",
+          "work": "night_sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "27",
+              "section": "Art. 21",
+              "quote": "Ove nella giornata della domenica l’impiegato effettuasse ore straordinarie o notturne, verranno corrisposte le rispettive percentuali di maggiorazione previste per il lavoro straordinario festivo e per il lavoro festivo notturno."
+            },
+            "transformation": "Only the premium, since ordinary Sunday hours are paid in the normal salary; weekly rest is taken another day.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:09:51+01:00",
+              "effective_from": "2024-07-01",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "overtime_bank_share": "1",
@@ -3286,7 +3428,11 @@
             "verification_status": "unverified"
           }
         }
-      }
+      },
+      "hourly_base_excluded": [
+        "IND_FUN",
+        "IND_CASSA"
+      ]
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -4348,6 +4494,34 @@
         "advanced": true,
         "advanced_to_recovery": true,
         "insurer_until_months": 24
+      }
+    },
+    "probation_exit": {
+      "longest_months": 6,
+      "whole_month": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "15",
+          "section": "Art. 9",
+          "quote": "In caso di recesso nel corso del periodo di prova o al termine di esso, l’impiegato ha diritto allo stipendio per l’intero mese nel quale è avvenuto il recesso"
+        },
+        "transformation": "Both parties: pay through the end of the exit month; longest post-2012 probation is six months.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:09:51+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "unverified"
+        }
       }
     }
   },

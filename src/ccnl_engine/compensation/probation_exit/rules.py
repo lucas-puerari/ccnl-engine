@@ -121,7 +121,8 @@ def paid_until(
         roles: Roles of the worker, ``None`` when unknown.
 
     Returns:
-        The 15th for an end by the 15th, the last day of the month after it;
+        The last day when ``whole_month`` is set; otherwise the 15th for
+        an end by the 15th, the last day of the month after it;
         ``None`` for an end outside the probation, a CCNL without the clause
         or a fact it needs that is not stated.
     """
@@ -131,6 +132,8 @@ def paid_until(
         return None
     if _missing(clause, period, category, roles) is not None:
         return None
+    if clause.whole_month:
+        return last.replace(day=calendar.monthrange(last.year, last.month)[1])
     if last.day <= _HALF:
         return last.replace(day=_HALF)
     return last.replace(day=calendar.monthrange(last.year, last.month)[1])
