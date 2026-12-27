@@ -1987,9 +1987,10 @@
       "calculation": "una_tantum",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2018_one_off_wood_and_stone"
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2018_one_off_wood_and_stone",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2018_and_2022_one_off_on_exit"
       ],
-      "remediation": "2018 renewal Art. 44 PDF pp. 26-27: \"Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150.00 euro.\" EUR 75 paid twice, with 70% for apprentices; worked fractions counted favourably as full months."
+      "remediation": "2018 renewal Art. 44 PDF pp. 26-27: \"Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150.00 euro.\" EUR 75 paid twice, with 70% for apprentices; worked fractions counted favourably as full months. The remaining EUR 75 is advanced at resignation or dismissal."
     },
     {
       "id": "una_tantum_2022",
@@ -2004,9 +2005,10 @@
       "calculation": "una_tantum",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2022_one_off_wood_and_stone"
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2022_one_off_wood_and_stone",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2018_and_2022_one_off_on_exit"
       ],
-      "remediation": "2022 renewal Art. 44 PDF pp. 7-8: \"Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150 euro.\" EUR 75 paid twice, with 70% for apprentices; worked fractions counted favourably as full months."
+      "remediation": "2022 renewal Art. 44 PDF pp. 7-8: \"Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150 euro.\" EUR 75 paid twice, with 70% for apprentices; worked fractions counted favourably as full months. The remaining EUR 75 is advanced at resignation or dismissal."
     }
   ]
 }
