@@ -1479,6 +1479,31 @@
           "The signed extension pays 70% of current wages, not 100%; the first ninety working days are advanced and offset against INPS contributions."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-174042-gpt-assiv-minima",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "All seven June 2023 signed GPG minimum figures against the 2024 replacement for the five percent increment tax",
+        "checked": [
+          "parameters.renewals"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          },
+          {
+            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Integrativo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
+            "sha256": "fd68b1595ce13a6013a9d37035311d2466d681eab93c85659ff3e9e0061ab14c"
+          }
+        ],
+        "findings": [
+          "The signed 2023 p. 38 table gives the seven minima before the 2024 renewal. Level 6 changes by EUR 242.38 at December 2026, versus EUR 200 for level 4."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -2082,20 +2107,25 @@
           "quote": "Incrementi complessivi al 4° Livello 25,00 € 35,00 € 30,00 € 50,00 € 60,00 €"
         },
         "minimum_before": {
-          "4": "1328.88"
+          "6": "1108.06",
+          "5": "1261.87",
+          "4": "1328.88",
+          "3": "1483.31",
+          "2": "1660.38",
+          "1": "1772.60",
+          "Q": "2049.03"
         },
         "minimum_before_source": {
           "source_document": {
-            "document_id": "univigilanza-accordo-integrativo-16-02-2024",
-            "title": "Ipotesi di accordo del 16 febbraio 2024, CCNL Vigilanza privata e servizi di sicurezza (firmata)",
-            "kind": "associazione",
-            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Accordo_Integrativo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
-            "published_on": "2024-02-16",
-            "sha256": "fd68b1595ce13a6013a9d37035311d2466d681eab93c85659ff3e9e0061ab14c"
+            "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+            "title": "Renewal 30 May 2023, replacement articles, CNEL 229029",
+            "kind": "altro",
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
           },
-          "page": "2",
-          "section": "Tabelle retributive - Ruolo Tecnico Operativo Guardie Giurate ed Amministrativi",
-          "quote": "Guardie Giurate 14 140 49° 1.353,88 € | 1.388,88 € | 1.418,88 € | 1.468,88 € | 1.528,88 €"
+          "page": "38",
+          "section": "VIGILANZA PRIVATA, Paga Conglobata 01/06/23",
+          "quote": "Livello Paga Conglobata 01/06/23 Paga Conglobata 01/06/24 Paga Conglobata 01/06/25 Paga Conglobata 01/12/25 Paga Conglobata 01/04/26\nQ 2049,03 2097,24 2145,46 2184,03 2222,60\n1 1772,60 1811,89 1851,17 1882,60 1914,03\n2 1660,38 1696,09 1731,81 1760,38 1788,95\n3 1483,31 1513,31 1543,31 1567,31 1591,31\n4 1328,88 1353,88 1378,88 1398,88 1418,88\n5 1261,87 1285,44 1309,02 1327,87 1346,73\n6 1108,06 1125,92 1143,78 1158,06 1172,35"
         }
       }
     ]
@@ -3711,7 +3741,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "807e572de3444c50ef4cd1180e6f241e2a1220eb6c45996f4b218afc705779a2",
+    "source_hash": "f6528390d3cb483f0b91e7f7dcee492fb2e3b588e957ba3f55712e46547ee8be",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
