@@ -84,7 +84,11 @@ def _due(
             facts=PeriodFacts(events=(NoticeIndemnityEvent(_ACT),)),
         )
     )
-    code = "notice_not_owed" if just_cause else "notice_indemnity_due"
+    code = (
+        "notice_not_owed"
+        if just_cause and cause is TerminationCause.DISMISSAL
+        else "notice_indemnity_due"
+    )
     (decision,) = (d for d in result.decisions if d.reason_code == code)
     return decision
 
@@ -120,6 +124,15 @@ def test_a_dismissal_for_just_cause_has_no_notice_indemnity() -> None:
     """2013 art. 138 p. 96: 'senza preavviso, per giusta causa'."""
     result = _due("4", date(2014, 1, 1), just_cause=True)
     assert result.amount == 0
+
+
+def test_a_resignation_for_just_cause_is_paid_the_notice() -> None:
+    """Art. 138 p. 96: no worked notice; worker-favourable indemnity."""
+    due = _due(
+        "4", date(2014, 1, 1), TerminationCause.RESIGNATION, just_cause=True
+    )
+    assert due.inputs["notice_last_day"] == "2026-03-30"
+    assert due.amount > 0
 
 
 def test_a_protected_resignation_is_paid_the_notice() -> None:

@@ -307,6 +307,10 @@
       {
         "kind": "info",
         "text": "Page-by-page audit of the signed 2023 renewal PDF p. 41, https://www.cnel.it/Archivio-Contratti, sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e, section Congedo parentale, two contradictory paragraphs both numbered (4): \"I periodi di congedo parentale sono computati nell’anzianità di servizio, esclusi gli effetti relativi alle ferie e mensilità supplementari.\" and \"I periodi di congedo parentale sono computati nell’anzianità di servizio e non comportano riduzione di ferie, riposi, mensilità supplementari.\" Transformation: DECLARED READING in favour of the worker preserves accrual; one April 2026 month at level 4 retains EUR 244.81 in thirteenth and fourteenth nominal credit (2 x 1468.88 / 12). This conflict is not settled by the signed text; parental INPS amount still uncomputed. Do not mark the parental_hourly census row implemented."
+      },
+      {
+        "kind": "info",
+        "text": "2013 Art. 138 - Recesso, PDF p. 96, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"senza preavviso, per giusta causa;\" and \"per dimissioni con le modalità di cui alla Legge 92/2012.\" Transformation: DECLARED READING in favour of the employee: the resignation with just cause requires no notice worked but pays the indemnity in place of notice; plain resignation does not. Art. 139 p. 96 sets 15 days for level 4. With only the EUR 1,468.88 April 2026 minimum and no seniority increment the half-month difference is EUR 734.44 versus EUR 0 for an ordinary resignation. The signed article does not explicitly say whether the employer owes it; the engine general termination mechanism applies."
       }
     ]
   },
@@ -1674,6 +1678,28 @@
           "The EUR 0.50 head-escort rate applies to actual service hours only at levels 4-6 and does not enter other contractual institutes. Eight hours pay EUR 4.00."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-assiv-resignation-cause",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 138 p. 96 resignation for just cause and art. 139 p. 96 notice",
+        "checked": [
+          "coverage.notes.35",
+          "census.termination_just_cause_resignation_notice"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "DECLARED READING: just-cause resignation earns the indemnity despite no worked notice; at level 4 with no steps a half-month minimum is EUR 734.44 more than ordinary resignation. Art. 138 does not explicitly grant the indemnity."
+        ],
+        "outcome": "flagged"
       }
     ]
   },
@@ -3959,7 +3985,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "451d602ef29a8ecbd8d1abe568348d30450822c88b8a0ceab2f5cfc94131ada5",
+    "source_hash": "66b318f1ac5eb307ad6d19a091d444ea0e5479a8adb5ce370adeb3259429060b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

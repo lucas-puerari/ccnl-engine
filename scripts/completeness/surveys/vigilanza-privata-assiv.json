@@ -1161,6 +1161,17 @@
       "requirement_ids": [
         "drug_rehabilitation_family_unpaid_leave"
       ]
+    },
+    {
+      "id": "termination_just_cause",
+      "variant": "resignation_notice",
+      "clause": "Arts. 138-139",
+      "text": 4,
+      "page": 96,
+      "quote": "senza preavviso, per giusta causa;",
+      "requirement_ids": [
+        "termination_just_cause_resignation_notice"
+      ]
     }
   ],
   "exclusions": [

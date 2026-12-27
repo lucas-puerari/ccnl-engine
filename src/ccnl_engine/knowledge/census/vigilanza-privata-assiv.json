@@ -2173,6 +2173,28 @@
         "limitations": [],
         "rules": []
       }
+    },
+    {
+      "id": "termination_just_cause_resignation_notice",
+      "institute": "termination_just_cause",
+      "variant": "resignation_notice",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Arts. 138-139, PDF p. 96"
+      },
+      "discriminant": "resignation_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.35",
+      "calculation": "Half a normal month at level 4 for the 15 days of notice not worked when resignation has just cause.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_a_resignation_for_just_cause_is_paid_the_notice"
+      ],
+      "remediation": "DECLARED READING: art. 138 does not explicitly say the indemnity is owed on resignation; use the worker-favourable general termination rule. EUR 734.44 difference for level 4 with no steps.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
     }
   ]
 }
