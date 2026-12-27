@@ -1698,10 +1698,10 @@
     {
       "id": "solidarity_contribution",
       "variant": "ten_euro_2023",
-      "clause": "Appendice 6 art. 22 rinnovo",
-      "text": 0,
-      "page": 205,
-      "quote": "il\n              contributo dei dipendenti è fissato nella misura di 10 (dieci) euro annui da trattenere",
+      "clause": "Renewal art. 22 cc. 2-3, signed PDF p. 46",
+      "text": 1,
+      "page": 46,
+      "quote": "a far tempo dall'anno 2023, il contributo dei dipendenti è fissato nella misura di 10 (dieci) euro annui da trattenere sull'importo della tredicesima mensilità",
       "requirement_ids": [
         "solidarity_contribution_ten_euro_2023"
       ]

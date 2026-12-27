@@ -2323,15 +2323,15 @@
       "institute": "solidarity_contribution",
       "variant": "ten_euro_2023",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Appendice 6 art. 22 rinnovo"
+        "document_id": "cnel-173022",
+        "section": "Renewal art. 22 cc. 2-3, signed PDF p. 46"
       },
       "discriminant": "ten_euro_2023",
       "rule": "ccnl/bancari-abi:solidarity_contribution",
       "calculation": "solidarity_contribution",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Deduct EUR 10 from thirteenth salary annually unless worker opts out; employer matches EUR 10. Test opt-out and payment."
+      "remediation": "Signed renewal art. 22 cc. 2-3, PDF p. 46: \"a far tempo dall'anno 2023, il contributo dei dipendenti è fissato nella misura di 10 (dieci) euro annui da trattenere sull'importo della tredicesima mensilità\"; \"salvo diversa volontà che la lavoratrice/lavoratore potrà manifestare in ogni momento tramite specifica comunicazione.\" Deduct EUR 10 at the thirteenth by default until the worker communicates opt-out; the employer matches EUR 10 per contributing employee. Still absent: optional worker instruction, withholding at the thirteenth and employer matching calculation."
     },
     {
       "id": "solidarity_fund_employee_contribution",

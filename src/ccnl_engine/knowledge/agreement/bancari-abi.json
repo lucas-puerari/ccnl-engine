@@ -1909,7 +1909,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "b81ba62b935016f48bffcb7eb07056c00b2b71fc0c2e58b8798ca58143abc9f9",
+    "source_hash": "66e42d357db676f64f6dea0796c97d5000bc17dbba17115c24672b71cde456b7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5127,6 +5127,27 @@
         ],
         "findings": [
           "The signed text counts recall toward service bands governing ferie, not ferie-day accrual. The earlier census row incorrectly promised ferie accrual; amended without asserting a statutory payer not specified by the signed agreement."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-prosolidar-audit",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.solidarity_contribution_ten_euro_2023"
+        ],
+        "scope": "Compared the whole contribution row with signed renewal art. 22 cc. 2-3 on p. 46 at 2026-12-27T18:17:47+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022",
+            "sha256": "144b070a9c43abad31923ad7932a6cf39dd5c1cd591138546b15b87059e096d2"
+          }
+        ],
+        "findings": [
+          "The EUR 10 employee contribution is default-on from 2023, withheld from the thirteenth unless the worker opts out; the employer pays EUR 10 per participating worker. The existing row remains absent until these payroll effects are computed."
         ],
         "outcome": "flagged"
       }
