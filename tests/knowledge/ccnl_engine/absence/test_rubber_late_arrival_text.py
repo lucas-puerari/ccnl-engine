@@ -11,7 +11,9 @@ from tests.knowledge.ccnl_engine.support import regular_period
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
 
-@pytest.mark.parametrize(("minutes", "unpaid_hours"), [(1, "0.5"), (30, "0.5"), (45, "0.75")])
+@pytest.mark.parametrize(
+    ("minutes", "unpaid_hours"), [(1, "0.5"), (30, "0.5"), (45, "0.75")]
+)
 def test_late_arrival(minutes: int, unpaid_hours: str) -> None:
     """The caller rounds delays of 1-30 minutes to half an hour.
 
