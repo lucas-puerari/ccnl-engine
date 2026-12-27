@@ -1636,6 +1636,27 @@
         "outcome": "confirmed"
       },
       {
+        "id": "2026-12-27-ai-rubber-pdr-new-hires",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed Art. 24 Nota a verbale cc. 1-2 PDF p. 57 at 2026-12-27T18:15:10+01:00.",
+        "checked": [
+          "census.bonus_pdr_legacy_cohorts"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Hires from 16 April 2000 also receive the company-established consolidated premium: full after four years, pro rata before that on company terms. A hypothetical EUR 100 company amount remains EUR 100 after year four; before that, no national percentage is given. No unconditional payroll amount changed."
+        ],
+        "outcome": "corrected"
+      },
+      {
         "id": "2026-12-27-ai-rubber-interruption",
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
@@ -6571,7 +6592,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "fdc2371e4ac1bc77890f7ad0c45d28993f4996aac43cd9bb7bfff594b9c39a82",
+    "source_hash": "ac4a935c04266bdcfa98194e4d816da520575e67f015641ae1ec5c7362209a95",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

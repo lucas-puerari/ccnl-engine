@@ -320,7 +320,7 @@
       "calculation": "bonus_pdr",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 24 Nota a verbale, signed base PDF p. 57: \"ai lavoratori in forza alla data del 15 aprile 2000 continueranno ad essere corrisposti “ad personam”\". These are legacy company-agreement amounts consolidated into an individual allowance, not a nationally specified amount. The employer supplies the individual element; the national contract sets no figure the payroll run can infer independently."
+      "remediation": "Art. 24 Nota a verbale cc. 1-2, signed base PDF p. 57: employees in force on 15 April 2000 keep consolidated company premiums ad personam; for hires from 16 April 2000 they 'saranno corrisposti per intero alla fine del 4° anno di anzianità di servizio e pro rata nei primi quattro anni, secondo modalità definite a livello aziendale'. The same applies to company-set substitute piecework/incentive compensation. A EUR 100 company amount would be EUR 100 after year four, but its earlier pro-rata amount depends on company terms, not a national 25% annual step. Employer must supply agreement, service and amount; do not treat new hires as permanently excluded."
     },
     {
       "id": "bonus_pdr_substitute",
