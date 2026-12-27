@@ -1606,7 +1606,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/severance/test_fism_tfr_text.py::test_the_fund_grows_and_is_paid_less_the_advance"
       ],
-      "remediation": "Recheck art. 93 (pp. 56-57) on a renewal: 70% after eight years, paid out of the run and stated in the fund (TfrFundBalance.advances)"
+      "remediation": "Recheck art. 93 (pp. 56-57) on a renewal: 70% after eight years, paid by the run with its separate tax (TfrAdvanceEvent), or stated in the fund when paid before (TfrFundBalance.advances)"
     },
     {
       "id": "termination_tfr_annual_accrual",

@@ -1619,7 +1619,7 @@
         "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_the_advance_comes_off_the_tfr[half]",
         "tests/knowledge/ccnl_engine/termination/test_portieri_end_text.py::test_the_advance_comes_off_the_tfr[none]"
       ],
-      "remediation": "Recheck art. 134 c. 6 (PDF p. 80) when the text changes. The advance is paid out of the run and stated in TfrFundBalance; the end of the employment takes it off and settles its tax."
+      "remediation": "Recheck art. 134 c. 6 (PDF p. 80) when the text changes. The run pays the advance with its separate tax (TfrAdvanceEvent), or takes one paid before from TfrFundBalance; the end of the employment takes it off and settles its tax."
     },
     {
       "id": "termination_tfr_porter_in_kind",

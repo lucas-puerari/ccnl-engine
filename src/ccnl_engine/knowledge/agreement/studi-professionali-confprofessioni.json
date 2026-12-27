@@ -193,7 +193,7 @@
       },
       {
         "kind": "info",
-        "text": "TFR ADVANCE (art. 150, PDF p. 131: 70% after eight years, once in the employment): paid out of the run. A TfrAdvanceEvent is refused for an employer that withholds tax, as in every other file of such an employer: the separate taxation of the advance is not modelled. The caller states the amount paid, its taxable and its tax in TfrFundBalance; the end of the employment takes the advance off the TFR and settles the tax (art. 19 c. 4 TUIR). An advance paid in the year the employment ends has no place there: the TFR is right when the state of the year records it, and its tax stays not computed."
+        "text": "TFR ADVANCE (art. 150, PDF p. 131): up to 70% of the TFR at the date of the request, after eight years of service, once in the employment, for health, the first home, the optional leave for maternity and the training leaves, within 10% of the staff a year. The employer states it as a TfrAdvanceEvent: the run pays it whole, outside the INPS base, and withholds its separate tax (art. 19 c. 4 TUIR); without the TFR accrued before it, stated or in the state, the advance is paid without the tax and the run is incomplete. The run does not check these limits. An advance paid before the first run of the engine is stated in TfrFundBalance with its taxable and its tax. The end of the employment takes the advance off the TFR and settles the tax."
       }
     ]
   },
@@ -2744,7 +2744,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "10eeb40fcdb2627d8d4c3a1618e1c3e6eac0883b4c505893e55aec95e16c8efa",
+    "source_hash": "e839d9bf949150e0d0fb9c927010f95cdfd36cd6ca237f2b18639478c1bced6e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6207,6 +6207,53 @@
           "Not listed, read in part or not at all or a name that says nothing of the file today: work_rules.leave_rules.termination.permits_hourly false.",
           "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it.",
           "Names of notes and values that earlier entries use and the file no longer has, with what they stand for today, all listed here: coverage.notes[LEAVE AT TERMINATION] is note 18; the parts of work_rules.leave_rules.permits are under that path."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-studi-professionali-confprofessioni-tfr-advance-note",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The note on the advance on the TFR, rewritten because the engine now taxes an advance paid by an employer that withholds tax. Written at 01:44.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.26.text"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          }
+        ],
+        "findings": [
+          "The note said that a TfrAdvanceEvent is refused for an employer that withholds tax: no longer true."
+        ]
+      },
+      {
+        "id": "2026-12-27-claude-sonnet-studi-professionali-confprofessioni-tfr-advance-note",
+        "date": "2026-12-27",
+        "reviewer": "claude-sonnet-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The note on the advance on the TFR compared by another model with the pages of the CCNL, art. 19 TUIR, circ. 29/E of 2001 and two runs of January 2026. Entry written at 01:53.",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.26.text"
+        ],
+        "rechecks": [
+          "2026-12-27-ai-studi-professionali-confprofessioni-tfr-advance-note"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
+            "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477"
+          }
+        ],
+        "findings": [
+          "INCOMPLETE on its reading, corrected after it with the words of the page: the 70% is a ceiling, on the TFR at the date of the request, for four purposes and within 10% of the staff a year.",
+          "CHOICE: 3,000.00 paid in January 2026 out of 15,000.00 with 1,000.00 of revaluations are taxed 644.37; its own count is 644.00, on the fund before the quota of the month. The law gives no formula for the share of the revaluations.",
+          "PROGRAM, not shown by the runs it had: an advance without the TFR accrued before it, the limits not checked, TfrFundBalance and the end of the employment."
         ]
       }
     ],
