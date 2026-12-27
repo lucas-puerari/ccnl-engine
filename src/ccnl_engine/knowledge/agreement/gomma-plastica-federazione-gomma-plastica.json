@@ -1409,6 +1409,28 @@
           "Thirteen and a half as denominator, 30/30 of the monthly pay, and caller-stated historical fund; at I in September 2026 the 1644.73 minimum plus result substitute yields a TFR monthly quota EUR 113.60 after the statutory employee deduction. The scan of the special legacy sums on p. 88 is doubtful and remains open."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-moved-holiday",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T15:56:00+01:00 with signed base Art. 15 par. A c. 2, PDF p. 41.",
+        "checked": [
+          "work_rules.sunday_holidays.permit_on_request",
+          "census.sunday_holiday_coincidence"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "The clause pays 1/25 for a Sunday, coincident or compensatory rest day holiday unless it was moved. The caller must state the moved day; Epiphany for I with the EUR 30 substitute is EUR 65.79 if paid, no extra cash if moved."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -5445,7 +5467,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "cbf9d0c10eb034afea250f97143e6aa3dffd6a0f0ab4808f85e2dbc05acac6cf",
+    "source_hash": "6c9be34bf4c4f2f7c52eb09cb72b41b4132ce9f2e99589bb6fa8892e1dee83c7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8240,8 +8262,23 @@
       "on_coincident_holiday": true,
       "exclude_compensatory_rest_day": false,
       "fourth_november_on_sunday": false,
+      "permit_on_request": [
+        "01-01",
+        "01-06",
+        "easter",
+        "easter_monday",
+        "04-25",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "cnel-b371-138012",
@@ -8254,13 +8291,16 @@
           "section": "Art. 15 par. A c. 2",
           "quote": "In occasione della Pasqua, e comunque in coincidenza di una o più festività di cui alle lettere b) e c) del presente articolo tra di loro, o con la domenica, o con il giorno destinato al riposo compensativo, qualora non si proceda a spostamento, verrà corrisposto al lavoratore, in aggiunta alla retribuzione mensile, l'importo di 1/25 della retribuzione mensile, calcolata con riferimento agli elementi ed alle modalità di cui all'art. 19, comma 2."
         },
-        "transformation": "Pay one additional 1/25 of monthly pay when Easter or a listed holiday coincides with Sunday, another listed holiday, or a compensatory weekly rest day, unless the holiday is moved. The signed PDF p. 41 names the rest day expressly; the former on_rest_day=false dropped EUR 64.59 for a level I worker on a Tuesday 6 January 2026 rest. The signed text does not say how the employer's holiday move is declared to this engine, so the moved-holiday variant remains open. The former 4 November is not a holiday of this closed list and cannot be paid merely because it falls on a rest day.",
+        "transformation": "Pay one additional 1/25 of monthly pay when Easter or a listed holiday coincides with Sunday, another listed holiday, or a compensatory weekly rest day, unless the holiday is moved. The signed PDF p. 41 names the rest day expressly; the former on_rest_day=false dropped EUR 64.59 for a level I worker on a Tuesday 6 January 2026 rest. DECLARED READING: the caller states the employer's moved listed holiday as PeriodFacts.holidays_as_permit, which suppresses its extra daily quota while a compensatory rest day is granted outside this pay run. At level I in January 2026 that is EUR 65.79 instead of cash for Epiphany; without a move the quota remains paid. The former 4 November is not a holiday of this closed list and cannot be paid merely because it falls on a rest day.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
           "extraction_timestamp": "2026-11-14T00:00:00Z",
           "effective_from": "2021-04-12",
-          "verification_status": "unverified"
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T15:56:00+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-rubber-moved-holiday"
         }
       }
     },

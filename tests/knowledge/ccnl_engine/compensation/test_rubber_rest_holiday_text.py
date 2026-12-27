@@ -35,6 +35,25 @@ def test_epiphany_on_tuesday_compensatory_rest() -> None:
     ) == Decimal("65.79")
 
 
+def test_epiphany_moved_instead_of_paid_on_rest_day() -> None:
+    """Art. 15 par. A c. 2: 'qualora non si proceda a spostamento'.
+
+    The employer states a moved Epiphany in the period facts: the EUR 65.79
+    daily quota gives way to a compensatory rest day, not double payment.
+    """
+    result = run(
+        "regular",
+        1,
+        ccnl="gomma-plastica-federazione-gomma-plastica",
+        employment={"level_code": "I"},
+        weekly_rest_day=Weekday.TUESDAY,
+        facts={"holidays_as_permit": ("01-06",)},
+    )
+    assert not [
+        item for item in result.pay_items if item.item_id.startswith("sunday_holiday_")
+    ]
+
+
 def test_abolished_fourth_november_on_wednesday_rest() -> None:
     """The old national celebration does not produce a CCNL quota."""
     result = run(

@@ -1300,9 +1300,12 @@
       "discriminant": "coincidence",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sunday_holidays",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Signed base Art. 15 par. A c. 2, PDF p. 41: 'qualora non si proceda a spostamento'. The Tuesday compensatory rest day now pays 1/25 and has a text-specific test. Still implement the caller-declared employer holiday move: a moved holiday must be banked rather than also paid 1/25; do not close this row until that branch has a passing scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_rest_holiday_text.py::test_epiphany_on_tuesday_compensatory_rest",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_rest_holiday_text.py::test_epiphany_moved_instead_of_paid_on_rest_day"
+      ],
+      "remediation": "Signed base Art. 15 par. A c. 2, PDF p. 41: 'qualora non si proceda a spostamento, verrà corrisposto al lavoratore, in aggiunta alla retribuzione mensile, l'importo di 1/25 della retribuzione mensile'. DECLARED READING: the employer-stated moved holiday uses PeriodFacts.holidays_as_permit: no extra cash quota, while the employer grants the compensatory rest outside this month's pay. EUR 65.79 for level I Epiphany without a move, EUR 0 additional cash with the move."
     },
     {
       "id": "sunday_holiday_holidays",
