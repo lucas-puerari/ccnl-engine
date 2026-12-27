@@ -915,15 +915,15 @@
       "institute": "leave",
       "variant": "paternity_seven_days",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 67 comma 5"
+        "document_id": "cnel-221747",
+        "section": "Art. 67 c. 5, signed PDF p. 176"
       },
       "discriminant": "paternity_seven_days",
       "rule": "ccnl/bancari-abi:leave",
       "calculation": "leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Seven paid paternity days net of overlapping statutory paid days. Add variant-specific test."
+      "remediation": "Art. 67 c. 5, signed PDF p. 176: \"In occasione della paternità, ai lavoratori spettano 7 giorni di permesso retribuito\". Still open: add signed-rule computation and payroll test."
     },
     {
       "id": "leave_student_exam",
@@ -1005,30 +1005,30 @@
       "institute": "long_term_care",
       "variant": "all",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 72"
+        "document_id": "cnel-221747",
+        "section": "Art. 72 c. 2, signed PDF p. 186"
       },
       "discriminant": "all",
       "rule": "ccnl/bancari-abi:long_term_care",
       "calculation": "long_term_care",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Contribute EUR 100 per employee annually to Casdic LTC. Add variant-specific test."
+      "remediation": "Art. 72 c. 2, signed PDF p. 186: \"un contributo annuale pari, a far tempo dal 1° gennaio 2012, a € 100 pro capite a carico dell’impresa, da versare entro il mese di gennaio di ogni anno\". Still open: add signed-rule computation and payroll test."
     },
     {
       "id": "maternity_full_pay",
       "institute": "maternity",
       "variant": "full_pay",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 67 comma 1"
+        "document_id": "cnel-221747",
+        "section": "Art. 67 c. 1, signed PDF p. 176"
       },
       "discriminant": "full_pay",
       "rule": "ccnl/bancari-abi:maternity",
       "calculation": "maternity",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Top up state maternity pay to full regular salary including early high-risk suspension. Add variant-specific test."
+      "remediation": "Art. 67 c. 1, signed PDF p. 176: \"compete il trattamento economico in misura pari alla retribuzione goduta in servizio, anche per i periodi di interdizione anticipata\". Still open: add signed-rule computation and payroll test."
     },
     {
       "id": "meal_voucher_legacy_mensa",
@@ -2210,30 +2210,30 @@
       "institute": "sickness",
       "variant": "dialysis_days_excluded",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 62 comma 6, dialysis treatment exempt from comporto"
+        "document_id": "cnel-221747",
+        "section": "Art. 66 c. 6, signed PDF p. 173"
       },
       "discriminant": "dialysis_days_excluded",
       "rule": "ccnl/bancari-abi:sickness",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Exclude strictly necessary dialysis treatment absences from both continuous and rolling sickness limits; continue applicable pay and test exhaustion at boundary."
+      "remediation": "Art. 66 c. 6, signed PDF p. 173: \"non si terrà conto delle assenze per il tempo strettamente necessario alla lavoratrice/lavoratore per sottoporsi al trattamento di dialisi.\". Still open: add signed-rule computation and payroll test."
     },
     {
       "id": "sickness_oncology",
       "institute": "sickness",
       "variant": "oncology",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 66 comma 5"
+        "document_id": "cnel-221747",
+        "section": "Art. 66 c. 5, signed PDF p. 173"
       },
       "discriminant": "oncology",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle work_rules.sickness_rules oncological days match doubling capped at 36 months; collect proof tests."
+      "remediation": "Art. 66 c. 5, signed PDF p. 173: \"In caso di malattia di carattere oncologico i periodi di conservazione del posto e dell’intero trattamento economico sono raddoppiati con un massimo di 36 mesi complessivi.\". Still open: add signed-rule computation and payroll test."
     },
     {
       "id": "sickness_rolling_48_months",

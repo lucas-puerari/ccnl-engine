@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "524281026fe376b2ef3088ba23fefdebf69cbfec5c09a001c06cb60da1c2b69a",
+    "source_hash": "eb01a449f27acf246300090aba310e1c2b5c6111d9a73d73acc72d6a377b3ee0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4537,6 +4537,31 @@
         ],
         "findings": [
           "One 3A1 unpaid day deducts EUR 99.03; the signed maximum is ten days and the caller remains responsible for not entering a longer sanction."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-audit-161-200",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.sickness_oncology",
+          "census.sickness_dialysis_days_excluded",
+          "census.maternity_full_pay",
+          "census.leave_paternity_seven_days",
+          "census.long_term_care_all"
+        ],
+        "scope": "Audited signed coordinated pages 161-200 at 2026-12-27T17:22:51+01:00; remaining missing clauses are in audit.md.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Five open census rows now point to their signed clauses. None was claimed implemented; sickness, maternity, paternity and employer long-term-care funding still need payroll tests."
         ],
         "outcome": "flagged"
       }
