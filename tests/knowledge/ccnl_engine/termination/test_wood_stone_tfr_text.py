@@ -41,9 +41,7 @@ def test_wood_tfr_includes_the_earned_thirteenth_at_full_rate(
 def test_wood_manual_post_1990_full_thirtieths() -> None:
     """Art. 92 p. 72: 30/30 of EUR 2,049.64 / 13.5 = EUR 151.83."""
     result = terminate(
-        Leaver(
-            _ID, "D", date(2026, 1, 1), WorkerCategory.OPERAIO, subsector="legno"
-        ),
+        Leaver(_ID, "D", date(2026, 1, 1), WorkerCategory.OPERAIO, subsector="legno"),
         date(2026, 3, 31),
     )
     (tfr,) = (item for item in result.decisions if item.capability == "tfr")
@@ -57,9 +55,7 @@ def test_stone_legacy_rule_does_not_change_2026_accrual() -> None:
     (EUR 429.68) = EUR 2,148.39; / 13.5 = EUR 159.14.
     """
     result = terminate(
-        Leaver(
-            _ID, "5", date(2026, 1, 1), WorkerCategory.OPERAIO, subsector="lapidei"
-        ),
+        Leaver(_ID, "5", date(2026, 1, 1), WorkerCategory.OPERAIO, subsector="lapidei"),
         date(2026, 3, 31),
     )
     (tfr,) = (item for item in result.decisions if item.capability == "tfr")

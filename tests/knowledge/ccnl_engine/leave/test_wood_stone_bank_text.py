@@ -10,6 +10,7 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine import PeriodResult
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.events import OvertimeEvent
 from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
@@ -22,7 +23,7 @@ pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 def _bank(level: str, subsector: str) -> None:
     employer = EmployerProfile(headcount=Headcount(20), subsector=subsector)
 
-    def run(*events: OvertimeEvent):
+    def run(*events: OvertimeEvent) -> PeriodResult:
         return commercio_run(
             *events,
             month=1,

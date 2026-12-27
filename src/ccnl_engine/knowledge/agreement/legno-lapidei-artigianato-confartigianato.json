@@ -7589,7 +7589,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "7d9b72f6cdb819a4afc142fea45e5e3075a7f0eeefa458f14f373ecef30009ad",
+    "source_hash": "9f5ca4a9bdf20443295905b1bdf0b75ee945ceada52d0ae7c8693e700183c65d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8703,7 +8703,7 @@
           "section": "Art. 33, Flessibilità individuale, Settore Legno",
           "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuite pari al 4% delle ore accumulate come previsto dal comma precedente."
         },
-        "transformation": "When the signed individual choice banks overtime and its premium, add 4% of the entire converted hours; pay the hours left at the current hourly rate. DECLARED READING: the annual account settles in December, no later than twelve months for hours accrued in the year. A weekday hour at 28% becomes 1.3312 hours; where the weekly tier pays 25%, the 28% bank credit is EUR 0.30 more per 8-hour day at wood D, January 2026.",
+        "transformation": "When the signed individual choice banks overtime and its premium, add 4% of the entire converted hours; pay the hours left at the current hourly rate. DECLARED READING: the annual account settles in December, no later than twelve months for hours accrued in the year. A weekday hour at 28% becomes 1.3312 hours; where the weekly tier pays 25%, the 28% bank credit is EUR 2.35 more per eight hours at wood D, January 2026.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -8927,7 +8927,7 @@
             "section": "Art. 33, Flessibilità individuale, Settore Legno",
             "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuite pari al 4% delle ore accumulate come previsto dal comma precedente."
           },
-          "transformation": "When the signed individual choice banks overtime and its premium, add 4% of the entire converted hours; pay the hours left at the current hourly rate. DECLARED READING: the annual account settles in December, no later than twelve months for hours accrued in the year. A weekday hour at 28% becomes 1.3312 hours; where the weekly tier pays 25%, the 28% bank credit is EUR 0.30 more per 8-hour day at wood D, January 2026.",
+          "transformation": "When the signed individual choice banks overtime and its premium, add 4% of the entire converted hours; pay the hours left at the current hourly rate. DECLARED READING: the annual account settles in December, no later than twelve months for hours accrued in the year. A weekday hour at 28% becomes 1.3312 hours; where the weekly tier pays 25%, the 28% bank credit is EUR 2.35 more per eight hours at wood D, January 2026.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",

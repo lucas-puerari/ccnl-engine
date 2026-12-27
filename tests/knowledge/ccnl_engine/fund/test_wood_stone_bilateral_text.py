@@ -11,7 +11,13 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.inputs import Apprentice, EmploymentPeriod, WeeklyHours, WorkerCategory
+from ccnl_engine.inputs import (
+    Apprentice,
+    EmploymentPeriod,
+    Permanent,
+    WeeklyHours,
+    WorkerCategory,
+)
 from tests.knowledge.ccnl_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
@@ -24,7 +30,9 @@ def _difference(*, hours: int = 40, apprentice: bool = False) -> Decimal:
             employer=EmployerProfile(
                 headcount=Headcount(20),
                 subsector="legno",
-                contractual_funds=frozenset({"sanarti", "ebna"} if enrolled else {"sanarti"}),
+                contractual_funds=frozenset(
+                    {"sanarti", "ebna"} if enrolled else {"sanarti"}
+                ),
             ),
             ccnl_id="legno-lapidei-artigianato-confartigianato",
             level_code="D",
@@ -32,10 +40,8 @@ def _difference(*, hours: int = 40, apprentice: bool = False) -> Decimal:
             employment_period=EmploymentPeriod(date(2026, 1, 1)),
             weekly_hours=WeeklyHours(Decimal(hours)),
             full_time_weekly_hours=WeeklyHours(Decimal(40)),
-            **(
-                {"contract_type": Apprentice(0, track="gruppo_2_legno")}
-                if apprentice
-                else {}
+            contract_type=(
+                Apprentice(0, track="gruppo_2_legno") if apprentice else Permanent()
             ),
         ).period_gross
 

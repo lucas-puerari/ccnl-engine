@@ -33,7 +33,11 @@ def test_wood_piecework_floor_not_stone() -> None:
             employment_period=EmploymentPeriod(date(2026, 1, 1)),
         )
         return sum(
-            (e.amount for e in result.pay_items if e.item_id.endswith("_piecework_minimum")),
+            (
+                e.amount
+                for e in result.pay_items
+                if e.item_id.endswith("_piecework_minimum")
+            ),
             Decimal(0),
         )
 
