@@ -481,9 +481,9 @@
       "discriminant": "employer_delay",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "late_pay_interest",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 20 c. 2 variant employer_delay and collect specific test."
+      "remediation": "Signed base Art. 20 c. 2, PDF p. 46: \"Nel caso che l'azienda, per fatto da essa dipendente e al di fuori dei casi di contestazione ritardi di oltre 10 giorni il pagamento, decorreranno di pieno diritto gli interessi nella misura del 5% in più del tasso ufficiale di sconto, con decorrenza dalla scadenza di cui al comma precedente\". The due date is set at each firm and a delay can only be known after the payroll run pays the wages due. Interest is a consequence of an employer breach, not an item of regular payroll."
     },
     {
       "id": "marriage_leave_all",

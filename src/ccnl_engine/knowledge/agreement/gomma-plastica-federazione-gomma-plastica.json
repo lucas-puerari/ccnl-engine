@@ -1301,6 +1301,28 @@
           "More than 20 years of shifts, permanent removal after six months, 80% of loss measured from the preceding three years. EUR 100 monthly loss yields EUR 80 as an individual element."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-late-interest",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T15:40:33+01:00 with signed base Art. 20 c. 2, PDF p. 46.",
+        "checked": [
+          "census.late_pay_interest_employer_delay",
+          "survey.late_pay_interest_employer_delay"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Interest of five points above the official discount rate arises when the employer pays more than ten days after its own due date; the payroll engine calculates wages due, not late payment compensation after a breach."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -5337,7 +5359,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "ac1e35dc5c64bfa05167491df67460bb1b5cfb672e8bee3583d37f3ba8c60810",
+    "source_hash": "853d01aebb1d8f19df7c001cdd7c831ed9a1ca71a85c2c33ee5b2e110123b9f0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
