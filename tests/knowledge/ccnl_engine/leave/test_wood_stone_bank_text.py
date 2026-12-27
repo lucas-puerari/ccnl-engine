@@ -52,6 +52,31 @@ def test_stone_individual_bank() -> None:
     _bank("5", "lapidei")
 
 
+def test_wood_weekday_41_to_44_bank_declared_default() -> None:
+    """Arts. 27 p. 31 and 33 p. 34: 25% applies to weekly hours 41-44."""
+    result = commercio_run(
+        OvertimeEvent(
+            date(2026, 1, 15),
+            Decimal(4),
+            kind=OvertimeKind.WEEKDAY,
+            weekly_hours_before=Decimal(40),
+            banked=True,
+        ),
+        month=1,
+        employer=EmployerProfile(headcount=Headcount(20), subsector="legno"),
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code="D",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    (bank,) = (b for b in result.leave_balances if b.bucket is LeaveBucket.BANCA_ORE)
+    assert bank.accrued == Decimal("5.3248")  # untiered default: 4 x 1.3312
+    assert Decimal(8) * (Decimal("1.3312") - Decimal("1.30")) == Decimal("0.2496")
+    assert (Decimal("0.2496") * Decimal("1639.71") / 174).quantize(
+        Decimal("0.01")
+    ) == Decimal("2.35")
+
+
 def test_stone_sixth_day_bank_declared_default() -> None:
     """Art. 29 bis pp. 32 and 34 bis p. 35: 28% first, 50% later."""
     result = commercio_run(

@@ -9083,7 +9083,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "f328bfed2aa4ab59878dac893ecd2b75c80dbf85a06743d958747ef8c6be3edf",
+    "source_hash": "f1a690a5ce11b210b7328ca242591959d8ae4c0efb5255a67ca0cc8b87c8f02f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10542,7 +10542,7 @@
             "section": "Art. 33, Flessibilità individuale, Settore Legno",
             "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuite pari al 4% delle ore accumulate come previsto dal comma precedente."
           },
-          "transformation": "When the signed individual choice banks overtime and its premium, add 4% of the entire converted hours; pay the hours left at the current hourly rate. DECLARED READING: the annual account settles in December, no later than twelve months for hours accrued in the year. A weekday hour at 28% becomes 1.3312 hours; where the weekly tier pays 25%, the 28% bank credit is EUR 2.35 more per eight hours at wood D, January 2026.",
+          "transformation": "Art. 33 p. 34: 'maggiorazioni spettanti secondo le modalità di cui al 3° comma dell'art. 27'; art. 27 p. 31 pays 25% for weekly hours 41-44, thus 1.25 x 1.04 = 1.30 bank hours. DECLARED READING: keep the untiered weekday bank default of 1.3312 (28% x 1.04) because the event bank has no weekly-tier mapping and later hours above 44 do earn 28%. This gives 0.0312 extra paid rest per hour, EUR 2.35 per eight hours at wood D on EUR 1,639.71 / 174 in January 2026. A tier-aware bank would use 1.30 for hours 41-44; do not represent the default as the signed tier. December settlement is a separate choice within the twelve-month limit.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
