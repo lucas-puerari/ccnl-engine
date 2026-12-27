@@ -42,6 +42,23 @@ def test_non_enrolled_sanarti_employee_receives_25_euros() -> None:
     assert missing.period_gross - enrolled.period_gross == Decimal("25.00")
 
 
+def test_unspecified_sanarti_enrolment_is_incomplete_not_free() -> None:
+    """Art. 18 p. 18: the payer must state enrollment or non-enrollment.
+
+    Enrollment costs EUR 10.42 monthly; non-enrollment pays EUR 25 gross.
+    With neither fact the engine must flag the missing choice, not guess.
+    """
+    result = commercio_run(
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code="D",
+        category=WorkerCategory.OPERAIO,
+        month=1,
+        employer=EmployerProfile(headcount=Headcount(10)),
+    )
+    assert any(issue.code == "contractual_funds_unknown" for issue in result.issues)
+    assert all("sanarti" not in item.item_id for item in result.pay_items)
+
+
 def test_sanarti_fixed_term_requires_twelve_months_in_original_contract() -> None:
     """An eleven-month first contract extended to a year does not qualify."""
     # Art. 18 excludes later extensions of a first term below twelve months.

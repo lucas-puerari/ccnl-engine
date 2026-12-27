@@ -1730,6 +1730,23 @@
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_sunday_with_rest_elsewhere_is_not_festive[5]"
       ],
       "remediation": null
+    },
+    {
+      "id": "health_fund_sanarti_unstated",
+      "institute": "health_fund",
+      "variant": "sanarti_unstated",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 18"
+      },
+      "discriminant": "sanarti_unstated",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.health_funds",
+      "calculation": "health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_wood_stone_sanarti_text.py::test_unspecified_sanarti_enrolment_is_incomplete_not_free"
+      ],
+      "remediation": null
     }
   ]
 }

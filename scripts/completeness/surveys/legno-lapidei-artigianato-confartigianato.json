@@ -1171,6 +1171,17 @@
       "requirement_ids": [
         "ordinary_sunday_lapidei_alternative_rest"
       ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "sanarti_unstated",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 18,
+      "quote": "pari a 25€ lordi mensili per 13 mensilità cosi come previsto dal presente CCNL.",
+      "requirement_ids": [
+        "health_fund_sanarti_unstated"
+      ]
     }
   ],
   "exclusions": [
