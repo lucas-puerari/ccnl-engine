@@ -35,7 +35,7 @@ def test_six_month_trainee_minimum(
     ccnl, _ = with_subsector(
         load_ccnl(_ID), sector, WorkerCategory.OPERAIO, level_code=level_code
     )
-    level = next(l for l in ccnl.levels if l.code == level_code)
+    level = next(item for item in ccnl.levels if item.code == level_code)
     assert level.base_salary.value_at(date(2024, 3, 1)) == Decimal(minimum)
     assert entry_level(
         ccnl, level, False, date(2024, 3, 1), date(2024, 3, 1)

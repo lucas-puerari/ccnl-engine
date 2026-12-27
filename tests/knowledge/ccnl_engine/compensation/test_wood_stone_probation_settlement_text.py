@@ -31,8 +31,21 @@ def test_wood_impiegato_probation_end() -> None:
     later = EmploymentPeriod(
         date(2024, 2, 1), date(2024, 4, 10), probation_until=date(2024, 7, 31)
     )
-    assert owed_clause(clause, early, date(2024, 3, 10), "A", WorkerCategory.IMPIEGATO) is None
-    selected = owed_clause(clause, later, date(2024, 4, 10), "A", WorkerCategory.IMPIEGATO)
-    assert paid_until(selected, later, date(2024, 4, 10), WorkerCategory.IMPIEGATO) == date(2024, 4, 15)
-    assert owed_clause(clause, later, date(2024, 4, 10), "A", WorkerCategory.OPERAIO) is None
-    assert owed_clause(clause, early, date(2024, 3, 10), "B", WorkerCategory.IMPIEGATO) is clause
+    assert (
+        owed_clause(clause, early, date(2024, 3, 10), "A", WorkerCategory.IMPIEGATO)
+        is None
+    )
+    selected = owed_clause(
+        clause, later, date(2024, 4, 10), "A", WorkerCategory.IMPIEGATO
+    )
+    assert paid_until(
+        selected, later, date(2024, 4, 10), WorkerCategory.IMPIEGATO
+    ) == date(2024, 4, 15)
+    assert (
+        owed_clause(clause, later, date(2024, 4, 10), "A", WorkerCategory.OPERAIO)
+        is None
+    )
+    assert (
+        owed_clause(clause, early, date(2024, 3, 10), "B", WorkerCategory.IMPIEGATO)
+        is clause
+    )
