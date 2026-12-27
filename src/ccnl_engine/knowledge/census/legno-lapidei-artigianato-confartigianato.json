@@ -1184,9 +1184,9 @@
       "discriminant": "stone_legacy",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Support legacy pre-1990 TFR terms or record evidence of exclusion of historic cohorts."
+      "remediation": "2014 signed CCNL art. 100 PDF p. 74: \"Per l'anzianità precedentemente al 31 dicembre 1989 valgono, in ogni caso, Je norme contrattuali\". This reserves pre-1990 already accrued entitlements under other applicable agreements; it specifies no rate for work performed today. A 2026 hire's accrual is statutory 1/13.5 as exercised by tests/knowledge/ccnl_engine/termination/test_wood_stone_tfr_text.py::test_stone_legacy_rule_does_not_change_2026_accrual. Any historical balance must be supplied by the caller, not reconstructed from this text."
     },
     {
       "id": "termination_tfr_wood_impiegati",
@@ -1215,9 +1215,11 @@
       "discriminant": "wood_operai",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement historic TFR cohort entitlements and test post-1990 30/30 rate."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_tfr_text.py::test_wood_manual_post_1990_full_thirtieths"
+      ],
+      "remediation": "2014 signed CCNL art. 92 PDF p. 72: '- 30/30 della retribuzione giobale di fatto.' For service earned from 1 January 1990 the full annual continuous pay divided by 13.5 applies. Older accrued balances are not recalculated; caller must state historical entitlement as an individual balance."
     },
     {
       "id": "thirteenth_month_all",
