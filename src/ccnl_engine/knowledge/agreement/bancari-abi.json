@@ -1909,7 +1909,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "47adaf8be5b9fb46a71c2ee17447b69c666aac8ad44ec90c22754934b7fd9243",
+    "source_hash": "c4767f709b32cf09fc2702988528b61c49656ecc145943a3843270fcb39681a1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5297,7 +5297,7 @@
         "findings": [
           "Employer hiring grants go directly from FOC to the firm; post-employment support goes from FOC to an unemployed former worker. Neither is salary paid by a current employer. The separate national wage-bridge and paid-training clauses on pp. 77-78 remain open."
         ],
-        "outcome": "verified"
+        "outcome": "confirmed"
       }
     ]
   }
