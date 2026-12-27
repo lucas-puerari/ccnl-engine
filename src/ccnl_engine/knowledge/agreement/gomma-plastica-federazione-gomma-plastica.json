@@ -900,6 +900,27 @@
           "Discontinuous 9-hour days use a 45-hour normal week; 10-hour days use 48; premiums after 60 rise only for the 61st and later hours."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-relocation",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T14:30:20+01:00 with signed base Art. 31 cc. 1-6, PDF p. 60, and Art. 19 c. 1, PDF p. 45.",
+        "checked": [
+          "work_rules.travel_allowance.relocation_months"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "An ordered relocation with family pays one whole month; without family half; reimbursement of actual expenses requires actual cost facts."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -4911,7 +4932,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "099220e80dab51fd24573aaeabd31be7171e512ba617ef5f8bb1bde1d948b1b0",
+    "source_hash": "85c332f20ff6bb243fc33ce7839bbfd19b45dee53f6de4b040b4ae162ce5076b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7870,21 +7891,29 @@
             "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
             "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
           },
-          "page": "59-60",
-          "section": "Art. 30 c. 1 lett. d, cc. 2-4 e nota a verbale",
-          "quote": "d) se la missione dura oltre le 12 ore (ad eccezione del caso indicato al seguente comma 3) un'indennità giornaliera per spese di altra natura, non documentabili, pari al 30% della quota giornaliera degli elementi retributivi indicati dall'art. 19, comma 2 del presente contratto. Se la missione dura più di 24 ore, l'indennità verrà calcolata moltiplicando il 30% della quota giornaliera degli elementi retributivi indicati per il numero dei giorni di missione. L'indennità di cui alla lettera d) sarà corrisposta nella misura del 20% quando la frequenza dei viaggi costituisca caratteristica propria delle mansioni che il lavoratore normalmente disimpegna. L'indennità di cui alla lettera d) non fa parte della retribuzione a nessun effetto del rapporto di lavoro [...] Nota a verbale Ai fini del presente articolo, la retribuzione giornaliera si ottiene dividendo per 25 quella mensile."
+          "page": "60",
+          "section": "Art. 31 c. 5",
+          "quote": "quando si trasferisca solo, una indennità di trasferimento commisurata a mezza mensilità della retribuzione di cui all'art. 19, comma 1) che andrà a percepire nella nuova residenza; quando invece si trasferisca con la famiglia, detta indennità è commisurata alla intera mensilità della retribuzione di cui all'art. 19, comma 1)."
         },
-        "transformation": "Diaria 30% of the daily pay of art. 19 c. 2 (monthly / 25) for a mission over 12 hours, times the mission days beyond 24 hours; 20% for a worker whose job is habitual travel. Out of any pay effect, so out of the TFR. Expenses reimbursed at cost.",
+        "transformation": "On an employer-ordered move of stable residence pay half the new-location Art. 19 c. 1 monthly pay if alone, the whole month if the worker moves with family; include individual superminimi, not a second month for each family member. The trip allowance and documented cost refunds are separate; employee-requested moves do not get this award. The event must state that this is an ordered move and whether the family travels. Exclude GP_PDR_SOSTITUTIVO (Art. 24/Annex 1), which belongs to Art. 19 c. 2 but not the closed list of Art. 19 c. 1.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-04T00:00:00Z",
+          "extraction_timestamp": "2026-12-27T14:30:20+01:00",
           "effective_from": "2020-09-16",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-04T00:00:00Z",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T14:30:20+01:00",
           "verification_status": "verified",
-          "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
+          "review_id": "2026-12-27-ai-rubber-relocation"
         }
+      },
+      "relocation_months": {
+        "alone": "0.5",
+        "family": "1",
+        "superminimi": true,
+        "excluded": [
+          "GP_PDR_SOSTITUTIVO"
+        ]
       }
     },
     "notice": {

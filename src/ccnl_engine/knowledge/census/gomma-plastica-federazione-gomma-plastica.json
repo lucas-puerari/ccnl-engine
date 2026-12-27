@@ -1393,9 +1393,12 @@
       "discriminant": "family_single",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "transfer_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 31 c. 5 variant family_single and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_relocation_text.py::test_ordered_move_pays_half_or_one_month[alone]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_relocation_text.py::test_ordered_move_pays_half_or_one_month[with-family]"
+      ],
+      "remediation": ""
     },
     {
       "id": "travel_allowance_daily_30_20",
