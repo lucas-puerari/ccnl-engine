@@ -11,9 +11,9 @@ over 164 and 59.3408 a day over 26 (art. 42, p. 52).
 - Art. 54 (pp. 60-61): a holiday worked with no rest set aside pays the hours
   "maggiorate" as art. 52 c), 50%: 112.89 for eight; at night 60%, 120.42
   (declared).
-- Art. 54: a holiday on a Sunday "un ulteriore importo", a day: 59.34.  On a
-  weekly rest day other than the Sunday "un giorno di riposo retribuito" in the
-  bank: the day is paid unless the caller states the rest (declared).
+- Art. 54: a holiday on a Sunday "un ulteriore importo", a day: 59.34, whatever
+  the weekly rest day.  On a rest day other than the Sunday "un giorno di riposo
+  retribuito" goes to the bank: nothing is paid and the run says so.
 - Art. 21 G and H (pp. 32-33), a part time of 19 hours of 38, the same hour: ten
   hours at 36%, 127.94, "comprensiva" of the TFR; hours moved 6%, 5.64.
 - Arts. 52 and 66 (pp. 60, 73): ten hours banked pay their 25%, 23.52, or 36%,
@@ -126,24 +126,25 @@ def test_a_holiday_worked(kind: HolidayWorkKind, pay: str) -> None:
 
 
 @pytest.mark.parametrize(
-    ("month", "rest", "taken", "gross"),
+    ("month", "rest", "gross", "banked"),
     [
-        (11, Weekday.SUNDAY, (), "1602.20"),
-        (5, Weekday.SUNDAY, (), "1542.86"),
-        (5, Weekday.FRIDAY, (), "1602.20"),
-        (5, Weekday.FRIDAY, ("05-01",), "1542.86"),
-        (10, Weekday.SUNDAY, (), "1542.86"),
+        (11, Weekday.SUNDAY, "1602.20", []),
+        (11, Weekday.WEDNESDAY, "1602.20", []),
+        (5, Weekday.SUNDAY, "1542.86", []),
+        (5, Weekday.FRIDAY, "1542.86", ["2026-05-01"]),
+        (10, Weekday.SUNDAY, "1542.86", []),
     ],
-    ids=["sunday", "weekday", "rest-day", "rest-day-banked", "4-october"],
+    ids=["sunday", "sunday-rest-in-week", "weekday", "rest-day", "4-october"],
 )
 def test_a_holiday_on_a_day_of_rest(
-    month: int, rest: Weekday, taken: tuple[str, ...], gross: str
+    month: int, rest: Weekday, gross: str, banked: list[str]
 ) -> None:
     """1 November on a Sunday, 1 May on a Friday; 4 October is not listed."""
-    result = _run(
-        month=month, weekly_rest_day=rest, facts=PeriodFacts(holidays_as_permit=taken)
-    )
+    result = _run(month=month, weekly_rest_day=rest)
+    notices = [i for i in result.issues if i.code == "holiday_rest_day_banked"]
+
     assert result.period_gross == Decimal(gross)
+    assert [i.message.split()[9].strip(",") for i in notices] == banked
 
 
 @pytest.mark.parametrize(

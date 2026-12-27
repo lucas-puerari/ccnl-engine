@@ -43,8 +43,8 @@ def _context(hired: date | None, *, coordination: bool = True) -> RunContext:
 @pytest.mark.parametrize(
     ("hired", "codes"),
     [
-        (date(2020, 2, 14), []),
-        (date(2020, 2, 15), [_CODE]),
+        (date(2020, 2, 13), []),
+        (date(2020, 2, 14), [_CODE]),
         (None, [_CODE]),
     ],
 )

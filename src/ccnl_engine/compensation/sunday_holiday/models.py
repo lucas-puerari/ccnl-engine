@@ -90,6 +90,9 @@ class SundayHolidayPay(BaseModel):
             settimanale [...] dovrà essere corrisposta una giornata di
             retribuzione"), and ``11-04`` on 4 November itself (art. 128 c.
             4); the statutory holidays on a Sunday stay paid by the law.
+        rest_day_banked: A listed holiday on a weekly rest day other than
+            Sunday gives a banked day of rest and no pay (:mod:`~.banked.rules`;
+            UNEBA art. 54).  Not with ``on_rest_day``.
         on_saturday: The clause also pays listed holidays falling on Saturday.
         on_coincident_holiday: The clause also pays a listed holiday falling
             on another national holiday, regardless of weekday.
@@ -165,6 +168,7 @@ class SundayHolidayPay(BaseModel):
     excluded: frozenset[str] = frozenset()
     ex_november_fourth: ExHolidayPay | None = None
     on_rest_day: bool = False
+    rest_day_banked: bool = False
     on_saturday: bool = False
     on_coincident_holiday: bool = False
     exclude_compensatory_rest_day: bool = False

@@ -52,7 +52,7 @@
       },
       {
         "kind": "info",
-        "text": "TRANCHE DATES: three tranches — Oct 2024, Jul 2025, Mar 2026. Renewal signed 24 Jan 2025 (CCNL 2023-2025). Level 7 abolished from 01.02.2025 per Art. 80 of the renewal; not modelled."
+        "text": "TRANCHE DATES: three tranches — Oct 2024, Jul 2025, Mar 2026. Renewal signed 24 Jan 2025 (CCNL 2023-2025). Level 7 was suppressed on 1 February 2025 (art. 43, PDF p. 53) and its staff placed at level 6 (art. 37); not modelled."
       },
       {
         "kind": "info",
@@ -93,7 +93,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICE SENIORITY (art. 22, PDF p. 36): the apprenticeship does not count for the increments of art. 48; none during it (seniority_increments.apprentice_amount 0.00)."
+        "text": "APPRENTICE SENIORITY (art. 22, PDF p. 36): the apprenticeship does not count for the increments of art. 48; none during it (seniority_increments.apprentice_amount 0.00). The months of an unpaid leave of art. 68 do not count for anyone: the caller states the months of service without them."
       },
       {
         "kind": "info",
@@ -101,7 +101,7 @@
       },
       {
         "kind": "info",
-        "text": "TABLE B (art. 43, PDF p. 53): in the regions with a second-level agreement on the elemento di garanzia the increases are counted from the Tabella B of the CCNL 2017-2019 (level 4S 1397.86), the same table that held everywhere else from 1 January 2022: 1397.86 + 70.00 = 1467.86. The minimi of Tabella A 2024-2026 are therefore those of every region."
+        "text": "TABLE B (art. 43, PDF p. 53): in the regions with a second-level agreement on the elemento di garanzia the increases are counted from the Tabella B of the CCNL 2017-2019 (level 4S 1397.86), the same table that held everywhere else from 1 January 2022: 1397.86 + 70.00 = 1467.86. The minimi of Tabella A 2024-2026 are therefore those of every region. Before the renewal a region with an agreement paid part of the same sum as an element of its own: the 5% tax is on 70.00, 120.00 and 145.00 at level 4S everywhere."
       }
     ]
   },
@@ -416,7 +416,7 @@
         ],
         "findings": [
           "The file had none of the part-time premiums, no pay for a worked holiday without rest, no ROL, no payment of the leave left at the end and no bank of hours: a run asked for them stopped or paid nothing.",
-          "A holiday on a weekly rest day other than the Sunday paid nothing.",
+          "A holiday on a Sunday pays its day to who rests on a weekday too; one on a weekday of rest gives a banked day of rest and no pay.",
           "The premium of a banked overtime hour is read as that of art. 52, against a reference of the text to art. 53."
         ]
       },
@@ -777,7 +777,7 @@
           "section": "Art. 46 - Quattordicesima mensilità",
           "quote": "sarà corrisposto, entro il mese di luglio di ogni anno, un importo pari ad una mensilità della retribuzione di cui all’art. 42 in atto al 30 giugno immediatamente precedente."
         },
-        "transformation": "Paid with the ordinary pay of July, on the day of that payslip (day null), the last month the clause allows; the extra month keeps June as its competence and the pay in force on 30 June as its base. Who leaves by 30 June has it in the last payslip.",
+        "transformation": "Paid with the ordinary pay of July, on the day of that payslip (day null), the last month the clause allows; the extra month keeps June as its competence and the pay in force on 30 June as its base. The clause names no pay day for who leaves: the last payslip has it, the whole or its twelfths.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -848,7 +848,7 @@
         },
         "role": "assistenza_domiciliare",
         "uncommon_role": true,
-        "hired_after": "2020-02-14",
+        "hired_after": "2020-02-13",
         "provenance": {
           "status": "verified",
           "location": {
@@ -863,7 +863,7 @@
             "section": "Art. 23 - Assistenza Domiciliare",
             "quote": "Per gli assunti a far data dalla sottoscrizione del presente contratto verrà corrisposta una indennità aggiuntiva di flessibilità pari a € 0,50 per ogni giornata di effettivo lavoro di assistenza domiciliare."
           },
-          "transformation": "0.50 for each day of home care worked (PeriodFacts.presence_days of a worker with the role), not in the extra months. DECLARED READING: the clause stands word for word in the CCNL 2017-2019 (art. 23, p. 38 printed), signed on 14 February 2020, and art. 23 is not among the articles changed by the renewal of 24 January 2025: who was hired between the two dates had the right already and keeps it, so the first hires are those after 14 February 2020. Counting from 24 January 2025 would take about 11.00 a month (22 days) from the hires of those five years. It is an allowance of every day worked, so it stays in the TFR base (art. 76 leaves out only the non-continuous ones), 0.81 of TFR a month on 11.00.",
+          "transformation": "0.50 for each day of home care worked (PeriodFacts.presence_days of a worker with the role), not in the extra months. DECLARED READING: the clause stands word for word in the CCNL 2017-2019 (art. 23, p. 38 printed), signed on 14 February 2020, and art. 23 is not among the articles changed by the renewal of 24 January 2025: who was hired between the two dates had the right already and keeps it, so the first hires are those of 14 February 2020, \"a far data dalla sottoscrizione\". Counting from 24 January 2025 would take about 11.00 a month (22 days) from the hires of those five years. It is an allowance of every day worked, so it stays in the TFR base (art. 76 leaves out only the non-continuous ones), 0.81 of TFR a month on 11.00.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -976,7 +976,7 @@
             "section": "Art. 78 - Assistenza Sanitaria Integrativa",
             "quote": "- 5 (cinque) euro mensili per 14 (quattordici) mensilità (a luglio e dicembre versamento doppio) per ogni dipendente iscritto; [...] - a far data dal 01.07.2020 viene istituito un contributo aggiuntivo pari ad € 2,00 mensili per quattordici mensilità così ripartiti € 1,00 a carico del datore di lavoro € 1,00 a carico del lavoratore. A decorrere dal 1° gennaio 2026, detto contributo viene implementato nella misura di € 2,00 a carico del datore di lavoro. [...] Per i lavoratori assunti con contratto a tempo determinato nessun versamento sarà dovuto per i contratti di durata inferiore ai tre mesi, comprese eventuali proroghe; [...] un elemento distinto della retribuzione di importo pari ad euro 21 lordi che non subirà alcun proporzionamento anche in caso di part time, da corrispondere per 14 mensilità in aggiunta alla retribuzione di fatto"
           },
-          "transformation": "For fourteen payments, the same for a part time. DECLARED READINGS: from 2026 the 2.00 euro are added to the 6.00 of the employer, 8.00 a month; if they took the place of its 1.00 they would be 7.00, 14.00 a year less, and the worker pays 1.00 either way. The element of who is not enrolled, 21.00 from 2025, is in the direct and the indirect pay (\"avrà incidenza sia sulla retribuzione diretta che indiretta\"), so in the hourly pay, the extra months and the TFR: 21.00 x 14 = 294.00 a year and 1.81 a month of TFR quota with its ratei. It is not due when the worker refuses to enrol: the employer names the fund. INPS solidarity 10% on the share of the employer (L. 166/1991 art. 9-bis).",
+          "transformation": "For fourteen payments, the same for a part time. DECLARED READINGS: from 2026 the 2.00 euro are added to the 6.00 of the employer, 8.00 a month; if they took the place of its 1.00 they would be 7.00, 14.00 a year less, and the worker pays 1.00 either way. The element of who is not enrolled, 21.00 from 2025, is in the direct and the indirect pay (\"avrà incidenza sia sulla retribuzione diretta che indiretta\"), so in the hourly pay, the extra months and the TFR: 21.00 x 14 = 294.00 a year and 1.81 a month of TFR quota with its ratei. It is not due either when the worker refuses to enrol, does not hand in the documents or does not meet a documented duty: the employer then names the fund as paid. INPS solidarity 10% on the share of the employer (L. 166/1991 art. 9-bis).",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -1027,7 +1027,7 @@
             "section": "Art. 79 - Previdenza Complementare",
             "quote": "1,05% della retribuzione mensile utile per il computo del TFR; [...] Oneri a carico del lavoratore: 1,05% della retribuzione mensile utile per il computo del TFR; [...] sono fatti salvi e continuano ad applicarsi eventuali accordi o condizioni contrattuali precedenti nei quali erano previste forme di adesione a Fondi di previdenza complementare di tipo negoziale."
           },
-          "transformation": "The 1.05% of each side is owed only to the fund the parties will choose, and earlier agreements on a negotiated fund go on. The one found is Laborfonds, for who works in Trentino-Alto Adige: its note filed with COVIP on 30 October 2026 (https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_03ParteI_InfoChiaveAderente_DestinatariEContributi.pdf, sha256 b7fa402283e2ffb032ac9362eba967a249027fe33103ee8a4601d7a1e46a40dd, p. 116) admits the employees under this CCNL, in its edition of 8 May 2013, at the same 1.05% and 1.05% of the TFR pay. The act that admits them was not found. No choice of a national fund was found on 2026-12-27 in the CNEL archive of T141 nor in a web search.",
+          "transformation": "The 1.05% of the employer is owed only to the fund the parties will choose, and earlier agreements on a negotiated fund go on. The one found is Laborfonds, for who works in Trentino-Alto Adige: its note filed with COVIP on 30 October 2026 (https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_03ParteI_InfoChiaveAderente_DestinatariEContributi.pdf, sha256 b7fa402283e2ffb032ac9362eba967a249027fe33103ee8a4601d7a1e46a40dd, p. 116) admits the employees under this CCNL, in its edition of 8 May 2013, at the same 1.05% and 1.05% of the TFR pay. The act that admits them was not found. No choice of a national fund was found on 2026-12-27 in the CNEL archive of T141 nor in a web search.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -1084,7 +1084,7 @@
               "verified_at": "2026-12-23T18:15:39Z",
               "review_id": "2026-12-27-ai-uneba-uneba-absences-end-funds"
             },
-            "transformation": "January to October 2026 is inferred from equal amounts before and after: no sheet of those months was found. The sheet in force from 1 July 2025 (https://web.archive.org/web/20250717092613id_/https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_02ParteI_InfoChiaveAderente_SchedaCosti.pdf, sha256 e5f285762886dc9db2994fac1d3539848e44589af4d4e05ed719644bc86536e2, p. 1) and the accounts of 2025 (https://www.laborfonds.it/images/pdf/bilanci/IT_Bilancio2025.pdf, sha256 22a1f91953633c3a39b1c5d89e05166da69c31ed9680b65846ef9d3eabd11909, PDF p. 62) have the same 5.16, 2.58 each, as the sheet in force from 1 November 2026. The first contribution is that of the month after the enrolment ('a decorrere dal primo mese successivo all'adesione', scheda 'I destinatari e i contributi', p. 71). All three except the 'adesione determinata dal solo versamento di contributi contrattuali': art. 52 has no such contribution, so a domestic worker who joins owes the fee."
+            "transformation": "January to October 2026 is inferred from equal amounts before and after: no sheet of those months was found. The sheet in force from 1 July 2025 (https://web.archive.org/web/20250717092613id_/https://www.laborfonds.it/images/pdf/documenti-del-fondo/documenti-da-consultare-prima-dell-adesione/IT_02ParteI_InfoChiaveAderente_SchedaCosti.pdf, sha256 e5f285762886dc9db2994fac1d3539848e44589af4d4e05ed719644bc86536e2, p. 1) and the accounts of 2025 (https://www.laborfonds.it/images/pdf/bilanci/IT_Bilancio2025.pdf, sha256 22a1f91953633c3a39b1c5d89e05166da69c31ed9680b65846ef9d3eabd11909, PDF p. 62) have the same 5.16, 2.58 each, as the sheet in force from 1 November 2026. The first contribution is that of the month after the enrolment ('a decorrere dal primo mese successivo all'adesione', scheda 'I destinatari e i contributi', p. 71). All three except the 'adesione determinata dal solo versamento di contributi contrattuali': art. 79 has no such contribution, so a worker who joins owes the fee."
           }
         }
       }
@@ -1223,7 +1223,7 @@
               "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
               "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
             },
-            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own. It is for who coordinates staff of the same or a lower level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1388,7 +1388,7 @@
               "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
               "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
             },
-            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own. It is for who coordinates staff of the same or a lower level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1553,7 +1553,7 @@
               "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
               "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
             },
-            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own. It is for who coordinates staff of the same or a lower level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1751,7 +1751,7 @@
               "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
               "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
             },
-            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own. It is for who coordinates staff of the same or a lower level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -1916,7 +1916,7 @@
               "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
               "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
             },
-            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own. It is for who coordinates staff of the same or a lower level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2081,7 +2081,7 @@
               "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
               "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
             },
-            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own. It is for who coordinates staff of the same or a lower level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2246,7 +2246,7 @@
               "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
               "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
             },
-            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own. It is for who coordinates staff of the same or a lower level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2411,7 +2411,7 @@
               "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
               "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
             },
-            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own. It is for who coordinates staff of the same or a lower level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2576,7 +2576,7 @@
               "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
               "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
             },
-            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own. It is for who coordinates staff of the same or a lower level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -2774,7 +2774,7 @@
               "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
               "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
             },
-            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own. It is for who coordinates staff of the same or a lower level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3003,7 +3003,7 @@
               "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
               "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
             },
-            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own. It is for who coordinates staff of the same or a lower level.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -3253,7 +3253,7 @@
     "effective_until": null,
     "source": "https://www.uneba.org/wp-content/uploads/2025/01/contratto-uneba-2025-testo-firmato.pdf",
     "verification_status": "unverified",
-    "source_hash": "3b5a34dc9d1b2e70e93d3a5846e22b571f2972f8b7c617948a5ae4e58d98f58b",
+    "source_hash": "ffa4cca898d8b9e31e202aaec466bd2a123b8ecd5a37498481dd1dc49a7425cf",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4340,7 +4340,7 @@
           "section": "Art. 69 - Malattia ed infortunio, Malattia",
           "quote": "Durante la malattia il lavoratore non in prova ha diritto alla conservazione del posto per un massimo di 365 giorni di calendario continuativi ovvero frazionati nell’arco dell’ultimo triennio a partire dall’evento in corso e comprensivo dello stesso. [...] c) ad una integrazione dell’indennità a carico dell’INPS da corrispondersi dall’Istituzione, in modo da raggiungere complessivamente le seguenti misure: 1. il 90% della normale retribuzione per i giorni dal 1° al 17°; 2. il 100% della normale retribuzione per i giorni dal 18° in poi; [...] Le indennità a carico delle Istituzioni non sono dovute se l’INPS non corrisponde per qualsiasi motivo le indennità di cui alla lettera b); se l’indennità è corrisposta dall’INPS in misura ridotta, l’Istituzione non è tenuta ad integrare la parte di indennità non corrisposta dall’INPS stessa."
         },
-        "transformation": "The waiting days are in the 90%, \"dal 1°\". The days are calendar days of the illness. The top-up follows the indemnity of INPS: it ends with the 180 days INPS pays in a calendar year and starts again in the next, and a day from the 4th that INPS denies has none. DECLARED READING: the first three days, for which INPS never pays, keep their 90% in an illness INPS denies too, 160.22 at level 4S for three working days: \"le indennità di cui alla lettera b)\" start from the 4th day. The place is kept for 365 days, summed over the 36 months before the day; the days of a life-saving therapy are out (SicknessEpisode.excluded_comporto_days). An apprentice in the probation has the INPS indemnity alone: art. 22 (PDF p. 37), \"Durante il periodo di prova, in caso di malattia, l'apprendista avrà diritto a percepire il solo trattamento INPS\". DECLARED READING: \"non in prova\" is said of the place kept, so the other workers have the treatment in the probation too.",
+        "transformation": "The waiting days are in the 90%, \"dal 1°\". The days are calendar days of the illness. The top-up follows the indemnity of INPS: it ends with the 180 days INPS pays in a calendar year and starts again in the next, and a day from the 4th that INPS denies has none. DECLARED READING: the first three days, for which INPS never pays, keep their 90% in an illness INPS denies too, 160.22 at level 4S for three working days: \"le indennità di cui alla lettera b)\" start from the 4th day. The place is kept for 365 days, summed over the 36 months before the day; the days of a life-saving therapy are out (SicknessEpisode.excluded_comporto_days). An apprentice in the probation has the INPS indemnity alone: art. 22 (PDF p. 37), \"Durante il periodo di prova, in caso di malattia, l'apprendista avrà diritto a percepire il solo trattamento INPS\". DECLARED READING: \"non in prova\" is said of the place kept, so the other workers have the treatment in the probation too. When INPS pays a reduced indemnity, as two fifths in a hospital stay without dependants, the top-up stays the one owed on the whole indemnity. For a fixed term, and for an illness reported after the notice, the treatment ends with the contract.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -4386,21 +4386,7 @@
         "patron"
       ],
       "divisor": "26",
-      "on_rest_day": true,
-      "permit_on_request": [
-        "01-01",
-        "01-06",
-        "04-25",
-        "easter_monday",
-        "05-01",
-        "06-02",
-        "08-15",
-        "11-01",
-        "12-08",
-        "12-25",
-        "12-26",
-        "patron"
-      ],
+      "rest_day_banked": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -4415,7 +4401,7 @@
           "section": "Art. 54 - Festività nazionali e infrasettimanali",
           "quote": "In caso di coincidenza di una delle predette festività infrasettimanali con la domenica, in aggiunta alla normale retribuzione sarà corrisposto alle lavoratrici ed ai lavoratori un ulte- riore importo pari alla retribuzione di cui all’art. 41. In caso di coincidenza di una delle predette festività con il giorno di riposo settimanale non domenicale la lavoratrice ed il lavoratore avranno diritto all’ accantonamento in <Banca Ore> di cui all’ art. 66 di un giorno di riposo retribuito."
         },
-        "transformation": "The twelve holidays the article lists, a closed list: 4 October is not in it, and 4 November is among the nine days of reduction of art. 50 (PDF p. 59). On a Sunday they pay one more day, a 26th of the month (art. 42): \"art. 41\" is the number art. 42 had in the CCNL 2010-2012, and an amount equal to a month for one day has no sense. On a weekly rest day other than the Sunday the clause banks a paid day of rest. DECLARED READING: the run pays that day, a 26th, 59.34 at level 4S in 2026, unless the caller states that the rest was given or banked (PeriodFacts.holidays_as_permit). Two holidays on one day give a substitute day agreed between the parties, which pays nothing more.",
+        "transformation": "The twelve holidays the article lists, a closed list: 4 October is not in it, and 4 November is among the nine days of reduction of art. 50 (PDF p. 59). On a Sunday they pay one more day, a 26th of the month (art. 42): \"art. 41\" is the number art. 42 had in the CCNL 2010-2012, and an amount equal to a month for one day has no sense. The Sunday pays it whatever the weekly rest day of the worker. On a weekly rest day other than the Sunday the clause banks a paid day of rest: the run pays nothing, says so in a notice and does not credit the day, which the caller counts in the bank of hours. Where the hours are planned on the year with the holidays inside (art. 50 c. 7), no further day of rest is due. Two holidays on one day give a substitute day agreed between the parties, which pays nothing more.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -4444,7 +4430,7 @@
           "section": "Art. 62 - Congedo parentale a ore",
           "quote": "non sono comunque ammissibili richieste che prevedano l’effettuazione di prestazioni lavorative inferiori alla metà dell’orario giornaliero previsto dal contratto individuale; [...] il calcolo dell’indennità economica prevista dalla legge e da erogare per ogni ora di congedo viene effettuato secondo quanto previsto dal contratto"
         },
-        "transformation": "The leave by the hour is regulated; the clause names no hours that make a day, so day_hours is left out, and the indemnity of each hour is read on the hourly pay of art. 42 (divisor 164). The law sets its share.",
+        "transformation": "The leave by the hour is regulated; the clause names no hours that make a day, so day_hours is left out, and the indemnity of each hour is read on the hourly pay of art. 42 (divisor 164). The law sets its share. DECLARED READING: the clause does not name the divisor.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -4480,7 +4466,7 @@
           "section": "Art. 58 - Trattamento di missione",
           "quote": "d) una diaria non inferiore al doppio della retribuzione giornaliera di cui all’art. 42; qualora non vi sia pernottamento fuori sede la diaria verrà ridotta di un terzo. Per le missioni di durata superiori al mese sarà corrisposta una diaria ridotta del 10%. Analogamente si procederà quando le attribuzioni del lavoratore comportino viaggi abituali."
         },
-        "transformation": "Twice the daily pay of art. 42 (the month over 26), a third less without an overnight stay, 10% less for a mission over a month and for habitual travel. The employer may refund board and lodging \"a piè di lista\" in its place (PDF pp. 63-64), a choice stated on the event; the refunds of travel, luggage and other costs are not pay. A transfer of residence (art. 59, PDF p. 64) has the same diaria for the worker and for each dependent person who lives with him, 3/5 for the children: \"la diaria è ridotta a 3/5 per i figli conviventi a carico\"; the caller states the days, or the refund paid in its place.",
+        "transformation": "Twice the daily pay of art. 42 (the month over 26), a third less without an overnight stay, 10% less for a mission over a month and for habitual travel. The employer may refund board and lodging \"a piè di lista\" in its place (PDF pp. 63-64), a choice stated on the event; the refunds of travel, luggage and other costs are not pay. A transfer of residence (art. 59, PDF p. 64) has the same diaria for the worker and for each dependent person who lives with him, 3/5 for the children: \"la diaria è ridotta a 3/5 per i figli conviventi a carico\"; the caller states the days, or the refund paid in its place. Short trips to near places refund the cost alone, with no diaria: the caller states none. The diaria of a transfer lasts the time of the move, up to eight days after the furniture arrives.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -4589,7 +4575,7 @@
           "section": "Art. 73 - Preavviso di licenziamento e dimissioni",
           "quote": "I termini di preavviso per il personale inquadrato dal 4° al 6° livello compresi, in caso di licenziamento da parte dell’Ente, sono incrementati di 15 (quindici) giorni. I termini di preavviso decorrono dalla fine o dal giorno 16 di ciascun mese. Ai sensi del 2° comma dell’art. 2118 del Codice Civile, in caso di mancato preavviso alla lavoratrice o al lavoratore sarà corrisposta una indennità equivalente all’importo della retribuzione di cui all’art. 41 corrispondente al periodo di cui al 2° comma del presente articolo, comprensiva dei ratei di 13° e 14° mensilità. Parimenti si opererà nel caso di dimissioni."
         },
-        "transformation": "Table of the same article: Quadri and level 1 three months, 2 two, 3S and 3 one, 4S to 5 25 days, 6S and 6 15; fifteen days more in a dismissal from level 4 to 6. The seventh level was suppressed on 31 January 2025. DECLARED READINGS: the indemnity of a dismissal is of the longer notice too, while the clause points to the terms of its second paragraph alone: at level 4S 15 days, 900.00 with the ratei; who resigns without notice owes the pay with the ratei, \"Parimenti si opererà nel caso di dimissioni\", where an earlier paragraph says \"un importo equivalente alla retribuzione che sarebbe spettata\": 214.28 more for the 25 days of level 4S. \"retribuzione di cui all'art. 41\" is the art. 42 of the text in force. The text does not say that the indemnity is in the TFR base.",
+        "transformation": "Table of the same article: Quadri and level 1 three months, 2 two, 3S and 3 one, 4S to 5 25 days, 6S and 6 15; fifteen days more in a dismissal from level 4 to 6. The seventh level was suppressed on 31 January 2025. DECLARED READINGS: the indemnity of a dismissal is of the longer notice too, while the clause points to the terms of its second paragraph alone: at level 4S 15 days, 900.00 with the ratei; who resigns without notice owes the pay with the ratei, \"Parimenti si opererà nel caso di dimissioni\", where an earlier paragraph says \"un importo equivalente alla retribuzione che sarebbe spettata\": 214.28 more for the 25 days of level 4S. \"retribuzione di cui all'art. 41\" is the art. 42 of the text in force. The text does not say that the indemnity is in the TFR base. The day of the indemnity is a 30th of the month, the terms being calendar days: on the 26th of art. 42 the 40 days of a dismissal at level 4S would be 2,769.23 and not 2,400.00. \"Dal 4° al 6° livello compresi\" takes 4S, 5S and 6S in: without 4S its 25 days are 1,500.00. A resignation in the protected period of a parent has the indemnity of the notice (art. 62, PDF p. 68).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -4702,7 +4688,7 @@
             "section": "Art. 62 - Tutela della maternità e della paternità, Trattamento economico",
             "quote": "provvederà, ad integrare il trattamento assistenziale a carico degli enti competenti, limitatamente al periodo di astensione obbligatoria, (5 mesi) fino al raggiungimento dell’100% della normale retribuzione."
           },
-          "transformation": "The whole gross pay for the five months of the compulsory leave: Allegato 7 (PDF p. 121) says \"il 100% della retribuzione mensile lorda\", for the leaves from 1 January 2025, and nothing \"salvo che l'indennità economica dell'INPS non raggiunga un importo superiore\". The months of the leave count for the ferie, the permits, the 13th and the 14th (same article).",
+          "transformation": "The whole gross pay for the five months of the compulsory leave: Allegato 7 (PDF p. 121) says \"il 100% della retribuzione mensile lorda\", for the leaves from 1 January 2025, and nothing \"salvo che l'indennità economica dell'INPS non raggiunga un importo superiore\". The months of the leave count for the ferie, the permits, the 13th and the 14th (same article). The father on leave in the place of the mother has the same (PDF p. 121: \"con le stesse modalità e integrazioni sopra previste per la madre\").",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -4787,7 +4773,7 @@
           "section": "Art. 76 - Trattamento di fine rapporto",
           "quote": "Non costituiscono accessori computabili agli effetti del presente articolo, i rimborsi spese, i compensi per lavoro straordinario, l’aggiunta di famiglia, le gratificazioni straordinarie non contrattuali e simili, e le indennità non continuative."
         },
-        "transformation": "Overtime is out whatever its frequency. The premiums of art. 53 are out when not continuous (\"indennità non continuative\"): a shift counts as regular by its rota, a night or a Sunday when the event states it.",
+        "transformation": "Overtime is out whatever its frequency. The premiums of art. 53 are out when not continuous (\"indennità non continuative\"): a shift counts as regular by its rota, a night or a Sunday when the event states it. DECLARED READING: the article does not name the premiums.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -4850,7 +4836,7 @@
             "section": "Art. 35 - Diritto allo studio",
             "quote": "sono concessi permessi retribuiti nella misura di 30 ore pro-capite annue da riproporzionarsi in caso di orario part-time e/o a tempo determinato."
           },
-          "transformation": "30 paid hours a year, in proportion for a part time. For a fixed term shorter than the year the caller states the share.",
+          "transformation": "30 paid hours a year, in proportion for a part time. For a fixed term shorter than the year the caller states the share. For who studies for a diploma, a university diploma or a degree, with the certificates and within 10% of the staff: the firm checks them.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",

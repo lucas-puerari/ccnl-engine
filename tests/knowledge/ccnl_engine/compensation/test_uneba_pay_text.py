@@ -12,7 +12,7 @@ CCNL 2023-2025, the text UNEBA publishes (sha256 5d70e03494dc0a1c...), PDF pages
   "Eventuali erogazioni in atto allo stesso titolo assorbiranno" it.
 - Art. 23 (p. 41): "€ 0,50 per ogni giornata di effettivo lavoro di assistenza
   domiciliare" to who is hired "a far data dalla sottoscrizione": the clause is
-  the one of the CCNL 2017-2019, so after 14 February 2020 (declared reading).
+  the one of the CCNL 2017-2019, so from 14 February 2020 (declared reading).
 - Art. 43 (p. 54): the ERMT each institution already pays stays due.
 - Art. 45 (p. 56): twelfths, "Le frazioni di mese pari o superiori ai 15 giorni"
   whole; art. 46: the 14th on "i dodici mesi precedenti il 1° luglio".
@@ -168,7 +168,7 @@ def test_the_coordination_allowance_is_in_the_14th_and_the_tfr() -> None:
 
 @pytest.mark.parametrize(
     ("hired", "allowance"),
-    [(date(2020, 2, 14), []), (date(2020, 2, 15), [Decimal("11.00")])],
+    [(date(2020, 2, 13), []), (date(2020, 2, 14), [Decimal("11.00")])],
 )
 def test_the_home_care_allowance_is_of_the_later_hires(
     hired: date, allowance: list[Decimal]
