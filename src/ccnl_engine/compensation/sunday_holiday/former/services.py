@@ -15,7 +15,7 @@ from decimal import Decimal
 from functools import partial
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
+from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from ccnl_engine.absence.month.room.rules import absent_days
 from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.compensation.hourly.base import (

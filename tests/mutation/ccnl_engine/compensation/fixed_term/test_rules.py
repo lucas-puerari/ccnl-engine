@@ -26,9 +26,9 @@ from ccnl_engine import (
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.fixed_term.rules import (
     overtime_hours,
-    overtime_tfr,
     with_fixed_term_pay,
 )
+from ccnl_engine.compensation.fixed_term.tfr.rules import overtime_tfr
 from ccnl_engine.errors import InvalidInputError, OutOfScopeError
 from ccnl_engine.events import OvertimeEvent
 from ccnl_engine.inputs import (

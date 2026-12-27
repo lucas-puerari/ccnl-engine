@@ -1628,11 +1628,11 @@
       "scope": "operai-agricoli-florovivaisti",
       "model": "CCNL",
       "schema_version": "0.6",
-      "valid_from": "2023-01-01",
+      "valid_from": "2024-01-01",
       "valid_to": null,
       "ruleset_id": "ccnl/operai-agricoli-florovivaisti",
       "ruleset_version": "2026.2",
-      "source_hash": "3b2b8d4e4c7050cd6b04ea446a3769309909592977f5a5d3fab3ffa15efcc5e5",
+      "source_hash": "af05b1255f4e024edac588d4727c9142c53139297b79c3711397903c8f0a4f5c",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/operai-agricoli-florovivaisti.json.gz"

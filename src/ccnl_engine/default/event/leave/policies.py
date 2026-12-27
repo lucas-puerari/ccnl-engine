@@ -88,6 +88,13 @@ LEAVE_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown days of CISOA of the year: they count as none, with a missing_fact "
         "days_in_year blocker when the 90 of the law could be passed",
     ),
+    "WeatherStopEvent.daily_pay_before": requires_fact(
+        "weather_stop",
+        "event.daily_pay_before",
+        FactEnforcement.REPORTED,
+        "the pay of the month of the run in place of that of the month before, with "
+        "a missing_fact daily_pay_before blocker in the month of a new table",
+    ),
     "WeatherStopEvent.other_cause": absence_is_fact("the weather stopped the work"),
     "WeatherStopEvent.pending_hours": absence_is_fact(
         "no hour of integration of earlier months waits for INPS"

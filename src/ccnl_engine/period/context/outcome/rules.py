@@ -17,7 +17,7 @@ from datetime import timedelta
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import MISCONDUCT_REASONS, AbsenceEvent
-from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
+from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
 from ccnl_engine.sickness.day.rules import SickDayKind
 from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory

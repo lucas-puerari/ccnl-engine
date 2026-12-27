@@ -354,3 +354,43 @@ def test_a_fixed_term_worker_needs_the_wage_only_with_a_share(
     pay = episode_pay(episode, (episode.started_on, episode.ended_on), terms)
     assert pay is not None
     assert len(daily_share_issues(episode, pay, terms)) == issues
+
+
+def _share_issues(
+    *, hired: date | None, fixed_term: bool = True, share: bool = True, days: int = 5
+) -> list[tuple[str, bool]]:
+    """Return the issues of an illness whose wage and recognition are stated.
+
+    Returns:
+        The code of each with whether it blocks the run.
+    """
+    rules = replace(
+        _rules(fixed_term=fixed_term), worker=SicknessWorker(hired_on=hired)
+    )
+    if not share:
+        rules = replace(
+            rules, ccnl=rules.ccnl.model_copy(update={"fixed_term_daily_share": None})
+        )
+    terms = SicknessTerms(
+        rules=rules,
+        history=_EMPTY_HISTORY,
+        counted=Decimal(0),
+        quota=DailyQuota(DailyDivisorMethod.BY_26, Decimal(26)),
+        chain=MonthlyPayChain(base=Decimal(2600), seniority=Decimal(0), allowances=()),
+        fixed_term=fixed_term,
+    )
+    episode = _episode("otd", _START, days)
+    pay = episode_pay(episode, (episode.started_on, episode.ended_on), terms)
+    assert pay is not None
+    return [(i.code, i.blocks) for i in daily_share_issues(episode, pay, terms)]
+
+
+def test_a_share_that_starts_on_day_31_assumes_the_days_of_work() -> None:
+    """Art. 62: thirty days of work in a row, not told from the hire alone."""
+    notice = [("continuous_work_assumed", False)]
+    assert _share_issues(hired=_START - timedelta(days=34)) == notice
+    assert _share_issues(hired=_START - timedelta(days=35)) == []
+    assert _share_issues(hired=_START - timedelta(days=10)) == []
+    assert _share_issues(hired=None) == []
+    assert _share_issues(hired=_START - timedelta(days=34), fixed_term=False) == []
+    assert _share_issues(hired=_START - timedelta(days=34), share=False) == []

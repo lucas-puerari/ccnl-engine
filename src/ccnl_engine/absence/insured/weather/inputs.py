@@ -80,24 +80,28 @@ class WeatherStopEvent:
         pending_hours: Hours of integration of earlier months the employer
             advanced and INPS has not authorised yet: they use up the hours
             the CCNL makes it advance (Edilizia ANCE Art. 9: 150).  Of a
-            building site alone, as the two below are of a farm.
+            building site alone, as the three below are of a farm.
         days_in_year: Days of CISOA the worker had in the year before these;
             ``None`` when not stated.  Those INPS paid from July 2026 do not
             count.
+        daily_pay_before: Average daily pay of the month before the stop, without
+            the twelfths of the extra months, which INPS measures the CISOA of a
+            farm on; ``None`` takes the pay of the month of the run.
         other_cause: The days are of a cause of the CISOA other than the weather
             (L. 457/1972 art. 8: neither the employer's nor the worker's fault).
 
     Raises:
         InvalidInputError: When there is no day, the days are out of order,
             repeated or of more than one month, ``pending_hours`` is negative,
-            ``days_in_year`` is not a whole number from 0 or ``other_cause`` is
-            not a bool.
+            ``days_in_year`` is not a whole number from 0, ``other_cause`` is
+            not a bool or ``daily_pay_before`` is not above 0.
     """
 
     days: tuple[WeatherStopDay, ...]
     pending_hours: Decimal = _ZERO
     days_in_year: int | None = None
     other_cause: bool = False
+    daily_pay_before: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         item = items_of_type(WeatherStopDay, feature=FEATURE)
@@ -119,6 +123,13 @@ class WeatherStopEvent:
         name = "WeatherStopEvent.days_in_year"
         require_int(self.days_in_year, name, feature=FEATURE, minimum=0, optional=True)
         require_bool(self.other_cause, "WeatherStopEvent.other_cause", feature=FEATURE)
+        require_decimal(
+            self.daily_pay_before,
+            "WeatherStopEvent.daily_pay_before",
+            feature=FEATURE,
+            positive=True,
+            optional=True,
+        )
 
     @property
     def event_date(self) -> date:

@@ -30,7 +30,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
+    from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
     from ccnl_engine.absence.insured.models import InjuryRates, InjuryRules
     from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
     from ccnl_engine.absence.insured.services import InsuredTerms

@@ -5,7 +5,8 @@
   Allegato n. 1, PDF p. 6: from 1 January 2025 Area 1 1.458,61, Area 2
   1.330,25, Area 3 991,85 a month; florovivaisti 8,83 / 8,09 / 7,60 an hour.
 - Art. 54-bis of the verbale of 28 May 2026 starts on 1 January 2027: the
-  tables cover the whole window from 2023.
+  tables cover the whole window from 1 January 2024, when the minimi of the
+  CCNL of 2022 take effect in every province (accord of 2023, p. 4).
 - Allegato 10: the apprentice keeps the destination area, Area1 in March
   2026 is paid 1458.61, not the Area3 991.85.
 - Art. 43 (PDF p. 48): the agricoli's holiday hours in regular shifts are
@@ -71,11 +72,11 @@ def test_the_2025_tables_are_the_signed_ones(
 
 
 def test_the_tables_cover_the_window() -> None:
-    """No series starts after 2023: art. 54-bis is 0 before 2027."""
+    """No series starts after 2024: art. 54-bis is 0 before 2027."""
     window = model_window(_CCNL)
 
     assert window is not None
-    assert window.first_day == date(2023, 1, 1)
+    assert window.first_day == date(2024, 1, 1)
     assert window.last_day is None
 
 

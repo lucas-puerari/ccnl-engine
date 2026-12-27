@@ -52,7 +52,7 @@ _DAY = date(2026, 3, 2)
 
 @pytest.mark.parametrize(
     ("sector", "waiting", "top_up"),
-    [("agricoli", "94.45", "0"), (FLOWERS, "97.01", "204.81")],
+    [("agricoli", "94.45", "0"), (FLOWERS, "97.01", "176.08")],
 )
 def test_a_month_of_injury(sector: str, waiting: str, top_up: str) -> None:
     """2 to 31 March: 60% by law on three days, 1,364.33 / 26 x 3 x 60% = 94.45.
@@ -75,7 +75,7 @@ def test_the_injury_of_a_fixed_term_florovivaista() -> None:
     """
     injury = WorkInjuryEvent(_DAY, date(2026, 3, 31))
 
-    assert posted(otd_run("20", injury, sector=FLOWERS))["evt0_intg"] == D("86.84")
+    assert posted(otd_run("20", injury, sector=FLOWERS))["evt0_intg"] == D("86.95")
     assert "evt0_intg" not in posted(otd_run("20", injury))
 
 

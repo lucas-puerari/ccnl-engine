@@ -106,6 +106,21 @@ _NOT_EXERCISED: dict[str, str] = {
         "tests/mutation/ccnl_engine/absence/insured/weather/farm/"
         "test_handlers.py exercises the stated and the missing fact"
     ),
+    "WeatherStopEvent.daily_pay_before": (
+        "read only for the CISOA of a farm worker, which no registry pair states; "
+        "tests/mutation/ccnl_engine/absence/insured/weather/farm/"
+        "test_pay_before.py exercises the stated and the missing fact"
+    ),
+    "WorkInjuryEvent.contractual_wage_by_year": (
+        "read only for the injury of a florovivaista, which no registry pair states; "
+        "tests/mutation/ccnl_engine/absence/insured/reference/test_rules.py "
+        "exercises the stated and the missing fact"
+    ),
+    "WorkInjuryEvent.top_up_days_in_year": (
+        "read only for the injury of a fixed-term florovivaista, which no registry "
+        "pair states; tests/mutation/ccnl_engine/absence/insured/term/"
+        "test_policies.py exercises the stated and the missing fact"
+    ),
     "WorkInjuryEvent.disease_days_before": (
         "honoured by the non-blocking occupational_disease_unstated notice; "
         "tests/mutation/ccnl_engine/absence/insured/disease/test_rules.py shows it"

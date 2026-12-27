@@ -26,7 +26,7 @@ from ccnl_engine.pay_item.rounding.policies import money
 if TYPE_CHECKING:
     from datetime import date
 
-    from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
+    from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
     from ccnl_engine.absence.insured.models import InjuryRules
     from ccnl_engine.absence.insured.rules import InsuredPay
     from ccnl_engine.absence.insured.services import InsuredTerms

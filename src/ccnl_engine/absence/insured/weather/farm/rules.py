@@ -110,6 +110,7 @@ def farm_pay(
     wage: Decimal,
     rules: FarmStopRules,
     rates: WageGuaranteeRates,
+    before: Decimal | None = None,
 ) -> FarmPay:
     """Return the amounts of ``days`` of CISOA.
 
@@ -120,6 +121,8 @@ def farm_pay(
         wage: Monthly contractual wage of the profile.
         rules: The clause of the CCNL.
         rates: The wage guarantee.
+        before: Daily pay of the month before, which the CISOA is measured on;
+            ``None`` takes that of ``pay``.
 
     Returns:
         The deduction, the advance and the top-up, each rounded once.
@@ -127,7 +130,8 @@ def farm_pay(
     counted = min(days, rules.divisor)
     lost = _ZERO if pay is None else pay.monthly * counted / rules.divisor
     months = _ZERO if pay is None else Decimal(pay.extra_months) / _MONTHS
-    advance = lost * (_ONE + months) * rates.rate * (_ONE - rates.worker_share)
+    average = lost if before is None or pay is None else before * counted
+    advance = average * (_ONE + months) * rates.rate * (_ONE - rates.worker_share)
     contractual = wage * counted / rules.divisor
     return FarmPay(
         days=counted,

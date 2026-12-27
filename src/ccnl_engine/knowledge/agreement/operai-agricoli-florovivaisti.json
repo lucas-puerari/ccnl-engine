@@ -372,7 +372,7 @@
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-18T13:00:00Z",
-          "effective_from": "2023-01-01",
+          "effective_from": "2022-06-01",
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-10-18T13:00:00Z",
           "verification_status": "verified",
@@ -570,15 +570,15 @@
                 "section": "Art. 58 - Trattamento di fine rapporto (printed p. 57)",
                 "quote": "All'operaio a tempo determinato compete il TFR per l'effettivo lavoro ordinario svolto, pari all'8,63 per cento calcolato sul salario contrattuale definito dal contratto provinciale; per le ore di lavoro non ordinario, svolto a titolo non occasionale, tale misura è elevata al 10 per cento del salario contrattuale, limitatamente alle anzidette ore. In entrambi i casi il TFR non si calcola sul terzo elemento (Allegato n. 14)."
               },
-              "transformation": "10% of the salario of the overtime hours the caller states non occasional (OvertimeEvent.non_occasional); the occasional overtime accrues no TFR.",
+              "transformation": "10% of the salario of the hours of work 'non ordinario' that are not occasional. The overtime hours the caller states so (OvertimeEvent.non_occasional) have it whole. The ordinary hours of the night and of a holiday (NightShiftEvent.regular, HolidayWorkEvent.regular) are among the hours worked and have the 8.63% there: the difference is added. Arts. 43 and 44 (PDF pp. 47 and 49) set the night and the holiday beside the overtime. DECLARED READING: a night of a regular shift (ShiftWorkEvent) is one of them unless the event says it is occasional. The occasional overtime accrues no TFR.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T09:00:00Z",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T09:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T01:22:12Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T01:22:12Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-operai-agricoli-otd"
+                "review_id": "2026-12-27-ai-agri-reading"
               }
             }
           }
@@ -612,7 +612,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-agri-close"
         }
-      }
+      },
+      "tfr_on_nights_and_holidays": true
     },
     "employer_funds": [
       {
@@ -913,7 +914,7 @@
           "method": "ai",
           "model": "claude-opus-5-6",
           "extraction_timestamp": "2026-12-26T22:30:52Z",
-          "effective_from": "2023-01-01",
+          "effective_from": "2024-01-01",
           "verified_by": "claude-opus-5-6",
           "verified_at": "2026-12-26T22:30:52Z",
           "verification_status": "verified",
@@ -1022,7 +1023,7 @@
       "base_salary": {
         "periods": [
           {
-            "valid_from": "2023-01-01",
+            "valid_from": "2024-01-01",
             "valid_until": "2025-01-01",
             "value": "944.62",
             "provenance": {
@@ -1042,15 +1043,15 @@
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-10-18T13:57:59Z",
-                "effective_from": "2023-01-01",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T01:22:12Z",
+                "effective_from": "2024-01-01",
                 "verification_status": "verified",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-10-18T13:57:59Z",
-                "review_id": "2026-10-18-ai-tables"
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T01:22:12Z",
+                "review_id": "2026-12-27-ai-agri-reading"
               },
-              "note": "The minimi di area are the national floor; actual salari contrattuali are set by provincial contracts (Art. 49 of the 2022 verbale, Art. 50 of the 2026 verbale). The 2022 verbale is a signed scan published by EBTA (Ente Bilaterale Agricolo Trentino, bilateral body of the signatory parties)."
+              "note": "The minimi di area are the national floor; actual salari contrattuali are set by provincial contracts (Art. 49 of the 2022 verbale, Art. 50 of the 2026 verbale). The 2022 verbale is a signed scan published by EBTA (Ente Bilaterale Agricolo Trentino, bilateral body of the signatory parties). In force from 1 January 2024: the accord of 27 October 2023 (PDF p. 4) has the minimi of the CCNL of 2022 'entrano in vigore il 1° gennaio 2024', where the province has a contract of its own; elsewhere art. 50 (CCNL of 23 May 2022, PDF p. 53) had them from 1 June 2022."
             }
           },
           {
@@ -1140,7 +1141,7 @@
         "florovivaisti": {
           "periods": [
             {
-              "valid_from": "2023-01-01",
+              "valid_from": "2024-01-01",
               "valid_until": "2025-01-01",
               "value": "1223.56",
               "provenance": {
@@ -1160,11 +1161,15 @@
                 "transformation": "The monthly pay of a floriculture OTI is the hourly minimum times 169, the inverse of art. 50 (note 12: 'il salario per gli operai florovivaisti è riferito alla paga oraria'): 7.24 of Tabella n. 2 of the CCNL 23 May 2022 (PDF p. 84) x 169 = 1223.56, rounded to the cent.",
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-16T00:00:00Z",
-                  "effective_from": "2023-01-01",
-                  "verification_status": "unverified"
-                }
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-27T01:22:12Z",
+                  "effective_from": "2024-01-01",
+                  "verification_status": "verified",
+                  "verified_at": "2026-12-27T01:22:12Z",
+                  "verified_by": "claude-opus-5-6",
+                  "review_id": "2026-12-27-ai-agri-reading"
+                },
+                "note": "In force from 1 January 2024: the accord of 27 October 2023 (PDF p. 4) has the minimi of the CCNL of 2022 'entrano in vigore il 1° gennaio 2024', where the province has a contract of its own; elsewhere art. 50 (CCNL of 23 May 2022, PDF p. 53) had them from 1 June 2022."
               }
             },
             {
@@ -1234,7 +1239,7 @@
       "base_salary": {
         "periods": [
           {
-            "valid_from": "2023-01-01",
+            "valid_from": "2024-01-01",
             "valid_until": "2025-01-01",
             "value": "1266.90",
             "provenance": {
@@ -1254,15 +1259,15 @@
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-10-18T13:57:59Z",
-                "effective_from": "2023-01-01",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T01:22:12Z",
+                "effective_from": "2024-01-01",
                 "verification_status": "verified",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-10-18T13:57:59Z",
-                "review_id": "2026-10-18-ai-tables"
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T01:22:12Z",
+                "review_id": "2026-12-27-ai-agri-reading"
               },
-              "note": "The minimi di area are the national floor; actual salari contrattuali are set by provincial contracts (Art. 49 of the 2022 verbale, Art. 50 of the 2026 verbale). The 2022 verbale is a signed scan published by EBTA (Ente Bilaterale Agricolo Trentino, bilateral body of the signatory parties)."
+              "note": "The minimi di area are the national floor; actual salari contrattuali are set by provincial contracts (Art. 49 of the 2022 verbale, Art. 50 of the 2026 verbale). The 2022 verbale is a signed scan published by EBTA (Ente Bilaterale Agricolo Trentino, bilateral body of the signatory parties). In force from 1 January 2024: the accord of 27 October 2023 (PDF p. 4) has the minimi of the CCNL of 2022 'entrano in vigore il 1° gennaio 2024', where the province has a contract of its own; elsewhere art. 50 (CCNL of 23 May 2022, PDF p. 53) had them from 1 June 2022."
             }
           },
           {
@@ -1352,7 +1357,7 @@
         "florovivaisti": {
           "periods": [
             {
-              "valid_from": "2023-01-01",
+              "valid_from": "2024-01-01",
               "valid_until": "2025-01-01",
               "value": "1302.99",
               "provenance": {
@@ -1372,11 +1377,15 @@
                 "transformation": "The monthly pay of a floriculture OTI is the hourly minimum times 169, the inverse of art. 50 (note 12: 'il salario per gli operai florovivaisti è riferito alla paga oraria'): 7.71 of Tabella n. 2 of the CCNL 23 May 2022 (PDF p. 84) x 169 = 1302.99, rounded to the cent.",
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-16T00:00:00Z",
-                  "effective_from": "2023-01-01",
-                  "verification_status": "unverified"
-                }
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-27T01:22:12Z",
+                  "effective_from": "2024-01-01",
+                  "verification_status": "verified",
+                  "verified_at": "2026-12-27T01:22:12Z",
+                  "verified_by": "claude-opus-5-6",
+                  "review_id": "2026-12-27-ai-agri-reading"
+                },
+                "note": "In force from 1 January 2024: the accord of 27 October 2023 (PDF p. 4) has the minimi of the CCNL of 2022 'entrano in vigore il 1° gennaio 2024', where the province has a contract of its own; elsewhere art. 50 (CCNL of 23 May 2022, PDF p. 53) had them from 1 June 2022."
               }
             },
             {
@@ -1446,7 +1455,7 @@
       "base_salary": {
         "periods": [
           {
-            "valid_from": "2023-01-01",
+            "valid_from": "2024-01-01",
             "valid_until": "2025-01-01",
             "value": "1389.15",
             "provenance": {
@@ -1466,15 +1475,15 @@
               },
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-10-18T13:57:59Z",
-                "effective_from": "2023-01-01",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T01:22:12Z",
+                "effective_from": "2024-01-01",
                 "verification_status": "verified",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-10-18T13:57:59Z",
-                "review_id": "2026-10-18-ai-tables"
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T01:22:12Z",
+                "review_id": "2026-12-27-ai-agri-reading"
               },
-              "note": "The minimi di area are the national floor; actual salari contrattuali are set by provincial contracts (Art. 49 of the 2022 verbale, Art. 50 of the 2026 verbale). The 2022 verbale is a signed scan published by EBTA (Ente Bilaterale Agricolo Trentino, bilateral body of the signatory parties)."
+              "note": "The minimi di area are the national floor; actual salari contrattuali are set by provincial contracts (Art. 49 of the 2022 verbale, Art. 50 of the 2026 verbale). The 2022 verbale is a signed scan published by EBTA (Ente Bilaterale Agricolo Trentino, bilateral body of the signatory parties). In force from 1 January 2024: the accord of 27 October 2023 (PDF p. 4) has the minimi of the CCNL of 2022 'entrano in vigore il 1° gennaio 2024', where the province has a contract of its own; elsewhere art. 50 (CCNL of 23 May 2022, PDF p. 53) had them from 1 June 2022."
             }
           },
           {
@@ -1564,7 +1573,7 @@
         "florovivaisti": {
           "periods": [
             {
-              "valid_from": "2023-01-01",
+              "valid_from": "2024-01-01",
               "valid_until": "2025-01-01",
               "value": "1421.29",
               "provenance": {
@@ -1584,11 +1593,15 @@
                 "transformation": "The monthly pay of a floriculture OTI is the hourly minimum times 169, the inverse of art. 50 (note 12: 'il salario per gli operai florovivaisti è riferito alla paga oraria'): 8.41 of Tabella n. 2 of the CCNL 23 May 2022 (PDF p. 84) x 169 = 1421.29, rounded to the cent.",
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-16T00:00:00Z",
-                  "effective_from": "2023-01-01",
-                  "verification_status": "unverified"
-                }
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-27T01:22:12Z",
+                  "effective_from": "2024-01-01",
+                  "verification_status": "verified",
+                  "verified_at": "2026-12-27T01:22:12Z",
+                  "verified_by": "claude-opus-5-6",
+                  "review_id": "2026-12-27-ai-agri-reading"
+                },
+                "note": "In force from 1 January 2024: the accord of 27 October 2023 (PDF p. 4) has the minimi of the CCNL of 2022 'entrano in vigore il 1° gennaio 2024', where the province has a contract of its own; elsewhere art. 50 (CCNL of 23 May 2022, PDF p. 53) had them from 1 June 2022."
               }
             },
             {
@@ -2001,11 +2014,11 @@
   "ruleset": {
     "id": "ccnl/operai-agricoli-florovivaisti",
     "version": "2026.2",
-    "effective_from": "2023-01-01",
+    "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "3b2b8d4e4c7050cd6b04ea446a3769309909592977f5a5d3fab3ffa15efcc5e5",
+    "source_hash": "af05b1255f4e024edac588d4727c9142c53139297b79c3711397903c8f0a4f5c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3408,8 +3421,7 @@
           "integration_bands": [
             {
               "day_from": 4,
-              "rate": "1",
-              "open_point": "art. 62 measures the treatment on the daily contractual wage in force on 1 February of the year; the run reads that of the month, higher after a rise of the year"
+              "rate": "1"
             },
             {
               "day_from": 184,
@@ -3424,29 +3436,30 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "verbale-ccnl-operai-agricoli-2026-05-28-flai",
-                "title": "Verbale di accordo di rinnovo del CCNL operai agricoli e florovivaisti, 28 maggio 2026 (FLAI CGIL)",
+                "document_id": "ccnl-operai-agricoli-2022-2025-flai",
+                "title": "CCNL operai agricoli e florovivaisti 23 maggio 2022 (FLAI CGIL)",
                 "kind": "associazione",
-                "url": "https://www.flai.it/wp-content/uploads/2018/11/Verbale-di-accordo-CCNL-operai-agricoli-e-florovivaisti-maggio-2026.pdf",
-                "published_on": "2026-05-28",
-                "sha256": "487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa"
+                "url": "https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf",
+                "published_on": "2022-05-23",
+                "sha256": "49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c"
               },
-              "page": "38",
+              "page": "61",
               "section": "Art. 62 - Malattia ed infortunio operai florovivaisti",
-              "quote": "In caso di infortunio sul lavoro, l'operaio a tempo indeterminato, fermo rimanendo quanto previsto dalla legge per i primi tre giorni [...], a partire dal quarto giorno in cui si è verificato l'infortunio e sino ad un massimo di 180 giornate, avrà diritto alla erogazione, da parte del datore di lavoro, di una indennità giornaliera pari alla differenza tra la indennità di legge e il salario giornaliero contrattuale relativo al profilo professionale di appartenenza, in vigore al 1° febbraio dell'anno in corso. [...] Qualora, invece, l'operaio a tempo determinato abbia effettuato presso la stessa azienda il periodo lavorativo sopra indicato, avrà diritto, nel caso di malattia od infortunio, rispettivamente riconosciuti dall'INPS e dall'INAIL, a partire dal trentunesimo giorno dalla data di assunzione e per la durata di quarantacinque giornate in un anno, alla medesima indennità giornaliera"
+              "quote": "In caso di infortunio sul lavoro, l’operaio a tempo indeterminato, fermo rimanendo quanto previsto dalla legge per i primi tre giorni [...], a partire dal quarto giorno in cui si è verificato l’infortunio e sino ad un massimo di 180 giornate, avrà diritto alla erogazione, da parte del datore di lavoro, di una indennità giornaliera pari alla differenza tra la indennità di legge e il salario giornaliero contrattuale relativo al profilo professionale di appartenenza, in vigore al 1° febbraio dell’anno in corso. [...] Qualora, invece, l’operaio a tempo determinato abbia effettuato presso la stessa azienda il periodo lavorativo sopra indicato, avrà diritto, nel caso di malattia od infortunio, rispettivamente riconosciuti dall’INPS e dall’INAIL, a partire dal trentunesimo giorno dalla data di assunzione e per la durata di quarantacinque giornate in un anno, alla medesima indennità giornaliera"
             },
-            "transformation": "From the fourth day after the injury the employer adds what INAIL does not pay of the daily wage, for 180 days of treatment; the first three days are those of the law. A fixed-term worker has it from day 31 of the employment and for 45 days a year. DECLARED READING: the run holds the 45 days on each injury, as it does not know those of an earlier one of the same year; the terzo elemento is in the average pay INAIL counts, being pay of the hours, and not in the daily contractual wage the clause names.",
+            "transformation": "From the fourth day after the injury the employer adds what INAIL does not pay of the daily contractual wage of 1 February, for 180 days of treatment; the first three days are those of the law. The wage is the minimo and the provincial element of that day over 26, without the increments: it is 'relativo al profilo professionale', as in the sickness of the same article. A fixed-term worker has it from day 31 of the employment and for 45 days of each calendar year; the caller states those of earlier injuries of the year (WorkInjuryEvent.top_up_days_in_year). DECLARED READINGS: 45 days for the injuries beside the 45 of the illnesses; the days of the wage are the 26ths of the month; the terzo elemento is in the average pay INAIL counts, being pay of the hours, and not in the daily contractual wage the clause names. The renewal of 28 May 2026 (PDF p. 38) repeats the clause; its copy does not show the number of the days, 180 here.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-26T22:32:04Z",
+              "extraction_timestamp": "2026-12-27T01:22:12Z",
               "effective_from": "2022-06-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-26T22:32:04Z",
+              "verified_at": "2026-12-27T01:22:12Z",
               "verification_status": "verified",
-              "review_id": "2026-12-26-ai-agri-absences"
+              "review_id": "2026-12-27-ai-agri-reading"
             }
-          }
+          },
+          "february_wage": true
         },
         "travel_allowance": {
           "relocation_share": {
@@ -4148,16 +4161,16 @@
         "section": "Art. 58 - Trattamento di fine rapporto; Allegato n. 14 e norma di interpretazione autentica (p. 64)",
         "quote": "Agli operai agricoli a tempo determinato che svolgono attività di carattere stagionale, il TFR può essere corrisposto congiuntamente alla retribuzione mensile come previsto dall'allegato n. 14 e dalla relativa norma di interpretazione autentica."
       },
-      "transformation": "A TfrAdvanceEvent without an amount pays the quota of the run with the pay, to a fixed-term worker; the employer states it, and the contract as seasonal (FixedTerm.naspi_exclusion). An option of the employer ('può'): without the event the TFR is accrued and paid at the end. The interpretation is authentic, so it holds for the months before 28 May 2026 too. The quota is taxed as an advance (art. 19 c. 4 TUIR), enters no INPS base and goes to no Fondo di Tesoreria.",
+      "transformation": "A TfrAdvanceEvent without an amount pays the quota of the run with the pay, to a fixed-term worker; the employer states it, and the contract as seasonal (FixedTerm.naspi_exclusion). An option of the employer ('può'): without the event the TFR is accrued and paid at the end. The months before 28 May 2026 too: Allegato 14 is an accord of 31 July 1992 and the clause of 28 May calls itself its authentic interpretation, which says what the accord meant from its start; the words 'Dal: 28 maggio 2026' under it are read as its date. The quota is taxed as an advance (art. 19 c. 4 TUIR), enters no INPS base and goes to no Fondo di Tesoreria.",
       "extraction": {
         "method": "ai",
         "model": "claude-opus-5-6",
-        "extraction_timestamp": "2026-12-26T23:53:21Z",
+        "extraction_timestamp": "2026-12-27T01:22:12Z",
         "effective_from": "2022-06-01",
         "verified_by": "claude-opus-5-6",
-        "verified_at": "2026-12-26T23:53:21Z",
+        "verified_at": "2026-12-27T01:22:12Z",
         "verification_status": "verified",
-        "review_id": "2026-12-27-ai-agri-close"
+        "review_id": "2026-12-27-ai-agri-reading"
       }
     }
   },

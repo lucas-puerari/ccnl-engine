@@ -60,6 +60,22 @@ PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
         "occupational disease (Edilizia Artigianato art. 28) the run has an "
         "occupational_disease_unstated notice",
     ),
+    "WorkInjuryEvent.contractual_wage_by_year": requires_fact(
+        "workplace_injury",
+        "event.contractual_wage_by_year",
+        FactEnforcement.REPORTED,
+        "the tables of the CCNL and the provincial element of 1 February, where the "
+        "top-up is of that wage (florovivaisti art. 62); with none in force on that "
+        "day a missing_fact contractual_wage_by_year blocker",
+    ),
+    "WorkInjuryEvent.top_up_days_in_year": requires_fact(
+        "workplace_injury",
+        "event.top_up_days_in_year",
+        FactEnforcement.REPORTED,
+        "no earlier injury of the year topped up; a fixed-term worker who could pass "
+        "the days of the year (florovivaisti art. 62: 45) has a missing_fact "
+        "top_up_days_in_year blocker",
+    ),
     "WorkInjuryEvent.inail_ferie_pay": requires_fact(
         "workplace_injury",
         "event.inail_ferie_pay",

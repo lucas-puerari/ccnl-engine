@@ -24,7 +24,8 @@ import pytest
 
 from ccnl_engine import EmployerProfile, Employment, Headcount
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.fixed_term.rules import overtime_tfr, with_fixed_term_pay
+from ccnl_engine.compensation.fixed_term.rules import with_fixed_term_pay
+from ccnl_engine.compensation.fixed_term.tfr.rules import overtime_tfr
 from ccnl_engine.compensation.second_level.rules import with_second_level_elements
 from ccnl_engine.events import OvertimeEvent
 from ccnl_engine.inputs import (

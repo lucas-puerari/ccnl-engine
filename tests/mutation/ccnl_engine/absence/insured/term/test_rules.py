@@ -74,6 +74,60 @@ def test_the_45_days_start_on_day_31_of_the_employment(hired: date, first: int) 
     ]
 
 
+def _days(
+    rules: InjuryRules, hired: date, injury_on: date, used: int = 0
+) -> list[tuple[int | None, Decimal]]:
+    worker = fixed_term_rules(rules, _terms(hired=hired), injury_on, used)
+    return [(b.day_from, b.rate) for b in worker.integration_bands]
+
+
+@pytest.mark.parametrize(
+    ("used", "days"),
+    [
+        (0, [(4, D(1)), (49, D(0))]),
+        (30, [(4, D(1)), (19, D(0))]),
+        (45, [(4, D(0))]),
+        (60, [(4, D(0))]),
+    ],
+)
+@pytest.mark.census("operai-agricoli-florovivaisti")
+def test_the_days_of_an_earlier_injury_are_taken_off(
+    used: int, days: list[tuple[int, Decimal]]
+) -> None:
+    """Art. 62: 45 days 'in un anno', not for each injury."""
+    assert _days(_rules(), date(2025, 9, 1), _INJURY, used) == days
+
+
+@pytest.mark.parametrize(
+    ("injury_on", "used", "days"),
+    [
+        (date(2026, 12, 1), 0, [(4, D(1)), (31, D(1)), (76, D(0))]),
+        (date(2026, 12, 1), 40, [(4, D(1)), (9, D(0)), (31, D(1)), (76, D(0))]),
+        (date(2026, 7, 1), 0, [(4, D(1)), (49, D(0))]),
+        (date(2026, 7, 6), 0, [(4, D(1)), (49, D(0)), (179, D(1)), (184, D(0))]),
+        (date(2026, 12, 29), 45, [(4, D(1)), (49, D(0))]),
+    ],
+    ids=["across", "across-with-days-used", "within", "held-to-day-184", "next-year"],
+)
+def test_the_new_year_has_days_of_its_own(
+    injury_on: date, used: int, days: list[tuple[int, Decimal]]
+) -> None:
+    """45 more from 1 January, up to the day that ends the 180 of a permanent."""
+    assert _days(_rules(), date(2025, 9, 1), injury_on, used) == days
+
+
+def test_the_right_that_comes_after_the_180_days() -> None:
+    """A clause of 400 days of employment: no day of the injury is topped up."""
+    late = _rules().model_copy(
+        update={"fixed_term": FixedTermInjury(from_day=400, annual_max_days=45)}
+    )
+    hired = date(2026, 3, 1)
+
+    assert _days(late, hired, _INJURY) == [(398, D(0))]
+    edge = {"fixed_term": FixedTermInjury(from_day=186, annual_max_days=45)}
+    assert _days(late.model_copy(update=edge), hired, _INJURY) == [(184, D(0))]
+
+
 @pytest.mark.parametrize(
     "terms",
     [_terms(permanent=True), _terms(apprentice=True)],
@@ -142,10 +196,9 @@ def test_the_days_start_from_one(field: str) -> None:
 
 
 def test_the_clause_needs_a_band() -> None:
-    """The days are those of a band of the permanent workers."""
-    data = {**_rules().model_dump(), "integration_bands": ()}
+    """The days are those of a band of the permanent workers, up to its end."""
+    clause = _rules().model_dump()
 
-    with pytest.raises(
-        ValidationError, match="the injury of a fixed-term worker is topped up by a"
-    ):
-        InjuryRules.model_validate(data)
+    for bands in ((), clause["integration_bands"][:1]):
+        with pytest.raises(ValidationError, match="topped up by bands that end at 0"):
+            InjuryRules.model_validate({**clause, "integration_bands": bands})

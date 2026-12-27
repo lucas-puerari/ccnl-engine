@@ -34,9 +34,11 @@ CATEGORY_UNKNOWN = "injury_category_unknown"
 
 
 def worker_rules(
-    clause: InjuryRules, terms: InsuredTerms, injury_on: date
+    clause: InjuryRules, terms: InsuredTerms, injury_on: date, used: int = 0
 ) -> InjuryRules:
     """Return the injury rules of the worker of ``terms``.
+
+    ``used`` counts the days of the year a fixed-term worker was topped up for.
 
     Returns:
         :meth:`InjuryRules.for_worker` of the apprenticeship and of the
@@ -48,7 +50,7 @@ def worker_rules(
     rules = clause.for_worker(apprentice=terms.apprentice, seniority_months=months)
     if fixed_term_left_out(rules, terms):
         return law_alone(rules)
-    rules = fixed_term_rules(rules, terms, injury_on)
+    rules = fixed_term_rules(rules, terms, injury_on, used)
     return on_injury_base(probation_rules(rules, terms, injury_on), terms.pay)
 
 
