@@ -988,11 +988,13 @@
         "section": "2023 Congedo paternità"
       },
       "discriminant": "ten_days",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.28",
+      "calculation": "ten working days of mandatory paternity leave, statutory INPS indemnity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_paternity_text.py::test_ten_working_days_of_paternity_leave"
+      ],
+      "remediation": "Recheck the signed 2023 p. 40-41 and the linked scenario when the text changes",
       "origin": "text",
       "links": {
         "limitations": [],

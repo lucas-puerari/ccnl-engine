@@ -279,6 +279,10 @@
       {
         "kind": "info",
         "text": "NURSING REST (signed 2023 renewal PDF p. 42, Articolo ... - Riposi giornalieri, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e): \"Il riposo è uno solo quando l'orario giornaliero di lavoro è inferiore a sei ore.\" \"Per detti riposi, è dovuta dall'INPS un'indennità pari all'intero ammontare della retribuzione relativa ai riposi medesimi. L'indennità è anticipata dal datore di lavoro.\" Transformation: In the first year, the employer advances the full pay for daily nursing rest hours and offsets the wage deduction with the INPS indemnity. At level 4 April 2026 ten hours are EUR 84.91 in each direction; the payroll gross includes the advance separately. On a four-hour shift one hour is EUR 8.49 deducted and advanced, not two."
+      },
+      {
+        "kind": "info",
+        "text": "PATERNITY LEAVE (signed 2023 renewal PDF pp. 40-41, Art. ... - Congedo di paternità obbligatorio, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e): \"Il padre lavoratore dipendente si astiene dal lavoro per un periodo di 10 giorni lavorativi (non frazionabili a ore e fruibili anche in via non continuativa), nell'arco temporale che va dai 2 mesi precedenti la data presunta del parto fino ai 5 mesi successivi alla nascita. Il congedo è fruibile, entro lo stesso arco temporale, anche in caso di morte perinatale del figlio. In caso di parto plurimo, la durata del congedo è aumentata a 20 giorni lavorativi.\" Transformation: ten working days of INPS-funded mandatory leave, twenty for multiple births. One worker states the dates, not the engine. At level 4 April 2026 ten working days deduct EUR 564.95 from ordinary pay and the INPS indemnity is EUR 571.23, on the statutory 14/12 base."
       }
     ]
   },
@@ -1221,6 +1225,28 @@
         ],
         "findings": [
           "Level 4 April 2026 table EUR 1468.88, one per cent EUR 14.69 on each of fourteen payslips."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-165356-gpt-assiv-paternity",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Ten working days of mandatory paternity leave, signed 2023 replacement pp. 40-41.",
+        "checked": [
+          "coverage.notes.28",
+          "census.paternity_leave_ten_days"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "Signed clause provides ten working days, doubled for multiple births; at level 4 April 2026 ten days deduct EUR 564.95 and produce EUR 571.23 statutory INPS indemnity."
         ],
         "outcome": "confirmed"
       }
@@ -3254,7 +3280,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "d3f583efccf58a0327e1df774cf6b0c02bf261083d349c9ce39f78dd06cdaab9",
+    "source_hash": "01087a9ed9944794fb616a5d360566131ab100edc1b639257e338b873740c9ee",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
