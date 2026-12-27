@@ -1,0 +1,138 @@
+"""2014 signed CCNL PDF p. 32, arts. 29 and 29 bis, January 2026.
+
+Wood D minimum EUR 1,639.71 / 174 hours; stone 5 EUR 1,718.71 / 174.
+Eight ordinary night hours earn respectively 35%/25% in wood and
+50%/18% in stone (nonshift/shift): EUR 26.39/18.85 and 39.51/14.22.
+Eight holiday hours earn the hour plus 40%/50%: wood EUR 75.39 +
+EUR 30.16 = 105.55; stone EUR 118.53.
+Eight wood weekday overtime hours earn the hour plus 28%: EUR 96.50.
+"""
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.events import (
+    HolidayWorkEvent,
+    HolidayWorkKind,
+    NightShiftEvent,
+    OvertimeEvent,
+    OvertimeKind,
+    ShiftKind,
+    ShiftWorkEvent,
+    WorkEvent,
+)
+from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours, WorkerCategory
+from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+
+pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
+_DAY = date(2026, 1, 15)
+
+
+def _difference(level: str, event: WorkEvent) -> Decimal:
+    employer = EmployerProfile(
+        headcount=Headcount(20), subsector="legno" if level == "D" else "lapidei"
+    )
+
+    def gross(*events: WorkEvent) -> Decimal:
+        return commercio_run(
+            *events,
+            month=1,
+            employer=employer,
+            ccnl_id="legno-lapidei-artigianato-confartigianato",
+            level_code=level,
+            category=WorkerCategory.OPERAIO,
+            employment_period=EmploymentPeriod(date(2026, 1, 1)),
+        ).period_gross
+
+    return gross(event) - gross()
+
+
+@pytest.mark.parametrize(
+    ("level", "premium"),
+    [("D", "26.39"), ("5", "39.51")],
+)
+def test_ordinary_night(level: str, premium: str) -> None:
+    """Art. 29: wood 35%; art. 29 bis: stone nonshift 50%."""
+    event = NightShiftEvent(_DAY, hours=Decimal(8))
+    assert _difference(level, event) == Decimal(premium)
+
+
+@pytest.mark.parametrize(
+    ("level", "premium"),
+    [("D", "18.85"), ("5", "14.22")],
+)
+def test_rotating_night(level: str, premium: str) -> None:
+    """Art. 29: wood 25%; art. 29 bis: stone rotating shift 18%."""
+    event = ShiftWorkEvent(_DAY, hours=Decimal(8), kind=ShiftKind.NIGHT)
+    assert _difference(level, event) == Decimal(premium)
+
+
+@pytest.mark.parametrize(
+    ("level", "gross"),
+    [("D", "105.55"), ("5", "118.53")],
+)
+def test_worked_holiday(level: str, gross: str) -> None:
+    """Art. 29 and 29 bis: 40% wood and 50% stone plus the hours."""
+    event = HolidayWorkEvent(_DAY, hours=Decimal(8))
+    assert _difference(level, event) == Decimal(gross)
+
+
+@pytest.mark.parametrize(
+    ("level", "gross"),
+    [("D", "105.55"), ("5", "118.53")],
+)
+def test_sunday_on_weekly_rest(level: str, gross: str) -> None:
+    """Arts. 29/29 bis: Sunday on the weekly rest day is festive work."""
+    event = HolidayWorkEvent(
+        date(2026, 1, 18), hours=Decimal(8), kind=HolidayWorkKind.REST_DAY
+    )
+    assert _difference(level, event) == Decimal(gross)
+
+
+@pytest.mark.parametrize(
+    ("level", "half"),
+    [("D", "819.86"), ("5", "859.36")],
+)
+def test_forty_hour_week_half_time(level: str, half: str) -> None:
+    """Arts. 27/27 bis, PDF pp. 30-31: 40 hours; 20 hours is one half.
+
+    EUR 1639.71 / 2 = 819.855; EUR 1718.71 / 2 = 859.355.
+    """
+    result = commercio_run(
+        month=1,
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code=level,
+        category=WorkerCategory.OPERAIO,
+        employer=EmployerProfile(
+            headcount=Headcount(20), subsector="legno" if level == "D" else "lapidei"
+        ),
+        weekly_hours=WeeklyHours(Decimal(20)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    assert any(
+        item.item_id.startswith("base_salary") and item.amount == Decimal(half)
+        for item in result.pay_items
+    )
+
+
+def test_stone_sixth_day_overtime() -> None:
+    """Art. 29 bis: (1718.71 / 174) * (2 * 1.28 + 2 * 1.50).
+
+    Rounded hour tiers: EUR 25.29 + EUR 29.63 = EUR 54.92.
+    """
+    event = OvertimeEvent(
+        date(2026, 1, 17),
+        hours=Decimal(4),
+        kind=OvertimeKind.SATURDAY,
+        daily_hours_before=Decimal(0),
+    )
+    assert _difference("5", event) == Decimal("54.92")
+
+
+def test_wood_weekday_overtime() -> None:
+    """Art. 29: 8 * (1639.71 / 174) * 1.28 = EUR 96.50."""
+    assert _difference("D", OvertimeEvent(_DAY, hours=Decimal(8))) == Decimal("96.50")
