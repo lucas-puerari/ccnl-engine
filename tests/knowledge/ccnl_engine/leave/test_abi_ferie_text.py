@@ -7,8 +7,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import EmploymentPeriod, TerminationCause
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.inputs import EmploymentPeriod, TerminationCause
 from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 
 pytestmark = pytest.mark.census("bancari-abi")
@@ -17,11 +17,11 @@ pytestmark = pytest.mark.census("bancari-abi")
 def test_leave_tiers_start_only_after_five_and_ten_years() -> None:
     """Art. 60 c. 2, p. 153: 20 days through year 5, 22 through year 10, then 25."""
     work = load_ccnl("bancari-abi").work_rules
-    assert work is not None and work.leave_rules is not None
+    assert work is not None
+    assert work.leave_rules is not None
     leave = work.leave_rules
-    assert [leave.annual_days(months, date(2026, 3, 31)) for months in (60, 61, 120, 121)] == [
-        Decimal(20), Decimal(22), Decimal(22), Decimal(25)
-    ]
+    days = [leave.annual_days(m, date(2026, 3, 31)) for m in (60, 61, 120, 121)]
+    assert days == [Decimal(20), Decimal(22), Decimal(22), Decimal(25)]
 
 
 def test_a_full_march_of_ferie_left_at_termination() -> None:
