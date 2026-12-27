@@ -40,7 +40,8 @@ def test_recovered_force_majeure_hour_is_at_normal_rate() -> None:
         events=(OvertimeEvent(date(2026, 1, 7), Decimal(1), multiplier=Decimal(1)),),
     )
     (decision,) = (
-        d for d in recovered.decisions
+        d
+        for d in recovered.decisions
         if d.capability == "overtime" and d.rule == "request:events[0].OvertimeEvent"
     )
     assert decision.amount == Decimal("9.33")

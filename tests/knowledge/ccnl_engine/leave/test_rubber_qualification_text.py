@@ -35,7 +35,9 @@ def test_former_operaio_months_count_half_for_ferie(
         ccnl_id="gomma-plastica-federazione-gomma-plastica",
         level_code="C",
         seniority=SeniorityFact(
-            180, date(2026, 1, 1), SenioritySource.EMPLOYER_RECORDS,
+            180,
+            date(2026, 1, 1),
+            SenioritySource.EMPLOYER_RECORDS,
             operaio_months=operaio_months,
         ),
         employment_period=EmploymentPeriod(hired, None),
