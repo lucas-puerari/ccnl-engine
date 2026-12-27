@@ -3,7 +3,7 @@
 At level 4 in April 2026 the hourly minimum is 1468.88 / 173.
 Two part-time supplementary hours with immediate accrual settlement cost
 1468.88 / 173 x 2 x 1.38 = EUR 23.43. The additional 50% above 120
-supplementary hours annually is a separate, still open clause.
+supplementary hours annually adds 50% to the hourly pay.
 """
 
 from __future__ import annotations
@@ -53,3 +53,34 @@ def test_two_supplementary_hours_with_immediate_settlement() -> None:
     assert sum(
         (i.amount for i in result.pay_items if "_evt0" in i.item_id), Decimal(0)
     ) == Decimal("23.43")
+
+
+def test_two_hours_after_the_yearly_120() -> None:
+    """Art. 61 p. 50: two hours at 38% plus 50% cost EUR 31.92.
+
+    EUR 1,468.88 / 173 x 2 x 1.88 rounds to EUR 31.92.
+    The timesheet supplies the hours already worked in this year.
+    """
+    result = calculate_period(
+        PeriodCalculationRequest(
+            employer=EmployerProfile(headcount=Headcount(20)),
+            period_id=PeriodId(year=2026, month=4),
+            payment_date=date(2026, 4, 27),
+            ccnl_id="vigilanza-privata-assiv",
+            level_code="4",
+            opening_state=PeriodState.zero(),
+            employment_period=EmploymentPeriod(date(2025, 1, 1), None),
+            events=(
+                OvertimeEvent(
+                    date(2026, 4, 8), Decimal(2), kind=OvertimeKind.SUPPLEMENTARY,
+                    yearly_overtime_hours_before=Decimal(120),
+                ),
+            ),
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert isinstance(result, PeriodResult)
+    assert sum(
+        (i.amount for i in result.pay_items if "_evt0" in i.item_id), Decimal(0)
+    ) == Decimal("31.92")

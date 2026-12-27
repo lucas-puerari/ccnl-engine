@@ -2193,6 +2193,28 @@
           "Risk on ten fixed-watch days is EUR 6.50; road-zone days EUR 31.20 at any GPG level. Other risk assignments in the same table cannot be cumulated."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-190701-assiv-supplementary",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 61 PDF pp. 49-50 supplementary hours past 120 yearly",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "census.supplemental_work_beyond_120_hours"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Two excess hours at level 4 in April 2026: EUR 31.92 if the optional immediate 38% settlement was elected, including the 50% extra."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -4620,7 +4642,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "06a1b341256201f95bebbe3d2f5a82e5771128d2ae742508727ed6f547988f2b",
+    "source_hash": "7d38f962381c0198f182aa7c2376ec3d5ed148e17e9d4ca8d98e9b1bac07a6d4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4848,6 +4870,50 @@
               "review_id": "2026-12-27-assiv-elastic-placement"
             }
           }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE_120",
+          "description": "Supplementary hours past 120 in a year, 38% settlement plus 50% excess",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2013-04-08",
+                "valid_until": null,
+                "value": "0.88"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-vigilanza-2013-adapt",
+                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (testo ricercabile)",
+                "kind": "altro",
+                "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+                "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+              },
+              "page": "50",
+              "section": "Art. 61 - Lavoro supplementare, comma 3",
+              "quote": "Le ore di lavoro supplementari, di fatto svolte in misura eccedente quella consentita ai sensi del 1° comma del presente articolo, comportano, in aggiunta alla maggiorazione di cui al precedente comma, l’applicazione di una ulteriore maggiorazione del 50% sull’importo della retribuzione oraria di fatto per esse dovuta."
+            },
+            "transformation": "When the stated yearly hours before the event exceed 120, add 50 percentage points to the optional 38% immediate settlement band, for 88% overall. The caller states yearly_overtime_hours_before; the 120-hour limit is a secondary constraint, not a reason to omit pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T19:07:01.705730+01:00",
+              "effective_from": null,
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T19:07:01.705730+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-190701-assiv-supplementary"
+            }
+          },
+          "hour_threshold_per_year": "120"
         }
       ],
       "supplement_bands": [
