@@ -26,7 +26,11 @@ def _base(contract: Apprentice) -> Decimal:
         contract=contract,
     )
     return sum(
-        (item.amount for item in run.pay_items if item.item_id.startswith("base_salary")),
+        (
+            item.amount
+            for item in run.pay_items
+            if item.item_id.startswith("base_salary")
+        ),
         Decimal(0),
     )
 

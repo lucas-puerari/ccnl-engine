@@ -16,7 +16,11 @@ from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import bundled_policies, bundled_repository, calculate_period
+from ccnl_engine.period.services import (
+    bundled_policies,
+    bundled_repository,
+    calculate_period,
+)
 from ccnl_engine.run.types import PeriodId
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
@@ -45,7 +49,11 @@ def _run(delegated: bool, amount: Decimal | None = None) -> PeriodResult:
 
 def _deduction(result: PeriodResult) -> Decimal:
     return sum(
-        (entry.amount for entry in result.ledger_entries if entry.source_item_id.startswith("union_dues_")),
+        (
+            entry.amount
+            for entry in result.ledger_entries
+            if entry.source_item_id.startswith("union_dues_")
+        ),
         Decimal(0),
     )
 
@@ -64,4 +72,7 @@ def test_unknown_delegation_amount_blocks_withholding() -> None:
     """An unstated signed amount must not be silently invented."""
     signed = _run(True)
     assert _deduction(signed) == Decimal(0)
-    assert any(issue.code == "union_dues_amount_unknown" and issue.blocks for issue in signed.issues)
+    assert any(
+        issue.code == "union_dues_amount_unknown" and issue.blocks
+        for issue in signed.issues
+    )
