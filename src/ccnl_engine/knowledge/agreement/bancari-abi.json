@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "eea1fd924277e75a98aaa918922f398e813d5f56fa71bc589deb47f11cae93cf",
+    "source_hash": "0f70f5cf5f0b85a747efc5e95b88e81ec19f041efeb0d9bf457061ed9bd39b89",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4600,7 +4600,6 @@
         "reviewer_kind": "ai",
         "independence": "same_process",
         "checked": [
-          "work_rules.insured_absence.military_recall",
           "census.military_recall_seniority_and_suspension"
         ],
         "scope": "Compared recall and conscription separately under signed art. 68 pp. 178-179 at 2026-12-27T17:28:18+01:00.",
