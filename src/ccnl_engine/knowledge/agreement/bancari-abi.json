@@ -1909,7 +1909,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "5b3c0d6e790d108eeb25685f66f22bdfa70bee110642705caaafbd592e34b0fc",
+    "source_hash": "68dd00567970ae674975bf4cbeb9a4b9e09f4a6d5d992628832438dc92828d1e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5424,6 +5424,77 @@
           "The open row cited an unsigned copy; the same clause is on signed page 155. Conditions remain untested."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-caller-awards",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.bonus_pdr_company",
+          "census.bonus_pdr_agency_workers",
+          "census.bonus_pdr_detached",
+          "census.bonus_pdr_receiving_company_incentive",
+          "census.bonus_pdr_variable_result",
+          "census.incentive_bonus_company"
+        ],
+        "scope": "Compared arts. 21, 37, 52, 55 and 56 on signed pages 45, 92, 130-132, 135 and 137 with caller-provided gross awards. Checked at 2026-12-27T18:59:08+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Company agreements set entitlement and amounts; the national text fixes no universal value. Tested six single-event variants and the two-event detached case. Eligibility, exclusions and the actual company agreement are not validated by these scenarios."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-caller-elements",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.company_supplement_ex_performance",
+          "census.company_supplement_precrisis",
+          "census.role_allowance_company_key_role"
+        ],
+        "scope": "Compared arts. 29, 50 and 91 on signed pages 56, 125-126 and 224 with personally recorded monthly elements. Checked at 2026-12-27T18:59:08+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Tested three personal elements and the pre-crisis reduction by the caller-supplied agreement amount; no company agreement or 1999 individual amount is supplied by the national text."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-schedule-only",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.part_time_apprentice_min_25h",
+          "census.part_time_areas_weekly_limits"
+        ],
+        "scope": "Compared the formation and weekly-scheduling restrictions on signed pages 86 and 98. Checked at 2026-12-27T18:59:08+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "These limits govern agreed working hours and training eligibility, not additional pay; caller supplies the contracted working time."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

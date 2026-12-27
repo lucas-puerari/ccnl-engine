@@ -480,45 +480,51 @@
       "institute": "bonus_pdr",
       "variant": "agency_workers",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 37 comma 2"
+        "document_id": "cnel-221747",
+        "section": "Signed coordinated text PDF p. 92"
       },
       "discriminant": "agency_workers",
       "rule": "ccnl/bancari-abi:bonus_pdr",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Support agency workers where the applicable second-level agreement specifies bonus eligibility and rate; do not infer a national amount. Add agreement-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplied_award_enters_the_period[art. 37 agency worker negotiated award-300-productivity_bonus]"
+      ],
+      "remediation": "Signed coordinated text PDF p. 92: Art. 37 c. 2: \"Parti aziendali definiscono i criteri e le modalità per la\". PeriodFacts.events BonusEvent(kind=\"productivity_bonus\") pays the caller-supplied EUR 300; the national text fixes no amount or eligibility for the agency worker."
     },
     {
       "id": "bonus_pdr_company",
       "institute": "bonus_pdr",
       "variant": "company",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 52"
+        "document_id": "cnel-221747",
+        "section": "Signed coordinated text PDF p. 130"
       },
       "discriminant": "company",
       "rule": "ccnl/bancari-abi:bonus_pdr",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply negotiated company performance bonus on measured results. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplied_award_enters_the_period[art. 52 negotiated company award-500-productivity_bonus]"
+      ],
+      "remediation": "Signed coordinated text PDF p. 130: Art. 52 c. 1: \"Il premio aziendale viene erogato alle condizioni\". The caller supplies the amount payable under that second-level agreement using PeriodFacts.events BonusEvent(kind=\"productivity_bonus\"); the scenario pays EUR 500. Art. 52 cc. 6, 8-10 company result, probation, TFR election, absences and negative rating remain company-side eligibility facts; this scenario does not validate them."
     },
     {
       "id": "bonus_pdr_detached",
       "institute": "bonus_pdr",
       "variant": "detached",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 21"
+        "document_id": "cnel-221747",
+        "section": "Signed coordinated text PDF p. 45"
       },
       "discriminant": "detached",
       "rule": "ccnl/bancari-abi:bonus_pdr",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Handle distaccante company bonus and distaccataria incentive and company choice of PVR; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_a_detached_worker_receives_both_company_awards"
+      ],
+      "remediation": "Signed coordinated text PDF p. 45: Art. 21 c. 2: \"corrisposto il premio aziendale tempo per tempo erogato\". Two PeriodFacts.events BonusEvent inputs pay caller-declared EUR 500 + EUR 120; sending/receiving company eligibility is determined outside national payroll."
     },
     {
       "id": "bonus_pdr_negative_company_result",
@@ -555,60 +561,68 @@
       "institute": "bonus_pdr",
       "variant": "receiving_company_incentive",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "Art. 20 comma 2"
+        "document_id": "cnel-221747",
+        "section": "Signed coordinated text PDF p. 45"
       },
       "discriminant": "receiving_company_incentive",
       "rule": "ccnl/bancari-abi:bonus_pdr",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Combine sending-company bonus with receiving-company incentive for detached employees, and choose paying company for result premium by company agreement; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_a_detached_worker_receives_both_company_awards"
+      ],
+      "remediation": "Signed coordinated text PDF p. 45: Art. 21 c. 2: \"incentivante dell'impresa distaccataria che ne\". The second PeriodFacts.events BonusEvent pays the company-stated EUR 120 in addition to the EUR 500 sending-company award; no national recipient amount exists."
     },
     {
       "id": "bonus_pdr_variable_result",
       "institute": "bonus_pdr",
       "variant": "variable_result",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 56"
+        "document_id": "cnel-221747",
+        "section": "Signed coordinated text PDF p. 137"
       },
       "discriminant": "variable_result",
       "rule": "ccnl/bancari-abi:bonus_pdr",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute alternative company PVR in place of company bonus and incentives. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplied_award_enters_the_period[art. 56 alternative negotiated result-420-productivity_bonus]"
+      ],
+      "remediation": "Signed coordinated text PDF p. 137: Art. 56 c. 1: \"unico premio variabile di risultato da determinare sulla\". One PeriodFacts.events BonusEvent(kind=\"productivity_bonus\") pays the caller-stated EUR 420 instead of two awards. The caller must not send the replaced awards."
     },
     {
       "id": "company_supplement_ex_performance",
       "institute": "company_supplement",
       "variant": "ex_performance",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 50 comma 6"
+        "document_id": "cnel-221747",
+        "section": "Signed coordinated text PDF p. 126"
       },
       "discriminant": "ex_performance",
       "rule": "ccnl/bancari-abi:company_supplement",
       "calculation": "company_supplement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model frozen excess performance bonus, eligibility and negative-rating exclusion. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_the_agreed_monthly_element_is_paid[ex_premio_rendimento-75]"
+      ],
+      "remediation": "Signed coordinated text PDF p. 126: Art. 50 c. 6: \"“ex premio di rendimento”:\". Employment.individual_elements IndividualElement(code=\"ex_premio_rendimento\") pays the actual preserved EUR 75 monthly stated by the caller. The scenario uses a declared pre-1999 hire; negative rating and historic cohort must be checked by the employer before supplying the element."
     },
     {
       "id": "company_supplement_precrisis",
       "institute": "company_supplement",
       "variant": "precrisis",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 29"
+        "document_id": "cnel-221747",
+        "section": "Signed coordinated text PDF p. 56"
       },
       "discriminant": "precrisis",
       "rule": "ccnl/bancari-abi:company_supplement",
       "calculation": "company_supplement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model company-negotiated reduction of excess company performance pay under pre-crisis agreement; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_company_precrisis_reduction_uses_the_agreed_smaller_share"
+      ],
+      "remediation": "Signed coordinated text PDF p. 56: Art. 29: \"sull'eventuale quota aziendale del premio di rendimento\". Employment.individual_elements IndividualElement(code=\"precrisis_company_share\") pays the negotiated remaining share of EUR 40 instead of EUR 75, EUR 35 less; the national agreement fixes no reduction amount."
     },
     {
       "id": "contract_expiry_allowance_three_months_inflation",
@@ -827,15 +841,17 @@
       "institute": "incentive_bonus",
       "variant": "company",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 55"
+        "document_id": "cnel-221747",
+        "section": "Signed coordinated text PDF p. 135"
       },
       "discriminant": "company",
       "rule": "ccnl/bancari-abi:incentive_bonus",
       "calculation": "incentive_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate company-specific incentive terms when supplied. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplied_award_enters_the_period[art. 55 company incentive-120-bonus]"
+      ],
+      "remediation": "Signed coordinated text PDF p. 135: Art. 55 cc. 1-2: \"L'impresa può prevedere l'istituzione di premi\". PeriodFacts.events BonusEvent pays the employer-stated EUR 120 once eligibility and date are determined by the employer."
     },
     {
       "id": "leave_annual_reduction",
@@ -1481,24 +1497,24 @@
       "discriminant": "apprentice_min_25h",
       "rule": "ccnl/bancari-abi:part_time",
       "calculation": "part_time",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 36 c. 4, signed PDF p. 86: \"il rapporto non può avere durata inferiore a 25 ore settimanali\". Enforce 25 weekly hours for part-time apprentices; no test yet."
+      "remediation": "Signed art. 36 c. 4, PDF p. 86: \"il rapporto non può avere durata inferiore a 25 ore\" This restricts the hours agreed when an apprenticeship is formed; it sets no separate wage or employer contribution. The caller states contracted hours; payroll does not form the contract."
     },
     {
       "id": "part_time_areas_weekly_limits",
       "institute": "part_time",
       "variant": "areas_weekly_limits",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 37 comma 16(a), areas weekly schedules"
+        "document_id": "cnel-221747",
+        "section": "Signed art. 38 c. 16(a), PDF p. 98"
       },
       "discriminant": "areas_weekly_limits",
       "rule": "ccnl/bancari-abi:part_time",
       "calculation": "part_time",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Validate 15–32h30 part-time area weekly schedule, statutory exceptions for specified auxiliary/manual profiles and up-to-full-week vertical schedules; test schedule limits."
+      "remediation": "Signed art. 38 c. 16(a), PDF p. 98: \"può essere compresa tra le 15 e le 32\". This constrains the agreed work schedule, not the pay per hour or an additional wage. The caller states agreed working hours; the same paragraph excepts certain tasks and vertical weeks. Payroll does not form the work schedule."
     },
     {
       "id": "part_time_prorated_pay",
@@ -1852,15 +1868,17 @@
       "institute": "role_allowance",
       "variant": "company_key_role",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 91 comma 2, key-role company pay"
+        "document_id": "cnel-221747",
+        "section": "Signed coordinated text PDF p. 224"
       },
       "discriminant": "company_key_role",
       "rule": "ccnl/bancari-abi:role_allowance",
       "calculation": "role_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply company-negotiated key-role premium for QD responsibilities, separate from grandfathered retained allowance on withdrawal after 12 months; supply company agreement and test assignment."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_the_agreed_monthly_element_is_paid[company_key_role-120]"
+      ],
+      "remediation": "Signed coordinated text PDF p. 224: Art. 91 c. 6: \"organizzazione, nonché i relativi nuovi ruoli chiave cor-\". Employment.individual_elements IndividualElement(code=\"company_key_role\") pays the stated EUR 120 monthly company role allowance; assignment and any retained allowance under c. 7 are separate eligibility facts."
     },
     {
       "id": "role_allowance_qd3_pre_2008_legacy",
