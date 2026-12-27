@@ -148,6 +148,37 @@
             "review_id": "2026-12-27-ai-rubber-shift-retained"
           }
         }
+      },
+      {
+        "kind": "info",
+        "text": "Art. 32, base PDF pp. 60-61: paid interruption at most 60 minutes and paid retained presence beyond 60 minutes; caller omits unpaid absence events for these hours. Recoverable hours within 30 days are stated as OvertimeEvent with multiplier 1. EUR 9.33 per recovered hour at level I in January 2026. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4. Transformation: normal hourly pay (EUR 1,614.73 / 173); no overtime premium.",
+        "capability": "base_salary",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b371-138012",
+              "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+              "kind": "cnel",
+              "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+              "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+            },
+            "page": "60-61",
+            "section": "Art. 32 cc. 1-3",
+            "quote": "Per i lavoratori di cui al Gruppo 3) dell’art. 4, in caso di interruzioni di lavoro di breve durata, dovute a causa di forza maggiore, nel conteggio della retribuzione non si terrà conto delle interruzioni stesse quando queste, nella giornata, non superino i 60 minuti. In caso di interruzioni di lavoro che nella giornata superino i 60 minuti, se l'azienda trattiene il lavoratore nello stabilimento, questi ha diritto alla corresponsione della retribuzione per tutte le ore di presenza. È ammesso per tutti i lavoratori il recupero a regime normale delle ore di lavoro perdute per causa di forza maggiore"
+          },
+          "transformation": "Keep base pay for short force-majeure interruptions or worker held on site; caller records recovery within 30 days as an ordinary-rate event with multiplier 1; EUR 9.33 per hour at level I.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T16:06:04+01:00",
+            "effective_from": "2020-09-16",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T16:06:04+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-rubber-interruption"
+          }
+        }
       }
     ]
   },
@@ -1474,6 +1505,28 @@
         ],
         "findings": [
           "Half of prior operaio service counts for leave on qualification change; whole service counts for scatti. With 120 earlier months out of 180, the 121-month tier is not reached."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-interruption",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T16:06:04+01:00 with signed base Art. 32 PDF pp. 60-61 and Art. 18 PDF p. 45.",
+        "checked": [
+          "coverage.notes.11",
+          "census.base_salary_work_interruption"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "An hour paid while retained on site does not reduce regular pay; one hour recovered at normal rate adds EUR 9.33 at level I."
         ],
         "outcome": "confirmed"
       }
@@ -5512,7 +5565,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "0f57b8c9cdbde5e85cdff90a6a6a21b34656233917bd5234a122992a1a0cfebb",
+    "source_hash": "200fe78b63aeb38e10b38d4832bd794fdabe99246eb1855123154918aba372b9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
