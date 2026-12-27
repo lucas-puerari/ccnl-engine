@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "41f5a247a13c1d41857b4ee4a75ccdc2b066d045f5bfd9386913ff7b81992f8c",
+    "source_hash": "69319b53a91a8a3f473d1602087bd0977182dc8de7637016431cbc7a99ae3c98",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2815,6 +2815,63 @@
           "review_id": "2026-10-15-ai-texts-leave"
         },
         "transformation": "Aree professionali: 20, 22 and 25 working days. Not in the tiers: the quadri direttivi have 26 days (c. 3) and the 3a area 4o livello 22 from the first year."
+      },
+      "ferie_accrual": {
+        "month_credit": "whole_month",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "155",
+            "section": "Art. 60 c. 12",
+            "quote": "tanti dodicesimi del periodo di ferie che gli sarebbe spettato nell’anno quanti sono i mesi interi di servizio prestato dal 1° gennaio dello stesso anno"
+          },
+          "transformation": "Credit one twelfth for each full service month at termination. A hiring fraction instead counts as a full month under c. 2, which this mechanism does not yet support; the hiring case remains open.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-27T17:07:50+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T17:07:50+01:00",
+            "review_id": "2026-12-27-gpt-6-sol-ferie-end"
+          }
+        }
+      },
+      "termination": {
+        "ferie_divisor": "27.69230769230769230769230769",
+        "permits_hourly": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "155",
+            "section": "Art. 60 c. 12",
+            "quote": "1/360 della retribuzione annua per ogni giornata"
+          },
+          "transformation": "With 13 monthly pay instalments, pay a leftover leave day at monthly pay times 13/360; do not claim that ex-holiday permits are implemented.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-27T17:07:50+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T17:07:50+01:00",
+            "review_id": "2026-12-27-gpt-6-sol-ferie-end"
+          }
+        }
       }
     },
     "sickness_rules": {
@@ -4324,6 +4381,28 @@
           "Art. 108 c. 3, signed PDF p. 255: \"l’orario settimanale sarà distribuito su 37 ore.\" Five workdays give 7.4 hours; 13 monthly payments divided by 360 days produces the tested daily rate. Special 36-hour and guarding schedules remain open."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-ferie-end",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules",
+          "census.annual_leave_termination_payout"
+        ],
+        "scope": "Full-month leave settlement at 2026-12-27T17:07:50+01:00; hire-month and permits not verified.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Signed art. 60 c. 12 p. 155 specifies full months served and 1/360 annual salary per unused day. Hiring fractions count under c. 2 on p. 153, but the available month-credit mechanism does not distinguish hiring from exit."
+        ],
+        "outcome": "flagged"
       }
     ]
   }

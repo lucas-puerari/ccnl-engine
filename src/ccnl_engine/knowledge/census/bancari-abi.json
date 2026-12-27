@@ -112,15 +112,17 @@
       "institute": "annual_leave",
       "variant": "termination_payout",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 60 comma 12"
+        "document_id": "cnel-221747",
+        "section": "Art. 60 c. 12, signed PDF p. 155"
       },
       "discriminant": "termination_payout",
-      "rule": "ccnl/bancari-abi:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.termination",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Payout unused leave at 1/360 annual salary per day on termination. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_ferie_text.py::test_a_full_march_of_ferie_left_at_termination"
+      ],
+      "remediation": null
     },
     {
       "id": "base_salary_1999_nonabsorbable_personal",
