@@ -12,6 +12,11 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.events import MaternityLeaveEvent
+from ccnl_engine.inputs import EmploymentPeriod, SeniorityFact, SenioritySource, WorkerCategory
+from ccnl_engine.period.services import bundled_policies, bundled_repository
+from ccnl_engine.year.competence.services import calculate_competence_year
+from tests.unit.ccnl_engine.builders import year_plan
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
@@ -63,3 +68,29 @@ def test_maternity_five_months_full_gross_pay() -> None:
     # For 80% statutory indemnity the top-up target is EUR 1,614.73,
     # leaving EUR 322.946 of employer integration before rounding.
     assert Decimal("1614.73") * (1 - Decimal("0.80")) == Decimal("322.9460")
+
+
+def test_maternity_preserves_the_whole_christmas_month() -> None:
+    """Art. 40 clarification, PDF p. 68: the insurer's share of the 13th is integrated."""
+    hired = date(2025, 1, 1)
+    leave = MaternityLeaveEvent(date(2026, 3, 1), date(2026, 5, 31))
+    year = calculate_competence_year(
+        year_plan(
+            2026,
+            "gomma-plastica-federazione-gomma-plastica",
+            "I",
+            events={3: (leave,), 4: (leave,), 5: (leave,)},
+            category=WorkerCategory.OPERAIO,
+            employment_period=EmploymentPeriod(hired, None),
+            seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    (christmas,) = [
+        period for period in year.period_results
+        if period.run is not None and period.run.run_kind.value == "thirteenth"
+    ]
+    # Art. 25: EUR 1,614.73 minimum plus the Annex 1 EUR 30 monthly
+    # substitute result award, both included in the extra month.
+    assert christmas.period_gross == Decimal("1644.73")

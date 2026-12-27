@@ -482,9 +482,11 @@
       "discriminant": "thirteenth_integration",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 40 Chiarimento a verbale variant thirteenth_integration and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_leave_maternity_text.py::test_maternity_preserves_the_whole_christmas_month"
+      ],
+      "remediation": ""
     },
     {
       "id": "night_work_categories",
