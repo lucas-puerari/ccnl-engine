@@ -637,6 +637,31 @@
           "The signed text pays only the overtime premium immediately when an hour is banked; 30 working days of holiday leave yearly; 4 November is working, but its celebration on the first Sunday of November pays one daily quota. The closed list does not include 4 October."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-leaving",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Checked at 2026-12-27T10:54:02+01:00. Art. 12 p. 18; arts. 39-43 pp. 39-43; arts. 46-56 pp. 45-51.",
+        "checked": [
+          "entry_pay.periods",
+          "work_rules.notice.bands",
+          "work_rules.notice.starts",
+          "work_rules.notice.tfr_base",
+          "work_rules.sickness_rules.cumulation"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "First employment under art. 12 has 70/80/90 percent in three five-month periods, previously absent. Notice is calendar months starting at half or end of month and its indemnity contributes to TFR. Sickness pays whole then half wages over rolling twelve months."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -1850,7 +1875,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "9223fe7d5806388e8371514560b9b145741df89d00ecd19aa03eaa923f92d0bd",
+    "source_hash": "0197c0fd76fbb5ae33dfaa62c975f42cb81ff9658ebfb4b1a715f854ac1439cc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2279,29 +2304,28 @@
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "flai-ccnl-impiegati-agricoli-2024-2027",
-            "title": "CCNL quadri e impiegati agricoli 18 giugno 2024 (FLAI-CGIL)",
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
             "kind": "associazione",
             "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
             "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
           },
           "page": "39-40",
-          "section": "Art. 39 Malattia e infortunio, A) Malattia",
-          "quote": "a) inferiore a 5 anni 3 3 b) da 5 a 10 anni 5 5 c) oltre i 10 anni 6 [...] Agli effetti del trattamento economico previsto dalla tabella precedente, i periodi di sospensione per malattia si sommano quando si verificano nell'arco di tempo di 12 mesi; mentre non si calcolano nella sommatoria i periodi di assenza per malattia verificatisi anteriormente ai 12 mesi considerati."
+          "section": "Art. 39 - Malattia e infortunio",
+          "quote": "a) inferiore a 5 anni 3 3 b) da 5 a 10 anni 5 5 c) oltre i 10 anni 6 6. Agli effetti del trattamento economico previsto dalla tabella precedente, i periodi di sospensione per malattia si sommano quando si verificano nell’arco di tempo di 12 mesi"
         },
+        "transformation": "Full pay for 3, 5 or 6 months by service, then half pay for as many months, with sick days added across a rolling twelve months. The right to retain the job lasts twelve months.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-11-15T00:00:00",
-          "verification_status": "verified",
-          "effective_from": "2024-01-01",
-          "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-22T20:00:12Z",
-          "review_id": "2026-12-22-ai-impiegati-tecnici-agricoli-seniority-threshold"
-        },
-        "transformation": "Full pay for 3, 5 or 6 months and half pay for as many (anzianita under 5 years, 5 to 10, over 10), months of 30 days, summed over the 12 months that end on the day; comporto 12 months (365 days). 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late)."
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T10:54:02+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "unverified"
+        }
       },
       "cumulation": {
         "window_years": 1,
@@ -3035,28 +3059,27 @@
       "starts": "first_or_sixteenth",
       "tfr_base": true,
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "impiegati-tecnici-agricoli-notice-text",
-            "title": "CCNL text with the notice clause (Art. 51 - Preavviso di risoluzione del rapporto)",
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
             "kind": "associazione",
             "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
             "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
           },
           "page": "47-48",
           "section": "Art. 51 - Preavviso di risoluzione del rapporto",
-          "quote": "In caso di licenziamento Per i quadri e gli impiegati di 1°, 2° e 3° categoria: a) 2 mesi per anzianità di servizio non superiore a 2 anni; b) 4 mesi per anzianità di servizio dai 2 ai 5 anni; c) 6 mesi per anzianità di servizio dai 5 ai 10 anni; d) 9 mesi per anzianità di servizio dai 10 ai 15 anni; e) 12 mesi per anzianità di servizio oltre 15 anni. Per gli impiegati di 4°, 5° e 6° categoria: a) 1 mese per anzianità di servizio non superiore a 2 anni; b) 3 mesi [...] c) 5 mesi [...] d) 7 mesi [...] e) 9 mesi per anzianità di servizio oltre i 15 anni. Per il personale assunto a decorrere dal 1° dicembre 2012 [...] d) 9 mesi per anzianità di servizio superiore ai 10 anni [...] d) 7 mesi per anzianità di servizio superiore ai 10 anni. Per il personale assunto a decorrere dal 7 luglio 2021 Per i quadri e gli impiegati di 1°, 2° e 3 categoria: a) 2 mesi [...] b) 3 mesi [...] c) 5 mesi [...] d) 8 mesi per anzianità di servizio superiore ai 10 anni. Per gli impiegati di 4°, 5° e 6° categoria: a) 1 mese per anzianità di servizio non superiore a 2 anni; b) 2 mesi per anzianità di servizio dai 2 ai 5 anni; c) 4 mesi per anzianità di servizio dai 5 ai 10 anni; d) 6 mesi per anzianità di servizio superiore ai 10 anni. In caso di dimissioni a) 2 mesi per il quadro e l’impiegato di 1°, 2° e 3° categoria; b) 1 mese per l’impiegato di 4°, 5° e 6° categoria. I termini di preavviso decorrono, in ogni caso, dalla metà o dalla fine di ciascun mese."
+          "quote": "I termini di preavviso decorrono, in ogni caso, dalla metà o dalla fine di ciascun mese. In caso di mancato preavviso è dovuta, dall’una all’altra parte, una indennità sostitutiva pari all’importo della retribuzione globale corrispondente al periodo di omesso preavviso. L’indennità sostitutiva del preavviso va considerata ai fini del trattamento di fine rapporto."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. A start day the text does not set is read as the day after the notice. The indemnity is 'pari all'importo della retribuzione globale' of the period (p. 48) and the clause does not name the extra months. The run adds their ratei: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and 14th are such pay. 'L'indennità sostitutiva del preavviso va considerata ai fini del trattamento di fine rapporto' (p. 48). The dismissal ladders are three, by the hire date: before 1 December 2012, from 1 December 2012, from 7 July 2021 (hired_from/hired_until); 'non superiore a 2 anni' closes the first band at 24 months, 'dai 2 ai 5 anni' the second at 60.",
+        "transformation": "The month-long notice begins the 16th or the first day of a month; the omitted notice is global pay and enters the TFR base. Dismissal terms differ by hire cohort and seniority; resignation is two months for Q and levels 1-3, one month for levels 4-6.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-01T18:19:31Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-01T18:19:31Z",
-          "verification_status": "verified",
-          "review_id": "2026-11-01-ai-notice-2"
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T10:54:02+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "unverified"
         }
       }
     },
@@ -3525,5 +3548,52 @@
         }
       }
     }
-  ]
+  ],
+  "entry_pay": {
+    "periods": [
+      {
+        "months_from": 0,
+        "months_until": 5,
+        "percentage": "0.70",
+        "levels_below": 0
+      },
+      {
+        "months_from": 5,
+        "months_until": 10,
+        "percentage": "0.80",
+        "levels_below": 0
+      },
+      {
+        "months_from": 10,
+        "months_until": 15,
+        "percentage": "0.90",
+        "levels_below": 0
+      }
+    ],
+    "excluded_levels": [],
+    "provenance": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+          "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+          "kind": "associazione",
+          "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+          "published_on": "2024-06-18",
+          "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+        },
+        "page": "18",
+        "section": "Art. 12 - Primo impiego",
+        "quote": "Per il periodo di 15 mesi dall’inizio del rapporto, al personale dipendente di cui al precedente comma, sarà rispettivamente corrisposta una retribuzione pari al 70, 80 e 90 per cento del corrispondente stipendio contrattuale mensile, in ragione di ciascun terzo della durata complessiva del contratto."
+      },
+      "transformation": "Five months at 70%, next five at 80%, next five at 90%, then the whole wage. The caller states eligibility outside apprenticeship with Permanent.entry_pay. Percentages apply to the category minimum, with individual and other elements paid separately.",
+      "extraction": {
+        "method": "ai",
+        "model": "gpt-6-sol",
+        "extraction_timestamp": "2026-12-27T10:54:02+01:00",
+        "effective_from": "2024-07-01",
+        "verification_status": "unverified"
+      }
+    }
+  }
 }
