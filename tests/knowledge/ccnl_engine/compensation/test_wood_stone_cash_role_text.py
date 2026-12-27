@@ -1,10 +1,11 @@
 """2014 signed CCNL art. 83 (wood, PDF p. 68), art. 101 (stone, p. 74).
 
-An impiegato handling collections and payments with responsibility for errors
-gets 6% of the contractual monthly minimum and contingenza (merged in the
-2024 tabellare). October 2026 wood D EUR 1,674.71 x 6% = EUR 100.48;
-stone 5 EUR 1,762.71 x 6% = EUR 105.76. The allowance is not due to a
-worker without that role; the caller records it for qualifying impiegati.
+An impiegato whose prevalent duty handles collections and payments with
+responsibility for errors (including financial errors) gets 6% of contractual
+minimum plus contingenza. This oracle ASSUMES the 2024 tabellare contains the
+whole base; the pages do not establish merger. October 2026 wood D
+EUR 1,674.71 x 6% = EUR 100.48; stone 5 EUR 1,762.71 x 6% = EUR 105.76.
+The caller attests eligibility; F and stone 7 are only operai.
 """
 
 from decimal import Decimal

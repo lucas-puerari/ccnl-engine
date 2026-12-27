@@ -104,7 +104,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "PAY: one monthly amount for each level from the signed tables of 15 March 2024; monthly amounts for 174 hours (2014 text, PDF p. 20). DECLARED INPUT READING: the tables do not separately state contingenza, so treat their tabellare as the total of minimo plus contingenza when pricing art. 83/101 cash handling, but do not claim the CCNL says they were merged. If the caller has a separately documented contingenza excluded from that tabellare, its 6% must also be paid: each additional EUR 1.00 of excluded contingenza adds EUR 0.06 to the monthly allowance. An eligible wood D at the January 2026 tabellare EUR 1,639.71 receives EUR 98.38, or EUR 98.44 if EUR 1.00 of contingenza was separately excluded."
+        "text": "PAY: one monthly amount for each level from the signed tables of 15 March 2024; monthly amounts for 174 hours (2014 text, PDF p. 20). DECLARED INPUT READING: the tables do not separately state contingenza, so treat their tabellare as the total of minimo plus contingenza when pricing art. 83/101 cash handling, but do not claim the CCNL says they were merged. If the caller has a separately documented contingenza excluded from that tabellare, its 6% must also be paid: each additional EUR 1.00 of excluded contingenza adds EUR 0.06 to the monthly allowance. The caller may set maneggio_denaro only for an impiegato whose PREVALENT duty handles cash for collections and payments with responsibility for errors including financial errors (wood art. 83 p. 68; stone art. 101 p. 74), not merely for anyone entrusted with cash. F in wood and 7 in stone classify only operai: their EUR 0 allowance placeholders cannot grant the cash role. An eligible wood D at the January 2026 tabellare EUR 1,639.71 receives EUR 98.38, or EUR 98.44 if EUR 1.00 of contingenza was separately excluded."
       },
       {
         "kind": "info",
@@ -1073,9 +1073,10 @@
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
         "independence": "same_process",
-        "scope": "2014 CCNL arts. 83 and 101 PDF pp. 68 and 74, checked 2026-12-27T12:47:13+01:00",
+        "scope": "2014 CCNL arts. 83 and 101 PDF pp. 68 and 74, 2018 classification p. 19 and signed tables pp. 2-12, rechecked 2026-12-27 17:50 CET; cash-role entitlement and table values.",
         "checked": [
-          "levels[*].fixed_allowances[maneggio_denaro]"
+          "levels[*].fixed_allowances[maneggio_denaro]",
+          "coverage.notes.0"
         ],
         "sources": [
           {
@@ -1084,7 +1085,7 @@
           }
         ],
         "findings": [
-          "Caller gives the maneggio_denaro role only to impiegati whose prevalent duties are handling money for collections and payments with responsibility for errors, including financial errors. Arts. 83 and 101 explicitly require both conditions. The signed pages do not say contingenza is merged into the tabellare; the existing tabellare-only 6% relies on the table-input reading in coverage.notes.0, and a separately excluded contingenza must be added to the base.",
+          "Caller gives the maneggio_denaro role only to impiegati whose prevalent duties are handling money for collections and payments with responsibility for errors, including financial errors. Arts. 83 and 101 explicitly require both conditions. F and stone 7 are only operai, so the zero-valued fixed-allowance entries at those levels never authorize this role: EUR 0 with or without a flag. The signed pages do not say contingenza is merged into the tabellare; the existing tabellare-only 6% relies on the table-input reading in coverage.notes.0, and a separately excluded contingenza must be added to the base.",
           "Checked: monthly role cash-handling allowance at 6% of contractual minimum and contingenza in both sectors."
         ],
         "outcome": "flagged"
@@ -9320,7 +9321,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "8585f2c383a41b47190dfb5c1ef5154ffe5cd858e2ea0200551b7d2b37c5f7dc",
+    "source_hash": "3bbfb8b89ec7e7319307cf4d1ed020dd1d364502c1f80659a4a471ae57b81e8c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
