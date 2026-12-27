@@ -58,6 +58,8 @@ def _run(
     run: PayrollRun,
     *events: WorkEvent,
     hired: date = date(2025, 1, 1),
+    ended: date | None = None,
+    probation_until: date | None = None,
     weekly_hours: WeeklyHours | None = None,
 ) -> PeriodResult:
     """Calculate an ABI period without other wage elements.
@@ -78,7 +80,7 @@ def _run(
                     else WorkerCategory.IMPIEGATO
                 ),
                 contract_type=Permanent(),
-                employment_period=EmploymentPeriod(hired),
+                employment_period=EmploymentPeriod(hired, ended, probation_until=probation_until),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 roles=frozenset(),
                 weekly_hours=weekly_hours,
@@ -122,6 +124,24 @@ def test_the_thirteenth_of_a_new_hire_counts_the_partial_month() -> None:
     assert _run(
         "3A1", PayrollRun.thirteenth(2026, 12), hired=date(2026, 8, 31)
     ).period_gross == Decimal("1142.64")
+
+
+def test_the_thirteenth_accrues_on_resignation_in_probation() -> None:
+    """Art. 41 c. 4, p. 112: 10 March counts as a month, 2,742.34 / 12.
+
+    The single month of service in probation pays EUR 228.53 of Christmas pay.
+    """
+    result = _run(
+        "3A1",
+        PayrollRun.regular(2026, 3),
+        hired=date(2026, 3, 1),
+        ended=date(2026, 3, 10),
+        probation_until=date(2026, 5, 31),
+    )
+    assert sum(
+        (item.amount for item in result.pay_items if item.item_id.startswith("extra_month_thirteenth_")),
+        Decimal(0),
+    ) == Decimal("228.53")
 
 
 def test_a_full_year_has_a_thirteenth_at_christmas() -> None:

@@ -2954,15 +2954,17 @@
       "institute": "thirteenth_month",
       "variant": "probation",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 41 comma 4"
+        "document_id": "cnel-221747",
+        "section": "Art. 41 c. 4, signed PDF p. 112"
       },
       "discriminant": "probation",
-      "rule": "ccnl/bancari-abi:thirteenth_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#parameters.additional_months",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue Christmas gratification by full month for any fraction of probation when employee resigns; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_the_thirteenth_accrues_on_resignation_in_probation"
+      ],
+      "remediation": null
     },
     {
       "id": "time_bank_exit_absence_cashout",

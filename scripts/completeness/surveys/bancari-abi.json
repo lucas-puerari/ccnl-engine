@@ -2148,10 +2148,10 @@
     {
       "id": "thirteenth_month",
       "variant": "probation",
-      "clause": "Art. 41 comma 4",
+      "clause": "Art. 41 c. 4",
       "text": 0,
-      "page": 67,
-      "quote": "ivi compresi\n              i ratei della gratificazione di Natale per i mesi di servizio prestato",
+      "page": 112,
+      "quote": "ivi compresi i ratei della gratificazione di Natale per i mesi di servizio prestato, computando, a tal fine, come mese intero l'eventuale frazione dello stesso.",
       "requirement_ids": [
         "thirteenth_month_probation"
       ]
