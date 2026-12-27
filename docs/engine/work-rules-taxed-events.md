@@ -1,7 +1,7 @@
 # Events with their own tax
 
-Fringe benefits, the pay a substitute tax takes out of the ordinary IRPEF, and
-the arrears of a renewal. The other events are in
+Fringe benefits, the pay a substitute tax takes out of the ordinary IRPEF,
+the arrears of a renewal and the TFR paid in advance. The other events are in
 [Absence and termination events](work-rules-events.md).
 
 ## Fringe benefits
@@ -105,3 +105,60 @@ CCNL leaves out of the TFR (overtime, a travel allowance, an una tantum) state
 itself stays out.
 
 ---
+
+## TFR advance during the employment
+
+A `TfrAdvanceEvent(event_date, amount)` pays an advance on the TFR with the
+run. It is paid whole, outside the INPS and TFR bases, and "viene detratta, a
+tutti gli effetti, dal trattamento di fine rapporto" (art. 2120 c. 9 c.c.):
+`PeriodState.accrual.tfr_quotas` keeps it with its year
+and its day (`TfrQuotaYtd.advances`), and the settlement of that year takes it
+off. From the next year on the caller states the fund net of it
+(`TfrFundBalance.amount`), so it is not taken twice.
+
+The TFR accrued is the fund of the year before, plus the quotas of the year,
+the run's own included, less the advances of the year; the revaluation of the
+year is left out.
+
+The fund held the sum until its payment, so an advance is revalued up to its
+payment, at the rate of an employment ended that day (a fraction of
+15 days or more counts as a month), and not after. The `tfr_revaluation`
+decision gives `advances_of_year`, `fund_left` and `revaluation_of_advances`.
+Two advances stop each at its own month. An advance beyond the fund takes the
+quotas of the year, which are not revalued.
+
+| Case | Result |
+|---|---|
+| Within the clause of the CCNL (`work_rules.tfr_advance`) | paid, `tfr_advance_paid` |
+| Above the share of the CCNL, or a second one in the year | paid, with a `tfr_advance_above_share` or `tfr_advance_second_of_year` notice that does not block: the clause bounds what the worker may demand |
+| Above the TFR accrued, or after the December run that revalued the fund | `InvalidInputError` |
+| Unknown fund, quotas or employment period | paid as stated, not checked, with a blocker |
+| Advances paid unchecked above the TFR of the whole employment | the settlement is not computed (`advances_above_tfr`) |
+| Its tax not computed: unknown revaluations or earlier advances, hire before 2001, a year without rules (from 2027) | paid, no tax withheld, with a `tfr_advance_tax_...` blocker |
+
+An employer that withholds tax taxes the advance apart (art. 19 c. 4 TUIR,
+decision `tfr_advance_taxed`, `separate_tax` account): the average rate on the
+TFR accrued up to the month of the run, with the advances paid before and without
+the revaluations already taxed, times all the advances paid, less the tax
+withheld on the earlier ones. The advance is taxed without the share of
+revaluations it holds and with no deduction (Agenzia delle Entrate circ. 29/E of
+20 March 2001, par. 1.1.4-1.1.5). `TfrAdvancePaid.taxable` and `tax` keep both for
+the settlement, whose conguaglio takes the tax back.
+
+Without an `amount` the event pays the quota the run accrues, where the CCNL has
+the TFR of a seasonal fixed term paid with the month (`work_rules.monthly_tfr`:
+operai agricoli, art. 58 and Allegato 14). Another contract or CCNL is an
+`InvalidInputError`; a fixed term not stated seasonal has a
+`tfr_monthly_seasonal_only` notice. The quota enters no INPS base and does not go
+to the Fondo di Tesoreria (INPS message 1493 of 5 May 2026, par. 2.2).
+
+## Days of CISOA of a farm worker
+
+`WeatherStopEvent`, CCNL rule `farm_stop` (Operai agricoli art. 64): each day
+takes a 26th off the month, the employer advances 80% of the daily pay with the
+twelfths of the extra months, less 5.84%, without a ceiling (L. 457/1972, D.Lgs.
+148/2015 art. 18 c. 2), and adds 10% of the contractual wage, in the INPS base.
+Whole days, 90 a year: `days_in_year` unstated is a `missing_fact` when they could
+be passed. `other_cause` is a stop not of the weather. For the weather from July
+to December 2026 INPS pays it, fixed-term workers and half days too (INPS msg.
+2418/2026): the 10% alone is posted.

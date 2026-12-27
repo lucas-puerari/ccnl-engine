@@ -47,6 +47,7 @@ def test_the_insured_absences_are_in_the_inventory() -> None:
         "extraordinary_leave",
         "injury",
         "wage_guarantee",
+        "wage_guarantee.farm",
     }
 
 

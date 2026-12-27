@@ -323,16 +323,20 @@ def test_advances_withheld_as_much_as_the_whole_tax_leave_none_to_pay() -> None:
     assert (separate.status, separate.amount) == (CalculationStatus.FINAL, Decimal(0))
 
 
-def test_advances_taxed_above_the_whole_tfr_leave_the_tax_open() -> None:
-    """A refund of the conguaglio is not computed: no tax is withheld."""
+def test_advances_taxed_above_the_whole_tfr_are_refunded() -> None:
+    """The conguaglio goes both ways: what exceeds the whole tax comes back."""
+    _, whole = _settlement(_run(tfr_fund=replace(_ADVANCED, advances_tax=Decimal(0))))
     fund = replace(_ADVANCED, advances_tax=Decimal("9000.00"))
-    _, separate = _settlement(_run(tfr_fund=fund))
+    result = _run(tfr_fund=fund)
+    _, separate = _settlement(result)
 
+    assert whole.amount is not None
     assert (separate.status, separate.reason_code, separate.amount) == (
-        CalculationStatus.INCOMPLETE,
-        "advances_refund_not_modelled",
-        None,
+        CalculationStatus.FINAL,
+        "average_rate",
+        whole.amount - 9000,
     )
+    assert _ledger(result, AccountKind.SEPARATE_TAX) == separate.amount
 
 
 def test_the_taxable_of_the_advances_cannot_exceed_them() -> None:

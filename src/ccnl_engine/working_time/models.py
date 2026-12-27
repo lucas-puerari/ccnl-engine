@@ -164,7 +164,6 @@ class TimeSupplements(BaseModel):
     for every week but those, ``normal_week`` being the contractual one.
     ``individual_elements`` says whether the worker's individual elements
     enter the base (:class:`IndividualElementsRule`).
-    ``hourly_minimum_by_level`` holds hourly floors of a sub-sector's own table;
     ``hourly_base_excluded``, the allowances a ``gross_incl_allowances`` base
     leaves out (Logistica art. 74; ``seniority``: Edilizia artigianato art. 57);
     ``hourly_base_elements`` rules others (:class:`HourlyBaseElements`).
@@ -193,7 +192,6 @@ class TimeSupplements(BaseModel):
 
     hourly_base_method: HourlyBaseMethod = HourlyBaseMethod.MINIMO_TABELLARE
     hourly_base_provenance: RuleProvenance | None = None
-    hourly_minimum_by_level: dict[str, TimeSeries] = Field(default_factory=dict)
     hourly_divisor_weekly_hours: Decimal | None = Field(default=None, gt=Decimal(0))
     week_divisors: tuple[WeekDivisor, ...] = Field(default=())
     normal_week: NormalWeek | None = None

@@ -24,6 +24,7 @@ if TYPE_CHECKING:
     from ccnl_engine.ledger.models import PostingIntent
     from ccnl_engine.pay_item.facade import PayItem
     from ccnl_engine.regime.room.rules import SubstituteRoom
+    from ccnl_engine.severance.provision.models import TfrAdvancePaid
     from ccnl_engine.sickness.models import SicknessEpisode
     from ccnl_engine.variable_pay.arrears.models import ApartArrears
 
@@ -64,7 +65,8 @@ class _EventTotals:
     ``renewal_taxed`` are the increments taxed at 5%, ``renewal`` the decision.
     ``covers`` says who pays the days of each sickness and insured leave, but
     not that an insurer does not when the leave misses a fact;
-    ``end_inps_base`` is the part of ``inps_base`` paid beside the month.
+    ``end_inps_base`` is the part of ``inps_base`` paid beside the month;
+    ``tfr_advances`` the advances on the TFR the run paid.
     """
 
     inps_base: Decimal
@@ -91,6 +93,7 @@ class _EventTotals:
     renewal_taxed: Decimal = _ZERO
     renewal: CalculationDecision | None = None
     covers: tuple[DayCover, ...] = ()
+    tfr_advances: tuple[TfrAdvancePaid, ...] = ()
     end_inps_base: Decimal = _ZERO
 
 

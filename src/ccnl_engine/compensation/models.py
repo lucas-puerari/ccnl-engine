@@ -24,6 +24,7 @@ from ccnl_engine.compensation.intermittent.models import IntermittentPay
 from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
 from ccnl_engine.compensation.payment_day.models import AccrualYear, PaymentDay
 from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
+from ccnl_engine.compensation.provincial_pay.models import ProvincialPay
 from ccnl_engine.compensation.renewal_minimum.models import RenewalAgreement
 from ccnl_engine.compensation.season_end.models import SeasonEndBonus
 from ccnl_engine.compensation.seasonal.models import SeasonalSupplement
@@ -99,15 +100,14 @@ class CCNLParameters(BaseModel):
     (``EmployerProfile.options``), by option code.
     ``parental_leave_accrual``: the extra months a parental leave accrues
     only from a day (Turismo art. 161 c. 6).
-    ``territorial_conditions``: the conditions of the employer a provincial
-    element is owed on, noticed when the employer states no share of it.
+    ``territorial_conditions``: the conditions of a provincial element, noticed.
     ``site_meal_codes``: the allowances that are the indennità sostitutiva di
     mensa of a site worker, exempt up to a daily cap (TUIR art. 51 c. 2 lett. c).
     ``cassa_edile_inps_base_share``: the share of the sums paid to the Cassa Edile
     other than the accrual in the INPS base (L. 153/1969 art. 12 c. 6: 15%), on the
     provincial fund rates and ``BilateralFundEvent``; ``None`` without a Cassa Edile.
     ``welfare_credit``: yearly welfare, noticed by the run (Autoscuole art. 51).
-    ``task_allowances``: tasks paid by the units of a building (Portieri art. 115).
+    ``task_allowances``: tasks of a building; ``provincial_pay``: a provincial pay.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -157,6 +157,7 @@ class CCNLParameters(BaseModel):
     una_tantum: tuple[UnaTantum, ...] = ()
     task_allowances: TaskAllowances | None = None
     welfare_credit: WelfareCredit | None = None
+    provincial_pay: ProvincialPay | None = None
     equalisation_element: EqualisationElement | None = None
     equalisation_elements: tuple[EqualisationElement, ...] = ()
     loyalty_premium: LoyaltyPremium | None = None

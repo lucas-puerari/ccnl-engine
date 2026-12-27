@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.absence.insured.injury_hourly import HourlyInjuryIntegration
 from ccnl_engine.absence.insured.payer.models import InjuryAdvanceShare
+from ccnl_engine.absence.insured.term.models import FixedTermInjury
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
 from ccnl_engine.sickness.window.rules import day_after_months
@@ -141,6 +142,7 @@ class InjuryRules(BaseModel):
             prova, le indennità a carico dell'Inail").
         not_fixed_term: Whether a fixed-term worker has the pay of the law alone
             (Telecomunicazioni art. 37: "contratto a tempo indeterminato").
+        fixed_term: The days a fixed-term worker has the first band for.
         holiday: Target of a covered holiday during the injury, if any.
         hourly_integration: The daily treatment of an operaio paid by the
             hour, by coefficients of the hourly base, beside the top-up.
@@ -192,6 +194,7 @@ class InjuryRules(BaseModel):
     advanced_shares: tuple[InjuryAdvanceShare, ...] = ()
     advanced_to_recovery: bool = False
     not_fixed_term: bool = False
+    fixed_term: FixedTermInjury | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -220,6 +223,7 @@ class InjuryRules(BaseModel):
         self._check_extra_months()
         self._check_advance()
         self._check_average()
+        self._check_fixed_term()
         for bands in (
             self.integration_bands,
             self.apprentice_bands,
@@ -230,6 +234,11 @@ class InjuryRules(BaseModel):
                 msg = f"injury integration bands must be in order; got {order}"
                 raise ValueError(msg)
         return self
+
+    def _check_fixed_term(self) -> None:
+        if self.fixed_term is not None and not self.integration_bands:
+            msg = "the injury of a fixed-term worker is topped up by a band"
+            raise ValueError(msg)
 
     def _check_average(self) -> None:
         if self.average_pay and (self.integration_rate is None or self.net_basis):

@@ -42,7 +42,10 @@ def advances_before(ctx: RunContext) -> tuple[TfrAdvancePaid, ...]:
 
 
 def advances_of_run(ctx: RunContext) -> tuple[TfrAdvancePaid, ...]:
-    """Return the advances of the ``TfrAdvanceEvent`` of the run.
+    """Return the advances a ``TfrAdvanceEvent`` of the run states.
+
+    The quota of the month (no ``amount``) is left out: it is of the year and
+    takes nothing off the fund the revaluation counts.
 
     Returns:
         One per event, in the order of the events.
@@ -50,12 +53,12 @@ def advances_of_run(ctx: RunContext) -> tuple[TfrAdvancePaid, ...]:
     return tuple(
         TfrAdvancePaid(e.event_date, e.amount)
         for e in ctx.request.events
-        if isinstance(e, TfrAdvanceEvent)
+        if isinstance(e, TfrAdvanceEvent) and e.amount is not None
     )
 
 
 def advances_of_year(ctx: RunContext) -> tuple[TfrAdvancePaid, ...]:
-    """Return the advances of the year of the run, those of the run included.
+    """Return the advances of the year of the run, those it states included.
 
     Returns:
         :func:`advances_before` and :func:`advances_of_run`, in day order.

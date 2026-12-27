@@ -8,7 +8,6 @@ Vigilanza ASSIV servizi fiduciari, level D, March 2026: paga conglobata
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -143,29 +142,6 @@ def test_a_method_without_days_is_not_derived(method: DailyDivisorMethod) -> Non
     terms = _terms(_with_absence(daily_divisor_method=method))
 
     with pytest.raises(MissingRuleError, match=f"by {method.value}, which the band"):
-        day_pay(_EVENT, _band(), Decimal("0.10"), terms, _WHERE)
-
-
-@dataclass(frozen=True)
-class _DirectTerms(HourlyTerms):
-    """Terms whose base is a printed hourly minimum."""
-
-    def base(self, *_: object, **__: object) -> HourlyBase:
-        return HourlyBase(
-            Decimal(8),
-            Decimal(0),
-            Decimal(1),
-            HourlyBaseMethod.MINIMO_TABELLARE,
-            (),
-            direct=True,
-        )
-
-
-def test_an_hourly_minimum_has_no_daily_quota() -> None:
-    """A printed hourly minimum has no monthly pay to divide."""
-    terms = _DirectTerms(ccnl=_SF, chain=_CHAIN, level_code="D")
-
-    with pytest.raises(MissingRuleError, match="prints an hourly minimum"):
         day_pay(_EVENT, _band(), Decimal("0.10"), terms, _WHERE)
 
 

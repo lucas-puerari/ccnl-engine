@@ -27,6 +27,7 @@ _AS_OF = date(2026, 7, 1)
     ("contract_type", "expected"),
     [(FixedTerm(), "0"), (Permanent(), "23.86")],
 )
+@pytest.mark.census("operai-agricoli-florovivaisti")
 def test_permanent_only_scatti_at_48_months(
     contract_type: FixedTerm | Permanent, expected: str
 ) -> None:

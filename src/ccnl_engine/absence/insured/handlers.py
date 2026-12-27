@@ -47,6 +47,7 @@ from ccnl_engine.absence.insured.probation.rules import (
 from ccnl_engine.absence.insured.qualified.rules import injury_month
 from ccnl_engine.absence.insured.ratei.handlers import with_injury_ratei
 from ccnl_engine.absence.insured.rules import InsuredPay, maternity_pay
+from ccnl_engine.absence.insured.term.rules import with_percentages
 from ccnl_engine.absence.payer.rules import day_cover
 from ccnl_engine.compensation.hourly.absence.handlers import post_absence
 from ccnl_engine.compensation.hourly.absence.rules import span_days
@@ -244,6 +245,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
         terms.sunday_holidays,
     )
     held = replace(terms.pay, agreed_share=terms.pay.agreed_share + terms.shift_average)
+    held = with_percentages(rules, held, terms.percentages)
     pay = injury_month(event, span, terms, held, rules, holidays)
     paid = paid_span(rules, event, span)
     left_open = disease_notice(rules, event, span[1])

@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.agreement.facade import TaxSector
 from ccnl_engine.compensation.home_work.rules import home_work_clause
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.severance.advance.monthly.rules import pays_month_quota
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
@@ -36,8 +37,10 @@ def tfr_treasury_fund(ctx: RunContext) -> bool | None:
     """Return whether the TFR not paid to a pension fund goes to the Fondo.
 
     Returns:
-        ``False`` in a sector the Fondo excludes and for a home worker; else the
-        stated ``Employment.tfr_treasury_fund``, ``None`` when not stated.
+        ``False`` in a sector the Fondo excludes, for a home worker and in a
+        month whose quota is paid with the pay (INPS message 1493 of 5 May
+        2026, par. 2.2); else the stated ``Employment.tfr_treasury_fund``,
+        ``None`` when not stated.
 
     Raises:
         InvalidInputError: When the request routes to the Fondo the TFR of
@@ -51,7 +54,7 @@ def tfr_treasury_fund(ctx: RunContext) -> bool | None:
         whom = f"the {sector.value} sector"
         why = "domestic employers and public administrations are excluded"
     else:
-        return stated
+        return False if pays_month_quota(ctx.request.events) else stated
     if stated:
         msg = (
             f"Employment.tfr_treasury_fund is True, but the Fondo Tesoreria "

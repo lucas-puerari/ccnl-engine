@@ -8,7 +8,7 @@ allegato 1), the default when the employer states no rate of its own.
 from __future__ import annotations
 
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
@@ -84,4 +84,6 @@ def test_the_premium_is_the_base_at_the_sector_rate() -> None:
     )
     base = Decimal(str(decision.inputs["base"]))
     assert base > 0
-    assert decision.amount == (base * Decimal("0.085")).quantize(Decimal("0.01"))
+    assert decision.amount == (base * Decimal("0.085")).quantize(
+        Decimal("0.01"), ROUND_HALF_UP
+    )

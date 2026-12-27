@@ -44,6 +44,7 @@ from ccnl_engine.absence.insured.violence.models import (
     GenderViolenceRates,
     GenderViolenceRules,
 )
+from ccnl_engine.absence.insured.weather.farm.models import FarmStopRules
 from ccnl_engine.absence.insured.weather.models import (
     WageGuaranteeRates,
     WeatherStopRules,
@@ -244,7 +245,8 @@ class InsuredAbsenceRules(BaseModel):
     to arms does to the employment; ``medical_permit`` the top-up of the hours
     of L. 106/2025; ``marriage_leave`` the pay of the marriage leave, for a
     CCNL whose operai INPS owes the allowance to; ``weather_stop`` the hours a
-    building site stops for the weather.  ``legacy_section_injury``
+    building site stops for the weather; ``farm_stop`` the days of CISOA of a
+    farm worker.  ``legacy_section_injury``
     replaces ``injury`` for an employer of the legacy section
     (``EmployerProfile.legacy_section_applicable``; Logistica viaggianti:
     art. 77 of section two, art. 63 B 5 bis for the others).
@@ -268,6 +270,7 @@ class InsuredAbsenceRules(BaseModel):
     medical_permit: MedicalPermitRules | None = None
     marriage_leave: MarriageLeaveRules | None = None
     weather_stop: WeatherStopRules | None = None
+    farm_stop: FarmStopRules | None = None
     employer_paid: tuple[EmployerPaidLeave, ...] = ()
 
     @model_validator(mode="after")

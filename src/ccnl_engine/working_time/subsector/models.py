@@ -24,6 +24,7 @@ from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.leave.flexibility.models import FlexibilityPermits
 from ccnl_engine.leave.models import LeaveRules
+from ccnl_engine.personal_withholding.fine.models import FineCap
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.termination.notice.models import NoticeRules
@@ -58,10 +59,6 @@ class SubsectorRules(BaseModel):
             place of the CCNL's and of its legacy section's.
         hourly_divisor_by_category: Hourly divisor of the workers of a
             category, in place of the CCNL's.
-        hourly_minimum_by_level: Directly quoted hourly minimums, not monthly
-            salaries to be divided by the CCNL divisor. Unavailable dates
-            require an explicit caller rate.
-        hourly_minimum_provenance: Source of those hourly minimums.
         sunday_holidays: The holidays the sub-sector pays on a Sunday, in
             place of the CCNL's (operai florovivaisti art. 42).
         travel_allowance: The trasferta of the sub-sector, in place of the
@@ -121,6 +118,9 @@ class SubsectorRules(BaseModel):
             the travel firms).
         commission_guarantee: The monthly minimum of the staff paid by
             commission in the sub-sector alone (Industria turistica art. 204).
+        fine_caps: The caps of the disciplinary fines of the sub-sector, in place
+            of the CCNL's (operai florovivaisti art. 79: half a day); empty to
+            keep them.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -136,8 +136,6 @@ class SubsectorRules(BaseModel):
     hourly_divisor_by_category: dict[WorkerCategory, TimeSeries] = Field(
         default_factory=dict
     )
-    hourly_minimum_by_level: dict[str, TimeSeries] = Field(default_factory=dict)
-    hourly_minimum_provenance: RuleProvenance | None = None
     sunday_holidays: SundayHolidayPay | None = None
     travel_allowance: CcnlTravelAllowance | None = None
     time_supplements: TimeSupplements | None = None
@@ -163,6 +161,7 @@ class SubsectorRules(BaseModel):
         default_factory=dict
     )
     supplement_tfr: SupplementTfrRule | None = None
+    fine_caps: tuple[FineCap, ...] = ()
 
     @model_validator(mode="after")
     def _leave_of_any_week(self) -> Self:

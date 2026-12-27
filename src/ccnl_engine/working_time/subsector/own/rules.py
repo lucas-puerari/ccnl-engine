@@ -89,9 +89,9 @@ def own_work_rules(
     Returns:
         ``work`` with the sickness, injury, Sunday-holiday, trasferta,
         time-supplement, notice, standby, crew and monthly-ratei rules that
-        are set, the TFR rule, the absence rules of ``category`` and the leave
-        rules: a sub-sector with ``leave_rules`` has those and its own by
-        category alone, whatever the level.
+        are set, the TFR rule, the caps of the fines, the absence rules of
+        ``category`` and the leave rules: a sub-sector with ``leave_rules`` has
+        those and its own by category alone, whatever the level.
     """
     absence = rules.absence_rules_by_category.get(category) if category else None
     leave = rules.leave_rules or work.leave_rules
@@ -116,6 +116,7 @@ def own_work_rules(
         "absence_rules_by_category": {} if absence else None,
         "leave_rules": leave,
         "supplement_tfr": rules.supplement_tfr,
+        "fine_caps": rules.fine_caps or None,
     }
     update: dict[str, object] = {k: v for k, v in own.items() if v is not None}
     if rules.leave_rules is not None:

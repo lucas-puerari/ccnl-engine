@@ -81,6 +81,14 @@ LEAVE_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown hours on the site: the rest of the pay the employer owes for a "
         "long stop is not paid, with a missing_fact on_site blocker",
     ),
+    "WeatherStopEvent.days_in_year": requires_fact(
+        "weather_stop",
+        "event.days_in_year",
+        FactEnforcement.REPORTED,
+        "unknown days of CISOA of the year: they count as none, with a missing_fact "
+        "days_in_year blocker when the 90 of the law could be passed",
+    ),
+    "WeatherStopEvent.other_cause": absence_is_fact("the weather stopped the work"),
     "WeatherStopEvent.pending_hours": absence_is_fact(
         "no hour of integration of earlier months waits for INPS"
     ),

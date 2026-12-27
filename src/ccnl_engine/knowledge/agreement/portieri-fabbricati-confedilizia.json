@@ -202,7 +202,7 @@
       {
         "kind": "info",
         "capability": "termination_tfr",
-        "text": "TFR ADVANCE (art. 134 c. 6, PDF p. 80: once a year, up to 50% of the TFR matured from 2013 net of what went to a pension fund): paid out of the run. A TfrAdvanceEvent is refused for an employer that withholds tax, as in every other file of such an employer: the separate taxation of the advance is not modelled. The caller states the amount paid, its taxable and its tax in TfrFundBalance; the end of the employment takes the advance off the TFR and settles the tax (art. 19 c. 4 TUIR)."
+        "text": "TFR ADVANCE (art. 134 c. 6, PDF p. 80, and the same words for the other profiles in arts. 136, 138 and 140, pp. 81-82): besides that of art. 2120 of the civil code, once a year at the request of the worker, up to 50% of the TFR matured from January 2013, net of what went to a pension fund and of the advances already paid. The employer states it as a TfrAdvanceEvent: the run pays it whole, outside the INPS base, and withholds its separate tax (art. 19 c. 4 TUIR); without the TFR accrued before it, stated or in the state, the advance is paid without the tax and the run is incomplete. The run does not check these limits. An advance paid before the first run of the engine is stated in TfrFundBalance with its taxable and its tax. The end of the employment takes the advance off the TFR and settles the tax."
       },
       {
         "kind": "info",
@@ -8178,7 +8178,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "83e4e3590a5f24c20333067c0091e6725510f3fe523a416c57197969b954cdad",
+    "source_hash": "f46bd82e0ade2c7024c25979a7dd991d07b119f3e8b5eee007365500ab27aee7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13112,6 +13112,53 @@
           "Notes 3 and 17: the energy substitute in the TFR base and one unit for two boilers in different rooms are readings, not settled by the words.",
           "Note 24, the 5% of L. 199/2025: the law speaks of the increases paid under a renewal and not of the minimums alone. The file taxes in the ordinary way the new allowance for the keys and the 0.10 added to that for the parcels, and declares it: about 13.50 a month of net for five flats. OPEN, against the worker.",
           "Note 9, INPS, read blind on circ. 194/2014, Tabella 7.20, and circ. 9/1996: pension rate of the porters 32.30, 8.84 of it the worker's, 26.19 in all for the employer; the porters are named among who never owed the ex GESCAL contribution. No table after 2014 was found. Not on those pages: the comparison with PagheOpen and the 4.76 a month of the other reading, which is our arithmetic."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-portieri-fabbricati-confedilizia-tfr-advance-note",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The note on the advance on the TFR, rewritten because the engine now taxes an advance paid by an employer that withholds tax. Written at 01:44.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.20.text"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          }
+        ],
+        "findings": [
+          "The note said that a TfrAdvanceEvent is refused for an employer that withholds tax: no longer true."
+        ]
+      },
+      {
+        "id": "2026-12-27-claude-sonnet-portieri-fabbricati-confedilizia-tfr-advance-note",
+        "date": "2026-12-27",
+        "reviewer": "claude-sonnet-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The note on the advance on the TFR compared by another model with the pages of the CCNL, art. 19 TUIR, circ. 29/E of 2001 and two runs of January 2026. Entry written at 01:53.",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes.20.text"
+        ],
+        "rechecks": [
+          "2026-12-27-ai-portieri-fabbricati-confedilizia-tfr-advance-note"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf",
+            "sha256": "4d08a1dd4a828e3d8da37a9eab21eca8b8ff81aa94d626d8365c95330b5f1e68"
+          }
+        ],
+        "findings": [
+          "CHOICE: 'quelle già corrisposte' is read as the advances already paid; it may also mean any other share of the TFR already paid. The run checks neither.",
+          "CHOICE: 3,000.00 paid in January 2026 out of 15,000.00 with 1,000.00 of revaluations are taxed 644.29; its own count is 644.00, on the fund before the quota of the month. The law gives no formula for the share of the revaluations.",
+          "PROGRAM, not shown by the runs it had: an advance without the TFR accrued before it, the limits not checked, TfrFundBalance and the end of the employment."
         ]
       }
     ],

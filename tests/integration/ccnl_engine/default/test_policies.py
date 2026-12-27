@@ -91,6 +91,21 @@ _NOT_EXERCISED: dict[str, str] = {
         "honoured by a non-blocking missing_fact notice; tests/mutation/"
         "ccnl_engine/absence/insured/ratei/test_handlers.py shows it"
     ),
+    "TfrAdvancePaid.taxable": (
+        "read only when the TFR of the year of an advance is settled, which no "
+        "registry pair reaches; tests/mutation/ccnl_engine/severance/settlement/"
+        "test_partial_fund.py exercises the stated and the missing fact"
+    ),
+    "TfrAdvancePaid.tax": (
+        "read only when the TFR of the year of an advance is settled, which no "
+        "registry pair reaches; tests/mutation/ccnl_engine/severance/settlement/"
+        "test_partial_fund.py exercises the stated and the missing fact"
+    ),
+    "WeatherStopEvent.days_in_year": (
+        "read only for the CISOA of a farm worker, which no registry pair states; "
+        "tests/mutation/ccnl_engine/absence/insured/weather/farm/"
+        "test_handlers.py exercises the stated and the missing fact"
+    ),
     "WorkInjuryEvent.disease_days_before": (
         "honoured by the non-blocking occupational_disease_unstated notice; "
         "tests/mutation/ccnl_engine/absence/insured/disease/test_rules.py shows it"

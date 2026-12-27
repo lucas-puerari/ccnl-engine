@@ -28,12 +28,12 @@ Not computed, with an incomplete decision and the fact or the reason in
 an issue: a TFR at INPS (public TFS or TFR at INPS) or paid to a pension
 fund (whose sums art. 19 c. 1 adds to the reference income; the employer
 pays the share of the Fondo Tesoreria INPS, circ. 70/2007 par. 7.1); an
-unknown fund or quotas of the year; a fund with advances (art. 19 c. 4,
-the conguaglio of their tax); a termination in a year without settlement
-rules, or paid in another tax year than the termination's.  The tax of a
-fixed term of up to two years takes the deduction of art. 19 c. 1-ter.  An
-employer that is not a withholding agent (a household) withholds none: the
-worker declares the TFR, and no fact of the tax is asked for.
+unknown fund or quotas of the year; advances whose taxable or tax is not
+known (art. 19 c. 4, the conguaglio of their tax); a termination in a year
+without settlement rules, or paid in another tax year.  The tax of a fixed
+term of up to two years takes the deduction of art. 19 c. 1-ter.  An employer
+that is not a withholding agent (a household) withholds none: the worker
+declares the TFR, and no fact of the tax is asked for.
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ from ccnl_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
 )
-from ccnl_engine.severance.advance.rules import advances_of_year, total
+from ccnl_engine.severance.advance.rules import advances_before, total
 from ccnl_engine.severance.settlement.decision.services import (
     _issues,
     _payout_decision,
@@ -73,6 +73,7 @@ from ccnl_engine.severance.settlement.tax.rules import (
     average_rate,
     months_of_service,
     separate_tax,
+    with_advances,
 )
 from ccnl_engine.termination.inputs import TerminationTFREvent
 
@@ -80,6 +81,7 @@ if TYPE_CHECKING:
     from ccnl_engine.ledger.models import LedgerEntry
     from ccnl_engine.pay_item.facade import PayItem
     from ccnl_engine.period.context.services import RunContext
+    from ccnl_engine.severance.provision.models import TfrAdvancePaid
     from ccnl_engine.severance.settlement.models import TfrSettlementRules
 
 __all__ = [
@@ -132,6 +134,7 @@ class TfrSettlementEffect:
 
     ``rate``: the rate the first settlement taxed with, which art. 19 c. 2
     TUIR applies to the other indemnities; ``None`` when none was taxed.
+    ``advances``: the advances the run paid, for its closing state.
     """
 
     items: tuple[PayItem, ...] = ()
@@ -139,6 +142,7 @@ class TfrSettlementEffect:
     decisions: tuple[CalculationDecision, ...] = ()
     issues: tuple[CalculationIssue, ...] = ()
     rate: Decimal | None = None
+    advances: tuple[TfrAdvancePaid, ...] = ()
 
 
 def tfr_settlement(
@@ -147,6 +151,7 @@ def tfr_settlement(
     run_quota: Decimal,
     *,
     run_to_pension_fund: bool = False,
+    paid: tuple[TfrAdvancePaid, ...] = (),
 ) -> TfrSettlement:
     """Return the TFR due at the termination of ``event`` and its tax.
 
@@ -155,6 +160,7 @@ def tfr_settlement(
         event: The settlement, without a caller payout.
         run_quota: TFR the run itself accrued with the employer.
         run_to_pension_fund: The TFR of the run goes to a pension fund.
+        paid: The advances the run itself paid.
 
     Returns:
         The payout and the tax, each with the reason it is not computed.
@@ -174,7 +180,8 @@ def tfr_settlement(
         return TfrSettlement(None, _QUOTAS_UNKNOWN)
     quotas = before + run_quota
     revaluation = _revaluation(ctx, fund)
-    advances = total(advances_of_year(ctx))
+    of_year = (*advances_before(ctx), *paid)
+    advances = total(of_year)
     payout = fund.amount + quotas - advances + (revaluation or _ZERO)
     if payout < _ZERO:
         return TfrSettlement(None, _ADVANCES_ABOVE_TFR)
@@ -204,12 +211,12 @@ def tfr_settlement(
     if advances:
         inputs["advances_of_year"] = advances
     settlement = TfrSettlement(payout, None, revaluation is None, inputs=inputs)
-    return _with_tax(settlement, (ctx, rules), fund, quotas, months, event)
+    return _with_tax(settlement, (ctx, rules, of_year), fund, quotas, months, event)
 
 
 def _with_tax(
     settlement: TfrSettlement,
-    run: tuple[RunContext, TfrSettlementRules | None],
+    run: tuple[RunContext, TfrSettlementRules | None, tuple[TfrAdvancePaid, ...]],
     fund: _Fund,
     quotas: Decimal,
     months: int | None,
@@ -222,34 +229,20 @@ def _with_tax(
         and the tax in its inputs, with the gap of the tax, or marked
         untaxed when the employer is not a withholding agent.
     """
-    ctx, rules = run
+    ctx, rules, advances = run
     if not ctx.withholding_agent and event.separate_tax_rate is None:
         return replace(settlement, untaxed=True)
-    taxable = fund.amount - (fund.revaluations or _ZERO) + quotas
+    paid = sum((a.taxable or _ZERO for a in advances), _ZERO)
+    taxable = fund.amount - (fund.revaluations or _ZERO) + quotas - paid
     inputs = {**settlement.inputs, "revaluations_taxed": fund.revaluations or _ZERO}
     inputs["taxable"] = taxable
-    tax: Decimal | _Gap | None = _tax_gap(ctx, fund, months, event)
-    if tax is None:
-        tax = separate_tax(
-            (ctx, rules, months), fund, taxable, event.separate_tax_rate, inputs
-        )
-    if isinstance(tax, _Gap):
-        return TfrSettlement(
-            settlement.payout,
-            None,
-            settlement.revaluation_pending,
-            tax_gap=tax,
-            inputs=settlement.inputs,
-        )
+    gap = _tax_gap(ctx, fund, months, event, advances)
+    if gap is not None:
+        return replace(settlement, tax_gap=gap)
+    whole, caller = with_advances(fund, advances), event.separate_tax_rate
+    tax = separate_tax((ctx, rules, months), whole, taxable, caller, inputs)
     inputs["tax"] = tax
-    return TfrSettlement(
-        settlement.payout,
-        None,
-        settlement.revaluation_pending,
-        tax=tax,
-        caller_rate=event.separate_tax_rate,
-        inputs=inputs,
-    )
+    return replace(settlement, tax=tax, caller_rate=caller, inputs=inputs)
 
 
 def _applied_rate(settlement: TfrSettlement) -> Decimal | None:
@@ -262,7 +255,11 @@ def _applied_rate(settlement: TfrSettlement) -> Decimal | None:
 
 
 def settle_terminations(
-    ctx: RunContext, run_quota: Decimal, *, run_to_pension_fund: bool
+    ctx: RunContext,
+    run_quota: Decimal,
+    *,
+    run_to_pension_fund: bool,
+    paid: tuple[TfrAdvancePaid, ...] = (),
 ) -> TfrSettlementEffect:
     """Return the computed TFR settlements of the run.
 
@@ -270,6 +267,7 @@ def settle_terminations(
         ctx: Context of the run.
         run_quota: TFR the run accrued with the employer.
         run_to_pension_fund: The TFR of the run goes to a pension fund.
+        paid: The advances the run itself paid.
 
     Returns:
         For each settlement event without a caller payout, its item and
@@ -281,7 +279,7 @@ def settle_terminations(
         if not isinstance(event, TerminationTFREvent) or not event.computed:
             continue
         settlement = tfr_settlement(
-            ctx, event, run_quota, run_to_pension_fund=run_to_pension_fund
+            ctx, event, run_quota, run_to_pension_fund=run_to_pension_fund, paid=paid
         )
         items, entries = _postings(ctx, f"{ctx.run_id}_evt{index}", settlement)
         effect = TfrSettlementEffect(

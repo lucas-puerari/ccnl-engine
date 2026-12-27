@@ -58,9 +58,7 @@ def test_the_2025_tables_are_the_signed_ones(
     """Both tables of the accord of 2023, from 1 January 2025 to May 2026."""
     level = _CCNL.level_by_code(area)
     period = level.base_salary.period_at(date(2025, 1, 1))
-    rules = _CCNL.work_rules
-    assert rules is not None
-    floro = rules.subsector_rules["florovivaisti"].hourly_minimum_by_level[area]
+    flowers = level.base_salary_by_subsector["florovivaisti"]
 
     assert period is not None
     assert period.value == Decimal(monthly)
@@ -69,7 +67,7 @@ def test_the_2025_tables_are_the_signed_ones(
     assert period.provenance.status is ProvenanceStatus.VERIFIED
     assert period.provenance.location is not None
     assert period.provenance.location.source_document.sha256 == _ACCORD
-    assert floro.value_at(date(2026, 5, 31)) == Decimal(hourly)
+    assert flowers.value_at(date(2026, 5, 31)) == Decimal(hourly) * 169
 
 
 def test_the_tables_cover_the_window() -> None:
@@ -140,3 +138,20 @@ def test_holiday_hours_in_regular_shifts(service: str | None, paid: str) -> None
     )
 
     assert amount == Decimal(paid)
+
+
+@pytest.mark.parametrize(
+    ("area", "before", "after"),
+    [
+        ("Area1", "1389.15", "1458.61"),
+        ("Area2", "1266.90", "1330.25"),
+        ("Area3", "944.62", "991.85"),
+    ],
+)
+def test_the_five_per_cent_of_2025(area: str, before: str, after: str) -> None:
+    """Accord of 2023, point 3 (p. 4): 1,389.15 x 1.05 = 1,458.61, and so on."""
+    pay = _CCNL.level_by_code(area).base_salary
+
+    assert pay.value_at(date(2024, 12, 31)) == Decimal(before)
+    assert pay.value_at(date(2025, 1, 1)) == Decimal(after)
+    assert abs(Decimal(before) * Decimal("1.05") - Decimal(after)) < Decimal("0.01")

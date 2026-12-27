@@ -18,6 +18,18 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.working_time.subsector.rules import with_subsector
 
+#: Art. 17 of the operai agricoli: the kinds of the part-time hours at 15%.
+_PART_TIME = dict.fromkeys(
+    (
+        "supplementare",
+        "elastica_collocazione",
+        "elastica_collocazione_breve_preavviso",
+        "elastica_aumento",
+        "elastica_aumento_breve_preavviso",
+    ),
+    "0.15",
+)
+
 
 def _bands(slug: str, subsector: str | None = None) -> dict[str, Decimal]:
     ccnl = load_ccnl(slug)
@@ -62,6 +74,7 @@ def _bands(slug: str, subsector: str | None = None) -> dict[str, Decimal]:
                 "night_holiday": "0.45",
                 "sunday": "0.40",
                 "night_sunday": "0.45",
+                **_PART_TIME,
             },
         ),
         (
@@ -74,6 +87,7 @@ def _bands(slug: str, subsector: str | None = None) -> dict[str, Decimal]:
                 "night_holiday": "0.55",
                 "sunday": "0.50",
                 "night_sunday": "0.55",
+                **_PART_TIME,
             },
         ),
         (

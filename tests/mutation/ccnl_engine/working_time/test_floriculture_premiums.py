@@ -108,7 +108,7 @@ def test_period_routes_all_three_events(
 ) -> None:
     """March agricultural Area 1: EUR 1458.61 / 169, 8h at 35/40%.
 
-    June floriculture Area 1 uses its printed EUR 9.28033 hourly floor:
+    June floriculture Area 1, 9.28033 x 169 a month and back to the hour:
     8 x 9.28033 x .40 = EUR 29.70, x .48 = EUR 35.64.
     The event explicitly states EUR 10/hour for its two overtime hours.
     Provincial wages may differ from the national fallback.
@@ -159,7 +159,7 @@ def test_signed_floriculture_hourly_floor(level: str, floor: str, premium: str) 
     """June Annex 1: 8 holiday hours x printed hourly floor x 40%.
 
     Area 1: 8 x 9.28033 x .40 = 29.70; Area 2: 27.21;
-    Area 3: 25.56, each rounded to cents. No /169 conversion.
+    Area 3: 25.56, each rounded to cents. The month is the hour x 169.
     """
     result = calculate_period(
         PeriodCalculationRequest(
@@ -179,8 +179,8 @@ def test_signed_floriculture_hourly_floor(level: str, floor: str, premium: str) 
         d for d in result.decisions if d.reason_code == "ccnl_supplement_applied"
     )
     assert decision.amount == Decimal(premium)
-    assert decision.inputs["hourly_minimum"] == Decimal(floor)
-    assert "hourly_divisor" not in decision.inputs
+    rate = Decimal(str(decision.inputs["hourly_base_rate"]))
+    assert abs(rate - Decimal(floor)) < Decimal("0.0001")
 
 
 def test_floriculture_overtime_derives_hourly_floor() -> None:
@@ -230,28 +230,22 @@ def test_earlier_floriculture_hourly_floor() -> None:
     decision = next(
         d for d in result.decisions if d.reason_code == "ccnl_supplement_applied"
     )
-    assert decision.inputs["hourly_minimum"] == Decimal("8.83")
+    assert decision.inputs["hourly_base_rate"] == Decimal("8.83")
     assert decision.amount == Decimal("28.26")
 
 
 @pytest.mark.parametrize(
-    ("day", "floor"),
+    ("day", "month"),
     [
         (date(2022, 12, 31), None),
-        (date(2024, 3, 19), Decimal("8.41")),
-        (date(2025, 1, 1), Decimal("8.83")),
-        (date(2026, 6, 1), Decimal("9.28033")),
+        (date(2024, 3, 19), Decimal("1421.29")),
+        (date(2025, 1, 1), Decimal("1492.27")),
+        (date(2026, 6, 1), Decimal("1568.38")),
     ],
 )
-def test_floriculture_hourly_table_by_date(day: date, floor: Decimal | None) -> None:
-    """CCNL 23/5/2022, accordo 27/10/2023 and verbale 28/5/2026, Area 1."""
-    ccnl, _ = with_subsector(
-        load_ccnl("operai-agricoli-florovivaisti"),
-        "florovivaisti",
-        WorkerCategory.OPERAIO,
-    )
-    assert ccnl.work_rules is not None
-    supplements = ccnl.work_rules.time_supplements
-    assert supplements is not None
-    period = supplements.hourly_minimum_by_level["Area1"].period_at(day)
-    assert (None if period is None else period.value) == floor
+def test_floriculture_table_by_date(day: date, month: Decimal | None) -> None:
+    """Area 1: 8.41, 8.83 (accord of 2023) and 9.28033 (2026) an hour, x 169."""
+    level = load_ccnl("operai-agricoli-florovivaisti").level_by_code("Area1")
+    period = level.base_salary_by_subsector["florovivaisti"].period_at(day)
+
+    assert (None if period is None else period.value) == month

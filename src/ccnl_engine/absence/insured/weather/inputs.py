@@ -1,10 +1,11 @@
-"""The hours the weather stopped the work, on a building site.
+"""The hours the weather stopped the work, on a building site or on a farm.
 
 The wage guarantee of INPS (cassa integrazione ordinaria, D.Lgs. 148/2015)
 pays the hours not worked.  The employer advances it with the pay of the month
 and, for the hours the worker was kept on the site, may owe the rest of his
 pay (Edilizia ANCE Artt. 8-9).  Pass the event to the run that posts the pay
-of its month, and leave its hours out of the ordinary hours worked.
+of its month, and leave its hours out of the ordinary hours worked.  On a farm
+the wage guarantee is the CISOA (L. 457/1972), due by the day.
 """
 
 from __future__ import annotations
@@ -15,7 +16,12 @@ from decimal import Decimal
 
 from ccnl_engine.collection.validators import items_of_type, tuple_of
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.validators import require_date, require_decimal
+from ccnl_engine.validators import (
+    require_bool,
+    require_date,
+    require_decimal,
+    require_int,
+)
 
 __all__ = ["FEATURE", "WeatherStopDay", "WeatherStopEvent"]
 
@@ -73,16 +79,25 @@ class WeatherStopEvent:
         days: The days with a stop, in order, each once, of one month.
         pending_hours: Hours of integration of earlier months the employer
             advanced and INPS has not authorised yet: they use up the hours
-            the CCNL makes it advance (Edilizia ANCE Art. 9: 150).
+            the CCNL makes it advance (Edilizia ANCE Art. 9: 150).  Of a
+            building site alone, as the two below are of a farm.
+        days_in_year: Days of CISOA the worker had in the year before these;
+            ``None`` when not stated.  Those INPS paid from July 2026 do not
+            count.
+        other_cause: The days are of a cause of the CISOA other than the weather
+            (L. 457/1972 art. 8: neither the employer's nor the worker's fault).
 
     Raises:
         InvalidInputError: When there is no day, the days are out of order,
-            repeated or of more than one month, or ``pending_hours`` is
-            negative.
+            repeated or of more than one month, ``pending_hours`` is negative,
+            ``days_in_year`` is not a whole number from 0 or ``other_cause`` is
+            not a bool.
     """
 
     days: tuple[WeatherStopDay, ...]
     pending_hours: Decimal = _ZERO
+    days_in_year: int | None = None
+    other_cause: bool = False
 
     def __post_init__(self) -> None:  # noqa: D105
         item = items_of_type(WeatherStopDay, feature=FEATURE)
@@ -101,6 +116,9 @@ class WeatherStopEvent:
             feature=FEATURE,
             minimum=_ZERO,
         )
+        name = "WeatherStopEvent.days_in_year"
+        require_int(self.days_in_year, name, feature=FEATURE, minimum=0, optional=True)
+        require_bool(self.other_cause, "WeatherStopEvent.other_cause", feature=FEATURE)
 
     @property
     def event_date(self) -> date:

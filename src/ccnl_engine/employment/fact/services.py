@@ -33,6 +33,7 @@ from ccnl_engine.compensation.equalisation.issues import equalisation_issues
 from ccnl_engine.compensation.legacy_section.services import section_issues
 from ccnl_engine.compensation.option_element.issues import option_element_issues
 from ccnl_engine.compensation.presence.issues import presence_issues
+from ccnl_engine.compensation.provincial_pay.rules import provincial_wage_issue
 from ccnl_engine.compensation.seasonal.services import seasonal_rate_issue
 from ccnl_engine.compensation.seasonal.validators import (
     seasonal_business_issue,
@@ -257,6 +258,7 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         *piecework_issues(ctx),
         *presence_issues(ctx),
         provincial_issue(ctx),
+        provincial_wage_issue(ctx),
         premium_issue(ctx),
         seasonal_rate_issue(ctx),
         seasonal_rate_excluded_issue(ctx),

@@ -124,3 +124,16 @@ def test_an_invalid_advance_paid_is_rejected(
     with pytest.raises(InvalidInputError) as raised:
         TfrAdvancePaid(day, amount)  # type: ignore[arg-type]
     assert raised.value.field == field
+
+
+@pytest.mark.parametrize("name", ["taxable", "tax"])
+@pytest.mark.parametrize("value", [Decimal(-1), Decimal("0.001"), 1, Decimal("50.01")])
+def test_the_tax_of_an_advance_is_within_it(name: str, value: object) -> None:
+    """Below zero, below the cent, no Decimal or above the 50 paid."""
+    day = date(2026, 1, 20)
+    with pytest.raises(InvalidInputError) as raised:
+        TfrAdvancePaid(day, Decimal(50), **{name: value})  # type: ignore[arg-type]
+    assert raised.value.field == f"TfrAdvancePaid.{name}"
+    assert raised.value.feature == "employment_facts"
+    whole = TfrAdvancePaid(day, Decimal(50), Decimal(50), Decimal(50))
+    assert (whole.taxable, whole.tax) == (Decimal(50), Decimal(50))

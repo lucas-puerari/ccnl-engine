@@ -7,6 +7,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ccnl_engine.absence.insured.weather.farm.models import FarmGuarantee
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
@@ -24,6 +25,7 @@ class WageGuaranteeRates(BaseModel):
             building, gross of ``worker_share``, by year: that of art. 3 cc.
             5-bis and 6, and a fifth more (L. 549/1995 art. 2 c. 17).
         worker_share: Share INPS takes off it, 5.84% (L. 41/1986 art. 26).
+        farm: The days the CISOA covers, at the same ``rate`` and ``worker_share``.
         provenance: Source of the measures.
     """
 
@@ -32,6 +34,7 @@ class WageGuaranteeRates(BaseModel):
     rate: _Share
     weather_maximum: TimeSeries
     worker_share: _Share
+    farm: FarmGuarantee
     provenance: RuleProvenance
 
 

@@ -192,7 +192,8 @@ class CCNLWorkRules(BaseModel):
     probation; ``fixed_term_probation`` the longest probation of a fixed term;
     ``study_permits`` the hours of the paid study permits (Commercio
     arts. 169, 174 and 95); ``tfr_advance`` the advance on the TFR a worker
-    may ask for (Lavoro domestico art. 41 c. 2);
+    may ask for (Lavoro domestico art. 41 c. 2); ``monthly_tfr`` the clause that
+    pays the TFR of a seasonal fixed term with the month (OTD, Allegato 14);
     ``presence_work`` the work asked for in a night of presence (art. 11 c. 2);
     ``piecework`` the profit guaranteed to a worker paid by piecework;
     ``crew_cover`` the pay of an absent member shared by the crew;
@@ -261,6 +262,7 @@ class CCNLWorkRules(BaseModel):
     part_time_pay: PartTimePay | None = None
     fixed_term_probation: FixedTermProbation | None = None
     tfr_advance: TfrAdvanceRule | None = None
+    monthly_tfr: RuleProvenance | None = None
     presence_work: PresenceWork | None = None
     piecework: PieceworkRules | None = None
     crew_cover: CrewCover | None = None

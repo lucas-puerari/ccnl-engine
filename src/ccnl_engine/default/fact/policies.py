@@ -189,6 +189,17 @@ FACT_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown TFR accrued by the imported runs: a termination whose TFR the "
         "engine computes has a missing_fact tfr_quotas blocker",
     ),
+    **{
+        f"TfrAdvancePaid.{name}": requires_fact(
+            "termination_tfr",
+            f"opening_balances.tfr_quotas.advances.{name}",
+            _REPORTED,
+            f"unknown {name} of an advance of the year: the separate tax of a "
+            "later advance or of the TFR the engine computes (art. 19 c. 4 TUIR) "
+            "has a missing_fact advances blocker",
+        )
+        for name in ("taxable", "tax")
+    },
     "TfrQuotaYtd.advances": absence_is_fact(
         "no advance on the TFR was paid in the year"
     ),

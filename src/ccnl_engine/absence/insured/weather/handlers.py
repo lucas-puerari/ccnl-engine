@@ -22,6 +22,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.handlers import _INTEGRATION, _span
 from ccnl_engine.absence.insured.posting.services import post_lines
+from ccnl_engine.absence.insured.weather.farm.handlers import farm_stop
 from ccnl_engine.absence.insured.weather.inputs import FEATURE
 from ccnl_engine.absence.insured.weather.rules import month_hours, stop_pay
 from ccnl_engine.decision.models import (
@@ -90,9 +91,15 @@ def _check(event: WeatherStopEvent, terms: WeatherTerms, workable: Decimal) -> N
     """Refuse the stops the clause or the month does not hold.
 
     Raises:
-        InvalidInputError: When a day is of a stop too short to be counted, or
-            the hours are more than those of the month.
+        InvalidInputError: When a day is of a stop too short to be counted,
+            the hours are more than those of the month, or the event states
+            what only the CISOA of a farm reads.
     """
+    if event.other_cause or event.days_in_year is not None:
+        farm = "other_cause" if event.other_cause else "days_in_year"
+        name = f"WeatherStopEvent.{farm}"
+        msg = f"{name}: only for the CISOA of a farm worker, not for a building site"
+        raise InvalidInputError(msg, field=name, feature=FEATURE)
     field = "WeatherStopEvent.days"
     short = [x.day for x in event.days if x.hours <= terms.rules.uncounted_hours]
     if short:
@@ -135,7 +142,7 @@ def _decision(
 
 
 def _handle_weather_stop(event: WeatherStopEvent, ctx: _EventHandlerCtx) -> EventEffect:
-    """Pay the stops of the month of the run.
+    """Pay the stops of the month of the run, those of a farm apart.
 
     Returns:
         The two lines, the TFR of the hours, the decision and the issues;
@@ -143,6 +150,9 @@ def _handle_weather_stop(event: WeatherStopEvent, ctx: _EventHandlerCtx) -> Even
     """
     insured = ctx.insured
     _span(event, insured, FEATURE)
+    rules = None if insured is None else insured.rules
+    if insured is not None and rules is not None and rules.farm_stop is not None:
+        return farm_stop(event, insured, rules.farm_stop, ctx)
     terms = None if insured is None else insured.weather
     if insured is None or insured.employed is None or terms is None:
         return _nothing(

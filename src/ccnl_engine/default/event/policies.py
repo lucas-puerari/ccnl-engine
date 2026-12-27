@@ -174,6 +174,7 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
         "(Federmeccanica art. 6: 85% of the hour): the run has a missing_fact "
         "travel_hours blocker; other CCNLs do not read them",
     ),
+    "TfrAdvanceEvent.amount": absence_is_fact("the advance is the run's own quota"),
     "TerminationTFREvent.amount": absence_is_fact(
         "the engine computes the TFR due: the fund, the quotas of the year and "
         "the revaluation (art. 2120 c.c.)"

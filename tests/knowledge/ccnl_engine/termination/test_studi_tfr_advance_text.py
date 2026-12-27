@@ -4,8 +4,8 @@
 chiedere al datore di lavoro una anticipazione non superiore al 70%", for the
 health expenses, the first home, the optional leave for maternity and the
 training leave, "una sola volta nel corso del rapporto".  The studio withholds
-tax: the advance is paid out of the run and stated in the fund, whose taxation
-the end of the employment settles (art. 2120 c. 9 c.c., art. 19 c. 4 TUIR).
+tax: the run that pays the advance taxes it apart, and the end of the employment
+settles that tax with the one of the whole (art. 2120 c. 9 c.c., art. 19 c. 4 TUIR).
 
 Level 3 hired in January 2016 who leaves on 31 January 2026: 1,772.37 with three
 scatti, a twelfth of the 13th and seven of the 14th, so 2,953.95 / 13.5 = 218.81,
@@ -22,8 +22,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.errors import OutOfScopeError
-from ccnl_engine.events import TerminationTFREvent, TfrAdvanceEvent
+from ccnl_engine.events import BonusEvent, TerminationTFREvent, TfrAdvanceEvent
 from ccnl_engine.inputs import EmploymentPeriod, TerminationCause, TfrFundBalance
 from ccnl_engine.ledger.models import AccountKind
 from tests.knowledge.ccnl_engine.employment.builders import commercio_run
@@ -87,11 +86,24 @@ def test_the_advance_comes_off_the_tfr(
 
 
 def test_the_advance_is_not_paid_in_the_run() -> None:
-    """The refusal names the facts of the fund that state it."""
-    fund = TfrFundBalance(2025, Decimal(15000), advances=Decimal(0))
+    """One paid before and stated in the fund is not paid again by a run."""
+    fund = TfrFundBalance(
+        2025, Decimal(8000), revaluations=Decimal(1000), advances=Decimal(7000)
+    )
+    result = _january(BonusEvent(date(2026, 1, 20), Decimal(10)), fund)
 
-    with pytest.raises(OutOfScopeError) as refused:
-        _january(TfrAdvanceEvent(date(2026, 1, 20), Decimal(7000)), fund)
+    assert _posted(result, AccountKind.TFR_SETTLEMENT) == 0
 
-    assert refused.value.reason == "tfr_advance_separate_taxation"
-    assert "TfrFundBalance.advances" in str(refused.value.remediation)
+
+def test_the_advance_paid_in_the_run() -> None:
+    """7,000.00 of 15,203.13 hold 460.43 of revaluations: 6,539.57 at 23%.
+
+    14,203.13 over 121 months, times 12, are 16,902.90 a year, in the first bracket.
+    """
+    fund = TfrFundBalance(
+        2025, Decimal(15000), revaluations=Decimal(1000), advances=Decimal(0)
+    )
+    result = _january(TfrAdvanceEvent(date(2026, 1, 20), Decimal(7000)), fund)
+
+    assert _posted(result, AccountKind.TFR_SETTLEMENT) == Decimal(7000)
+    assert _posted(result, AccountKind.SEPARATE_TAX) == Decimal("1504.10")

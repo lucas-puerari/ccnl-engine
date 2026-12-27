@@ -116,7 +116,7 @@ the year, or one above 70%, is paid with a notice. Level B super convivente
 with a fund of €1,000.00 and an advance of €700.00 on 20 January 2026: at an
 end on 31 March the €300.00 left are revalued by 1.4373% and the €700.00 by
 the 0.3630% of January, €6.85 instead of €14.37. See
-[Advance during the employment](pay-components.md#advance-during-the-employment).
+[TFR advance](work-rules-taxed-events.md#tfr-advance-during-the-employment).
 
 ## Leaves of a domestic worker
 

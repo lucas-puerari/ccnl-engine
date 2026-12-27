@@ -25,9 +25,6 @@ class HourlyBase:
         individual: ``included`` when the worker's individual elements
             are among :attr:`components`, ``not_included`` when the CCNL
             leaves them out, ``none`` without any.
-        direct: Whether the rate is printed as an hourly minimum, rather
-            than derived from monthly pay. The monthly and divisor fields
-            are placeholders in that case and are not reported as inputs.
         hour_only: Monthly pay of the hour a maggiorazione does not count.
     """
 
@@ -37,7 +34,6 @@ class HourlyBase:
     method: HourlyBaseMethod
     components: tuple[tuple[str, Decimal], ...]
     individual: str = "none"
-    direct: bool = False
     hour_only: Decimal = Decimal(0)
 
     @property
@@ -92,13 +88,6 @@ class HourlyBase:
             The method, each component, the monthly sum, the divisor, the
             rate and the individual elements left out.
         """
-        if self.direct:
-            return {
-                "hourly_base_method": self.method.value,
-                "hourly_minimum": self.rate,
-                "hourly_base_rate": self.rate,
-                "individual_elements": self.individual,
-            }
         return {
             "hourly_base_method": self.method.value,
             **{f"hourly_base[{name}]": amount for name, amount in self.components},

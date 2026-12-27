@@ -56,7 +56,6 @@ from ccnl_engine.working_time.hourly.components import (
     week_mismatch,
     with_hourly_rates,
 )
-from ccnl_engine.working_time.hourly.direct import direct_hourly_base
 from ccnl_engine.working_time.hourly.validators import reject_underived
 from ccnl_engine.working_time.supplement.models import (
     HourlyBaseMethod,
@@ -247,21 +246,7 @@ class HourlyTerms:
             The hourly base; the event is rejected (``reject_underived``)
             when it cannot be derived on ``day``, or when the worker has
             individual elements and the CCNL rule on them is not verified.
-            A directly printed hourly floor is used only for dates and levels
-            explicitly present in the sub-sector's table.
         """
-        direct = direct_hourly_base(
-            self.supplements,
-            self.level_code,
-            self.chain,
-            day,
-            field,
-            feature,
-            method,
-            reject_underived,
-        )
-        if direct is not None:
-            return direct
         parts = self._parts(day)
         if isinstance(parts, str):
             reject_underived(field, feature, day, parts)

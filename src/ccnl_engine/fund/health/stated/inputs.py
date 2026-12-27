@@ -28,10 +28,13 @@ class FundRateBase(StrEnum):
         MINIMUM: The paga base and the allowances the fund names (Commercio:
             contingenza and EDR, terzo elemento nazionale).
         MONTHLY_PAY: The whole gross pay of the run.
+        INPS_PAY: The pay the INPS contributions are due on (operai agricoli
+            art. 88: INPS or the provincial body collects it with them).
     """
 
     MINIMUM = "minimum"
     MONTHLY_PAY = "monthly_pay"
+    INPS_PAY = "inps_pay"
 
 
 @dataclass(frozen=True, slots=True)
