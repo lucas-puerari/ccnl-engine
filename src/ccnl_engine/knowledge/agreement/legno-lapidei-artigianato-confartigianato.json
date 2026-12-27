@@ -1058,6 +1058,29 @@
           "DECLARED READING: retain the earlier service of an ongoing apprentice, so a January 2024 hire earns EUR 8 monthly from the first biennium in January 2026; EUR 96 more in 2026 than starting service only in 2025."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-sickness-tfr",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 signed CCNL art. 49 PDF pp. 48-49, art. 87 PDF p. 69 and art. 92 PDF pp. 71-72, checked 2026-12-27T13:05:09+01:00",
+        "checked": [
+          "wood operative sickness waiting days only when duration >7, stone >6; wood 34% and stone 45% of net daily wage on days 181-270",
+          "office gross through 180 days and net replacement thereafter",
+          "wood office TFR base divided by 13.5 for a 2026 hire, including earned thirteenth"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "Manual wood post-1990 TFR example passes but the art. 92 row remains open for its older cohorts; no new TFR rule is claimed."
+        ],
+        "outcome": "flagged"
       }
     ]
   },
@@ -7470,7 +7493,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "c79d08da984ae250043556efd7c67837fee3edc7c22ec4db96b814115c089f9b",
+    "source_hash": "c83e727899e45ee0eb4ef38eee79e225efc7ca9459b2f788cd911233ff01ce8f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

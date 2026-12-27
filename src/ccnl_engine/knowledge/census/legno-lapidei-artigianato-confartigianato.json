@@ -966,9 +966,10 @@
       "discriminant": "stone_impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.sickness_rules_by_category",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add lapidei impiegato special 45% late sick allowance and exact payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_office_sickness_changes_from_gross_to_net[lapidei-0.45]"
+      ]
     },
     {
       "id": "sickness_stone_operai",
@@ -981,9 +982,10 @@
       "discriminant": "stone_operai",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.sickness_rules_by_category.operaio",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collected test only checks returned category rate; must test >6 day carenza and net basis to mark implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_manual_sickness_waiting_and_late_days[lapidei-6-7-0.45]"
+      ]
     },
     {
       "id": "sickness_wood_impiegati",
@@ -996,9 +998,10 @@
       "discriminant": "wood_impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.sickness_rules_by_category.impiegato",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test full gross pay first six months and 34% net through day 270."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_office_sickness_changes_from_gross_to_net[legno-0.34]"
+      ]
     },
     {
       "id": "sickness_wood_operai",
@@ -1011,9 +1014,10 @@
       "discriminant": "wood_operai",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.sickness_rules_by_category.operaio",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test conditional carenza >7 days, net integration to day 180 and 34% through day 270."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_manual_sickness_waiting_and_late_days[legno-7-8-0.34]"
+      ]
     },
     {
       "id": "study_leave_courses",
@@ -1193,9 +1197,10 @@
       "discriminant": "wood_impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify TFR base and accrual for impiegati with exact payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_tfr_text.py::test_wood_tfr_includes_the_earned_thirteenth_at_full_rate[office]"
+      ]
     },
     {
       "id": "termination_tfr_wood_operai",
