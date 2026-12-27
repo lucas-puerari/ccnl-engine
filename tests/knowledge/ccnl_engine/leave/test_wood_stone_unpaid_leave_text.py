@@ -73,8 +73,9 @@ def test_educational_leave_excludes_wages_ferie_and_tfr(
     """Art. 60 p. 63: a whole unpaid month preserves only the job.
 
     At wood D EUR 1,639.71 or stone 5 EUR 1,718.71 in March 2026,
-    zero paid work yields zero wage, zero TFR on that wage, and zero
-    ferie rather than 160/12/8 = 1.6667 days.
+    the stated unpaid absence excludes contractual TFR accrual and ferie
+    rather than earning 160/12/8 = 1.6667 days. This test does not
+    establish the final net wage on a whole-month absence.
     """
     result = commercio_run(
         AbsenceEvent(
