@@ -1072,6 +1072,28 @@
       "requirement_ids": [
         "unpaid_absence_hour"
       ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "termination_accrual",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 37,
+      "quote": "In caso di licenziamento o di dimissioni al lavoratore spetterà il pagamento delle ferie in proporzione dei dodicesimi maturati.",
+      "requirement_ids": [
+        "annual_leave_termination_accrual"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "termination_rol",
+      "clause": "Art. 37",
+      "text": 0,
+      "page": 36,
+      "quote": "Tali permessi verranno utilizzati nel corso dell'anno; nel caso essi non siano del tutto o in parie utilizzati saranno direttamente retribuiti al lavoratore entro il 31 gennaio dell'anno successivo",
+      "requirement_ids": [
+        "paid_leave_termination_rol"
+      ]
     }
   ],
   "exclusions": [

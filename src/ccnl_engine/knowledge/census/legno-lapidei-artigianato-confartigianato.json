@@ -1577,6 +1577,40 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_wood_stone_unpaid_text.py::test_unpaid_hour_uses_174_hourly_divisor"
       ]
+    },
+    {
+      "id": "annual_leave_termination_accrual",
+      "institute": "annual_leave",
+      "variant": "termination_accrual",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 41"
+      },
+      "discriminant": "termination_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_and_rol_left_at_resignation_are_paid",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_month_credit_requires_more_than_fifteen_days[16-105.11]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_month_credit_requires_more_than_fifteen_days[17-0]"
+      ]
+    },
+    {
+      "id": "paid_leave_termination_rol",
+      "institute": "paid_leave",
+      "variant": "termination_rol",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 37"
+      },
+      "discriminant": "termination_rol",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.termination",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_and_rol_left_at_resignation_are_paid"
+      ]
     }
   ]
 }
