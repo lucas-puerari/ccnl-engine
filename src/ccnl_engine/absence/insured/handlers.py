@@ -246,7 +246,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     holidays, asked = injury_holidays(
         rules,
         span,
-        event.injury_on + timedelta(days=terms.rates.injury.carenza_days),
+        event.injury_on + timedelta(days=terms.injury_rates.carenza_days),
         terms.employer,
         terms.category,
         terms.sunday_holidays,

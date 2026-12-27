@@ -56,7 +56,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "SALARY MODEL: conglobated retribuzione tabellare minima (levels 1-6). Single base_salary per level with no separate contingenza or EDR columns in the lavoro-economia.it table (consistent with A011 agricultural model). Level 1Q additionally carries an indennità di funzione of 100.00 EUR/month, additive to the base tabellare (source: lavoro-economia.it/ccnl/ccnl.aspx?c=3 showing 1Q total=1888.38 'with function allowance', decomposed as base 1788.38 + IND_FUN 100.00)."
+        "text": "SALARY MODEL: the national Table 1 supplies one conglobated minimum by level, not the complete territorial stipendio contrattuale. Art. 31 expressly lists minimo, contingenza, EDR and territorial integrative minimum as separate components; the caller must supply missing territorial components for the relevant province. Example: EUR 1217.23 at level 6 without a stated territorial component versus EUR 1317.23 when the caller states EUR 100.00. Level 1Q additionally carries the art. 18 function allowance EUR 100.00 for fourteen months."
       },
       {
         "kind": "info",
@@ -96,7 +96,7 @@
       },
       {
         "kind": "info",
-        "text": "INPS CONTRIBUTION BASE. The retribuzione convenzionale regime (INPS annual decree) applies to operai agricoli OTD/OTI (braccianti), NOT to impiegati agricoli. For impiegati OTI, contributions are computed on actual contractual salary pursuant to DL 338/1989 Art. 1 minimale (contribution base cannot fall below CCNL minimum). The engine applies rates to actual gross salary, which is correct for impiegati. Source: INPS Circ. 43/2026 covers operai only; standard regime applies to impiegati. (Confirmed by confagricolturapadova.it/wp-content/uploads/2020/02/Contributi_minimi_2020.pdf, laprevidenza.it.)"
+        "text": "INPS CONTRIBUTION BASE: operai agricoli use their separate regime, not the impiegati base. For impiegati the 2026 statutory daily minimum is EUR 67.84 (contribution/2026/agricoltura.json): 26 days give EUR 1763.84, greater than the national level 6 EUR 1217.23. The engine charges employee INPS EUR 155.94 and employer INPS EUR 452.11 on that minimum in a whole month, not on EUR 1217.23. ENPAIA previdenza, injury premium and ENPAIA TFR-fund contributions are NOT contained in those INPS rates or the shared contribution file and are not posted as contributions; see the report for the missing amounts."
       },
       {
         "kind": "simplification",
@@ -139,7 +139,7 @@
       },
       {
         "kind": "info",
-        "text": "SICKNESS (Art. 39 A, CCNL 18 giugno 2024, PDF pp. 39-40, https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf, sha256 94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076): comporto of 12 months; full pay for 3/5/6 months and half pay for 3/5/6 months by seniority (under 5 years, 5 to 10, over 10), the sick periods summed over 12 months. Modelled as sickness_rules.cumulation over a 1-year window, months of 30 days; how the comporto itself sums the episodes is not stated, and 365 days within one year end it only after a whole year of sickness."
+        "text": "SICKNESS (Art. 39 A, CCNL 18 giugno 2024, PDF pp. 39-40, https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf, sha256 94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076): comporto of 12 months; full pay for 3/5/6 months and half pay for 3/5/6 months by seniority (under 5 years, 5 to 10, over 10), the sick periods summed over 12 months. Modelled as sickness_rules.cumulation over a 1-year window, months of 30 days; how the comporto itself sums the episodes is not stated, and 365 days within one year end it only after a whole year of sickness. The day_until bounds 181/301/361 are exclusive: the last half-pay days are 180/300/360; no extra day is paid."
       },
       {
         "kind": "source",
@@ -151,7 +151,23 @@
       },
       {
         "kind": "source",
-        "text": "Fraction of a month of the extra-month ratei: Art. 35 of the CCNL of 18 June 2024 makes the 13th and 14th 'frazionabili in dodicesimi' for a year begun or ended in its course, without saying when a fraction of a month counts; so did art. 34 of 2021 and art. 31 of 2017 (footnote 9 concerns resident workers). The engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable. A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule)."
+        "text": "Fraction of a month of the extra-month ratei: Art. 35 of the CCNL of 18 June 2024 makes the 13th and 14th 'frazionabili in dodicesimi' for a year begun or ended in its course, without saying when a fraction of a month counts; so did art. 34 of 2021 and art. 31 of 2017 (footnote 9 concerns resident workers). The recorded reading (more than 15 days, not 15) counts a fraction as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule)."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 22: four former festivities normally grant rest, EUR 0.00 extra; to take EUR 1/26 instead, the caller states a HolidayWorkEvent for the date with supplement_amount=0. Ascension and Corpus Domini are movable."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 39 B declared reading: ENPAIA advance is posted in the existing INAIL-labelled work injury line (e.g. EUR 43.70 for one day at level 6); it is treated as an insurer indemnity outside employer INPS but inside ordinary IRPEF (EUR 43.70 of taxable indemnity, about EUR 10.05 at 23% before credits); this tax treatment is uncertain for ENPAIA. The worker must refund the advance after ENPAIA pays: the refund is not automatically posted (EUR 43.70 for that day). The first three days are treated as the injury day plus two waiting days; ratei on waiting days are not separately paid (EUR 7.80 per day at level 6). The injury-day ratei also do not enter the normal day wage (EUR 7.80). This must be reconciled with ENPAIA tax and settlement evidence."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 17 higher duties become definitive after two continuous months, EXCEPT temporary quadri duties: Art. 18(c) requires three months. The caller changes the level after the applicable threshold. The cash difference for ten level 5 days at level 6 in March 2026 is EUR 23.61 (rounded segments). Art. 54: ENPAIA, not the employer or an INPS treasury fund, holds and pays the TFR (EUR 81.35 accrual in the example month). The internal TFR ledger does not direct the remittance."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 56 has no numeric maximum for cumulative war credit. The conventional_seniority_max_months value 1200 (100 years) is a technical ceiling, not a contractual limit: additional service beyond it does not change the highest notice band (EUR 0.00 difference), but the caller checks unusually large credits manually."
       }
     ]
   },
@@ -2635,7 +2651,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "f0db41da81b77d816f728beb260ef6d87edd38668866fcdafcf15faafe41fefb",
+    "source_hash": "9374d1379fc5ed3b60b5eae41e06571d45b684398047992fc12b6dc937ba07f8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4029,7 +4045,8 @@
           "effective_from": "2024-07-01",
           "verification_status": "unverified"
         }
-      }
+      },
+      "conventional_seniority_max_months": 1200
     },
     "sunday_holidays": {
       "holidays": [
@@ -4061,7 +4078,14 @@
           "effective_from": "2024-07-01",
           "verification_status": "unverified"
         }
-      }
+      },
+      "former_days": [
+        "03-19",
+        "ascension",
+        "corpus_domini",
+        "06-29"
+      ],
+      "former_days_on_request": true
     },
     "capability_basis": {
       "shift_work": {
@@ -4195,6 +4219,50 @@
             "verification_status": "unverified"
           }
         }
+      },
+      "injury": {
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+              "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+              "published_on": "2024-06-18",
+              "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+            },
+            "page": "40",
+            "section": "Art. 39 B",
+            "quote": "dal 4° al 90° giorno di assenza, l'indennità giornaliera è per l'80 per cento a carico del Fondo ENPAIA e per il restante 20 per cento a carico del datore di lavoro"
+          },
+          "transformation": "ENPAIA replaces INAIL for agricultural staff; daily pay is the monthly pay /26 plus two extra-month twelfths. The employer advances the ENPAIA share.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T10:59:12+01:00",
+            "effective_from": "2024-07-01",
+            "verification_status": "unverified"
+          }
+        },
+        "insurer_waiting_days": 2,
+        "insurer_bands": [
+          {
+            "day_from": 3,
+            "rate": "0.8"
+          },
+          {
+            "day_from": 90,
+            "rate": "1"
+          }
+        ],
+        "insurer_daily_divisor": 26,
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "average_pay": true,
+        "advanced": true,
+        "advanced_to_recovery": true,
+        "insurer_until_months": 24
       }
     }
   },

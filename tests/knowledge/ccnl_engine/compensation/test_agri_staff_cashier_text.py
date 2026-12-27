@@ -2,7 +2,7 @@
 
 Only ongoing cash handling qualifies, whether it is the worker's sole job or
 combined with other work. The payment is indivisible in a month and is not
-part of remuneration. Absence exceeding a month is not yet encoded.
+part of remuneration. For an absence exceeding a month the caller omits the role.
 """
 
 from datetime import date
@@ -51,3 +51,8 @@ def test_cashier_receives_forty_five_only_in_regular_month() -> None:
     """Art. 36: 45 EUR monthly; twelve payments, not fourteen."""
     assert _run(cashier=True) - _run(cashier=False) == Decimal("45.00")
     assert _run(cashier=True, extra=True) - _run(cashier=False, extra=True) == 0
+
+
+def test_a_month_of_long_absence_without_cashier_role() -> None:
+    """The caller omits the role for this month; none of EUR 45 is paid."""
+    assert _run(cashier=False) == Decimal("1217.23")

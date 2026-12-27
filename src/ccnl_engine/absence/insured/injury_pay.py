@@ -21,6 +21,7 @@ from ccnl_engine.absence.insured.injury_integration import (
     holiday_extra,
     part_integration,
 )
+from ccnl_engine.absence.insured.insurer.services import insured_last
 from ccnl_engine.absence.insured.payer.rules import advanced_part
 from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
 from ccnl_engine.absence.insured.waiting.rules import (
@@ -85,13 +86,18 @@ def injury_pay(
     owed_waiting = pay.owed(*waiting)
     carenza = money(waiting_pay(rules, law, pay, injury_on, waiting, off))
     indemnified_from = max(after, waiting_end + timedelta(days=1))
+    basis = (
+        pay.monthly / Decimal(rules.insurer_daily_divisor)
+        if rules is not None and rules.insurer_daily_divisor is not None
+        else monthly_daily(pay, hourly_divisor, weekly_hours, rates)
+    )
     daily = counted_daily(
         rules,
-        monthly_daily(pay, hourly_divisor, weekly_hours, rates),
+        basis,
         pay.extra_months,
         stated_ratei,
     )
-    days = _days(indemnified_from, last)
+    days = _days(indemnified_from, insured_last(injury_on, last, rules))
     insured = rules is None or rules.inail_indemnity
     shares = {
         day: rates.rate_on((day - injury_on).days) * daily

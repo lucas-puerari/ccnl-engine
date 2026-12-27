@@ -30,6 +30,7 @@ from ccnl_engine.decision.models import (
 from ccnl_engine.leave.inputs import LeaveTakenEvent
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.sickness.models import SicknessEpisode
+from ccnl_engine.working_time.inputs import HolidayWorkEvent
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -130,10 +131,16 @@ def _former(ctx: RunContext, clause: SundayHolidayPay) -> _Found:
     away = _sick_days(ctx) | absent_days(events, month) | ferie
     patron = _patron(ctx)
     dated = ((code, day_of(code, month[0].year)) for code in clause.former_days)
+    paid = (
+        {event.event_date for event in events if isinstance(event, HolidayWorkEvent)}
+        if clause.former_days_on_request
+        else None
+    )
     return [
         (code, day)
         for code, day in dated
         if month[0] <= day <= month[1]
+        and (paid is None or day in paid)
         and day != patron
         and day not in away
         and employed(ctx, day)
@@ -187,7 +194,7 @@ def former_day_issue(
         A notice that does not block, naming the days paid; ``None`` without
         one, or with a permit stated in the place of each.
     """
-    if clause is None or not clause.former_days:
+    if clause is None or not clause.former_days or clause.former_days_on_request:
         return None
     permits = ctx.request.holidays_as_permit
     days = [(c, d) for c, d in _former(ctx, clause) if c not in permits]
