@@ -1916,6 +1916,27 @@
           "Six-month route requires deposited attendance certificate; ordinary F maximum remains twelve calendar months. Caller sets the effective level explicitly."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-marriage-settlement",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 CCNL art. 50 marriage leave, p. 50; 2026-12-27T15:16:14.608579+00:00",
+        "checked": [
+          "census.marriage_leave_all"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "15 consecutive calendar days, 80 hours including INPS, are available only outside probation; census now states that limitation. No new payslip amount is computed."
+        ],
+        "outcome": "flagged"
       }
     ]
   },
@@ -9024,7 +9045,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "12db148313b13cc2233d9bc4a8ef40d568f3e0206f8965538a8c1bed98c695bf",
+    "source_hash": "6d119fa1ebea6394365265dc31bdb93a1e76c7c6abf1baf66918eb1cdaee0a6a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

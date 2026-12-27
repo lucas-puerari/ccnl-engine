@@ -533,7 +533,7 @@
       "calculation": "marriage_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 50, 2014 CCNL PDF p. 50: \"un congedo matrimoniale di 15 giorni consecutivi di calendario remunerati con la retribuzione di fatto (pari ad 80 ore) comprensiva di quanto corrisposto dall'INPS\": paid leave of a monthly-paid worker, with the INPS share included rather than added; the monthly wage and accruals continue without a separate additional wage item."
+      "remediation": "Art. 50, 2014 CCNL PDF p. 50: \"un congedo matrimoniale di 15 giorni consecutivi di calendario remunerati con la retribuzione di fatto (pari ad 80 ore) comprensiva di quanto corrisposto dall'INPS\": paid leave of a monthly-paid worker, with the INPS share included rather than added; the monthly wage and accruals continue without a separate additional wage item. Eligibility is expressly limited to a worker NOT in probation (\"non in prova\"); caller must not attribute the contractual 80 paid hours during probation. No contractual marriage-leave payment is due in probation; wages for time actually worked are unaffected."
     },
     {
       "id": "maternity_supplement_100_net",
