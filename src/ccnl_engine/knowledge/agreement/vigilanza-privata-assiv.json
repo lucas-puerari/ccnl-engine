@@ -1882,6 +1882,27 @@
           "A committee member retains EUR 16.98 for two authorised meeting hours at level 4 in April 2026; the signed text caps paid meeting leave at 70 hours per year."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-assiv-termination-ferie",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-27 18:32:42 +0100; 2013 arts. 85 and 87 pp. 60-61 and art. 115 p. 79, one month and a fifteen-day fraction at exit.",
+        "checked": [
+          "census.annual_leave_termination_accrual"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "The signed text awards 25 days a year on the 5+1 rota and credits only fractions of a month exceeding 15 days. One full April month settles unused ferie at 25/12 x EUR 1,468.88/26 = EUR 117.70; fifteen days settle EUR 0."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -4223,7 +4244,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "0f0fd7cc1dcec822dc95edf852bf18b26b1f63fccd32c4db2416d7f33659acb9",
+    "source_hash": "230f76fa91a642178e4382e39fc7e76ad98ed6070da855f8b352b49cbce6e2b8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

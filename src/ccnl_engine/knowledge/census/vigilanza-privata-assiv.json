@@ -81,7 +81,8 @@
       "calculation": "leave termination",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/working_time/test_assiv_hv17_texts.py::test_the_ferie_accrue_and_settle[vigilanza-privata-assiv-None-26]"
+        "tests/knowledge/ccnl_engine/termination/test_assiv_ferie_end_text.py::test_ferie_left_at_the_end_of_a_full_month",
+        "tests/knowledge/ccnl_engine/termination/test_assiv_ferie_end_text.py::test_no_month_of_ferie_for_fifteen_days_of_service"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
