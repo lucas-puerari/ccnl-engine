@@ -2405,6 +2405,22 @@
           "Clause 10 grants the RSU 1.5 paid hours per employee per year; clause 12 separately grants the named signatory associations half an hour per employee, normally used by delegated RSU members. Added the second pool and 24-hour normal request condition. For 20 employees that is 30 plus 10 collective hours, not two personal hours. At D EUR 2,162.08 / 173, one approved hour preserves EUR 12.50 before and after rather than creating new pay; an unauthorized absence does not qualify. No automatic payroll change without approval."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-fixed-term-sickness-cap-choice",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed Art. 2 c. 26 p. 24 and Art. 39 cc. 7–17 pp. 65–67 at 2026-12-27T18:59:20+01:00; settle 2-notes-and-rows 35 only.",
+        "checked": [
+          "census.sickness_fixed_term_comporto"
+        ],
+        "sources": [],
+        "findings": [
+          "Art. 2 c. 26 sets fixed-term retention to one quarter of contract duration (max six months); Art. 39 c. 9 ties sick pay to the retention limits 'sopra indicati'. Declared worker-favourable reference to the limits immediately above in Art. 39 c. 8 rather than importing Art. 2's cap into pay. Under the alternative a D sick day 92 in a 12-month fixed term could lose EUR 55.44 daily after the three-month job-retention cap, if employment has actually ended; declared reading never overrides a real contract end. No engine payout on unstated facts."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -6820,7 +6836,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "684f93068b6b2074f7769574ea2525b277b8fae6f102824db3a5ed3088a764f0",
+    "source_hash": "f3e780a85ca139434f49902a74ca918d18fb6a9618d17e6c684c2236fd8e8846",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
