@@ -183,7 +183,7 @@ percentage: 0.95
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
 !!! note "legno-lapidei-artigianato-confartigianato/null_category_operaio_rate · inps_employer · impact unknown · resolved"
-    LEVEL CATEGORY: all levels left null. Primary source text shows multiple levels map to both operai and impiegati (e.g. level B = 'Impiegati di concetto - Operai specializzati provetti') — this is a genuine one-to-many mapping that the schema cannot represent as a single category value, not a data gap. 2026-artigianato.json applies rate 0.2693 (default/operaio) for null category; impiegato rate 0.2471 not applied to impiegato-eligible levels.
+    LEVEL CATEGORY: the signed classifications give AS and stone 1 only quadri, A and stone 2 only impiegati, F and stone 7 only operai. Those six levels now carry their category. B, CS, C, D, E and stone 3–6 may hold both operai and impiegati; their null category must be supplied by the caller. A null there with no declaration remains provisional, not a licence to assume every worker is an operaio.
 
     **Applies when:** `inps_employer` applies.
 

@@ -157,7 +157,7 @@
       },
       {
         "kind": "info",
-        "text": "CATEGORY: many levels hold both operai and impiegati, so no level states a category: the caller states it for the worker, and the INPS sickness contribution and the clauses by category follow it."
+        "text": "CATEGORY (2018 art. 24 pp. 14–19; 2014 stone art. 24 bis pp. 26–29): wood AS and stone 1 are only quadri, wood A and stone 2 only impiegati, wood F and stone 7 only operai. Those six levels supply their own category, including when the caller omits it; an incompatible declared category is invalid. Wood B, CS, C, D, E and stone 3–6 may hold both categories; for these the caller must state operaio or impiegato for the right category-specific INPS and sickness treatment. Before this correction an omitted category on A/2 was provisionally treated as operaio: on EUR 1,718.71 at stone 5 the two artisan employer rates 26.93% vs 24.71% differ by EUR 38.16 (illustration only; stone 5 itself still needs an explicit category)."
       },
       {
         "kind": "info",
@@ -2206,6 +2206,21 @@
           "coverage.notes.11",
           "coverage.notes.12"
         ]
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-single-category-levels",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Notes-and-rows 13: read complete 2018 art. 24 pp. 14–19 and 2014 stone art. 24 bis pp. 26–29; six single-category levels versus the nine mixed levels.",
+        "outcome": "corrected",
+        "sources": [],
+        "findings": [
+          "AS/1 are quadri; A/2 impiegati; F/7 operai. Previously all fifteen were null, incorrectly treating omission on single-category levels as an assumed operaio. At wood A EUR 2,079.31, employer base rates 26.93% versus 24.71% differ by EUR 46.16 before other contributions; rates are program inputs, not printed in these classifications. Mixed levels still require the actual worker's category."
+        ],
+        "checked": [
+          "coverage.notes.13"
+        ]
       }
     ]
   },
@@ -3677,7 +3692,7 @@
           }
         }
       ],
-      "category": null,
+      "category": "operaio",
       "provenance": {
         "status": "verified",
         "location": {
@@ -5705,7 +5720,7 @@
           }
         }
       ],
-      "category": null,
+      "category": "impiegato",
       "provenance": {
         "status": "verified",
         "location": {
@@ -6043,7 +6058,7 @@
           }
         }
       ],
-      "category": null,
+      "category": "quadro",
       "provenance": {
         "status": "verified",
         "location": {
@@ -6381,7 +6396,7 @@
           }
         }
       ],
-      "category": null,
+      "category": "operaio",
       "ladder": "lapidei",
       "provenance": {
         "status": "verified",
@@ -8076,7 +8091,7 @@
           }
         }
       ],
-      "category": null,
+      "category": "impiegato",
       "ladder": "lapidei",
       "provenance": {
         "status": "verified",
@@ -8415,7 +8430,7 @@
           }
         }
       ],
-      "category": null,
+      "category": "quadro",
       "ladder": "lapidei",
       "provenance": {
         "status": "verified",
@@ -9343,7 +9358,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "82d1c8c4ab9c0c5ae8fc118b717006b3c85a138d1278594881c2470f91adea8e",
+    "source_hash": "56959682c1be42f08742661954c7e1cb91764e1a783f816264029e3322442afb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
