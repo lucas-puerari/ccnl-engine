@@ -1077,6 +1077,17 @@
       "requirement_ids": [
         "military_recall_statutory_treatment"
       ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "public_union_office_service_credit",
+      "clause": "Art. 64",
+      "text": 3,
+      "page": 94,
+      "quote": "Durante l'aspettativa non compete retribuzione alcuna, mentre decorre l'anzianità (non però agli effetti della tredicesima mensilità e del godimento delle ferie), fino ad una durata massima di 2 anni, prolungata a 3",
+      "requirement_ids": [
+        "unpaid_public_union_office_service_credit"
+      ]
     }
   ],
   "exclusions": [

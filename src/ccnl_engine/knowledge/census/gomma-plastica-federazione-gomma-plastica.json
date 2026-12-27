@@ -1537,6 +1537,21 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Signed base Art. 37 c. 2, PDF p. 64: 'Il richiamo alle armi non risolve il rapporto di lavoro, ed il lavoratore ha diritto, oltre che alla conservazione del posto, al trattamento previsto dalle disposizioni in vigore all'atto del richiamo.' The agreement delegates the treatment to whichever external law applies at the date of recall, without defining an employer-paid percentage, cap or duration. No CCNL-specific military_recall indemnity can be encoded from these words alone; statutory insurance requires separately sourced law."
+    },
+    {
+      "id": "unpaid_public_union_office_service_credit",
+      "institute": "unpaid_leave",
+      "variant": "public_union_office_service_credit",
+      "source": {
+        "document_id": "cnel-b371-138012",
+        "section": "Art. 64, PDF p. 94"
+      },
+      "discriminant": "unpaid office leave with seniority accruing except for thirteenth and ferie",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Signed base Art. 64, PDF p. 94: 'Durante l'aspettativa non compete retribuzione alcuna, mentre decorre l'anzianità (non però agli effetti della tredicesima mensilità e del godimento delle ferie), fino ad una durata massima di 2 anni, prolungata a 3'. Unlike Art. 35 unpaid personal leave, service is retained for seniority except the thirteenth and ferie. Test no pay and separate accrual, including scatti and permits; do not model this as a generic unpaid leave that erases all service. EUR 137.06 for one unearned monthly twelfth at level I on the minimum and EUR 30 result substitute: (1614.73 + 30)/12."
     }
   ]
 }
