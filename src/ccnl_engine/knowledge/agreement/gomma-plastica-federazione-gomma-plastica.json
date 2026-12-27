@@ -1699,6 +1699,7 @@
         "scope": "Compared at 2026-12-27T15:59:27+01:00 with signed base Arts. 18-19 PDF p. 45 and Art. 15 PDF p. 41.",
         "checked": [
           "census.base_salary_pay_components",
+          "census.overtime_weekday_41_48",
           "work_rules.sunday_holidays.divisor",
           "work_rules.time_supplements.hourly_base_provenance"
         ],
@@ -1709,7 +1710,7 @@
           }
         ],
         "findings": [
-          "Article 19 c. 1 expressly includes the Q function allowance: a Q shift premium on eight hours at 28% includes 50 / 173 * 8 * 28% = EUR 0.65, not zero. Art. 12 c. 11 makes the EUR 5.16 Saturday TFR exclusion conditional on no different company provision; it is not an absolute prohibition. Article 19 c. 2 also takes the result substitute into holiday pay. No rate changes without a different company rule."
+          "Article 19 c. 1 expressly includes the Q function allowance: a Q shift premium on eight hours at 28% includes 50 / 173 * 8 * 28% = EUR 0.65, not zero. Art. 12 c. 11 makes the EUR 5.16 Saturday TFR exclusion conditional on no different company provision; it is not an absolute prohibition. Article 19 c. 2 also takes the result substitute into holiday pay. Re-read all Art. 12 cc. 1-11 at 2026-12-27T19:25:25+01:00 (gpt-6-sol): c. 8 says 'elementi retributivi', not the statement's typo 'computivi'; its base and amounts were already correct. No rate changes without a different company rule."
         ],
         "outcome": "confirmed"
       },
@@ -6901,7 +6902,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "9da3d2556e91857dbc95371960cb0198671357cb59914a0b3eeb7c927c933fc4",
+    "source_hash": "831c2684e8cd39c2fbb25f03902b7863d33bbc6c5649534913da23a1c45a0fa2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

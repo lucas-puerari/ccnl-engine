@@ -703,7 +703,7 @@
       "scenarios": [
         "tests/mutation/ccnl_engine/working_time/test_weekly_overtime_thresholds.py::test_weekly_tier_starts_after_the_total_weekly_hours[gomma-plastica-federazione-gomma-plastica-40-1-11.80-codes1]"
       ],
-      "remediation": "Retest when art. 12 changes."
+      "remediation": "Signed 2020 Art. 12 cc. 4, 8-11, PDF pp. 37-39: c. 8 says 'quote orarie degli elementi retributivi', not 'computivi' as printed in the reader statement. Art. 19 c. 1 includes the quadro function allowance in this base; c. 11 makes the EUR 5.16 Saturday TFR exclusion conditional on no different company rule. Part-time Art. 10 instead references Art. 19 c. 2. Level Q eight hours at 28% include EUR 0.65 from the EUR 50 function allowance (50 / 173 * 8 * .28); no payable number changes because the stored clause and band were already right. Re-read by gpt-6-sol on 2026-12-27T19:25:25+01:00."
     },
     {
       "id": "overtime_weekday_49_plus",
