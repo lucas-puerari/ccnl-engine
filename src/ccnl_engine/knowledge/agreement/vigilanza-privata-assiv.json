@@ -275,6 +275,10 @@
       {
         "kind": "info",
         "text": "PAID DISABILITY_LEAVE_HOURLY_DAILY (2023 PDF p. 27, Art. ... - Congedi e permessi per handicap (4), https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e): \"può usufruire alternativamente di due ore di permesso giornaliero retribuito (se l'orario di lavoro è inferiore a 6 ore giornaliere, il permesso retribuito è pari a un’ora) oppure di tre giorni di permesso retribuito mensile, anche frazionabile in ore.\" Transformation: Keep normal pay for two authorised hours (one under six daily hours) or three days monthly for the disabled worker; caller verifies the choice."
+      },
+      {
+        "kind": "info",
+        "text": "NURSING REST (signed 2023 renewal PDF p. 42, Articolo ... - Riposi giornalieri, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e): \"Per detti riposi, è dovuta dall'INPS un'indennità pari all'intero ammontare della retribuzione relativa ai riposi medesimi. L'indennità è anticipata dal datore di lavoro.\" Transformation: In the first year, the employer advances the full pay for daily nursing rest hours and offsets the wage deduction with the INPS indemnity. At level 4 April 2026 ten hours are EUR 84.91 in each direction; the payroll gross includes the advance separately."
       }
     ]
   },
@@ -1172,6 +1176,28 @@
         ],
         "findings": [
           "Keep normal pay for two authorised hours (one under six daily hours) or three days monthly for the disabled worker; caller verifies the choice. A wrongly unpaid day costs EUR 56.50 at level 4 in April 2026; two unpaid hours cost EUR 16.98."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-164534-gpt-assiv-nursing",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2023 replacement p. 42, first-year daily nursing rests and INPS advance.",
+        "checked": [
+          "coverage.notes.27",
+          "census.nursing_leave_first_year"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "Ten hours at level 4 April 2026 deduct EUR 84.91 and advance the same amount from INPS; the employer does not bear the indemnity."
         ],
         "outcome": "confirmed"
       }
@@ -3205,7 +3231,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "bfb8cbf43e2f8f5394e0167c6c01314cc0af62e97068fbf36f6330c704bb4e49",
+    "source_hash": "f00f3255e9624f3ec21a7cb45c69b0afd2934686baa88f079ef7202cdd380fbf",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

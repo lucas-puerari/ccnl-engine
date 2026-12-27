@@ -775,11 +775,13 @@
         "section": "2023 Riposi giornalieri"
       },
       "discriminant": "first_year",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.27",
+      "calculation": "Advance the INPS full-pay indemnity for authorised first-year daily nursing rests, offsetting wage deduction.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_nursing_rests_text.py::test_first_year_daily_rests_are_advanced_at_whole_pay"
+      ],
+      "remediation": "Recheck the signed renewal and the ten-hour advance test if the rest changes.",
       "origin": "text",
       "links": {
         "limitations": [],
