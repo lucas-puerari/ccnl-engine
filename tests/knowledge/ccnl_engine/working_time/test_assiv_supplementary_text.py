@@ -18,7 +18,11 @@ from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.inputs import EmploymentPeriod
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import bundled_policies, bundled_repository, calculate_period
+from ccnl_engine.period.services import (
+    bundled_policies,
+    bundled_repository,
+    calculate_period,
+)
 from ccnl_engine.run.types import PeriodId
 from ccnl_engine.working_time.inputs import OvertimeEvent, OvertimeKind
 
@@ -36,7 +40,11 @@ def test_two_supplementary_hours_with_immediate_settlement() -> None:
             level_code="4",
             opening_state=PeriodState.zero(),
             employment_period=EmploymentPeriod(date(2025, 1, 1), None),
-            events=(OvertimeEvent(date(2026, 4, 8), Decimal(2), kind=OvertimeKind.SUPPLEMENTARY),),
+            events=(
+                OvertimeEvent(
+                    date(2026, 4, 8), Decimal(2), kind=OvertimeKind.SUPPLEMENTARY
+                ),
+            ),
         ),
         repo=bundled_repository(),
         resolver=bundled_policies(),

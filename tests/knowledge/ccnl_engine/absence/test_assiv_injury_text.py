@@ -25,20 +25,27 @@ pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 def test_the_employer_advances_the_whole_net_injury_pay() -> None:
     """The injury carenza is whole and the INAIL share is advanced."""
     rules = load_ccnl("vigilanza-privata-assiv").work_rules
-    assert rules is not None and rules.insured_absence is not None
+    assert rules is not None
+    assert rules.insured_absence is not None
     injury = rules.insured_absence.injury
     assert injury is not None
-    assert (injury.carenza_rate, injury.integration_rate, injury.net_basis, injury.advanced) == (
-        Decimal(1), Decimal(1), True, True
-    )
+    assert (
+        injury.carenza_rate,
+        injury.integration_rate,
+        injury.net_basis,
+        injury.advanced,
+    ) == (Decimal(1), Decimal(1), True, True)
     result = run(
-        "regular", 4,
+        "regular",
+        4,
         ccnl="vigilanza-privata-assiv",
         events=(WorkInjuryEvent(date(2026, 4, 6), date(2026, 4, 10)),),
         employment={"level_code": "4", "category": WorkerCategory.IMPIEGATO},
     )
     amounts = {i.item_id.rsplit("_", 1)[-1]: i.amount for i in result.pay_items}
     assert [amounts[name] for name in ("abs", "crnz", "inail")] == [
-        Decimal("225.98"), Decimal("169.49"), Decimal("39.62")
+        Decimal("225.98"),
+        Decimal("169.49"),
+        Decimal("39.62"),
     ]
     assert amounts["intg"] > 0

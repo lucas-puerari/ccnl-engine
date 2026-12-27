@@ -19,7 +19,11 @@ from ccnl_engine.events import MaternityLeaveEvent
 from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import bundled_policies, bundled_repository, calculate_period
+from ccnl_engine.period.services import (
+    bundled_policies,
+    bundled_repository,
+    calculate_period,
+)
 from ccnl_engine.run.types import PeriodId
 
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
@@ -43,6 +47,8 @@ def test_a_month_of_compulsory_maternity_with_inps_above_net_pay() -> None:
         resolver=bundled_policies(),
     )
     assert isinstance(result, PeriodResult)
-    amounts = {item.item_id.rsplit("_", 1)[-1]: item.amount for item in result.pay_items}
+    amounts = {
+        item.item_id.rsplit("_", 1)[-1]: item.amount for item in result.pay_items
+    }
     assert amounts["inps"] == Decimal("1370.95")
     assert amounts.get("intg", Decimal(0)) == 0
