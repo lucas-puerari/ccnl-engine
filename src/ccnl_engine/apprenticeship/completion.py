@@ -15,6 +15,7 @@ from calendar import monthrange
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
+from ccnl_engine.apprenticeship.cohort.validators import require_cohort
 from ccnl_engine.apprenticeship.models import ApprenticeshipUnderClassification
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.employment.inputs import Apprentice, Permanent
@@ -73,8 +74,10 @@ def training_end(
         when no single track covers the level.
 
     Raises:
-        MissingRequiredFactError: When the end or start needed to date it is unknown.
+        MissingRequiredFactError: When the end or start needed to date it is
+            unknown, or the contract is older than the tracks and names none.
     """
+    require_cohort(ccnl, level, apprentice, hired_on)
     tracks = [
         t
         for t in ccnl.apprenticeship

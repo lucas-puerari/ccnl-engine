@@ -104,7 +104,7 @@ def _rates(category: WorkerCategory) -> dict[str, Decimal]:
 
 
 def test_the_operai_percentages_of_art_19() -> None:
-    """Voci 1-12 of Art. 19."""
+    """Art. 19, the Saturday of Art. 5, the part time of Art. 96 bis."""
     assert _rates(WorkerCategory.OPERAIO) == {
         "holiday": Decimal("0.45"),
         "night": Decimal("0.28"),
@@ -118,6 +118,11 @@ def test_the_operai_percentages_of_art_19() -> None:
         "ot:night": Decimal("0.40"),
         "ot:holiday": Decimal("0.55"),
         "ot:night_holiday": Decimal("0.70"),
+        "rest_day": Decimal("0.45"),
+        "saturday_sixth_day": Decimal("0.08"),
+        "ot:supplementare": Decimal("0.20"),
+        "ot:elastica_aumento": Decimal("0.20"),
+        "ot:elastica_collocazione": Decimal("0.10"),
     }
 
 
@@ -127,14 +132,16 @@ def test_the_impiegati_percentages_of_art_54(category: WorkerCategory) -> None:
     assert _rates(category) == {
         "holiday": Decimal("0.45"),
         "night": Decimal("0.34"),
-        "night:guardiano": Decimal("0.08"),
-        "night:notturno_continuativo": Decimal("0.16"),
         "night_shift": Decimal("0.10"),
         "night_holiday": Decimal("0.50"),
         "ot:weekday": Decimal("0.35"),
         "ot:night": Decimal("0.47"),
         "ot:holiday": Decimal("0.55"),
         "ot:night_holiday": Decimal("0.70"),
+        "saturday_sixth_day": Decimal("0.08"),
+        "ot:supplementare": Decimal("0.20"),
+        "ot:elastica_aumento": Decimal("0.20"),
+        "ot:elastica_collocazione": Decimal("0.10"),
     }
 
 

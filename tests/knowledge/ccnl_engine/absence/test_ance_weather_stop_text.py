@@ -230,10 +230,10 @@ def test_the_maximum_of_2027_is_not_published() -> None:
     assert codes == ["weather_stop_maximum_unknown"]
 
 
-def test_a_ccnl_without_the_clause_posts_nothing() -> None:
-    """The clause of the Confapi CCNL is not in its file: the run says so."""
+def test_a_worker_paid_by_the_month_has_no_clause() -> None:
+    """The clause of the building CCNLs is of the operai: the run says so."""
     result = building_payslip(
-        "edilizia-pmi-confapi-aniem 3 operaio", hours=168, events=_stop((3, "8", "8"))
+        "edilizia-pmi-confapi-aniem 3 impiegato", events=_stop((3, "8", "8"))
     )
     assert _lines(result) == (_ZERO, _ZERO)
     codes = [i.code for i in result.issues if i.capability == "weather_stop"]

@@ -25,6 +25,7 @@ from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.weather.farm.handlers import farm_stop
 from ccnl_engine.absence.insured.weather.inputs import FEATURE
 from ccnl_engine.absence.insured.weather.rules import month_hours, stop_pay
+from ccnl_engine.absence.payer.models import DayCover
 from ccnl_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
@@ -188,6 +189,8 @@ def _handle_weather_stop(event: WeatherStopEvent, ctx: _EventHandlerCtx) -> Even
         ctx,
     )
     effect.tfr_delta += money(terms.tfr_hour * pay.hours)
+    # INPS pays a benefit in the month: it has no minimum base (circ. 6/2026 par. 1).
+    effect.cover = DayCover.INSURER
     effect.decisions = [
         _decision(event, (insured.rule, insured.rule_version), terms, pay, integration)
     ]

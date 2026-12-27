@@ -48,7 +48,8 @@ class WeatherStopRules(BaseModel):
             the hours on the site up to the whole pay, the first ones included
             (Art. 8: two hours).
         advanced_hours: Hours of integration, asked and not authorised yet,
-            the employer advances to a worker (Art. 9: 150).
+            the employer advances to a worker (Art. 9: 150), ``None`` for a CCNL
+            that sets no limit (Edilizia cooperative Art. 50).
         provenance: The clauses.
     """
 
@@ -56,5 +57,5 @@ class WeatherStopRules(BaseModel):
 
     uncounted_hours: Decimal = Field(ge=0)
     whole_pay_over: Decimal = Field(ge=0)
-    advanced_hours: Decimal = Field(gt=0)
+    advanced_hours: Decimal | None = Field(default=None, gt=0)
     provenance: RuleProvenance
