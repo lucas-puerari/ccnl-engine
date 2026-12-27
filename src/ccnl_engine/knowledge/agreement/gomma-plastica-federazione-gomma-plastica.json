@@ -633,6 +633,30 @@
           "Corrected the mistaken 22-06 description of the operaio non-shift night band to 02-06 from signed Art. 12, PDF p. 37. The night-work categories row remains open until the correct time windows are demonstrated in calculation."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-seniority-function",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Checked at 2026-12-27T13:47:39+01:00 against signed base Arts. 23 and 28 (PDF pp. 50-51, 59).",
+        "checked": [
+          "parameters.seniority_increments.cadence_months",
+          "parameters.seniority_increments.maximum_count",
+          "parameters.seniority_increments.amount_by_level",
+          "levels[Q].fixed_allowances[IND_FUN]"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Replaced an unsourced seniority provenance and a derived Q allowance provenance with signed clauses; Q allowance is also in the Art. 19 and 57 lists."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -777,21 +801,29 @@
         }
       },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "gomma-plastica-federazione-gomma-plastica",
-            "title": "gomma-plastica-federazione-gomma-plastica",
-            "kind": "tabella_retributiva",
-            "url": "https://www.lexplain.it/tabelle-retributive-gomma-plastica/"
+            "document_id": "cnel-b371-138012",
+            "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+            "kind": "cnel",
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
           },
-          "section": "Scatti di anzianità"
+          "page": "50-51",
+          "section": "Art. 23 cc. 1-3",
+          "quote": "Per ogni biennio di servizio maturato presso la stessa azienda o gruppo [...] Q 20,14 A 18,59 B-C-D 16,53 E-F 13,94 G 13,43 H 11,88 I 10,33 Il numero massimo maturabile di tali scatti è di 5. | Gli stessi hanno decorrenza dal primo giorno del mese successivo a quello in cui si compie il biennio di anzianità."
         },
+        "transformation": "One increment per 24 months, at most five; the signed level amounts are monthly euros. The first is payable from the month after completion of the second year.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T13:47:39+01:00",
+          "effective_from": "2020-09-16",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T13:47:39+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-rubber-seniority-function"
         }
       },
       "apprentice_amount": {
@@ -3505,23 +3537,37 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "gomma-plastica-federazione-gomma-plastica",
-                "title": "gomma-plastica-federazione-gomma-plastica",
-                "kind": "tabella_retributiva",
-                "url": "https://www.lexplain.it/tabelle-retributive-gomma-plastica/"
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
               },
-              "section": "Tabella retributiva"
+              "page": "59",
+              "section": "Art. 28 c. 5",
+              "quote": "Ai lavoratori con qualifica di quadro è riconosciuto con decorrenza 1° settembre 2008 un nuovo elemento retributivo denominato \"Indennità di funzione”, pari a e 50,00 lordi. Detta indennità potrà assorbire fino a con- correnza quanto corrisposto a titolo di superminimo individuale o da analoghe indennità riconosciute a livello aziendale."
             },
+            "transformation": "Pay EUR 50 gross monthly for Q in addition to the signed minimum. Absorb individual excess only if separately reported. Included in the closed TFR and Art. 19 pay bases (Arts. 19 and 57).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T13:47:39+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T13:47:39+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-seniority-function"
             }
-          }
+          },
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "superminimo_individuale",
+            "indennita_analoga_aziendale"
+          ],
+          "tfr_relevant": true
         }
       ],
       "category": "quadro",
@@ -3693,7 +3739,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "d69d7c3f2d860baa70a32e364f4647ff222eda6477dc7b6e01688d24c8f913ed",
+    "source_hash": "c768729ff1cc594e7a3bdd6d9686f4e7042a32a32d963db62a89894a249f08f0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

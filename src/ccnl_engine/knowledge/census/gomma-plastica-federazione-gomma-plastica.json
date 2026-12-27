@@ -202,9 +202,11 @@
       "discriminant": "quadro_allowance",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels[Q].fixed_allowances",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_seniority_function_text.py::test_quadro_monthly_function_allowance"
+      ],
+      "remediation": "Signed base Art. 28 c. 5, PDF p. 59; verified against the signed text."
     },
     {
       "id": "base_salary_unpaid_absence",
@@ -923,9 +925,11 @@
       "discriminant": "biennial_levels",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 23 cc. 1-5 variant biennial_levels and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_seniority_function_text.py::test_five_biennia_and_signed_level_amounts"
+      ],
+      "remediation": "Signed base Art. 23, PDF pp. 50-51; verified against the signed text."
     },
     {
       "id": "seniority_qualification_transfer",
