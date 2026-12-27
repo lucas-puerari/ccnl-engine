@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PeriodFacts
+from ccnl_engine import PayrollRun, PeriodFacts
 from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
 from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 
@@ -41,3 +41,19 @@ def test_no_administrative_presence_without_qualifying_days() -> None:
         facts=PeriodFacts(presence_days=0),
     )
     assert amounts(result, "allowance_PRESENZA_AMMINISTRATIVA") == []
+
+
+def test_administrative_presence_not_added_to_thirteenth() -> None:
+    """Art. 108 p. 75 reserves the 13th inclusion for GPG night and risk rates."""
+    result = commercio_run(
+        month=12,
+        run=PayrollRun.thirteenth(2026, 12),
+        ccnl_id="vigilanza-privata-assiv",
+        level_code="4",
+        category=WorkerCategory.IMPIEGATO,
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+        roles=frozenset({"presenza_amministrativa"}),
+        facts=PeriodFacts(presence_days=10),
+    )
+    assert amounts(result, "allowance_PRESENZA_AMMINISTRATIVA") == []
+    assert result.period_gross == Decimal("1528.88")
