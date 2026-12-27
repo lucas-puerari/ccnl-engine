@@ -573,11 +573,13 @@
         "section": "2023 Congedi violenza"
       },
       "discriminant": "extension_ninety_days",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.insured_absence.gender_violence",
+      "calculation": "protected leave indemnity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_violence_text.py::test_the_two_ninety_day_spans[90-absence_integration_item-amount1]"
+      ],
+      "remediation": "Recheck the signed 2023 p. 28 against the test when amended.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -593,11 +595,13 @@
         "section": "2023 Congedi violenza"
       },
       "discriminant": "first_ninety_days",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.insured_absence.gender_violence",
+      "calculation": "protected leave indemnity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_violence_text.py::test_the_two_ninety_day_spans[0-maternity_item-amount0]"
+      ],
+      "remediation": "Recheck the signed 2023 p. 28 against the test when amended.",
       "origin": "text",
       "links": {
         "limitations": [],

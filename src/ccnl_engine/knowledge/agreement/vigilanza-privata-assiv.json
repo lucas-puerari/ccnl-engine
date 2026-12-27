@@ -1456,6 +1456,29 @@
           "The signed June level 4 minimum is EUR 1353.88; the first EUR 25.00 tranche makes the preceding minimum EUR 1328.88. December 2026 EUR 1528.88 less EUR 1328.88 is EUR 200.00. Other levels and the 2023 renewal are not inferred from this row."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-173658-gpt-assiv-violence",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Signed 2023 replacement p. 28, first and additional ninety days of protected leave",
+        "checked": [
+          "work_rules.insured_absence.gender_violence",
+          "census.gender_violence_leave_first_ninety_days",
+          "census.gender_violence_leave_extension_ninety_days"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "The signed extension pays 70% of current wages, not 100%; the first ninety working days are advanced and offset against INPS contributions."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -3688,7 +3711,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "a0740abaf97d211d95442388cd2f258a8d89e40be781d2cbeb0f955d109527b2",
+    "source_hash": "807e572de3444c50ef4cd1180e6f241e2a1220eb6c45996f4b218afc705779a2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4525,6 +4548,36 @@
             "verified_at": "2026-11-28T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-28-ai-vigilanza-privata-assiv-night-travel-parental"
+          }
+        }
+      },
+      "gender_violence": {
+        "employer_days": 90,
+        "employer_rate": "0.70",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+              "title": "Renewal 30 May 2023, replacement articles, CNEL 229029",
+              "kind": "altro",
+              "url": "https://www.cnel.it/Archivio-Contratti",
+              "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+            },
+            "page": "28",
+            "section": "CONGEDI PER VITTIME DI VIOLENZA DI GENERE",
+            "quote": "Sussistendo le condizioni di cui alcomma 1 dell’art. 24 del d.lgs. citato e a richiesta del dipendente, il congedo di cui alcomma 1 sarà prorogato per ulteriori 90 giorni con diritto al pagamento di un'indennità pari al 70% della retribuzione corrente."
+          },
+          "transformation": "The first 90 working days are paid by INPS at full pay, as the same article states; the following 90 working days are employer paid at 70% of current pay. At level 4 March 2026 five added days yield EUR 197.74 instead of EUR 282.48 at full pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T17:36:58.733229+01:00",
+            "effective_from": "2023-06-01",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T17:36:58.733229+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-173658-gpt-assiv-violence"
           }
         }
       }
