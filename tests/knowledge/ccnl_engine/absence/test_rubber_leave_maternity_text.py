@@ -31,8 +31,9 @@ def test_ferie_month_credit_and_termination_basis() -> None:
     assert leave.ferie_accrual.month_credit.credits(16, 31) is True
     assert leave.annual_days(0, date(2026, 1, 1)) / 12 == Decimal(20) / 12
     assert leave.termination is not None
-    assert leave.termination.ferie_divisor == 25
-    assert Decimal("1614.73") / 25 * 5 == Decimal("322.946")
+    assert leave.termination.ferie_divisor == Decimal("21.625")
+    # Art. 8: 40/5 = 8 hours per day; Art. 18: the month over 173.
+    assert (Decimal("1614.73") / 173 * 8 * 5).quantize(Decimal("0.01")) == Decimal("373.35")
     assert leave.termination.excess_recovery is not None
 
 

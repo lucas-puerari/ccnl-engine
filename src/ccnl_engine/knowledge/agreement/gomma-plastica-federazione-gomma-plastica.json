@@ -989,6 +989,27 @@
           "Art. 39 p. 67: 'Nell'ambito della corresponsione del trattamento economico di malattia previsto dal comma 9 del presente articolo, l'azienda corrisponderà un'integrazione dell'indennità a carico degli istituti assicuratori, anche con riferimento alla 13? mensilità.' A three-month recognized sickness does not diminish the whole I December EUR 1,644.73 thirteenth; latest renewals do not delete this clarification."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-leave-divisor",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T14:37:43+01:00 with signed base Art. 16 c. 8, PDF p. 42; Art. 8 c. 1, p. 30; Art. 18, p. 45; and Art. 30 note, p. 60.",
+        "checked": [
+          "work_rules.leave_rules.termination.ferie_divisor"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Corrected /25 (only a travel-day convention) to 8 hours /173 for a usual five-day week as worker-favourable declared reading; EUR 10.08 more per leave day at I."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -5000,7 +5021,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "d68d7f14202d7760e9edc6e60dde744917036a947d7a18f0696b2832488c8027",
+    "source_hash": "170e1afe0e204c52a69340411ac5973147acb1b4834647d2d7e908e248e4003c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7349,7 +7370,7 @@
         }
       },
       "termination": {
-        "ferie_divisor": "25",
+        "ferie_divisor": "21.625",
         "permits_hourly": false,
         "provenance": {
           "status": "verified",
@@ -7361,20 +7382,20 @@
               "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
               "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
             },
-            "page": "42, 59-60",
-            "section": "Art. 16 cc. 8-9; Art. 30 Nota a verbale",
-            "quote": "Il lavoratore ha diritto alla liquidazione dei dodicesimi di ferie corrispondenti alla frazione di anno feriale incompiuto"
+            "page": "42",
+            "section": "Art. 16 cc. 8-9",
+            "quote": "calcolata con riferimento agli elementi ed alle modalità di cui all'art. 19, comma 2, nella misura in atto al momento della liquidazione."
           },
-          "transformation": "Pay outstanding accrued ferie using the Art. 19 c. 2 monthly basis, daily /25 per Art. 30 note. The text does not expressly settle unused permits at exit, so their settlement needs separate review.",
+          "transformation": "Art. 16 c. 8 requires the pay at the time of settlement but states no daily divisor. Art. 8 c. 1 (PDF p. 30) gives 40 hours normally on five days, eight hours per day; Art. 18 (PDF p. 45) gives the hourly divisor 173. DECLARED READING: one day left at exit is eight hours of the hourly pay, so daily divisor 173/8 = 21.625, EUR 74.67 at level I in January 2026, EUR 10.08 more than the /25 travel-day reading, which is expressly limited to Art. 30 (PDF p. 60). The text does not expressly settle unused permits at exit, so their settlement remains open.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-12-27T14:23:42+01:00",
+            "extraction_timestamp": "2026-12-27T14:37:43+01:00",
             "effective_from": "2020-09-16",
             "verified_by": "gpt-6-sol",
-            "verified_at": "2026-12-27T14:23:42+01:00",
+            "verified_at": "2026-12-27T14:37:43+01:00",
             "verification_status": "verified",
-            "review_id": "2026-12-27-ai-rubber-leave-maternity"
+            "review_id": "2026-12-27-ai-rubber-leave-divisor"
           }
         },
         "excess_recovery": {
