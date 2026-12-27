@@ -1073,6 +1073,17 @@
       "requirement_ids": [
         "one_off_gpg_2023_2025"
       ]
+    },
+    {
+      "id": "unpaid_family_leave",
+      "variant": "serious_reasons",
+      "text": 4,
+      "page": 68,
+      "clause": "Art. 98",
+      "requirement_ids": [
+        "unpaid_family_leave_serious_reasons"
+      ],
+      "quote": "resta esclusa la maturazione della retribuzione, di tutti gli istituti contrattuali e di legge, ivi compresa l’anzianità di servizio."
     }
   ],
   "exclusions": [
@@ -1147,14 +1158,6 @@
       "text": 4,
       "page": 30,
       "quote": "qui indicato ai soli fini di gestione della presente procedura"
-    },
-    {
-      "institute": "unpaid_family_leave",
-      "clause": "Art. 98",
-      "reason": "No paid entitlement; absence may suspend accrual, not a separate cash benefit.",
-      "text": 4,
-      "page": 68,
-      "quote": "resta esclusa la maturazione della retribuzione, di tutti gli istituti contrattuali e di legge, ivi compresa l’anzianità di servizio."
     }
   ],
   "perimeter_verified": false,

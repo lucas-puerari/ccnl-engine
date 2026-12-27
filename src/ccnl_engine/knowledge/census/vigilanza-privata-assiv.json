@@ -1945,6 +1945,28 @@
         "limitations": [],
         "rules": []
       }
+    },
+    {
+      "id": "unpaid_family_leave_serious_reasons",
+      "institute": "unpaid_family_leave",
+      "variant": "serious_reasons",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 98, p. 68"
+      },
+      "discriminant": "serious_reasons",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules.reasons[serious_family_leave]",
+      "calculation": "Deduct pay and stop accrual for serious family leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_unpaid_family_text.py::test_serious_family_leave_has_no_pay_or_accrual"
+      ],
+      "remediation": "Caller confirms documented reason and two-year limit.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
     }
   ]
 }
