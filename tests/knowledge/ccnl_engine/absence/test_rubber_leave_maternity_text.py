@@ -44,6 +44,10 @@ def test_ferie_month_credit_and_termination_basis() -> None:
         "373.35"
     )
     assert leave.termination.excess_recovery is not None
+    assert leave.termination.permits_hourly is True
+    assert (Decimal(32) * Decimal("1614.73") / 173).quantize(
+        Decimal("0.01")
+    ) == Decimal("298.68")
 
 
 def test_four_abolished_holidays_and_shift_rol() -> None:

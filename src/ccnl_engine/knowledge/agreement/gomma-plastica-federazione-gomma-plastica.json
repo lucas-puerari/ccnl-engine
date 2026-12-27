@@ -1010,6 +1010,27 @@
           "Corrected /25 (only a travel-day convention) to 8 hours /173 for a usual five-day week as worker-favourable declared reading; EUR 10.08 more per leave day at I."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-permits-end",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T14:40:07+01:00 with signed base Art. 9 c. 3 PDF p. 35, Art. 16 cc. 8-9 p. 42 and Art. 18 p. 45.",
+        "checked": [
+          "work_rules.leave_rules.termination.permits_hourly"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Art. 9 c. 3: 'I riposi di cui al comma 1 del presente articolo saranno riproporzionati qualora nel corso dell’anno si verifichino i seguenti casi: assunzione, risoluzione del rapporto di lavoro, assenze non retribuite, sospensione del rapporto di lavoro con l'intervento della Cassa integrazione guadagni.' The text has no express permit settlement price: declared worker-favourable reading pays remaining hours at /173 rather than forfeiting EUR 298.68 for 32 ex-festivita hours at I."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -5021,7 +5042,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "170e1afe0e204c52a69340411ac5973147acb1b4834647d2d7e908e248e4003c",
+    "source_hash": "52dd242c139aac7576203be857119c3a3b75f8dce43f678cf50ac2c880220a12",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7371,7 +7392,7 @@
       },
       "termination": {
         "ferie_divisor": "21.625",
-        "permits_hourly": false,
+        "permits_hourly": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -7386,16 +7407,16 @@
             "section": "Art. 16 cc. 8-9",
             "quote": "calcolata con riferimento agli elementi ed alle modalità di cui all'art. 19, comma 2, nella misura in atto al momento della liquidazione."
           },
-          "transformation": "Art. 16 c. 8 requires the pay at the time of settlement but states no daily divisor. Art. 8 c. 1 (PDF p. 30) gives 40 hours normally on five days, eight hours per day; Art. 18 (PDF p. 45) gives the hourly divisor 173. DECLARED READING: one day left at exit is eight hours of the hourly pay, so daily divisor 173/8 = 21.625, EUR 74.67 at level I in January 2026, EUR 10.08 more than the /25 travel-day reading, which is expressly limited to Art. 30 (PDF p. 60). The text does not expressly settle unused permits at exit, so their settlement remains open.",
+          "transformation": "Art. 16 c. 8 requires the pay at the time of settlement but states no daily divisor. Art. 8 c. 1 (PDF p. 30) gives 40 hours normally on five days, eight hours per day; Art. 18 (PDF p. 45) gives the hourly divisor 173. DECLARED READING: one day left at exit is eight hours of the hourly pay, so daily divisor 173/8 = 21.625, EUR 74.67 at level I in January 2026, EUR 10.08 more than the /25 travel-day reading, which is expressly limited to Art. 30 (PDF p. 60). DECLARED READING: Art. 9 c. 3 prorates the four rest days on termination (PDF p. 35) but does not expressly state cash settlement of unused ex-festivita and ROL hours; in favour of the worker pay the unused hours at the Art. 18 hourly quota /173, rather than losing them. The 32 ex-festivita hours are EUR 298.68 at I if all remain. Other leave-year cohorts still need verification.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-12-27T14:37:43+01:00",
+            "extraction_timestamp": "2026-12-27T14:40:07+01:00",
             "effective_from": "2020-09-16",
             "verified_by": "gpt-6-sol",
-            "verified_at": "2026-12-27T14:37:43+01:00",
+            "verified_at": "2026-12-27T14:40:07+01:00",
             "verification_status": "verified",
-            "review_id": "2026-12-27-ai-rubber-leave-divisor"
+            "review_id": "2026-12-27-ai-rubber-permits-end"
           }
         },
         "excess_recovery": {
