@@ -587,6 +587,33 @@
           "30%, 50% and 65% match the text.",
           "Not modelled: the Banca delle ore, by option of the worker, with the premiums paid at once."
         ]
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-pay",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "National minimum, seniority increments, contractual divisors and payment deadlines, arts. 18 and 31-36, PDF pp. 24, 34-37. Checked at 2026-12-27T10:50:48+01:00.",
+        "checked": [
+          "parameters.hourly_divisor",
+          "parameters.seniority_increments",
+          "parameters.thirteenth_payment_day",
+          "parameters.fourteenth_payment_day",
+          "parameters.fourteenth_accrual",
+          "work_rules.absence_rules.daily_divisor_method",
+          "levels.base_salary"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "Seven national minima and the 24-month fixed increments agree with tables 1 and art. 34; 169 hours and 26 days are printed in art. 31. Art. 35 specifies 15 December and 10 August, previously missing. The accrual year of the fourteenth is not expressly specified."
+        ],
+        "outcome": "flagged"
       }
     ]
   },
@@ -596,7 +623,31 @@
         {
           "valid_from": "2024-07-01",
           "valid_until": null,
-          "value": "169"
+          "value": "169",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "34",
+              "section": "Art. 31 - Retribuzione",
+              "quote": "la quota di retribuzione giornaliera si ottiene dividendo quella mensile per 26, mentre la quota di retribuzione oraria si ottiene dividendo l’importo mensile per 169."
+            },
+            "transformation": "Use 169 for the hourly base, including contractual economic institutions.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+              "effective_from": "2024-07-01",
+              "verification_status": "unverified"
+            }
+          }
         }
       ]
     },
@@ -635,7 +686,31 @@
             {
               "valid_from": "2024-07-01",
               "valid_until": null,
-              "value": "33.05"
+              "value": "33.05",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                    "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                    "published_on": "2024-06-18",
+                    "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+                  },
+                  "page": "36",
+                  "section": "Art. 34 - Aumenti periodici per anzianità di servizio",
+                  "quote": "Quadro e 1Categoria €33,05; 2Categoria € 29,44; 3 Categoria € 26,86; 4° Categoria €24,79; 5° Categoria € 23,76; 6Categoria €22,21"
+                },
+                "transformation": "Category 1Q: fixed increment 33.05 EUR after each biennium.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+                  "effective_from": "2024-07-01",
+                  "verification_status": "unverified"
+                }
+              }
             }
           ]
         },
@@ -644,7 +719,31 @@
             {
               "valid_from": "2024-07-01",
               "valid_until": null,
-              "value": "33.05"
+              "value": "33.05",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                    "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                    "published_on": "2024-06-18",
+                    "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+                  },
+                  "page": "36",
+                  "section": "Art. 34 - Aumenti periodici per anzianità di servizio",
+                  "quote": "Quadro e 1Categoria €33,05; 2Categoria € 29,44; 3 Categoria € 26,86; 4° Categoria €24,79; 5° Categoria € 23,76; 6Categoria €22,21"
+                },
+                "transformation": "Category 1: fixed increment 33.05 EUR after each biennium.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+                  "effective_from": "2024-07-01",
+                  "verification_status": "unverified"
+                }
+              }
             }
           ]
         },
@@ -653,7 +752,31 @@
             {
               "valid_from": "2024-07-01",
               "valid_until": null,
-              "value": "29.44"
+              "value": "29.44",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                    "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                    "published_on": "2024-06-18",
+                    "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+                  },
+                  "page": "36",
+                  "section": "Art. 34 - Aumenti periodici per anzianità di servizio",
+                  "quote": "Quadro e 1Categoria €33,05; 2Categoria € 29,44; 3 Categoria € 26,86; 4° Categoria €24,79; 5° Categoria € 23,76; 6Categoria €22,21"
+                },
+                "transformation": "Category 2: fixed increment 29.44 EUR after each biennium.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+                  "effective_from": "2024-07-01",
+                  "verification_status": "unverified"
+                }
+              }
             }
           ]
         },
@@ -662,7 +785,31 @@
             {
               "valid_from": "2024-07-01",
               "valid_until": null,
-              "value": "26.86"
+              "value": "26.86",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                    "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                    "published_on": "2024-06-18",
+                    "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+                  },
+                  "page": "36",
+                  "section": "Art. 34 - Aumenti periodici per anzianità di servizio",
+                  "quote": "Quadro e 1Categoria €33,05; 2Categoria € 29,44; 3 Categoria € 26,86; 4° Categoria €24,79; 5° Categoria € 23,76; 6Categoria €22,21"
+                },
+                "transformation": "Category 3: fixed increment 26.86 EUR after each biennium.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+                  "effective_from": "2024-07-01",
+                  "verification_status": "unverified"
+                }
+              }
             }
           ]
         },
@@ -671,7 +818,31 @@
             {
               "valid_from": "2024-07-01",
               "valid_until": null,
-              "value": "24.79"
+              "value": "24.79",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                    "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                    "published_on": "2024-06-18",
+                    "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+                  },
+                  "page": "36",
+                  "section": "Art. 34 - Aumenti periodici per anzianità di servizio",
+                  "quote": "Quadro e 1Categoria €33,05; 2Categoria € 29,44; 3 Categoria € 26,86; 4° Categoria €24,79; 5° Categoria € 23,76; 6Categoria €22,21"
+                },
+                "transformation": "Category 4: fixed increment 24.79 EUR after each biennium.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+                  "effective_from": "2024-07-01",
+                  "verification_status": "unverified"
+                }
+              }
             }
           ]
         },
@@ -680,7 +851,31 @@
             {
               "valid_from": "2024-07-01",
               "valid_until": null,
-              "value": "23.76"
+              "value": "23.76",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                    "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                    "published_on": "2024-06-18",
+                    "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+                  },
+                  "page": "36",
+                  "section": "Art. 34 - Aumenti periodici per anzianità di servizio",
+                  "quote": "Quadro e 1Categoria €33,05; 2Categoria € 29,44; 3 Categoria € 26,86; 4° Categoria €24,79; 5° Categoria € 23,76; 6Categoria €22,21"
+                },
+                "transformation": "Category 5: fixed increment 23.76 EUR after each biennium.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+                  "effective_from": "2024-07-01",
+                  "verification_status": "unverified"
+                }
+              }
             }
           ]
         },
@@ -689,7 +884,31 @@
             {
               "valid_from": "2024-07-01",
               "valid_until": null,
-              "value": "22.21"
+              "value": "22.21",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                    "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                    "published_on": "2024-06-18",
+                    "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+                  },
+                  "page": "36",
+                  "section": "Art. 34 - Aumenti periodici per anzianità di servizio",
+                  "quote": "Quadro e 1Categoria €33,05; 2Categoria € 29,44; 3 Categoria € 26,86; 4° Categoria €24,79; 5° Categoria € 23,76; 6Categoria €22,21"
+                },
+                "transformation": "Category 6: fixed increment 22.21 EUR after each biennium.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+                  "effective_from": "2024-07-01",
+                  "verification_status": "unverified"
+                }
+              }
             }
           ]
         }
@@ -698,18 +917,24 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "impiegati-tecnici-agricoli",
-            "title": "impiegati-tecnici-agricoli",
-            "kind": "rivista",
-            "url": "https://www.contratticcnl.it/ccnl/a021/"
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
           },
-          "section": "Scatti di anzianità"
+          "page": "36",
+          "section": "Art. 34 - Aumenti periodici per anzianità di servizio",
+          "quote": "per ogni biennio di anzianità, ad un aumento retributivo in cifra fissa."
         },
+        "transformation": "One increment each 24 months, at most twelve; effective the first day of the following month. Values by category are those printed on page 36.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "unverified"
         }
       }
     },
@@ -1040,6 +1265,90 @@
           "verification_status": "unverified"
         }
       }
+    },
+    "thirteenth_payment_day": {
+      "month": 12,
+      "day": 15,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "37",
+          "section": "Art. 35 - Tredicesima e quattordicesima mensilità",
+          "quote": "La 13° mensilità deve essere corrisposta all’impiegato entro il 15 dicembre, mentre la 14° mensilità entro il 10 agosto"
+        },
+        "transformation": "Pay the thirteenth by 15 December and the fourteenth by 10 August.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    "fourteenth_payment_day": {
+      "month": 8,
+      "day": 10,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "37",
+          "section": "Art. 35 - Tredicesima e quattordicesima mensilità",
+          "quote": "La 13° mensilità deve essere corrisposta all’impiegato entro il 15 dicembre, mentre la 14° mensilità entro il 10 agosto"
+        },
+        "transformation": "Pay the thirteenth by 15 December and the fourteenth by 10 August.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    "fourteenth_accrual": {
+      "first_month": 9,
+      "pay_month": 8,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "37",
+          "section": "Art. 35 - Tredicesima e quattordicesima mensilità",
+          "quote": "dette mensilità aggiuntive sono frazionabili in dodicesimi nell’ipotesi di inizio o di cessazione del rapporto nel corso dell’anno. In quest’ultimo caso, il calcolo dei dodicesimi delle anzidette mensilità aggiuntive deve essere fatto in base alla retribuzione del mese di cessazione del rapporto stesso."
+        },
+        "transformation": "DECLARED READING: the twelve months for the August payment run from September through August; the text does not state the beginning of its year. At level 6 a full payment is 1217.23 versus 811.49 for eight calendar-year months at the August payment, a difference of 405.74. A leaver on 31 August receives the whole year.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "unverified"
+        }
+      }
     }
   },
   "levels": [
@@ -1078,7 +1387,8 @@
                 "verified_at": "2026-10-18T11:42:18Z",
                 "review_id": "2026-10-18-ai-tables"
               },
-              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021."
+              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021.",
+              "transformation": "National monthly minimum for category 6 from 1 July 2024; territorial agreements renewed under the 2021 contract may defer it until their renewal, no later than 1 January 2027 (Art. 31, PDF p. 35)."
             }
           }
         ]
@@ -1139,7 +1449,8 @@
                 "verified_at": "2026-10-18T11:42:18Z",
                 "review_id": "2026-10-18-ai-tables"
               },
-              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021."
+              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021.",
+              "transformation": "National monthly minimum for category 5 from 1 July 2024; territorial agreements renewed under the 2021 contract may defer it until their renewal, no later than 1 January 2027 (Art. 31, PDF p. 35)."
             }
           }
         ]
@@ -1200,7 +1511,8 @@
                 "verified_at": "2026-10-18T11:42:18Z",
                 "review_id": "2026-10-18-ai-tables"
               },
-              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021."
+              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021.",
+              "transformation": "National monthly minimum for category 4 from 1 July 2024; territorial agreements renewed under the 2021 contract may defer it until their renewal, no later than 1 January 2027 (Art. 31, PDF p. 35)."
             }
           }
         ]
@@ -1261,7 +1573,8 @@
                 "verified_at": "2026-10-18T11:42:18Z",
                 "review_id": "2026-10-18-ai-tables"
               },
-              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021."
+              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021.",
+              "transformation": "National monthly minimum for category 3 from 1 July 2024; territorial agreements renewed under the 2021 contract may defer it until their renewal, no later than 1 January 2027 (Art. 31, PDF p. 35)."
             }
           }
         ]
@@ -1322,7 +1635,8 @@
                 "verified_at": "2026-10-18T11:42:18Z",
                 "review_id": "2026-10-18-ai-tables"
               },
-              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021."
+              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021.",
+              "transformation": "National monthly minimum for category 2 from 1 July 2024; territorial agreements renewed under the 2021 contract may defer it until their renewal, no later than 1 January 2027 (Art. 31, PDF p. 35)."
             }
           }
         ]
@@ -1383,7 +1697,8 @@
                 "verified_at": "2026-10-18T11:42:18Z",
                 "review_id": "2026-10-18-ai-tables"
               },
-              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021."
+              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021.",
+              "transformation": "National monthly minimum for category 1 from 1 July 2024; territorial agreements renewed under the 2021 contract may defer it until their renewal, no later than 1 January 2027 (Art. 31, PDF p. 35)."
             }
           }
         ]
@@ -1444,7 +1759,8 @@
                 "verified_at": "2026-10-18T11:42:18Z",
                 "review_id": "2026-10-18-ai-tables"
               },
-              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021."
+              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021.",
+              "transformation": "National monthly minimum for category Q from 1 July 2024; territorial agreements renewed under the 2021 contract may defer it until their renewal, no later than 1 January 2027 (Art. 31, PDF p. 35)."
             }
           }
         ]
@@ -1511,7 +1827,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "41b1b1502cdfdae2e2d9098596fcfaaf371281873cea50c123a10b5c07b53e38",
+    "source_hash": "be507ed2364a283aa35007c494c7f51a044638629c0daaf5dbf5890ff2a24484",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1857,18 +2173,24 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-agricoltura-impiegati-2022",
-            "title": "CCNL Agricoltura Impiegati e Quadri (Confagricoltura) 2022-2025",
-            "kind": "tabella_retributiva",
-            "url": "https://www.contratticcnl.it/ccnl/a021/"
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
           },
-          "section": "Art. orario — divisore per 169 ore mensili"
+          "page": "34",
+          "section": "Art. 31 - Retribuzione",
+          "quote": "la quota di retribuzione giornaliera si ottiene dividendo quella mensile per 26"
         },
+        "transformation": "Use 26 for the daily contractual pay.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "unverified"
         }
       }
     },
