@@ -1344,7 +1344,7 @@
           }
         ],
         "findings": [
-          "Declared the daily divisor 26: the signed clauses do not name a day divisor. The earlier unverified absence provenance blocked absence calculation.",
+          "Art. 72 says even an authorized justified absence does not accrue pay; neither art. 72 nor arts. 41-42 specifies a daily divisor. DECLARED worker-favourable reading: subtract 1/26 of monthly minimum, wood D January 2026 EUR 63.07 per day. Alternative eight hours at the art. 42 hourly divisor 174 subtracts EUR 75.39, EUR 12.32 more per day. Keep the smaller deduction. The earlier unverified absence provenance blocked calculation.",
           "Checked: Unpaid absences do not accrue pay; the hourly wage divides monthly pay by 174."
         ],
         "outcome": "flagged"
@@ -9166,7 +9166,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "1ac225d73f3ad78110f114e0177a30af8c920760dabe8a0aa7f2c8c73abd2114",
+    "source_hash": "db5a2559c0003ffc78e58da6387f35b7ade7721b4d23fb7af266f548e87f4565",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10472,7 +10472,7 @@
           "section": "Art. 72, Assenze",
           "quote": "L'assenza, ancorché giustificata e autorizzata, non dà luogo a decorrenza di retribuzione."
         },
-        "transformation": "No regular pay for a day or hour of an authorized unpaid absence. DECLARED READING: the clause does not give a daily divisor; use one twenty-sixth of the monthly pay for a whole working day as the more worker-favourable deduction, EUR 63.07 for a day at wood D on EUR 1,639.71 monthly tabular salary. The hourly price instead follows Art. 42, p. 37 (EUR 1,639.71 / 174 = EUR 9.42 for one hour).",
+        "transformation": "No regular pay for a day or hour of an authorized unpaid absence. DECLARED READING: the clause does not give a daily divisor; use one twenty-sixth of the monthly pay for a whole working day as the more worker-favourable deduction, EUR 63.07 for a day at wood D on EUR 1,639.71 monthly tabular salary. The hourly price instead follows Art. 42, p. 37 (EUR 1,639.71 / 174 = EUR 9.42 for one hour); an eight-hour day at that divisor would subtract EUR 75.39 rather than EUR 63.07, a EUR 12.32 larger deduction. Neither art. 72 nor arts. 41-42 supplies a daily divisor.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
