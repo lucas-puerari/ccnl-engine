@@ -1212,7 +1212,7 @@
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
         "independence": "same_process",
-        "scope": "2013 art. 22 p. 28 union dues on delegated monthly and extra-month payments.",
+        "scope": "Historical 2013 art. 22 p. 28 union dues, superseded by signed 2023 renewal p. 6; see subsequent correction review.",
         "checked": [
           "work_rules.union_dues",
           "census.union_dues_delegated_employee"
@@ -1224,9 +1224,9 @@
           }
         ],
         "findings": [
-          "Level 4 April 2026 table EUR 1468.88, one per cent EUR 14.69 on each of fourteen payslips."
+          "2013 text uses current bundled minimum: April 2026 would yield EUR 14.69, but that text is replaced and this value does not govern April 2026. Signed 2023 p. 6 sets January minimum EUR 1418.88, hence EUR 14.19."
         ],
-        "outcome": "confirmed"
+        "outcome": "corrected"
       },
       {
         "id": "2026-12-27-165356-gpt-assiv-paternity",
@@ -3302,7 +3302,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "88b7666795b8c1533f2f861416315fdc0b3f39e41522f8b866fe4ff2a38676ca",
+    "source_hash": "52b3c79d5f504bac5eab9367dafe28cb65ecca99d9cf11b87b6dd6171dc66c90",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
