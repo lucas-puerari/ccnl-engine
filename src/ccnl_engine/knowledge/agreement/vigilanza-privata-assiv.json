@@ -303,6 +303,10 @@
       {
         "kind": "info",
         "text": "Supplementary pension, signed 2023 renewal PDF p. 29, https://www.cnel.it/Archivio-Contratti, sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e: \"L’associazione ai predetti Fondi pensioni avviene mediante adesione volontaria\"; \"0,50% della retribuzione utile per il computo del TFR a carico del lavoratore\"; \"0,50% della retribuzione utile per il computo del TFR a carico del datore di lavoro\"; \"una quota una tantum, non utile ai fini pensionistici, da versarsi all’atto dell’iscrizione, pari a euro 15,50 di cui euro 11,88 a carico dell’azienda e euro 3,62 a carico del lavoratore.\" Transformation: no voluntary wage deductions or employer contributions absent affirmative enrolment; if enrolled, 0.5% each side of the TFR base and the stated initial fees. At level 4, EUR 1,468.88 x 0.5% = EUR 7.34 each if the TFR base equals the monthly minimum. Silent worker election after six months is distinct from voluntary contributions: the clause redirects TFR only. TFR diversion options are 3.45% or 6.91% of the TFR base, but no election or base can be inferred. No pension contribution mechanism is wired in this agreement; the census row remains open."
+      },
+      {
+        "kind": "info",
+        "text": "Page-by-page audit of the signed 2023 renewal PDF p. 41, https://www.cnel.it/Archivio-Contratti, sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e, section Congedo parentale, two contradictory paragraphs both numbered (4): \"I periodi di congedo parentale sono computati nell’anzianità di servizio, esclusi gli effetti relativi alle ferie e mensilità supplementari.\" and \"I periodi di congedo parentale sono computati nell’anzianità di servizio e non comportano riduzione di ferie, riposi, mensilità supplementari.\" Transformation: DECLARED READING in favour of the worker preserves accrual; one April 2026 month at level 4 retains EUR 244.81 in thirteenth and fourteenth nominal credit (2 x 1468.88 / 12). This conflict is not settled by the signed text; parental INPS amount still uncomputed. Do not mark the parental_hourly census row implemented."
       }
     ]
   },
@@ -1624,6 +1628,28 @@
         ],
         "findings": [
           "No voluntary contribution should be charged without enrolment; employer and worker rates are 0.5% each of the TFR base, and the initial fee is EUR 15.50. The agreement has no implemented pension contribution mechanism."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-assiv-parental-conflict",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Page 41 conflicting parental accrual clauses, signed 2023 renewal",
+        "checked": [
+          "coverage.notes.34",
+          "census.parental_leave_hourly"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "Two consecutively printed paragraphs (4) disagree on accrual. Worker-favourable continued accrual is EUR 244.81 for level 4 April 2026; INPS indemnity remains open."
         ],
         "outcome": "flagged"
       }
@@ -3863,7 +3889,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "e02ef5aad15d9089717d9426998c2b1d3bc48e3ad61b15c1cc7d95f3c33848bc",
+    "source_hash": "7fa1e8949052e1c11454aba088fc9d096f19f2b28edc1fb5ce6caf2c1bcb3c27",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

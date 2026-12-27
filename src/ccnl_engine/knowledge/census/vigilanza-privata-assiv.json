@@ -966,7 +966,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_assiv_parental_text.py::test_two_half_days_of_parental_leave"
       ],
-      "remediation": "Hourly wage deduction tested; INPS indemnity still reports insured_absence_ccnl_not_modelled. Resolve the incomplete insured-absence rule and test the four-hour minimum before implementing.",
+      "remediation": "Signed 2023 p. 41: test hourly wage deduction and enforce minimum four hours, INPS indemnity and accrual. Two paragraphs both numbered (4) contradict each other on ferie and deferred months; DECLARED READING preserves accrual (EUR 244.81 for one level 4 month). Do not close until the insured indemnity is computed.",
       "origin": "text",
       "links": {
         "limitations": [],
