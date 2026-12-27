@@ -8,6 +8,7 @@ the shares end at 520 and 312 hours.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -81,6 +82,14 @@ def test_only_the_hours_past_the_share_take_the_higher_rate(
     assert excess is not None
     assert excess.hours == past
     assert not excess.unknown
+
+
+def test_night_supplementary_hours_take_the_same_yearly_excess() -> None:
+    """The night kind crosses the yearly share at the same hour."""
+    night = replace(_event(Decimal(515)), kind=OvertimeKind.SUPPLEMENTARY_NIGHT)
+    assert excess_rate(night, _rule("metalmeccanico-federmeccanica")) == excess_rate(
+        _event(Decimal(515)), _rule("metalmeccanico-federmeccanica")
+    )
 
 
 def test_without_the_facts_the_split_is_unknown() -> None:

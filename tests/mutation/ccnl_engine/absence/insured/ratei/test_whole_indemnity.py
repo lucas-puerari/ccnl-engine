@@ -145,7 +145,8 @@ def test_inail_pays_the_parts_of_an_indemnity_not_advanced() -> None:
         cast(
             "InsuredTerms",
             SimpleNamespace(
-                rates=load_insured_absence_rates(), pay=SimpleNamespace(monthly=1)
+                injury_rates=load_insured_absence_rates().injury,
+                pay=SimpleNamespace(monthly=1),
             ),
         ),
         _band("0.50"),

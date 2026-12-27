@@ -85,7 +85,7 @@ def test_the_comporto_of_the_calendar_year(ccnl_id: str) -> None:
         ("multiservizi-cooperative-confapi", 36, 365),
         ("cooperative-sociali", 36, 360),
         ("funivie-anef", 24, 180),
-        ("istituzioni-servizi-socio-assistenziali-anaste", 36, 180),
+        ("istituzioni-servizi-socio-assistenziali-anaste", 36, 270),
         ("uneba-uneba", 36, 365),
         ("dirigenza-funzioni-centrali-aran", 36, 540),
         ("dirigenza-funzioni-locali-aran", 36, 540),

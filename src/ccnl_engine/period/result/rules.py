@@ -25,8 +25,14 @@ _EMPLOYER_COST_ACCOUNTS = (
 )
 
 
-def employer_cost(entries: tuple[LedgerEntry, ...]) -> Decimal:
+def employer_cost(
+    entries: tuple[LedgerEntry, ...], *, occupational_tfr: bool = False
+) -> Decimal:
     """Return the cost of the run to the employer.
+
+    Args:
+        entries: Posted payroll lines.
+        occupational_tfr: Whether the fund replaces the TFR cost.
 
     Returns:
         The cash earnings net of the employee deductions, plus the employer
@@ -36,5 +42,11 @@ def employer_cost(entries: tuple[LedgerEntry, ...]) -> Decimal:
         entries, AccountKind.EMPLOYEE_DEDUCTIONS
     )
     for account in _EMPLOYER_COST_ACCOUNTS:
+        if occupational_tfr and account in {
+            AccountKind.TFR_ACCRUAL,
+            AccountKind.PENSION_FUND_TFR,
+            AccountKind.TFR_TREASURY_FUND,
+        }:
+            continue
         cost += _sum_ledger(entries, account)
     return cost

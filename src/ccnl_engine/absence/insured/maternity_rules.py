@@ -73,7 +73,7 @@ class MaternityRules(BaseModel):
         parental_holiday: The holiday target during optional (parental) leave.
         extra_month_share: Share of the 13th and the other extra months the
             employer pays for the months of the compulsory leave, when the
-            CCNL limits it (ANASTE art. 45 c. 23: "la 13° mensilità
+            CCNL limits it (ANASTE art. 46 c. 23: "la 13° mensilità
             limitatamente all'aliquota corrispondente al 20%"); ``None`` for
             the whole rateo.
         included_variable_kinds: Kinds of normally earned variable pay

@@ -220,7 +220,7 @@ def test_the_rates_are_of_the_normal_pay() -> None:
     lowered = on_event_base(_rules(_pay(normal_pay=True)), _chain())
 
     assert lowered is not None
-    assert lowered.event_pay is not None
+    assert isinstance(lowered.event_pay, EventPay)
     assert lowered.event_pay.events[1] == SicknessEvent.model_construct(
         rate=Decimal("0.6750"), from_day=2
     )

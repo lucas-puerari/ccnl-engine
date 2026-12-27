@@ -184,6 +184,7 @@ class SundayHolidayPay(BaseModel):
     unpaid_in_suspension: tuple[str, ...] = ()
     unpaid_reasons: tuple[str, ...] = (DISCIPLINARY_SUSPENSION,)
     former_days: tuple[str, ...] = ()
+    former_days_on_request: bool = False
     former_days_by_hour: tuple[str, ...] = ()
     paid_in_sickness: bool = False
     permit_on_request: tuple[str, ...] = ()

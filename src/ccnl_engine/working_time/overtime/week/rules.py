@@ -37,7 +37,10 @@ if TYPE_CHECKING:
 
 __all__ = ["earlier_hours_unknown", "extra_hours_before"]
 
-_SUPPLEMENTARY = frozenset({OvertimeKind.SUPPLEMENTARY})
+_SUPPLEMENTARY = frozenset({
+    OvertimeKind.SUPPLEMENTARY,
+    OvertimeKind.SUPPLEMENTARY_NIGHT,
+})
 
 _HOURS_IN_A_DAY = Decimal(24)
 

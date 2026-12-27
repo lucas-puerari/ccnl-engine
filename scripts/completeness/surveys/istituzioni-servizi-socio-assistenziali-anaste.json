@@ -6,6 +6,12 @@
       "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381",
       "version": "CCNL 2026–2028 sottoscritto 9 ottobre 2026",
       "signed_on": "2026-10-09"
+    },
+    {
+      "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+      "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98",
+      "version": "CCNL 2023-2025, testo coordinato del 3 novembre 2025",
+      "signed_on": "2025-07-23"
     }
   ],
   "institutes": [
@@ -943,6 +949,160 @@
       "requirement_ids": [
         "workplace_injury_inail_topup"
       ]
+    },
+    {
+      "id": "agency_work",
+      "variant": "parity_pay",
+      "clause": "Art. 25 bis",
+      "text": 0,
+      "page": 34,
+      "quote": "Il datore di lavoro potrà ricorrere all’utilizzo di lavoratori in somministrazione, a tempo determinato, entro il limite",
+      "requirement_ids": [
+        "agency_work_parity_pay"
+      ]
+    },
+    {
+      "id": "child_sickness",
+      "variant": "unpaid",
+      "clause": "Art. 46(18-19)",
+      "text": 0,
+      "page": 51,
+      "quote": "di età compresa fra i 3 e gli 8 anni, nel limite di 5 giorni l’anno per ciascun genitore, non retribuiti e comunque",
+      "requirement_ids": [
+        "child_sickness_unpaid"
+      ]
+    },
+    {
+      "id": "military_leave",
+      "variant": "callup",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 49,
+      "quote": "Servizio militare o chiamata alle armi o servizi assimilati per legge",
+      "requirement_ids": [
+        "military_leave_callup"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplemental_night_holiday",
+      "clause": "Art. 44(6)",
+      "text": 0,
+      "page": 48,
+      "quote": "concerne al dipendente, alle sole maggiorazioni previste dall’art. 78 del CCNL.",
+      "requirement_ids": [
+        "part_time_supplemental_night_holiday"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "from_eighteen",
+      "clause": "Art. 73(1)",
+      "text": 0,
+      "page": 65,
+      "quote": "periodi successivi spettano scatti triennali di anzianita per l’attività svolta presso lo stesso datore di lavoro e fino ad",
+      "requirement_ids": [
+        "seniority_from_eighteen"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "withheld_on_resignation",
+      "clause": "Art. 57(9)",
+      "text": 0,
+      "page": 57,
+      "quote": "9. Qualora il dipendente dia le dimissioni prima di due anni dal conseguimento della qualifica, le ore di permesso",
+      "requirement_ids": [
+        "study_leave_withheld_on_resignation"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "rest_day",
+      "clause": "Art. 55(6-7)",
+      "text": 0,
+      "page": 55,
+      "quote": "6. In caso di coincidenza di una delle predette festivita con il giorno di riposo settimanale i lavoratori hanno diritto di",
+      "requirement_ids": [
+        "sunday_holiday_rest_day"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice",
+      "clause": "Art. 22(16)",
+      "text": 0,
+      "page": 25,
+      "quote": "16. Al termine del periodo di apprendistato, ciascuna Parte potrà recedere dal rapporto ai sensi dell’art. 2118 cod.",
+      "requirement_ids": [
+        "termination_notice_apprentice"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "fixed_term",
+      "clause": "Art. 98(4)",
+      "text": 0,
+      "page": 80,
+      "quote": "4. Ove il dipendente receda dal contratto di lavoro senza preavviso, lo stesso sarà tenuto a corrispondere al datore di",
+      "requirement_ids": [
+        "termination_notice_fixed_term"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "late_interest",
+      "clause": "Art. 99(5)",
+      "text": 0,
+      "page": 81,
+      "quote": "conteggiato l’interesse legale con decorrenza dal giorno dell’effettiva cessazione del servizio.",
+      "requirement_ids": [
+        "termination_tfr_late_interest"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "contractor_change",
+      "clause": "Art. 81(2c)",
+      "text": 0,
+      "page": 69,
+      "quote": "o convenzione interessati per un periodo massimo di 7 giorni lavorativi, al fine di consentire I'espletamento delle",
+      "requirement_ids": [
+        "unpaid_leave_contractor_change"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "family_two_years",
+      "clause": "Art. 51(2-3)",
+      "text": 0,
+      "page": 53,
+      "quote": "3. Durante tale periodo il dipendente conserva il posto di lavoro, non ha diritto alla retribuzione e non può svolgere",
+      "requirement_ids": [
+        "unpaid_leave_family_two_years"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "personal",
+      "clause": "Art. 54",
+      "text": 0,
+      "page": 54,
+      "quote": "1. Al lavoratore, con anzianita di servizio non infetiore ad un anno, che ne faccia richiesta pud essere concessa, per",
+      "requirement_ids": [
+        "unpaid_leave_personal"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "multiperiod",
+      "clause": "Art. 39",
+      "text": 0,
+      "page": 45,
+      "quote": "corrispettivamente a compensazione, periodi fino ad un massimo di 6 settimane consecutive, con orario di lavoro",
+      "requirement_ids": [
+        "working_time_multiperiod"
+      ]
     }
   ],
   "exclusions": [
@@ -1003,28 +1163,12 @@
       "reason": "Contract duration, renewals, eligibility and staffing caps do not independently set pay."
     },
     {
-      "institute": "military_service_and_unpaid_breaks",
+      "institute": "unpaid_breaks",
       "clause": "pp. 46-49",
       "text": 0,
       "page": 46,
       "quote": "5. Il dipendente ha diritto a godere di una pausa non inferiore a 10 minuti, non retribuita, ove il suo orario di lavoro",
-      "reason": "Unpaid breaks are not owed; military call-up and personnel scheduling do not set a separate employer-paid allowance."
-    },
-    {
-      "institute": "unpaid_family_leave",
-      "clause": "Art. 51(2-3)",
-      "text": 0,
-      "page": 53,
-      "quote": "3. Durante tale periodo il dipendente conserva il posto di lavoro, non ha diritto alla retribuzione e non può svolgere",
-      "reason": "Two-year family leave is expressly unpaid."
-    },
-    {
-      "institute": "unpaid_expectation",
-      "clause": "Art. 54",
-      "text": 0,
-      "page": 54,
-      "quote": "1. Al lavoratore, con anzianita di servizio non infetiore ad un anno, che ne faccia richiesta pud essere concessa, per",
-      "reason": "140-day personal leave is expressly unpaid."
+      "reason": "Unpaid breaks are not owed and personnel scheduling sets no pay; the military call-up is a row of its own."
     },
     {
       "institute": "sickness_reporting",
@@ -1068,5 +1212,5 @@
     }
   ],
   "perimeter_verified": true,
-  "perimeter_reason": "All 84 pages of the signed agreement of 9 October 2026 read page by page; every economic clause is a census row and every clause out of scope is a reasoned exclusion. The unsigned 2025 compilation was read but is not cited."
+  "perimeter_reason": "All 84 pages of the agreement signed on 9 October 2026 read page by page; every economic clause is a census row and every clause out of scope is a reasoned exclusion. The coordinated text of the CCNL 2023-2025 read for the values in force before 1 October 2026; its una tantum was paid in 2025."
 }

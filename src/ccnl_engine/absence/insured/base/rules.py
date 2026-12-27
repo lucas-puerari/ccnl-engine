@@ -118,14 +118,18 @@ def withheld_share(
     event: MaternityLeaveEvent,
     rmgg: Decimal | None,
 ) -> Decimal:
-    """Return the share of the INPS indemnity withheld with the extra months.
+    """Return the share of the INPS indemnity left out of the top-up.
 
     Returns:
-        That of their ratei; zero for a CCNL without the clause or an
+        That of the ratei of the extra months, when they are withheld with
+        those months or paid only in part for the leave (``extra_month_share``),
+        INPS paying the rest; zero for a CCNL without either clause or an
         unknown number of extra months.
     """
     payments = payments_before(terms, event.started_on)
-    if rules is None or not rules.extra_months_withheld or payments is None:
+    if rules is None or payments is None:
+        return Decimal(0)
+    if not rules.extra_months_withheld and rules.extra_month_share is None:
         return Decimal(0)
     extra = max(payments - _MONTHS, Decimal(0))
     return ratei_share(event.maternity_base_pay, terms.category, extra, rmgg)

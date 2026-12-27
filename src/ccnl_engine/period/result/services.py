@@ -125,12 +125,9 @@ def _closing(
 def _chainable(ctx: RunContext) -> bool:
     """Return whether a later run can open with the closing state of the run.
 
-    It cannot when the run opened without the history of the employment,
-    or when it is the conguaglio of a withholding agent and the request
-    omits the residence: the surtax of the tax year is then undetermined,
-    so the conguaglio withholds no saldo, opens no installment and no municipal
-    acconto for the next year (D.Lgs. 446/1997 art. 50 c. 4, D.Lgs. 360/1998
-    art. 1 cc. 4-5) and drops the acconto carried, which the saldo absorbs.
+    Not when the opening history is missing or the conguaglio has no
+    residence for the surtax (D.Lgs. 446/1997 art. 50 c. 4;
+    D.Lgs. 360/1998 art. 1 cc. 4-5).
 
     Returns:
         ``False`` when the closing state misses part of the history.
@@ -239,12 +236,16 @@ def _result(
         + _input_issues(ctx, events, amounts)
         + missing_source_issues(sources)
     )
+    fund = ctx.contract.ccnl.parameters.occupational_fund
     return PeriodResult(
         period_id=ctx.request.period_id,
         payment_date=ctx.request.payment_date,
         period_gross=_sum_ledger(entries, AccountKind.CASH_EARNINGS),
         period_net=run_net(entries),
-        period_employer_cost=employer_cost(entries),
+        period_employer_cost=employer_cost(
+            entries,
+            occupational_tfr=bool(fund and fund.tfr_employer),
+        ),
         unpaid_absence_deduction=_sum_ledger(entries, AccountKind.EMPLOYEE_DEDUCTIONS),
         closing_state=closing,
         pay_items=posted.pay_items + events.items + somma.items + carried.items,

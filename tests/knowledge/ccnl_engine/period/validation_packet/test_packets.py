@@ -72,9 +72,11 @@ _PILOTS = (
     "chimica-farmaceutica-federchimica",
     "metalmeccanico-artigianato",
     "operai-agricoli-florovivaisti",
+    "impiegati-tecnici-agricoli",
     "edilizia-artigianato-cna",
     "edilizia-cooperative-ancpl",
     "edilizia-pmi-confapi-aniem",
+    "istituzioni-servizi-socio-assistenziali-anaste",
     "portieri-fabbricati-confedilizia",
     "multiservizi-cooperative-confapi",
     "scuole-materne-fism",
@@ -87,8 +89,13 @@ _PILOTS = (
     "lavoro-domestico-non-convivente",
 )
 #: CCNLs without a pension fund of the sector: Terme, art. 76 II, dissolved; UNEBA,
-#: art. 79, not chosen yet.
-_NO_PENSION_FUND = frozenset({"aziende-termali-federterme", "uneba-uneba"})
+#: art. 79, and ANASTE, not chosen yet.
+_NO_PENSION_FUND = frozenset({
+    "aziende-termali-federterme",
+    "istituzioni-servizi-socio-assistenziali-anaste",
+    "uneba-uneba",
+})
+_CARE_HOMES = "istituzioni-servizi-socio-assistenziali-anaste"
 _CATERING = "pubblici-esercizi-fipe-angem-ristorazione-collettiva"
 #: A second run of a scenario: PagheOpen on its own pay table and INPS row.
 _EXTRA = {
@@ -104,6 +111,7 @@ _EXTRA = {
     "logistica-trasporto-confetra-viaggiante_ordinary_month_own_table",
     "logistica-trasporto-confetra_ordinary_month_own_table",
     "operai-agricoli-florovivaisti_ordinary_month_own_table",
+    "impiegati-tecnici-agricoli_ordinary_month_own_table",
     f"{_CATERING}_ordinary_month_own_table",
     f"{_CATERING}_ordinary_month_own_table_october",
     "pubblici-esercizi-fipe-angem_ordinary_month_own_table",
@@ -176,6 +184,28 @@ _PROVIDED = {
         "tfr",
     ),
     "operai-agricoli-florovivaisti_ordinary_month_own_table": (
+        "base_salary",
+        "employee_contributions",
+        "employer_contributions",
+        "employer_cost",
+        "gross",
+        "tfr",
+    ),
+    f"{_CARE_HOMES}_ordinary_month": (
+        "employee_contributions",
+        "employer_contributions",
+        "net",
+        "tax",
+        "tfr",
+    ),
+    "impiegati-tecnici-agricoli_ordinary_month": (
+        "employee_contributions",
+        "employer_contributions",
+        "net",
+        "tax",
+        "tfr",
+    ),
+    "impiegati-tecnici-agricoli_ordinary_month_own_table": (
         "base_salary",
         "employee_contributions",
         "employer_contributions",

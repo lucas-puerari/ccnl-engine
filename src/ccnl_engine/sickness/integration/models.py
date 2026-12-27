@@ -15,7 +15,7 @@ from ccnl_engine.sickness.comporto.models import (
     ComportoWindow,
     check_windows,
 )
-from ccnl_engine.sickness.event.models import EventPay
+from ccnl_engine.sickness.event.models import EventPay, YearBandPay
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
 from ccnl_engine.sickness.integration.band.models import SicknessDayBand
 from ccnl_engine.sickness.integration.condition.models import CarenzaByEvent
@@ -87,7 +87,7 @@ class SicknessRules(BaseModel):
         last_period_minimum: Statutory pay the last illness keeps past the
             comporto of ``comporto_windows`` (ABI Art. 66 c. 3), if any.
         carenza_by_event: Lower carenza from the n-th event of the year.
-        event_pay: The whole pay by the number of the event of the year.
+        event_pay: The whole pay by the event, or by the sick day, of the year.
         full_from_first_day_over: An illness longer than this many days pays
             every day in full, overriding the short-illness bands and carenza.
         full_from_first_day_until: Last day the retroactive full pay covers.
@@ -198,7 +198,7 @@ class SicknessRules(BaseModel):
     window_alternative: tuple[ComportoWindow, ...] = ()
     last_period_minimum: LastPeriodMinimum | None = None
     carenza_by_event: CarenzaByEvent | None = None
-    event_pay: EventPay | None = None
+    event_pay: EventPay | YearBandPay | None = None
     full_from_first_day_over: int | None = Field(default=None, ge=1)
     full_from_first_day_until: int | None = Field(default=None, ge=1)
     disabled_comporto_days: int | None = Field(default=None, ge=1)

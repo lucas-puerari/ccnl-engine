@@ -133,6 +133,7 @@ def _owed(ccnl_id: str, feature: str, limitation: str) -> Blocker:
 
 
 _FARM = "operai-agricoli-florovivaisti"
+_FARM_OFFICE = "impiegati-tecnici-agricoli"
 #: Blockers of each pilot that no fact of the base case clears.  A pilot that
 #: is not complete in the completeness report is ``reviewed``, not
 #: production, so operational mode does not pay it.
@@ -157,6 +158,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "informatica-pmi-unimatica": frozenset(),
     "multiservizi-cooperative-confapi": frozenset(),
     "scuole-materne-fism": frozenset(),
+    "istituzioni-servizi-socio-assistenziali-anaste": frozenset(),
     "uneba-uneba": frozenset(),
     "commercio-confcommercio": frozenset(),
     "cooperative-sociali": frozenset(),
@@ -169,6 +171,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "edilizia-pmi-confapi-aniem": frozenset(),
     "metalmeccanico-artigianato": frozenset(),
     _FARM: frozenset(),
+    _FARM_OFFICE: frozenset(),
     "portieri-fabbricati-confedilizia": frozenset(),
 }
 #: Pilots whose renewal increment cannot be measured at the middle level:
@@ -192,6 +195,8 @@ _UNDER_MILAN_THRESHOLD: Final = frozenset({
     "autoscuole-unasca",
     "aziende-termali-federterme",
     "cooperative-sociali",
+    _FARM_OFFICE,
+    "istituzioni-servizi-socio-assistenziali-anaste",
     "turismo-federalberghi",
     "turismo-federalberghi-alberghi-minori",
     "industria-turistica-federturismo",
@@ -308,6 +313,10 @@ def _base_case(
                 sector=EmploymentSector.PRIVATE,
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=True,
+                # FIA Sanitario: enrolled without a written waiver.
+                fund_opt_ins=(
+                    frozenset({"fia_sanitario"}) if ccnl_id == _FARM_OFFICE else None
+                ),
             ),
             employer=EmployerProfile(
                 inail_rate=InailCoverage.NOT_APPLICABLE,
@@ -324,7 +333,9 @@ def _base_case(
                 contractual_funds=_FUNDS_PAID,
                 permit_carryover=False,
                 agricultural_zone=(
-                    AgriculturalZone.ORDINARY if ccnl_id == _FARM else None
+                    AgriculturalZone.ORDINARY
+                    if ccnl_id in {_FARM, _FARM_OFFICE}
+                    else None
                 ),
                 # A craft firm above fifteen employees: no CIGS of an indotto.
                 cigs_indotto=False if ccnl_id in _CRAFT else None,

@@ -3,6 +3,23 @@
   "ccnl_id": "impiegati-tecnici-agricoli",
   "requirements": [
     {
+      "id": "annual_leave_termination",
+      "institute": "annual_leave",
+      "variant": "termination",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 23"
+      },
+      "discriminant": "termination",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.leave_rules.termination",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_an_end_in_the_probation"
+      ],
+      "remediation": "Recheck art. 23 (PDF p. 29). DECLARED READING: a fraction above fifteen days is a month."
+    },
+    {
       "id": "annual_leave_thirty_workdays",
       "institute": "annual_leave",
       "variant": "thirty_workdays",
@@ -13,9 +30,11 @@
       "discriminant": "thirty_workdays",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_overtime_banking_and_annual_leave"
+      ],
+      "remediation": "Recheck Art. 23 when the text changes."
     },
     {
       "id": "base_salary_daily_divisor",
@@ -28,9 +47,11 @@
       "discriminant": "daily_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.absence_rules",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines"
+      ],
+      "remediation": "Recheck Art. 31 when the text changes."
     },
     {
       "id": "base_salary_first_employment",
@@ -43,9 +64,13 @@
       "discriminant": "first_employment",
       "rule": "ccnl/impiegati-tecnici-agricoli:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/first_employment from Art. 12 (PDF p. 18); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_first_employment_fifteen_months[2-852.06]",
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_first_employment_fifteen_months[6-973.78]",
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_first_employment_fifteen_months[11-1095.51]"
+      ],
+      "remediation": "Recheck Art. 12 when the text changes."
     },
     {
       "id": "base_salary_higher_duties",
@@ -58,9 +83,11 @@
       "discriminant": "higher_duties",
       "rule": "ccnl/impiegati-tecnici-agricoli:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/higher_duties from Art. 17 (PDF p. 23); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_open_text.py::test_higher_duties"
+      ],
+      "remediation": "Art. 17: state higher duties as MonthSegment days; after two continuous months the caller states the new level, except quadro qualification after three months (Art. 18 c)."
     },
     {
       "id": "base_salary_hourly_divisor",
@@ -73,9 +100,11 @@
       "discriminant": "hourly_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.hourly_divisor",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines"
+      ],
+      "remediation": "Recheck Art. 31 when the text changes."
     },
     {
       "id": "base_salary_national_2024",
@@ -88,9 +117,11 @@
       "discriminant": "national_2024",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_national_minimum_and_biennial_increment[6-1217.23-22.21]"
+      ],
+      "remediation": "Recheck Art. 31, Tab. 1 when the text changes."
     },
     {
       "id": "base_salary_territorial_minimum",
@@ -103,9 +134,9 @@
       "discriminant": "territorial_minimum",
       "rule": "ccnl/impiegati-tecnici-agricoli:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement base_salary/territorial_minimum from Art. 31 (PDF p. 34); add input facts and a collected test."
+      "remediation": "Art. 31, PDF p. 34: \"Gli stipendi contrattuali vigenti nei contratti territoriali\". No territorial starting wage is supplied here; the employer supplies the local wage above the national floor."
     },
     {
       "id": "base_salary_tranche_2025",
@@ -118,9 +149,9 @@
       "discriminant": "tranche_2025",
       "rule": "ccnl/impiegati-tecnici-agricoli:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement base_salary/tranche_2025 from Art. 31 (PDF p. 34); add input facts and a collected test."
+      "remediation": "Art. 31, PDF p. 34: \"Gli stipendi contrattuali vigenti nei contratti territoriali al 31 dicembre 2023 [...] sono incrementati: [...] a decorrere dal 1° gennaio 2025 del 1,9 per cento.\" The 2025 increase is of territorial wages, not a second national table; Tab. 1 on PDF p. 35 prints national minima only from 01/07/2024."
     },
     {
       "id": "bilateral_funds_cac",
@@ -133,9 +164,11 @@
       "discriminant": "cac",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.health_funds",
       "calculation": "bilateral_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add collected test tied to the exact clause and variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_contractual_bilateral_contribution_from_recorded_source"
+      ],
+      "remediation": "Recheck Art. 67 when the text changes."
     },
     {
       "id": "board_lodging_territorial_withholdings",
@@ -146,11 +179,11 @@
         "section": "Art. 70 lett. C"
       },
       "discriminant": "territorial_withholdings",
-      "rule": "ccnl/impiegati-tecnici-agricoli:board_lodging",
+      "rule": "",
       "calculation": "board_lodging",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement board_lodging/territorial_withholdings per Art. 70 lett. C and collect specific test."
+      "remediation": "Art. 70 lett. C, PDF p. 57: 'gli importi mensili, in cifra fissa, che il datore di lavoro dovrà trattenere all'impiegato per la eventuale fornitura allo stesso dell'abitazione, luce, gas, telefono, legna ed altri generi in natura'. No national amount: territorial contracts set these employer-specific in-kind withholdings; a national rate cannot be computed from this agreement alone."
     },
     {
       "id": "contractual_fund_contribution_agrifondo_all",
@@ -170,6 +203,40 @@
       "remediation": "Recheck exact values against the signed text and linked test."
     },
     {
+      "id": "disciplinary_fine_four_hours",
+      "institute": "disciplinary_fine",
+      "variant": "four_hours",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 50"
+      },
+      "discriminant": "four_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.fine_caps",
+      "calculation": "disciplinary_fine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_a_fine_stops_at_four_hours"
+      ],
+      "remediation": "Recheck art. 50 (PDF p. 46): a net deduction."
+    },
+    {
+      "id": "disciplinary_suspension_ten_days",
+      "institute": "disciplinary_suspension",
+      "variant": "ten_days",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 50"
+      },
+      "discriminant": "ten_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.absence_rules",
+      "calculation": "disciplinary_suspension",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_an_absence_loses_a_26th"
+      ],
+      "remediation": "Recheck art. 50 (PDF p. 46): the days are an AbsenceEvent with no pay due; the limit is the firm's to check."
+    },
+    {
       "id": "employer_funds_agrifondo",
       "institute": "employer_funds",
       "variant": "agrifondo",
@@ -187,6 +254,92 @@
       "remediation": "Recheck exact values against the signed text and linked test."
     },
     {
+      "id": "enpaia_injury_all_ages",
+      "institute": "contributions",
+      "variant": "enpaia_injury_all_ages",
+      "source": {
+        "document_id": "enpaia-manuale-contributi-2025-10",
+        "section": "11. Aliquote, printed p. 8"
+      },
+      "discriminant": "enpaia_injury_all_ages",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "calculation": "occupational_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month"
+      ],
+      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
+    },
+    {
+      "id": "enpaia_pension_before_65",
+      "institute": "contributions",
+      "variant": "enpaia_pension_before_65",
+      "source": {
+        "document_id": "enpaia-manuale-contributi-2025-10",
+        "section": "11. Aliquote, printed p. 8"
+      },
+      "discriminant": "enpaia_pension_before_65",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "calculation": "occupational_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month"
+      ],
+      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
+    },
+    {
+      "id": "enpaia_pension_from_65",
+      "institute": "contributions",
+      "variant": "enpaia_pension_from_65",
+      "source": {
+        "document_id": "enpaia-manuale-contributi-2025-10",
+        "section": "11. Aliquote, printed p. 8"
+      },
+      "discriminant": "enpaia_pension_from_65",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "calculation": "occupational_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_age_limit"
+      ],
+      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
+    },
+    {
+      "id": "enpaia_surcharge_on_contributions",
+      "institute": "contributions",
+      "variant": "enpaia_surcharge_on_contributions",
+      "source": {
+        "document_id": "enpaia-manuale-contributi-2025-10",
+        "section": "11. Aliquote, printed p. 8"
+      },
+      "discriminant": "enpaia_surcharge_on_contributions",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "calculation": "occupational_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month"
+      ],
+      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
+    },
+    {
+      "id": "enpaia_tfr_fund_replaces_cost",
+      "institute": "contributions",
+      "variant": "enpaia_tfr_fund_replaces_cost",
+      "source": {
+        "document_id": "enpaia-manuale-contributi-2025-10",
+        "section": "11. Aliquote, printed p. 8"
+      },
+      "discriminant": "enpaia_tfr_fund_replaces_cost",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "calculation": "occupational_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month",
+        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_tfr_cannot_go_to_a_pension_fund"
+      ],
+      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
+    },
+    {
       "id": "fixed_allowance_cashier",
       "institute": "fixed_allowance",
       "variant": "cashier",
@@ -197,9 +350,11 @@
       "discriminant": "cashier",
       "rule": "ccnl/impiegati-tecnici-agricoli:fixed_allowance",
       "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed_allowance/cashier from Art. 36 (PDF p. 37); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_cashier_text.py::test_cashier_receives_forty_five_only_in_regular_month"
+      ],
+      "remediation": "Art. 36: omit the cashier role for a month of absence longer than one month; the whole EUR 45.00 then stops. No proration of a monthly role allowance."
     },
     {
       "id": "fixed_allowance_historic_degree",
@@ -210,11 +365,11 @@
         "section": "Allegato O"
       },
       "discriminant": "historic_degree",
-      "rule": "ccnl/impiegati-tecnici-agricoli:fixed_allowance",
+      "rule": "",
       "calculation": "fixed_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement fixed_allowance/historic_degree from Allegato O (PDF p. 115); add input facts and a collected test."
+      "remediation": "Allegato O, PDF p. 115: 'I valori dei titoli di studio, già determinati in cifra fissa dai contratti integrativi, restano bloccati nelle rispettive misure e sono corrisposti, come \"assegni ad personam\", unicamente agli impiegati in servizio alla data del 1 ° agosto 1988 che ne abbiano diritto.' Historic individual pay amounts are territorial and worker-specific, not a national fixed allowance; they belong in the employee's individual elements when known."
     },
     {
       "id": "fixed_allowance_quadri_function",
@@ -227,9 +382,11 @@
       "discriminant": "quadri_function",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels[code=1Q].fixed_allowances",
       "calculation": "fixed_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_quadri_function_allowance_on_regular_and_extra_month"
+      ],
+      "remediation": "Recheck Art. 18 lett. b when the text changes."
     },
     {
       "id": "fourteenth_month_impiegati",
@@ -242,9 +399,12 @@
       "discriminant": "impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.additional_months",
       "calculation": "fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines",
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_leaver_at_end_of_fourteenth_year_receives_all_twelve_twelfths"
+      ],
+      "remediation": "Recheck Art. 35 when the text changes."
     },
     {
       "id": "health_funds_fia",
@@ -274,9 +434,11 @@
       "discriminant": "employer_topup",
       "rule": "ccnl/impiegati-tecnici-agricoli:maternity",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement maternity/employer_topup from Art. 40 lett. c (PDF p. 41); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_agri_staff_maternity_text.py::test_mandatory_maternity_top_up_reaches_full_pay"
+      ],
+      "remediation": "Recheck Art. 40 lett. c when the text changes."
     },
     {
       "id": "night_work_holiday",
@@ -289,9 +451,11 @@
       "discriminant": "holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements.overtime_bands",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_holiday_night_premium"
+      ],
+      "remediation": "Recheck Art. 20 when the text changes."
     },
     {
       "id": "night_work_ordinary",
@@ -309,6 +473,23 @@
         "tests/mutation/ccnl_engine/working_time/test_supplement_batch_four.py::test_the_supplement_on_the_hourly_base[impiegati-tecnici-agricoli-5-event4-night_work-30.26]"
       ],
       "remediation": "Recheck exact values against the signed text and linked test."
+    },
+    {
+      "id": "overtime_bank_premium",
+      "institute": "overtime",
+      "variant": "bank_premium",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 20, PDF p. 27"
+      },
+      "discriminant": "premium_on_bank",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements.overtime_bank_share",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_bank_pays_only_the_premium"
+      ],
+      "remediation": "Recheck Art. 20, PDF p. 27 when the text changes."
     },
     {
       "id": "overtime_holiday",
@@ -358,9 +539,9 @@
       "discriminant": "bereavement",
       "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/bereavement per Art. 25 and collect specific test."
+      "remediation": "Art. 25, PDF p. 31: \"permesso retribuito di giorni tre\". Paid leave of a monthly-paid worker: monthly salary continues unchanged; no extra daily payment is due."
     },
     {
       "id": "paid_leave_dependent_care",
@@ -373,9 +554,9 @@
       "discriminant": "dependent_care",
       "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/dependent_care from Art. 26 (PDF p. 31); add input facts and a collected test."
+      "remediation": "Art. 26, PDF p. 31: \"8 ore complessive annue di permessi retribuiti\". Paid leave of a monthly-paid worker: monthly salary continues unchanged; hours are an entitlement cap."
     },
     {
       "id": "paid_leave_family_reasons",
@@ -388,9 +569,9 @@
       "discriminant": "family_reasons",
       "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/family_reasons from Art. 25 (PDF p. 30); add input facts and a collected test."
+      "remediation": "Art. 25, PDF p. 30: \"permessi retribuiti pari a giorni 3\". Paid leave of a monthly-paid worker: monthly salary continues unchanged; no extra daily payment is due."
     },
     {
       "id": "paid_leave_marriage",
@@ -403,9 +584,9 @@
       "discriminant": "marriage",
       "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/marriage from Art. 25 (PDF p. 30); add input facts and a collected test."
+      "remediation": "Art. 25, PDF p. 30: \"permesso straordinario di 18 giorni\". Paid leave of a monthly-paid worker: monthly salary continues unchanged; no extra daily payment is due."
     },
     {
       "id": "paid_leave_military_recall",
@@ -416,11 +597,13 @@
         "section": "Art. 46"
       },
       "discriminant": "military_recall",
-      "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.insured_absence.military_recall",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_leave/military_recall per Art. 46 and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_agri_staff_recall_text.py::test_a_month_of_recall"
+      ],
+      "remediation": "Recheck art. 46 (PDF p. 45). DECLARED READING: the indemnity of L. 653/1940, two months at the whole pay, advanced by the employer; the three months of the clause are not added to it."
     },
     {
       "id": "paid_leave_safety_representative",
@@ -433,9 +616,9 @@
       "discriminant": "safety_representative",
       "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/safety_representative from Allegato C, punto 3 (PDF p. 67); add input facts and a collected test."
+      "remediation": "Allegato C, punto 3, PDF p. 67: \"permessi retribuiti annui che le parti convengono siano pari a:\". Paid leave of a monthly-paid worker: monthly salary continues unchanged; tiered hours are entitlement caps."
     },
     {
       "id": "paid_leave_study",
@@ -448,9 +631,9 @@
       "discriminant": "study",
       "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/study from Art. 27 (PDF p. 31); add input facts and a collected test."
+      "remediation": "Art. 27, PDF p. 31: \"permessi retribuiti\". Paid leave of a monthly-paid worker: monthly salary continues unchanged; course costs outside work are refunds."
     },
     {
       "id": "paid_leave_union_assemblies",
@@ -463,9 +646,9 @@
       "discriminant": "union_assemblies",
       "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/union_assemblies per Art. 68 and collect specific test."
+      "remediation": "Art. 68, PDF p. 55: \"dieci ore annue regolarmente retribuite\". Paid leave of a monthly-paid worker: monthly salary continues unchanged; hours are an entitlement cap."
     },
     {
       "id": "paid_leave_union_officers",
@@ -478,9 +661,9 @@
       "discriminant": "union_officers",
       "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/union_officers per Art. 61 and collect specific test."
+      "remediation": "Art. 61, PDF p. 53: \"permessi retribuiti nel numero massimo di dieci ore mensili\". Paid leave of a monthly-paid worker: monthly salary continues unchanged; hours are an entitlement cap."
     },
     {
       "id": "part_time_elastic_hours",
@@ -493,9 +676,12 @@
       "discriminant": "elastic_hours",
       "rule": "ccnl/impiegati-tecnici-agricoli:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement part_time/elastic_hours from Art. 11 (PDF p. 17); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[elastica_aumento-None-1-8.28]",
+        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[elastica_collocazione-None-1-1.08]"
+      ],
+      "remediation": "Recheck Art. 11 when the text changes."
     },
     {
       "id": "part_time_proportional",
@@ -508,9 +694,11 @@
       "discriminant": "proportional",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules",
       "calculation": "part_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_half_time_monthly_pay_is_proportional"
+      ],
+      "remediation": "Recheck Art. 11 when the text changes."
     },
     {
       "id": "part_time_supplemental_hours",
@@ -523,9 +711,44 @@
       "discriminant": "supplemental_hours",
       "rule": "ccnl/impiegati-tecnici-agricoli:part_time",
       "calculation": "part_time",
-      "state": "absent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[supplementare-249-2-18.01]",
+        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[supplementare-250-4-38.89]"
+      ],
+      "remediation": "Recheck Art. 11 when the text changes."
+    },
+    {
+      "id": "probation_whole_month",
+      "institute": "probation",
+      "variant": "whole_month",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 9"
+      },
+      "discriminant": "whole_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.probation_exit",
+      "calculation": "probation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_an_end_in_the_probation"
+      ],
+      "remediation": "Recheck art. 9 (PDF p. 15): the month whole, the twelfths of ferie, 13th and 14th and the TFR, no notice."
+    },
+    {
+      "id": "relocation_refund",
+      "institute": "relocation",
+      "variant": "refund",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 48"
+      },
+      "discriminant": "refund",
+      "rule": "ccnl/impiegati-tecnici-agricoli:relocation",
+      "calculation": "relocation",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement part_time/supplemental_hours from Art. 11 (PDF p. 16); add input facts and a collected test."
+      "remediation": "Art. 48 (PDF p. 45): the refund of documented costs with 15% on top: not pay, no amount in the contract, no run posts it. Who refuses the move has the indemnity of the notice, stated as the cause of the end."
     },
     {
       "id": "seniority_biennial",
@@ -538,9 +761,12 @@
       "discriminant": "biennial",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_an_apprentice_has_the_increment_of_the_level",
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_national_minimum_and_biennial_increment[6-1217.23-22.21]"
+      ],
+      "remediation": "Recheck Art. 34 when the text changes."
     },
     {
       "id": "seniority_conventional_war",
@@ -553,9 +779,11 @@
       "discriminant": "conventional_war",
       "rule": "ccnl/impiegati-tecnici-agricoli:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement seniority/conventional_war per Art. 56 and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_open_text.py::test_conventional_seniority"
+      ],
+      "remediation": "Art. 56: state proved cumulative conventional months in NoticeIndemnityEvent (technical ceiling 1200, not a contractual limit) and an earlier recognised service date in SeniorityFact for increments; once-only credit must be checked by the caller."
     },
     {
       "id": "sickness_under_five_years",
@@ -568,9 +796,11 @@
       "discriminant": "under_five_years",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_notice_and_sickness_thresholds"
+      ],
+      "remediation": "Recheck Art. 39 lett. A when the text changes."
     },
     {
       "id": "sunday_holiday_sunday",
@@ -583,9 +813,11 @@
       "discriminant": "sunday",
       "rule": "ccnl/impiegati-tecnici-agricoli:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/sunday from Art. 21 (PDF p. 27); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_sunday_national_holidays_are_a_closed_list"
+      ],
+      "remediation": "Recheck Art. 21 when the text changes."
     },
     {
       "id": "sunday_holiday_suppressed_festivals",
@@ -598,9 +830,11 @@
       "discriminant": "suppressed_festivals",
       "rule": "ccnl/impiegati-tecnici-agricoli:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/suppressed_festivals from Art. 22 (PDF p. 29); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_open_text.py::test_former_festivities"
+      ],
+      "remediation": "Art. 22: default rest (no extra pay); caller states a HolidayWorkEvent dated on a former festivity with zero supplement to elect 1/26. Movable days follow the calendar."
     },
     {
       "id": "sunday_holiday_weekday",
@@ -611,11 +845,30 @@
         "section": "Art. 22"
       },
       "discriminant": "weekday",
-      "rule": "ccnl/impiegati-tecnici-agricoli:sunday_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/weekday from Art. 22 (PDF p. 28); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_work_on_weekday_holiday_is_paid_in_addition_to_monthly_pay"
+      ],
+      "remediation": "Recheck Art. 22 when the text changes."
+    },
+    {
+      "id": "termination_death",
+      "institute": "termination_death",
+      "variant": "indemnity",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 55"
+      },
+      "discriminant": "indemnity",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
+      "calculation": "termination_death",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_the_indemnity_without_notice[death]"
+      ],
+      "remediation": "Recheck art. 55 (PDF p. 50): the indemnity of the notice is due to the heirs."
     },
     {
       "id": "termination_notice_from_2012",
@@ -652,6 +905,23 @@
       "remediation": "Recheck exact values against the signed text and linked test."
     },
     {
+      "id": "termination_notice_just_cause_resignation",
+      "institute": "termination_notice",
+      "variant": "just_cause_resignation",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 53"
+      },
+      "discriminant": "just_cause_resignation",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_the_indemnity_without_notice[just-cause]"
+      ],
+      "remediation": "Recheck art. 53: the indemnity of the employer."
+    },
+    {
       "id": "termination_notice_pre_2012",
       "institute": "termination_notice",
       "variant": "pre_2012",
@@ -679,9 +949,11 @@
       "discriminant": "resignation",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_notice_and_sickness_thresholds"
+      ],
+      "remediation": "Recheck Art. 51 when the text changes."
     },
     {
       "id": "termination_tfr_post_1982",
@@ -694,9 +966,11 @@
       "discriminant": "post_1982",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules",
       "calculation": "termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_tfr_accrues_after_june_1982"
+      ],
+      "remediation": "Recheck Art. 54 when the text changes."
     },
     {
       "id": "termination_tfr_pre_1982",
@@ -707,11 +981,11 @@
         "section": "Art. 54"
       },
       "discriminant": "pre_1982",
-      "rule": "ccnl/impiegati-tecnici-agricoli:termination_tfr",
-      "calculation": "termination_tfr",
-      "state": "absent",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement termination_tfr/pre_1982 from Art. 54 (PDF p. 50); add input facts and a collected test."
+      "remediation": "Art. 54: service before June 1982 is already in the opening TFR balance the caller states; L. 297/1982 art. 5 froze the sum then matured. No current pay adds to that period."
     },
     {
       "id": "thirteenth_month_impiegati",
@@ -724,9 +998,11 @@
       "discriminant": "impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.additional_months",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines"
+      ],
+      "remediation": "Recheck Art. 35 when the text changes."
     },
     {
       "id": "travel_allowance_domestic",
@@ -771,11 +1047,28 @@
         "section": "Art. 38"
       },
       "discriminant": "meals_lodging_extra",
-      "rule": "ccnl/impiegati-tecnici-agricoli:travel_expenses",
+      "rule": "",
       "calculation": "travel_expenses",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement travel_expenses/meals_lodging_extra per Art. 38 and collect specific test."
+      "remediation": "Art. 38, PDF p. 38: 'Sul solo importo delle spese di vitto ed alloggio deve applicarsi una maggiorazione del 10 per cento, a titolo di rimborso delle piccole spese non documentabili, entro il limite massimo individuato dai contratti territoriali.' This is a reimbursement of costs, not wages; the cap is territorial and not in this national agreement. Payroll computes the separate 15/25 euro daily allowance."
+    },
+    {
+      "id": "unpaid_leave_personal",
+      "institute": "unpaid_leave",
+      "variant": "personal",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 49"
+      },
+      "discriminant": "personal",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.absence_rules",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_a_month_of_leave_accrues_nothing"
+      ],
+      "remediation": "Recheck art. 49 (PDF p. 46): six months at most, an AbsenceEvent with no_pay_due and suspends_accrual; the caller states the service of the increments without it."
     },
     {
       "id": "worker_category_dual_first_level",
@@ -822,9 +1115,11 @@
       "discriminant": "first_level_55",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#dual_apprenticeship",
       "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add collected test tied to the exact clause and variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_first_level_apprentice_work_and_training[qualifica-3-0.55]"
+      ],
+      "remediation": "Recheck Allegato F, punto 4 when the text changes."
     },
     {
       "id": "worker_category_first_level_70",
@@ -837,9 +1132,11 @@
       "discriminant": "first_level_70",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#dual_apprenticeship",
       "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add collected test tied to the exact clause and variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_first_level_apprentice_work_and_training[diploma-5-0.70]"
+      ],
+      "remediation": "Recheck Allegato F, punto 4 when the text changes."
     },
     {
       "id": "worker_category_level_one",
@@ -852,9 +1149,9 @@
       "discriminant": "level_one",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels",
       "calculation": "worker_category",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "remediation": "Art. 17, PDF p. 20: \"Appartengono a questa categoria gli impiegati\". The employer supplies the job level; the salary table pays it."
     },
     {
       "id": "worker_category_levels_two_to_six",
@@ -867,9 +1164,9 @@
       "discriminant": "levels_two_to_six",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels",
       "calculation": "worker_category",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "remediation": "Art. 17, PDF p. 22: \"mansioni non richiedenti una particolare\". The employer supplies the job level; the salary table pays it."
     },
     {
       "id": "worker_category_professional_apprentice",
@@ -880,11 +1177,13 @@
         "section": "Allegato E"
       },
       "discriminant": "professional_apprentice",
-      "rule": "ccnl/impiegati-tecnici-agricoli:worker_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#apprenticeship",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement worker_category/professional_apprentice from Allegato E (PDF p. 72); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_professional_apprentice_three_periods[6-1217.23]"
+      ],
+      "remediation": "Recheck Allegato E when the text changes."
     },
     {
       "id": "worker_category_seasonal_apprentice",
@@ -895,11 +1194,13 @@
         "section": "Allegato E"
       },
       "discriminant": "seasonal_apprentice",
-      "rule": "ccnl/impiegati-tecnici-agricoli:worker_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#apprenticeship",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement worker_category/seasonal_apprentice from Allegato E (PDF p. 74); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_seasonal_apprentice_fourth_category_floor"
+      ],
+      "remediation": "Recheck Allegato E when the text changes."
     },
     {
       "id": "working_hours_standard",
@@ -912,9 +1213,9 @@
       "discriminant": "standard",
       "rule": "ccnl/impiegati-tecnici-agricoli:working_hours",
       "calculation": "working_hours",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement working_hours/standard from Art. 19 (PDF p. 26); add input facts and a collected test."
+      "remediation": "Art. 19, PDF p. 26: \"39 ore settimanali\". Ordinary scheduled hours are included in monthly salary; extra hours are caller-supplied overtime."
     },
     {
       "id": "workplace_injury_enpaia_4_to_90",
@@ -927,9 +1228,11 @@
       "discriminant": "enpaia_4_to_90",
       "rule": "ccnl/impiegati-tecnici-agricoli:workplace_injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement workplace_injury/enpaia_4_to_90 from Art. 39 lett. B (PDF p. 40); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_agri_staff_injury_text.py::test_enpaia_bands"
+      ],
+      "remediation": "Art. 39 B: ENPAIA 80% days 4-90 and 100% thereafter; employer bears days 1-3 and remaining 20%, advances insurer share. See declared reading in coverage.notes for tax, recovery and ratei."
     }
   ]
 }

@@ -313,8 +313,10 @@ In addition to the `reviewed` criteria:
    `scripts/provenance/readiness/baseline.json` does not list for it. The
    list holds what each `production` CCNL still misses and only shrinks:
    `scripts/quality/baseline/check.py` fails a pull request that adds an
-   entry unless its body justifies it with an `allow-growth:` line;
-   today no `production` CCNL covers every total with a provider output.
+   entry unless its body justifies it with an `allow-growth:` line. The
+   only reason for an entry is a CCNL whose pay table no independent
+   program holds, with no payslip and no official example: see
+   [A pay entered by us](#a-pay-entered-by-us).
 4. An owner must be recorded in `verification.owner`, and the review in the
    [review log](#review-log).
 5. An update-policy entry must exist: who monitors CCNL renewals, and within
@@ -559,6 +561,18 @@ the amounts of the payslip (`expected`) and the causes of each difference.
 
 A CCNL with a real payslip or an official example keeps that one: the gate
 refuses a generated payslip beside it.
+
+#### A pay entered by us
+
+By a decision of the maintainer of 27 December 2026, a CCNL that no payslip,
+official example or program table covers (ANASTE first) may be `production` when:
+
+- a `separate_model` review has read the whole pay table on the signed text;
+- the program computed contributions, tax, net and TFR on the pay entered by us,
+  every difference explained to the cent, and a `source_linked` case holds the pay;
+- base salary, gross and employer cost stay `pending` in the packet and listed in
+  `scripts/provenance/readiness/baseline.json`, and a note of the file says that no
+  independent source confirms the pay.
 
 ## Quality gates
 

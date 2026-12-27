@@ -119,6 +119,7 @@ def _tfr_inp(public: PublicEndOfService | None = None) -> Any:  # noqa: ANN401
         public=SimpleNamespace(end_of_service=public),
         pension=None,
         tfr_treasury_fund=False,
+        occupational_fund=None,
         contract_type=Permanent(),
         social_relief=None,
     )

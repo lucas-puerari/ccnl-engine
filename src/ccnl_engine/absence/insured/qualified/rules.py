@@ -90,7 +90,7 @@ def injury_month(
             month,
             terms.hourly_divisor,
             terms.weekly_hours,
-            terms.rates.injury,
+            terms.injury_rates,
             rules,
             holidays,
             event.inail_extra_months_pay if month is pay else None,

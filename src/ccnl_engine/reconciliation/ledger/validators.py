@@ -211,7 +211,15 @@ def check_employer_cost_identity(
     pension = _sum_account(result, AccountKind.PENSION_FUND_EMPLOYER) + _sum_account(
         result, AccountKind.PENSION_FUND_TFR
     )
-    derived = cash - deductions + ncb + employer + bilateral_er + tfr + pension
+    enpaia_tfr = any(
+        c.name == "occupational_tfr_employer" and c.rate > 0
+        for c in result.contribution_breakdown.components
+    )
+    derived = cash - deductions + ncb + employer + bilateral_er
+    if not enpaia_tfr:
+        derived += tfr + pension
+    else:
+        derived += _sum_account(result, AccountKind.PENSION_FUND_EMPLOYER)
     if derived != result.period_employer_cost:
         return [
             ReconciliationViolation(

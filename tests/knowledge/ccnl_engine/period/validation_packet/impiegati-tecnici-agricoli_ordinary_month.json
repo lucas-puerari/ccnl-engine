@@ -1,0 +1,204 @@
+{
+  "_description": "impiegati-tecnici-agricoli level 4, 2026: Ordinary month, full time, compared with an independent payroll program on synthetic data. The pay was completed by us.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/impiegati-tecnici-agricoli/4-2026-03",
+    "kind": "provider_output",
+    "sha256": "f1cccf79e10d08ed1eb22223ac7b9029e7cc58f2fe23134a322e50d6575cc557"
+  },
+  "provenance": {
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 8 ('Impiegati agricoli', CNEL A021), level 4, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-27",
+    "independence": "Independent software with its own INPS row, tax and TFR rules, not derived from ccnl-engine. The pay was completed by us, so the packet confirms neither the base salary nor the gross: the program holds the table of 1 August 2021, and 621.45 was typed on top of it. The INPS is its row 1053, group 'Agricoltura', office staff (worker 8.84%, employer 25.63%, dated 2019), not changed. The divisors, 26 and 169, and the 14 payments a year are its own. No figure of the engine was typed but the pay.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "impiegati-tecnici-agricoli",
+    "level_code": "4",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 39,
+    "full_time_weekly_hours": 39,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "34000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january",
+    "agricultural_zone": "ordinary",
+    "territorial_elements": {
+      "contratto_territoriale": "500.00"
+    }
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1335.93",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Entered by us in part: on the 1214.48 of the program's own table we typed 621.45, the 121.45 of the renewal of 2024 and 500.00 of a territorial contract. Its own table is compared in impiegati-tecnici-agricoli_ordinary_month_own_table."
+    },
+    {
+      "output": "gross",
+      "value": "1835.93",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "PagheOpen 1835.93, one daily line of 70.61269 x 26. It is the sum of the pay entered by us (1335.93 and 500.00 of a territorial contract): not independent."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "199.02",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 162.30 = 1836 x 8.84%, the same on both sides. Engine 36.72 more: the share of the worker of ENPAIA, 27.54 (1.5%) and 9.18 (0.5%) of 1835.93 (ENPAIA, Manuale contributi of October 2025, section 11), which the program does not have."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "644.89",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 470.57 = 1836 x 25.63%, the same on both sides. Engine 174.32 more: ENPAIA 45.90 (2.5%), 9.18 (0.5%), 110.16 (6%) and 8.08 (4% of the 201.96 of contributions) (ENPAIA, Manuale contributi of October 2025, section 11), and 1.00, the solidarity contribution on the 10.00 of Agrifondo."
+    },
+    {
+      "output": "tax",
+      "value": "89.82",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 102.27, engine 89.82. The 36.72 of ENPAIA is out of the taxable income (art. 51 c. 2 a TUIR): 8.45 less of tax at 23%, and 4.00 more of work deduction on a year lower by 514.08 (art. 13 TUIR). The further deduction, 84.93, is the same. The pay of the year before is over 33,000 euro, so that the 5% on the increments of the renewal, which the program does not have, stays out."
+    },
+    {
+      "output": "net",
+      "value": "1546.23",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 1571.36 = 1835.93 - 162.30 - 102.27, engine 1546.23: 36.72 to ENPAIA and 0.86 of assistenza contrattuale (art. 67) less, 12.45 of lower tax more."
+    },
+    {
+      "output": "tfr",
+      "value": "126.81",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "1835.93 / 13.5 - 0.5% x 1836 = 126.81 on both sides (art. 2120 c.c., art. 3 L. 297/1982); the program keeps 126.815."
+    },
+    {
+      "output": "employer_cost",
+      "value": "2491.68",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "The program stores no employer cost, and the gross under it was entered by us."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-27",
+    "owner": "maintainer",
+    "review_by": "2027-06-27"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "gross": "1835.93",
+      "employee_contributions": "162.30",
+      "employer_contributions": "470.57",
+      "tax": "102.27",
+      "net": "1571.36",
+      "tfr": "126.82"
+    },
+    "pending": [
+      "base_salary",
+      "gross",
+      "employer_cost"
+    ],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "pay completed by us: no evidence for the base salary and the gross",
+      "no employer cost total in the provider"
+    ],
+    "perimeter": {
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tax": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "net": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund"
+    },
+    "tolerances": {
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01"
+    },
+    "date": "2026-12-27",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "INPS of the worker and of the firm and TFR equal; the differences are the contributions of ENPAIA, their effect on the tax and the assistenza contrattuale, which the program does not have",
+    "artifact_sha256": "f1cccf79e10d08ed1eb22223ac7b9029e7cc58f2fe23134a322e50d6575cc557",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "limits": [
+    {
+      "limit": "the florovivaisti: the program has no table for them",
+      "text_evidence": "tables 2 of the accord of 27 October 2023 (p. 6) and of the renewal of 28 May 2026 (p. 52)"
+    },
+    {
+      "limit": "the minimi after 1 January 2022: the program does not hold them",
+      "text_evidence": "accord of 27 October 2023, p. 6; renewal of 28 May 2026, p. 52"
+    },
+    {
+      "limit": "the pay of a province: 400.00 is an amount of the case, not of a contratto provinciale",
+      "text_evidence": "art. 49 of the CCNL of 23 May 2022, p. 53: the salari contrattuali are of the provinces, and the caller states them"
+    },
+    {
+      "limit": "the fixed-term workers, paid by the hour with the terzo elemento: not run in the program, compared in the reference cases with the tables of the province of Perugia",
+      "text_evidence": "tables of Confagricoltura Umbria in force from 1 June 2026"
+    },
+    {
+      "limit": "overtime, nights, holidays, sickness, injury, CISOA, leaves, part time, apprentices, seniority, the extra months and the end of the employment: not run in the program, they rest on the text and on amounts worked out by hand",
+      "text_evidence": "arts. 41 to 46, 52 to 54, 58 and 61 to 64 of the CCNL of 23 May 2022 and of the renewal of 28 May 2026"
+    },
+    {
+      "limit": "the contributions of the firm for the operai: the row of the program is of the office staff",
+      "text_evidence": "INPS circ. 43 of 7 April 2026, allegato 1"
+    }
+  ]
+}

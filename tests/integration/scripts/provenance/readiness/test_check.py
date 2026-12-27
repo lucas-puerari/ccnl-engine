@@ -116,10 +116,16 @@ def test_the_baseline_only_shrinks() -> None:
 def test_the_bundle_meets_its_baseline() -> None:
     """Every production CCNL of the bundle covers its outputs or lists them.
 
-    None is production until it is complete, so the baseline lists none.
+    The only gap is a pay entered by us, for a CCNL no independent source
+    prices (decision of the maintainer of 27 December 2026).
     """
+    typed = ("istituzioni-servizi-socio-assistenziali-anaste",)
+    pay = frozenset({"base_salary", "gross", "employer_cost"})
     assert readiness_errors() == []
-    assert load_baseline() == {"any": {}, "provider output": {}}
+    assert load_baseline() == {
+        "any": dict.fromkeys(typed, frozenset({"employer_cost"})),
+        "provider output": dict.fromkeys(typed, pay),
+    }
 
 
 def test_the_command_fails_on_a_production_ccnl_that_falls_short(
