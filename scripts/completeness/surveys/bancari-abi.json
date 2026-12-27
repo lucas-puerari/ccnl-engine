@@ -2556,10 +2556,10 @@
     {
       "id": "military_recall",
       "variant": "seniority_and_suspension",
-      "clause": "Art. 68 cc. 1-2",
-      "text": 5,
+      "clause": "Art. 68 cc. 1-2, signed PDF p. 178",
+      "text": 0,
       "page": 178,
-      "quote": "I periodi di cui sopra vengono computati ai fini degli scatti di anzianità",
+      "quote": "I periodi di cui sopra vengono computati ai fini degli scatti di anzianità, nonché della maturazione degli scaglioni previsti per la determinazione dei trattamenti di ferie, di malattia e di preavviso.",
       "requirement_ids": [
         "military_recall_seniority_and_suspension"
       ]

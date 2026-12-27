@@ -1909,7 +1909,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "04db7ae02c6f38c74c5081fde2dfcd75c9b9596841b5e813294a73095b45a01d",
+    "source_hash": "b81ba62b935016f48bffcb7eb07056c00b2b71fc0c2e58b8798ca58143abc9f9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5106,6 +5106,27 @@
         ],
         "findings": [
           "The signed 50-hour annual cap is already present; the new boundary test confirms hour 50 is paid without a warning and hour 51 is paid with a warning. The daily two-hour limit and qualifying reasons remain unenforced."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-recall-scaglioni",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.military_recall_seniority_and_suspension"
+        ],
+        "scope": "Compared the complete recall row to signed art. 68 cc. 1-2 on p. 178 at 2026-12-27T18:16:55+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "The signed text counts recall toward service bands governing ferie, not ferie-day accrual. The earlier census row incorrectly promised ferie accrual; amended without asserting a statutory payer not specified by the signed agreement."
         ],
         "outcome": "flagged"
       }

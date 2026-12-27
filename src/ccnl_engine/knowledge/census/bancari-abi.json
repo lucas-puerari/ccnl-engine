@@ -3536,7 +3536,7 @@
       "calculation": "military_recall",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 68 cc. 1-2, signed PDF p. 178: \"il richiamo alle armi non risolvono il rapporto di lavoro, ma lo sospendono a tutti gli effetti fino alla data di effettiva ripresa del servizio.\" Count recall for scatti and ferie, sickness and notice bands without paying ordinary wages; the statutory indemnity and who advances it are not specified by the signed CCNL. The two monthly lump sums of c. 6 apply to conscription only, whose operation is suspended from 1 January 2005 in the signed clarification on p. 179. Do not treat them as recall pay."
+      "remediation": "Signed art. 68 cc. 1-2, PDF p. 178: \"La chiamata alle armi per adempiere agli obbli-\nghi di leva e il richiamo alle armi non risolvono il rapporto\ndi lavoro, ma lo sospendono a tutti gli effetti fino alla\ndata di effettiva ripresa del servizio.\" \"I periodi di cui sopra vengono computati ai fini\ndegli scatti di anzianità, nonché della maturazione degli\nscaglioni previsti per la determinazione dei trattamenti\ndi ferie, di malattia e di preavviso.\" Count the recalled period for scatti and SERVICE BANDS determining ferie, sickness and notice, NOT for accrual of ferie days or extra-month quotas: service otherwise suspends. The signed CCNL does not identify who pays or advances any statutory recall indemnity. Do not invent a payer or set insured_absence.military_recall without a source; statutory payer and default worker category must be independently verified. The two monthly sums in c. 6 concern conscription, not recall."
     }
   ]
 }
