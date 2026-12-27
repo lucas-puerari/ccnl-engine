@@ -1018,7 +1018,7 @@
           }
         ],
         "findings": [
-          "The signed text does not explicitly define whether the alternative enters the TFR; kept out pending checking.",
+          "DECLARED READING (2014 art. 18 pp. 18-19): its EUR 25 SAN.ARTI. substitute is called an E.A.R. 'cosi come previsto dal presente CCNL', but unlike art. 17 it does not explicitly say 'escluso il TFR'. Keep it out of TFR by analogy to art. 17; including it instead would add EUR 325 of yearly TFR pay basis (EUR 25 x 13), roughly EUR 24.07 annual TFR accrual at /13.5. Monthly substitute pay remains EUR 25 under either reading.",
           "Checked: Art. 18 enrollment eligibility, 10.42 employer contribution and 25.00 gross alternative on 13 pays; Art. 18 excludes fixed-term hires originally contracted for less than 12 months even if extended later."
         ],
         "outcome": "flagged"
@@ -1040,8 +1040,8 @@
           }
         ],
         "findings": [
-          "DECLARED READING: the text does not state a divisor for the quota; /26 rather than /30 adds EUR 17.51 per two holidays at wood D with three steps in November 2026.",
-          "Checked: closed holiday list omits 4 October; Sunday treatment for the shifted 4 November; daily quota for holiday on Sunday, excluding compensatory rest day."
+          "DECLARED READING: arts. 35-36 grant a 'quota giornaliera della retribuzione di fatto' on a Sunday holiday, without divisor. Keep /26: wood D January 2026 EUR 63.07 per day versus EUR 75.39 at 8/174 (+EUR 12.32). Art. 35 also allows 'un altro giorno, sostitutivo da concordare fra le parti' if the patronal holiday falls on Sunday: keep the Sunday quota rather than automatic substitution or both; caller must state any agreed substitute separately. If both were granted, another EUR 63.07 at the minimum would be due, not automatically priced.",
+          "Checked: closed holiday list omits 4 October; the 4 November quota is due each year under art. 36, not contingent on a caller's Sunday flag; the patronal substitute requires agreement; daily quota excludes coincident compensatory rest day."
         ],
         "outcome": "flagged"
       },
@@ -1322,6 +1322,7 @@
         ],
         "findings": [
           "Earlier mixed provenance attributed the 2022 sentence to the 2014 document and paid 50% for every serious illness. Separated the cohorts.",
+          "DECLARED READING: 2014 art. 49 says 'un prolungamento ... per ulteriori 12 mesi in un periodo di 24 mesi consecutivi'; 2022 art. 49 says therapy workers 'hanno diritto ad un periodo di comporto di 12 mesi in un periodo di 24 mesi consecutivi'. Treat the later therapy entitlement as replacing, not adding to, the earlier extension for the same episode: 365, not 730, protected days for therapy (365-day difference). The other reading stacks the two; neither reading grants an automatic extra sickness payment after the 90-day late-pay band (EUR 0 -> EUR 0 contractual late-pay difference); 365 additional days of protected employment, not 365 paid days, are at issue. Six months=180 days, and per-episode pay bands, remain declared conversions, not signed daily equivalences.",
           "Checked: 2014 other certified grave infirmities additional 12 months in 24; 2022 certified life-saving therapy 12 months in 24 and 50% net on days 181-270."
         ],
         "outcome": "corrected"
@@ -2719,7 +2720,7 @@
             "section": "Art. 18 Assistenza sanitaria integrativa - SAN.ARTI.",
             "quote": "Pertanto, a decorrere dal 1° febbraio 2013 sono iscritti al Fondo i dipendenti a tempo indeterminato a cui trova applicazione il presente CCNL, ivi compresi gli apprendisti. A partire dal 1° marzo 2014 sono iscritti al Fondo anche i lavoratori a tempo determinato il cui rapporto ha una durata iniziale almeno pari a 12 mesi. Le iscrizioni non sono dovute nei casi di contratti a termine instaurati per durate inferiori, e successivamente prorogati o rinnovati fino a superare la soglia dei 12 mesi. Con pari decorrenza è attivato un contributo a carico dell'azienda pari a 10,42 euro mensili per 12 mensilità. La mancata iscrizione al suddetto fondo sanitario, SAN.ARTI. determina l'obbligo per il datore di lavoro di erogare un importo forfetario che dovrà essere chiaramente indicato in busta paga sotto la voce “elemento aggiuntivo della retribuzione” (E.A.R.) pari a 25€ lordi mensili per 13 mensilità cosi come previsto dal presente CCNL."
           },
-          "transformation": "A worker not enrolled in SAN.ARTI. receives EUR 25 gross in each of thirteen pays; enrollment instead charges the employer EUR 10.42 in each of twelve regular months. Permanent employees and apprentices qualify; fixed-term contracts qualify only when their originally signed term reaches 12 months, not when later extensions cross that threshold. The element is ordinary pay but the article gives no explicit TFR treatment; keep the alternative out of TFR pending verification.",
+          "transformation": "A worker not enrolled in SAN.ARTI. receives EUR 25 gross in each of thirteen pays; enrollment instead charges the employer EUR 10.42 in each of twelve regular months. Permanent employees and apprentices qualify; fixed-term contracts qualify only when their originally signed term reaches 12 months, not when later extensions cross that threshold. The element is ordinary pay; DECLARED READING: keep this art. 18 EAR out of TFR by analogy with art. 17 ('escluso il TFR'), even though art. 18 does not repeat those words. Including it instead would add EUR 325 to annual TFR basis (EUR 25 x 13), approximately EUR 24.07 TFR at /13.5.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -9218,7 +9219,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "782a7a91b84807ebcc82aa4729a6c6d28a87c8de97c70138eec15094a4d1599e",
+    "source_hash": "70d036fdd9399c092514ffba0e64b216311fbc812168ee7c8b772b7454ae0604",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
