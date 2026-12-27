@@ -341,15 +341,15 @@
       "institute": "base_salary",
       "variant": "probation_employer_month_end",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 40 comma 4, employer terminates probation"
+        "document_id": "cnel-221747",
+        "section": "Art. 41 c. 4, signed PDF p. 112"
       },
       "discriminant": "probation_employer_month_end",
       "rule": "ccnl/bancari-abi:base_salary",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "On employer-initiated probation termination pay salary and accrued thirteenth to calendar month-end, versus worker-initiated payment through actual exit; test both initiators."
+      "remediation": "Art. 41 c. 4, signed p. 112: \"Nell'ipotesi di recesso ad iniziativa dell'impresa dette competenze devono essere corrisposte sino alla fine del mese in corso.\" The existing probation_exit.whole_month mechanism still prorates a full March at 3A1 to EUR 2,178.67 instead of EUR 2,742.34 when absence_rules.daily_divisor_method is by_hourly: 22 weekdays x EUR 99.03 versus one full monthly wage. Fix full-month proration without changing the worker-favourable deduction for an isolated unpaid absence; also cover the thirteenth rateo and the worker-initiated case."
     },
     {
       "id": "base_salary_promotion_absorbable_personal",

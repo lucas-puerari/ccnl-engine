@@ -103,6 +103,10 @@
         "kind": "info",
         "text": "Importo ex ristrutturazione tabellare (artt. 93, 102; Allegato 2 p. 165): owed for each scatto matured, 14.30 (QD3, QD4), 7.99 (QD1, QD2, 3a Area), 5.59 (Area Unificata) a month on 13 payments, in the TFR base (art. 90), frozen with the scatti from 1 January 2013 to 31 July 2014 (art. 103): it is part of the amount of each scatto (parameters.seniority_increments). Art. 68 c. 7 (PDF p. 104) leaves it out in the case of that article ('con l'esclusione pertanto dell'importo ex ristrutturazione tabellare'). The staff in service on 19 December 1994 keep up to 12 scatti (art. 103 c. 2) and the former 1a and 2a areas keep the 'Integrazione stipendio ex ccnl 2019' (art. 100): see the limitations on the scatti.",
         "capability": "seniority"
+      },
+      {
+        "kind": "warning",
+        "text": "Art. 41 c. 4, signed coordinated PDF p. 112: 'Nell'ipotesi di recesso ad iniziativa dell'impresa dette competenze devono essere corrisposte sino alla fine del mese in corso.' A trial of work_rules.probation_exit.whole_month with the ABI by_hourly absence divisor paid EUR 2,178.67 instead of EUR 2,742.34 on a 3A1 dismissal on 10 March 2026. A full month must pay the monthly table rather than only 22 weekday daily rates; no probation_exit rule is installed until that is fixed. The signed source is https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
       }
     ]
   },
@@ -1889,7 +1893,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "b3c503f1a0b42321070e37cbde9c9e30b08e282701456f8af8d81cf9f0493f30",
+    "source_hash": "8f1623d20b159838e701148ad666c76d4792b594ddaffcc658d1d7220d18395b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4912,6 +4916,28 @@
         ],
         "findings": [
           "Full-time hourly rate without a premium; 50 per calendar year. Two hours daily and worker election of recovery are not enforced by this band."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-probation-gap",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.10",
+          "census.base_salary_probation_employer_month_end"
+        ],
+        "scope": "Compared end-of-probation salary to art. 41 c. 4, signed p. 112 at 2026-12-27T17:55:55+01:00; ran a temporary clause test without keeping the defective rule.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "A whole-month dismissal cannot use by_hourly weekday proration: observed EUR 2,178.67 instead of the full signed March 2026 3A1 table of EUR 2,742.34. Keep the row absent."
         ],
         "outcome": "flagged"
       }
