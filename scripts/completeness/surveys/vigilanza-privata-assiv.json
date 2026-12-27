@@ -978,9 +978,9 @@
     {
       "id": "union_leave",
       "variant": "committee_seventy_hours",
-      "clause": "Art. 16",
-      "text": 4,
-      "page": 26,
+      "clause": "2023 Art. ... - Permessi sindacali retribuiti",
+      "text": 6,
+      "page": 4,
       "quote": "nella misura massima di settanta ore annue.",
       "requirement_ids": [
         "union_leave_committee_seventy_hours"

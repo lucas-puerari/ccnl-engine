@@ -1818,15 +1818,15 @@
       "institute": "union_leave",
       "variant": "committee_seventy_hours",
       "source": {
-        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "Art. 16"
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "section": "2023 Art. ... - Permessi sindacali retribuiti, PDF p. 4"
       },
       "discriminant": "committee_seventy_hours",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.41",
+      "calculation": "Retain ordinary pay for authorised committee meeting hours; caller tracks the 70-hour annual cap.",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[union-committee]"],
+      "remediation": "Recheck the signed 2023 renewal and the committee scenario when eligibility changes.",
       "origin": "text",
       "links": {
         "limitations": [],

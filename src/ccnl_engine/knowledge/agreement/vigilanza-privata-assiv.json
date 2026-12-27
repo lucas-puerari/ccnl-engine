@@ -331,6 +331,10 @@
       {
         "kind": "info",
         "text": "2013 Art. 116(c) GPG, PDF p. 79, and separately Servizi Fiduciari Art. 11, PDF p. 112, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"30% dal primo aprile 2006 per le ore prestate in giorni feriali\" (GPG); \"STRAORDINARIO FERIALE        DIURNO                 fino 48a ora settimanale 25% - dalla 49a ora 30%\" (SF only). Transformation: two weekday GPG hours use 130% of the EUR 1,468.88/173 hourly minimum, EUR 22.08, never SF 125% (EUR 21.23). The SF section begins at PDF p. 102; it is not applicable to HV17 GPG."
+      },
+      {
+        "kind": "info",
+        "text": "PAID UNION COMMITTEE LEAVE (signed 2023 renewal PDF p. 4, Art. ... - Permessi sindacali retribuiti, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e): \"I componenti dei Consigli o Comitati di cui alla lettera a) dell’art. ... hanno diritto a permessi retribuiti per partecipare alle riunioni degli organi suddetti nella misura massima di settanta ore annue.\" Transformation: authorised committee members retain their ordinary pay for meeting hours, up to 70 per year; the caller checks membership and tracks hours. Two paid hours at level 4 in April 2026 retain EUR 16.98 compared to unpaid absence."
       }
     ]
   },
@@ -1854,6 +1858,28 @@
         ],
         "findings": [
           "Two GPG weekday hours at level 4 April 2026 pay EUR 22.08 at 30%, rather than EUR 21.23 at the SF 25% tier."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-assiv-union-committee",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-27 18:30:40 +0100; signed 2023 renewal p. 4 paid committee meeting leave, replacing the old 2013 art. 16.",
+        "checked": [
+          "coverage.notes.41",
+          "census.union_leave_committee_seventy_hours"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "A committee member retains EUR 16.98 for two authorised meeting hours at level 4 in April 2026; the signed text caps paid meeting leave at 70 hours per year."
         ],
         "outcome": "confirmed"
       }
@@ -4197,7 +4223,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "1ff76d817facaf9069e1224cf7670b503a284c351e097025122b3addb6d2adcc",
+    "source_hash": "0f0fd7cc1dcec822dc95edf852bf18b26b1f63fccd32c4db2416d7f33659acb9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
