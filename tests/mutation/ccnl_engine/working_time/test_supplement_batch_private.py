@@ -56,7 +56,7 @@ _SHIFT = ShiftWorkEvent(_DAY, hours=Decimal(8), kind=ShiftKind.DAY)
             "10",
             _HOLIDAY,
             "holiday_work",
-            "14.43",
+            "110.63",
         ),
     ],
 )
