@@ -920,7 +920,7 @@
       "calculation": "parental_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 34, par. B c. 5, signed base PDF p. 62: \"In materia di congedi parentali ed in particolare di permessi per il decesso di familiari, valgono le disposizioni di cui alla legge 8.3.2000, n. 53 e successive modifiche.\" The CCNL does not define a separate hourly parental leave fraction by worker group; this is a reference to statutory law, not a contract-specific pay variant. Source: https://pub-44429b7b330a431e94aea589bd.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
+      "remediation": "Art. 34, par. B c. 5, signed base PDF p. 62: \"In materia di congedi parentali ed in particolare di permessi per il decesso di familiari, valgono le disposizioni di cui alla legge 8.3.2000, n. 53 e successive modifiche.\" The signed renewal of 26 January 2023, Art. 34 par. B c. 5-bis, PDF pp. 16-17 DOES define contract-specific hourly leave: groups of two or four hours daily, reduced respectively to one or two for part-time of at most 20 hours weekly; at least one working day in the month; shift workers only four-hour blocks. Notice is five days, two for hourly leave (except objective impossibility); long continuous periods over twenty days ordinarily need ten days' notice. This changes scheduling, not the statutory parental-leave pay rate. Source: https://pub-44429b7b330a431e94aea589bd.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "part_time_elastic_10_20",

@@ -256,6 +256,23 @@
     "verified_cases": 0,
     "reviews": [
       {
+        "id": "2026-12-27-ai-rubber-parental-hourly-renewal",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed renewal 2023 Art. 34 par. B cc. 5-bis and 5-ter pp. 16-17 at 2026-12-27T18:09:02+01:00 alongside the 2020 general reference p. 62.",
+        "checked": [
+          "work_rules.parental_hourly",
+          "census.parental_leave_hourly_groups"
+        ],
+        "sources": [],
+        "findings": [
+          "Corrected the false claim that the CCNL has no contract-specific hourly parental leave fraction. The 2023 renewal gives two/four-hour blocks, one/two for short part-time and four for shift workers; no additional contractual wage is asserted."
+        ],
+        "outcome": "corrected"
+      },
+      {
         "id": "2026-12-27-ai-rubber-university-exam-leave",
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
@@ -6554,7 +6571,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "68568d6efee9d206b0d9c8c8597a123aeaf212c13936c5056a25870e3bcda118",
+    "source_hash": "fdc2371e4ac1bc77890f7ad0c45d28993f4996aac43cd9bb7bfff594b9c39a82",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9578,7 +9595,7 @@
           "section": "Congedi parentali (Contratto - parte II)",
           "quote": "In materia di congedi parentali ed in particolare di permessi per il decesso \\ \ndi familiari, valgono [e disposizioni di cui alla legge 8.3.2000, n. 53 e successive\nmodifiche."
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies.",
+        "transformation": "The 2020 general reference alone does not set hourly blocks, but the signed 2023 renewal Art. 34 par. B c. 5-bis (PDF pp. 16-17) expressly supplies two/four-hour blocks, respectively one/two hours for part-time at most 20 hours weekly; shift workers only four-hour blocks; at least one working day a month and two days' notice for hourly leave. The statutory parental-leave pay rate is not overridden. See census.parental_leave_hourly_groups for the full scheduling conditions.",
         "note": "Scanned PDF: the quote is read from the OCR of the page."
       }
     },
