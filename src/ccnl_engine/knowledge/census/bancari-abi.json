@@ -3433,6 +3433,36 @@
         "tests/knowledge/ccnl_engine/absence/test_abi_unpaid_hours_text.py::test_an_unpaid_absence_uses_the_common_hour[one-day]"
       ],
       "remediation": ""
+    },
+    {
+      "id": "union_leave_union_meetings",
+      "institute": "union_leave",
+      "variant": "union_meetings",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 14 c. 2 and Art. 15 c. 6 PDF p. 37"
+      },
+      "discriminant": "union_meetings",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Paid time at annual and semiannual union meetings; confirm participant and duration and test ordinary wage retention. Signed quote: A detti dirigenti le imprese accordano permessi retribuiti per la partecipazione ai suddetti incontri."
+    },
+    {
+      "id": "union_leave_equality_commission_substitutes",
+      "institute": "union_leave",
+      "variant": "equality_commission_substitutes",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 17 c. 5 PDF p. 40"
+      },
+      "discriminant": "equality_commission_substitutes",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Paid leave for an appointed substitute to the equality commission, up to 25 hours per year; test annual cap and paid hours. Signed quote: ciascuno di detti sostituti può, comunque, fruire di permessi retribuiti, per ogni tipo di impegno correlativo, nei limiti di 25 ore per ogni anno di calendario."
     }
   ]
 }
