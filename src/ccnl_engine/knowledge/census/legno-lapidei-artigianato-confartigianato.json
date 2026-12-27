@@ -1662,6 +1662,40 @@
         "tests/knowledge/ccnl_engine/absence/test_wood_stone_recall_text.py::test_wood_recall_to_arms_keeps_statutory_indemnity"
       ],
       "remediation": ""
+    },
+    {
+      "id": "probation_exit_legno_no_notice",
+      "institute": "probation_exit",
+      "variant": "legno_no_notice",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 25"
+      },
+      "discriminant": "legno_no_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_probation_text.py::test_no_notice_on_exit_during_probation[legno-D]"
+      ],
+      "remediation": ""
+    },
+    {
+      "id": "probation_exit_lapidei_no_notice",
+      "institute": "probation_exit",
+      "variant": "lapidei_no_notice",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 25 bis"
+      },
+      "discriminant": "lapidei_no_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_probation_text.py::test_no_notice_on_exit_during_probation[lapidei-5]"
+      ],
+      "remediation": ""
     }
   ]
 }

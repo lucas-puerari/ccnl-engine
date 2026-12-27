@@ -1127,6 +1127,28 @@
       "requirement_ids": [
         "military_recall_suspended_job"
       ]
+    },
+    {
+      "id": "probation_exit",
+      "variant": "legno_no_notice",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 29,
+      "quote": "Durante il periodo di prova è reciproco il diritto alla risoluzione del rapporto di lavoro senza obbligo di preavviso né di indennità.",
+      "requirement_ids": [
+        "probation_exit_legno_no_notice"
+      ]
+    },
+    {
+      "id": "probation_exit",
+      "variant": "lapidei_no_notice",
+      "clause": "Art. 25 bis",
+      "text": 0,
+      "page": 30,
+      "quote": "Non sono ammessi né il prolungamento, né il rinnovo del periodo di prova, nel corsò del quale la risoluzione del rapporto di lavoro può avere luogo in qualsiasi momento, ad iniziativa di ciascuna delle parti, senza preavviso, né indennità.",
+      "requirement_ids": [
+        "probation_exit_lapidei_no_notice"
+      ]
     }
   ],
   "exclusions": [

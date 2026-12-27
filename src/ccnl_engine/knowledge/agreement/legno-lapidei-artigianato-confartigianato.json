@@ -1291,6 +1291,27 @@
           "Declared reading on the employer advance for unspecified payer categories; test statutory five-day indemnity EUR 341.61 at wood D."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-probation-notice",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 25 p. 29 and art. 25 bis p. 30 checked 2026-12-27T14:15:33.199781+01:00",
+        "checked": [
+          "Both sectors waive notice and its substitute indemnity during probation for either party."
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "The existing notice calculation handles the zero indemnity. The special wood impiegato half-month settlement is not covered; this is not a complete probation exit rule."
+        ],
+        "outcome": "flagged"
       }
     ]
   },
@@ -7759,7 +7780,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "13d0716e1c3df3941c8be3a452f374e6f1e03b1d7ff1b2f996363e414eb1c89e",
+    "source_hash": "fdfb5a63d3ea4e9c3875211b032d53f989f55308ea284fe445e7bd9f953371b1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
