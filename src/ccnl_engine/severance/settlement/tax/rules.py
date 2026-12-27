@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import calendar
+from dataclasses import replace
 from datetime import date
 from decimal import ROUND_DOWN, Decimal
 from typing import TYPE_CHECKING
@@ -14,7 +15,6 @@ from ccnl_engine.employment.fact.inputs import PublicEndOfService
 from ccnl_engine.employment.inputs import FixedTerm
 from ccnl_engine.irpef.rules import _exact_marginal_tax
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.severance.advance.rules import advances_of_year
 from ccnl_engine.termination.inputs import TerminationTFREvent
 from ccnl_engine.types import present
 
@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from ccnl_engine.period.context.services import RunContext
+    from ccnl_engine.severance.provision.models import TfrAdvancePaid
     from ccnl_engine.severance.settlement.fund.services import _Fund
     from ccnl_engine.severance.settlement.models import TfrSettlementRules
     from ccnl_engine.types import Bracket
@@ -29,7 +30,6 @@ if TYPE_CHECKING:
 from ccnl_engine.severance.settlement.gap.models import (
     _ADVANCES,
     _ADVANCES_OF_YEAR,
-    _ADVANCES_OVERWITHHELD,
     _ADVANCES_UNKNOWN,
     _BEFORE_2001,
     _NO_RULES,
@@ -74,17 +74,20 @@ def months_of_service(started_on: date, ended_on: date, minimum_days: int) -> in
 
 
 def _tax_gap(
-    ctx: RunContext, fund: _Fund, months: int | None, event: TerminationTFREvent
+    ctx: RunContext,
+    fund: _Fund,
+    months: int | None,
+    event: TerminationTFREvent,
+    advances: tuple[TfrAdvancePaid, ...],
 ) -> _Gap | None:
     """Return why the tax is not computed, ``None`` when it is.
 
     Returns:
-        The gap of advances of the termination year, of unknown
-        revaluations, of a year without rules, of unknown or paid advances;
-        a caller rate needs only the revaluations and no advance of the
-        year.
+        The gap of ``advances`` of the year whose tax is not known, of
+        unknown revaluations, of a year without rules, of unknown or paid
+        advances; a caller rate needs only the first two.
     """
-    if advances_of_year(ctx):
+    if untaxed(advances):
         return _ADVANCES_OF_YEAR
     if fund.amount and fund.revaluations is None:
         return _REVALUATIONS_UNKNOWN
@@ -111,13 +114,37 @@ def _rate_gap(ctx: RunContext, fund: _Fund) -> _Gap | None:
     return _ADVANCES if fund.advances and not stated else None
 
 
+def untaxed(advances: tuple[TfrAdvancePaid, ...]) -> bool:
+    """Whether the taxable or the tax of one of ``advances`` is not known.
+
+    Returns:
+        ``True`` when the conguaglio cannot count them all.
+    """
+    return any(a.taxable is None or a.tax is None for a in advances)
+
+
+def with_advances(fund: _Fund, advances: tuple[TfrAdvancePaid, ...]) -> _Fund:
+    """Return ``fund`` with the tax facts of the advances of the year.
+
+    Returns:
+        The fund with their taxable and tax added to those stated.
+    """
+    taxable = sum((a.taxable or _ZERO for a in advances), _ZERO)
+    tax = sum((a.tax or _ZERO for a in advances), _ZERO)
+    return replace(
+        fund,
+        advances_taxable=(fund.advances_taxable or _ZERO) + taxable,
+        advances_tax=(fund.advances_tax or _ZERO) + tax,
+    )
+
+
 def separate_tax(
     run: tuple[RunContext, TfrSettlementRules | None, int | None],
     fund: _Fund,
     taxable: Decimal,
     caller: Decimal | None,
     inputs: dict[str, Decimal | str],
-) -> Decimal | _Gap:
+) -> Decimal:
     """Return the separate tax of the TFR paid, recording how in ``inputs``.
 
     The rate is the average rate of the TFR of the whole employment: the
@@ -129,8 +156,8 @@ def separate_tax(
     rate is applied to the taxable paid alone.
 
     Returns:
-        The tax, or the gap of advances taxed more than the whole TFR, whose
-        refund is not computed.
+        The tax; below zero, the refund of the tax withheld on the advances
+        above the tax of the whole TFR.
     """
     ctx, rules, months = run
     if caller is not None or rules is None:
@@ -151,7 +178,7 @@ def separate_tax(
         inputs["advances_taxable"] = advanced
         inputs["advances_tax"] = withheld
     whole = max(_ZERO, money(max(base, _ZERO) * rate) - deduction - cessation)
-    return _ADVANCES_OVERWITHHELD if whole < withheld else whole - withheld
+    return whole - withheld
 
 
 def fixed_term_deduction(

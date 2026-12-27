@@ -15,6 +15,7 @@ from ccnl_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.events import NoticeIndemnityEvent
 from ccnl_engine.inputs import (
     Apprentice,
@@ -117,6 +118,7 @@ def commercio_run(
 
     ``worker`` replaces fields of the ``Employment``; without a seniority of
     its own the service counts from the hire of its ``employment_period``.
+    An ``opening`` in it is the closing state of the run before.
     ``facts`` states the other facts of the month beside the events.
 
     Returns:
@@ -134,6 +136,7 @@ def commercio_run(
         tfr_treasury_fund=False,
         roles=frozenset(),
     )
+    opening = worker.pop("opening", None)
     period = worker.get("employment_period")
     if isinstance(period, EmploymentPeriod):
         worker.setdefault(
@@ -147,6 +150,9 @@ def commercio_run(
             employment=replace(base, **worker),  # type: ignore[arg-type]
             employer=employer or EmployerProfile(headcount=Headcount(20)),
             facts=replace(facts or PeriodFacts(), events=events),
+            opening_state=opening
+            if isinstance(opening, PeriodState)
+            else PeriodState.zero(),
         )
     )
 

@@ -99,15 +99,16 @@ _ADVANCES_ABOVE_TFR = _Gap(
     cause=IssueCause.CONDITION,
 )
 _ADVANCES_OF_YEAR = _Gap(
-    "advances_of_year_not_modelled",
-    "advances were paid out of the TFR in the termination year "
-    "(TfrQuotaYtd.advances): their separate taxation and its conguaglio (art. 19 "
-    "c. 4 TUIR) are not computed; state the payout and its rate",
+    "advances_of_year_untaxed",
+    "advances were paid out of the TFR in the year and their taxable and the tax "
+    "withheld on them, which the conguaglio of art. 19 c. 4 TUIR needs, are not "
+    "known: set TfrAdvancePaid.taxable and tax (TfrQuotaYtd.advances)",
+    "advances",
 )
-_ADVANCES_OVERWITHHELD = _Gap(
-    "advances_refund_not_modelled",
-    "the tax withheld on the advances exceeds the tax of the whole TFR (art. 19 "
-    "c. 4 TUIR): the refund of the conguaglio is not computed; state the rate",
+_ADVANCE_NO_RULES = _Gap(
+    "rule_not_in_bundle",
+    "the bundle has no separate taxation rules of the TFR for the year of the "
+    "advance, or the run is paid in another tax year: no tax is withheld on it",
 )
 _BEFORE_2001 = _Gap(
     "tfr_before_2001_not_modelled",

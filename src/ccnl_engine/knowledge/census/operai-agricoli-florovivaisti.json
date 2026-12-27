@@ -1652,11 +1652,16 @@
         "section": "Allegato n. 14, interpretazione autentica (renewal of 28 May 2026, p. 64)"
       },
       "discriminant": "seasonal_monthly_advance",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.monthly_tfr",
       "calculation": "src/ccnl_engine: termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Allegato n. 14, interpretazione autentica (renewal of 28 May 2026, p. 64): OPEN. The TFR of the month may be paid with the wage to a seasonal worker, 67.93 on 100 hours at Area 2. The run shows the quota and refuses its advance (TfrAdvanceEvent, OutOfScopeError): the separate taxation of an advance is not computed for an employer that withholds the tax. Compute that taxation (artt. 17 and 19 c. 4 TUIR), a rule of every agreement."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agricultural_monthly_tfr_text.py::test_the_tfr_of_the_month_is_paid_and_taxed",
+        "tests/knowledge/ccnl_engine/termination/test_agricultural_monthly_tfr_text.py::test_the_end_gives_the_deductions_back",
+        "tests/knowledge/ccnl_engine/termination/test_agricultural_monthly_tfr_text.py::test_no_quota_to_the_fondo_di_tesoreria",
+        "tests/knowledge/ccnl_engine/termination/test_agricultural_monthly_tfr_text.py::test_a_contract_not_stated_seasonal_has_a_notice"
+      ],
+      "remediation": "Recheck Allegato n. 14, interpretazione autentica (renewal of 28 May 2026, p. 64) when the text changes."
     },
     {
       "id": "termination_tfr_service_before_june_1982",

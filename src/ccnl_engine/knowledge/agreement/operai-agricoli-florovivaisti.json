@@ -189,7 +189,13 @@
       },
       {
         "kind": "info",
-        "text": "TFR (art. 58, R p. 35): art. 2120 of the civil code for the permanent workers, the regular overtime in it. A fixed-term worker has 8.63% of the salario contrattuale, 67.93 on 787.13, and 10% on the hours of overtime that is not occasional (OvertimeEvent.non_occasional). It is paid at the end of the last employment of the year, by 31 December, and may be paid each month to a seasonal worker (Allegato 14, R p. 64): the run shows the quota of the month."
+        "text": "TFR (art. 58, R p. 35): art. 2120 of the civil code for the permanent workers, the regular overtime in it. A fixed-term worker has 8.63% of the salario contrattuale, 67.93 on 787.13, and 10% on the hours of overtime that is not occasional (OvertimeEvent.non_occasional). It is paid at the end of the last employment of the year, by 31 December (Allegato 14, R p. 64).",
+        "capability": "termination_tfr"
+      },
+      {
+        "kind": "info",
+        "text": "TFR WITH THE MONTH: 'può essere corrisposto congiuntamente alla retribuzione mensile' to a fixed-term worker of a seasonal activity (art. 58, R p. 35; Allegato 14 and its authentic interpretation, R p. 64). The firm says so with a TfrAdvanceEvent without an amount: 67.93 paid in March, 15.62 withheld as an advance (art. 19 c. 4 TUIR: the average rate, 23%, no deduction; Agenzia delle Entrate circ. 29/E of 2001, par. 1.1.5), and off the TFR accrued. The end of the employment gives the deductions back: 46.87 after three months. From 2027 the tax rules are of another law, not in the engine: the quota is paid without its tax and the run blocks. No contributions: INPS message 1493 of 5 May 2026 (par. 2.2), on the harvest workers a provincial contract pays so, takes it as TFR paid in place of the accrual, with nothing due to the Fondo di Tesoreria. DECLARED READING: INL note 616 of 3 April 2025 holds that a TFR moved into every month by rule is pay with contributions; on 67.93 the worker's 8.84% would be 6.01. It holds so of a clause of a collective agreement too and does not name the farms; the INPS message, a year later, names them.",
+        "capability": "termination_tfr"
       },
       {
         "kind": "info",
@@ -1998,7 +2004,7 @@
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "5b2118fa3db4fbd7e21e094c006e6ea8210cff396dd3c819be602a4b6bb5b80d",
+    "source_hash": "a43fc7c65681ea213c488c25630030e853a9f73986e417b26633fc04b0dfe85e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4094,6 +4100,33 @@
           "review_id": "2026-12-26-ai-agri-pay"
         }
       }
+    },
+    "monthly_tfr": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "verbale-ccnl-operai-agricoli-2026-05-28-flai",
+          "title": "Verbale di accordo di rinnovo del CCNL operai agricoli e florovivaisti, 28 maggio 2026 (FLAI CGIL)",
+          "kind": "associazione",
+          "url": "https://www.flai.it/wp-content/uploads/2018/11/Verbale-di-accordo-CCNL-operai-agricoli-e-florovivaisti-maggio-2026.pdf",
+          "published_on": "2026-05-28",
+          "sha256": "487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa"
+        },
+        "page": "35",
+        "section": "Art. 58 - Trattamento di fine rapporto; Allegato n. 14 e norma di interpretazione autentica (p. 64)",
+        "quote": "Agli operai agricoli a tempo determinato che svolgono attività di carattere stagionale, il TFR può essere corrisposto congiuntamente alla retribuzione mensile come previsto dall'allegato n. 14 e dalla relativa norma di interpretazione autentica."
+      },
+      "transformation": "A TfrAdvanceEvent without an amount pays the quota of the run with the pay, to a fixed-term worker; the employer states it, and the contract as seasonal (FixedTerm.naspi_exclusion). An option of the employer ('può'): without the event the TFR is accrued and paid at the end. The interpretation is authentic, so it holds for the months before 28 May 2026 too. The quota is taxed as an advance (art. 19 c. 4 TUIR), enters no INPS base and goes to no Fondo di Tesoreria.",
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2026-12-26T23:53:21Z",
+        "effective_from": "2022-06-01",
+        "verified_by": "claude-opus-5-6",
+        "verified_at": "2026-12-26T23:53:21Z",
+        "verification_status": "verified",
+        "review_id": "2026-12-27-ai-agri-close"
+      }
     }
   },
   "verification": {
@@ -4959,12 +4992,13 @@
         "date": "2026-12-27",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The clauses left open: the fixed-term workers paid as permanent, the contributo contrattuale and the ferie under sixteen. Written at 00:47.",
+        "scope": "The clauses left open: the TFR paid with the month, the fixed-term workers paid as permanent, the contributo contrattuale and the ferie under sixteen. Written at 00:56.",
         "independence": "same_process",
         "checked": [
           "parameters.fixed_term_pay.as_permanent",
           "parameters.accrual_rule_fixed_term",
-          "parameters.health_funds.2"
+          "parameters.health_funds.2",
+          "work_rules.monthly_tfr"
         ],
         "outcome": "corrected",
         "sources": [
@@ -4978,6 +5012,7 @@
           }
         ],
         "findings": [
+          "The TFR of a seasonal fixed term may be paid with the month (art. 58, R p. 35; Allegato 14, R p. 64): 67.93 less 15.62 of separate tax on 100 hours at Area 2; before the run refused it.",
           "Who is paid as permanent has the 13th and the 14th by the days over 312 (arts. 21 and 22, R pp. 14 and 16): 85.27 each for 9-31 March 2026 at Area 2, 110.85 by the month before.",
           "The contributo contrattuale of art. 88 (C p. 76) is withheld at the shares of the province the employer states; before the run withheld nothing.",
           "The thirty days of art. 23 of L. 977/1967 are days of the calendar: 26 working days hold them."

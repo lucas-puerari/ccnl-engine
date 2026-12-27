@@ -517,7 +517,8 @@ and stays final.
 | No `employment_period`, no `tfr_fund` of the year before (an employment of the year without one has an empty fund), unknown quotas of the year (balances of that year imported without `tfr_quotas`, or a regular month of the year not closed) | not computed, `missing_fact` | not computed |
 | `tfr_fund.revaluations` not stated on a non-empty fund | posted | `missing_fact` `revaluations` |
 | `tfr_fund.advances` not stated, or advances paid without `advances_taxable` and `advances_tax` | posted | `missing_fact` `advances` or `advances_taxable` |
-| Tax withheld on the advances above the tax of the whole TFR: the refund is not computed (`advances_refund_not_modelled`) | posted | not computed |
+| Advances of the year whose `taxable` or `tax` is not known (`advances_of_year_untaxed`) | posted | not computed |
+| Tax withheld on the advances above the tax of the whole TFR | posted | a negative `separate_tax`: the conguaglio of art. 19 c. 4 TUIR refunds it |
 | Employment started before 1 January 2001: the TFR accrued up to 2000 keeps the earlier rules (D.Lgs. 47/2000 art. 11 c. 1, `tfr_before_2001_not_modelled`) | posted | not computed |
 | A year without settlement rules (from 2027, D.Lgs. 117/2026), or a run paid in another tax year than the termination's (`rule_not_in_bundle`) | posted | not computed |
 
@@ -568,33 +569,3 @@ payout it did not compute into quotas and revaluations. Every value the
 caller gives is a `caller_override` decision.
 
 See [employer funds and contribution options](pay-components-funds.md) for the remaining tasks.
-### Advance during the employment
-
-A `TfrAdvanceEvent(event_date, amount)` pays an advance on the TFR with the
-run. It is paid whole, outside the INPS and TFR bases, and "viene detratta, a
-tutti gli effetti, dal trattamento di fine rapporto" (art. 2120 c. 9 c.c.):
-`PeriodState.accrual.tfr_quotas` keeps it with its year
-and its day (`TfrQuotaYtd.advances`), and the settlement of that year takes it
-off. From the next year on the caller states the fund net of it
-(`TfrFundBalance.amount`), so it is not taken twice.
-
-The TFR accrued is the fund of the year before, plus the quotas of the year,
-the run's own included, less the advances of the year; the revaluation of the
-year is left out.
-
-The fund held the sum until its payment, so an advance is revalued up to its
-payment, at the rate of an employment ended that day (a fraction of
-15 days or more counts as a month), and not after. The `tfr_revaluation`
-decision gives `advances_of_year`, `fund_left` and `revaluation_of_advances`.
-Two advances stop each at its own month. An advance beyond the fund takes the
-quotas of the year, which are not revalued.
-
-| Case | Result |
-|---|---|
-| Within the clause of the CCNL (`work_rules.tfr_advance`) | paid, `tfr_advance_paid` |
-| Above the share of the CCNL, or a second one in the year | paid, with a `tfr_advance_above_share` or `tfr_advance_second_of_year` notice that does not block: the clause bounds what the worker may demand |
-| Above the TFR accrued, or after the December run that revalued the fund | `InvalidInputError` |
-| Unknown fund, quotas or employment period | paid as stated, not checked, with a blocker |
-| Advances paid unchecked above the TFR of the whole employment | the settlement is not computed (`advances_above_tfr`) |
-| An employer that withholds tax | `OutOfScopeError`: the separate taxation of an advance (artt. 17 and 19 c. 4 TUIR) is not modelled |
-

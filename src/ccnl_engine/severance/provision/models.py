@@ -115,20 +115,33 @@ class TfrAdvancePaid:
         paid_on: Day it was paid: the fund holds the sum, and revalues it,
             up to that day.
         amount: Amount in EUR, above zero, with at most two decimals.
+        taxable: Its taxable at the separate taxation, less the revaluations
+            it held (art. 19 c. 4 TUIR); ``None`` when not known.
+        tax: The IRPEF withheld on it, for the conguaglio of the end of the
+            employment; ``None`` when not known.
 
     Raises:
-        InvalidInputError: When ``paid_on`` is not a date or ``amount`` is
-            not an amount above zero in cents.
+        InvalidInputError: When ``paid_on`` is not a date, ``amount`` is
+            not an amount above zero in cents, or ``taxable`` or ``tax`` is
+            not a non-negative amount in cents within ``amount``.
     """
 
     paid_on: date
     amount: Decimal
+    taxable: Decimal | None = None
+    tax: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_date(self.paid_on, "TfrAdvancePaid.paid_on", feature=FEATURE)
         path = "TfrAdvancePaid.amount"
         require_decimal(self.amount, path, feature=FEATURE, positive=True)
         _require_cents(self.amount, path)
+        for name in ("taxable", "tax"):
+            part, path = getattr(self, name), f"TfrAdvancePaid.{name}"
+            _require_cents(part, path)
+            if part is not None and part > self.amount:
+                limit = f"an amount within the advance ({self.amount})"
+                reject(path, limit, part, feature=FEATURE)
 
 
 @dataclass(frozen=True, slots=True)
