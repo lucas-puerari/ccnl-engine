@@ -457,7 +457,7 @@
                 },
                 "page": "42",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2023-07-01",
-                "quote": "QD 4° Livello 4.911,48"
+                "quote": "QD 4° Livello 4.911,48 95,31 14,30"
               },
               "extraction": {
                 "method": "ai",
@@ -490,7 +490,7 @@
                 },
                 "page": "42",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2024-09-01",
-                "quote": "QD 4° Livello 5.045,85"
+                "quote": "QD 4° Livello 5.045,85 95,31 14,30"
               },
               "extraction": {
                 "method": "ai",
@@ -522,7 +522,7 @@
                 },
                 "page": "43",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2025-06-01",
-                "quote": "QD 4° Livello 5.113,03"
+                "quote": "QD 4° Livello 5.113,03 95,31 14,30"
               },
               "extraction": {
                 "method": "ai",
@@ -554,7 +554,7 @@
                 },
                 "page": "43",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2026-03-01",
-                "quote": "QD 4° Livello 5.160,06"
+                "quote": "QD 4° Livello 5.160,06 95,31. 14,30"
               },
               "extraction": {
                 "method": "ai",
@@ -615,7 +615,7 @@
                 },
                 "page": "42",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2023-07-01",
-                "quote": "QD 3° Livello 4.180,89"
+                "quote": "QD 3° Livello 4.180,89 95,31 14,30"
               },
               "extraction": {
                 "method": "ai",
@@ -648,7 +648,7 @@
                 },
                 "page": "42",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2024-09-01",
-                "quote": "QD 3° Livello 4.297,64"
+                "quote": "QD 3° Livello 4,297,64 95,31 14,30"
               },
               "extraction": {
                 "method": "ai",
@@ -660,7 +660,7 @@
                 "verified_at": "2026-10-14T13:49:12Z",
                 "review_id": "2026-10-14-ai-p1"
               },
-              "transformation": "Transcribe this level and effective-date stipendio as the monthly minimum; do not add the separately listed increment amounts to a new hire."
+              "transformation": "OCR prints 4,297,64, an uncertain thousands separator; the previous figure of 4297.64 is retained pending inspection of the signed page image. Do not treat this OCR line as certain."
             }
           },
           {
@@ -680,7 +680,7 @@
                 },
                 "page": "43",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2025-06-01",
-                "quote": "QD 3° Livello 4.356,02"
+                "quote": "QD 3° Livello 4.356,02 95,31 14,30"
               },
               "extraction": {
                 "method": "ai",
@@ -712,7 +712,7 @@
                 },
                 "page": "43",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2026-03-01",
-                "quote": "QD 3° Livello 4.396,88"
+                "quote": "QD 3° Livello 4.396,88 95,31 14,30"
               },
               "extraction": {
                 "method": "ai",
@@ -773,7 +773,7 @@
                 },
                 "page": "42",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2023-07-01",
-                "quote": "QD 2° Livello 3.760,45"
+                "quote": "QD 2° Livello 3.760,45 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -806,7 +806,7 @@
                 },
                 "page": "42",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2024-09-01",
-                "quote": "QD 2° Livello 3.871,28"
+                "quote": "QD 2° Livello 3.871,28 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -838,7 +838,7 @@
                 },
                 "page": "43",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2025-06-01",
-                "quote": "QD 2° Livello 3.926,69"
+                "quote": "QD 2° Livello 3.926,69 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -870,7 +870,7 @@
                 },
                 "page": "43",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2026-03-01",
-                "quote": "QD 2° Livello 3.965,48"
+                "quote": "QD 2° Livello 3.965,48 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -931,7 +931,7 @@
                 },
                 "page": "42",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2023-07-01",
-                "quote": "QD 1° Livello 3.547,80"
+                "quote": "QD 1° Livello ° 3.547,80 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -964,7 +964,7 @@
                 },
                 "page": "42",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2024-09-01",
-                "quote": "QD 1° Livello 3.653,43"
+                "quote": "QD 1° Livello 3.653,43 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -996,7 +996,7 @@
                 },
                 "page": "43",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2025-06-01",
-                "quote": "QD 1° Livello 3.706,24"
+                "quote": "QD 1° Livello 3.706,24 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -1028,7 +1028,7 @@
                 },
                 "page": "43",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2026-03-01",
-                "quote": "QD 1° Livello 3.743,21"
+                "quote": "QD 1° Livello 3.743,21 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -1089,7 +1089,7 @@
                 },
                 "page": "42",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2023-07-01",
-                "quote": "3ª Area 4° Livello 3.156,90"
+                "quote": "32 Area 4° Livello 3.156,90 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -1122,7 +1122,7 @@
                 },
                 "page": "42",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2024-09-01",
-                "quote": "3ª Area 4° Livello 3.256,90"
+                "quote": "3a Area 4° Livello 3.256,90 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -1154,7 +1154,7 @@
                 },
                 "page": "43",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2025-06-01",
-                "quote": "3ª Area 4° Livello 3.306,90"
+                "quote": "3a Area 4° Livello 3.306,90 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -1186,7 +1186,7 @@
                 },
                 "page": "43",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2026-03-01",
-                "quote": "3ª Area 4° Livello 3.341,90"
+                "quote": "3a Area 4° Livello 3.341,90 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -1247,7 +1247,7 @@
                 },
                 "page": "42",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2023-07-01",
-                "quote": "3ª Area 3° Livello 2.899,88"
+                "quote": "32 Area 3° Livello 2.899,88 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -1280,7 +1280,7 @@
                 },
                 "page": "42",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2024-09-01",
-                "quote": "3ª Area 3° Livello 2.986,15"
+                "quote": "32 Area 3° Livello 2.986,15 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -1312,7 +1312,7 @@
                 },
                 "page": "43",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2025-06-01",
-                "quote": "3ª Area 3° Livello 3.029,29"
+                "quote": "3a Area 3° Livello 3.029,29 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -1344,7 +1344,7 @@
                 },
                 "page": "43",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2026-03-01",
-                "quote": "3ª Area 3° Livello 3.059,49"
+                "quote": "3a Area 3° Livello 3.059,49 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -1405,7 +1405,7 @@
                 },
                 "page": "42",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2023-07-01",
-                "quote": "3ª Area 2° Livello 2.739,63"
+                "quote": "32 Area 2° Livello 2.739,63 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -1438,7 +1438,7 @@
                 },
                 "page": "42",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2024-09-01",
-                "quote": "3ª Area 2° Livello 2.821,13"
+                "quote": "32 Area 2° Livello 2.821,13 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -1470,7 +1470,7 @@
                 },
                 "page": "43",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2025-06-01",
-                "quote": "3ª Area 2° Livello 2.861,88"
+                "quote": "3a Area 2° Livello 2.861,88 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -1502,7 +1502,7 @@
                 },
                 "page": "43",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2026-03-01",
-                "quote": "3ª Area 2° Livello 2.890,41"
+                "quote": "32 Area 2° Livello 2.890,41 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -1563,7 +1563,7 @@
                 },
                 "page": "42",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2023-07-01",
-                "quote": "3ª Area 1° Livello 2.599,29"
+                "quote": "3a Area 1° Livello | 2.599,29 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -1596,7 +1596,7 @@
                 },
                 "page": "42",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2024-09-01",
-                "quote": "3ª Area 1° Livello 2.676,62"
+                "quote": "3a Area 1° Livello 2.676,62 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -1628,7 +1628,7 @@
                 },
                 "page": "43",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2025-06-01",
-                "quote": "3ª Area 1° Livello 2.715,28"
+                "quote": "32 Area 1° Livello 2.715,28 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -1660,7 +1660,7 @@
                 },
                 "page": "43",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2026-03-01",
-                "quote": "3ª Area 1° Livello 2.742,34"
+                "quote": "3a Area 1° Livello 2.742,34 41,55 7,99"
               },
               "extraction": {
                 "method": "ai",
@@ -1721,7 +1721,7 @@
                 },
                 "page": "42",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2023-07-01",
-                "quote": "Area Unificata (ex 1ª e 2ª Area Professionale) 2.350,10"
+                "quote": "Area Unificata (ex 12 e 22 Area Professionale) 2.350,10 29,07 5,59"
               },
               "extraction": {
                 "method": "ai",
@@ -1754,7 +1754,7 @@
                 },
                 "page": "42",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2024-09-01",
-                "quote": "Area Unificata (ex 1ª e 2ª Area Professionale) 2.420,02"
+                "quote": "Area Unificata (ex 12 e 22 Area Professionale) 2.420,02 29,07 5,59"
               },
               "extraction": {
                 "method": "ai",
@@ -1786,7 +1786,7 @@
                 },
                 "page": "43",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2025-06-01",
-                "quote": "Area Unificata (ex 1ª e 2ª Area Professionale) 2.454,98"
+                "quote": "Area Unificata (ex 1 e 22 Area Professionale) 2.454,98 29,07 5,59"
               },
               "extraction": {
                 "method": "ai",
@@ -1818,7 +1818,7 @@
                 },
                 "page": "43",
                 "section": "Tabelle economiche, importi mensili per 13 mensilità, dal 2026-03-01",
-                "quote": "Area Unificata (ex 1ª e 2ª Area Professionale) 2.479,45"
+                "quote": "Area Unificata (ex 12 e 22 Area Professionale) 2.479,45 29,07 5,59"
               },
               "extraction": {
                 "method": "ai",
@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "989f8e0e073d41741f6a9435ebc7cb6d50fba94fbd0505a37d845a8aa58a9675",
+    "source_hash": "8935364c71fa4fa1ae803b95d8216f99155cb6970f7ba18b16c6783f00e597de",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
