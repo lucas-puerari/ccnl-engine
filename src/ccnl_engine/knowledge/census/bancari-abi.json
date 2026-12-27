@@ -15,7 +15,7 @@
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Art. 60 c. 2, signed PDF p. 153: \"da oltre 5 e sino a 10 anni di anzianità giorni 22 lavorativi\". Bundle work_rules.leave_rules.entitlement_tiers uses 60/120 months but text says oltre 5/10 anni; 3A4 early 22 days is missing. Correct thresholds/variant; collect test."
+      "remediation": "Signed art. 60 c. 2, PDF p. 153: \"22 giorni per le lavoratrici/lavoratori inquadrati nella 39 area professionale, 4° livello retributivo\". Strict service boundaries corrected and tested; 3A4 first-year exception still missing."
     },
     {
       "id": "annual_leave_employer_recall_expenses",
