@@ -1999,7 +1999,7 @@
           "work_rules.insured_absence.injury"
         ],
         "findings": [
-          "For operai both sectors count the insurer's 13th quota against the 100% sickness top-up, but still pay the full 13th later. Existing counted_indemnity default WHOLE and no extra-month withholding already implement this. On a EUR 100 net target with EUR 60 INPS including EUR 5 rateo, employer pays EUR 40, not EUR 45, on the day, then pays the full separate 13th. Stone carenza >6 and 45% late rate, wood >7 and 34%, remain unchanged. The injury clause also nets the whole insurer indemnity and pays the full 13th."
+          "For operai both sectors count the insurer's 13th quota against the 100% sickness top-up, but still pay the full 13th later. Existing counted_indemnity default WHOLE and no extra-month withholding already implement this. On a EUR 100 net target with EUR 60 INPS including EUR 5 rateo, employer pays EUR 40, not EUR 45, on the day, then pays the full separate 13th. Stone carenza >6 and 45% late rate, wood >7 and 34%, remain unchanged. The injury clause also nets the whole insurer indemnity and pays the full 13th. Art. 49 p. 48 and p. 49 separately calls non-work injury 'infortunio non sul lavoro' under illness, whereas 'malattia professionale o infortunio' at 100% until clinical recovery is occupational. Caller must identify occupational status and the certified period; never price a non-work injury with the injury event. At EUR 100 net/day and zero insurer on the first day of a four-day non-work illness, wood and stone carenza thresholds (>7 and >6 days) pay EUR 0 contractual top-up, not the occupational EUR 100; if INAIL pays EUR 60 including EUR 5 Christmas quota on an occupational day, employer pays EUR 40, not EUR 45, and 13th stays whole. INAIL direct payment/advance is not specified here; a 2025 renewal is not among the signed texts, so its continued terms are unverified."
         ],
         "outcome": "confirmed",
         "sources": []
@@ -9344,7 +9344,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "551741abb8d6294fef69baf724aeb01ad313c56a5e89d8d38ef1dadec8d02583",
+    "source_hash": "4cb12bf93256b88e3db017df24f60127db6fa5a358b4170444733ea35121af12",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14054,7 +14054,7 @@
             "section": "Art. 49, Trattamento di malattia ed infortunio, B) Trattamento economico (Legno, arredamento e mobili; Lapidei)",
             "quote": "In caso di malattia professionale o di infortunio, le imprese garantiranno ai lavoratori assenti una integrazione della indennità percepita dall'istituto assicuratore, fino al 100% della retribuzione netta dal 1º giorno e sino a guarigione clinica."
           },
-          "transformation": "The whole net pay from the first day to the recovery, operai and impiegati, in the legno and in the lapidei (p. 49, same words), waiting days included. The clause does not say who pays the INAIL part month by month, so INAIL pays the worker and the payslip holds the top-up alone. Nota 2: for the operai the ratei of the gratifica natalizia INAIL pays count in the 100%, and the gratifica is then paid whole: the whole INAIL indemnity is set against the top-up and the thirteenth accrues in full. The probation is suspended and does not take the top-up away. The renewals of 3 May 2022 (\"omissis\"), 5 March 2024 and 17 February 2025 leave the paragraph.",
+          "transformation": "The whole net pay from the first day to the recovery, operai and impiegati, in the legno and in the lapidei (p. 49, same words), waiting days included. The clause does not say who pays or advances the INAIL part month by month; caller supplies the insurer payment and reconciles the actual payor. Occupational injury or occupational disease only: the same article treats non-work injury under the sickness rules. On EUR 100 net/day with no insurer share, the first day of a four-day wood or stone non-work illness pays EUR 0 employer carenza (rather than the occupational EUR 100). Nota 2: for the operai the ratei of the gratifica natalizia INAIL pays count in the 100%, and the gratifica is then paid whole: the whole INAIL indemnity is set against the top-up and the thirteenth accrues in full. The probation is suspended and does not take the top-up away. The 2022 text omits this paragraph; no signed 2025 renewal is supplied here, so no 2025 continuation is established by these pages.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
