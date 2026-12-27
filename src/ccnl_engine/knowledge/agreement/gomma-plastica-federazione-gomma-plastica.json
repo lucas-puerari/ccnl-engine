@@ -795,7 +795,7 @@
           }
         ],
         "findings": [
-          "Replaced an unsourced seniority provenance and a derived Q allowance provenance with signed clauses; Q allowance is also in the Art. 19 and 57 lists."
+          "Replaced an unsourced seniority provenance and a derived Q allowance provenance with signed clauses; Q allowance is also in the Art. 19 and 57 lists. Art. 28 c. 5 'potrà assorbire' allows but does not require absorption. Declared: supplying an absorbing individual code signals the company's election; if no election, both are paid. For Q with EUR 30 superminimo, elected EUR 50 versus unelected EUR 80 monthly; the alternative would automatically absorb EUR 30 even without election."
         ],
         "outcome": "corrected"
       },
@@ -6232,7 +6232,7 @@
               "section": "Art. 28 c. 5",
               "quote": "Ai lavoratori con qualifica di quadro è riconosciuto con decorrenza 1° settembre 2008 un nuovo elemento retributivo denominato \"Indennità di funzione”, pari a e 50,00 lordi. Detta indennità potrà assorbire fino a con- correnza quanto corrisposto a titolo di superminimo individuale o da analoghe indennità riconosciute a livello aziendale."
             },
-            "transformation": "Pay EUR 50 gross monthly for Q in addition to the signed minimum. Absorb individual excess only if separately reported. Included in the closed TFR and Art. 19 pay bases (Arts. 19 and 57).",
+            "transformation": "Pay EUR 50 gross monthly for Q in addition to the signed minimum. Art. 28 c. 5 says 'potrà assorbire fino a concorrenza' individual superminimo or analogous company allowances: absorption is permitted, not mandatory. DECLARED READING: separately reported absorbing codes mean the company elected absorption; without that election pay both. With EUR 30 superminimo, elected absorption yields EUR 50 total versus EUR 80 if not elected, a EUR 30 monthly difference. Included in the closed TFR and Art. 19 pay bases (Arts. 19 and 57).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -6522,7 +6522,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "0255732f4e671e1617050fa1835cca99349d01ce348a31cfdfeeacf40aec6644",
+    "source_hash": "32d5e484d360e4d7950704afb0a27b5fde3925ce0990a77a227859d75c581dfc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
