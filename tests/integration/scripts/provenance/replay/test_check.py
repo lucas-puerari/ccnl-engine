@@ -144,10 +144,12 @@ def test_an_expected_value_without_reader_axis_or_field_fails(
 def test_only_the_facts_of_the_api_build_the_request() -> None:
     """A generic override would make the replay circular."""
     inputs = _INPUTS | {"period_net": "100.00", "contract_type": "apprentice"}
+    inputs |= {"agricultural_zone": "hill"}
 
     assert replay_errors(_PARTIAL | {"inputs": inputs}, _TODAY) == [
         "unknown input 'period_net'",
         "'contract_type' must be one of ['permanent', 'fixed_term']",
+        "'agricultural_zone' must be one of ['ordinary', 'disadvantaged', 'mountain']",
     ]
 
 

@@ -44,12 +44,17 @@ if TYPE_CHECKING:
 _ALL_CASES = sorted(CASES_DIR.glob("*.json"))
 _INPUT_KEYS = frozenset({"ccnl_id", "level_code", "year", "month", "headcount"})
 #: Inputs a case may add: the hours a domestic CCNL needs, the hours a CCNL
-#: paying by the hour pays.
+#: paying by the hour pays, and who the worker is in a table of a province of
+#: the operai agricoli.
 _OPTIONAL_INPUT_KEYS = frozenset({
     "weekly_hours",
     "contributable_hours",
     "ordinary_hours_worked",
     "provincial_pay_element",
+    "subsector",
+    "contract_type",
+    "category",
+    "territorial_elements",
 })
 _EXPECTED_KEYS = frozenset(AXIS_OF)
 _SOURCE: dict[str, object] = {"document": "CCNL", "section": "Art. 1"}
