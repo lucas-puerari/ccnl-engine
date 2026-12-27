@@ -2080,6 +2080,21 @@
           "coverage.notes.12",
           "apprenticeship"
         ]
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-una-tantum-fractions",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Complete 2018 art. 44 p. 26, 2022 art. 44 pp. 7-8 and 2024 art. 44 p. 7: monthly fractions and exit payment.",
+        "outcome": "corrected",
+        "sources": [],
+        "findings": [
+          "Quote mensili, o frazioni does not prescribe rounding a fraction to a whole month; retain worker-favourable full-month credit, alternative zero when under 15 days. Corrected the claim that EUR 2.88 is half an installment: EUR 75 / 26 = EUR 2.88 per month of one installment; half the installment is EUR 37.50. Exit due is explicit, timing of advance is declared."
+        ],
+        "checked": [
+          "parameters.una_tantum"
+        ]
       }
     ]
   },
@@ -2943,7 +2958,7 @@
             "section": "Art. 44, una tantum",
             "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150.00 euro. L'importo di una tantum verrà riconosciuto al lavoratore anche in caso di dimissioni o licenziamento."
           },
-          "transformation": "The EUR 150 full-time payment is split into two EUR 75 installments in 2018 in both sectors. The apprentice receives 70%, EUR 52.50 per installment. The month losses for military service, parental leave (where named), part time and agreed work suspension are supplied by the caller. The amount is not TFR pay. DECLARED READING: the vacancy begins with the effective year of this renewal and ends the month before the first tranche; any worked fraction counts as a month (month_min_days=1), a worker-favourable interpretation worth EUR 2.88 more than half of a full installment for a month with fewer than 15 days. The agreement date 13 March 2018 appears in the signed 2018 clause review in this file. The employer advances the future installment on an exit, including a resignation or dismissal; EUR 75 at a full-time level, paid before its regular installment month. 2018 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is for the caller to deduct: up to 150.00 at a full level; the run has no one-off prior-payment input.",
+          "transformation": "The EUR 150 full-time payment is split into two EUR 75 installments in 2018 in both sectors. The apprentice receives 70%, EUR 52.50 per installment. The month losses for military service, parental leave (where named), part time and agreed work suspension are supplied by the caller. The amount is not TFR pay. DECLARED READING: the vacancy begins with the effective year of this renewal and ends the month before the first tranche; any worked fraction counts as a month (month_min_days=1), a worker-favourable interpretation worth EUR 2.88 for one credited month of one EUR 75 installment (EUR 75 / 26 months, rounded), NOT half the EUR 75 installment. A strict reading assigning zero to a fraction shorter than 15 days would pay EUR 2.88 less per installment in that month; the text does not specify a threshold. The agreement date 13 March 2018 appears in the signed 2018 clause review in this file. The employer advances the future installment on an exit, including a resignation or dismissal; EUR 75 at a full-time level, paid before its regular installment month. 2018 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is for the caller to deduct: up to 150.00 at a full level; the run has no one-off prior-payment input.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -2969,7 +2984,7 @@
               "section": "Art. 44, una tantum",
               "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150.00 euro."
             },
-            "transformation": "The vacancy period is the renewal effective date to the month before its first wage tranche. DECLARED READING: a fraction of a worked month counts as a whole month; half an installment per month is EUR 2.88.",
+            "transformation": "The vacancy period is the renewal effective date to the month before its first wage tranche. DECLARED READING: a fraction of a worked month counts as a whole month; one month's share of ONE EUR 75 installment is EUR 2.88 (EUR 75 / 26 months); half an installment is EUR 37.50. DECLARED READING: the full-month credit for even one worked day pays EUR 2.88 more per installment than a zero-credit threshold for that fraction.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -9188,7 +9203,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "d85fd3e4c9075636a590c3c0b57fddb854f767e4de82a486e6ea82d45862ef31",
+    "source_hash": "6db6725ae1bf4ffadf91b24f27ec6c98dc25f6388ac9b54849273b59dc7f15d2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
