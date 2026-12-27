@@ -15,10 +15,17 @@ pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 
 
 def _funds(funds: frozenset[str], *, part_time: bool = False) -> dict[str, Decimal]:
-    """Run April 2026 for GPG level 4, minimum EUR 1,468.88."""
+    """Run April 2026 for GPG level 4, minimum EUR 1,468.88.
+
+    Returns:
+        Fund ledger entries with their monthly period removed from the key.
+    """
     worker: dict[str, object] = {}
     if part_time:
-        worker.update(weekly_hours=WeeklyHours(Decimal(20)), full_time_weekly_hours=WeeklyHours(Decimal(40)))
+        worker.update(
+            weekly_hours=WeeklyHours(Decimal(20)),
+            full_time_weekly_hours=WeeklyHours(Decimal(40)),
+        )
     result = commercio_run(
         month=4,
         ccnl_id="vigilanza-privata-assiv",

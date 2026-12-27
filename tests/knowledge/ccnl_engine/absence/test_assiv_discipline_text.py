@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -11,10 +12,13 @@ from ccnl_engine.events import AbsenceEvent, DisciplinaryFineEvent
 from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
 from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 
+if TYPE_CHECKING:
+    from ccnl_engine import PeriodResult
+
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 
 
-def _run(*events: AbsenceEvent | DisciplinaryFineEvent):  # type: ignore[no-untyped-def]
+def _run(*events: AbsenceEvent | DisciplinaryFineEvent) -> PeriodResult:
     return commercio_run(
         *events,
         month=4,
