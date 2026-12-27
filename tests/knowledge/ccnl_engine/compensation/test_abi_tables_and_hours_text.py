@@ -22,9 +22,15 @@ from ccnl_engine.inputs import (
     Permanent,
     SeniorityFact,
     SenioritySource,
+    WeeklyHours,
     WorkerCategory,
 )
-from ccnl_engine.working_time.inputs import OvertimeEvent, OvertimeKind
+from ccnl_engine.working_time.inputs import (
+    HolidayWorkEvent,
+    HolidayWorkKind,
+    OvertimeEvent,
+    OvertimeKind,
+)
 from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
 from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
 from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE
@@ -47,13 +53,18 @@ _TABLE = {
 }
 
 
-def _run(level: str, run: PayrollRun, *events: WorkEvent) -> PeriodResult:
+def _run(
+    level: str,
+    run: PayrollRun,
+    *events: WorkEvent,
+    hired: date = date(2025, 1, 1),
+    weekly_hours: WeeklyHours | None = None,
+) -> PeriodResult:
     """Calculate an ABI period without other wage elements.
 
     Returns:
         The calculated payroll period.
     """
-    hired = date(2025, 1, 1)
     return ENGINE.calculate_period(
         PeriodInput(
             run=run,
@@ -70,6 +81,10 @@ def _run(level: str, run: PayrollRun, *events: WorkEvent) -> PeriodResult:
                 employment_period=EmploymentPeriod(hired),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 roles=frozenset(),
+                weekly_hours=weekly_hours,
+                full_time_weekly_hours=(
+                    WeeklyHours(Decimal(37)) if weekly_hours else None
+                ),
                 pension_fund=NoPensionFund(),
                 tfr_fund=no_tfr_fund(run.year),
                 tfr_treasury_fund=False,
@@ -89,10 +104,53 @@ def test_the_nine_signed_minima(level: str) -> None:
     )
 
 
+def test_the_new_table_starts_in_march_not_february() -> None:
+    """Renewal p. 43: 3A1 is 2,715.28 until March, then 2,742.34."""
+    assert _run("3A1", PayrollRun.regular(2026, 2)).period_gross == Decimal(
+        "2715.28"
+    )
+    assert _run("3A1", PayrollRun.regular(2026, 3)).period_gross == Decimal(
+        "2742.34"
+    )
+
+
+def test_a_half_time_worker_receives_half_the_table() -> None:
+    """Art. 38 c. 12, p. 97: 18.5 / 37 times 2,742.34 = 1,371.17."""
+    assert _run(
+        "3A1", PayrollRun.regular(2026, 3), weekly_hours=WeeklyHours(Decimal("18.5"))
+    ).period_gross == Decimal("1371.17")
+
+
+def test_the_thirteenth_of_a_new_hire_counts_the_partial_month() -> None:
+    """Art. 51 c. 2, p. 129: hire 31 August, five twelfths of 2,742.34."""
+    assert _run(
+        "3A1", PayrollRun.thirteenth(2026, 12), hired=date(2026, 8, 31)
+    ).period_gross == Decimal("1142.64")
+
+
 def test_a_full_year_has_a_thirteenth_at_christmas() -> None:
     """Art. 51: 3A1 receives one month on the extra run, within 20 December."""
     result = _run("3A1", PayrollRun.thirteenth(2026, 12))
     assert result.period_gross == Decimal("2742.34")
+
+
+@pytest.mark.parametrize(
+    ("kind", "expected"),
+    [
+        (HolidayWorkKind.SUNDAY, "10.71"),
+        (HolidayWorkKind.REST_DAY, "66.91"),
+        (HolidayWorkKind.HOLIDAY, "69.59"),
+    ],
+    ids=["sunday-not-rest-day", "weekly-rest-worked", "holiday-worked"],
+)
+def test_ordinary_sunday_and_holiday_hours(
+    kind: HolidayWorkKind, expected: str
+) -> None:
+    """Art. 115 cc. 3-5, p. 273: four hours at 13.3822, 20%, 125%, 130%."""
+    event = HolidayWorkEvent(date(2026, 3, 8), hours=Decimal(4), kind=kind)
+    result = _run("3A1", PayrollRun.regular(2026, 3), event)
+    amounts = [item.amount for item in result.pay_items if "_evt0" in item.item_id]
+    assert sum(amounts, Decimal(0)) == Decimal(expected)
 
 
 @pytest.mark.parametrize(

@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "8935364c71fa4fa1ae803b95d8216f99155cb6970f7ba18b16c6783f00e597de",
+    "source_hash": "129194da98aae64f7edbf5f1af96fa1d6845c4cc963cd424ebabbc2b8c7cc4bf",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2355,26 +2355,27 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
-                "title": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
-                "kind": "associazione",
-                "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
-                "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "234",
-              "section": "Art. 111 c. 3",
-              "quote": "riposo dà diritto - oltre al riposo compensativo - ad un\ncompenso pari alla paga oraria calcolata come all'art.\n110, maggiorata del 25%"
+              "page": "273",
+              "section": "Art. 115 c. 3",
+              "quote": "Il lavoro compiuto in giorno prestabilito per il riposo dà diritto —- oltre al riposo compensativo — ad un compenso pari alla paga oraria calcolata come all’art. 114, maggiorata del 25%"
             },
-            "transformation": "Prestazione nel giorno di riposo settimanale, oltre al riposo compensativo; eccezione per taluni commessi ex art. 113, c. 12.",
+            "transformation": "For ordinary work on the weekly rest day pay hourly base plus 25% and grant compensatory rest.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2019-12-19",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T16:58:55+01:00",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-bancari-abi-time-supplements"
+              "review_id": "2026-12-27-gpt-6-sol-ordinary-days"
             }
           },
           "levels": [
@@ -2403,26 +2404,27 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
-                "title": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
-                "kind": "associazione",
-                "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
-                "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "234",
-              "section": "Art. 111 c. 4",
-              "quote": "ratrice/lavoratore spetta un compenso pari al 20% della\npaga oraria."
+              "page": "273",
+              "section": "Art. 115 c. 4",
+              "quote": "Per ogni ora di prestazione effettuata nella giornata di domenica, nei casi in cui detta giornata non coincida con quella destinata al riposo settimanale, alla lavoratrice/lavoratore spetta un compenso pari al 20% della paga oraria."
             },
-            "transformation": "Domenica non coincidente con il riposo settimanale.",
+            "transformation": "For ordinary Sunday work that is not on the weekly rest day pay a 20% hourly premium only.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2019-12-19",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T16:58:55+01:00",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-bancari-abi-time-supplements"
+              "review_id": "2026-12-27-gpt-6-sol-ordinary-days"
             }
           },
           "levels": [
@@ -2451,26 +2453,27 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "https-www-ccnlbancari-it-wp-content-uploads-2024-12-ccnl-bancari-2019-pdf",
-                "title": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
-                "kind": "associazione",
-                "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/ccnl-bancari-2019.pdf",
-                "sha256": "84972532ec2c4247343c0777e9f73470299ff8fee4d7f2f24f80c2631956ca33"
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "234",
-              "section": "Art. 111 c. 5",
-              "quote": "spondente permesso, in sostituzione del compenso pari\nalla paga oraria, calcolato come all'art. 110, maggiorata\ndel 30%."
+              "page": "273",
+              "section": "Art. 115 c. 5",
+              "quote": "Nei casi di prestazione in giorni festivi infrasettimanali, la lavoratrice/lavoratore può chiedere di fruire, compatibilmente con le esigenze di servizio, di un corrispondente permesso, in sostituzione del compenso pari alla paga oraria, calcolato come all’art. 114, maggiorata del 30%."
             },
-            "transformation": "Festività infrasettimanale; possibile permesso sostitutivo del compenso.",
+            "transformation": "For ordinary holiday work pay hourly base plus 30%, unless the worker elects corresponding paid leave instead.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-04T00:00:00Z",
               "effective_from": "2019-12-19",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T16:58:55+01:00",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-bancari-abi-time-supplements"
+              "review_id": "2026-12-27-gpt-6-sol-ordinary-days"
             }
           },
           "levels": [
@@ -2580,30 +2583,30 @@
           },
           "hours_paid_apart": true,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-                "title": "CCNL ABI 23 novembre 2023, testo coordinato (FABI, 2025)",
-                "kind": "associazione",
-                "url": "https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf",
-                "published_on": "2025-07-01",
-                "sha256": "4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933"
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "132",
-              "section": "Art. 96 c. 5",
-              "quote": "il quadro direttivo sia chiamato ad effettuare le proprie prestazioni lavorative in tali occasioni l’impresa esenterà, correlativamente, l’interessato dallo svolgere in altro giorno le proprie prestazioni"
+              "page": "273",
+              "section": "Art. 115 c. 3",
+              "quote": "Il lavoro compiuto in giorno prestabilito per il riposo dà diritto —- oltre al riposo compensativo — ad un compenso pari alla paga oraria calcolata come all’art. 114, maggiorata del 25%"
             },
-            "transformation": "Holidays, the rest day and Saturday are given back with time off on another day. The text does not say what is due when the time off is not given: the hour is then paid without a premium (rate 0, hour paid), the reading that favours the worker. The other one is no pay.",
+            "transformation": "For ordinary work on the weekly rest day pay hourly base plus 25% and grant compensatory rest.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-23T13:05:15Z",
               "effective_from": "2023-07-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T13:05:15Z",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T16:58:55+01:00",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-quadri-overtime"
+              "review_id": "2026-12-27-gpt-6-sol-ordinary-days"
             }
           },
           "levels": [
@@ -2628,30 +2631,30 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-                "title": "CCNL ABI 23 novembre 2023, testo coordinato (FABI, 2025)",
-                "kind": "associazione",
-                "url": "https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf",
-                "published_on": "2025-07-01",
-                "sha256": "4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933"
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "70, 132, 151",
-              "section": "Artt. 44 c. 2, 96 c. 2 e 114",
-              "quote": "limitatamente al personale appartenente alle 2 aree professionali, il compenso per lavoro straordinario per la durata dell’intervento medesimo [...]; per i quadri direttivi gli interventi effettuati vanno tenuti in considerazione ai fini dell’autogestione della prestazione lavorativa di cui all’art. 96"
+              "page": "273",
+              "section": "Art. 115 c. 4",
+              "quote": "Per ogni ora di prestazione effettuata nella giornata di domenica, nei casi in cui detta giornata non coincida con quella destinata al riposo settimanale, alla lavoratrice/lavoratore spetta un compenso pari al 20% della paga oraria."
             },
-            "transformation": "The overtime of art. 114 stands in the part of the aree professionali; a quadro direttivo manages the time (art. 96 c. 2) and a payment for a heavy commitment is a choice of the bank (c. 3). No pay for the hours past the normal ones (rate 0, hour not paid). A Sunday whose weekly rest falls on another day has been given back.",
+            "transformation": "For ordinary Sunday work that is not on the weekly rest day pay a 20% hourly premium only.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-23T13:05:15Z",
               "effective_from": "2023-07-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T13:05:15Z",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T16:58:55+01:00",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-quadri-overtime"
+              "review_id": "2026-12-27-gpt-6-sol-ordinary-days"
             }
           },
           "levels": [
@@ -2676,30 +2679,30 @@
           },
           "hours_paid_apart": true,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-                "title": "CCNL ABI 23 novembre 2023, testo coordinato (FABI, 2025)",
-                "kind": "associazione",
-                "url": "https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf",
-                "published_on": "2025-07-01",
-                "sha256": "4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933"
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "132",
-              "section": "Art. 96 c. 5",
-              "quote": "il quadro direttivo sia chiamato ad effettuare le proprie prestazioni lavorative in tali occasioni l’impresa esenterà, correlativamente, l’interessato dallo svolgere in altro giorno le proprie prestazioni"
+              "page": "273",
+              "section": "Art. 115 c. 5",
+              "quote": "Nei casi di prestazione in giorni festivi infrasettimanali, la lavoratrice/lavoratore può chiedere di fruire, compatibilmente con le esigenze di servizio, di un corrispondente permesso, in sostituzione del compenso pari alla paga oraria, calcolato come all’art. 114, maggiorata del 30%."
             },
-            "transformation": "Holidays, the rest day and Saturday are given back with time off on another day. The text does not say what is due when the time off is not given: the hour is then paid without a premium (rate 0, hour paid), the reading that favours the worker. The other one is no pay.",
+            "transformation": "For ordinary holiday work pay hourly base plus 30%, unless the worker elects corresponding paid leave instead.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
               "extraction_timestamp": "2026-12-23T13:05:15Z",
               "effective_from": "2023-07-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T13:05:15Z",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T16:58:55+01:00",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-quadri-overtime"
+              "review_id": "2026-12-27-gpt-6-sol-ordinary-days"
             }
           },
           "levels": [
@@ -4187,6 +4190,73 @@
         "findings": [
           "The former divisor 26 came from an unsigned web page. DECLARED READING: 1/360 of thirteen payments per day, divided by 7.4 per hour; at 3A1 a day costs EUR 99.03 instead of EUR 105.47."
         ]
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-pay",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "levels.base_salary",
+          "census.base_salary_nine_levels_2026"
+        ],
+        "scope": "pay signed clause review at 2026-12-27T16:58:55+01:00",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022",
+            "sha256": "144b070a9c43abad31923ad7932a6cf39dd5c1cd591138546b15b87059e096d2"
+          }
+        ],
+        "findings": [
+          "Renewal pp. 42-43: 3A1 February EUR 2715.28, March EUR 2742.34; EUR 27.06 monthly rise."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-part-time",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.part_time_prorated_pay"
+        ],
+        "scope": "part-time signed clause review at 2026-12-27T16:58:55+01:00",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Art. 38 c. 12 p. 97: half of EUR 2742.34 is EUR 1371.17."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-ordinary-days",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands",
+          "census.sunday_holiday_sunday_nonrest_20",
+          "census.sunday_holiday_rest_day_25",
+          "census.sunday_holiday_holiday_30"
+        ],
+        "scope": "ordinary-days signed clause review at 2026-12-27T16:58:55+01:00",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Art. 115 cc. 3-5 p. 273: four hours at 3A1 earn EUR 10.71 on an ordinary Sunday, EUR 66.91 on the weekly rest day, EUR 69.59 on a worked holiday; the holiday may instead be banked as paid leave."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }
