@@ -13,7 +13,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | industria | 47 | 5 087 600 | 0 | 1267 | 4553 | 13 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 1 800 000 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 244 505 | 0 | 128 | 730 | 2 | `metalmeccanico-artigianato` |
-| agricoltura | 8 | 748 860 | 0 | 70 | 314 | 5 | `operai-agricoli-florovivaisti` |
+| agricoltura | 8 | 748 860 | 0 | 83 | 315 | 5 | `operai-agricoli-florovivaisti` |
 | edilizia | 4 | 710 000 | 0 | 53 | 379 | 0 | `edilizia-ance` |
 | credito | 3 | 348 000 | 0 | 25 | 159 | 0 | `bancari-abi` |
 | spettacolo | 4 | 8 300 | 0 | 10 | 248 | 1 | none |
@@ -54,7 +54,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`turismo-federalberghi-alberghi-minori`](../contracts/turismo-federalberghi-alberghi-minori.md) | 220 000 | production | 0 | 2 | 75 | party or official | maintainer | 2027-04-30 |
 | [`sanita-privata-aiop-aris`](../contracts/sanita-privata-aiop-aris.md) (anchor) | 150 000 | exploratory | 0 | 2 | 73 | party or official | maintainer | 2027-06-30 |
 | [`uneba-uneba`](../contracts/uneba-uneba.md) | 130 000 | production | 0 | 1 | 71 | party or official | maintainer | 2027-02-28 |
-| [`istituzioni-servizi-socio-assistenziali-anaste`](../contracts/istituzioni-servizi-socio-assistenziali-anaste.md) | 120 000 | exploratory | 0 | 3 | 85 | party or official | none | none |
+| [`istituzioni-servizi-socio-assistenziali-anaste`](../contracts/istituzioni-servizi-socio-assistenziali-anaste.md) | 120 000 | production | 0 | 3 | 85 | party or official | maintainer | 2027-02-28 |
 | [`vigilanza-privata-assiv`](../contracts/vigilanza-privata-assiv.md) | 85 000 | exploratory | 0 | 2 | 57 | party or official | none | none |
 | [`distribuzione-cooperativa-ancc`](../contracts/distribuzione-cooperativa-ancc.md) | 63 000 | exploratory | 0 | 48 | 27 | aggregator | none | none |
 | [`farmacie-private-h121`](../contracts/farmacie-private-h121.md) | 60 000 | exploratory | 0 | 39 | 18 | party or official | none | none |
@@ -166,7 +166,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | CCNL | Workers | Readiness | Weak | Derived | Verified | Source | Owner | Next review |
 |---|---:|---|---:|---:|---:|---|---|---|
 | [`operai-agricoli-florovivaisti`](../contracts/operai-agricoli-florovivaisti.md) (anchor) | 600 000 | production | 0 | 8 | 33 | aggregator | maintainer | 2027-01-31 |
-| [`impiegati-tecnici-agricoli`](../contracts/impiegati-tecnici-agricoli.md) | 80 000 | exploratory | 0 | 6 | 31 | aggregator | none | none |
+| [`impiegati-tecnici-agricoli`](../contracts/impiegati-tecnici-agricoli.md) | 80 000 | production | 0 | 19 | 32 | aggregator | maintainer | 2027-02-28 |
 | [`cooperative-consorzi-agricoli`](../contracts/cooperative-consorzi-agricoli.md) | 60 000 | exploratory | 0 | 5 | 52 | party or official | maintainer | 2027-02-01 |
 | [`contoterzismo-caiagromec`](../contracts/contoterzismo-caiagromec.md) | 4 000 | exploratory | 0 | 22 | 34 | party or official | none | none |
 | [`consorzi-agrari-assocap`](../contracts/consorzi-agrari-assocap.md) | 2 000 | exploratory | 0 | 18 | 48 | aggregator | none | none |

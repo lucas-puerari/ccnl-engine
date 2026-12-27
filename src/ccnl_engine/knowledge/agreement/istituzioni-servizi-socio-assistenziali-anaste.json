@@ -165,13 +165,20 @@
       {
         "kind": "info",
         "text": "LOST LICENCE (art. 94, PDF p. 78): a driver whose licence is taken away keeps the job without pay, an AbsenceEvent of the caller; when he is moved to other duties, the pay is that of those duties."
+      },
+      {
+        "kind": "info",
+        "text": "Evidence of the pay: no payslip, payroll program or official table outside the signed texts confirms the minimi of this CCNL. A second model read the table on the signed text on its own (review 2026-12-27-gpt-anaste-whole-reading). PagheOpen, an independent payroll program without a table of this CCNL, computed INPS, tax, net and TFR on a pay entered by us, so those four totals are compared and the base salary, the gross and the employer cost are not."
       }
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "confidence": "verified",
+    "readiness": "production",
     "verified_cases": 0,
+    "generated_cases": 1,
+    "owner": "maintainer",
+    "review_due": "2027-02-28",
     "reviews": [
       {
         "id": "2026-10-18-ai-accrual-rule",
@@ -4053,7 +4060,7 @@
     "effective_until": null,
     "source": "https://snalv.it/docs/anaste25/pdf6.pdf",
     "verification_status": "verified",
-    "source_hash": "fb95b89408382225972317d0372268d8a7a8575ebcfb87f6d3b9224526f00c3d",
+    "source_hash": "585bc2a7be835328625d76274eeff8d80f6ef9189020aff6ae28103317e79ea1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -9,6 +9,7 @@ from typing import Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.absence.insured.injury_hourly import HourlyInjuryIntegration
+from ccnl_engine.absence.insured.insurer.models import InsurerBand, check_bands
 from ccnl_engine.absence.insured.payer.models import InjuryAdvanceShare
 from ccnl_engine.absence.insured.term.models import FixedTermInjury
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
@@ -19,13 +20,10 @@ from ccnl_engine.sickness.window.rules import day_after_months
 class InjuryIntegrationBand(BaseModel):
     """Share of the pay the CCNL tops the INAIL indemnity up to, from a day.
 
-    ``day_from`` counts from the injury day (day 0), ``month_from`` whole
-    calendar months from the day after it, on which the top-up starts
-    (Commercio, operatori di vendita, art. 12: "fino a mesi 5"); a band has
-    one of them.  ``rate`` holds until the next band, ``0`` ending the top-up.
-    ``open_point`` is what the text leaves open from that day on, which the
-    run of an injury that reaches it says (Metalmeccanica artigianato arts. 71
-    and 86: 150 days in two of the sectors, no limit in the other).
+    ``day_from`` counts from day 0, ``month_from`` whole
+    months from the following day, when the top-up starts
+    (Commercio art. 12); a band has one start. ``rate`` holds until the next.
+    ``open_point`` marks open treatment (Metalmeccanica arts. 71 and 86).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -77,14 +75,11 @@ class InjurySeniorityBands(BaseModel):
 class InjuryExtraMonthBand(BaseModel):
     """Days of a work injury that accrue the extra months, by seniority.
 
-    Lavoro domestico art. 39 c. 3: the tredicesima accrues during the injury
-    "nei limiti del periodo di conservazione del posto", 10, 45 or 180 days
-    by seniority (art. 29 c. 1), counted over the 365 days from the event.
+    Lavoro domestico art. 39: 10, 45 or 180 days by seniority.
 
     Attributes:
-        seniority_months_from: Completed months of seniority on the injury
-            day from which the band applies; ``0`` for the first.
-        days: Calendar days of injury that accrue the ratei.
+        seniority_months_from: First month of the band, ``0`` for the first.
+        days: Days that accrue the ratei.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -173,6 +168,10 @@ class InjuryRules(BaseModel):
     extra_months_until: int | None = Field(default=None, ge=1)
     extra_month_bands: tuple[InjuryExtraMonthBand, ...] = ()
     inail_indemnity: bool = True
+    insurer_waiting_days: int | None = Field(default=None, ge=0)
+    insurer_bands: tuple[InsurerBand, ...] = ()
+    insurer_daily_divisor: int | None = Field(default=None, ge=1)
+    insurer_until_months: int | None = Field(default=None, ge=1)
     extra_months_withheld: bool = False
     whole_indemnity_kept: bool = False
     carenza_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
@@ -222,6 +221,7 @@ class InjuryRules(BaseModel):
         if self.waiting_shares and self.carenza_rate is not None:
             msg = "the waiting days have a carenza_rate or waiting_shares, not both"
             raise ValueError(msg)
+        check_bands(self.insurer_bands, self.insurer_waiting_days)
         self._check_extra_months()
         self._check_advance()
         self._check_average()

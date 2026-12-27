@@ -49,6 +49,7 @@ from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _make_entry, _require_resolution
 
 if TYPE_CHECKING:
+    from ccnl_engine.agreement.coverage.models import CCNLWorkRules
     from ccnl_engine.ledger.models import LedgerEntry
     from ccnl_engine.pay_item.facade import PayItem
     from ccnl_engine.period.context.services import RunContext
@@ -87,6 +88,16 @@ class InailPremium:
     issues: tuple[CalculationIssue, ...] = ()
 
 
+def insured_elsewhere(work: CCNLWorkRules | None) -> bool:
+    """Whether the agreement names a different work-injury insurer.
+
+    Returns:
+        True only when the agreement has its own insurer bands.
+    """
+    insured = None if work is None else work.insured_absence
+    return bool(insured and insured.injury and insured.injury.insurer_bands)
+
+
 def inail_premium(ctx: RunContext, base: Decimal) -> InailPremium:
     """Return the INAIL premium of the run on its contribution ``base``.
 
@@ -99,6 +110,10 @@ def inail_premium(ctx: RunContext, base: Decimal) -> InailPremium:
     if ctx.contract.year_rules.domestic_contributions is not None:
         return InailPremium(
             decisions=(_ruled_out(ctx, INAIL_IN_DOMESTIC_CONTRIBUTION, "domestic"),)
+        )
+    if insured_elsewhere(ctx.contract.ccnl.work_rules):
+        return InailPremium(
+            decisions=(_ruled_out(ctx, INAIL_NOT_APPLICABLE, "other_insurer"),)
         )
     employer = ctx.request.employer
     rate = None if employer is None else employer.inail_rate

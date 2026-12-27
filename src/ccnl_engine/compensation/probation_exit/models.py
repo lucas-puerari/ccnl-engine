@@ -23,6 +23,7 @@ class ProbationExitPay(BaseModel):
         longest_months: Months of the longest probation of the CCNL: an exit
             within them, without a stated probation, may owe the pay.
         dismissal_only: Whether only a dismissal owes it.
+        whole_month: Whether an exit in either half pays through month end.
         categories: The worker categories it is for; empty for every one.
         roles: Roles (``Employment.roles``) it is for beside the categories
             (Chimica art. 2: "Gruppi 1), 2) e 3)", the last the qualifiche
@@ -39,6 +40,7 @@ class ProbationExitPay(BaseModel):
 
     longest_months: int = Field(ge=1)
     dismissal_only: bool = False
+    whole_month: bool = False
     categories: tuple[WorkerCategory, ...] = ()
     roles: tuple[str, ...] = ()
     apprentices: bool = True

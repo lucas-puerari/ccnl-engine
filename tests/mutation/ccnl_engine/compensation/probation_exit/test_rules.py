@@ -27,6 +27,23 @@ assert _CLAUSE is not None
 _HIRED = date(2026, 1, 12)
 
 
+@pytest.mark.parametrize("ended", [date(2026, 3, 10), date(2026, 3, 20)])
+@pytest.mark.parametrize(
+    "cause", [TerminationCause.RESIGNATION, TerminationCause.DISMISSAL]
+)
+def test_whole_month_clause(ended: date, cause: TerminationCause) -> None:
+    """Art. 9 agricultural staff: either half of March ends on 31 March."""
+    work = load_ccnl("impiegati-tecnici-agricoli").work_rules
+    assert work is not None
+    assert work.probation_exit is not None
+    clause = work.probation_exit
+    period = EmploymentPeriod(_HIRED, ended, cause, probation_until=date(2026, 6, 30))
+    assert owed_clause(clause, period, ended, "6", WorkerCategory.IMPIEGATO) is clause
+    assert paid_until(clause, period, ended, WorkerCategory.IMPIEGATO) == date(
+        2026, 3, 31
+    )
+
+
 @pytest.mark.parametrize(
     ("ended", "until", "paid"),
     [
