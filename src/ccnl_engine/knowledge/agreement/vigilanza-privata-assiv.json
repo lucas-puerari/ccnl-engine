@@ -803,6 +803,35 @@
           "Survey mistakenly mapped 23 replacement clauses to the 2023 pay-tables file rather than the signed 43-page replacement text; mapped them to CNEL 229029 and corrected parent leave page numbers."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-160920-gpt-assiv-funds",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-27 16:09:20 +0100: 2023 renewal arts. 3, 6, health fund; source compared to shares and default elements",
+        "checked": [
+          "parameters.health_funds",
+          "census.bilateral_contribution_employer_employee",
+          "census.bilateral_contribution_employer_default",
+          "census.contractual_assistance_contribution_employer_employee",
+          "census.supplementary_health_full_time",
+          "census.supplementary_health_part_time",
+          "census.supplementary_health_employer_default"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "Bilateral body: employer and employee 0.10% each, omission 0.30% of minimum including extra pays; contractual assistance 0.15%/0.10%.",
+          "FASIV EUR 10 full time, EUR 7 part time, omitted EUR 30 per month and additional month.",
+          "DECLARED READING: full omitted FASIV EUR 30 also to part-timer, EUR 15 more than half-time proration."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -1026,7 +1055,202 @@
           "review_id": "2026-12-24-ai-vigilanza-privata-assiv-fourteenth-accrual"
         }
       }
-    }
+    },
+    "health_funds": [
+      {
+        "code": "ebn",
+        "description": "National bilateral body, 2023 Articolo 3",
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "0.001"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "0.001"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "alternative": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "0.003"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_in_pay": true,
+        "alternative_tfr": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+              "title": "Renewal 30 May 2023, replacement articles, CNEL 229029",
+              "kind": "altro",
+              "url": "https://www.cnel.it/Archivio-Contratti",
+              "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+            },
+            "page": "14",
+            "section": "Articolo 3 - Finanziamento",
+            "quote": "la quota contrattuale di servizio\nper il relativo finanziamento è fissata nella misura globale del 0,20 per cento di paga base e\ncontingenza, per ogni mensilità (comprese le mensilità supplementari), di cui 0,10 per cento a carico\ndel datore di lavoro e 0,10 per cento a carico del lavoratore.\n\n(2) Le Parti si danno atto che nel computo degli aumenti del CCNL si è tenuto conto dell'obbligatorietà\ndel contributo alla bilateralità nazionale dello 0,20 per cento su paga base e contingenza per\ndipendente. Conseguentemente, con la medesima decorrenza, l'azienda che ometta il versamento\ndelle suddette quote, è tenuta a corrispondere al lavoratore un elemento distinto della retribuzione\nnon assorbibile di importo pari allo 0,30 per cento di paga base e contingenza, per ogni mensilità\n(comprese le mensilità supplementari), e che rientra nella retribuzione di fatto, di cui all'alt. 112\nCCNL e la stessa rimane comunque obbligata, verso i lavoratori aventi diritto, all'erogazione delie\nprestazioni assicurate dall'Ente bilaterale. [...] (2) Le Parti si danno atto che nel computo degli aumenti del CCNL si è tenuto conto dell'obbligatorietà\ndel contributo alla bilateralità nazionale dello 0,20 per cento su paga base e contingenza per\ndipendente. Conseguentemente, con la medesima decorrenza, l'azienda che ometta il versamento\ndelle suddette quote, è tenuta a corrispondere al lavoratore un elemento distinto della retribuzione\nnon assorbibile di importo pari allo 0,30 per cento di paga base e contingenza, per ogni mensilità\n(comprese le mensilità supplementari), e che rientra nella retribuzione di fatto, di cui all'alt. 112\nCCNL e la stessa rimane comunque obbligata, verso i lavoratori aventi diritto, all'erogazione delie\nprestazioni assicurate dall'Ente bilaterale."
+          },
+          "transformation": "The employer and worker each pay 0.1% of the consolidated minimum on fourteen pays; if omitted the worker receives 0.3% on fourteen pays, included in actual pay and TFR.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T16:09:20.729684+01:00",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T16:09:20.729684+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-160920-gpt-assiv-funds"
+          }
+        }
+      },
+      {
+        "code": "coasco",
+        "description": "Contractual assistance, 2023 Articolo 6",
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "0.0015"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "0.001"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+              "title": "Renewal 30 May 2023, replacement articles, CNEL 229029",
+              "kind": "altro",
+              "url": "https://www.cnel.it/Archivio-Contratti",
+              "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+            },
+            "page": "16",
+            "section": "Articolo 6 - Contributo di assistenza contrattuale",
+            "quote": "Il contributo è fissato nella misura del 0,25 per cento della paga tabellare conglobata mensile per\ndipendente, da calcolarsi per ogni mensilità (comprese le mensilità supplementari), di cui 0,15 per\ncento a carico del datore di lavoro e 0,10 per cento a carico del lavoratore."
+          },
+          "transformation": "The employer pays 0.15% and withholds 0.10% of consolidated minimum on fourteen payments.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T16:09:20.729684+01:00",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T16:09:20.729684+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-160920-gpt-assiv-funds"
+          }
+        }
+      },
+      {
+        "code": "fasiv",
+        "description": "FASIV health, 2023 Assistenza sanitaria integrativa",
+        "levels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "minimum_fixed_term_months": 6,
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "10"
+              }
+            ]
+          }
+        },
+        "reduced_employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "7"
+              }
+            ]
+          }
+        },
+        "reduced_up_to_weekly_hours": "39.999",
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "30"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_in_pay": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+              "title": "Renewal 30 May 2023, replacement articles, CNEL 229029",
+              "kind": "altro",
+              "url": "https://www.cnel.it/Archivio-Contratti",
+              "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+            },
+            "page": "29",
+            "section": "Art. Assistenza sanitaria integrativa (2)-(3)",
+            "quote": "Sono iscritti a Fondo Fasiv i lavoratori dipendenti da aziende assunti a tempo indeterminato con contratto\na tempo pieno o parziale e gli apprendisti, con esclusione dei Quadri per i quali continuerà a trovare\napplicazione la specifica normativa di cui all'articolo ... del presente contratto. Sono altresì iscritti a Fondo\nFasiv i lavoratori dipendenti assunti con contratto a tempo determinato di durata pari o superiore a 6 mesi.\n(3) Per il finanziamento del Fondo Fasiv è dovuto un contributo a carico dell'azienda, pari a:\n\n-  peril personale assunto a tempo pieno: 10 euro mensili per ciascun iscritto;\n\n-  peril personale assunto a tempo parziale: 7 euro mensili per ciascun iscritto. [...] (7) L'azienda che ometta il versamento delle suddette quote è tenuta ad erogare al lavoratore un elemento\ndistinto della retribuzione non assorbibile di importo pari ad euro 30,00 lordi, da corrispondere per ciascuna\nmensilità ivi incluse quelle aggiuntive e che rientra nella retribuzione, di cui all’articolo ... , fermo restando il\ndiritto del lavoratore al risarcimento del maggior danno subito."
+          },
+          "transformation": "Full-time permanent and apprentices EUR 10 monthly, part time EUR 7; fixed-term six months or longer included. Not quadri. When omitted, EUR 30 each month and extra pay, in actual pay. The contribution itself is monthly, not on extra pays. DECLARED READING: the full EUR 30 is due even for part time, EUR 15 more than pro-rata at 20/40 hours.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T16:09:20.729684+01:00",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T16:09:20.729684+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-160920-gpt-assiv-funds"
+          }
+        },
+        "alternative_scaled": false
+      }
+    ]
   },
   "levels": [
     {
@@ -2639,7 +2863,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "aa83e1cca9bc2efa520832d3b824a9ea9e2f4a86b7ce4e482574fc58b3b11c27",
+    "source_hash": "e3791b51baf984aa5c148f4acfec022dd027592b9f020ddafa92815f9f0a69d9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

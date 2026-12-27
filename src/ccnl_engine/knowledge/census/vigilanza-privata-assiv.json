@@ -221,11 +221,13 @@
         "section": "2023 Articolo 3"
       },
       "discriminant": "employer_default",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds[0]",
+      "calculation": "Monthly contribution or worker replacement, as stated in the signed 2023 renewal",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_assiv_funds_text.py::test_bilateral_default_pays_the_worker"
+      ],
+      "remediation": "Check the cited signed replacement article when it changes",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -241,11 +243,13 @@
         "section": "2023 Articolo 3"
       },
       "discriminant": "employer_employee",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds[0]",
+      "calculation": "Monthly contribution or worker replacement, as stated in the signed 2023 renewal",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_assiv_funds_text.py::test_bilateral_and_contractual_assistance_shares"
+      ],
+      "remediation": "Check the cited signed replacement article when it changes",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -341,11 +345,13 @@
         "section": "2023 Articolo 6"
       },
       "discriminant": "employer_employee",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds[1]",
+      "calculation": "Monthly contribution or worker replacement, as stated in the signed 2023 renewal",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_assiv_funds_text.py::test_bilateral_and_contractual_assistance_shares"
+      ],
+      "remediation": "Check the cited signed replacement article when it changes",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1385,11 +1391,13 @@
         "section": "2023 Assistenza sanitaria"
       },
       "discriminant": "employer_default",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds[2]",
+      "calculation": "Monthly contribution or worker replacement, as stated in the signed 2023 renewal",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_assiv_funds_text.py::test_fasiv_default_pays_thirty_even_to_part_timer"
+      ],
+      "remediation": "Check the cited signed replacement article when it changes",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1405,11 +1413,13 @@
         "section": "2023 Assistenza sanitaria"
       },
       "discriminant": "full_time",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds[2]",
+      "calculation": "Monthly contribution or worker replacement, as stated in the signed 2023 renewal",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_assiv_funds_text.py::test_fasiv_full_and_part_time[False-10.00]"
+      ],
+      "remediation": "Check the cited signed replacement article when it changes",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1425,11 +1435,13 @@
         "section": "2023 Assistenza sanitaria"
       },
       "discriminant": "part_time",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.health_funds[2]",
+      "calculation": "Monthly contribution or worker replacement, as stated in the signed 2023 renewal",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_assiv_funds_text.py::test_fasiv_full_and_part_time[True-7.00]"
+      ],
+      "remediation": "Check the cited signed replacement article when it changes",
       "origin": "text",
       "links": {
         "limitations": [],
