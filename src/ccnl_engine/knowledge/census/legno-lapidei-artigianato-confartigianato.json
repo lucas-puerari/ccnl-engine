@@ -294,11 +294,13 @@
         "section": "Art. 17 comma 4"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.health_funds",
       "calculation": "bilateral_alternative",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Prorate bilateral EAR by apprentice percentage."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_wood_stone_bilateral_text.py::test_apprentice_bilateral_alternative"
+      ],
+      "remediation": "2022 renewal PDF p. 2 incorporates the 17 December 2021 craft accord from 1 May 2022. Craft EBNA art. 11 p. 31: \"le imprese non aderenti alla bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a 30,00€ lordi mensili per 13 mensilità\"; 2014 CCNL art. 17 PDF p. 17: \"In caso di lavoratori assunti con contratto part-time, tale importo è corrisposto proporzionalmente all'orario di lavoro\" and \"Per gli apprendisti, l'importo andrà riproporzionato alla percentuale di retribuzione riconosciuta.\""
     },
     {
       "id": "bilateral_alternative_full_time",
@@ -309,11 +311,13 @@
         "section": "Art. 17 comma 4"
       },
       "discriminant": "full_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.health_funds",
       "calculation": "bilateral_alternative",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add EAR EUR 25 monthly for 13 months if no bilateral contributions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_wood_stone_bilateral_text.py::test_full_time_bilateral_alternative"
+      ],
+      "remediation": "2022 renewal PDF p. 2 incorporates the 17 December 2021 craft accord from 1 May 2022. Craft EBNA art. 11 p. 31: \"le imprese non aderenti alla bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a 30,00€ lordi mensili per 13 mensilità\"; 2014 CCNL art. 17 PDF p. 17: \"In caso di lavoratori assunti con contratto part-time, tale importo è corrisposto proporzionalmente all'orario di lavoro\" and \"Per gli apprendisti, l'importo andrà riproporzionato alla percentuale di retribuzione riconosciuta.\""
     },
     {
       "id": "bilateral_alternative_part_time",
@@ -324,11 +328,13 @@
         "section": "Art. 17 comma 4"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.health_funds",
       "calculation": "bilateral_alternative",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Prorate EUR 25 bilateral alternative for part-time hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_wood_stone_bilateral_text.py::test_part_time_bilateral_alternative"
+      ],
+      "remediation": "2022 renewal PDF p. 2 incorporates the 17 December 2021 craft accord from 1 May 2022. Craft EBNA art. 11 p. 31: \"le imprese non aderenti alla bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a 30,00€ lordi mensili per 13 mensilità\"; 2014 CCNL art. 17 PDF p. 17: \"In caso di lavoratori assunti con contratto part-time, tale importo è corrisposto proporzionalmente all'orario di lavoro\" and \"Per gli apprendisti, l'importo andrà riproporzionato alla percentuale di retribuzione riconosciuta.\""
     },
     {
       "id": "bilateral_funds_employer",

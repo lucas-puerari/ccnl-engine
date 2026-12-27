@@ -1742,6 +1742,62 @@
           }
         },
         "first_term_alone": true
+      },
+      {
+        "code": "ebna",
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-05-01",
+                "valid_until": null,
+                "value": "11.65"
+              }
+            ]
+          }
+        },
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-05-01",
+                "valid_until": null,
+                "value": "30.00"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_in_pay": true,
+        "solidarity_rate": "0.031359",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-meccanica-artigianato-2021-ebna",
+              "title": "CCNL Area Meccanica artigianato 17 dicembre 2021, testo EBNA",
+              "kind": "associazione",
+              "url": "https://www.ebat.tn.it/wp-content/uploads/2024/02/EBNA-Contratto-CCNL-Area-Meccanica_web_LR_compressed-1.pdf",
+              "published_on": "2021-12-17",
+              "sha256": "f8cd3c42582324aa4484bb2bb9465a5a0a442467aae64e3ea3a1c57e089f3151"
+            },
+            "page": "28, 31",
+            "section": "Art. 11 - Bilateralità",
+            "quote": "con decorrenza dal 1° gennaio 2022, [...] la quota di contribuzione mensile alla Bilateralità viene stabilita in cifra fissa pari ad 11,65€ mensili per dodici mensilità (dovuta per intero anche per i lavoratori con contratto part-time e con contratto di apprendistato) [...] le imprese non aderenti alla bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a 30,00€ lordi mensili per 13 mensilità"
+          },
+          "transformation": "The 2022 renewal PDF p. 2 incorporates the 17 December 2021 interconfederal accord from 1 May 2022. The reproduced craft EBNA article (source p. 31) sets EUR 11.65 monthly employer contributions on 12 payments, or EUR 30 EAR in 13 pays when not paid. For full-time employees, EUR 30; part time by agreed weekly hours / 40; apprentices at their salary progression percentage, under 2014 CCNL art. 17 PDF p. 17. EAR belongs in ordinary pay and extra months, excluded from TFR (2014 art. 17).",
+          "note": "The 2010 E.A.R. of art. 11 n. 4 (p. 28), which the 2022 amount replaces: 'non è assorbibile', on every institute 'escluso il TFR', 'corrisposto proporzionalmente all'orario di lavoro' of a part-timer. The renewal of 19 November 2024 does not amend artt. 11-12.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T13:28:19+01:00",
+            "effective_from": "2022-05-01",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T13:28:19+01:00"
+          }
+        },
+        "description": "EBNA bilateral employer contribution or EAR for a non-contributing employer, from May 2022"
       }
     ],
     "employer_funds": [
@@ -7533,7 +7589,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "6e7616d927aa1b82b3b28bd68adf1f8241767571507e4a418ef73f0cc2a5a653",
+    "source_hash": "5e2ac110214f20ad642d6f281d7a06e4e02173e5c32a0755b276d6f8fffc141a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
