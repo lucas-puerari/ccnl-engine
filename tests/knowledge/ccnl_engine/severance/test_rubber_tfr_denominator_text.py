@@ -94,3 +94,5 @@ def test_earlier_service_is_in_the_fund_stated_by_the_caller() -> None:
     assert "tfr_fund_unknown" not in {issue.code for issue in stated.issues}
     (decision,) = (d for d in stated.decisions if d.capability == "tfr_revaluation")
     assert decision.inputs["fund"] == Decimal(60000)
+    # January 2026: 0.363024% of the caller's carried reserve, EUR 217.81.
+    assert decision.amount == Decimal("217.81")

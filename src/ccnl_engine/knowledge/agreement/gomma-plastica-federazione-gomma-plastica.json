@@ -1604,6 +1604,27 @@
           "Five ferie days on EUR 100 monthly average pay EUR 23.12; five ROL hours pay EUR 2.89."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-historic-tfr",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T16:15:57+01:00 with signed base Art. 57 PDF p. 88, historical balances only.",
+        "checked": [
+          "census.termination_tfr_legacy_cohorts"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "EUR 60,000 of caller-stated reserve produces EUR 217.81 of January 2026 revaluation. Historical lump-sum figures remain OCR-uncertain and are not inferred."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -5640,7 +5661,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "50615287bc1ac2b38ba6c907059edfe386e24abd457aeec5bbbd6800c5f8bf77",
+    "source_hash": "ad9b2ff11fe17791d7cbcf665435aaab696e02121ebf0dcae34f71d373eac534",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

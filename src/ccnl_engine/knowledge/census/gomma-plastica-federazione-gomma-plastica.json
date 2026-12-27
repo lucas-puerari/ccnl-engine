@@ -1469,9 +1469,11 @@
       "discriminant": "legacy_cohorts",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 57 Nota a verbale with proper eligibility and collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_rubber_tfr_denominator_text.py::test_earlier_service_is_in_the_fund_stated_by_the_caller"
+      ],
+      "remediation": "Signed base Art. 57 Nota a verbale, PDF p. 88: 'L'indennità di anzianità maturata secondo la previgente disciplina viene accantonata e rivalutata secondo le disposizioni della legge 297/82.' HR states the historical fund including any eligible amounts already paid to the historic cohorts, as TfrFundBalance; no OCR-uncertain sum is inferred. The EUR 60,000 opening balance yields EUR 217.81 revaluation for January 2026. A separate entitlement to an older cohort's possibly already paid lump sum cannot be inferred from this scan and is caller-stated."
     },
     {
       "id": "thirteenth_month_all",
