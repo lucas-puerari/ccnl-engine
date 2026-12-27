@@ -34,7 +34,9 @@ def test_fine_above_three_hours_is_withheld_only_to_the_cap() -> None:
         events=(DisciplinaryFineEvent(date(2026, 1, 15), Decimal(50)),),
     )
     assert [
-        d.amount for d in result.decisions if d.reason_code == "disciplinary_fine_withheld"
+        d.amount
+        for d in result.decisions
+        if d.reason_code == "disciplinary_fine_withheld"
     ] == [Decimal("28.00")]
 
 
