@@ -1,8 +1,8 @@
-"""2014 signed CCNL art. 33 p. 34 and art. 34 bis p. 35.
+"""2014 signed CCNL arts. 27, 29 bis, 33 and 34 bis, pp. 31-35.
 
-Eight hours of weekday overtime at 28% earn 8 x (1 + 28%) x (1 + 4%)
-= 10.6496 hours of paid rest, in place of immediate pay. The two sectors
-keep separate hour banks; the worker's signed opt-in is the banked flag.
+'La traduzione ... delle relative maggiorazioni spettanti' and 'ulteriore
+quantità ... pari al 4%': credit each hour at its actual paid band x 1.04.
+The worker elects the bank by a signed agreement (banked=True).
 """
 
 from datetime import date
@@ -70,11 +70,10 @@ def test_wood_weekday_41_to_44_bank_declared_default() -> None:
         employment_period=EmploymentPeriod(date(2026, 1, 1)),
     )
     (bank,) = (b for b in result.leave_balances if b.bucket is LeaveBucket.BANCA_ORE)
-    assert bank.accrued == Decimal("5.3248")  # untiered default: 4 x 1.3312
-    assert Decimal(8) * (Decimal("1.3312") - Decimal("1.30")) == Decimal("0.2496")
-    assert (Decimal("0.2496") * Decimal("1639.71") / 174).quantize(
+    assert bank.accrued == Decimal("5.20")  # 4 x 1.25 x 1.04
+    assert ((Decimal("5.3248") - bank.accrued) * Decimal("1639.71") / 174).quantize(
         Decimal("0.01")
-    ) == Decimal("2.35")
+    ) == Decimal("1.18")
 
 
 def test_stone_sixth_day_bank_declared_default() -> None:
@@ -84,7 +83,6 @@ def test_stone_sixth_day_bank_declared_default() -> None:
             date(2026, 1, 17),
             Decimal(1),
             kind=OvertimeKind.SATURDAY,
-            multiplier=Decimal("1.28"),
             banked=True,
         ),
         month=1,
@@ -95,11 +93,47 @@ def test_stone_sixth_day_bank_declared_default() -> None:
         employment_period=EmploymentPeriod(date(2026, 1, 1)),
     )
     (bank,) = (b for b in result.leave_balances if b.bucket is LeaveBucket.BANCA_ORE)
-    assert bank.accrued == Decimal("1.56")
-    assert Decimal("1.28") * Decimal("1.04") == Decimal("1.3312")
-    assert ((bank.accrued - Decimal("1.3312")) * Decimal("1628.71") / 174).quantize(
+    assert bank.accrued == Decimal("1.3312")
+    assert ((Decimal("1.56") - bank.accrued) * Decimal("1628.71") / 174).quantize(
         Decimal("0.01")
     ) == Decimal("2.14")
+
+
+def test_wood_weekday_tiers_credit_three_hours_on_each_side() -> None:
+    """Art. 27: 41-44 are 25%, beyond 44 they are 28%."""
+    result = commercio_run(
+        OvertimeEvent(
+            date(2026, 1, 15),
+            Decimal(6),
+            weekly_hours_before=Decimal(41),
+            banked=True,
+        ),
+        month=1,
+        employer=EmployerProfile(headcount=Headcount(20), subsector="legno"),
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code="D",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    (bank,) = (b for b in result.leave_balances if b.bucket is LeaveBucket.BANCA_ORE)
+    assert bank.accrued == 3 * Decimal("1.30") + 3 * Decimal("1.3312")
+
+
+def test_stone_sixth_day_tiers_credit_first_two_at_28_percent() -> None:
+    """Art. 29 bis: first two sixth-day hours 28%, later hours 50%."""
+    result = commercio_run(
+        OvertimeEvent(
+            date(2026, 1, 17), Decimal(5), kind=OvertimeKind.SATURDAY, banked=True
+        ),
+        month=1,
+        employer=EmployerProfile(headcount=Headcount(20), subsector="lapidei"),
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code="5",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    (bank,) = (b for b in result.leave_balances if b.bucket is LeaveBucket.BANCA_ORE)
+    assert bank.accrued == 2 * Decimal("1.3312") + 3 * Decimal("1.56")
 
 
 def test_wood_night_holiday_bank_sixty_percent() -> None:

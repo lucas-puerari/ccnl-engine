@@ -25,6 +25,7 @@ from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.leave.settlement.models import PERMIT_DEADLINE
 from ccnl_engine.leave.settlement.services import settle_leave
 from ccnl_engine.working_time.inputs import OvertimeEvent
+from ccnl_engine.working_time.overtime.policies import resolve_overtime_rate
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -32,6 +33,7 @@ if TYPE_CHECKING:
     from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.leave.settlement.models import LeaveSettlement, SettlementTerms
     from ccnl_engine.run.types import PeriodId
+    from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
 
 __all__ = ["BANKED_OVERTIME_LATE", "accrue_banked", "bank_payout"]
 
@@ -55,7 +57,10 @@ BANKED_OVERTIME_LATE = CalculationIssue(
 
 
 def accrue_banked(
-    account: LeaveAccount, rules: LeaveRules, events: Iterable[object]
+    account: LeaveAccount,
+    rules: LeaveRules,
+    events: Iterable[object],
+    bands: CCNLOvertimeBands | None = None,
 ) -> LeaveAccount:
     """Return ``account`` with the banked overtime hours of ``events`` credited.
 
@@ -69,10 +74,14 @@ def accrue_banked(
         return account
     for event in events:
         if isinstance(event, OvertimeEvent) and event.banked:
+            credit = bank.hours_credited.get(event.kind, _ONE)
+            if bank.tier_bonus is not None and bands is not None:
+                rate = resolve_overtime_rate(event, bands)
+                credit = rate.multiplier * (_ONE + bank.tier_bonus)
             account = account.credited(
                 bank.bucket,
                 leave_year(rules, event.event_date),
-                event.hours * _TWELVE * bank.hours_credited.get(event.kind, _ONE),
+                event.hours * _TWELVE * credit,
                 exact=True,
             )
     return account

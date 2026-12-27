@@ -1968,15 +1968,15 @@
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "2014 signed pp. 30-35, arts. 27, 29, 29 bis, 33, 34 and 34 bis: overtime premiums converted to rest for wood and stone, and the alternative immediate-premium wood bank.",
+        "scope": "2014 signed pp. 30-35, arts. 27, 29, 29 bis, 33, 34 and 34 bis: overtime premiums converted to rest for wood and stone; checked 2026-12-27T17:15:28+01:00.",
         "outcome": "corrected",
         "checked": [
-          "work_rules.banked_overtime",
+          "work_rules.leave_rules",
           "work_rules.time_supplements.overtime_bank_share",
           "work_rules.subsector_rules"
         ],
         "findings": [
-          "Wood night-holiday overtime is 60%, hence 1.664 rather than 1.56 credited hours with the 4% additional permit. Weekly wood 41-44 hours are at 25%, but the untiered weekday bank uses the worker-favourable 28% default: EUR 2.35 more per eight hours at D. Stone first two sixth-day hours are at 28%, but the untiered Saturday bank uses the worker-favourable 50% default: EUR 2.14 more per hour at level 5 (EUR 1,628.71 / 174). Wood art. 34 pays premiums immediately rather than converting them; the banked flag uses art. 33 instead."
+          "Wood night-holiday overtime credits 1.664 hours; weekly wood hours 41-44 credit 1.30, beyond 44 credit 1.3312. Stone first two sixth-day hours credit 1.3312, later hours 1.56. The bank now uses the same overtime tiers as pay, including mixed-tier events; eight wood D hours at 25% lose EUR 2.35 of previously excessive rest and one first-tier stone 5 Saturday hour loses EUR 2.14. Wood art. 34 pays premiums immediately instead; banked=True elects art. 33."
         ],
         "sources": []
       },
@@ -9249,7 +9249,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "11db0ae12963922cdc6edb38be4e1ed3979235bab570367680a4c67d14a8ba8c",
+    "source_hash": "69067228927f3c44cba64f477ccda8385559dc4ec78668633af3de50c73c0fb3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10498,7 +10498,7 @@
           "section": "Art. 33, Flessibilità individuale, Settore Legno",
           "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuite pari al 4% delle ore accumulate come previsto dal comma precedente."
         },
-        "transformation": "Art. 33 banks hours plus premium and adds 4% of converted hours. Art. 29 p. 32 prints 'lavoro straordinario festivo notturno 60%': a banked hour at 60% plus 4% credits 1.664 rather than 1.56 hours (EUR 0.98 per hour at wood D on EUR 1,639.71 / 174 in January 2026). DECLARED READING: settle the annual account in December, within twelve months of accumulation. The weekday default remains 28%; for hours 41-44 art. 27 instead gives 25%, and using the default gives 0.0312 more hours per hour (EUR 2.35 per eight hours at wood D); the event has no weekly tier input. Art. 34 is an alternative bank with premium paid at once.",
+        "transformation": "Art. 33 banks hours plus premium and adds 4% of converted hours. Art. 29 p. 32 prints 'lavoro straordinario festivo notturno 60%': a banked hour at 60% plus 4% credits 1.664 rather than 1.56 hours (EUR 0.98 per hour at wood D on EUR 1,639.71 / 174 in January 2026). DECLARED READING: settle the annual account in December, within twelve months of accumulation. Weekday hours 41-44 credit 1.30 at 25% and those above 44 credit 1.3312 at 28%, including an event across both bands when weekly_hours_before is stated. Art. 34 is an alternative bank with premium paid at once.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -10734,6 +10734,7 @@
       },
       "banked_overtime": {
         "bucket": "banca_ore",
+        "tier_bonus": "0.04",
         "hours_credited": {
           "weekday": "1.3312",
           "saturday": "1.3312",
@@ -10757,13 +10758,13 @@
             "section": "Art. 33, Flessibilità individuale, Settore Legno",
             "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuite pari al 4% delle ore accumulate come previsto dal comma precedente."
           },
-          "transformation": "Art. 33 p. 34: 'maggiorazioni spettanti secondo le modalità di cui al 3° comma dell'art. 27'; art. 27 p. 31 pays 25% for weekly hours 41-44, thus 1.25 x 1.04 = 1.30 bank hours. DECLARED READING: keep the untiered weekday bank default of 1.3312 (28% x 1.04) because the event bank has no weekly-tier mapping and later hours above 44 do earn 28%. This gives 0.0312 extra paid rest per hour, EUR 2.35 per eight hours at wood D on EUR 1,639.71 / 174 in January 2026. A tier-aware bank would use 1.30 for hours 41-44; do not represent the default as the signed tier. December settlement is a separate choice within the twelve-month limit.",
+          "transformation": "Art. 33 p. 34: 'maggiorazioni spettanti secondo le modalità di cui al 3° comma dell'art. 27'; art. 27 p. 31 pays 25% for weekly hours 41-44, thus 1.25 x 1.04 = 1.30 bank hours. Credit 1.30 for each hour in the 41-44 weekly band and 1.3312 above 44, using the same weighted weekly tier as paid overtime; caller states weekly_hours_before where the week spans periods. Eight first-tier hours previously credited 0.2496 excess rest hours (EUR 2.35 at wood D, January 2026). December settlement is a separate choice within the twelve-month limit.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-12-27T13:30:05+01:00",
+            "extraction_timestamp": "2026-12-27T17:15:28+01:00",
             "verified_by": "gpt-6-sol",
-            "verified_at": "2026-12-27T13:30:05+01:00",
+            "verified_at": "2026-12-27T17:15:28+01:00",
             "verification_status": "verified"
           }
         }
@@ -11575,6 +11576,7 @@
           },
           "banked_overtime": {
             "bucket": "banca_ore",
+            "tier_bonus": "0.04",
             "hours_credited": {
               "weekday": "1.3312",
               "saturday": "1.56",
@@ -11598,13 +11600,13 @@
                 "section": "Art. 34 bis, Banca delle ore individuale, Lapidei",
                 "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore permesso retribuito pari al 4% delle ore accumulate come previsto dal comma precedente."
               },
-              "transformation": "Only the stone individual bank: one weekday hour at 28% plus 4% of 1.28 converts into 1.3312 hours of paid rest, with no pay of the premium on that date. DECLARED READING: settle unused annual hours at December pay, within twelve months of accumulation. DECLARED READING: art. 29 bis p. 32 prints 'lavoro straordinario effettuato nel sesto giorno: prime due ore: 28%, ore successive: 50%'. Art. 34 bis p. 35 converts the applicable premium and adds 4%. The bank has no sixth-day position input: keep 1.56 hours as the worker-favourable default rather than 1.3312 for the first two hours. The alternative saves 0.2288 hour per first-tier hour, EUR 2.14 at stone level 5 on EUR 1,628.71 / 174 in January 2026. A caller seeking the exact first tier must not assume this untiered bank is exact.",
+              "transformation": "Only the stone individual bank: one weekday hour at 28% plus 4% of 1.28 converts into 1.3312 hours of paid rest, with no pay of the premium on that date. DECLARED READING: settle unused annual hours at December pay, within twelve months of accumulation. DECLARED READING: art. 29 bis p. 32 prints 'lavoro straordinario effettuato nel sesto giorno: prime due ore: 28%, ore successive: 50%'. Art. 34 bis p. 35 converts the applicable premium and adds 4%. Use the paid daily tier: first two sixth-day hours credit 1.3312 each, later hours 1.56 each. One former first-tier hour was overcredited 0.2288 hours, EUR 2.14 at stone level 5, January 2026.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
-                "extraction_timestamp": "2026-12-27T13:30:05+01:00",
+                "extraction_timestamp": "2026-12-27T17:15:28+01:00",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-12-27T13:30:05+01:00",
+                "verified_at": "2026-12-27T17:15:28+01:00",
                 "verification_status": "verified"
               }
             }
@@ -12868,7 +12870,7 @@
               "section": "Art. 33, Flessibilità individuale, Settore Legno",
               "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuite pari al 4% delle ore accumulate come previsto dal comma precedente."
             },
-            "transformation": "When the signed individual choice banks overtime and its premium, add 4% of the entire converted hours; pay the hours left at the current hourly rate. DECLARED READING: the annual account settles in December, no later than twelve months for hours accrued in the year. A weekday hour at 28% becomes 1.3312 hours; where the weekly tier pays 25%, the 28% bank credit is EUR 0.30 more per 8-hour day at wood D, January 2026.",
+            "transformation": "When the signed individual choice banks overtime and its premium, add 4% of the entire converted hours; pay the hours left at the current hourly rate. DECLARED READING: the annual account settles in December, no later than twelve months for hours accrued in the year. A weekday hour at 28% becomes 1.3312 hours; the 41-44 weekly hours credit 1.30 instead; caller states the week's preceding hours so each hour is priced at its tier.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
