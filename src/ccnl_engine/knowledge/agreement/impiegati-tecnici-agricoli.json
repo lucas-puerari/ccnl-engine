@@ -2103,7 +2103,7 @@
           },
           "page": "74",
           "section": "Allegato E - Apprendistato a tempo determinato",
-          "quote": "Fermo restando quanto previsto nel precedente paragrafo «Inquadramento e retribuzione», l'inquadramento ed il trattamento economico dei lavoratori assunti con contratto di apprendistato a tempo determinato non può essere inferiore: per gli impiegati: a quello previsto per la 4 categoria."
+          "quote": "per gli impiegati: a quello previsto per la 4 categoria."
         },
         "transformation": "For a fixed-term third-category apprentice, the fourth-category pay floors the first and second periods, while the third reaches category three. Track applies only to seasonal contracts; other seasonal destinations require separate tracks.",
         "extraction": {
@@ -2154,7 +2154,7 @@
           },
           "page": "74",
           "section": "Allegato E - Apprendistato a tempo determinato",
-          "quote": "Fermo restando quanto previsto nel precedente paragrafo «Inquadramento e retribuzione», l'inquadramento ed il trattamento economico dei lavoratori assunti con contratto di apprendistato a tempo determinato non può essere inferiore: per gli impiegati: a quello previsto per la 4 categoria."
+          "quote": "per gli impiegati: a quello previsto per la 4 categoria."
         },
         "transformation": "For seasonal apprentices in 1Q, 1, 2, use the three twelve-month periods, never below fourth-category pay; this track applies only to fixed-term apprentices.",
         "extraction": {
@@ -2193,7 +2193,7 @@
           },
           "page": "74",
           "section": "Allegato E - Apprendistato a tempo determinato",
-          "quote": "Fermo restando quanto previsto nel precedente paragrafo «Inquadramento e retribuzione», l'inquadramento ed il trattamento economico dei lavoratori assunti con contratto di apprendistato a tempo determinato non può essere inferiore: per gli impiegati: a quello previsto per la 4 categoria."
+          "quote": "per gli impiegati: a quello previsto per la 4 categoria."
         },
         "transformation": "For seasonal apprentices in 4, use the three twelve-month periods, never below fourth-category pay; this track applies only to fixed-term apprentices.",
         "extraction": {
@@ -2245,7 +2245,7 @@
           },
           "page": "72-73",
           "section": "Allegato E - Inquadramento e retribuzione",
-          "quote": "nel primo periodo: due livelli sotto quello di destinazione finale; nel secondo periodo: un livello sotto quello di destinazione finale; nel terzo periodo: a livello di destinazione finale."
+          "quote": "nel primo periodo: due livelli sotto quello di destinazione finale;"
         },
         "transformation": "For destination levels 4 through Q, each period lasts twelve months; pay at two levels below, then one, then the destination level. Level 5 has a different two-period duration.",
         "extraction": {
@@ -2288,7 +2288,7 @@
           },
           "page": "72-73",
           "section": "Allegato E - Durata e Inquadramento e retribuzione",
-          "quote": "Quinta 12 mesi 12 mesi 24 mesi; nel secondo periodo: un livello sotto quello di destinazione finale; nel terzo periodo: a livello di destinazione finale."
+          "quote": "nel secondo periodo: un livello sotto quello di destinazione finale;"
         },
         "transformation": "Fifth category has two twelve-month periods, starting one level below and ending at its destination; the first of three periods is absent from the printed fifth-category table.",
         "extraction": {
@@ -2307,7 +2307,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "867f126043768d2199f9e86e857c53b9031e66a4287d2a134985813924ff35a8",
+    "source_hash": "334b50c15b10f6c220db09e4cb406a906e1101a648d59d4a0bb51f70d367909d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

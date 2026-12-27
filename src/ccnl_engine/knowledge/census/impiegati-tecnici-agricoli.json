@@ -228,7 +228,7 @@
       "calculation": "fixed_allowance",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allegato O, PDF p. 115: 'I valori dei titoli di studio, già determinati in cifra fissa dai contratti integrativi, restano bloccati nelle rispettive misure e sono corrisposti, come «assegni ad personam», unicamente agli impiegati in servizio alla data del 1 ° agosto 1988 che ne abbiano diritto.' Historic individual pay amounts are territorial and worker-specific, not a national fixed allowance; they belong in the employee's individual elements when known."
+      "remediation": "Allegato O, PDF p. 115: 'I valori dei titoli di studio, già determinati in cifra fissa dai contratti integrativi, restano bloccati nelle rispettive misure e sono corrisposti, come \"assegni ad personam\", unicamente agli impiegati in servizio alla data del 1 ° agosto 1988 che ne abbiano diritto.' Historic individual pay amounts are territorial and worker-specific, not a national fixed allowance; they belong in the employee's individual elements when known."
     },
     {
       "id": "fixed_allowance_quadri_function",
