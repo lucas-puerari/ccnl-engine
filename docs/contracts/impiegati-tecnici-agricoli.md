@@ -91,6 +91,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-27 | gpt-6-sol (ai) | Art. 54 PDF p. 50 and Art. 67 PDF p. 55 against signed text; payroll scenarios for the statutory TFR and recorded bilateral contribution. | flagged | Art. 54 refers post-June-1982 TFR to L. 297/1982; level 6 ordinary month accrues 84.08 EUR, using the statutory 13.5 divisor and 0.5% IVS offset.<br>Art. 67 requires an annual contribution and delegates its amount to a separate agreement. The current 0.86 EUR per side monthly is supported by a recorded quote of an external ENPAIA manual, not independently re-read in this continuation; scenario confirms the engine pays it, not the manual itself. |
 | 2026-12-27 | gpt-6-sol (ai) | Art. 36 p. 37 cashier ordinary pay checked against signed text at 2026-12-27T11:30:53+01:00. | flagged | Cash handling on an ongoing basis pays 45 EUR monthly in twelve whole instalments, outside remuneration. Absence exceeding a month is an exception not represented by this fixed allowance. |
 | 2026-12-27 | gpt-6-sol (ai) | ENPAIA contribution rates and age limit in section 11, printed p. 8 and section 12, printed p. 9 of the October 2025 manual. | confirmed | Compared fund rates: TFR 6% employer; FP 2.5% employer and 1.5% worker before 65; injury 0.5% each at all ages; employer surcharge 4% on the contributions; FP stops on the birthday. |
+| 2026-12-27 | claude-opus-5-6 (ai) | Art. 34 for the apprentices, and the note on the apprenticeship tracks, false since they are modelled. | corrected | The increments of the apprentices had no rule: whole, like the other workers.<br>A note said the agreement has no apprentice percentages: Allegato F has them and the file computes them. |
 
 ## Salary table
 
@@ -155,6 +156,13 @@ Each simplification below is a model limitation of the registry. An open limitat
     **Applies when:** a fact the request cannot express: never recorded on a run.
 
     **Remediation:** Resolved: the first-level tracks are keyed by the course and the school year attended (Apprentice.school_year), read on 2026-11-28.
+
+!!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
+    Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
+
+    **Applies when:** `seniority` applies; the run takes the engine code path; contract type in apprentice.
+
+    **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
 
 !!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
     The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
@@ -355,7 +363,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     TAX SECTOR: AGRICOLTURA. INPS rates follow Gestione Previdenziale Speciale Agricola (impiegati OTI). Reuses 2026-agricoltura.json.
     
-    APPRENTICESHIP. A021 specifica apprendistato professionalizzante per D.Lgs. 81/2015. Le percentuali retributive sono definite nel Piano Formativo Individuale (PFI) concordato tra le parti del singolo rapporto di lavoro e non pubblicate come tabella contrattuale. Non esiste una tabella fissa di percentuali nel testo del CCNL: l'array apprenticeship è vuoto per struttura contrattuale, non per omissione di modellazione. Analogo ai contratti pubblici dove l'apprendistato è escluso dall'ambito di applicazione. (Fonte: contratticcnl.it/ccnl/a021, leggeinchiaro.it CCNL A021.)
+    INCREMENTS OF APPRENTICES (art. 34, PDF p. 36): 'L'impiegato, per l'anzianità di servizio prestato presso la stessa azienda, ha diritto, per ogni biennio di anzianità, ad un aumento retributivo in cifra fissa'. The text names no exception for apprentices. DECLARED READING: an apprentice has the whole increment of the level of classification, 22.21 a month at level 6 after two years.
     
     INDENNITA DI FUNZIONE: level 1Q receives +100.00 EUR/month additive to base_salary 1788.38. Modelled as fixed_allowance code IND_FUN. Source: lavoro-economia.it/ccnl/ccnl.aspx?c=3 (total 1888.38 'with function allowance').
     

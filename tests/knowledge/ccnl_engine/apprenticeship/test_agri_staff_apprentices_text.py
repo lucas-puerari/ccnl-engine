@@ -27,6 +27,8 @@ from ccnl_engine.inputs import (
     DualHours,
     EmploymentPeriod,
     NoPensionFund,
+    SeniorityFact,
+    SenioritySource,
 )
 
 pytestmark = pytest.mark.census("impiegati-tecnici-agricoli")
@@ -44,6 +46,7 @@ def _gross(
                 level_code=level,
                 contract_type=apprentice,
                 employment_period=EmploymentPeriod(hired),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
             ),
