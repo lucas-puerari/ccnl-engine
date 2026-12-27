@@ -256,6 +256,22 @@
     "verified_cases": 0,
     "reviews": [
       {
+        "id": "2026-12-27-ai-rubber-exfest-cig-second-reading",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read complete signed Art. 9 cc. 1-5, PDF pp. 34-35 on 2026-12-27T18:29:37+01:00; settle 3-groups 48 and 1-rules 21 for ex-festivita CIG.",
+        "checked": [
+          "work_rules.leave_rules"
+        ],
+        "sources": [],
+        "findings": [
+          "Art. 9 c. 3 explicitly includes suspension with Cassa integrazione guadagni for the four substitute rest days; c. 4 separately prorates ROL against actual work with listed equivalents, and c. 5 absorbs company-level reductions. Calendar-day fraction remains a declared worker-favourable method, not signed words. For an entire CIG year, 32 hours must not accrue: EUR 298.68 at I if the /173 minimum hourly rate is EUR 9.33375; no automatic reduction without caller suspension facts."
+        ],
+        "outcome": "corrected"
+      },
+      {
         "id": "2026-12-27-ai-rubber-parental-hourly-renewal",
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
@@ -6643,7 +6659,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "fe5cb6144c92ba229378bfba6905dba032d7eb65525e30d3a3809b62966f4205",
+    "source_hash": "041110e70d112bbe8988c957a6097a128d8c4eef3a7b91bb64bc30c8bb7794f2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9262,7 +9278,7 @@
               "section": "Art. 9 cc. 1, 3",
               "quote": "I lavoratori hanno diritto di godere annualmente di 4 giornate di riposo in sostituzione delle festività soppresse dalla legge 5.3.1977, n. 54"
             },
-            "transformation": "Four paid days of the ordinary eight-hour day make 32 hours in a separate ex-festivita bank. DECLARED READING: the clause orders pro-rata on hire, exit and unpaid leave but does not state its fraction method; calendar-days proration grants each day served its share, rather than deleting short months.",
+            "transformation": "Four paid days of the ordinary eight-hour day make 32 hours in a separate ex-festivita bank. Art. 9 c. 3 expressly prorates these days on hire, exit, unpaid absence and 'sospensione del rapporto di lavoro con l'intervento della Cassa integrazione guadagni'. DECLARED READING: the clause does not state its fraction method; calendar-days proration grants each day served its share, rather than deleting short months. CIG suspension requires caller-stated non-accruing days; do not treat them as ordinary worked days.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
