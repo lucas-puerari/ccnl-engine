@@ -465,9 +465,11 @@
       "discriminant": "first_five_months",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 40 c. 3 variant first_five_months and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_leave_maternity_text.py::test_maternity_five_months_full_gross_pay"
+      ],
+      "remediation": ""
     },
     {
       "id": "maternity_leave_thirteenth_integration",
@@ -627,9 +629,11 @@
       "discriminant": "abolished_holidays",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 9 c. 1 variant abolished_holidays and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_leave_maternity_text.py::test_four_abolished_holidays_and_shift_rol"
+      ],
+      "remediation": ""
     },
     {
       "id": "paid_leave_donated_hours",
@@ -702,9 +706,11 @@
       "discriminant": "rol_profiles",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 9 cc. 1-4 variant rol_profiles and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_leave_maternity_text.py::test_four_abolished_holidays_and_shift_rol"
+      ],
+      "remediation": ""
     },
     {
       "id": "paid_leave_safety_representatives_2023",
@@ -822,9 +828,9 @@
       "discriminant": "hourly_groups",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "parental_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 34 c. 5-bis variant hourly_groups and collect specific test."
+      "remediation": "Art. 34, par. B c. 5, signed base PDF p. 62: \"In materia di congedi parentali ed in particolare di permessi per il decesso di familiari, valgono le disposizioni di cui alla legge 8.3.2000, n. 53 e successive modifiche.\" The CCNL does not define a separate hourly parental leave fraction by worker group; this is a reference to statutory law, not a contract-specific pay variant. Source: https://pub-44429b7b330a431e94aea589bd.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "part_time_elastic_10_20",

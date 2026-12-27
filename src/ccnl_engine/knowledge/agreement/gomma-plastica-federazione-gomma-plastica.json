@@ -855,6 +855,30 @@
           "Only groups 1 and 2 have extra pay to the half or end of the month after the first or second probation month on dismissal; no mutual notice during probation."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-leave-maternity",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T14:23:42+01:00 with signed base Art. 9 pp. 34-35, Art. 16 pp. 41-43 and Art. 40 p. 68; renewals leave Art. 16 and Art. 40 unchanged.",
+        "checked": [
+          "work_rules.leave_rules.ferie_accrual",
+          "work_rules.leave_rules.permits",
+          "work_rules.leave_rules.termination",
+          "work_rules.insured_absence.maternity"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Four abolished-holiday days are distinct from 52 to 116 ROL hours; five calendar months of gross maternity integration. Category-dependent ferie remain open."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -4866,7 +4890,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "6599ea7ecc7b5e891b39be7927bd04b58a83dd74a5ced1383dde1f9faa96ed0d",
+    "source_hash": "49b81e83941460ec9068edb53c49e38dfc4fd0433c65582254acb0a2d97985f8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6726,21 +6750,29 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-gomma-plastica-industria",
-            "title": "CCNL Gomma e Plastica — Industria (Federazione Gomma Plastica)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.contratticcnl.it/gomma-plastica/"
+            "document_id": "cnel-b371-138012",
+            "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
           },
-          "section": "Art. ferie — 20 giorni lavorativi (4 settimane)"
+          "page": "41-42",
+          "section": "Art. 16 c. 1",
+          "quote": "4 settimane (pari a 20 giorni lavorativi) per anzianità fino a 10 anni;"
         },
+        "transformation": "Baseline is 20 working days. The group- and seniority-specific 25 and 27.5 days remain open and must not be certified as implemented.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T14:23:42+01:00",
+          "effective_from": "2020-09-16",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T14:23:42+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-rubber-leave-maternity"
         }
       },
       "banked_overtime": {
@@ -6772,7 +6804,317 @@
           }
         },
         "carry_years": 1
-      }
+      },
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b371-138012",
+              "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+              "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+            },
+            "page": "42",
+            "section": "Art. 16 c. 9",
+            "quote": "Il lavoratore ha diritto alla liquidazione dei dodicesimi di ferie corrispondenti alla frazione di anno feriale incompiuto"
+          },
+          "transformation": "Accrue one twelfth for each full month and for each partial month longer than 15 calendar days; not on day 15.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T14:23:42+01:00",
+            "effective_from": "2020-09-16",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T14:23:42+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-rubber-leave-maternity"
+          }
+        }
+      },
+      "termination": {
+        "ferie_divisor": "25",
+        "permits_hourly": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b371-138012",
+              "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+              "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+            },
+            "page": "42, 59-60",
+            "section": "Art. 16 cc. 8-9; Art. 30 Nota a verbale",
+            "quote": "Il lavoratore ha diritto alla liquidazione dei dodicesimi di ferie corrispondenti alla frazione di anno feriale incompiuto"
+          },
+          "transformation": "Pay outstanding accrued ferie using the Art. 19 c. 2 monthly basis, daily /25 per Art. 30 note. The text does not expressly settle unused permits at exit, so their settlement needs separate review.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T14:23:42+01:00",
+            "effective_from": "2020-09-16",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T14:23:42+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-rubber-leave-maternity"
+          }
+        },
+        "excess_recovery": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b371-138012",
+              "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+              "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+            },
+            "page": "42",
+            "section": "Art. 16 c. 9",
+            "quote": "nel qual caso sarà tenuto a rimborsare il corrispondente indennizzo per le ferie godute in più dei dodicesimi maturati."
+          },
+          "transformation": "Recover the daily value of ferie taken beyond earned twelfths.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T14:23:42+01:00",
+            "effective_from": "2020-09-16",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T14:23:42+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-rubber-leave-maternity"
+          }
+        }
+      },
+      "permits": [
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "32"
+            }
+          ],
+          "day_hours": "8",
+          "month_credit": "calendar_days",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "34-35",
+              "section": "Art. 9 cc. 1, 3",
+              "quote": "I lavoratori hanno diritto di godere annualmente di 4 giornate di riposo in sostituzione delle festività soppresse dalla legge 5.3.1977, n. 54"
+            },
+            "transformation": "Four paid days of the ordinary eight-hour day make 32 hours in a separate ex-festivita bank. DECLARED READING: the clause orders pro-rata on hire, exit and unpaid leave but does not state its fraction method; calendar-days proration grants each day served its share, rather than deleting short months.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T14:23:42+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T14:23:42+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-leave-maternity"
+            }
+          }
+        },
+        {
+          "bucket": "rol",
+          "annual_hours": [
+            {
+              "hours": "52"
+            }
+          ],
+          "month_credit": "weekdays_share",
+          "raises": [
+            {
+              "role": "turni_15_16",
+              "hours": "64",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-b371-138012",
+                    "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                    "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+                  },
+                  "page": "34-35",
+                  "section": "Art. 9 c. 2",
+                  "quote": "64 ore per i lavoratori che svolgono la loro attività su 16 o 15 turni settimanali di 8 ore giornaliere"
+                },
+                "transformation": "Annual reduction hours for this explicit shift profile replace the 52-hour ordinary entitlement.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T14:23:42+01:00",
+                  "effective_from": "2020-09-16",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T14:23:42+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-rubber-leave-maternity"
+                }
+              }
+            },
+            {
+              "role": "turni_17",
+              "hours": "80",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-b371-138012",
+                    "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                    "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+                  },
+                  "page": "34-35",
+                  "section": "Art. 9 c. 2",
+                  "quote": "80 ore per i lavoratori che svolgono la loro attività su 17 turni settimanali di 8 ore giornaliere"
+                },
+                "transformation": "Annual reduction hours for this explicit shift profile replace the 52-hour ordinary entitlement.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T14:23:42+01:00",
+                  "effective_from": "2020-09-16",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T14:23:42+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-rubber-leave-maternity"
+                }
+              }
+            },
+            {
+              "role": "due_turni_diurni_7_giorni",
+              "hours": "88",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-b371-138012",
+                    "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                    "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+                  },
+                  "page": "34-35",
+                  "section": "Art. 9 c. 2",
+                  "quote": "per quelli che prestano la loro opera su 2 turni diurni per 7 giorni la settimana, per questi ultimi a partire dal 1° gennaio 2001 la riduzione sarà di 88 ore"
+                },
+                "transformation": "Annual reduction hours for this explicit shift profile replace the 52-hour ordinary entitlement.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T14:23:42+01:00",
+                  "effective_from": "2020-09-16",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T14:23:42+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-rubber-leave-maternity"
+                }
+              }
+            },
+            {
+              "role": "turni_18",
+              "hours": "100",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-b371-138012",
+                    "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                    "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+                  },
+                  "page": "34-35",
+                  "section": "Art. 9 c. 2",
+                  "quote": "100 ore per i lavoratori che svolgono la loro attività su 18 o più turni settimanali di 8 ore giornaliere"
+                },
+                "transformation": "Annual reduction hours for this explicit shift profile replace the 52-hour ordinary entitlement.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T14:23:42+01:00",
+                  "effective_from": "2020-09-16",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T14:23:42+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-rubber-leave-maternity"
+                }
+              }
+            },
+            {
+              "role": "turni_21",
+              "hours": "116",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-b371-138012",
+                    "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                    "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+                  },
+                  "page": "34-35",
+                  "section": "Art. 9 c. 2",
+                  "quote": "116 ore per i lavoratori che svolgono la loro attività su 21 turni settimanali di 8 ore giornaliere - cicli continui"
+                },
+                "transformation": "Annual reduction hours for this explicit shift profile replace the 52-hour ordinary entitlement.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T14:23:42+01:00",
+                  "effective_from": "2020-09-16",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T14:23:42+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-rubber-leave-maternity"
+                }
+              }
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "34-35",
+              "section": "Art. 9 cc. 2, 4",
+              "quote": "52 ore per i lavoratori non addetti a turni o addetti a turni diversi da quelli suindicati."
+            },
+            "transformation": "Default 52 hours a year, with role-specific shift totals. Art. 9 c. 4 requires proration to actual work; weekdays_share prorates days served in the five-day working month. Its specially credited paid absences remain open.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T14:23:42+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T14:23:42+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-leave-maternity"
+            }
+          }
+        }
+      ]
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
@@ -7593,6 +7935,37 @@
             "verified_at": "2026-12-23T15:14:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-gomma-injury-net-pay"
+          }
+        }
+      },
+      "maternity": {
+        "integration_rate": "1",
+        "integration_months": 5,
+        "net_basis": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b371-138012",
+              "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+              "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+            },
+            "page": "68",
+            "section": "Art. 40 c. 3; Chiarimento a verbale",
+            "quote": "Le lavoratrici riceveranno inoltre un trattamento di assistenza, ad integrazione di quello di legge, fino a raggiungere il 100% della retribuzione"
+          },
+          "transformation": "Top up the statutory indemnity to the gross whole monthly pay for the first five calendar months. The clarification also requires integration of the insurer indemnity against the 13th month.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T14:23:42+01:00",
+            "effective_from": "2020-09-16",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T14:23:42+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-rubber-leave-maternity"
           }
         }
       }
