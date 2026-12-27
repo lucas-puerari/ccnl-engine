@@ -1412,11 +1412,13 @@
         "section": "Art. 61"
       },
       "discriminant": "up_to_120_hours",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 38% supplemental-hours accrual/settlement on contract regular-hour basis.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE]",
+      "calculation": "Immediate 38% settlement of supplementary-hour accruals, through annual hour 120",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_assiv_supplementary_text.py::test_two_supplementary_hours_with_immediate_settlement"
+      ],
+      "remediation": "The option to defer accrual settlement and the 50% premium beyond 120 hours need separate rules",
       "origin": "text",
       "links": {
         "limitations": [],

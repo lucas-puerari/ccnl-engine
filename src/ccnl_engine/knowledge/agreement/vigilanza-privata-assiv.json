@@ -1315,6 +1315,28 @@
           "For four payable days in April 2026, the level 4 wage deduction is EUR 225.98, three employer carenza days EUR 169.49 and the advanced INAIL day EUR 39.62."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-170329-gpt-assiv-supplementary",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 61 PDF pp. 49-50: immediate 38% settlement on supplementary work up to 120 annual hours.",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "census.supplemental_work_up_to_120_hours"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "A level 4 April 2026 supplementary hour costs EUR 11.89 including the normal hour and the immediate 38% settlement. The extra 50% above 120 annual hours remains open."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -3346,7 +3368,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "e2b14f254c8f359923ad49917ef9031047c2a897e120b1c008541012cd5552f7",
+    "source_hash": "eaf30aa0e4a6a34a33b5ae3634980bc112c9116c7d0c10ac4eccc577b765084c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3485,6 +3507,49 @@
               "verified_at": "2026-11-28T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-28-ai-vigilanza-privata-assiv-night-travel-parental"
+            }
+          }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Part-time supplementary hour with immediate 38% settlement of accruals",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2013-04-08",
+                "valid_until": null,
+                "value": "0.38"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-vigilanza-2013-adapt",
+                "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (testo ricercabile)",
+                "kind": "altro",
+                "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+                "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+              },
+              "page": "50",
+              "section": "Art. 61 - Lavoro supplementare, comma 2",
+              "quote": "Il relativo conguaglio potrà avvenire, tenuto conto delle esigenze aziendali o sotto forma di integrazione diretta a percentuale (38%) della retribuzione del lavoro supplementare oppure, in occasione della liquidazione dei suddetti istituti contrattuali, secondo quanto previsto dal CCNL."
+            },
+            "transformation": "For a worker whose employer uses the immediate settlement option, each supplementary hour pays normal hourly pay plus 38% settling accrual of contractual institutes; hours above 120 annually require an additional 50% and are not represented by this band.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-11-08T03:00:00Z",
+              "effective_from": null,
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-11-08T09:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-11-08-gpt-vigilanza-privata-assiv-injury-top-up"
             }
           }
         }

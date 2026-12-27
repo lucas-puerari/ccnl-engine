@@ -2329,7 +2329,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-assiv",
       "ruleset_version": "2026.2",
-      "source_hash": "e2b14f254c8f359923ad49917ef9031047c2a897e120b1c008541012cd5552f7",
+      "source_hash": "eaf30aa0e4a6a34a33b5ae3634980bc112c9116c7d0c10ac4eccc577b765084c",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/vigilanza-privata-assiv.json.gz"
@@ -5138,7 +5138,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "323260350b93057f3bcf3289e9f8e007c199e604c439f06813340f29e6d4dbfb",
+      "source_hash": "47f43bfba52d64d1a6407b6e3d944638c96d48726cf7d884b1e46fbd6aa96afd",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/vigilanza-privata-assiv.json.gz",
