@@ -954,7 +954,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_rubber_elastic_bank_text.py::test_elastic_part_time_premiums"
       ],
-      "remediation": "Signed base Art. 10 cc. 5-6, PDF p. 35; 2025 renewal Art. 10 c. 5, PDF p. 30; verified premium; banked hours are stated by caller."
+      "remediation": "Signed base Art. 10 cc. 5-6 and final clarification, PDF pp. 35-36; 2025 renewal Art. 10 c. 5, PDF p. 30. The 10%/16% c. 5 premium is NOT due when the worker requests a time change for personal need. For level I and four relocated hours this removes EUR 3.80 at the EUR 1,644.73 monthly Art. 19 c. 2 base. Added hours must still receive ordinary pay, not simply disappear from the event input. The 20% short-notice rate applies only to hours in the days between effective and normal seven-day notice: two qualifying and two later hours earn EUR 5.70 instead of EUR 7.61 when all four are incorrectly flagged short. Caller must supply the qualifying events; request origin and notice dates are not engine fields. Banked hours are also stated by caller. Read by gpt-6-sol on 2026-12-27T19:25:25+01:00."
     },
     {
       "id": "part_time_supplemental_16_50",
@@ -972,7 +972,8 @@
         "tests/knowledge/ccnl_engine/working_time/test_rubber_supplementary_text.py::test_part_time_supplementary_annual_limit[0-43.31]",
         "tests/knowledge/ccnl_engine/working_time/test_rubber_supplementary_text.py::test_part_time_supplementary_annual_limit[300-56.00]",
         "tests/knowledge/ccnl_engine/working_time/test_rubber_supplementary_text.py::test_part_time_supplementary_annual_limit[298-49.66]"
-      ]
+      ],
+      "remediation": "Art. 10 c. 11, signed base PDF p. 36, calls the 16%/50% premium inclusive of effects on indirect and deferred institutes. Declared: the already-inclusive premium has no second TFR accrual, versus accruing TFR separately on the premium (EUR 0.45 more on four level-I hours with EUR 6.08 premium); the separately paid ordinary hour is a distinct question. Read by gpt-6-sol on 2026-12-27T19:25:25+01:00."
     },
     {
       "id": "pension_contribution_aderenti",

@@ -2284,13 +2284,13 @@
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
         "independence": "same_process",
-        "scope": "Read full signed 2020 Art. 10 cc. 1–14 and clarification, pp. 35–36, Art. 19 pp. 45–46, and 2025 renewal Art. 10 p. 30 at 2026-12-27T18:35:41+01:00. Re-extracted part-time base inclusion with gpt-6-sol at 2026-12-27T19:20:31+01:00 against distinct Art. 12 c. 8 base; employee-request and short-notice day facts remain caller limitations.",
+        "scope": "Read full signed 2020 Art. 10 cc. 1–14 and clarification, pp. 35–36, Art. 19 pp. 45–46, and 2025 renewal Art. 10 p. 30 at 2026-12-27T18:35:41+01:00. Re-extracted part-time base inclusion with gpt-6-sol at 2026-12-27T19:20:31+01:00 against distinct Art. 12 c. 8 base. Re-read the clarification and c. 6 and c. 11 with gpt-6-sol on 2026-12-27T19:25:25+01:00: employee-requested variations and the seven-day notice window require caller facts; the inclusive deferred premium needs no duplicate TFR accrual.",
         "checked": [
           "work_rules.time_supplements.overtime_bands"
         ],
         "sources": [],
         "findings": [
-          "Art. 10 c. 5 already grants 10% on relocated and increased hours until the 2025 revision raises increased hours to 16% from 2026; c. 6 already grants 20% for short notice. Pre-2026 zero is contrary to clear text: on four eligible level-I hours at the minimum EUR 1,614.73 / 173, the 10% premium alone is EUR 3.73 rather than zero, and short notice is EUR 7.47. The Art. 19 c. 2 base now includes the result substitute in all five part-time bands, unlike Art. 12 c. 8 ordinary overtime. At level I the extra EUR 30 raises four-hour premiums by EUR 0.07 at 10%, EUR 0.11 at 16%, EUR 0.14 at 20%, and EUR 0.34 at 50% after rounding each four-hour premium (EUR 18.67 to EUR 19.01); employee-request exception and notice-day inputs remain pending."
+          "Art. 10 c. 5 already grants 10% on relocated and increased hours until the 2025 revision raises increased hours to 16% from 2026; c. 6 already grants 20% for short notice. Pre-2026 zero is contrary to clear text: on four eligible level-I hours at the minimum EUR 1,614.73 / 173, the 10% premium alone is EUR 3.73 rather than zero, and short notice is EUR 7.47. The Art. 19 c. 2 base now includes the result substitute in all five part-time bands, unlike Art. 12 c. 8 ordinary overtime. At level I the extra EUR 30 raises four-hour premiums by EUR 0.07 at 10%, EUR 0.11 at 16%, EUR 0.14 at 20%, and EUR 0.34 at 50% after rounding each four-hour premium (EUR 18.67 to EUR 19.01); The final clarification expressly removes the c. 5 premium when the worker requests a variation for personal need: a level-I four-hour relocation is EUR 0 rather than EUR 3.80 (2020–2026). Increased hours still earn the ordinary hourly amount; omitting the event without supplying that pay would underpay. C. 6 raises only the hours worked in the days between effective notice and the normal seven-day notice to 20%: for two qualifying and two later level-I hours the premium is EUR 5.70 (EUR 3.80 + EUR 1.90), not EUR 7.61 on four short-notice hours. The caller must split the hours; no event currently carries the worker-request fact or the notice dates. Supplementary c. 11 calls its 16%/50% premium 'comprensiva dell'incidenza ... indiretti e differiti'; retained TFR exclusion reads this as already incorporating deferred pay, versus adding separate TFR on the same premium. On four level-I supplementary hours the 16% premium is EUR 6.08, with no second EUR 0.45 TFR provision on that premium (EUR 6.08 / 13.5, rounded). This does not deny the TFR relevance of the separately paid ordinary hour. Pending: explicit engine input for worker request and notice dates."
         ],
         "outcome": "corrected"
       },
@@ -6901,7 +6901,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "ef2fc7a21a5ccaae7dc40b1db28d7b7491474a2596601a188f9a2f83f3f0fd7d",
+    "source_hash": "9da3d2556e91857dbc95371960cb0198671357cb59914a0b3eeb7c927c933fc4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
