@@ -106,12 +106,8 @@ def test_the_nine_signed_minima(level: str) -> None:
 
 def test_the_new_table_starts_in_march_not_february() -> None:
     """Renewal p. 43: 3A1 is 2,715.28 until March, then 2,742.34."""
-    assert _run("3A1", PayrollRun.regular(2026, 2)).period_gross == Decimal(
-        "2715.28"
-    )
-    assert _run("3A1", PayrollRun.regular(2026, 3)).period_gross == Decimal(
-        "2742.34"
-    )
+    assert _run("3A1", PayrollRun.regular(2026, 2)).period_gross == Decimal("2715.28")
+    assert _run("3A1", PayrollRun.regular(2026, 3)).period_gross == Decimal("2742.34")
 
 
 def test_a_half_time_worker_receives_half_the_table() -> None:
