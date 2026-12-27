@@ -38,3 +38,15 @@ def test_a_short_month_scales_the_addition() -> None:
     result = run(PieceworkEvent(_DAY, Decimal(40), Decimal(0)))
 
     assert paid(result, "_piecework_minimum") == Decimal("29.99")
+
+
+@pytest.mark.parametrize(
+    ("average", "least"), [("1.00", "36.00"), ("0.50", "29.99")]
+)
+def test_the_90_percent_of_the_quarter_before(average: str, least: str) -> None:
+    """Art. 22 c. 17: 40 hours x 90% x 1.00 = 36; never under 29.99."""
+    event = PieceworkEvent(
+        _DAY, Decimal(40), Decimal(0), "settling", average_profit=Decimal(average)
+    )
+
+    assert paid(run(event), "_piecework_minimum") == Decimal(least)

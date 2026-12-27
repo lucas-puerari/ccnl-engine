@@ -1207,6 +1207,27 @@
           "8% of the minimum plus EUR 0.52 monthly; level I in 2026 is EUR 129.70 for 173 hours. A shortfall beyond the worker’s control is topped up."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-piecework-settling",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T15:36:16+01:00 with signed base Art. 22 cc. 15, 17, PDF pp. 48-49.",
+        "checked": [
+          "work_rules.piecework.guarantees.settling"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "For 40 hours, the 90% guarantee of EUR 1.00 hourly average is EUR 36.00; with EUR 0.50 average the 8% floor of EUR 29.99 prevails."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -5243,7 +5264,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "5f25466bf2db5e3cfa2d26df01c3d90f6316a570795ed693186d6f35a3c5b42e",
+    "source_hash": "69f338b3deeceb515461ee9d0836cc75d9e71d84bb2160f7574601bb2105f47e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8949,20 +8970,25 @@
             "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
             "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
           },
-          "page": "47",
-          "section": "Art. 22 cc. 2-4, Lavoro a cottimo",
-          "quote": "un utile di cottimo non inferiore al 8% del minimo contrattuale del proprio livello, con l’aggiunta dell’importo di € 0,52 mensili. [...] la retribuzione gli verrà integrata fino al raggiungimento del suddetto minimo di cottimo."
+          "page": "47, 49",
+          "section": "Art. 22 cc. 2-4, 17, Lavoro a cottimo",
+          "quote": "un utile di cottimo non inferiore al 8% del minimo contrattuale del proprio livello, con l’aggiunta dell’importo di € 0,52 mensili. [...] la retribuzione gli verrà integrata fino al raggiungimento del suddetto minimo di cottimo. Durante il periodo di assestamento sarà concessa al lavoratore una integrazione del guadagno di cottimo realizzato con le tariffe in corso di assestamento, in modo che il guadagno stesso non sia inferiore al 90% di quello medio realizzato nel trimestre precedente alla variazione della lavorazione."
         },
-        "transformation": "The minimum of an entire 173-hour month is 8% of the level minimum plus EUR 0.52; store the fixed addition as a negative base deduction of EUR 6.50 (= 0.52 / 0.08), so it scales with the hours. At level I in 2026: 0.08 x (1,614.73 + 6.50) = EUR 129.70. DECLARED READING: pay the top-up on the worker-stated hours when a tariff falls short for reasons beyond the worker; EUR 129.70 for a full month at I.",
+        "transformation": "The minimum of an entire 173-hour month is 8% of the level minimum plus EUR 0.52; store the fixed addition as a negative base deduction of EUR 6.50 (= 0.52 / 0.08), so it scales with the hours. At level I in 2026: 0.08 x (1,614.73 + 6.50) = EUR 129.70. DECLARED READING: pay the top-up on the worker-stated hours when a tariff falls short for reasons beyond the worker; EUR 129.70 for a full month at I. During settlement, the floor is the greater of the 8% plus EUR 0.52 hourly floor and 90% of the caller-stated average hourly profit of the prior quarter, for at most 40 days (Art. 22 cc. 15, 17).",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
           "extraction_timestamp": "2026-12-27T15:35:37+01:00",
           "effective_from": "2020-09-16",
           "verified_by": "gpt-6-sol",
-          "verified_at": "2026-12-27T15:35:37+01:00",
+          "verified_at": "2026-12-27T15:36:16+01:00",
           "verification_status": "verified",
-          "review_id": "2026-12-27-ai-rubber-piecework-minimum"
+          "review_id": "2026-12-27-ai-rubber-piecework-settling"
+        }
+      },
+      "guarantees": {
+        "settling": {
+          "share": "0.90"
         }
       }
     }
