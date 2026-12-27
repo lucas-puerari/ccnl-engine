@@ -1245,9 +1245,11 @@
       "discriminant": "stone_overnight",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.travel_allowance",
       "calculation": "travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle routes lapidei trip and test checks 24h threshold and TFR exclusion, but not actual 20% daily rate; add numerical test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_stone_overnight_daily_allowance"
+      ],
+      "remediation": ""
     },
     {
       "id": "travel_allowance_wood_day",
@@ -1260,9 +1262,11 @@
       "discriminant": "wood_day",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare travel hour and day supplement, verify wood exclusions for installation workers."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_wood_day_trip_worked_hours"
+      ],
+      "remediation": ""
     },
     {
       "id": "travel_allowance_wood_overnight",
@@ -1275,9 +1279,11 @@
       "discriminant": "wood_overnight",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test overnight 20% daily, >month 15%, expense reimbursement."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_wood_overnight_daily_allowance"
+      ],
+      "remediation": ""
     },
     {
       "id": "union_leave_assembly_10_hours",

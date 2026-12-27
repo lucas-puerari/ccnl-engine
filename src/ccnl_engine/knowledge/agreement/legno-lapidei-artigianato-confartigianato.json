@@ -800,6 +800,29 @@
           "Three notice cases have passed against the signed articles; other level bands and indemnity bases are not checked."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-travel",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 CCNL art. 48 p. 46 and art. 48 bis pp. 46-47; checked 2026-12-27 12:20 CET",
+        "checked": [
+          "wood D overnight 20% and long-mission 15% of a daily wage",
+          "wood D day-trip 15% of eight hours worked",
+          "stone 5 overnight 20% daily allowance"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "Four hand-calculated travel amounts passed. Article 48 excludes installation workers from day-trip premium; their different role remains untested. The signed text does not specify a daily divisor; 26 is the existing engine reading and remains unverified."
+        ],
+        "outcome": "flagged"
       }
     ]
   },
@@ -6265,7 +6288,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "2d20aba147db994c3b2db30142891bd42a936fd47bbce0e4253c7ace7e84a293",
+    "source_hash": "cbbe1b6e8f74795cd0a0f851b6c10de2a348570539beb7e7d500db70365d43c4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
