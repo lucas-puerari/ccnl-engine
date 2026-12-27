@@ -1,0 +1,35 @@
+"""ABI coordinated CCNL arts. 60 c. 12 and 114 c. 15, pp. 155 and 271.
+
+The common daily rate is 1/360 of thirteen monthly payments and the overtime
+hour is that daily rate over 7.4. The text does not expressly price an unpaid
+absence: DECLARED READING applies this common rate rather than the old
+unsourced 1/26. At level 3A1 in March 2026, 2742.34 / 204.92 is 13.38249;
+a 7.4-hour day costs 99.03 versus 105.47 at 1/26 (EUR 6.44 less withheld).
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.events import AbsenceEvent
+from tests.knowledge.ccnl_engine.compensation.test_abi_tables_and_hours_text import _run
+from ccnl_engine import PayrollRun
+
+pytestmark = pytest.mark.census("bancari-abi")
+
+
+@pytest.mark.parametrize(
+    ("hours", "days", "expected"),
+    [("1", None, "13.38"), ("7.4", 1, "99.03")],
+    ids=["one-hour", "one-day"],
+)
+def test_an_unpaid_absence_uses_the_common_hour(hours: str, days: int | None, expected: str) -> None:
+    """The signed common-rate formula, not an unsourced 26-day divisor."""
+    day = date(2026, 3, 12)
+    absence = AbsenceEvent(day, Decimal(hours), end_date=day, working_days=days,
+                           suspends_accrual=False, no_pay_due=False)
+    result = _run("3A1", PayrollRun.regular(2026, 3), absence)
+    assert result.unpaid_absence_deduction == Decimal(expected)

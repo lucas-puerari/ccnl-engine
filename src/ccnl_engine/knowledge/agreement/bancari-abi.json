@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "0bc5dc8537e839ae9a6ee266bd49a751b37172151ea87289e5dddc382d1a709e",
+    "source_hash": "989f8e0e073d41741f6a9435ebc7cb6d50fba94fbd0505a37d845a8aa58a9675",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2712,24 +2712,61 @@
       ]
     },
     "absence_rules": {
-      "daily_divisor_method": "by_26",
-      "daily_hours": null,
+      "daily_divisor_method": "by_hourly",
+      "daily_hours": "7.4",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "bancari-abi",
-            "title": "CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/credito---abi-dal-011099"
+            "document_id": "cnel-221747",
+            "title": "Signed ABI coordinated CCNL, 14 July 2025",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "published_on": "2025-07-14",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
           },
-          "section": "Divisore giornaliero 26 (settore bancario/credito)"
+          "page": "271",
+          "section": "Art. 114 c. 15, with Art. 60 c. 12 on p. 155",
+          "quote": "Il lavoro straordinario viene retribuito con la corresponsione di un compenso pari alla paga oraria calcolata secondo il comune criterio (1/360 della retribuzione annua per ogni giornata diviso 7,4)"
         },
+        "transformation": "DECLARED READING: the text does not expressly state the unpaid-absence deduction. Use the common hourly rate for an unpaid hour and 7.4 times that rate for one unpaid day; at 3A1 the day costs EUR 99.03 instead of the unsourced 1/26 deduction of EUR 105.47, leaving EUR 6.44 more with the worker.",
         "extraction": {
           "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2023-11-23"
+          "extraction_timestamp": "2026-12-27T16:50:20+01:00",
+          "verification_status": "verified",
+          "effective_from": "2024-07-01",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T16:50:20+01:00",
+          "review_id": "2026-12-27-gpt-6-sol-absence"
+        }
+      },
+      "hours": {
+        "method": "up_to_day",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "271",
+            "section": "Art. 114 c. 15, with Art. 60 c. 12 on p. 155",
+            "quote": "Il lavoro straordinario viene retribuito con la corresponsione di un compenso pari alla paga oraria calcolata secondo il comune criterio (1/360 della retribuzione annua per ogni giornata diviso 7,4)"
+          },
+          "transformation": "DECLARED READING: the text does not expressly state the unpaid-absence deduction. Use the common hourly rate for an unpaid hour and 7.4 times that rate for one unpaid day; at 3A1 the day costs EUR 99.03 instead of the unsourced 1/26 deduction of EUR 105.47, leaving EUR 6.44 more with the worker.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-27T16:50:20+01:00",
+            "verification_status": "verified",
+            "effective_from": "2024-07-01",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T16:50:20+01:00",
+            "review_id": "2026-12-27-gpt-6-sol-absence"
+          }
         }
       }
     },
@@ -4127,6 +4164,28 @@
         ],
         "findings": [
           "The thirteenth consists of the items paid thirteen times and falls due by 20 December."
+        ]
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-absence",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Common wage rate for unpaid absence, arts. 60 and 114, signed PDF pp. 155 and 271. Checked at 2026-12-27T16:50:08+01:00.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules",
+          "census.unpaid_absence_day_hour"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "The former divisor 26 came from an unsigned web page. DECLARED READING: 1/360 of thirteen payments per day, divided by 7.4 per hour; at 3A1 a day costs EUR 99.03 instead of EUR 105.47."
         ]
       }
     ]

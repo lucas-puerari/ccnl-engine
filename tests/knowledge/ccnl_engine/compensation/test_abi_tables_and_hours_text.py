@@ -15,6 +15,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
+from ccnl_engine.events import WorkEvent
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -43,7 +44,7 @@ _TABLE = {
 }
 
 
-def _run(level: str, run: PayrollRun, *events: OvertimeEvent):
+def _run(level: str, run: PayrollRun, *events: WorkEvent):
     """Calculate an ABI period without other wage elements.
 
     Returns:

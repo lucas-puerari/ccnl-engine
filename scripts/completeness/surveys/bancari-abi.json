@@ -2496,6 +2496,17 @@
       "requirement_ids": [
         "workplace_injury_inail_offset"
       ]
+    },
+    {
+      "id": "unpaid_absence",
+      "variant": "day_hour",
+      "clause": "Art. 114 c. 15; Art. 60 c. 12",
+      "text": 0,
+      "page": 271,
+      "quote": "Il lavoro straordinario viene retribuito con la corresponsione di un compenso pari alla paga oraria calcolata secondo il comune criterio (1/360 della retribuzione annua per ogni giornata diviso 7,4)",
+      "requirement_ids": [
+        "unpaid_absence_day_hour"
+      ]
     }
   ],
   "exclusions": [

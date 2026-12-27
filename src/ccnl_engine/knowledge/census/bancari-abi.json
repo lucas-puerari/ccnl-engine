@@ -3415,6 +3415,24 @@
         "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_abi"
       ],
       "remediation": "Recheck art. 62 at the next renewal"
+    },
+    {
+      "id": "unpaid_absence_day_hour",
+      "institute": "unpaid_absence",
+      "variant": "day_hour",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 114 c. 15; Art. 60 c. 12, PDF pp. 271 and 155"
+      },
+      "discriminant": "day_hour",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.absence_rules",
+      "calculation": "unpaid_absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_unpaid_hours_text.py::test_an_unpaid_absence_uses_the_common_hour[one-hour]",
+        "tests/knowledge/ccnl_engine/absence/test_abi_unpaid_hours_text.py::test_an_unpaid_absence_uses_the_common_hour[one-day]"
+      ],
+      "remediation": ""
     }
   ]
 }
