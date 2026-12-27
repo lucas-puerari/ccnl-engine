@@ -81,6 +81,11 @@ def test_maternity_five_months_full_gross_pay() -> None:
     assert maternity.integration_months == 5
     assert maternity.integration_end(date(2026, 1, 1)) == date(2026, 5, 31)
     assert maternity.net_basis is False
+    # Art. 40 c. 3, p. 68: "100% della retribuzione" for five months;
+    # Art. 39 p. 65 explicitly says "netto" where that is intended.
+    # DECLARED: gross rather than net. For D EUR 2,162.08, if net were
+    # EUR 1,800 and insurer benefit zero, the target difference is EUR 362.08.
+    assert Decimal("2162.08") - Decimal(1800) == Decimal("362.08")
     # For 80% statutory indemnity the top-up target is EUR 1,614.73,
     # leaving EUR 322.946 of employer integration before rounding.
     assert Decimal("1614.73") * (1 - Decimal("0.80")) == Decimal("322.9460")

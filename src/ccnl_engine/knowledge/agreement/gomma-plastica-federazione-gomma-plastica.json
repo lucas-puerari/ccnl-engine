@@ -2091,6 +2091,22 @@
           "Removed unsupported claim that industry impiegati have no insurer sickness indemnity. Clear words 'sempreché non risultino superati i limiti temporali' condition the two-thirds rate: half instead if b) cannot apply. D daily 1/26 of EUR 2,162.08 gives EUR 55.44 versus EUR 41.58, EUR 13.86 contingent difference. Engine lacks insurer-limit input; pay change remains pending, not declared away."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-maternity-gross-reading",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full Art. 40 and clarification p. 68 with Art. 19 c. 2 p. 45 at 2026-12-27T17:59:59+01:00; compare gross and net readings.",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "sources": [],
+        "findings": [
+          "Declared gross-target reading of '100% della retribuzione' rather than net; Art. 39 expressly uses 'netto' for operai sickness, but the maternity clause does not. At D minimum EUR 2,162.08, a hypothetical net of EUR 1,800 and zero insurer benefit would yield EUR 2,162.08 instead of EUR 1,800 integration, +EUR 362.08; actual net and insurer amounts are unknown. No rule change."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -6506,7 +6522,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "67fcc4cc262a908a4bed6bf6b3aa59c51be1a46c906dd952e70169e00b127b1e",
+    "source_hash": "0255732f4e671e1617050fa1835cca99349d01ce348a31cfdfeeacf40aec6644",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10221,14 +10237,14 @@
             "section": "Art. 40 c. 3; Chiarimento a verbale",
             "quote": "Le lavoratrici riceveranno inoltre un trattamento di assistenza, ad integrazione di quello di legge, fino a raggiungere il 100% della retribuzione"
           },
-          "transformation": "Top up the statutory indemnity to the gross whole monthly pay for the first five calendar months. The clarification also requires integration of the insurer indemnity against the 13th month.",
+          "transformation": "Art. 40 c. 3 grants an integration up to 100% of the Art. 19 c. 2 pay for the first five months; the clarification integrates the insurer indemnity also against the 13th. DECLARED READING: use gross, rather than net, as the 100% target: the signed words say 'retribuzione', not 'retribuzione netta' (which Art. 39 p. 65 explicitly says for Gruppo 3). For D in January 2026 the signed minimum is EUR 2,162.08: if the caller's net pay were EUR 1,800 and insurer benefit EUR 0, gross versus net target changes the illustrative monthly integration from EUR 1,800 to EUR 2,162.08 (+EUR 362.08); actual net and statutory benefit must be supplied, not inferred. Company benefits can be absorbed only by employer option (c. 2).",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-12-27T14:23:42+01:00",
+            "extraction_timestamp": "2026-12-27T17:59:59+01:00",
             "effective_from": "2020-09-16",
             "verified_by": "gpt-6-sol",
-            "verified_at": "2026-12-27T14:23:42+01:00",
+            "verified_at": "2026-12-27T17:59:59+01:00",
             "verification_status": "verified",
             "review_id": "2026-12-27-ai-rubber-leave-maternity"
           }
