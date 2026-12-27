@@ -636,6 +636,28 @@
         "findings": [
           "The file had no maternity rule: the run paid the INPS indemnity alone, with the notice that the treatment of the CCNL was not modelled."
         ]
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-ferie",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 Art. 41 PDF p. 37 annual leave (checked 2026-12-27 11:42:44 CET)",
+        "checked": [
+          "work_rules.leave_rules.default_annual_days",
+          "work_rules.leave_rules.entitlement_tiers"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "160 hours equal 20 eight-hour days; the former 22-day tier has no basis in Art. 41."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -4076,7 +4098,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "8187a706b6bce36306126a177016dd2a34458120d0450cd572e7d7976c8fe583",
+    "source_hash": "c8bee70e648a8294121df8849b73a52e485781c4b5954045ac6605c10d22cb99",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4623,28 +4645,31 @@
         {
           "service_months_min": 0,
           "annual_days": "20"
-        },
-        {
-          "service_months_min": 60,
-          "annual_days": "22"
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-legno-lapidei-artigianato-confartigianato",
-            "title": "CCNL Legno e Lapidei — Artigianato (CNA / Confartigianato) 2022",
-            "kind": "tabella_retributiva",
-            "url": "https://www.direzionelavoro.it/files/ccnl_legno_lapidei_artigianato_2022.pdf"
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
           },
-          "section": "Art. ferie — 20 giorni (4 settimane); 22 giorni dopo 5 anni di anzianità"
+          "page": "37",
+          "section": "Art. 41 Ferie",
+          "quote": "Il lavoratore ha diritto per ogni anno di servizio a un periodo di ferie di 160 ore retribuito pari a 4 settimane."
         },
+        "transformation": "160 hours divided by eight hours per day yields 20 days each year, irrespective of service length. The previous 22-day tier after five years had no support in the signed text. A twelfth accrues per qualifying month.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:42:44+01:00",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T11:42:44+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-wood-stone-ferie"
         }
       }
     },

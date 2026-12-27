@@ -13,9 +13,9 @@
       "discriminant": "extra_after_five_years_bundle_conflict",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Resolve unsupported bundle 22 days after five years against signed 2022 agreement before certification."
+      "remediation": "Art. 41, 2014 CCNL PDF p. 37: \"Il lavoratore ha diritto per ogni anno di servizio a un periodo di ferie di 160 ore retribuito pari a 4 settimane.\" This is a fixed four-week entitlement; there is no five-year 22-day tier in this article."
     },
     {
       "id": "annual_leave_standard_160_hours",
@@ -28,9 +28,11 @@
       "discriminant": "standard_160_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle adds 22 days after five years absent from read 2014 Art.41; verify later signed 2022 text and test 160 hours and accrual."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_ferie_text.py::test_ferie_160_hours_at_hire_and_after_five_years"
+      ],
+      "remediation": ""
     },
     {
       "id": "base_salary_apprentice_stone_impiegati",
