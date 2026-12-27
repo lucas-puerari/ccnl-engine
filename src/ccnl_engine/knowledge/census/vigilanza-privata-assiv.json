@@ -197,7 +197,7 @@
       "institute": "bereavement_leave",
       "variant": "three_days",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Permessi decesso"
       },
       "discriminant": "three_days",
@@ -217,7 +217,7 @@
       "institute": "bilateral_contribution",
       "variant": "employer_default",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Articolo 3"
       },
       "discriminant": "employer_default",
@@ -237,7 +237,7 @@
       "institute": "bilateral_contribution",
       "variant": "employer_employee",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Articolo 3"
       },
       "discriminant": "employer_employee",
@@ -257,7 +257,7 @@
       "institute": "blood_donation_leave",
       "variant": "day",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Permessi sangue"
       },
       "discriminant": "day",
@@ -317,7 +317,7 @@
       "institute": "child_sickness_leave",
       "variant": "unpaid",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Congedo malattia figlio"
       },
       "discriminant": "unpaid",
@@ -337,7 +337,7 @@
       "institute": "contractual_assistance_contribution",
       "variant": "employer_employee",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Articolo 6"
       },
       "discriminant": "employer_employee",
@@ -377,7 +377,7 @@
       "institute": "disability_leave",
       "variant": "hourly_daily",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 testi condivisi, Art. Congedi e permessi handicap"
       },
       "discriminant": "hourly_daily",
@@ -397,7 +397,7 @@
       "institute": "disability_leave",
       "variant": "three_days_monthly",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Permessi handicap"
       },
       "discriminant": "three_days_monthly",
@@ -417,7 +417,7 @@
       "institute": "election_leave",
       "variant": "days_worked",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Permessi elezioni"
       },
       "discriminant": "days_worked",
@@ -539,7 +539,7 @@
       "institute": "gender_violence_leave",
       "variant": "extension_ninety_days",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Congedi violenza"
       },
       "discriminant": "extension_ninety_days",
@@ -559,7 +559,7 @@
       "institute": "gender_violence_leave",
       "variant": "first_ninety_days",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Congedi violenza"
       },
       "discriminant": "first_ninety_days",
@@ -619,7 +619,7 @@
       "institute": "marriage_leave",
       "variant": "fifteen_days",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Congedo matrimonio"
       },
       "discriminant": "fifteen_days",
@@ -639,7 +639,7 @@
       "institute": "marrow_donation_leave",
       "variant": "recovery",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Permessi midollo"
       },
       "discriminant": "recovery",
@@ -659,7 +659,7 @@
       "institute": "maternity_leave",
       "variant": "holiday_integration",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 testi condivisi, Art. Festività"
       },
       "discriminant": "holiday_integration",
@@ -679,7 +679,7 @@
       "institute": "maternity_leave",
       "variant": "net_full_pay",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Congedo maternità"
       },
       "discriminant": "net_full_pay",
@@ -743,7 +743,7 @@
       "institute": "nursing_leave",
       "variant": "first_year",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Riposi giornalieri"
       },
       "discriminant": "first_year",
@@ -909,7 +909,7 @@
       "institute": "parental_leave",
       "variant": "hourly",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Congedo parentale"
       },
       "discriminant": "hourly",
@@ -949,7 +949,7 @@
       "institute": "paternity_leave",
       "variant": "ten_days",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Congedo paternità"
       },
       "discriminant": "ten_days",
@@ -1381,7 +1381,7 @@
       "institute": "supplementary_health",
       "variant": "employer_default",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Assistenza sanitaria"
       },
       "discriminant": "employer_default",
@@ -1401,7 +1401,7 @@
       "institute": "supplementary_health",
       "variant": "full_time",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Assistenza sanitaria"
       },
       "discriminant": "full_time",
@@ -1421,7 +1421,7 @@
       "institute": "supplementary_health",
       "variant": "part_time",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Assistenza sanitaria"
       },
       "discriminant": "part_time",
@@ -1461,7 +1461,7 @@
       "institute": "supplementary_pension",
       "variant": "voluntary",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 Previdenza Integrativa"
       },
       "discriminant": "voluntary",
@@ -1753,7 +1753,7 @@
       "institute": "union_leave",
       "variant": "safety_representative",
       "source": {
-        "document_id": "univigilanza-tabelle-accordo-30-05-2023",
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
         "section": "2023 testi condivisi, Art. Rappresentanti lavoratori sicurezza"
       },
       "discriminant": "safety_representative",
@@ -1826,6 +1826,28 @@
         "tests/knowledge/ccnl_engine/working_time/test_assiv_unpaid_absence_text.py::test_an_unpaid_day_or_hour[hour]"
       ],
       "remediation": "Recheck the linked test against arts. 113 and 115 when the text changes.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "termination_probation_no_notice_and_accrual",
+      "institute": "termination",
+      "variant": "probation_no_notice_and_accrual",
+      "source": {
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "section": "Periodo di prova, p. 22"
+      },
+      "discriminant": "probation_no_notice_and_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.notice",
+      "calculation": "termination in probation without notice, with additional months and ferie",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_assiv_probation_end_text.py::test_a_guard_leaving_during_probation_keeps_the_accrued_month"
+      ],
+      "remediation": "Recheck the linked test against the replacement clause when it changes.",
       "origin": "text",
       "links": {
         "limitations": [],

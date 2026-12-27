@@ -91,6 +91,59 @@
         "url": "https://www.cnel.it/media/docs/default-source/archivio-contratti---cartelle-excel/ccnl-di-settore-vigenti-e-ultrattivi.xlsx?sfvrsn=eb19a03c_18",
         "pages": [],
         "sha256": "b7c4a7c4f10b13a789b467c73c319c54fe8f623a65c53be725f74fd7a7ead2c4"
+      },
+      {
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "title": "Signed 30 May 2023 renewal and replacement shared clauses, CNEL deposit 229029",
+        "kind": "associazione",
+        "url": "https://www.cnel.it/Archivio-Contratti",
+        "pages": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42",
+          "43"
+        ],
+        "published_on": "2023-05-30",
+        "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
       }
     ],
     "extraction": {
@@ -724,6 +777,30 @@
         ],
         "findings": [
           "Art. 113 p. 79 deducts daily or hourly quotas for unpaid time; art. 115 p. 79 sets daily quota to monthly pay over 26. Level 4 April 2026: 1468.88 / 26 = 56.50; two hours at 1468.88 / 173 = 16.98. Both scenario tests pass."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-160336-gpt-assiv-renewal-probation",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-27 16:03:36 +0100: renewal pages 1-40, probation end and corrected full-text survey references",
+        "checked": [
+          "work_rules.notice",
+          "parameters.additional_months",
+          "work_rules.leave_rules.ferie_accrual"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "Replacement probation clause p. 22 owes accrued extra months and leave without notice; level 4 March 2026 1418.88 / 12 = 118.24 for each extra month, tested.",
+          "Survey mistakenly mapped 23 replacement clauses to the 2023 pay-tables file rather than the signed 43-page replacement text; mapped them to CNEL 229029 and corrected parent leave page numbers."
         ],
         "outcome": "confirmed"
       }
@@ -2562,7 +2639,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "ca95c04b5056218734edb1acdc97b63131011257181c8fff9357e6614aaafa19",
+    "source_hash": "aa83e1cca9bc2efa520832d3b824a9ea9e2f4a86b7ce4e482574fc58b3b11c27",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

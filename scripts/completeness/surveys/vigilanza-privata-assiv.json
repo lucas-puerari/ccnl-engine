@@ -36,6 +36,12 @@
       "sha256": "49a3b6b6076d2c01285bc8eda68db41ac9f1c02f0cbc56dc36eb42d42b086cab",
       "version": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013, copia ASSIV (scansione con timbro di deposito al Ministero)",
       "signed_on": "2013-04-08"
+    },
+    {
+      "url": "https://www.cnel.it/Archivio-Contratti",
+      "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e",
+      "version": "Signed renewal of 30 May 2023, replacement shared clauses, CNEL deposit 229029, 43 PDF pages",
+      "signed_on": "2023-05-30"
     }
   ],
   "institutes": [
@@ -142,7 +148,7 @@
       "id": "bereavement_leave",
       "variant": "three_days",
       "clause": "2023 Permessi decesso",
-      "text": 3,
+      "text": 6,
       "page": 25,
       "quote": "hanno diritto a tre giorni complessivi di permesso retribuito all'anno",
       "requirement_ids": [
@@ -153,7 +159,7 @@
       "id": "bilateral_contribution",
       "variant": "employer_default",
       "clause": "2023 Articolo 3",
-      "text": 3,
+      "text": 6,
       "page": 14,
       "quote": "non assorbibile di importo pari allo 0,30 per cento di paga base e contingenza",
       "requirement_ids": [
@@ -164,7 +170,7 @@
       "id": "bilateral_contribution",
       "variant": "employer_employee",
       "clause": "2023 Articolo 3",
-      "text": 3,
+      "text": 6,
       "page": 14,
       "quote": "0,10 per cento a carico del datore di lavoro e 0,10 per cento a carico del lavoratore.",
       "requirement_ids": [
@@ -175,7 +181,7 @@
       "id": "blood_donation_leave",
       "variant": "day",
       "clause": "2023 Permessi sangue",
-      "text": 3,
+      "text": 6,
       "page": 26,
       "quote": "ed alla corresponsione della retribuzione",
       "requirement_ids": [
@@ -208,8 +214,8 @@
       "id": "child_sickness_leave",
       "variant": "unpaid",
       "clause": "2023 Congedo malattia figlio",
-      "text": 3,
-      "page": 39,
+      "text": 6,
+      "page": 42,
       "quote": "cinque giorni lavorativi all'anno, per le malattie di ogni figlio",
       "requirement_ids": [
         "child_sickness_leave_unpaid"
@@ -219,7 +225,7 @@
       "id": "contractual_assistance_contribution",
       "variant": "employer_employee",
       "clause": "2023 Articolo 6",
-      "text": 3,
+      "text": 6,
       "page": 16,
       "quote": "cento a carico del datore di lavoro e 0,10 per cento a carico del lavoratore.",
       "requirement_ids": [
@@ -241,7 +247,7 @@
       "id": "disability_leave",
       "variant": "hourly_daily",
       "clause": "2023 testi condivisi, Art. Congedi e permessi handicap",
-      "text": 3,
+      "text": 6,
       "page": 27,
       "quote": "due ore di permesso giornaliero retribuito (se l'orario di lavoro è inferiore a 6 ore giornaliere, il permesso retribuito è pari a un'ora)",
       "requirement_ids": [
@@ -252,7 +258,7 @@
       "id": "disability_leave",
       "variant": "three_days_monthly",
       "clause": "2023 Permessi handicap",
-      "text": 3,
+      "text": 6,
       "page": 27,
       "quote": "ha diritto a fruire di tre giorni di permesso mensile retribuito",
       "requirement_ids": [
@@ -263,7 +269,7 @@
       "id": "election_leave",
       "variant": "days_worked",
       "clause": "2023 Permessi elezioni",
-      "text": 3,
+      "text": 6,
       "page": 27,
       "quote": "giorni di attività lavorativa.",
       "requirement_ids": [
@@ -329,7 +335,7 @@
       "id": "gender_violence_leave",
       "variant": "extension_ninety_days",
       "clause": "2023 Congedi violenza",
-      "text": 3,
+      "text": 6,
       "page": 28,
       "quote": "prorogato per ulteriori 90 giorni con diritto al pagamento di un'indennità pari al 70% della retribuzione corrente.",
       "requirement_ids": [
@@ -340,7 +346,7 @@
       "id": "gender_violence_leave",
       "variant": "first_ninety_days",
       "clause": "2023 Congedi violenza",
-      "text": 3,
+      "text": 6,
       "page": 28,
       "quote": "un'indennità corrispondente all'ultima retribuzione",
       "requirement_ids": [
@@ -373,7 +379,7 @@
       "id": "marriage_leave",
       "variant": "fifteen_days",
       "clause": "2023 Congedo matrimonio",
-      "text": 3,
+      "text": 6,
       "page": 23,
       "quote": "ha diritto ad un congedo straordinario retribuito di quindici giorni di calendario",
       "requirement_ids": [
@@ -384,7 +390,7 @@
       "id": "marrow_donation_leave",
       "variant": "recovery",
       "clause": "2023 Permessi midollo",
-      "text": 3,
+      "text": 6,
       "page": 26,
       "quote": "hanno diritto alla retribuzione per le giornate di degenza ospedaliera",
       "requirement_ids": [
@@ -395,8 +401,8 @@
       "id": "maternity_leave",
       "variant": "holiday_integration",
       "clause": "2023 testi condivisi, Art. Festività",
-      "text": 3,
-      "page": 38,
+      "text": 6,
+      "page": 41,
       "quote": "il cento per cento della quota giornaliera della retribuzione di fatto",
       "requirement_ids": [
         "maternity_leave_holiday_integration"
@@ -406,8 +412,8 @@
       "id": "maternity_leave",
       "variant": "net_full_pay",
       "clause": "2023 Congedo maternità",
-      "text": 3,
-      "page": 37,
+      "text": 6,
+      "page": 40,
       "quote": "cento per cento della retribuzione giornaliera netta",
       "requirement_ids": [
         "maternity_leave_net_full_pay"
@@ -439,8 +445,8 @@
       "id": "nursing_leave",
       "variant": "first_year",
       "clause": "2023 Riposi giornalieri",
-      "text": 3,
-      "page": 39,
+      "text": 6,
+      "page": 42,
       "quote": "due periodi di riposo, anche cumulabili, durante la giornata.",
       "requirement_ids": [
         "nursing_leave_first_year"
@@ -527,8 +533,8 @@
       "id": "parental_leave",
       "variant": "hourly",
       "clause": "2023 Congedo parentale",
-      "text": 3,
-      "page": 38,
+      "text": 6,
+      "page": 41,
       "quote": "Il congedo parentale può essere frazionato, anche a ore, secondo quanto previsto dalle vigenti disposizioni di legge, in misura pari alla metà dell'orario giornaliero e, comunque, non inferiore a quattro ore giornaliere.",
       "requirement_ids": [
         "parental_leave_hourly"
@@ -549,8 +555,8 @@
       "id": "paternity_leave",
       "variant": "ten_days",
       "clause": "2023 Congedo paternità",
-      "text": 3,
-      "page": 37,
+      "text": 6,
+      "page": 40,
       "quote": "Il padre lavoratore dipendente si astiene dal lavoro per un periodo di 10 giorni lavorativi",
       "requirement_ids": [
         "paternity_leave_ten_days"
@@ -780,7 +786,7 @@
       "id": "supplementary_health",
       "variant": "employer_default",
       "clause": "2023 Assistenza sanitaria",
-      "text": 3,
+      "text": 6,
       "page": 30,
       "quote": "non assorbibile di importo pari ad euro 30,00 lordi,",
       "requirement_ids": [
@@ -791,7 +797,7 @@
       "id": "supplementary_health",
       "variant": "full_time",
       "clause": "2023 Assistenza sanitaria",
-      "text": 3,
+      "text": 6,
       "page": 29,
       "quote": "10 euro mensili per ciascun iscritto;",
       "requirement_ids": [
@@ -802,7 +808,7 @@
       "id": "supplementary_health",
       "variant": "part_time",
       "clause": "2023 Assistenza sanitaria",
-      "text": 3,
+      "text": 6,
       "page": 29,
       "quote": "7 euro mensili per ciascun iscritto.",
       "requirement_ids": [
@@ -824,7 +830,7 @@
       "id": "supplementary_pension",
       "variant": "voluntary",
       "clause": "2023 Previdenza Integrativa",
-      "text": 3,
+      "text": 6,
       "page": 29,
       "quote": "0,50% della retribuzione utile per il computo del TFR a carico del lavoratore;",
       "requirement_ids": [
@@ -978,7 +984,7 @@
       "id": "union_leave",
       "variant": "safety_representative",
       "clause": "2023 testi condivisi, Art. Rappresentanti lavoratori sicurezza",
-      "text": 3,
+      "text": 6,
       "page": 32,
       "quote": "Ogni componente avrà a disposizione il seguente monte ore di permessi retribuiti:",
       "requirement_ids": [
@@ -1016,6 +1022,17 @@
       "quote": "ai lavoratori che abbiano prestato la loro opera per un periodo inferiore ad un mese o comunque per parte dell’orario contrattuale, verranno detratte le quote di retribuzione giornaliera od oraria relative rispettivamente alle giornate od ore non lavorate.",
       "requirement_ids": [
         "unpaid_absence_hour"
+      ]
+    },
+    {
+      "id": "termination",
+      "variant": "probation_no_notice_and_accrual",
+      "clause": "2023 Periodo di prova",
+      "text": 6,
+      "page": 22,
+      "quote": "Durante il periodo di prova il rapporto di lavoro potrà essere risolto in qualsiasi momento dall'una e dall’altra parte senza obbligo di preavviso, e con diritto al trattamento di fine rapporto ed ai ratei delle mensilità supplementari e delle ferie.",
+      "requirement_ids": [
+        "termination_probation_no_notice_and_accrual"
       ]
     }
   ],
