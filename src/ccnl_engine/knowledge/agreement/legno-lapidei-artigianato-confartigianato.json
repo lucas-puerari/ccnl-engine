@@ -903,7 +903,7 @@
           }
         ],
         "findings": [
-          "Four hand-calculated travel amounts passed. Article 48 excludes installation workers from day-trip premium; their different role remains untested. The signed text does not specify a daily divisor; 26 is the existing engine reading and remains unverified.",
+          "Four hand-calculated travel amounts passed. Art. 48(A)(3) requires deducting the usual commute from paid travel time and bases those hours on minimum plus contingenza plus any third element; caller supplies net eligible hours and separately excluded third element. Art. 48(B) pays 15% on work of day two only for a trip protracted by excessive distance and ending then; the caller must reconcile eligible second-day work hours separately, not misstate the trip as a day trip. After three months away three paid leave days may be requested. Installers are excluded from the day-trip work premium, not the travel-hour pay. The signed text specifies no daily divisor: 26 remains a declared choice; inclusion of the allowance in TFR also rests on a reading.",
           "Checked: wood D overnight 20% and long-mission 15% of a daily wage; wood D day-trip 15% of eight hours worked; stone 5 overnight 20% daily allowance."
         ],
         "outcome": "flagged"
@@ -9166,7 +9166,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "0ea6a4f0ae7164971c5ce19f02c1b979eef6046a1b2d97c20ad589c25ed8f5b4",
+    "source_hash": "80c079dbe6c465a895d91f3921d96ee25ec4ba0aa6a9b9d7d832c88e74bad9e5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13406,7 +13406,7 @@
           "section": "Art. 48 lett. A e B (Settore Legno, Arredamento, Mobili)",
           "quote": "A) Trasferte che si esauriscono nell'arco della giornata [...] 3) una indennità pari al 100% della retribuzione normale (minimo tabellare più contingenza, più eventuale terzo elemento) per le ore di viaggio effettivamente compiute dal lavoratore per recarsi sul luogo del lavoro, detratto il tempo che sarebbe stato necessario per accedere allo stabilimento [...] 4) una indennità del 15% per le ore di lavoro effettivamente prestate. [...] B) Trasferte che non si esauriscono nell'arco della giornata [...] d) una indennità di trasferta pari al 20% della retribuzione giornaliera. Nel caso in cui il lavoratore venga inviato in missione fuori sede, per incarichi che richiedono la sua permanenza con pernottamento fuori della normale residenza per periodi superiori ad un mese, l'indennità verrà ridotta al 15%."
         },
-        "transformation": "A day trip (no overnight stay) pays 15% of the hourly pay (monthly over the 174 hours of the tables, art. 44) for each hour worked; a firm that installs its products outside pays none, stated as worked_hours 0. A trasferta with an overnight stay pays 20% of the daily pay (monthly over 26, the text names no divisor), 15% (a quarter less) past a month away. Travel hours paid at 100% of the hourly pay. The text does not take the allowance out of the pay, so it enters the TFR (art. 2120 c.c.). Meals are refunded or paid by a territorial allowance.",
+        "transformation": "A day trip (no overnight stay) pays 15% of the hourly pay (monthly over the 174 hours of the tables, art. 44) for each hour worked; a firm that installs its products outside pays none, stated as worked_hours 0. A trasferta with an overnight stay pays 20% of the daily pay (monthly over 26, the text names no divisor), 15% (a quarter less) past a month away. For day trips art. 48(A)(3) pays actual outbound and return travel time at 100% of retribuzione normale (minimum plus contingenza plus any third element), less the usual commute time for access to the plant; caller supplies net payable travel hours after that deduction, not gross travel hours, and must supply any excluded third element separately. The existing hourly minimum is the amount when no separate third element is documented. For an overnight trip protracted beyond the first day by excessive distance and ending on day two, art. 48(B) gives 15% for work actually performed on the second day (not every second day of any trip); the overnight daily-share calculation does not derive this work premium, so caller must reconcile 15% of eligible second-day worked hours separately; do not relabel an overnight stay as a day trip. Three paid days of leave may be requested after three months away; not automatic travel allowance. The text does not take the allowance out of the pay, so it enters the TFR (art. 2120 c.c.): declared inclusion reading, since no TFR treatment is specified. Meals are refunded or paid by a territorial allowance.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
