@@ -1992,6 +1992,22 @@
           "For a stated 2023 member: EUR 8 of the employer and EUR 8 of the worker monthly; not automatic. The signed EUR 2.50 one-off each remains unmodelled pending an enrolment date and worker-fee support for health funds."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-night-fixed-tfr",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read signed 2020 Art. 12 cc. 5-11, PDF pp. 38-39, and Art. 13 c. 2 PDF p. 40, including the continuous-cycle supplement.",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "sources": [],
+        "findings": [
+          "The fixed night-shift allowance at every level is on top of the percentage but already includes effects on indirect and deferred pay; c. 6 explicitly excludes it from every other institute, including TFR. Each of the fourteen level/shift-count bands must exclude TFR; the 28%/40% percentage is not excluded by this sentence."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -6407,7 +6423,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "fa3bf3e0404d258c15453faf62321f25e8f937e467697705d13425a532ea30a3",
+    "source_hash": "435b1d90dd20c186e96358e351e570cd1b29e070fbd90c14fc1e8df097f3a8cb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7584,6 +7600,7 @@
           "code": "GP_TURNO_NOTTURNO_FISSO_Q",
           "description": "Indennità fissa per turno notturno, livelli Q, lavoratori turnisti",
           "work": "night_shift",
+          "tfr": "excluded",
           "rate": {
             "periods": [
               {
@@ -7630,6 +7647,7 @@
           "code": "GP_TURNO_NOTTURNO_FISSO_Q_18",
           "description": "Indennità fissa per turno notturno, livelli Q, turnisti a 18 o più turni di 8 ore",
           "work": "night_shift",
+          "tfr": "excluded",
           "rate": {
             "periods": [
               {
@@ -7677,6 +7695,7 @@
           "code": "GP_TURNO_NOTTURNO_FISSO_A",
           "description": "Indennità fissa per turno notturno, livelli A, lavoratori turnisti",
           "work": "night_shift",
+          "tfr": "excluded",
           "rate": {
             "periods": [
               {
@@ -7723,6 +7742,7 @@
           "code": "GP_TURNO_NOTTURNO_FISSO_A_18",
           "description": "Indennità fissa per turno notturno, livelli A, turnisti a 18 o più turni di 8 ore",
           "work": "night_shift",
+          "tfr": "excluded",
           "rate": {
             "periods": [
               {
@@ -7770,6 +7790,7 @@
           "code": "GP_TURNO_NOTTURNO_FISSO_B_C_D",
           "description": "Indennità fissa per turno notturno, livelli B-C-D, lavoratori turnisti",
           "work": "night_shift",
+          "tfr": "excluded",
           "rate": {
             "periods": [
               {
@@ -7818,6 +7839,7 @@
           "code": "GP_TURNO_NOTTURNO_FISSO_B_C_D_18",
           "description": "Indennità fissa per turno notturno, livelli B-C-D, turnisti a 18 o più turni di 8 ore",
           "work": "night_shift",
+          "tfr": "excluded",
           "rate": {
             "periods": [
               {
@@ -7867,6 +7889,7 @@
           "code": "GP_TURNO_NOTTURNO_FISSO_E_F",
           "description": "Indennità fissa per turno notturno, livelli E-F, lavoratori turnisti",
           "work": "night_shift",
+          "tfr": "excluded",
           "rate": {
             "periods": [
               {
@@ -7914,6 +7937,7 @@
           "code": "GP_TURNO_NOTTURNO_FISSO_E_F_18",
           "description": "Indennità fissa per turno notturno, livelli E-F, turnisti a 18 o più turni di 8 ore",
           "work": "night_shift",
+          "tfr": "excluded",
           "rate": {
             "periods": [
               {
@@ -7962,6 +7986,7 @@
           "code": "GP_TURNO_NOTTURNO_FISSO_G",
           "description": "Indennità fissa per turno notturno, livelli G, lavoratori turnisti",
           "work": "night_shift",
+          "tfr": "excluded",
           "rate": {
             "periods": [
               {
@@ -8008,6 +8033,7 @@
           "code": "GP_TURNO_NOTTURNO_FISSO_G_18",
           "description": "Indennità fissa per turno notturno, livelli G, turnisti a 18 o più turni di 8 ore",
           "work": "night_shift",
+          "tfr": "excluded",
           "rate": {
             "periods": [
               {
@@ -8055,6 +8081,7 @@
           "code": "GP_TURNO_NOTTURNO_FISSO_H",
           "description": "Indennità fissa per turno notturno, livelli H, lavoratori turnisti",
           "work": "night_shift",
+          "tfr": "excluded",
           "rate": {
             "periods": [
               {
@@ -8101,6 +8128,7 @@
           "code": "GP_TURNO_NOTTURNO_FISSO_H_18",
           "description": "Indennità fissa per turno notturno, livelli H, turnisti a 18 o più turni di 8 ore",
           "work": "night_shift",
+          "tfr": "excluded",
           "rate": {
             "periods": [
               {
@@ -8148,6 +8176,7 @@
           "code": "GP_TURNO_NOTTURNO_FISSO_I",
           "description": "Indennità fissa per turno notturno, livelli I, lavoratori turnisti",
           "work": "night_shift",
+          "tfr": "excluded",
           "rate": {
             "periods": [
               {
@@ -8194,6 +8223,7 @@
           "code": "GP_TURNO_NOTTURNO_FISSO_I_18",
           "description": "Indennità fissa per turno notturno, livelli I, turnisti a 18 o più turni di 8 ore",
           "work": "night_shift",
+          "tfr": "excluded",
           "rate": {
             "periods": [
               {

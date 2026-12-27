@@ -16,6 +16,7 @@ from ccnl_engine.agreement.coverage.models import CCNLWorkRules
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.working_time.supplement.models import SupplementBand
+from ccnl_engine.working_time.tfr.models import SupplementTfr
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
@@ -51,6 +52,30 @@ def test_fixed_night_shift_by_level() -> None:
     assert frequent.role == "turni_18_settimanali"
     assert _band("GP_TURNO_NOTTURNO_FISSO_Q").rate.value_at(day) == Decimal("15.61")
     assert _band("GP_TURNO_NOTTURNO_FISSO_Q_18").rate.value_at(day) == Decimal("16.22")
+
+
+def test_all_fixed_night_shifts_are_out_of_tfr() -> None:
+    """Art. 12 c. 6 p. 39: «non è computabile ... ivi compreso il TFR».
+
+    At level D one EUR 12.95 night amount must not raise the TFR
+    provision by EUR 0.96 (12.95 / 13.5, rounded). A percentage
+    premium of 28% is a different item and is not excluded by c. 6.
+    """
+    supplements = _rules().time_supplements
+    assert supplements is not None
+    fixed = [
+        band
+        for band in supplements.supplement_bands
+        if band.code.startswith("GP_TURNO_NOTTURNO_FISSO_")
+    ]
+    assert len(fixed) == 14
+    assert all(band.tfr is SupplementTfr.EXCLUDED for band in fixed)
+    day = date(2026, 1, 1)
+    assert _band("GP_TURNO_NOTTURNO_FISSO_B_C_D").rate.value_at(day) == Decimal("12.95")
+    assert (Decimal("12.95") / Decimal("13.5")).quantize(Decimal("0.01")) == Decimal(
+        "0.96"
+    )
+    assert _band("GP_TURNO_NOTTURNO").tfr is None
 
 
 def test_rolling_sickness_window() -> None:
