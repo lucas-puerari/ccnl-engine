@@ -1098,7 +1098,7 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_rubber_shift_average_text.py::test_five_days_of_ferie_hold_the_shift_average",
         "tests/knowledge/ccnl_engine/variable_pay/test_rubber_shift_average_text.py::test_a_month_without_ferie_gets_no_leave_average"
       ],
-      "remediation": "Signed base Art. 14 PDF p. 40: the caller-stated last-twelve-month average enters ferie and additional rest. Five days at EUR 100 / 21.625 pay EUR 23.12, five hours at EUR 100 / 173 pay EUR 2.89."
+      "remediation": "Signed base Art. 14 PDF p. 40: 'agli effetti delle festività, delle ferie, della tredicesima mensilità' expressly includes festivities as well as leave. Caller-stated last-twelve-month average EUR 100 enters one Art. 15 c. 2 holiday extra quota at EUR 100 / 25 = EUR 4.00; five ferie days at EUR 100 / 21.625 pay EUR 23.12, five additional-rest hours at EUR 100 / 173 pay EUR 2.89. Not limited to the 13th and sickness."
     },
     {
       "id": "shift_work_cumulation",

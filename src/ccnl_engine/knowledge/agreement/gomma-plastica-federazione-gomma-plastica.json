@@ -1488,9 +1488,10 @@
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
         "independence": "same_process",
-        "scope": "Compared at 2026-12-27T15:41:29+01:00 with signed base Art. 14, PDF p. 40, Art. 19 p. 45 and Art. 57 p. 87.",
+        "scope": "Compared again at 2026-12-27T18:18:05+01:00 with the full signed base Art. 14 PDF p. 40, Art. 15 p. 41, Art. 19 p. 45 and Art. 57 p. 87.",
         "checked": [
-          "work_rules.regular_shift_premiums"
+          "work_rules.regular_shift_premiums",
+          "census.shift_work_average_for_leave"
         ],
         "sources": [
           {
@@ -1499,7 +1500,7 @@
           }
         ],
         "findings": [
-          "The premiums of regular shifts averaged over the preceding twelve months enter holidays, ferie, 13th, sickness, injury, and additional rest. EUR 100 stated monthly average enters a full 13th and a whole month of sickness at level I."
+          "The premiums of regular shifts averaged over the preceding twelve months enter festivities as well as ferie, 13th, sickness, injury, and additional rest. EUR 100 stated monthly average adds EUR 4.00 to one Art. 15 extra holiday quota (EUR 100 / 25) and EUR 100 to a full 13th. This is signed wording, not a declared optional reading."
         ],
         "outcome": "confirmed"
       },
@@ -6592,7 +6593,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "b2477afd66f5efbf7ef1b4488661c4877f9d4c3e658fd2e05359231c0c5e5804",
+    "source_hash": "ed378aa975fa9f136f33aeea348024a20c17c8867b5d9bcf76c2da3875f7c360",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10529,7 +10530,7 @@
         "section": "Art. 14, Computo delle maggiorazioni per il lavoro a turni; Art. 19 c. 2; Art. 57",
         "quote": "Per i lavoratori che prestano normalmente la loro opera a turni avvicendati, le maggiorazioni di cui al 4° comma, punto 7) dell'art. 12 ed all'art. 13 saranno computate nella retribuzione agli effetti delle festività, delle ferie, della tredicesima mensilità, del trattamento di malattia o di infortunio e dei riposi aggiuntivi di cui all'art.9, sulla base della maggiorazione media realizzata negli ultimi dodici mesi. Restano salvi altri eventuali periodi di riferimento aziendalmente concordati."
       },
-      "transformation": "The caller states the average monthly premium paid for regular shifts over the preceding twelve months (or a company-agreed alternative period) in PeriodFacts.shift_premium_average. The run carries it into the 13th and insured absence. Paid ferie and additional rest are computed separately under shift_premiums_on_leave. For EUR 100 monthly average at level I: EUR 100 in a complete 13th and a whole month sick. Art. 57 p. 87 includes shift premiums in TFR. DECLARED READING: the same pay is carried to other insured leave and residual leave where the text does not explicitly name them, EUR 100 in a whole month of maternity at level I.",
+      "transformation": "The caller states the average monthly premium paid for regular shifts over the preceding twelve months (or a company-agreed alternative period) in PeriodFacts.shift_premium_average. The run carries it into the 13th, insured absence and the Art. 15 holiday daily quota via run_holiday_pay (EUR 100 / 25 = EUR 4.00 extra for one holiday falling on rest). Paid ferie and additional rest are computed separately under shift_premiums_on_leave. For EUR 100 monthly average at level I: EUR 100 in a complete 13th and a whole month sick. Art. 57 p. 87 includes shift premiums in TFR. DECLARED READING: the same pay is carried to other insured leave and residual leave where the text does not explicitly name them, EUR 100 in a whole month of maternity at level I.",
       "extraction": {
         "method": "ai",
         "model": "gpt-6-sol",
