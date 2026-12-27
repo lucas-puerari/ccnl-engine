@@ -1909,7 +1909,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "2867854e1ae0b6d934bf3b600fd2abff3179e5be146239371a3ee59b01bca90f",
+    "source_hash": "04db7ae02c6f38c74c5081fde2dfcd75c9b9596841b5e813294a73095b45a01d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5084,6 +5084,28 @@
         ],
         "findings": [
           "Ordinary rate is 0.2% split two-thirds employer, one-third employee on pensionable wages; additional employer rate is at least 1.5% of lost wages when eligible. Effective legal fund rate and implementation remain open."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-supplementary-boundary",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.annual_limits",
+          "census.part_time_supplementary_hours"
+        ],
+        "scope": "Compared the complete annual limits field and supplementary row with signed art. 38 c. 16 on p. 99 and its clarification on p. 100 at 2026-12-27T18:16:22+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "The signed 50-hour annual cap is already present; the new boundary test confirms hour 50 is paid without a warning and hour 51 is paid with a warning. The daily two-hour limit and qualifying reasons remain unenforced."
         ],
         "outcome": "flagged"
       }

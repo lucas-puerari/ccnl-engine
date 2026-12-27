@@ -1445,15 +1445,15 @@
       "institute": "part_time",
       "variant": "supplementary_hours",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 38 comma 16"
+        "document_id": "cnel-221747",
+        "section": "Art. 38 c. 16, signed PDF pp. 99-100"
       },
       "discriminant": "supplementary_hours",
-      "rule": "ccnl/bancari-abi:part_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.annual_limits",
       "calculation": "part_time",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Pay additional hours at ordinary hourly rate subject to 2 hours daily and 50 annual hours. Add variant-specific test."
+      "remediation": "Signed art. 38 c. 16, PDF p. 99: \"nei limiti di 2 ore al giorno e 50 ore per\nanno (dal 1° gennaio al 31 dicembre)\". The 50-hour annual limit now raises an issue and each worked hour pays the full-time rate (signed clarification p. 100). Still open: enforce the two-hour daily cap and the closed list of qualifying reasons; a warning alone is not consent or permission to schedule more hours."
     },
     {
       "id": "pension_fund_previbank_residual",
