@@ -291,6 +291,10 @@
       {
         "kind": "info",
         "text": "2023 signed renewal, PDF p. 28, gender-violence leave and transfer, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e: \"Il dipendente inserito nei percorsi di protezione di cui alcomma 1, può presentare domanda di trasferimento presso altro servizio/ appalto, anche ubicato in altro comune. Entro 7 giorni dalla suddetta comunicazione, l’azienda, verificata la disponibilità di posizioni lavorative in altri servizi/appalti, si impegna a trasferire il dipendente.\" Transformation: the transfer is conditional on a vacant position, with a seven-day response, and specifies no relocation allowance, expense reimbursement, or change in wage; do not generate a lump sum. Existing wage and leave rights remain distinct."
+      },
+      {
+        "kind": "info",
+        "text": "Military recall (2013 Art. 137, PDF p. 96, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79): \"In caso di richiamo alle armi o di istituzione di un servizio civile obbligatorio tornano in essere le normative già previste nei precedenti CCNL per il servizio militare obbligatorio.\" Transformation: the clause incorporates the earlier agreements without stating a benefit or rate; those agreements are not among the signed supplied texts. Do not invent a recall indemnity or close the census row. Euro impact cannot be determined from the supplied sources."
       }
     ]
   },
@@ -1526,6 +1530,28 @@
           "The signed text excludes ferie, extra months and TFR accrual, not seniority. It states no salary during the leave."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-assiv-military-cross-reference",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Military recall cross-reference against the only signed supplied base text",
+        "checked": [
+          "coverage.notes.31",
+          "census.military_recall_previous_agreement"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Article 137 states no amount, rate or duration. The previous agreements that it incorporates are not supplied, so the recall calculation remains unverified."
+        ],
+        "outcome": "needs_follow_up"
       }
     ]
   },
@@ -3763,7 +3789,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "6fe778158d86675205d19c8c8caa57b8a72a4a8365f74495163139b269472705",
+    "source_hash": "5a3a286db165e8b0b0072644a97cd14be1b215f61ac8e76a13fdd4648c92f42b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
