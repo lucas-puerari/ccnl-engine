@@ -1909,7 +1909,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "61b3923c759729dbc3b0df5bc304e33c609633572d2af80ba2a93cbe40f1f972",
+    "source_hash": "949c931bc134f7d695172c2100d920df1bcbd79530b5b2e3d9a6a665264270c4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5169,6 +5169,27 @@
         ],
         "findings": [
           "Full-service 3A1 receives EUR 966.60 once; it is prorated for paid service and part-time and included in TFR but excluded from other contractual institutes. No computed rule yet."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-vertical-leave-gap",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.annual_leave_part_time_vertical"
+        ],
+        "scope": "Compared the vertical leave census row with signed art. 38 c. 2(a), p. 93, at 2026-12-27T18:24:10+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "A three-day week still accrues 20 rather than the signed 12 days. No computed entitlement is claimed; horizontal part-time must not be reduced."
         ],
         "outcome": "flagged"
       }

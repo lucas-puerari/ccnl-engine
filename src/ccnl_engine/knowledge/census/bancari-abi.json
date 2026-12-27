@@ -67,15 +67,15 @@
       "institute": "annual_leave",
       "variant": "part_time_vertical",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 38 comma 2"
+        "document_id": "cnel-221747",
+        "section": "Art. 38 c. 2(a), signed PDF p. 93"
       },
       "discriminant": "part_time_vertical",
       "rule": "ccnl/bancari-abi:annual_leave",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Prorate leave days to scheduled days for vertical/mixed part-time. Add variant-specific test."
+      "remediation": "Signed art. 38 c. 2(a), PDF p. 93: \"il computo delle ferie viene effettuato proporzionando previamente lo scaglione annuale dell’interessato al minor numero di giornate lavorative mediamente prestate nella settimana\". A three-day, 22.2-hour week at 3A1 yields 20 * 3 / 5 = 12 days, but the existing ferie accrual returns 20. The generic hourly ratio must not reduce ferie days for horizontal part-time; add a vertical-only rule and test before claiming implementation."
     },
     {
       "id": "annual_leave_quadri",

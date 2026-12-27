@@ -92,10 +92,10 @@
     {
       "id": "annual_leave",
       "variant": "part_time_vertical",
-      "clause": "Art. 38 comma 2 lettera a",
+      "clause": "Art. 38 c. 2(a)",
       "text": 0,
-      "page": 57,
-      "quote": "il computo delle ferie viene effettuato proporzionando previamente lo scaglio-\n              ne annuale dell’interessato al minor numero di giornate lavorative mediamente prestate",
+      "page": 93,
+      "quote": "il computo delle ferie viene effettuato proporzionando previamente lo scaglione annuale dell’interessato al minor numero di giornate lavorative mediamente prestate nella settimana",
       "requirement_ids": [
         "annual_leave_part_time_vertical"
       ]
