@@ -502,7 +502,7 @@
       "calculation": "late_pay_interest",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Signed base Art. 20 c. 2, PDF p. 46: \"Nel caso che l'azienda, per fatto da essa dipendente e al di fuori dei casi di contestazione ritardi di oltre 10 giorni il pagamento, decorreranno di pieno diritto gli interessi nella misura del 5% in più del tasso ufficiale di sconto, con decorrenza dalla scadenza di cui al comma precedente\". The due date is set at each firm and a delay can only be known after the payroll run pays the wages due. Interest is a consequence of an employer breach, not an item of regular payroll."
+      "remediation": "Signed base Art. 20 c. 2, PDF p. 46: \"Nel caso che l'azienda, per fatto da essa dipendente e al di fuori dei casi di contestazione ritardi di oltre 10 giorni il pagamento, decorreranno di pieno diritto gli interessi nella misura del 5% in più del tasso ufficiale di sconto, con decorrenza dalla scadenza di cui al comma precedente\". The due date is set at each firm and a delay can only be known after the payroll run pays the wages due. Interest is a consequence of an employer breach, not an item of regular payroll. The same clause also says \"inoltre il lavoratore avrà facoltà di risolvere il rapporto di lavoro con diritto alla corresponsione del TFR e della indennità di mancato preavviso\": after a qualifying delay the worker may terminate and claim BOTH TFR and notice indemnity. The indemnity depends on the worker's applicable notice term and wage, and is not included in the monthly interest calculation."
     },
     {
       "id": "marriage_leave_all",
