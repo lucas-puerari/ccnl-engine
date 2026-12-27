@@ -14,6 +14,7 @@ from functools import partial
 import pytest
 
 from ccnl_engine.events import PieceworkEvent
+from ccnl_engine.inputs import IndividualElement
 from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
 from tests.knowledge.ccnl_engine.federmeccanica_cases import run as _run
 
@@ -50,3 +51,18 @@ def test_the_90_percent_of_the_quarter_before(average: str, least: str) -> None:
     )
 
     assert paid(run(event), "_piecework_minimum") == Decimal(least)
+
+
+def test_eighty_percent_of_the_lost_profit_is_retained() -> None:
+    """Art. 22 c. 22: 100 lost yields 80 monthly, 9/12 x 80 in September's 13th."""
+    retained = IndividualElement("ad_personam_cottimo", Decimal(100) * Decimal("0.80"))
+    for thirteenth in (False, True):
+        held = run(elements=(retained,), thirteenth=thirteenth)
+        plain = run(thirteenth=thirteenth)
+
+        expected = Decimal(60) if thirteenth else Decimal(80)
+        assert held.period_gross - plain.period_gross == expected
+        assert sum(
+            (i.amount for i in held.pay_items if "ad_personam_cottimo" in i.item_id),
+            Decimal(0),
+        ) == expected

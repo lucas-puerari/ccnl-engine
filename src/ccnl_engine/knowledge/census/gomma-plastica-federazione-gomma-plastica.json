@@ -1013,9 +1013,11 @@
       "discriminant": "retained_80_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 22 c. 22 variant retained_80_percent and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_piecework_text.py::test_eighty_percent_of_the_lost_profit_is_retained"
+      ],
+      "remediation": "Signed base Art. 22 cc. 22-24, PDF p. 49; Art. 19 p. 45 and Art. 57 p. 87. The caller states the average three-year loss and the qualified move; pass 80% as an IndividualElement with extra_months and tfr_relevant."
     },
     {
       "id": "seniority_biennial_levels",
