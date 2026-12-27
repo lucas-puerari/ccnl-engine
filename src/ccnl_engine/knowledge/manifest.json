@@ -3698,7 +3698,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "5174dd2067224b4679bafa416f4f44bb7008420699b618bdc45fc232175f79c4",
+      "source_hash": "6b9982973edececb6ef841fd965b577390070dc62722a7dc00369a20d3441526",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/gomma-plastica-federazione-gomma-plastica.json.gz",

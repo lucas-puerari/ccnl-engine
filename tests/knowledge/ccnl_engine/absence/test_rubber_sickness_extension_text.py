@@ -64,8 +64,9 @@ def test_groups_one_two_full_then_two_thirds_then_half() -> None:
         assert [b.steps[0].integration_rate for b in sick.cumulation.bands] == [
             Decimal("0.6667")
         ] * 3
-    assert (Decimal("1614.73") / 26 * 2 / 3).quantize(Decimal("0.01")) == Decimal("41.40")
-    assert (Decimal("1614.73") / 26 / 2).quantize(Decimal("0.01")) == Decimal("31.05")
+    daily = Decimal("1614.73") / 26
+    assert (daily * 2 / 3).quantize(Decimal("0.01")) == Decimal("41.40")
+    assert (daily / 2).quantize(Decimal("0.01")) == Decimal("31.05")
 
 
 def test_group_three_uncovered_only_half_pay() -> None:
