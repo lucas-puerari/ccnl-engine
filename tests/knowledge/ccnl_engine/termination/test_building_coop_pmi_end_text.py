@@ -191,6 +191,13 @@ def test_the_notice_of_an_impiegato_who_leaves(
     assert read == terms
 
 
+@pytest.mark.parametrize(("ccnl", "level"), [(_CO, "5"), (_CO, "7"), (_PM, "5")])
+def test_an_operaio_of_a_high_level_has_the_days(ccnl: str, level: str) -> None:
+    """Arts. 32: every operaio, those "di 5° livello e superiori" too."""
+    assert length(ccnl, level, 36, _OPERAIO, _RESIGNATION) == (0, 7)
+    assert length(ccnl, level, 48, _OPERAIO, _RESIGNATION) == (0, 10)
+
+
 def test_the_fourth_level_of_the_cooperatives_has_the_notice_of_the_fifth() -> None:
     """2022 p. 19: "gli impiegati di quarto livello", a month and a half.
 

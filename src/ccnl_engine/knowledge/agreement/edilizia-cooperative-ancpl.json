@@ -113,12 +113,12 @@
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL_MONTHS: the impiegati and quadri are paid 14 months, the tredicesima of Art. 96 (by 20 December) and the premio annuo of Art. 97 (1 July to 30 June, paid on 30 June); the operai 12, their ferie and gratifica natalizia being the 18.5% accrued with the Cassa Edile (Art. 58). A run that states no category is paid as an impiegato."
+        "text": "ADDITIONAL_MONTHS: the impiegati and quadri are paid 14 months, the tredicesima of Art. 96 (by 20 December) and the premio annuo of Art. 97 (1 July to 30 June, paid on 30 June); the operai 12, their ferie and gratifica natalizia being the 18.5% accrued with the Cassa Edile (Art. 58). A run that states no category is paid as an impiegato. The premio annuo is for the impiegato 'non in prova'."
       },
       {
         "kind": "info",
         "capability": "bilateral_funds",
-        "text": "CASSA EDILE: the operai are paid by the hour (Art. 51: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 46 bis in cash and the 18.5% of Art. 58 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Cassa Edile, 14.2% of the base withheld from the net pay (Allegato C); both on the Art. 64 point 3 elements of the ordinary hours and of the 8 hours of each holiday of Art. 57 point 3, never on the EVR, the mensa, the trasporto, the reperibilità, the tools and the driving allowance (their lists of exclusions). The run pays the contributions the national texts fix (parameters.health_funds, on Art. 64 point 3): 2.25% of the Cassa (1.875% the cooperative, 0.375% the operaio, 2018 p. 11), the quota nazionale of 0.22221% each (Art. 74), training and safety 1% and qualification 0.20% (2022 p. 5), prepensionamenti 0.20% (2018 p. 15), and the employment fund 0.10%, suspended for 2026 and 2027 by the accord of 8 October 2025 (ANCE coordinated text, PDF pp. 330-332), which the cooperative associations signed. A cooperative not registered leaves them out of EmployerProfile.contractual_funds. Territorial contributions (quota territoriale, RLST and others) are stated with BilateralFundEvent."
+        "text": "CASSA EDILE: the operai are paid by the hour (Art. 51: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 46 bis in cash and the 18.5% of Art. 58 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Cassa Edile, 14.2% of the base withheld from the net pay (Allegato C); both on the Art. 64 point 3 elements of the ordinary hours and of the 8 hours of each holiday of Art. 57 point 3, never on the EVR, the mensa, the trasporto, the reperibilità, the tools and the driving allowance (their lists of exclusions). The run pays the contributions the national texts fix (parameters.health_funds, on Art. 64 point 3): 2.25% of the Cassa (1.875% the cooperative, 0.375% the operaio, 2018 p. 11), the quota nazionale of 0.22221% each (Art. 74), training and safety 1% and qualification 0.20% (2022 p. 5), prepensionamenti 0.20% (2018 p. 15), and the employment fund 0.10%, suspended for 2026 and 2027 by the accord of 8 October 2025 (ANCE coordinated text, PDF pp. 330-332), which the cooperative associations signed. A cooperative not registered leaves them out of EmployerProfile.contractual_funds. Territorial contributions (quota territoriale, RLST and others) are stated with BilateralFundEvent. The base of the 0.10% has the minimi in force on 1 July 2018 (2018 p. 16); the run would take those of the month from 2028, when the contribution starts again: to be changed before then. DECLARED LIMIT: a migrant who on request joins the rest hours to the summer or winter closure is paid the 4.95% of those months when he takes the hours (Art. 20 of 2010, p. 29): the run pays the same sum month by month."
       },
       {
         "kind": "info",
@@ -131,7 +131,7 @@
       },
       {
         "kind": "source",
-        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
+        "text": "APPRENTICE SENIORITY: the texts read rule no amount apart for the apprentices. They accrue the seniority increments of their level like the qualified workers, our reading: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1; parameters.seniority_increments.apprentice_level_amount)."
       },
       {
         "kind": "info",
@@ -166,7 +166,7 @@
       {
         "kind": "info",
         "capability": "base_salary",
-        "text": "ALLOWANCES BY ROLE (Employment.roles): cassa 8% of minimo and contingenza (Art. 86) and galleria 25.82 (Art. 88 b), outside the overtime hour. PERSONALE DIRETTIVO (Art. 82): the indennità 'potrà essere riconosciuta', from 10% to 35% of minimo and contingenza, by a company or territorial accord: the employer states the sum agreed as a company or territorial SecondLevelElement of code 'indennita_direttivo', which stays out of the overtime and Saturday hour and in the 13th and the premio annuo. The indennità di funzione of a quadro (170.00, Art. 15 of the renewal of 2010) is in the overtime and Saturday hour: Art. 90 names n. 7 of Art. 80. No clause gives a caposquadra or a graduate a supplement (Art. 14)."
+        "text": "ALLOWANCES BY ROLE (Employment.roles): cassa 8% of minimo and contingenza (Art. 86) and galleria 25.82 (Art. 88 b), outside the overtime hour. Both are of the impiegati: the cassa for who normally handles money and answers for the errors, the galleria for who works there continuously in the conditions of the operai, absorbed by a superminimo not of merit. The employer names neither role for an operaio, whose gallery work is a HardshipWorkEvent. PERSONALE DIRETTIVO (Art. 82): the indennità 'potrà essere riconosciuta', from 10% to 35% of minimo and contingenza, by a company or territorial accord: the employer states the sum agreed as a company or territorial SecondLevelElement of code 'indennita_direttivo', which stays out of the overtime and Saturday hour and in the 13th and the premio annuo. The indennità di funzione of a quadro (170.00, Art. 15 of the renewal of 2010) is in the overtime and Saturday hour: Art. 90 names n. 7 of Art. 80. No clause gives a caposquadra or a graduate a supplement (Art. 14)."
       },
       {
         "kind": "info",
@@ -181,12 +181,12 @@
       {
         "kind": "info",
         "capability": "injury",
-        "text": "INJURY OF THE OPERAI (Art. 67, text of 2004). The day of the injury is paid by law; the days 1 to 3 have the whole pay of Art. 64 point 3: 'una prestazione collaterale della Cassa Edile [...] tale da garantire la retribuzione di cui al punto 3)', which the cooperative advances with the part of INAIL and gets back from the Cassa. DECLARED READING on who pays: the run has the whole of it as pay of the cooperative; the other reading, the coefficient 0.2538 alone from the day after the injury as in the other building CCNLs, gives 19.88 less for each of the three days at level 3, 59.65 at most for an injury. From the 4th day the coefficient 0.2538 and from the 91st 0.0574 on a seventh of the weekly hours for every day INAIL pays; INAIL's own part is advanced. No coefficient in the probation, the percentages only."
+        "text": "INJURY OF THE OPERAI (Art. 67, text of 2004). The day of the injury is paid by law; the days 1 to 3 have the whole pay of Art. 64 point 3: 'una prestazione collaterale della Cassa Edile [...] tale da garantire la retribuzione di cui al punto 3)', which the cooperative advances with the part of INAIL and gets back from the Cassa. DECLARED READING on who pays: the run has the whole of it as pay of the cooperative; the other reading, the coefficient 0.2538 alone from the day after the injury as in the other building CCNLs, gives 19.88 less for each of the three days at level 3, 59.65 at most for an injury. From the 4th day the coefficient 0.2538 and from the 91st 0.0574 on a seventh of the weekly hours for every day INAIL pays; INAIL's own part is advanced. No coefficient in the probation, the percentages only. An injury in the probation gives the same treatment only once the probation is passed and the operaio confirmed: the run pays nothing in the probation, and the employer states the sum due at the confirmation as an element of the worker."
       },
       {
         "kind": "info",
         "capability": "marriage_leave",
-        "text": "MARRIAGE LEAVE OF THE OPERAI (Art. 68): fifteen days in the calendar, whose hours of normal work the caller counts in PeriodFacts.ordinary_hours_worked: the clause gives them the pay of Art. 64 point 3 with the 4.95% and the 18.5% ('sono equiparate alle ore di lavoro normale contrattuale'). The EDR of those hours stays paid (4.78 for 80 hours), more than the clause: a declared simplification. PAID LEAVES in general (assemblies, study, exams, safety delegates, union office): their hours are counted in the hours of the month in the same way."
+        "text": "MARRIAGE LEAVE OF THE OPERAI (Art. 68, 'all'operaio non in prova'): fifteen days in the calendar, whose hours of normal work the caller counts in PeriodFacts.ordinary_hours_worked: the clause gives them the pay of Art. 64 point 3 with the 4.95% and the 18.5% ('sono equiparate alle ore di lavoro normale contrattuale'). The EDR of those hours stays paid (4.78 for 80 hours), more than the clause: a declared simplification. PAID LEAVES in general (assemblies, study, exams, safety delegates, union office): their hours are counted in the hours of the month in the same way."
       },
       {
         "kind": "info",
@@ -201,7 +201,7 @@
       {
         "kind": "info",
         "capability": "hardship_allowance",
-        "text": "HARDSHIP (Arts. 60 and 63): stated by the caller with HardshipWorkEvent, on the hour of Art. 64 point 3, the higher rate absorbing the lower but for the rain. Differences from the industry kept as printed: wells from 3.50 to 10 metres 17% (19%), gallery lining at most 20% (26%), electric and telephone lines 15% (code linee_elettriche). In galleries, seagoing work, mountain and malaria zones and the local hardship the rate is the one the provincial agreement sets: the caller states it. Impiegati in the mountains, in caissons and galleries have the rate of the operai on the elements of Art. 88: stated as an element."
+        "text": "HARDSHIP (Arts. 60 and 63): stated by the caller with HardshipWorkEvent, on the hour of Art. 64 point 3, the higher rate absorbing the lower but for the rain. Differences from the industry kept as printed: wells from 3.50 to 10 metres 17% (19%), gallery lining at most 20% (26%), electric and telephone lines 15% (code linee_elettriche). In galleries, seagoing work, mountain and malaria zones and the local hardship the rate is the one the provincial agreement sets: the caller states it. Impiegati in the mountains and in caissons have the rate of the operai on the elements of Art. 88: stated as an element; in galleries they have the 25.82 of the role lavori_galleria."
       },
       {
         "kind": "info",
@@ -216,11 +216,16 @@
       {
         "kind": "info",
         "capability": "bilateral_funds",
-        "text": "A.P.E. (Art. 69; accord of 3 March 2022, PDF p. 12): the firm pays the Cassa the rate of the province, set for all the building CCNLs of the Casse by the accord of 8 October 2025, which the cooperative associations signed; computed when the caller names the province of the work. The benefit is paid to the operaio by the Cassa."
+        "text": "A.P.E. (Art. 69; accord of 3 March 2022, PDF p. 12): the firm pays the Cassa the rate of the region, or the lower one of the province, set for all the building CCNLs of the Casse by the accord of 8 October 2025, which the cooperative associations signed; computed when the caller names the province of the work. The benefit is paid to the operaio by the Cassa."
       },
       {
         "kind": "info",
         "text": "RIGHTS: study leave 150 hours in three years (Art. 27); a fine of at most three hours (Art. 31), whose proceeds go to the Cassa Edile; union dues by delegation every month (Art. 74). An impiegato dismissed in the probation is paid to the half or the end of the month (accord of 2022, PDF p. 16); one who leaves, for the days served (declared reading). A late salary of an impiegato bears interest of the law plus 2% after ten days: a sum that arises after the run."
+      },
+      {
+        "kind": "info",
+        "capability": "base_salary",
+        "text": "PREMIO DI INGRESSO NEL SETTORE (accord of 3 March 2022, Allegato 5, PDF p. 10): from 1 March 2022, 100 euro once to an operaio under 29 at his first entry into the sector, at the end of 12 months with the same firm, outside every pay institute and the TFR ('Il suddetto premio, pari a 100 euro, sarà erogato una tantum, al termine dei predetti 12 mesi'). The run does not know the first entry into the sector: the employer states the premio with a BonusEvent in the month the 12 months end."
       }
     ]
   },
@@ -1096,6 +1101,34 @@
         ],
         "findings": [
           "The run paid the 4.95% whole in the weeks of these shifts: a fifty-second of the 88 hours is now absorbed, 19.22 a week at level 3."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-edilizia-cooperative-ancpl-after-reading",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The points a second model found wrong or incomplete in the whole reading of the agreement, settled on the texts of 2004, 2008, 2010, 2018 and 2022.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
+            "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148259",
+            "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5"
+          }
+        ],
+        "findings": [
+          "An operaio of level 5 or above had the notice in months of the impiegati: he has 7 or 10 working days (Art. 32, 2022 p. 18; Art. 43 names operai of those levels).",
+          "The premio di ingresso of 100 euro (2022 p. 10) was in no note and in no census row: added, stated by the employer.",
+          "The night rates of the operai, 28% and 12%, are in the table of 2008 p. 15, lost in its text layer and read on the image.",
+          "Wording of the notes on the apprentices' increments, the roles of the impiegati, the galleries, the injury in the probation, the sick pay past one illness and the base of the 0.10%."
         ]
       }
     ]
@@ -6242,7 +6275,7 @@
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/212523",
     "verification_status": "unverified",
-    "source_hash": "e3784442498cb72f5ac774e630f3db6d6b19ea161e17e40bf66d918177e87522",
+    "source_hash": "b2e7a2462365c436fb8a9dddba30880dfd33b4d28796ab889af393e02c4bc61a",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -7740,7 +7773,7 @@
           "section": "Art. 99 Trattamento in caso di malattia (impiegati)",
           "quote": "1) per l'anzianità di servizio fino a 2 anni compiuti: conservazione del posto e corresponsione dell'intero trattamento economico per mesi 6; 2) per anzianità di servizio da oltre 2 anni fino a 6 anni compiuti: conservazione del posto per mesi 9 e corresponsione dell'intero trattamento economico per i primi 6 mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a 6 anni compiuti: conservazione del posto per mesi 12 e corresponsione dell'intero trattamento economico per i primi 6 mesi, del 75% per i successivi 3 mesi e del 50% per i restanti mesi. Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 per un periodo di 15 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3)."
         },
-        "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); a day within the aggregate but past the illness's own comporto is not paid, as Art. 99 sets no pay for it. The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 99 measures it on nn. 1 to 9 of art. 80: out of it are the indennità sostitutiva di mensa and the trasporto, which the list does not name and falls under 'ogni altra indennità avente carattere specifico' (n. 14), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 87-88, 97, read on the images). The EDR is in neither list and stays in the sick pay. Nothing is due in the probation (after_probation): 'All’impiegato in prova colpito da malattia non compete il trattamento del presente articolo' (art. 99). A missed medical check (art. 24, PDF p. 34) takes the employer's pay of the first 10 days of the illness and half of the later ones, but for the days of a hospital stay and those an earlier check confirmed; the pay of a month already closed is not taken back by the run.",
+        "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); the three months of the aggregate past the months of one illness are paid in full (extra_steps): Art. 99 sets no pay for them, a declared reading that favours the worker. The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 99 measures it on nn. 1 to 9 of art. 80: out of it are the indennità sostitutiva di mensa and the trasporto, which the list does not name and falls under 'ogni altra indennità avente carattere specifico' (n. 14), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 87-88, 97, read on the images). The EDR is in neither list and stays in the sick pay. Nothing is due in the probation (after_probation): 'All’impiegato in prova colpito da malattia non compete il trattamento del presente articolo' (art. 99). A missed medical check (art. 24, PDF p. 34) takes the employer's pay of the first 10 days of the illness and half of the later ones, but for the days of a hospital stay and those an earlier check confirmed; the pay of a month already closed is not taken back by the run.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -7951,7 +7984,7 @@
             "section": "Art. 99 Trattamento in caso di malattia (impiegati)",
             "quote": "1) per l'anzianità di servizio fino a 2 anni compiuti: conservazione del posto e corresponsione dell'intero trattamento economico per mesi 6; 2) per anzianità di servizio da oltre 2 anni fino a 6 anni compiuti: conservazione del posto per mesi 9 e corresponsione dell'intero trattamento economico per i primi 6 mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a 6 anni compiuti: conservazione del posto per mesi 12 e corresponsione dell'intero trattamento economico per i primi 6 mesi, del 75% per i successivi 3 mesi e del 50% per i restanti mesi. Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 per un periodo di 15 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3)."
           },
-          "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); a day within the aggregate but past the illness's own comporto is not paid, as Art. 99 sets no pay for it. The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 99 measures it on nn. 1 to 9 of art. 80: out of it are the indennità sostitutiva di mensa and the trasporto, which the list does not name and falls under 'ogni altra indennità avente carattere specifico' (n. 14), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 87-88, 97, read on the images). The EDR is in neither list and stays in the sick pay. Nothing is due in the probation (after_probation): 'All’impiegato in prova colpito da malattia non compete il trattamento del presente articolo' (art. 99). A missed medical check (art. 24, PDF p. 34) takes the employer's pay of the first 10 days of the illness and half of the later ones, but for the days of a hospital stay and those an earlier check confirmed; the pay of a month already closed is not taken back by the run.",
+          "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); the three months of the aggregate past the months of one illness are paid in full (extra_steps): Art. 99 sets no pay for them, a declared reading that favours the worker. The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 99 measures it on nn. 1 to 9 of art. 80: out of it are the indennità sostitutiva di mensa and the trasporto, which the list does not name and falls under 'ogni altra indennità avente carattere specifico' (n. 14), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 87-88, 97, read on the images). The EDR is in neither list and stays in the sick pay. Nothing is due in the probation (after_probation): 'All’impiegato in prova colpito da malattia non compete il trattamento del presente articolo' (art. 99). A missed medical check (art. 24, PDF p. 34) takes the employer's pay of the first 10 days of the illness and half of the later ones, but for the days of a hospital stay and those an earlier check confirmed; the pay of a month already closed is not taken back by the run.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -8059,7 +8092,7 @@
             "section": "Art. 99 Trattamento in caso di malattia (impiegati)",
             "quote": "1) per l'anzianità di servizio fino a 2 anni compiuti: conservazione del posto e corresponsione dell'intero trattamento economico per mesi 6; 2) per anzianità di servizio da oltre 2 anni fino a 6 anni compiuti: conservazione del posto per mesi 9 e corresponsione dell'intero trattamento economico per i primi 6 mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a 6 anni compiuti: conservazione del posto per mesi 12 e corresponsione dell'intero trattamento economico per i primi 6 mesi, del 75% per i successivi 3 mesi e del 50% per i restanti mesi. Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 per un periodo di 15 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3)."
           },
-          "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); a day within the aggregate but past the illness's own comporto is not paid, as Art. 99 sets no pay for it. The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 99 measures it on nn. 1 to 9 of art. 80: out of it are the indennità sostitutiva di mensa and the trasporto, which the list does not name and falls under 'ogni altra indennità avente carattere specifico' (n. 14), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 87-88, 97, read on the images). The EDR is in neither list and stays in the sick pay. Nothing is due in the probation (after_probation): 'All’impiegato in prova colpito da malattia non compete il trattamento del presente articolo' (art. 99). A missed medical check (art. 24, PDF p. 34) takes the employer's pay of the first 10 days of the illness and half of the later ones, but for the days of a hospital stay and those an earlier check confirmed; the pay of a month already closed is not taken back by the run.",
+          "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); the three months of the aggregate past the months of one illness are paid in full (extra_steps): Art. 99 sets no pay for them, a declared reading that favours the worker. The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 99 measures it on nn. 1 to 9 of art. 80: out of it are the indennità sostitutiva di mensa and the trasporto, which the list does not name and falls under 'ogni altra indennità avente carattere specifico' (n. 14), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 87-88, 97, read on the images). The EDR is in neither list and stays in the sick pay. Nothing is due in the probation (after_probation): 'All’impiegato in prova colpito da malattia non compete il trattamento del presente articolo' (art. 99). A missed medical check (art. 24, PDF p. 34) takes the employer's pay of the first 10 days of the illness and half of the later ones, but for the days of a hospital stay and those an earlier check confirmed; the pay of a month already closed is not taken back by the run.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -8239,6 +8272,10 @@
             "2",
             "3",
             "4",
+            "5",
+            "6",
+            "7",
+            "8",
             "D1"
           ],
           "categories": [
@@ -8259,6 +8296,10 @@
             "2",
             "3",
             "4",
+            "5",
+            "6",
+            "7",
+            "8",
             "D1"
           ],
           "categories": [
@@ -8284,7 +8325,11 @@
             "dismissal"
           ],
           "up_to_months": 60,
-          "months": 2
+          "months": 2,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8298,7 +8343,11 @@
             "dismissal"
           ],
           "up_to_months": 120,
-          "months": 3
+          "months": 3,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8311,7 +8360,11 @@
           "causes": [
             "dismissal"
           ],
-          "months": 4
+          "months": 4,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8325,7 +8378,11 @@
             "resignation"
           ],
           "up_to_months": 60,
-          "months": 1
+          "months": 1,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8339,7 +8396,11 @@
             "resignation"
           ],
           "up_to_months": 120,
-          "months": 2
+          "months": 2,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8352,7 +8413,11 @@
           "causes": [
             "resignation"
           ],
-          "months": 3
+          "months": 3,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8363,7 +8428,11 @@
           ],
           "up_to_months": 60,
           "months": 1,
-          "days": 15
+          "days": 15,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8373,7 +8442,11 @@
             "dismissal"
           ],
           "up_to_months": 120,
-          "months": 2
+          "months": 2,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8382,7 +8455,11 @@
           "causes": [
             "dismissal"
           ],
-          "months": 3
+          "months": 3,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8392,7 +8469,11 @@
             "resignation"
           ],
           "up_to_months": 120,
-          "months": 1
+          "months": 1,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8401,7 +8482,11 @@
           "causes": [
             "resignation"
           ],
-          "months": 2
+          "months": 2,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8558,7 +8643,7 @@
           "section": "Allegato 13, Preavviso di licenziamento e di dimissioni, impiegati",
           "quote": "mesi due per gli impiegati di prima categoria super e di prima categoria; — mesi uno e mezzo per gli impiegati di seconda categoria e gli impiegati di quarto livello; [...] In caso di dimissioni i termini suddetti sono stabiliti come segue: [...] termini di cui sopra decorrono dalla metà o dalla fine di ciascun mese"
         },
-        "transformation": "First category super and first: levels 7 and 6 (and 8, which the annex does not name: DECLARED READING); second category and fourth level: 5 and 4; third and fourth: 3, 2 and 1. A resignation has its own terms, no longer the half of those of Art. 101. The annex names Art. 71 of the industry; the accord brings the text of the cooperatives into line with it (PDF p. 2).",
+        "transformation": "First category super and first: levels 7 and 6 (and 8, which the annex does not name: DECLARED READING); second category and fourth level: 5 and 4; third and fourth: 3, 2 and 1. A resignation has its own terms, no longer the half of those of Art. 101. The annex names Art. 71 of the industry; the accord brings the text of the cooperatives into line with it (PDF p. 2). An operaio has the days of Art. 32 at every level: Art. 43 names 'operai di 5° livello e superiori' (corrected on 2026-12-27: from level 5 they had the months of the impiegati).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -9097,7 +9182,7 @@
           "section": "Art. 90 Lavoro straordinario, notturno e festivo (impiegati)",
           "quote": "Qualora venga richiesta all'impiegato occasionalmente ed improvvisamente una prestazione straordinaria, dopo che questi abbia lasciato l'ufficio o il cantiere al termine del proprio orario normale di servizio, è dovuto, in aggiunta a quanto spettante per la prestazione straordinaria stessa, un trattamento economico pari a due ore di lavoro a regime normale se la prestazione viene effettuata in ore diurne ed a tre ore se la prestazione viene effettuata in ore notturne."
         },
-        "transformation": "Two hours by day, three at night, at the hourly quota of the overtime without its premium; occasional, so out of the TFR.",
+        "transformation": "Two hours by day, three at night, at the hourly quota of the overtime without its premium; occasional, so out of the TFR. For the impiegato alone ('Qualora venga richiesta all'impiegato'): the employer does not state the event for an operaio.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",

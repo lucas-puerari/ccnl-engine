@@ -78,7 +78,7 @@
       },
       {
         "kind": "source",
-        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
+        "text": "APPRENTICE SENIORITY: the texts read rule no amount apart for the apprentices. They accrue the seniority increments of their level like the qualified workers, our reading: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1; parameters.seniority_increments.apprentice_level_amount)."
       },
       {
         "kind": "info",
@@ -5904,7 +5904,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
     "verification_status": "verified",
-    "source_hash": "81ee5a77626dc3f13d357f5501461b50a69c06008299b740b0939dacd0d671da",
+    "source_hash": "97df1790f04d178b7cd75df340a418a38395bb5c9621e3126cd164497c663bcc",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -8007,6 +8007,7 @@
             "2",
             "3",
             "4",
+            "5",
             "D1"
           ],
           "categories": [
@@ -8026,6 +8027,7 @@
             "2",
             "3",
             "4",
+            "5",
             "D1"
           ],
           "categories": [
@@ -8112,7 +8114,10 @@
           ],
           "up_to_months": 60,
           "months": 1,
-          "days": 15
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ]
         },
         {
           "levels": [
@@ -8122,7 +8127,10 @@
             "dismissal"
           ],
           "up_to_months": 120,
-          "months": 2
+          "months": 2,
+          "categories": [
+            "impiegato"
+          ]
         },
         {
           "levels": [
@@ -8131,7 +8139,10 @@
           "causes": [
             "dismissal"
           ],
-          "months": 3
+          "months": 3,
+          "categories": [
+            "impiegato"
+          ]
         },
         {
           "levels": [
@@ -8141,7 +8152,10 @@
             "resignation"
           ],
           "up_to_months": 60,
-          "days": 22
+          "days": 22,
+          "categories": [
+            "impiegato"
+          ]
         },
         {
           "levels": [
@@ -8151,7 +8165,10 @@
             "resignation"
           ],
           "up_to_months": 120,
-          "months": 1
+          "months": 1,
+          "categories": [
+            "impiegato"
+          ]
         },
         {
           "levels": [
@@ -8161,7 +8178,10 @@
             "resignation"
           ],
           "months": 1,
-          "days": 15
+          "days": 15,
+          "categories": [
+            "impiegato"
+          ]
         },
         {
           "levels": [
@@ -8346,7 +8366,7 @@
           "section": "Art. 32 (operai) e art. 71 (impiegati) - Preavviso",
           "quote": "I termini di cui sopra decorrono dalla metà o dalla fine di ciascun mese, considerandosi come maggior termine di preavviso i giorni eventualmente intercorrenti tra la effettiva comunicazione e la metà o la fine del mese. In caso di dimissioni i termini suddetti sono ridotti alla metà."
         },
-        "transformation": "Art. 32 (p. 66): operai one week up to three years of uninterrupted service and ten calendar days beyond, for either cause, from any day. Art. 71 (pp. 99-100): impiegati of levels 7 and 6 2, 3, 4 months up to 5 years, up to 10 and beyond; of levels 5 and 4 1 1/2, 2, 3; of levels 3, 2 and 1 1, 1 1/2, 2; halved on resignation, a half day rounded down (22 days for 1 1/2 months, by the decision of 13 December). The months run from the next 1st or 16th and the days before it add to the notice (first_or_sixteenth_with_gap). Levels 1 to 4 hold operai and impiegati, so their bands name the category; levels 5 to 7 are impiegati (level 7 the quadri).",
+        "transformation": "Art. 32 (p. 66): operai one week up to three years of uninterrupted service and ten calendar days beyond, for either cause, from any day. Art. 71 (pp. 99-100): impiegati of levels 7 and 6 2, 3, 4 months up to 5 years, up to 10 and beyond; of levels 5 and 4 1 1/2, 2, 3; of levels 3, 2 and 1 1, 1 1/2, 2; halved on resignation, a half day rounded down (22 days for 1 1/2 months, by the decision of 13 December). The months run from the next 1st or 16th and the days before it add to the notice (first_or_sixteenth_with_gap). Levels 1 to 5 hold operai and impiegati, so their bands name the category; at level 5 too, which the apprentices of group 1 reach (Art. 94 H, p. 164; corrected on 2026-12-27: they had the months of the impiegati); levels 6 and 7 are impiegati (level 7 the quadri).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -10057,6 +10077,27 @@
           "The hardship, the rail site, the transfers, the piecework, the study leave, the fines and the dues had no rule.",
           "The untaken leave paid at the end was in the TFR base.",
           "The custodians of row b) had no level."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-notice-fifth",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The notice of an operaio of level 5, against Arts. 32 and 94 H.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
+        "findings": [
+          "An operaio of level 5 had the months of the impiegati: he has a week or ten days, as every operaio."
         ]
       }
     ],
