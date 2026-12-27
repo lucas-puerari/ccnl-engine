@@ -1817,7 +1817,7 @@
           }
         ],
         "findings": [
-          "Five ferie days on EUR 100 monthly average pay EUR 23.12; five ROL hours pay EUR 2.89."
+          "Art. 14 requires inclusion but states neither the leave-day nor hourly conversion divisor. DECLARED worker-favourable reading: 21.625 working days and 173 hours; on EUR 100 average five ferie days pay EUR 23.12 versus EUR 20.00 at 25 days, and five ROL hours EUR 2.89 versus EUR 2.78 at 180 hours. Both comparisons are conditional, not additional ordinary wages."
         ],
         "outcome": "confirmed"
       },
@@ -6900,7 +6900,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "0d6c03ee93d273b57164f789f861f83d77ebae3d0112e71333a6181599d8629e",
+    "source_hash": "e31c43a93f16a5d410e5504dd2b3aeafad6d609871f2177d52dc1866784054dd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10873,7 +10873,7 @@
         "section": "Art. 14, Computo delle maggiorazioni per il lavoro a turni; Art. 19 c. 2; Art. 57",
         "quote": "Per i lavoratori che prestano normalmente la loro opera a turni avvicendati, le maggiorazioni di cui al 4° comma, punto 7) dell'art. 12 ed all'art. 13 saranno computate nella retribuzione agli effetti delle festività, delle ferie, della tredicesima mensilità, del trattamento di malattia o di infortunio e dei riposi aggiuntivi di cui all'art.9, sulla base della maggiorazione media realizzata negli ultimi dodici mesi. Restano salvi altri eventuali periodi di riferimento aziendalmente concordati."
       },
-      "transformation": "A stated EUR 100 monthly average pays five working days of ferie at 100 * 5 / 21.625 = EUR 23.12, or five hours of additional ROL rest at 100 * 5 / 173 = EUR 2.89. Only a CCNL with this explicit field pays the average on taken leave.",
+      "transformation": "A stated EUR 100 monthly average pays five working days of ferie at 100 * 5 / 21.625 = EUR 23.12, or five hours of additional ROL rest at 100 * 5 / 173 = EUR 2.89. The signed words require inclusion, not these divisors. DECLARED worker-favourable 21.625 working-day and 173-hour conversion for stated schedules, versus 25 days (EUR 20.00 for five) and 180 hours (EUR 2.78 for five); the current five-day amounts are EUR 23.12 and EUR 2.89. Only a CCNL with this explicit field pays the average on taken leave.",
       "extraction": {
         "method": "ai",
         "model": "gpt-6-sol",
