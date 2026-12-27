@@ -1977,6 +1977,28 @@
         "limitations": [],
         "rules": []
       }
+    },
+    {
+      "id": "termination_just_cause_dismissal_no_notice",
+      "institute": "termination_just_cause",
+      "variant": "dismissal_no_notice",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 138 - Recesso, p. 96"
+      },
+      "discriminant": "dismissal_no_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.21",
+      "calculation": "Notice indemnity EUR 0 for dismissal for just cause.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_a_dismissal_for_just_cause_has_no_notice_indemnity"
+      ],
+      "remediation": "Recheck art. 138 and the termination test if the notice clause changes.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
     }
   ]
 }

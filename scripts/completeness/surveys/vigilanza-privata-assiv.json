@@ -1084,6 +1084,17 @@
         "unpaid_family_leave_serious_reasons"
       ],
       "quote": "resta esclusa la maturazione della retribuzione, di tutti gli istituti contrattuali e di legge, ivi compresa l’anzianità di servizio."
+    },
+    {
+      "id": "termination_just_cause",
+      "variant": "dismissal_no_notice",
+      "clause": "Art. 138 - Recesso",
+      "text": 4,
+      "page": 96,
+      "quote": "senza preavviso, per giusta causa;",
+      "requirement_ids": [
+        "termination_just_cause_dismissal_no_notice"
+      ]
     }
   ],
   "exclusions": [

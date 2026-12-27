@@ -56,6 +56,7 @@ def _due(
     hired: date,
     cause: TerminationCause = TerminationCause.DISMISSAL,
     case: NaspiCase | None = None,
+    just_cause: bool = False,
 ) -> CalculationDecision:
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -72,7 +73,7 @@ def _due(
                     hired,
                     _ACT,
                     cause,
-                    None if case else False,
+                    None if case else just_cause,
                     naspi_case=case,
                 ),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
@@ -83,8 +84,9 @@ def _due(
             facts=PeriodFacts(events=(NoticeIndemnityEvent(_ACT),)),
         )
     )
-    (due,) = (d for d in result.decisions if d.reason_code == "notice_indemnity_due")
-    return due
+    code = "notice_not_owed" if just_cause else "notice_indemnity_due"
+    (decision,) = (d for d in result.decisions if d.reason_code == code)
+    return decision
 
 
 @pytest.mark.parametrize(
@@ -112,6 +114,12 @@ def test_the_band_of_the_level_and_the_service(
 
     assert due.inputs["notice_first_day"] == "2026-03-16"
     assert due.inputs["notice_last_day"] == last_day
+
+
+def test_a_dismissal_for_just_cause_has_no_notice_indemnity() -> None:
+    """2013 art. 138 p. 96: 'senza preavviso, per giusta causa'."""
+    result = _due("4", date(2014, 1, 1), just_cause=True)
+    assert result.amount == 0
 
 
 def test_a_protected_resignation_is_paid_the_notice() -> None:

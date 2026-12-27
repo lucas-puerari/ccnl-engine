@@ -250,6 +250,11 @@
       {
         "kind": "info",
         "text": "PAID MARRIAGE LEAVE (2023 renewal PDF p. 23, Congedo per matrimonio, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e): \"Il personale, che non sia in periodo di prova, ha diritto ad un congedo straordinario retribuito di quindici giorni di calendario per contrarre matrimonio o unione civile.\" Transformation: Pay fifteen calendar days for an employee outside probation; no unpaid absence. The caller verifies the qualifying event and sends no unpaid AbsenceEvent; ordinary fixed pay and accrual continue."
+      },
+      {
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "JUST-CAUSE DISMISSAL (2013 PDF p. 96, art. 138, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79): \"senza preavviso, per giusta causa;\" Transformation: employer dismissal for just cause is without a notice period or its indemnity; caller supplies EmploymentPeriod.just_cause=True. No NoticeIndemnityEvent is owed."
       }
     ]
   },
@@ -1015,6 +1020,28 @@
         ],
         "findings": [
           "Full ordinary pay remains when a qualifying paid leave is authorised; an unpaid absence would wrongly subtract EUR 56.50 for one day at level 4 in April 2026. Eligibility, including no marriage leave during probation, must be checked by the caller."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-163722-gpt-assiv-just-cause",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 138 p. 96, termination for just cause and notice.",
+        "checked": [
+          "coverage.notes.21",
+          "census.termination_just_cause_dismissal_no_notice"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Dismissal for just cause has no notice indemnity; employee resignation with just cause and death require a separate source-grounded treatment."
         ],
         "outcome": "confirmed"
       }
@@ -3048,7 +3075,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "eaf096dc71892e97c7f44be794e95ca71cbe9ddf16485bd06b5300b6e168f1d3",
+    "source_hash": "9767c4cef9daac47a3ace1b2ca2aac22c6c33c37d16df95e4ee30b743212b802",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
