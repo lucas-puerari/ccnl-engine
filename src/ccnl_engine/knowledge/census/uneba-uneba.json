@@ -1303,7 +1303,7 @@
         "section": "Art. 18"
       },
       "discriminant": "20pct_40pct",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.notice",
+      "rule": "ccnl/uneba-uneba:fixed-term",
       "calculation": "fixed_term_extension",
       "state": "implemented",
       "scenarios": [
@@ -1320,7 +1320,7 @@
         "section": "Art. 18 lett. g"
       },
       "discriminant": "overrun",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.notice",
+      "rule": "ccnl/uneba-uneba:fixed-term",
       "calculation": "fixed_term",
       "state": "implemented",
       "scenarios": [
@@ -2078,13 +2078,11 @@
         "section": "Art. 17"
       },
       "discriminant": "levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#work_rules.notice",
+      "rule": "ccnl/uneba-uneba:probation",
       "calculation": "probation",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_an_end_in_the_probation"
-      ],
-      "remediation": "Recheck art. 17 (PDF p. 25): the days of service, from 120 to 45, move no amount; the caller states the last day (EmploymentPeriod.probation_until), and an end within it has no notice."
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 17 (PDF p. 25): 'La durata del periodo di prova non potrà superare i seguenti limiti': the days of service, from 120 to 45, move no amount: the probation is paid as the rest of the service, and the caller states its last day (EmploymentPeriod.probation_until)."
     },
     {
       "id": "probation_payout_accruals",
@@ -2443,9 +2441,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_uneba_sickness_text.py::test_days_one_to_seventeen_reach_ninety_per_cent"
+        "tests/knowledge/ccnl_engine/sickness/test_uneba_sickness_text.py::test_days_one_to_seventeen_reach_ninety_per_cent",
+        "tests/knowledge/ccnl_engine/sickness/test_uneba_sickness_text.py::test_what_inps_denies_is_not_topped_up"
       ],
-      "remediation": "Recheck art. 69 at the next renewal"
+      "remediation": "Recheck art. 69 (PDF pp. 75-76). DECLARED READING: the first three days keep their 90% when INPS denies the illness, 160.22 at level 4S for three working days."
     },
     {
       "id": "study_leave_annual",
@@ -2581,11 +2580,14 @@
         "section": "Art. 79"
       },
       "discriminant": "employee_105",
-      "rule": "ccnl/uneba-uneba:supplementary_pension",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 79 (PDF p. 84): 'Gli oneri a carico dell’Ente di cui al presente articolo sono dovuti esclusivamente nei confronti del fondo che le parti individueranno di comune accordo.': no text we hold names the fund, so the 1.05% of each side is not owed yet. The size when a fund is chosen: 16.20 a month from each at level 4S."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_uneba_laborfonds_text.py::test_a_member_of_laborfonds[4-parts0]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_uneba_laborfonds_text.py::test_a_member_of_laborfonds[5-parts1]"
+      ],
+      "remediation": "Recheck art. 79 (PDF pp. 83-84) and the Laborfonds sheet when either changes. No agreement was found that names the national fund the clause waits for: its members, outside Trentino-Alto Adige, have no 1.05% of the employer until then."
     },
     {
       "id": "supplementary_pension_fund_105",
@@ -2596,11 +2598,14 @@
         "section": "Art. 79"
       },
       "discriminant": "fund_105",
-      "rule": "ccnl/uneba-uneba:supplementary_pension",
+      "rule": "src/ccnl_engine/knowledge/agreement/uneba-uneba.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 79 (PDF p. 84): 'Gli oneri a carico dell’Ente di cui al presente articolo sono dovuti esclusivamente nei confronti del fondo che le parti individueranno di comune accordo.': no text we hold names the fund, so the 1.05% of each side is not owed yet. The size when a fund is chosen: 16.20 a month from each at level 4S."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_uneba_laborfonds_text.py::test_a_member_of_laborfonds[4-parts0]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_uneba_laborfonds_text.py::test_a_member_of_laborfonds[5-parts1]"
+      ],
+      "remediation": "Recheck art. 79 (PDF pp. 83-84) and the Laborfonds sheet when either changes. No agreement was found that names the national fund the clause waits for: its members, outside Trentino-Alto Adige, have no 1.05% of the employer until then."
     },
     {
       "id": "termination_notice_apprentice_end",
@@ -2877,7 +2882,7 @@
       "calculation": "training_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 36 (PDF p. 46): 'il 50% delle ore necessarie al conseguimento dei crediti formativi dell’anno sarà a carico delle Istituzioni': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own. The hours past the working time are the caller's overtime."
+      "remediation": "Art. 36 (PDF p. 46): 'il 50% delle ore necessarie al conseguimento dei crediti formativi dell’anno sarà a carico delle Istituzioni': a paid leave of a monthly-paid worker: the month's pay runs on unchanged and the ratei accrue, so the run needs no event and computes nothing of its own."
     },
     {
       "id": "travel_allowance_diaria",
