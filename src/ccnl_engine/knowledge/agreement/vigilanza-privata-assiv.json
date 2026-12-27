@@ -1271,6 +1271,28 @@
           "January 2026 level 4 minimum EUR 1418.88 gives EUR 14.19; current April minimum EUR 1468.88 would wrongly withhold EUR 14.69, an error of EUR 0.50 each payment."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-170023-gpt-assiv-maternity",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Five calendar months of compulsory maternity, 2023 replacement p. 40.",
+        "checked": [
+          "work_rules.insured_absence.maternity",
+          "census.maternity_leave_net_full_pay"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "The signed replacement promises a top-up to whole net daily pay, including supplementary monthly entitlements, for five months."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -3302,7 +3324,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "52b3c79d5f504bac5eab9367dafe28cb65ecca99d9cf11b87b6dd6171dc66c90",
+    "source_hash": "6ed27003189b3a551c78be9137d855414778d9bedcc65a4fccc8a0c1d5b53bff",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4067,6 +4089,37 @@
         },
         "integration_rate": "1",
         "net_basis": true
+      },
+      "maternity": {
+        "integration_rate": "1",
+        "integration_months": 5,
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+              "title": "Renewal 30 May 2023, replacement articles, CNEL 229029",
+              "kind": "altro",
+              "url": "https://www.cnel.it/Archivio-Contratti",
+              "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+            },
+            "page": "40",
+            "section": "Articolo ... - Congedo di maternità e paternità (1)-(2)",
+            "quote": "la lavoratrice ha diritto, per un periodo di cinque mesi, ad un’integrazione dell’indennità a carico dell’INPS, da corrispondersi dal datore di lavoro, a proprio carico, in modo da raggiungere complessivamente la misura del cento per cento della retribuzione giornaliera netta cui avrebbe avuto diritto in caso di normale svolgimento del rapporto, salvo che l’indennità economica dell’INPS non raggiunga un importo superiore, ivi comprese le mensilità supplementari."
+          },
+          "transformation": "For the first five calendar months of compulsory maternity, advance INPS and top up to 100% of daily net normal wage, never subtracting an INPS share greater than normal wage. Count supplementary months in the normal wage target.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "effective_from": "2023-06-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-vigilanza-privata-assiv-night-travel-parental"
+          }
+        }
       }
     },
     "sunday_holidays": {
