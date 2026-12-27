@@ -1909,7 +1909,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "7b21d1e8e7edffef9e434cfaf269a7b1bb6b40b29be934b8f630786a13e17191",
+    "source_hash": "47adaf8be5b9fb46a71c2ee17447b69c666aac8ad44ec90c22754934b7fd9243",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5276,6 +5276,28 @@
           "A whole unpaid March at 3A1 withholds the full EUR 2,742.34, not 22 isolated daily rates. Duration limits and accrual still need rules; the row remains absent."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-foc-payee-audit",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.foc_employer_grants",
+          "census.foc_post_employment_support"
+        ],
+        "scope": "Re-audited the coordinated signed PDF pp. 41-80, especially art. 35 cc. 7-22 on pp. 70-76, at 2026-12-27T18:37:27+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Employer hiring grants go directly from FOC to the firm; post-employment support goes from FOC to an unemployed former worker. Neither is salary paid by a current employer. The separate national wage-bridge and paid-training clauses on pp. 77-78 remain open."
+        ],
+        "outcome": "verified"
       }
     ]
   }

@@ -563,6 +563,24 @@
       ]
     },
     {
+      "id": "foc_grant",
+      "variant": "employer_only",
+      "clause": "Art. 35 c. 9",
+      "text": 0,
+      "page": 71,
+      "quote": "Fondo direttamente all'impresa interessata, al supera-",
+      "requirement_ids": ["foc_employer_grants"]
+    },
+    {
+      "id": "foc_support",
+      "variant": "direct_fund_payment",
+      "clause": "Art. 35 c. 16",
+      "text": 0,
+      "page": 74,
+      "quote": "il F.O.C. eroga ai soggetti stessi le seguenti prestazioni:",
+      "requirement_ids": ["foc_post_employment_support"]
+    },
+    {
       "id": "health_fund",
       "variant": "qd3_qd4",
       "clause": "Art. 71",

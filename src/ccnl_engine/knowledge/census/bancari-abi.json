@@ -761,6 +761,36 @@
       "remediation": "Allow certified violence leave by the hour or day for full-time and part-time workers, with applicable statutory indemnity and four-month current ceiling; test hours, days and part-time."
     },
     {
+      "id": "foc_employer_grants",
+      "institute": "foc_grant",
+      "variant": "employer_only",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 35 cc. 7-11 and 21, signed PDF pp. 70-72, 75"
+      },
+      "discriminant": "employer_only",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes",
+      "calculation": "foc_grant",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 35 c. 9, signed PDF p. 71: 'Fondo direttamente all'impresa interessata, al supera-'. The line continues 'mento del periodo di prova da parte della lavoratrice/lavoratore assunto.' The signed rule makes the employer, not the employee, the beneficiary of EUR 3,500-4,500 per year and the additional employer grants in cc. 10-11, 21. These are not payroll pay items. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76. Do not confuse these grants with the employee incentive of art. 55."
+    },
+    {
+      "id": "foc_post_employment_support",
+      "institute": "foc_support",
+      "variant": "direct_fund_payment",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 35 cc. 16-19, signed PDF pp. 73-75"
+      },
+      "discriminant": "direct_fund_payment",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes",
+      "calculation": "foc_support",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 35 c. 16, signed PDF p. 74: 'il F.O.C. eroga ai soggetti stessi le seguenti prestazioni:' and '€ 2.000 lordi mensili', '€ 2.500 lordi mensili', '€ 3.000 lordi mensili' (three distinct salary bands). Paid directly by the fund to a former worker who has exhausted emergency support, not by an employer on a current payroll; no employer pay item. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+    },
+    {
       "id": "health_fund_qd3_qd4",
       "institute": "health_fund",
       "variant": "qd3_qd4",
