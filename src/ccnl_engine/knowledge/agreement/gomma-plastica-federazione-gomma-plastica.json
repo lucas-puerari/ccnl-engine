@@ -2357,6 +2357,22 @@
           "DECLARED READING: for an employer dismissal of a group 1/2 worker beyond the initial service-month exception, 'fino alla metà o alla fine del mese in corso' pays until the 15th or end of the month, not merely a fixed half-month quota regardless of the actual termination day. At F EUR 2,021.12 in January 2026, dismissal on 10 January pays EUR 1,010.56 through the 15th versus EUR 643.08 for seven worked weekdays (EUR 367.48 more). The competing fixed half-month reading coincides here in amount but can differ with calendar and schedule; no such uplift for resignations or group 3. Apprentices have their own probation duration, but the clause does not expressly decide applicability of this payment rule; no unsupported blanket exclusion is inferred."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-hardship-location-conditions",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed Art. 27 pp. 58–59 at 2026-12-27T18:52:32+01:00; settle 2-notes-and-rows 20.",
+        "checked": [
+          "census.hardship_location_group_1"
+        ],
+        "sources": [],
+        "findings": [
+          "Art. 27 applies only to Gruppo 1 and requires both no lodging and no adequate public transport to the centres, the nearest centre at least 5 km away, and no employer transport. Corrected the incomplete census sentence. No nationally fixed euro amount: at D EUR 2,162.08 basic monthly pay before and after; a hypothetical locally agreed EUR 50 indemnity yields EUR 2,212.08 only on proof of every condition, not automatically."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -6772,7 +6788,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "099a19f20a58fbe8eb103134e6a7fd19e9b8b68f35210368f19ac209310600b9",
+    "source_hash": "cdd1b4be724669862a618cf6639fc00ad1f49aef82b35493c6449f18b552e304",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
