@@ -76,7 +76,7 @@ def test_rotating_night(level: str, premium: str) -> None:
 )
 def test_worked_holiday(level: str, gross: str) -> None:
     """Art. 29 and 29 bis: 40% wood and 50% stone plus the hours."""
-    event = HolidayWorkEvent(_DAY, hours=Decimal(8))
+    event = HolidayWorkEvent(date(2026, 1, 6), hours=Decimal(8))
     assert _difference(level, event) == Decimal(gross)
 
 
@@ -119,6 +119,20 @@ def test_forty_hour_week_half_time(level: str, half: str) -> None:
     )
 
 
+def test_stone_festive_work_with_compensatory_rest() -> None:
+    """Art. 29 bis p. 32: 1718.71 / 174 * 8 * 12% = EUR 9.48.
+
+    This is holiday work with a replacement rest, not an ordinary Sunday
+    whose contractual rest is scheduled on another day.
+    """
+    event = HolidayWorkEvent(
+        date(2026, 1, 6),
+        hours=Decimal(8),
+        kind=HolidayWorkKind.HOLIDAY_COMPENSATORY_REST,
+    )
+    assert _difference("5", event) == Decimal("9.48")
+
+
 def test_stone_sixth_day_overtime() -> None:
     """Art. 29 bis: (1718.71 / 174) * (2 * 1.28 + 2 * 1.50).
 
@@ -131,6 +145,24 @@ def test_stone_sixth_day_overtime() -> None:
         daily_hours_before=Decimal(0),
     )
     assert _difference("5", event) == Decimal("54.92")
+
+
+def test_wood_first_four_extra_weekday_hours() -> None:
+    """Art. 27 p. 31: EUR 1639.71 / 174 * 4 * 1.25 = EUR 47.12."""
+    event = OvertimeEvent(_DAY, hours=Decimal(4), weekly_hours_before=Decimal(40))
+    assert _difference("D", event) == Decimal("47.12")
+
+
+def test_wood_after_forty_four_weekday_hours() -> None:
+    """Art. 29 p. 32: EUR 1639.71 / 174 * 2 * 1.28 = EUR 24.12."""
+    event = OvertimeEvent(_DAY, hours=Decimal(2), weekly_hours_before=Decimal(44))
+    assert _difference("D", event) == Decimal("24.12")
+
+
+def test_stone_ordinary_overtime_does_not_take_wood_tier() -> None:
+    """Art. 29 bis p. 32: EUR 1718.71 / 174 * 4 * 1.28 = EUR 50.57."""
+    event = OvertimeEvent(_DAY, hours=Decimal(4), weekly_hours_before=Decimal(40))
+    assert _difference("5", event) == Decimal("50.57")
 
 
 def test_wood_weekday_overtime() -> None:

@@ -1017,6 +1017,39 @@
       "requirement_ids": [
         "workplace_injury_wood_and_stone"
       ]
+    },
+    {
+      "id": "holiday_work",
+      "variant": "wood_ordinary",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 32,
+      "quote": "- lavoro festivo 40%;",
+      "requirement_ids": [
+        "holiday_work_wood_ordinary"
+      ]
+    },
+    {
+      "id": "holiday_work",
+      "variant": "stone_ordinary",
+      "clause": "Art. 29 bis",
+      "text": 0,
+      "page": 32,
+      "quote": "- lavoro festivo: 50%",
+      "requirement_ids": [
+        "holiday_work_stone_ordinary"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "wood_41_to_44",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 31,
+      "quote": "Per ogni ora di lavoro prestata dal lavoratore oltre l'orario settimanale sopra indicato e sino a 44\nore settimanali, in aggiunta alla normale retribuzione, l'azienda corrisponderà, ai soli effetti\ncontrattuali, una maggiorazione del 25% sulla retribuzione, globale di fatto.",
+      "requirement_ids": [
+        "overtime_wood_41_to_44"
+      ]
     }
   ],
   "exclusions": [

@@ -625,7 +625,10 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_weekday_overtime"
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_weekday_overtime",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_first_four_extra_weekday_hours",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_after_forty_four_weekday_hours",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_ordinary_overtime_does_not_take_wood_tier"
       ],
       "remediation": ""
     },
@@ -1036,7 +1039,8 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_sunday_on_weekly_rest[5-118.53]"
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_sunday_on_weekly_rest[5-118.53]",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_festive_work_with_compensatory_rest"
       ],
       "remediation": ""
     },
@@ -1394,6 +1398,58 @@
         "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_legno_and_lapidei"
       ],
       "remediation": "Recheck art. 49 at the next renewal"
+    },
+    {
+      "id": "holiday_work_wood_ordinary",
+      "institute": "holiday_work",
+      "variant": "wood_ordinary",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 29"
+      },
+      "discriminant": "wood_ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_worked_holiday[D-105.55]"
+      ],
+      "remediation": ""
+    },
+    {
+      "id": "holiday_work_stone_ordinary",
+      "institute": "holiday_work",
+      "variant": "stone_ordinary",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 29 bis"
+      },
+      "discriminant": "stone_ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_worked_holiday[5-118.53]"
+      ],
+      "remediation": ""
+    },
+    {
+      "id": "overtime_wood_41_to_44",
+      "institute": "overtime",
+      "variant": "wood_41_to_44",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 27"
+      },
+      "discriminant": "wood_41_to_44",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_first_four_extra_weekday_hours",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_ordinary_overtime_does_not_take_wood_tier"
+      ],
+      "remediation": ""
     }
   ]
 }

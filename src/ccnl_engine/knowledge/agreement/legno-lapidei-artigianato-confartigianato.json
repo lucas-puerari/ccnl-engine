@@ -756,7 +756,9 @@
           "wood D weekday overtime at 28%",
           "stone 5 sixth-day first two and subsequent two overtime hours",
           "40-hour standard and half-time minimum for wood D and stone 5",
-          "employer-to-fund payments separated from employee pay"
+          "employer-to-fund payments separated from employee pay",
+          "wood D weekday hours 41 to 44 at 25% and above 44 at 28%, stone 5 control at 28%",
+          "stone 5 festive work with compensatory rest at 12%, separate from Sunday on the weekly rest day"
         ],
         "sources": [
           {
@@ -767,7 +769,8 @@
         "findings": [
           "2014 CCNL PDF p. 32 arts. 29 and 29 bis specify separate night and festive rates by sector. Sunday on the weekly rest day is festive, but a worker whose rest is elsewhere is excluded. Eleven hourly and salary cases passed.",
           "2014 CCNL PDF p. 31 art. 27 specifies 25% for wood hours 41 to 44, distinct from art. 29 ordinary 28%; the missing tier is still open.",
-          "2014 CCNL PDF p. 18 art. 18 states the employer SAN.ARTI. contribution of EUR 10.42 per month; 2022 renewal p. 2 incorporates an unavailable 2021 bilateral accord, so current bilateral amounts are unknown."
+          "2014 CCNL PDF p. 18 art. 18 states the employer SAN.ARTI. contribution of EUR 10.42 per month; 2022 renewal p. 2 incorporates an unavailable 2021 bilateral accord, so current bilateral amounts are unknown.",
+          "Art. 27 PDF p. 31 states a 25% premium for the first four hours beyond 40 in wood; art. 29 p. 32 returns to 28% for other ordinary overtime. Art. 29 bis p. 32 states 12% for festive work with compensatory rest in stone. Added and tested distinct sector bands."
         ],
         "outcome": "flagged"
       }
@@ -6235,7 +6238,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "cf44a9e9892dd9728790ce5c396533e724d2dd89ee5b65968cd8b3241b54fae0",
+    "source_hash": "b14570ae7379f6ae535ab358614ad4305c3b9b85964be5a22ea9a501e311f0f7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6469,6 +6472,102 @@
             "lapidei"
           ],
           "hour_threshold_per_day": 2
+        },
+        {
+          "code": "OT_LEGNO_AFTER_40",
+          "description": "Wood: weekly hours beyond 40, ordinary weekday",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "value": "0.25",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-f060-83",
+                "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+              },
+              "page": "31",
+              "section": "Art. 27, supplementary work",
+              "quote": "Per ogni ora di lavoro prestata dal lavoratore oltre l'orario settimanale sopra indicato e sino a 44\nore settimanali, in aggiunta alla normale retribuzione, l'azienda corrisponderà, ai soli effetti\ncontrattuali, una maggiorazione del 25% sulla retribuzione, globale di fatto."
+            },
+            "transformation": "For the wood subsector alone, 0.25 premium for weekday hours above 40 weekly hours; pay the hour as well. Weekly hours must be stated to select the tier.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2014-03-25",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+            }
+          },
+          "subsectors": [
+            "legno"
+          ],
+          "hour_threshold_per_week": 40
+        },
+        {
+          "code": "OT_LEGNO_AFTER_44",
+          "description": "Wood: weekly hours beyond 44, ordinary weekday",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-01",
+                "value": "0.28",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-f060-83",
+                "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+              },
+              "page": "32",
+              "section": "Art. 29, ordinary overtime",
+              "quote": "- lavoro straordinario 28%;"
+            },
+            "transformation": "For the wood subsector alone, 0.28 premium for weekday hours above 44 weekly hours; pay the hour as well. Weekly hours must be stated to select the tier.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2014-03-25",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+            }
+          },
+          "subsectors": [
+            "legno"
+          ],
+          "hour_threshold_per_week": 44
         }
       ],
       "hourly_base_provenance": {
