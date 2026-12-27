@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "6d1045bc9c91c70a8f0e72438b01805ce6cf473ea2138f64cfb340eeace0aeeb",
+    "source_hash": "4f1a5c469995e8a32869a69a45364b036adcc4c8b0e3b202f50ecdd9b42eb10d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4472,6 +4472,31 @@
           "No monetary disciplinary fine is authorised by the exhaustive list on p. 123. A suspension of up to ten days without pay is authorised and remains unimplemented."
         ],
         "outcome": "verified"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-audit-121-160",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.meal_voucher_standard",
+          "census.risk_allowance_absence_over_month",
+          "census.annual_leave_areas",
+          "census.annual_leave_quadri",
+          "census.leave_ex_holidays_unused"
+        ],
+        "scope": "Audited signed coordinated pages 121 through 160 at 2026-12-27T17:17:00+01:00, replacing five stale unsigned citations.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Cash risk absent over one month except ferie or illness; meal voucher EUR 4 per qualifying day; QD annual leave 26 days and area service boundaries still not computed. Unused ex-holiday permits settle by February. Missing clauses are tracked page by page outside the worktree."
+        ],
+        "outcome": "flagged"
       }
     ]
   }

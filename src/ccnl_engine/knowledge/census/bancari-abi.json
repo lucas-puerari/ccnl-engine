@@ -7,15 +7,15 @@
       "institute": "annual_leave",
       "variant": "areas",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 60 comma 2"
+        "document_id": "cnel-221747",
+        "section": "Art. 60 c. 2, signed PDF p. 153"
       },
       "discriminant": "areas",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules",
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle work_rules.leave_rules.entitlement_tiers uses 60/120 months but text says oltre 5/10 anni; 3A4 early 22 days is missing. Correct thresholds/variant; collect test."
+      "remediation": "Art. 60 c. 2, signed PDF p. 153: \"da oltre 5 e sino a 10 anni di anzianità giorni 22 lavorativi\". Bundle work_rules.leave_rules.entitlement_tiers uses 60/120 months but text says oltre 5/10 anni; 3A4 early 22 days is missing. Correct thresholds/variant; collect test."
     },
     {
       "id": "annual_leave_employer_recall_expenses",
@@ -82,15 +82,15 @@
       "institute": "annual_leave",
       "variant": "quadri",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 60 comma 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 60 c. 3, signed PDF p. 153"
       },
       "discriminant": "quadri",
       "rule": "ccnl/bancari-abi:annual_leave",
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add QD1-QD4 26 days and first-year accrual; bundle only has area tiers. Collect test."
+      "remediation": "Art. 60 c. 3, signed PDF p. 153: \"il periodo annuale di ferie è fissato in 26 giorni.\". Add QD1-QD4 26 days and first-year accrual; bundle only has area tiers. Collect test."
     },
     {
       "id": "annual_leave_sickness_absence",
@@ -823,15 +823,15 @@
       "institute": "leave",
       "variant": "ex_holidays_unused",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 61 comma 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 61 c. 3, signed PDF p. 156"
       },
       "discriminant": "ex_holidays_unused",
       "rule": "ccnl/bancari-abi:leave",
       "calculation": "leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay unused ex-holiday permits by February at 1/360 annual salary per day. Add variant-specific test."
+      "remediation": "Art. 61 c. 3, signed PDF p. 156: \"viene liquidata la corrispondente retribuzione sulla base dell’ultima mensilità percepita nell’anno di competenza secondo il comune criterio (1/360 della retribuzione annua per ogni giornata), entro la fine di febbraio dell’anno successivo.\". Pay unused ex-holiday permits by February at 1/360 annual salary per day. Add variant-specific test."
     },
     {
       "id": "leave_family_hospital",
@@ -1078,15 +1078,15 @@
       "institute": "meal_voucher",
       "variant": "standard",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 54"
+        "document_id": "cnel-221747",
+        "section": "Art. 54 c. 1, signed PDF p. 134"
       },
       "discriminant": "standard",
       "rule": "ccnl/bancari-abi:meal_voucher",
       "calculation": "meal_voucher",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add EUR 4 meal voucher per qualifying shift with QD3/QD4 and mission exceptions; collect test."
+      "remediation": "Art. 54 c. 1, signed PDF p. 134: \"un buono giornaliero per la consumazione del pasto di € 4,00.\". Add EUR 4 meal voucher per qualifying shift with QD3/QD4 and mission exceptions; collect test."
     },
     {
       "id": "night_work_annex_night_shift",
@@ -1683,15 +1683,15 @@
       "institute": "risk_allowance",
       "variant": "absence_over_month",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 52 comma 2, cash risk during absence"
+        "document_id": "cnel-221747",
+        "section": "Art. 53 c. 2, signed PDF p. 133"
       },
       "discriminant": "absence_over_month",
       "rule": "ccnl/bancari-abi:risk_allowance",
       "calculation": "risk_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Suspend risk allowance when qualifying cash handling ceases or non-vacation/non-sickness absence exceeds one month; retain during protected vacation/sickness; test dates and substitutions."
+      "remediation": "Art. 53 c. 2, signed PDF p. 133: \"non spetta nel caso di assenza dal servizio superiore al mese che non sia dovuta a ferie o a malattia.\". Suspend risk allowance when qualifying cash handling ceases or non-vacation/non-sickness absence exceeds one month; retain during protected vacation/sickness; test dates and substitutions."
     },
     {
       "id": "risk_allowance_cash",

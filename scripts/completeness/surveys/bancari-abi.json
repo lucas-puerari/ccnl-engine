@@ -36,10 +36,10 @@
     {
       "id": "annual_leave",
       "variant": "areas",
-      "clause": "Art. 60 comma 2",
+      "clause": "Art. 60 c. 2",
       "text": 0,
-      "page": 89,
-      "quote": "–– con oltre 10 anni di anzianità giorni 25 lavorativi;",
+      "page": 153,
+      "quote": "da oltre 5 e sino a 10 anni di anzianità giorni 22 lavorativi",
       "requirement_ids": [
         "annual_leave_areas"
       ]
@@ -91,9 +91,9 @@
     {
       "id": "annual_leave",
       "variant": "quadri",
-      "clause": "Art. 60 comma 3",
+      "clause": "Art. 60 c. 3",
       "text": 0,
-      "page": 89,
+      "page": 153,
       "quote": "il periodo annuale di ferie è fissato in 26 giorni.",
       "requirement_ids": [
         "annual_leave_quadri"
@@ -619,10 +619,10 @@
     {
       "id": "leave",
       "variant": "ex_holidays_unused",
-      "clause": "Art. 61 comma 3",
+      "clause": "Art. 61 c. 3",
       "text": 0,
-      "page": 91,
-      "quote": "viene liquidata la corrispondente retribuzione sulla base dell’ultima mensili-\n              tà percepita nell’anno di competenza secondo il comune criterio",
+      "page": 156,
+      "quote": "viene liquidata la corrispondente retribuzione sulla base dell’ultima mensilità percepita nell’anno di competenza secondo il comune criterio (1/360 della retribuzione annua per ogni giornata), entro la fine di febbraio dell’anno successivo.",
       "requirement_ids": [
         "leave_ex_holidays_unused"
       ]
@@ -806,10 +806,10 @@
     {
       "id": "meal_voucher",
       "variant": "standard",
-      "clause": "Art. 54",
+      "clause": "Art. 54 c. 1",
       "text": 0,
-      "page": 79,
-      "quote": "un buono giornaliero per la consuma-\n              zione del pasto di € 4,00.",
+      "page": 134,
+      "quote": "un buono giornaliero per la consumazione del pasto di € 4,00.",
       "requirement_ids": [
         "meal_voucher_standard"
       ]
@@ -1224,10 +1224,10 @@
     {
       "id": "risk_allowance",
       "variant": "absence_over_month",
-      "clause": "2019 Art. 52 comma 2, cash risk during absence",
-      "text": 2,
-      "page": 119,
-      "quote": "non spetta nel caso di as-\nsenza dal servizio superiore al mese che non sia dovuta\na ferie o a malattia,",
+      "clause": "Art. 53 c. 2",
+      "text": 0,
+      "page": 133,
+      "quote": "non spetta nel caso di assenza dal servizio superiore al mese che non sia dovuta a ferie o a malattia.",
       "requirement_ids": [
         "risk_allowance_absence_over_month"
       ]
