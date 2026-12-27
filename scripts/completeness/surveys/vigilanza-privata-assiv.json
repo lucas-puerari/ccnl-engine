@@ -1117,6 +1117,28 @@
       "requirement_ids": [
         "relocation_protected_transfer_no_lump_sum"
       ]
+    },
+    {
+      "id": "licence_loss",
+      "variant": "unpaid_suspension_180_calendar_days",
+      "clause": "Art. 120",
+      "text": 4,
+      "page": 82,
+      "quote": "Nel caso di sospensione o di mancato rinnovo del decreto di nomina a guardia particolare giurata e/o della licenza di porto d’ armi, il datore di lavoro potrà sospendere dal servizio e dalla retribuzione il lavoratore.",
+      "requirement_ids": [
+        "licence_loss_unpaid_suspension"
+      ]
+    },
+    {
+      "id": "one_off",
+      "variant": "historical_2013",
+      "clause": "Art. 142",
+      "text": 4,
+      "page": 100,
+      "quote": "una somma a titolo di una tantum del complessivo importo di Euro 450",
+      "requirement_ids": [
+        "one_off_2013_historical"
+      ]
     }
   ],
   "exclusions": [

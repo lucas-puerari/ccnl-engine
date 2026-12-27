@@ -2073,6 +2073,46 @@
         "limitations": [],
         "rules": []
       }
+    },
+    {
+      "id": "licence_loss_unpaid_suspension",
+      "institute": "licence_loss",
+      "variant": "unpaid_suspension_180_calendar_days",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 120"
+      },
+      "discriminant": "unpaid_suspension_180_calendar_days",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "2013 Art. 120, PDF p. 82: \"Nel caso di sospensione o di mancato rinnovo del decreto di nomina a guardia particolare giurata e/o della licenza di porto d’ armi, il datore di lavoro potrà sospendere dal servizio e dalla retribuzione il lavoratore.\". Implement optional unpaid suspension, 180 calendar-day licence deadline and termination without notice after checking both the signed text and payroll absence mechanism.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "one_off_2013_historical",
+      "institute": "one_off",
+      "variant": "historical_2013",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 142"
+      },
+      "discriminant": "historical_2013",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "2013 Art. 142, PDF p. 100: \"una somma a titolo di una tantum del complessivo importo di Euro 450\". Implement the three EUR 150 tranches, in-service eligibility on 1 February 2013, monthly prorating and contractor-change settlement; do not treat as 2023 one-off.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
     }
   ]
 }
