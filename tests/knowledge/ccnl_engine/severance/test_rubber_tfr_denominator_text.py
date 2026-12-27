@@ -14,8 +14,8 @@ from functools import partial
 import pytest
 
 from ccnl_engine import (
-    Employment,
     EmployerProfile,
+    Employment,
     Headcount,
     PayrollEngine,
     PayrollRun,
@@ -31,6 +31,7 @@ from ccnl_engine.inputs import (
     TerminationCause,
     TfrFundBalance,
 )
+from ccnl_engine.period.results import PeriodResult
 from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
 from tests.knowledge.ccnl_engine.federmeccanica_cases import run as _run
 
@@ -59,7 +60,7 @@ def test_earlier_service_is_in_the_fund_stated_by_the_caller() -> None:
     """
     hired = date(1979, 1, 1)
 
-    def ending(fund: TfrFundBalance | None):
+    def ending(fund: TfrFundBalance | None) -> PeriodResult:
         return PayrollEngine.bundled().calculate_period(
             PeriodInput(
                 run=PayrollRun.regular(2026, 1),
@@ -87,9 +88,9 @@ def test_earlier_service_is_in_the_fund_stated_by_the_caller() -> None:
     assert "tfr_fund_unknown" in {issue.code for issue in unknown.issues}
     stated = ending(
         TfrFundBalance(
-            2025, Decimal("60000"), revaluations=Decimal(0), advances=Decimal(0)
+            2025, Decimal(60000), revaluations=Decimal(0), advances=Decimal(0)
         )
     )
     assert "tfr_fund_unknown" not in {issue.code for issue in stated.issues}
     (decision,) = (d for d in stated.decisions if d.capability == "tfr_revaluation")
-    assert decision.inputs["fund"] == Decimal("60000")
+    assert decision.inputs["fund"] == Decimal(60000)
