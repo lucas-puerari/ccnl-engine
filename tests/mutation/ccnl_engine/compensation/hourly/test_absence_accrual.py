@@ -139,8 +139,8 @@ def test_cna_injury_bands_and_no_deduction() -> None:
     51.08.  Days 4-11, six working days, 48 hours, 539.53: 7.4% = 39.93,
     net 30.75.  Riposi: the injury day 89.92 x 4.95% = 4.45, days 1-3
     269.77 x 2.97% = 8.01.  The hours not worked are not paid, so the days
-    deduct nothing from the pay.  The TFR base takes the 118.93 of the
-    injury percentages beside the 1,672.30 of the hours worked.
+    deduct nothing from the pay.  The TFR base takes, beside the 1,665.13 of the
+    hours worked, the 80 hours away at the 13.8761 they would have been paid.
     """
     result = _march(_CNA, WorkInjuryEvent(_MONDAY, date(2026, 3, 20)))
     items = _items(result)
@@ -153,7 +153,7 @@ def test_cna_injury_bands_and_no_deduction() -> None:
     assert items["riposi_annui_injury1"] == Decimal("8.01")
     assert "abs" not in items
     (tfr,) = [d for d in result.decisions if d.capability == "tfr"]
-    assert tfr.inputs["base"] == Decimal("1791.23")
+    assert tfr.inputs["base"] == Decimal("2775.22")
 
 
 def test_ancpl_injury_riposi_from_the_injury_day() -> None:

@@ -13,10 +13,6 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.compensation.hourly.base import (
-    hourly_elements,
-    percentage_hourly_base,
-)
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -24,11 +20,8 @@ if TYPE_CHECKING:
 
     from ccnl_engine.absence.insured.weather.inputs import WeatherStopEvent
     from ccnl_engine.absence.insured.weather.models import WeatherStopRules
-    from ccnl_engine.compensation.element.types import MonthlyPayChain
-    from ccnl_engine.compensation.hourly.models import HourlyPercentage
-    from ccnl_engine.compensation.models import Allowance
 
-__all__ = ["StopPay", "hour_pay", "month_hours", "stop_pay"]
+__all__ = ["StopPay", "month_hours", "stop_pay"]
 
 _ZERO = Decimal(0)
 _ONE = Decimal(1)
@@ -56,41 +49,6 @@ class StopPay:
     site_hours: Decimal
     difference: Decimal
     unstated: tuple[date, ...]
-
-
-def hour_pay(
-    chain: MonthlyPayChain,
-    percentages: tuple[HourlyPercentage, ...],
-    divisor: Decimal,
-    day: date,
-    *,
-    in_tfr: bool = False,
-) -> Decimal:
-    """Return the pay of an hour of work, not rounded.
-
-    Args:
-        chain: Full-time pay chain of the worker.
-        percentages: The percentages of the CCNL due on his hours.
-        divisor: Hours the monthly pay is of.
-        day: Competence day.
-        in_tfr: Whether to count only what enters the TFR base.
-
-    Returns:
-        The cash elements over ``divisor``, those quoted by the hour and the
-        percentages.
-    """
-
-    def counted(allowance: Allowance) -> bool:
-        return not allowance.in_kind and (allowance.tfr_relevant or not in_tfr)
-
-    monthly = sum((v for a, v in chain.allowances if counted(a)), _ZERO)
-    pay = (chain.base + chain.seniority + monthly) / divisor
-    pay += hourly_elements(chain, day, counted)
-    for percentage in percentages:
-        if percentage.tfr_relevant or not in_tfr:
-            base = percentage_hourly_base(chain, percentage, divisor, day)
-            pay += base * percentage.rate.value_at(day)
-    return pay
 
 
 def month_hours(day: date, weekly: Decimal, week_days: int, *, whole: bool) -> Decimal:

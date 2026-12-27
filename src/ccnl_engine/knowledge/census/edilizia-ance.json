@@ -2931,9 +2931,12 @@
       "calculation": "maternity",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_whole_leave_maternity_text.py::test_the_building_worker_paid_by_the_hour"
+        "tests/knowledge/ccnl_engine/absence/test_whole_leave_maternity_text.py::test_the_building_worker_paid_by_the_hour",
+        "tests/knowledge/ccnl_engine/absence/test_building_maternity_percentage_text.py::test_a_whole_month_accrues_it[edilizia-ance]",
+        "tests/knowledge/ccnl_engine/absence/test_building_maternity_percentage_text.py::test_part_of_the_month_accrues_the_conventional_net[edilizia-ance]",
+        "tests/knowledge/ccnl_engine/severance/test_hourly_suspension_text.py::test_a_whole_month_on_leave[edilizia-ance]"
       ],
-      "remediation": "100% for the whole compulsory leave, a late birth included. A father in place of the mother is stated with the same event.",
+      "remediation": "100% for the whole compulsory leave, a late birth included. A father in place of the mother is stated with the same event. The operaie accrue the 18.5% in the leave too (Art. 18, PDF p. 19).",
       "origin": "text",
       "links": {
         "limitations": [],

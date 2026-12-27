@@ -257,6 +257,8 @@ def test_the_two_extra_months(ccnl: str, month: str, ten_twelfths: str) -> None:
     [
         (f"{_COOP} 5 impiegato cash_handler_with_error_liability", "CASH", "180.87"),
         (f"{_COOP} 5 impiegato lavori_galleria", "GALLERIA", "25.82"),
+        (f"{_COOP} 1 impiegato cash_handler_with_error_liability", "CASH", "131.92"),
+        (f"{_COOP} 1 impiegato lavori_galleria", "GALLERIA", "25.82"),
         (f"{_COOP} 7Q quadro", "INDENNITA_FUNZIONE", "170.00"),
         (f"{_PMI} 5 impiegato cash_handler_with_error_liability", "CASH", "172.50"),
         (f"{_PMI} 5 impiegato lavori_galleria", "GALLERIA", "25.82"),

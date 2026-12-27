@@ -15,6 +15,7 @@ from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.rules import _level_chain, allowance_in_month
 from ccnl_engine.compensation.models import Allowance
+from ccnl_engine.employment.category.models import WorkerCategory
 from tests.unit.ccnl_engine.builders import _series
 
 _FROM = date(2024, 3, 1)
@@ -75,3 +76,31 @@ def test_federalimentare_edr_enters_the_tfr_base_in_march_2024(
     chain = _level_chain(ccnl, level, 0, frozenset(), as_of, is_apprentice=False)
 
     assert chain.tfr_excluded_total == excluded
+
+
+@pytest.mark.parametrize(
+    ("category", "relevant"),
+    [
+        (WorkerCategory.OPERAIO, False),
+        (WorkerCategory.IMPIEGATO, True),
+        (None, True),
+    ],
+)
+def test_a_category_left_out_never_counts_the_allowance(
+    category: WorkerCategory | None, relevant: bool
+) -> None:
+    """Edilizia artigianato: art. 70 names the EDR, art. 38 (operai) does not."""
+    level = load_ccnl("edilizia-artigianato-cna").level_by_code("3")
+    edr = next(a for a in level.fixed_allowances if a.code == "EDR")
+    paid = allowance_in_month(edr, _FROM, frozenset(), category)
+    assert paid.tfr_relevant is relevant
+    chain = _level_chain(
+        load_ccnl("edilizia-artigianato-cna"),
+        level,
+        0,
+        frozenset(),
+        date(2026, 3, 1),
+        worker_category=category,
+        is_apprentice=False,
+    )
+    assert chain.tfr_excluded_total == (Decimal(0) if relevant else Decimal("10.33"))

@@ -70,7 +70,7 @@
       "calculation": "src/ccnl_engine: annual_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 20 of 2010: when the rest hours are taken, together or later. The 4.95% pays the operai each month and the hours of an impiegato keep their amount whenever taken: no item moves."
+      "remediation": "Art. 20 of 2010 (Allegato 16, p. 29): the rest hours a migrant joins to a closure, or takes in a row to go home, are paid when he takes them, not month by month. The amount is the same, only the month moves: declared in the note on the Cassa Edile."
     },
     {
       "id": "annual_leave_operai_cassa",
@@ -213,7 +213,7 @@
       "calculation": "src/ccnl_engine: base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 14: a graduate or a diplomato enters at least at a level. The caller states the level; the article gives no supplement."
+      "remediation": "Art. 14: a graduate or a diplomato on duties of his degree enters at least at level 5 or 3. The caller states the level; the article gives no supplement."
     },
     {
       "id": "base_salary_higher_duties",
@@ -357,7 +357,7 @@
       "calculation": "src/ccnl_engine: base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Accord of 3 March 2022 (PDF p. 6): the operaio comune with 36 months certified by the Casse Edili, or the qualificato with 48, passes to the level above: the level the caller states. The clause sets no amount."
+      "remediation": "Accord of 3 March 2022 (PDF p. 6): the operaio comune with 36 months certified by the Casse Edili, or the qualificato with 48, 12 of them with the same firm and a course passed that the firm proposed, passes to the level above within 60 days of the certificate: the level the caller states. A new hire with 48 months and the certificates is never an operaio comune. The clause sets no amount."
     },
     {
       "id": "bilateral_funds_ctp_territorial",
@@ -387,7 +387,7 @@
       "calculation": "src/ccnl_engine: bilateral_funds",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 29 bis (accord of 24 June 2008, p. 49): a commission studies a mutual fund for the heavy works; what came of it is the prepensionamenti contribution of 0.20% of the accord of 18 July 2018, the row of that fund. The clause itself sets no rate."
+      "remediation": "Art. 29 bis (accord of 24 June 2008, p. 49) set a cost of 0.10% for the heavy works, for a fund a commission had to study; since 1 October 2018 it is part of the prepensionamenti contribution of 0.20% (accord of 18 July 2018, p. 15), the row of that fund."
     },
     {
       "id": "bilateral_funds_operai_cassa",
@@ -519,7 +519,7 @@
       "calculation": "src/ccnl_engine: board_lodging",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 25: lodging in kind, free, on a site far from any town, and a canteen on request: no money of the payslip."
+      "remediation": "Art. 25: lodging free for who cannot go home because of the distance, on a site far from any town or hard to reach, and meals at cost when twenty workers ask for them: the price withheld is stated by the employer as a personal withholding. No pay of the CCNL."
     },
     {
       "id": "board_lodging_territorial_meals",
@@ -556,6 +556,23 @@
         "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_allowances_in_the_hour[edilizia-cooperative-ancpl 5 impiegato cash_handler_with_error_liability-176.43-8.36]"
       ],
       "remediation": "Recheck Art. 86 (8% of minimo and contingenza)."
+    },
+    {
+      "id": "entry_bonus_operai",
+      "institute": "entry_bonus",
+      "variant": "operai",
+      "source": {
+        "document_id": "edilizia-cooperative-ancpl-2022",
+        "section": "Allegato 5 (2022), premio di ingresso nel settore"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#coverage.notes",
+      "calculation": "src/ccnl_engine: variable_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_entry_premium_has_no_incidence"
+      ],
+      "remediation": "Recheck Allegato 5 of 2022 (PDF p. 10) when a renewal touches it. The first entry, the age and the twelve months are facts of the employer, who states 100 euro as a BonusEvent."
     },
     {
       "id": "evr_cooperative_company_parameters_2010",
@@ -716,7 +733,7 @@
       "calculation": "src/ccnl_engine: late_pay",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 95: interest at the legal discount rate plus two points when the pay is more than ten days late: a claim that arises after the run is due and is measured on the days of delay. The right to leave with the notice indemnity is a resignation with just cause, which the notice pays."
+      "remediation": "Art. 95: interest at the legal discount rate plus two points when the pay is more than fifteen days late (text of 2010, p. 31): a claim that arises after the run is due and is measured on the days of delay. The right to leave with the notice indemnity is a resignation with just cause, which the notice pays."
     },
     {
       "id": "late_wages_interest_office_workers",
@@ -731,7 +748,7 @@
       "calculation": "src/ccnl_engine: late_wages_interest",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 95: interest at the legal discount rate plus two points when the pay is more than ten days late: a claim that arises after the run is due and is measured on the days of delay. The right to leave with the notice indemnity is a resignation with just cause, which the notice pays."
+      "remediation": "Art. 95: interest at the legal discount rate plus two points when the pay is more than fifteen days late (text of 2010, p. 31): a claim that arises after the run is due and is measured on the days of delay. The right to leave with the notice indemnity is a resignation with just cause, which the notice pays."
     },
     {
       "id": "loyalty_bonus_historical_cohort",
@@ -965,7 +982,7 @@
       "calculation": "src/ccnl_engine: paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allegato 17 of 2008: when the rest hours are taken, together or later. The 4.95% pays the operai each month and the hours of an impiegato keep their amount whenever taken: no item moves."
+      "remediation": "Allegato 17 of 2010 (p. 30): the rest hours may be taken in the 24 months after, if the needs of the firm or of the worker kept them from the year. The 4.95% pays the operai each month and the hours of an impiegato keep their amount whenever taken: no item moves."
     },
     {
       "id": "paid_leave_migrant_annual_rest_accumulation",
@@ -980,7 +997,7 @@
       "calculation": "src/ccnl_engine: paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allegato 16 of 2008: when the rest hours are taken, together or later. The 4.95% pays the operai each month and the hours of an impiegato keep their amount whenever taken: no item moves."
+      "remediation": "Art. 20 of 2010 (Allegato 16, p. 29): the rest hours a migrant joins to a closure, or takes in a row to go home, are paid when he takes them, not month by month. The amount is the same, only the month moves: declared in the note on the Cassa Edile."
     },
     {
       "id": "paid_safety_leave_rls",
@@ -1044,7 +1061,7 @@
       "calculation": "src/ccnl_engine: paid_study_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 28: the days of the exams. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
+      "remediation": "Art. 28: the days of the exams and, the two working days before each exam at the university, before the session in the other schools; a university exam is unpaid from its third sitting in an academic year. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
     },
     {
       "id": "paid_union_leave_assembly",
@@ -1267,11 +1284,14 @@
         "section": "Art. 47"
       },
       "discriminant": "six_day_rotating",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "shift_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 47: the 6% is paid (role turni_sei_per_sei, tests test_the_shifts_of_the_cooperatives). OPEN: 'con assorbimento dei riposi annui [...] (1/52 dell'entità annua dei riposi per ogni settimana di lavoro a turno)': the run pays the 4.95% whole, 22.49 a week too much at level 3; it needs a rule that leaves the percentage out for the weeks of these shifts."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_rights_text.py::test_the_shifts_of_the_cooperatives[day_six]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_rights_text.py::test_a_week_of_six_hour_shifts_absorbs_the_rests"
+      ],
+      "remediation": "Recheck Arts. 46 bis and 47 when the text changes."
     },
     {
       "id": "sickness_control_absence",
@@ -1535,11 +1555,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_tfr_of_what_is_left[coop]",
-        "tests/knowledge/ccnl_engine/severance/test_building_cooperative_tfr_text.py::test_the_extra_months_enter_it_whole[premio-annuo]",
-        "tests/knowledge/ccnl_engine/severance/test_building_cooperative_tfr_text.py::test_the_extra_months_enter_it_whole[tredicesima]",
-        "tests/knowledge/ccnl_engine/severance/test_building_cooperative_tfr_text.py::test_the_month_has_no_edr[1]",
-        "tests/knowledge/ccnl_engine/severance/test_building_cooperative_tfr_text.py::test_the_month_has_no_edr[4]",
-        "tests/knowledge/ccnl_engine/severance/test_building_cooperative_tfr_text.py::test_the_month_has_no_edr[8]"
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_the_extra_months_enter_it_whole[premio-annuo]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_the_extra_months_enter_it_whole[tredicesima]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_the_month_has_no_edr[1]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_the_month_has_no_edr[4]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_the_month_has_no_edr[8]"
       ],
       "remediation": "Recheck Art. 36 b)."
     },
@@ -1556,12 +1576,13 @@
       "calculation": "src/ccnl_engine: termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/severance/test_building_cooperative_tfr_text.py::test_the_month_has_no_edr[op]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_the_month_has_no_edr[op]",
         "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[group_a-coop]",
         "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[group_c-coop]",
-        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[overtime-coop]"
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[overtime-coop]",
+        "tests/knowledge/ccnl_engine/severance/test_hourly_suspension_text.py::test_a_whole_month_on_leave[edilizia-cooperative-ancpl]"
       ],
-      "remediation": "Recheck Art. 36 a)."
+      "remediation": "Recheck Art. 36 a). The hours away of art. 2110 c.c. are in the base as if worked (art. 2120 c. 3 c.c.)."
     },
     {
       "id": "territorial_allowance_frozen",
@@ -1769,7 +1790,7 @@
       "calculation": "src/ccnl_engine: travel_allowance",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 61: the difference to the higher total of minimo, contingenza and ITS of the place of the works is an 'indennità territoriale temporanea'. The bundle holds no ITS of any province for the cooperatives, the caller states it: the ITS stated at the higher amount pays the difference, with its percentages. No rate apart."
+      "remediation": "Art. 61: the difference to the higher total of minimo, contingenza, and ITS of the place of the works, against those of origin with the part of the trasferta under contribution (text of 2014, p. 4), is an 'indennità territoriale temporanea'. The bundle holds no ITS of any province for the cooperatives, the caller states it: the ITS stated at the higher amount pays the difference, with its percentages. No rate apart."
     },
     {
       "id": "union_dues_individual_delegation",

@@ -163,6 +163,9 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "logistica-trasporto-confetra-viaggiante": frozenset(),
     "edilizia-ance": frozenset(),
     "edilizia-ance-impiegati": frozenset(),
+    "edilizia-artigianato-cna": frozenset(),
+    "edilizia-cooperative-ancpl": frozenset(),
+    "edilizia-pmi-confapi-aniem": frozenset(),
     "metalmeccanico-artigianato": frozenset(),
     _FARM: frozenset(),
     "portieri-fabbricati-confedilizia": frozenset(),
@@ -260,7 +263,15 @@ _INPS_SECTOR: Final = {
 }
 _ANCE = "edilizia-ance-impiegati"
 _SITE = "edilizia-ance"
+_BUILDING: Final = frozenset({
+    _ANCE,
+    _SITE,
+    "edilizia-artigianato-cna",
+    "edilizia-cooperative-ancpl",
+    "edilizia-pmi-confapi-aniem",
+})
 _CRAFT: Final = frozenset({
+    "edilizia-artigianato-cna",
     "metalmeccanico-artigianato",
     "pulizia-artigianato-confartigianato",
     "acconciatura-estetica-confartigianato",
@@ -332,7 +343,7 @@ def _base_case(
                 comune_belfiore=comune,
                 family_composition=FamilyComposition(),
                 # Edilizia: the premio di produzione is of the province.
-                work_province="IT-MI" if ccnl_id in {_ANCE, _SITE} else None,
+                work_province="IT-MI" if ccnl_id in _BUILDING else None,
                 # The operai of the building sites are paid by the hour.
                 ordinary_hours_worked=(
                     ContributableHours(Decimal(173)) if ccnl_id == _SITE else None

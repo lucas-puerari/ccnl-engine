@@ -8,13 +8,13 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.absence.insured.weather.rules import (
-    hour_pay,
     month_hours,
     stop_pay,
 )
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
+from ccnl_engine.compensation.hourly.base import hour_pay
 from ccnl_engine.compensation.hourly.models import HourlyPercentage
 from ccnl_engine.compensation.models import Allowance
 from ccnl_engine.events import WeatherStopDay, WeatherStopEvent

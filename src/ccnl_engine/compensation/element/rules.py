@@ -63,18 +63,23 @@ def _allowance_active(
 
 
 def allowance_in_month(
-    allowance: Allowance, as_of: date, roles: frozenset[str] = frozenset()
+    allowance: Allowance,
+    as_of: date,
+    roles: frozenset[str] = frozenset(),
+    category: WorkerCategory | None = None,
 ) -> Allowance:
     """Return the allowance as it stands in the month of *as_of*.
 
     ``tfr_relevant_from`` dates the TFR relevance: before it the month's
     allowance is out of the TFR base (art. 2120 c. 2 c.c., Alimentari
-    Federalimentare art. 73: the EDR counts from 1 March 2024).  A role of
+    Federalimentare art. 73: the EDR counts from 1 March 2024).  A category of
+    ``tfr_excluded_categories`` never counts it.  A role of
     ``role_months_per_year`` the worker holds sets its payments a year.
 
     Returns:
         The allowance, a copy with the payments of the worker's role, and
-        flagged ``tfr_relevant`` false before ``tfr_relevant_from``.
+        flagged ``tfr_relevant`` false before ``tfr_relevant_from`` or
+        for a category left out.
 
     Raises:
         ValueError: The allowance has a date but never counts for the TFR.
@@ -82,6 +87,8 @@ def allowance_in_month(
     by_role = [m for r, m in allowance.role_months_per_year.items() if r in roles]
     if by_role:
         allowance = allowance.model_copy(update={"months_per_year": min(by_role)})
+    if category in allowance.tfr_excluded_categories:
+        return allowance.model_copy(update={"tfr_relevant": False})
     start = allowance.tfr_relevant_from
     if start is None:
         return allowance
@@ -194,7 +201,10 @@ def _level_chain(
     )
     with rule_scope(feature="base_salary"):
         allowances = tuple(
-            (allowance_in_month(a, as_of, roles), a.monthly.value_at(as_of))
+            (
+                allowance_in_month(a, as_of, roles, worker_category),
+                a.monthly.value_at(as_of),
+            )
             for a in level.fixed_allowances
             if _allowance_active(
                 a, roles, seniority_months, as_of, career_months, level_started_on

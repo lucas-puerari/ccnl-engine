@@ -19,6 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.compensation.hardship.models import HardshipAllowances
 from ccnl_engine.compensation.hourly.absence.models import AbsencePercentage
+from ccnl_engine.compensation.hourly.absorption.models import ShiftAbsorption
 from ccnl_engine.compensation.hourly.month.models import MonthHours
 from ccnl_engine.compensation.hourly.rate.models import (
     HourlyRate,
@@ -60,12 +61,10 @@ class HourlyPercentage(BaseModel):
         code: Code of the percentage, unique in the CCNL.
         description: Name of the percentage.
         rate: Share of the base it pays.
-        base_allowances: Codes of the fixed allowances that join the base
-            salary in its base, as the run pays them by the hour.
+        base_allowances: Fixed allowances that join the base salary in its base.
         include_individual: Whether the individual elements (a superminimo) join.
-        include_territorial: Whether the elements of a territorial agreement
-            join the base: the salario contrattuale of the contratto
-            provinciale (operai agricoli OTD, art. 50).
+        include_territorial: Whether the elements of a territorial agreement join
+            the base (operai agricoli OTD, art. 50: the contratto provinciale).
         include_company: Whether the elements of a company agreement join
             the base: the salario integrativo of a contratto aziendale or
             consortile (Cooperative agricole OTD, art. 60: "Sul salario
@@ -91,12 +90,12 @@ class HourlyPercentage(BaseModel):
         absence: Its rates on the normal hours of the sick and injury
             days (:mod:`~ccnl_engine.compensation.hourly.absence.models`);
             ``None`` when it is paid on the hours worked alone.
+        absorbed: Hours of it the shifts of a shorter week take off, if any.
         provenance: Source of the clause.
 
     Raises:
-        ValueError: When a rate is outside [0, 1], ``net_rate`` (or that
-            of an absence band) is set against the settlement or exceeds
-            ``rate``.
+        ValueError: When a rate is outside [0, 1], or ``net_rate`` (or an absence
+            band's) is set against the settlement or exceeds ``rate``.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -117,6 +116,7 @@ class HourlyPercentage(BaseModel):
     role: str | None = None
     worked_hours_only: bool = False
     absence: AbsencePercentage | None = None
+    absorbed: ShiftAbsorption | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")
