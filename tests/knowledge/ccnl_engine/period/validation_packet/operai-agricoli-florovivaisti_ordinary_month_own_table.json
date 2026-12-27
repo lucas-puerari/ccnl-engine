@@ -1,0 +1,180 @@
+{
+  "_description": "operai-agricoli-florovivaisti Area2, 2026: Ordinary month, full time, compared with an independent payroll program on its own pay table and its own INPS row: no amount of the pay and no rate was entered by us. The tax, the net and the TFR on equal pay are in operai-agricoli-florovivaisti_ordinary_month.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/operai-agricoli-florovivaisti/Area2-2026-03-own-table",
+    "kind": "provider_output",
+    "sha256": "530cca95bab8816e908dce586f9d81d83862c7bcd37173f3e9430e2d16c8bd22"
+  },
+  "provenance": {
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 86 ('Operai agricoli', CNEL A011), level 2 (Area 2), after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-27",
+    "independence": "Independent software with its own pay table, INPS row and TFR, not derived from ccnl-engine. No amount of pay and no rate was entered by us. The INPS is its row 1053, group 'Agricoltura', office staff (worker 8.84%, employer 25.63%, dated 2019), not changed: the program has no row for the operai of the ordinary farms. The share of the worker is the same for the two (INPS circ. 43/2026), that of the firm is not. The divisors, 26 and 169, and the 14 payments a year are its own. How the program obtained its table is not known: it may come from the same signed text as ours.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "operai-agricoli-florovivaisti",
+    "level_code": "Area2",
+    "year": 2026,
+    "month": 3,
+    "headcount": 10,
+    "contract_type": "permanent",
+    "category": "operaio",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 39,
+    "full_time_weekly_hours": 39,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [
+      "eban"
+    ],
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january",
+    "subsector": "agricoli",
+    "provincial_pay_element": false
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1330.25",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 1266.90, the minimo di area of its own table of 1 January 2022, printed by the CCNL of 23 May 2022. The 63.35 more is the 5% of 1 January 2025 (accord of 27 October 2023, p. 4 and table 1, p. 6), which its table does not have."
+    },
+    {
+      "output": "gross",
+      "value": "1381.41",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 1266.90, one daily line of 48.7269 x 26, none of it entered by us. Engine 1381.41 = 1330.25 + 51.16: the 114.51 is the 63.35 of the minimo and a twenty-sixth for 19 March, a former holiday that art. 41 pays on top of the month and the contract of the program does not know. The firm is of EBAN, so the element in place of it is not due."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "122.08",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 133.57 = 1511 x 8.84%, engine 122.08 = 1381 x 8.84%: the same rate. The program lifts the base to the general daily minimum, 58.13 x 26; that of the operai agricoli is 51.70 (INPS circ. 6/2026, Tabella A), 1344 a month, and the pay is above it."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "469.30",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 387.27 = 1511 x 25.63%, the row of the office staff on the general minimum. Engine 469.30 = 351.51 (1381 x 25.453%, the operai, INPS circ. 43/2026) + 117.39 of INAIL (8.50%, collected by INPS with the rest in agriculture) + 0.40, the solidarity contribution on EBAN."
+    },
+    {
+      "output": "tax",
+      "value": "42.08",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Not compared here: on another pay the program presumes another year. The tax on equal pay is in operai-agricoli-florovivaisti_ordinary_month."
+    },
+    {
+      "output": "net",
+      "value": "1277.70",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Not compared here, as the tax. The net on equal pay is in operai-agricoli-florovivaisti_ordinary_month."
+    },
+    {
+      "output": "tfr",
+      "value": "95.42",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 86.29 = 1266.90 / 13.5 - 0.5% x 1511, engine 95.42 = 1381.41 / 13.5 - 0.5% x 1381: the same rule on the 114.51 more of pay, 8.48, and 0.65 of the lower INPS base."
+    },
+    {
+      "output": "employer_cost",
+      "value": "1950.27",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider total by components 1740.46 = gross 1266.90 + INPS 387.27 + TFR 86.29: the sum is ours, the program stores no employer cost. Engine 1950.27 = 1381.41 + 469.30 + 95.42 + 4.14 of EBAN. The 209.81 is 114.51 of gross, 82.03 of contributions, 9.13 of TFR and 4.14 of the fund."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-27",
+    "owner": "maintainer",
+    "review_by": "2027-06-27"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "base_salary": "1266.90",
+      "gross": "1266.90",
+      "employee_contributions": "133.57",
+      "employer_contributions": "387.27",
+      "tfr": "86.29",
+      "employer_cost": "1740.46"
+    },
+    "pending": [
+      "tax",
+      "net"
+    ],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "tax and net: compared on equal pay",
+      "no employer cost total in the provider: the cost is the sum of its components"
+    ],
+    "perimeter": {
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "employer_cost": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run"
+    },
+    "tolerances": {
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tfr": "0.01",
+      "employer_cost": "0.01"
+    },
+    "date": "2026-12-27",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "The minimo of its own table is the signed one of 2022; the differences are the 5% of 2025, the former holiday of 19 March, the general INPS minimum the program applies and the rates of the operai with INAIL",
+    "artifact_sha256": "530cca95bab8816e908dce586f9d81d83862c7bcd37173f3e9430e2d16c8bd22",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  }
+}

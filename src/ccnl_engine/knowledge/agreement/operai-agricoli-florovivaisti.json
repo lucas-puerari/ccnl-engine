@@ -2018,7 +2018,7 @@
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "99a7d893be1c6a9fe9e7f53a32989c37c0996073da6a18a8b19039b5f9a88c2c",
+    "source_hash": "bcf175cacd5ef54cf3fcb830596864343ab9b334adda62eab8ee6a6a0fdf69d2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4175,9 +4175,9 @@
     }
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
-    "verified_cases": 0,
+    "confidence": "verified",
+    "readiness": "production",
+    "verified_cases": 2,
     "reviews": [
       {
         "id": "2026-09-18-human",
@@ -5143,6 +5143,7 @@
         ]
       }
     ],
-    "owner": "maintainer"
+    "owner": "maintainer",
+    "review_due": "2027-01-31"
   }
 }
