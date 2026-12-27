@@ -48,6 +48,8 @@ class PromotionRepricing(BaseModel):
 
     at_next_increment: bool
     kept_fixed: bool = False
+    # Reprice all prior steps at the new level's current amount on promotion.
+    at_current_rate: bool = False
     up_to_maximum: bool = False
     categories: frozenset[WorkerCategory] | None = None
     full_restarts_cadence: bool = False

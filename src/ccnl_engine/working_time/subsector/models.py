@@ -131,7 +131,6 @@ class SubsectorRules(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     # Stone art. 45 bis reprices old steps on promotion; wood art. 45 keeps them.
-    seniority_priced_at_maturation: bool | None = None
     seniority_on_promotion: PromotionRepricing | None = None
     home_work: HomeWorkRules | None = None
     hardship: HardshipAllowances | None = None

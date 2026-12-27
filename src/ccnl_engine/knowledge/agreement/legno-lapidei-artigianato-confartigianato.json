@@ -128,7 +128,7 @@
       },
       {
         "kind": "info",
-        "text": "SENIORITY: increments every two years, five at most. The amounts that rose on 1 January 2025 are those of the increments that mature from that date. Level F has none: \"in quanto la stessa è transitoria\" (2014 text, art. 45, PDF p. 42). WOOD art. 45 pp. 42–43 counts only service after the eighteenth birthday and keeps the euro value of already matured steps on promotion: the caller must state months of eligible service (not all employment months) and the old steps in SeniorityFact.earned. STONE art. 45 bis pp. 44–45 instead reprices matured steps at the new level on promotion; lapidei subsector_rules sets priced_at_maturation=false so old steps take the current new-level amount at promotion (for ordinary post-1995 steps). The 2024 renewal pp. 4–5 adds EUR 5 only to the LAST step of a worker already at the maximum on 31 December 2024: state the five documented old steps as SeniorityFact.earned(count=5, monthly=Decimal('46.480')) for wood D or monthly=Decimal('38.75') for stone 5, plus a non-absorbable IndividualElement('scatto_maxed_2024', Decimal(5)) for this cohort alone. This is not a EUR 5 increase to each step: EUR 46.48 to EUR 51.48 wood D / EUR 38.75 to EUR 43.75 stone 5, +EUR 5 monthly and +EUR 65 over thirteen payments. Do not assign this cohort amount without documentation of the five steps as of the cutoff."
+        "text": "SENIORITY: increments every two years, five at most. The 2024 renewal p. 4 prints wood amounts to THREE decimal places (e.g. D 14,296), not rounded steps of 14.30; only the total payment rounds to cents. The old steps are in the 2014 text, not a purported base 2022 CCNL. The amounts that rose on 1 January 2025 are those of the increments that mature from that date. Level F has none: \"in quanto la stessa è transitoria\" (2014 text, art. 45, PDF p. 42). WOOD art. 45 pp. 42–43 counts only service after the eighteenth birthday and keeps the euro value of already matured steps on promotion: the caller must state months of eligible service (not all employment months) and the old steps in SeniorityFact.earned. STONE art. 45 bis pp. 44–45 instead reprices matured steps at the new level on promotion; lapidei subsector_rules reprices old steps at the current new-level amount ONLY on promotion; without promotion, pre-2025 steps keep their earlier amounts (for ordinary post-1995 steps). The 2024 renewal pp. 4–5 adds EUR 5 only to the LAST step of a worker already at the maximum on 31 December 2024: state the five documented old steps as SeniorityFact.earned(count=5, monthly=Decimal('46.480')) for wood D or monthly=Decimal('38.75') for stone 5, plus a non-absorbable IndividualElement('scatto_maxed_2024', Decimal(5)) for this cohort alone. This is not a EUR 5 increase to each step: EUR 46.48 to EUR 51.48 wood D / EUR 38.75 to EUR 43.75 stone 5, +EUR 5 monthly and +EUR 65 over thirteen payments. Do not assign this cohort amount without documentation of the five steps as of the cutoff."
       },
       {
         "kind": "info",
@@ -9247,7 +9247,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "c7811e9e914c4cfe148c1289f53d3445dee3c1c224cbb8c3714178a746a7a430",
+    "source_hash": "0bcbd3ac77ba963bab02ad8dd5d9ebeaf72f96fb6311013a5de69613bd83f383",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11131,8 +11131,8 @@
     },
     "subsector_rules": {
       "lapidei": {
-        "seniority_priced_at_maturation": false,
         "seniority_on_promotion": {
+          "at_current_rate": true,
           "at_next_increment": false,
           "provenance": {
             "status": "verified",

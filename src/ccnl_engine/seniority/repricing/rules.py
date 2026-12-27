@@ -41,6 +41,20 @@ def _priced_months(increments: SeniorityIncrements, months: int) -> int | None:
     return months if increments.priced_at_maturation else None
 
 
+def _promotion_months(
+    increments: SeniorityIncrements, months: int, promoted: bool
+) -> int | None:
+    """Use today's level amount on a promotion only when the clause requires it.
+
+    Returns:
+        None for current-rate repricing, otherwise months when dated.
+    """
+    rule = increments.on_promotion
+    if promoted and rule is not None and rule.at_current_rate:
+        return None
+    return _priced_months(increments, months)
+
+
 def earned_seniority(
     increments: SeniorityIncrements,
     level_code: str,
@@ -157,7 +171,9 @@ def promoted_seniority(
             months_at_change=months_at_change,
         )
 
-    def priced(level: str, count: int) -> Decimal:
+    rule = increments.on_promotion
+
+    def priced(level: str, count: int, *, promoted: bool = False) -> Decimal:
         return _seniority_amount(
             increments,
             level,
@@ -165,11 +181,9 @@ def promoted_seniority(
             as_of,
             worker_category=worker_category,
             is_apprentice=False,
-            seniority_months=_priced_months(increments, months_now),
+            seniority_months=_promotion_months(increments, months_now, promoted),
             roles=roles,
         )
-
-    rule = increments.on_promotion
 
     def held(level: str, passage: SeniorityPromotion | None, months: int) -> Decimal:
         if passage is None:
@@ -191,6 +205,6 @@ def promoted_seniority(
             return kept
         if rule is not None and rule.kept_fixed:
             return money(kept + priced(level, now) - priced(level, then))
-        return priced(level, now)
+        return priced(level, now, promoted=True)
 
     return held(level_code, promotion, months_now)

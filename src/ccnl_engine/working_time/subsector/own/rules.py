@@ -75,18 +75,14 @@ def own_parameters(
         "home_work": rules.home_work,
         "hardship": rules.hardship,
     }
-    step_changes: dict[str, object] = {}
-    if rules.seniority_priced_at_maturation is not None:
-        step_changes["priced_at_maturation"] = rules.seniority_priced_at_maturation
-    if rules.seniority_on_promotion is not None:
-        step_changes["on_promotion"] = rules.seniority_on_promotion
     seniority = (
         {
             "seniority_increments": parameters.seniority_increments.model_copy(
-                update=step_changes
+                update={"on_promotion": rules.seniority_on_promotion}
             )
         }
-        if step_changes and parameters.seniority_increments is not None
+        if rules.seniority_on_promotion is not None
+        and parameters.seniority_increments is not None
         else {}
     )
     return {
