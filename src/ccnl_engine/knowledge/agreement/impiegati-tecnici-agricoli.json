@@ -805,6 +805,54 @@
           "Annual supplementary and elastic shares are 25% of agreed reduced hours; overtime is limited to 300 hours per year. Exceeding an hours limit does not forfeit payment."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-apprentice-continuation",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Allegato E pp. 72-74 professional and seasonal apprenticeship; Allegato F pp. 86-88 first-level rates; Arts. 11 and 22 monthly and holiday work.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "checked": [
+          "apprenticeship",
+          "dual_apprenticeship",
+          "work_rules.time_supplements"
+        ],
+        "findings": [
+          "Annex E has 12-month periods for level 4, with pay two levels below, then one, then the destination; level 5 has only two 12-month periods. Seasonal apprentice pay must not fall below level 4.",
+          "Annex F qualification year 3 uses 55% and diploma year 5 70%, with company training paid 10% of the work rate.",
+          "Art. 11 halves level 6 monthly pay at 19.5/39 hours; Art. 22 pays worked weekday holidays at the holiday-work rate in addition to the monthly salary.",
+          "Art. 17 higher duties cannot be safely configured with the current HigherDutiesPay model: it requires a split_passage rule that the signed text does not state."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-tfr-and-cac",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 54 PDF p. 50 and Art. 67 PDF p. 55 against signed text; payroll scenarios for the statutory TFR and recorded bilateral contribution.",
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "checked": [
+          "parameters.health_funds[cac].provenance.transformation"
+        ],
+        "findings": [
+          "Art. 54 refers post-June-1982 TFR to L. 297/1982; level 6 ordinary month accrues 84.08 EUR, using the statutory 13.5 divisor and 0.5% IVS offset.",
+          "Art. 67 requires an annual contribution and delegates its amount to a separate agreement. The current 0.86 EUR per side monthly is supported by a recorded quote of an external ENPAIA manual, not independently re-read in this continuation; scenario confirms the engine pays it, not the manual itself."
+        ]
       }
     ]
   },
@@ -2016,7 +2064,242 @@
       }
     }
   ],
-  "apprenticeship": [],
+  "apprenticeship": [
+    {
+      "type": "under_classification",
+      "name": "seasonal_third",
+      "destination_levels": [
+        "3"
+      ],
+      "seasonal": true,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 1
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "training_months": 36,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "74",
+          "section": "Allegato E - Apprendistato a tempo determinato",
+          "quote": "Fermo restando quanto previsto nel precedente paragrafo «Inquadramento e retribuzione», l'inquadramento ed il trattamento economico dei lavoratori assunti con contratto di apprendistato a tempo determinato non può essere inferiore: per gli impiegati: a quello previsto per la 4 categoria."
+        },
+        "transformation": "For a fixed-term third-category apprentice, the fourth-category pay floors the first and second periods, while the third reaches category three. Track applies only to seasonal contracts; other seasonal destinations require separate tracks.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:15:05+01:00",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "seasonal_upper",
+      "destination_levels": [
+        "1Q",
+        "1",
+        "2"
+      ],
+      "seasonal": true,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "training_months": 36,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "74",
+          "section": "Allegato E - Apprendistato a tempo determinato",
+          "quote": "Fermo restando quanto previsto nel precedente paragrafo «Inquadramento e retribuzione», l'inquadramento ed il trattamento economico dei lavoratori assunti con contratto di apprendistato a tempo determinato non può essere inferiore: per gli impiegati: a quello previsto per la 4 categoria."
+        },
+        "transformation": "For seasonal apprentices in 1Q, 1, 2, use the three twelve-month periods, never below fourth-category pay; this track applies only to fixed-term apprentices.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:15:05+01:00",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "seasonal_fourth",
+      "destination_levels": [
+        "4"
+      ],
+      "seasonal": true,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "training_months": 36,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "74",
+          "section": "Allegato E - Apprendistato a tempo determinato",
+          "quote": "Fermo restando quanto previsto nel precedente paragrafo «Inquadramento e retribuzione», l'inquadramento ed il trattamento economico dei lavoratori assunti con contratto di apprendistato a tempo determinato non può essere inferiore: per gli impiegati: a quello previsto per la 4 categoria."
+        },
+        "transformation": "For seasonal apprentices in 4, use the three twelve-month periods, never below fourth-category pay; this track applies only to fixed-term apprentices.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:15:05+01:00",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_36",
+      "destination_levels": [
+        "1Q",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "training_months": 36,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "72-73",
+          "section": "Allegato E - Inquadramento e retribuzione",
+          "quote": "nel primo periodo: due livelli sotto quello di destinazione finale; nel secondo periodo: un livello sotto quello di destinazione finale; nel terzo periodo: a livello di destinazione finale."
+        },
+        "transformation": "For destination levels 4 through Q, each period lasts twelve months; pay at two levels below, then one, then the destination level. Level 5 has a different two-period duration.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:15:05+01:00",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_24",
+      "destination_levels": [
+        "5"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 1
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "training_months": 24,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "72-73",
+          "section": "Allegato E - Durata e Inquadramento e retribuzione",
+          "quote": "Quinta 12 mesi 12 mesi 24 mesi; nel secondo periodo: un livello sotto quello di destinazione finale; nel terzo periodo: a livello di destinazione finale."
+        },
+        "transformation": "Fifth category has two twelve-month periods, starting one level below and ending at its destination; the first of three periods is absent from the printed fifth-category table.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:15:05+01:00",
+          "verification_status": "unverified"
+        }
+      }
+    }
+  ],
   "ruleset": {
     "id": "ccnl/impiegati-tecnici-agricoli",
     "version": "2026.2",
@@ -2024,7 +2307,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "73ba07c28b391459304f962a474185f4ab76174af50d40fbe89bb78f14bb6e60",
+    "source_hash": "867f126043768d2199f9e86e857c53b9031e66a4287d2a134985813924ff35a8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
