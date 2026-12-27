@@ -1696,6 +1696,40 @@
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_probation_text.py::test_no_notice_on_exit_during_probation[lapidei-5]"
       ],
       "remediation": ""
+    },
+    {
+      "id": "ordinary_sunday_legno_alternative_rest",
+      "institute": "ordinary_sunday",
+      "variant": "legno_alternative_rest",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 29"
+      },
+      "discriminant": "legno_alternative_rest",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_sunday_with_rest_elsewhere_is_not_festive[D]"
+      ],
+      "remediation": null
+    },
+    {
+      "id": "ordinary_sunday_lapidei_alternative_rest",
+      "institute": "ordinary_sunday",
+      "variant": "lapidei_alternative_rest",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 29 bis"
+      },
+      "discriminant": "lapidei_alternative_rest",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_sunday_with_rest_elsewhere_is_not_festive[5]"
+      ],
+      "remediation": null
     }
   ]
 }

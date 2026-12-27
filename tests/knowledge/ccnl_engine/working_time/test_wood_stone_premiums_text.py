@@ -119,6 +119,19 @@ def test_forty_hour_week_half_time(level: str, half: str) -> None:
     )
 
 
+@pytest.mark.parametrize("level", ["D", "5"])
+def test_ordinary_sunday_with_rest_elsewhere_is_not_festive(level: str) -> None:
+    """Arts. 29/29 bis, p. 32 exclude ordinary Sunday with another rest day.
+
+    Eight ordinary hours are in the monthly salary; unlike weekly-rest
+    work they earn no 40% wood or 50% stone festive supplement.
+    """
+    event = HolidayWorkEvent(
+        date(2026, 1, 18), hours=Decimal(8), kind=HolidayWorkKind.SUNDAY
+    )
+    assert _difference(level, event) == Decimal(0)
+
+
 def test_stone_festive_work_with_compensatory_rest() -> None:
     """Art. 29 bis p. 32: 1718.71 / 174 * 8 * 12% = EUR 9.48.
 

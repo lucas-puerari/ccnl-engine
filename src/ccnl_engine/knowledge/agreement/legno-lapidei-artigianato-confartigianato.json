@@ -1312,6 +1312,28 @@
           "The existing notice calculation handles the zero indemnity. The special wood impiegato half-month settlement is not covered; this is not a complete probation exit rule."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-ordinary-sunday",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands",
+          "Art. 29 and Art. 29 bis, 2014 p. 32"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "Both sectors exclude ordinary Sunday with alternative rest from festive pay; weekly-rest Sunday still receives its festive rate."
+        ],
+        "outcome": "corrected",
+        "date": "2026-12-27",
+        "scope": "Arts. 29 and 29 bis, signed 2014 p. 32 checked 2026-12-27"
       }
     ]
   },
@@ -7780,7 +7802,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "fdfb5a63d3ea4e9c3875211b032d53f989f55308ea284fe445e7bd9f953371b1",
+    "source_hash": "4a2d03c3aad132c24c578a71e5f1635c96e4b538b8836f44ddb7026d0cc0115f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8875,6 +8897,92 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+            }
+          }
+        },
+        {
+          "code": "LEGNO_ORDINARY_SUNDAY",
+          "description": "Legno: ordinary Sunday with weekly rest on another day, no festive supplement.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-25",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "subsectors": [
+            "legno"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-f060-83",
+                "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+              },
+              "page": "32",
+              "section": "Art. 29 Lavoro straordinario, notturno e festivo",
+              "quote": "Non si considera festivo il lavoro prestato di domenica dai lavoratori che godono del riposo compensativo in altro giorno della settimana."
+            },
+            "transformation": "Ordinary Sunday is included in monthly pay when the weekly rest falls on another day; zero festive supplement and no separately paid hours. Eight ordinary hours at wood D or stone 5 add EUR 0, not EUR 105.55 or EUR 118.53 of weekly-rest work.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T14:19:48+01:00",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T14:19:48+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-wood-stone-ordinary-sunday"
+            }
+          }
+        },
+        {
+          "code": "LAPIDEI_ORDINARY_SUNDAY",
+          "description": "Lapidei: ordinary Sunday with weekly rest on another day, no festive supplement.",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-25",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "subsectors": [
+            "lapidei"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-f060-83",
+                "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+              },
+              "page": "32",
+              "section": "Art. 29 bis Lavoro straordinario, notturno e festivo",
+              "quote": "Non si considera festivo il lavoro prestato di domenica dai lavoratori che godono del riposo compensativo in altro giorno della settimana."
+            },
+            "transformation": "Ordinary Sunday is included in monthly pay when the weekly rest falls on another day; zero festive supplement and no separately paid hours. Eight ordinary hours at wood D or stone 5 add EUR 0, not EUR 105.55 or EUR 118.53 of weekly-rest work.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T14:19:48+01:00",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T14:19:48+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-wood-stone-ordinary-sunday"
             }
           }
         }
@@ -11068,6 +11176,49 @@
                   "verified_at": "2026-12-04T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+                }
+              }
+            },
+            {
+              "code": "LAPIDEI_ORDINARY_SUNDAY",
+              "description": "Lapidei: ordinary Sunday with weekly rest on another day, no festive supplement.",
+              "work": "sunday",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2014-03-25",
+                    "valid_until": null,
+                    "value": "0"
+                  }
+                ]
+              },
+              "hours_paid_apart": false,
+              "subsectors": [
+                "lapidei"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "32",
+                  "section": "Art. 29 bis Lavoro straordinario, notturno e festivo",
+                  "quote": "Non si considera festivo il lavoro prestato di domenica dai lavoratori che godono del riposo compensativo in altro giorno della settimana."
+                },
+                "transformation": "Ordinary Sunday is included in monthly pay when the weekly rest falls on another day; zero festive supplement and no separately paid hours. Eight ordinary hours at wood D or stone 5 add EUR 0, not EUR 105.55 or EUR 118.53 of weekly-rest work.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T14:19:48+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T14:19:48+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-ordinary-sunday"
                 }
               }
             }

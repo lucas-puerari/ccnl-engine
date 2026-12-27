@@ -1149,6 +1149,28 @@
       "requirement_ids": [
         "probation_exit_lapidei_no_notice"
       ]
+    },
+    {
+      "id": "ordinary_sunday",
+      "variant": "legno_alternative_rest",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 32,
+      "quote": "Non si considera festivo il lavoro prestato di domenica dai lavoratori che godono del riposo compensativo in altro giorno della settimana.",
+      "requirement_ids": [
+        "ordinary_sunday_legno_alternative_rest"
+      ]
+    },
+    {
+      "id": "ordinary_sunday",
+      "variant": "lapidei_alternative_rest",
+      "clause": "Art. 29 bis",
+      "text": 0,
+      "page": 32,
+      "quote": "Non si considera festivo il lavoro prestato di domenica dai lavoratori che godono del riposo compensativo in altro giorno della settimana.",
+      "requirement_ids": [
+        "ordinary_sunday_lapidei_alternative_rest"
+      ]
     }
   ],
   "exclusions": [
