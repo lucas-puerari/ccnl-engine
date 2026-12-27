@@ -11,10 +11,46 @@ from datetime import date
 
 import pytest
 
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import TerminationCause, WorkerCategory
 from tests.knowledge.ccnl_engine.termination.builders import Leaver, decision, terminate
 
 pytestmark = pytest.mark.census("bancari-abi")
+
+
+@pytest.mark.parametrize(
+    ("level", "years", "months", "days"),
+    [
+        ("QD1", 4, 5, 0),
+        ("QD1", 7, 6, 0),
+        ("QD2", 11, 7, 0),
+        ("QD4", 16, 8, 0),
+        ("3A1", 4, 3, 0),
+        ("3A1", 7, 4, 0),
+        ("3A4", 11, 5, 0),
+        ("3A4", 16, 6, 0),
+        ("1e2A", 4, 2, 0),
+        ("1e2A", 7, 2, 8),
+        ("1e2A", 11, 3, 0),
+        ("1e2A", 16, 4, 0),
+    ],
+)
+def test_employer_notice_by_area_and_service(
+    level: str, years: int, months: int, days: int
+) -> None:
+    """Signed art. 86 c and annex 6 point 3, PDF p. 304, calendar months."""
+    work = load_ccnl("bancari-abi").work_rules
+    assert work is not None
+    assert work.notice is not None
+    band = work.notice.band(
+        level,
+        TerminationCause.DISMISSAL,
+        years * 12,
+        WorkerCategory.QUADRO if level.startswith("QD") else WorkerCategory.IMPIEGATO,
+        ground="justified_reason",
+    )
+    assert band is not None
+    assert (band.months, band.days) == (months, days)
 
 
 @pytest.mark.parametrize(

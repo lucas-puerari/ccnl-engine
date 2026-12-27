@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "0f70f5cf5f0b85a747efc5e95b88e81ec19f041efeb0d9bf457061ed9bd39b89",
+    "source_hash": "c04f67cdaf0df655caa6e39f45a74d963a7ce84046a0a6834172341c94d2d516",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2968,28 +2968,28 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-            "title": "CCNL ABI 23 novembre 2023, testo coordinato (FABI, 2025)",
-            "kind": "associazione",
-            "url": "https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf",
-            "published_on": "2025-07-01",
-            "sha256": "4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933"
+            "document_id": "cnel-221747",
+            "title": "Signed ABI coordinated CCNL, 14 July 2025",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "published_on": "2025-07-14",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
           },
-          "page": "101 (printed 99)",
-          "section": "Art. 66 cc. 1-6 (Malattie e infortuni)",
-          "quote": "1. [...] a) fino a 5 anni 6 b) da oltre 5 anni e fino a 10 anni 8 c) da oltre 10 anni e fino a 15 anni 12 d) da oltre 15 anni e fino a 20 anni 15 e) da oltre 20 anni e fino a 25 anni 18 f) oltre i 25 anni 22 [...] 2. [...] a) fino a 5 anni 8 b) da oltre 5 anni e fino a 10 anni 10 c) da oltre 10 anni e fino a 15 anni 14 d) da oltre 15 anni e fino a 20 anni 18 e) da oltre 20 anni e fino a 25 anni 22 f) oltre i 25 anni 24 [...] In caso di malattia di carattere oncologico i periodi di conservazione del posto e dell’intero trattamento economico sono raddoppiati con un massimo di 36 mesi complessivi."
+          "page": "172-173",
+          "section": "Art. 66 cc. 1-5, signed PDF pp. 172-173",
+          "quote": "1. In caso di assenza per malattia o infortunio ac-\ncertati, l'impresa conserva il posto e l’intero trattamento\neconomico alla lavoratrice/lavoratore che abbia superato\nil periodo di prova per:\n\nanzianità mesi\na) fino a 5 anni 6\nb) da oltre 5 anni e fino a 10 anni 8\nc) da oltre 10 anni e fino a 15 anni 12\nd) da oltre 15 anni e fino a 20 anni 15\ne) da oltre 20 anni e fino a 25 anni 18\nf) oltre i 25 anni 22\n[...]\n2. I periodi di assenza per malattia e infortunio\npossono essere calcolati dall'impresa con riferimento ai\n48 mesi precedenti l’ultimo giorno di assenza conside-\nrato. In tal caso i periodi di conservazione del posto e del\ntrattamento economico sono i seguenti:\n\nanzianità mesi\na) fino a 5 anni 8\nb}) da oltre 5 anni e fino a 10 anni 10\nc) da oltre 10 annî e fino a 15 anni 14\nd) da altre 15 anni e fino a 20 anni 18\ne) da oltre i 20 anni e fino a 25 anni 22\nf) oltre i 25 anni 24\n[...]\ncaso di disabilità riconosciuta ai sensi dell'art. 3, comma\n3, legge 5 febbraio 1992, n. 104, con un minimo di 12\nmesi ed un massimo di 30 mesi complessivi.\n[...]\n5. In caso di malattia di carattere oncologico i pe-\nriodi di conservazione del posto e dell'intero trattamento\neconomico sono raddoppiati con un massimo dì 36 mesi\ncomplessivi."
         },
-        "transformation": "Art. 66: retain ordinary seniority bands 180/240/360/450/540/660 days and the optional 48-month alternative 240/300/420/540/660/720 days. When the episode states tuberculosis requiring sanatorium admission or verified care, AIDS, or disability recognized under L. 104/1992 art. 3 c. 3, apply min(900, max(360, ordinary days x 1.5)) to the selected band. For an oncological illness apply min(1080, ordinary days x 2). The selected period is also paid in full. Months are converted to 30 days, including the 22.5 months (675 days) at 15 years' band. Stated dates strictly necessary for dialysis do not count toward either limit; other absent days do. A missing diagnosis selects ordinary limits. Verified against the signed PDF p. 101 on 2026-11-08.With the 48-month counting, a day of the last illness past the comporto keeps the pay of R.D.L. 1825/1924 art. 6 (art. 66 c. 3 and Chiarimento a verbale): 30 days in full and 60 at half up to 10 years, 60 and 120 above (review of 2026-12-06). 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late).",
+        "transformation": "Full pay and job protection for 180/240/360/450/540/660 convention days by service, or 240/300/420/540/660/720 days on the employer-elected rolling 48 months. Increase the selected limit by 50% for certified disability (minimum 360 and maximum 900 days), or double it for oncological illness (maximum 1080 days). Ten days at EUR 100/day inside the 11-year severe 540-day or oncological 720-day limit pay EUR 1,000. The statutory minimum in the last spell remains applicable.",
         "note": "Art. 66 c. 2: 'I periodi di assenza per malattia e infortunio possono essere calcolati dall'impresa con riferimento ai 48 mesi precedenti l'ultimo giorno di assenza considerato. In tal caso i periodi [...] sono i seguenti: 8, 10, 14, 18, 22, 24' months. The choice is the employer's: a bank that counts over the 48 months states it (EmployerProfile.sickness_window_counting) and the run applies these periods (sickness_rules.window_alternative). The diagnosis-specific periods of cc. 4-5 and dialysis exclusion of c. 6 require episode facts; not modelled: the end of the treatment for a worker over sixty with the old-age pension requirements (c. 8); the unpaid aspettativa (c. 12) and the minimum of R.D.L. 1825/1924 for its last period (c. 3).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-11-08T13:26:08Z",
           "effective_from": "2023-07-01",
-          "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-22T20:00:12Z",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T17:35:21+01:00",
           "verification_status": "verified",
-          "review_id": "2026-12-22-ai-bancari-abi-seniority-threshold"
+          "review_id": "2026-12-27-gpt-6-sol-sickness-signed"
         }
       },
       "last_period_minimum": {
@@ -3355,25 +3355,26 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-23-nov-2023_fabi.pdf",
-            "title": "CCNL ABI 23 novembre 2023, testo FABI",
-            "kind": "associazione",
-            "url": "https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf",
-            "sha256": "4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933"
+            "document_id": "cnel-221747",
+            "title": "Signed ABI coordinated CCNL, 14 July 2025",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "published_on": "2025-07-14",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
           },
-          "page": "121, 171-172",
-          "section": "Art. 86 lett. c); art. 87 c. 4; Allegato 6 - Preavviso, punto 3",
-          "quote": "c) per risoluzione del rapporto da parte dell'impresa per giustificato motivo ai sensi dell'art. 3 della legge 15 luglio 1966, n. 604; [...] 4. In caso di risoluzione del rapporto ad iniziativa dell'impresa ai sensi delle lett. a), b) e c) dell'art. 86, spetta alla lavoratrice/lavoratore un preavviso secondo quanto previsto nell'allegato n. 6. [...] 3. In caso di risoluzione del rapporto di lavoro ai sensi della lett. c) dell'art. 86, il preavviso – o in difetto la corrispondente indennità – compete nelle seguenti misure: Quadri direttivi - con anzianità non superiore a 5 anni 5 mensilità - con anzianità da 5 a 10 anni 6 mensilità - con anzianità da 10 a 15 anni 7 mensilità - con anzianità superiore a 15 anni 8 mensilità 3ª area professionale [...] 3 mensilità [...] 4 mensilità [...] 5 mensilità [...] 6 mensilità Area unificata (ex 1ª e 2ª area professionale) - con anzianità non superiore a 5 anni 2 mensilità - con anzianità da 5 a 10 anni 2 ¼ mensilità - con anzianità da 10 a 15 anni 3 mensilità - con anzianità superiore a 15 anni 4 mensilità"
+          "page": "214, 216, 304",
+          "section": "Art. 86 c. 1 lett. c; art. 87 c. 4; annex 6 point 3",
+          "quote": "3. In caso di risoluzione del rapporto di lavoro ai sensi\ndella lett. c) dell'art. 86, il preavviso - o in difetto la\ncorrispondente indennità - compete nelle seguenti\n\nmisure:"
         },
-        "transformation": "The bands apply to a dismissal for justified reason (art. 86 lett. c), DismissalGround.JUSTIFIED_REASON), by area: quadri direttivi QD1-QD4, 3ª area 3A1-3A4, area unificata 1e2A; 'non superiore a 5 anni' closes the first band at 60 months, then 120 and 180. '2 ¼ mensilità' is 2.25 monthly pays, its notice 2 months and 8 days (7.5 rounded up, for the worker). Not encoded: lett. a) and b), whose notice depends on the worker's supplementary pension treatment (maximum, lower, none), a fact the run does not have; such a dismissal finds no band. A resignation owes no notice under allegato 6.",
+        "transformation": "For employer dismissal on justified grounds, apply annex 6 point 3 by area and service: quadro 5/6/7/8 months, third area 3/4/5/6 months, unified area 2 months/2 months and 8 days/3/4 months. Calendar months, not thirty-day periods. Other causes are separate.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-12-11T21:08:12Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-11T21:08:12Z",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T17:35:21+01:00",
           "verification_status": "verified",
-          "review_id": "2026-12-11-ai-abi-notice"
+          "review_id": "2026-12-27-gpt-6-sol-notice-signed"
         }
       }
     },
@@ -4636,6 +4637,53 @@
           "13 training hours are paid during scheduled work and 13 outside work are unpaid from 2024; no automatic deduction of monthly pay for hours outside the schedule. Just-cause employee termination also owes four or six monthly salaries plus notice. All three rows remain open."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-sickness-signed",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "census.sickness_secco",
+          "census.sickness_rolling_48_months",
+          "census.sickness_severe_disability",
+          "census.sickness_oncology"
+        ],
+        "scope": "Signed art. 66 cc. 1-5, pp. 172-173, compared at 2026-12-27T17:35:21+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Ten days within each tested period pay EUR 1,000 at EUR 100/day; four formerly unverified rows have passing tests."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-notice-signed",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice",
+          "census.termination_notice_employer"
+        ],
+        "scope": "Signed arts. 86-87 and annex 6 point 3, pp. 214, 216, 304, compared at 2026-12-27T17:35:21+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Employer notice tested at four tenures in each of three areas; unified area seven-year notice is two months and eight days."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

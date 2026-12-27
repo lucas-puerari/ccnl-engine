@@ -2231,54 +2231,62 @@
       "discriminant": "oncology",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 66 c. 5, signed PDF p. 173: \"In caso di malattia di carattere oncologico i periodi di conservazione del posto e dell’intero trattamento economico sono raddoppiati con un massimo di 36 mesi complessivi.\". Still open: add signed-rule computation and payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_abi_comporto_text.py::test_oncology_twice_the_ordinary_period"
+      ],
+      "remediation": ""
     },
     {
       "id": "sickness_rolling_48_months",
       "institute": "sickness",
       "variant": "rolling_48_months",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 66 comma 2"
+        "document_id": "cnel-221747",
+        "section": "Art. 66 c. 2, signed PDF p. 172"
       },
       "discriminant": "rolling_48_months",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.sickness_rules.window_alternative",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.sickness_rules.window_alternative matches 8/10/14/18/22/24 months; collect proof tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_abi_comporto_text.py::test_rolling_eight_months_of_full_pay"
+      ],
+      "remediation": ""
     },
     {
       "id": "sickness_secco",
       "institute": "sickness",
       "variant": "secco",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 66 comma 1"
+        "document_id": "cnel-221747",
+        "section": "Art. 66 c. 1, signed PDF p. 172"
       },
       "discriminant": "secco",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.sickness_rules.comporto_bands",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.sickness_rules.comporto_bands matches 6/8/12/15/18/22 months; collect proof tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_abi_comporto_text.py::test_ordinary_six_months_of_full_pay"
+      ],
+      "remediation": ""
     },
     {
       "id": "sickness_severe_disability",
       "institute": "sickness",
       "variant": "severe_disability",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 66 comma 4"
+        "document_id": "cnel-221747",
+        "section": "Art. 66 c. 4, signed PDF p. 173"
       },
       "discriminant": "severe_disability",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.sickness_rules serious limits match text; collect proof tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_abi_comporto_text.py::test_severe_disability_one_and_a_half_times"
+      ],
+      "remediation": ""
     },
     {
       "id": "sickness_statutory_last_episode",
@@ -2651,15 +2659,28 @@
       "institute": "termination_notice",
       "variant": "employer",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 87 comma 4"
+        "document_id": "cnel-221747",
+        "section": "Art. 86 c. 1 lett. c, p. 214; art. 87 c. 4, p. 216; annex 6 point 3, p. 304"
       },
       "discriminant": "employer",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.notice.bands has employer notice; collect all categories/tenures and verify annex."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_employer_notice_by_area_and_service[QD1-4-5-0]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_employer_notice_by_area_and_service[QD1-7-6-0]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_employer_notice_by_area_and_service[QD2-11-7-0]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_employer_notice_by_area_and_service[QD4-16-8-0]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_employer_notice_by_area_and_service[3A1-4-3-0]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_employer_notice_by_area_and_service[3A1-7-4-0]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_employer_notice_by_area_and_service[3A4-11-5-0]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_employer_notice_by_area_and_service[3A4-16-6-0]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_employer_notice_by_area_and_service[1e2A-4-2-0]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_employer_notice_by_area_and_service[1e2A-7-2-8]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_employer_notice_by_area_and_service[1e2A-11-3-0]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_employer_notice_by_area_and_service[1e2A-16-4-0]"
+      ],
+      "remediation": ""
     },
     {
       "id": "termination_notice_employer_death",

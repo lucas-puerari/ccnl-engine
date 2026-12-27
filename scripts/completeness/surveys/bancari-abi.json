@@ -1626,10 +1626,10 @@
     {
       "id": "sickness",
       "variant": "oncology",
-      "clause": "Art. 66 comma 5",
+      "clause": "Art. 66 c. 5",
       "text": 0,
-      "page": 101,
-      "quote": "sono raddoppiati con un massimo di 36 mesi com-\n              plessivi.",
+      "page": 173,
+      "quote": "5. In caso di malattia di carattere oncologico i pe-\nriodi di conservazione del posto e dell'intero trattamento\neconomico sono raddoppiati con un massimo dì 36 mesi\ncomplessivi.",
       "requirement_ids": [
         "sickness_oncology"
       ]
@@ -1637,10 +1637,10 @@
     {
       "id": "sickness",
       "variant": "rolling_48_months",
-      "clause": "Art. 66 comma 2",
+      "clause": "Art. 66 c. 2",
       "text": 0,
-      "page": 101,
-      "quote": "b) da oltre 5 anni e fino a 10 anni                                           10",
+      "page": 172,
+      "quote": "2. I periodi di assenza per malattia e infortunio\npossono essere calcolati dall'impresa con riferimento ai\n48 mesi precedenti l’ultimo giorno di assenza conside-\nrato. In tal caso i periodi di conservazione del posto e del\ntrattamento economico sono i seguenti:\n\nanzianità mesi\na) fino a 5 anni 8\nb}) da oltre 5 anni e fino a 10 anni 10\nc) da oltre 10 annî e fino a 15 anni 14\nd) da altre 15 anni e fino a 20 anni 18\ne) da oltre i 20 anni e fino a 25 anni 22\nf) oltre i 25 anni 24",
       "requirement_ids": [
         "sickness_rolling_48_months"
       ]
@@ -1648,10 +1648,10 @@
     {
       "id": "sickness",
       "variant": "secco",
-      "clause": "Art. 66 comma 1",
+      "clause": "Art. 66 c. 1",
       "text": 0,
-      "page": 101,
-      "quote": "a) fino a 5 anni                                                               6",
+      "page": 172,
+      "quote": "1. In caso di assenza per malattia o infortunio ac-\ncertati, l'impresa conserva il posto e l’intero trattamento\neconomico alla lavoratrice/lavoratore che abbia superato\nil periodo di prova per:\n\nanzianità mesi\na) fino a 5 anni 6\nb) da oltre 5 anni e fino a 10 anni 8\nc) da oltre 10 anni e fino a 15 anni 12\nd) da oltre 15 anni e fino a 20 anni 15\ne) da oltre 20 anni e fino a 25 anni 18\nf) oltre i 25 anni 22",
       "requirement_ids": [
         "sickness_secco"
       ]
@@ -1659,10 +1659,10 @@
     {
       "id": "sickness",
       "variant": "severe_disability",
-      "clause": "Art. 66 comma 4",
+      "clause": "Art. 66 c. 4",
       "text": 0,
-      "page": 101,
-      "quote": "I periodi suindicati sono aumentati del 50%",
+      "page": 173,
+      "quote": "caso di disabilità riconosciuta ai sensi dell'art. 3, comma\n3, legge 5 febbraio 1992, n. 104, con un minimo di 12\nmesi ed un massimo di 30 mesi complessivi.",
       "requirement_ids": [
         "sickness_severe_disability"
       ]
@@ -1934,10 +1934,10 @@
     {
       "id": "termination_notice",
       "variant": "employer",
-      "clause": "Art. 87 comma 4",
+      "clause": "Art. 86 c. 1 lett. c; art. 87 c. 4; annex 6 point 3",
       "text": 0,
-      "page": 123,
-      "quote": "spetta alla lavoratrice/lavoratore un preavviso secondo quanto\n              previsto nell’allegato n. 6.",
+      "page": 304,
+      "quote": "3. In caso di risoluzione del rapporto di lavoro ai sensi\ndella lett. c) dell'art. 86, il preavviso - o in difetto la\ncorrispondente indennità - compete nelle seguenti\n\nmisure:",
       "requirement_ids": [
         "termination_notice_employer"
       ]
