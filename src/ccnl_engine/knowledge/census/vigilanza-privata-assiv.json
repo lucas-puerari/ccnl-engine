@@ -2101,7 +2101,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "2013 Art. 120, PDF p. 82: \"Nel caso di sospensione o di mancato rinnovo del decreto di nomina a guardia particolare giurata e/o della licenza di porto d’ armi, il datore di lavoro potrà sospendere dal servizio e dalla retribuzione il lavoratore.\". Implement optional unpaid suspension, 180 calendar-day licence deadline and termination without notice after checking both the signed text and payroll absence mechanism.",
+      "remediation": "2013 art. 120 PDF p. 82: employer-elected suspension is tested as an unpaid month at tests/knowledge/ccnl_engine/absence/test_assiv_licence_loss_text.py::test_a_month_of_employer_elected_licence_suspension_is_unpaid. Still implement the optional termination after 180 calendar days without notice, allowing different local terms; the text does not specify accrual during suspension.",
       "origin": "text",
       "links": {
         "limitations": [],
