@@ -188,7 +188,7 @@
       },
       {
         "kind": "info",
-        "text": "TFR closed list, signed base Art. 57 PDF p. 87: the monthly minimum, substitute result bonus, retained shift premium and meal allowance enter; reimbursements do not. Caller-stated IndividualElement must mark its TFR relevance according to the clause. EUR 1,744.73 TFR base = EUR 1,614.73 minimum + EUR 30 result substitute (Art. 24 cc. 5-6) + EUR 80 shift retention + EUR 20 meal pay; EUR 1,764.73 gross adds EUR 20 expense reimbursement. The EUR 30 is not an arithmetic error. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4. Transformation: listed elements enter the TFR base; other sums do not.",
+        "text": "TFR closed list, signed base Art. 57 PDF p. 87: monthly minimum, seniority increments, individual merit and excess pay, quadro function allowance, rotating-shift and retained shift premiums, production premium, result substitute, piecework and protected ad personam piecework, discontinuous pay through 48 weekly hours and meal allowance enter, as do the listed elements in thirteenth pay and notice indemnity; reimbursements do not. Caller-stated IndividualElement must mark its TFR relevance according to the clause. EUR 1,744.73 TFR base = EUR 1,614.73 minimum + EUR 30 result substitute (Art. 24 cc. 5-6) + EUR 80 shift retention + EUR 20 meal pay; EUR 1,764.73 gross adds EUR 20 expense reimbursement. The EUR 30 is not an arithmetic error. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4. Transformation: listed elements enter the TFR base; other sums do not.",
         "capability": "tfr",
         "provenance": {
           "status": "verified",
@@ -255,6 +255,22 @@
     "readiness": "exploratory",
     "verified_cases": 0,
     "reviews": [
+      {
+        "id": "2026-12-27-ai-rubber-tfr-closed-list-second-reading",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed Art. 57 PDF p. 87 on 2026-12-27T18:29:37+01:00; settle 2-notes-and-rows 13 by expanding the abbreviated closed-list sentence, without introducing absent payroll facts.",
+        "checked": [
+          "coverage.notes.12"
+        ],
+        "sources": [],
+        "findings": [
+          "The word 'esclusivamente' makes the complete enumerated list material: it includes seniority and individual excess, quadro function, production and piecework and discontinuous compensation, plus thirteenth and notice indemnity derived from those elements. The existing EUR 1,744.73 I example already includes the EUR 30 substitute and EUR 80 shift retention; no amount changes for that example. The additional elements require caller facts, not invented constant payments."
+        ],
+        "outcome": "corrected"
+      },
       {
         "id": "2026-12-27-ai-rubber-exfest-cig-second-reading",
         "date": "2026-12-27",
@@ -6659,7 +6675,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "041110e70d112bbe8988c957a6097a128d8c4eef3a7b91bb64bc30c8bb7794f2",
+    "source_hash": "4faafbc464e2884d76707d1d0ee49315374e5c60f2872456ef4ae0d625da766b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
