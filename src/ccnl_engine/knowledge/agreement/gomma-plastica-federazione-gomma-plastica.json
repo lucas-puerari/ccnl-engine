@@ -598,6 +598,41 @@
         "findings": [
           "The signed base expressly pays a thirteenth before Christmas; 13 monthly pays are correct, but the prior value cited only a secondary edition. No fourteenth entitlement was found in the signed base or renewals."
         ]
+      },
+      {
+        "id": "2026-12-27-ai-rubber-shifts-and-exceptions",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Checked 2026-12-27T13:39:56+01:00: signed base arts. 12, 13, 15, 24, 27, 30, 36, 39 and 65; 2023 Art. 34; 2025 replacement of the 2023 leave.",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands (day and night shifts only)",
+          "work_rules.sickness_rules.cumulation.window_years",
+          "work_rules.sunday_holidays.holidays",
+          "work_rules.travel_allowance.daily_share",
+          "work_rules.time_supplements.supplement_bands[GP_NOTTURNO_OPERAI].description"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+            "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+          }
+        ],
+        "findings": [
+          "Six already configured shift, illness-window, holiday-list and travel-rate variants agree with the signed clauses; five tests compare hand-transcribed amounts and dates.",
+          "Six non-fixed or paid-time/historical variants are classified with signed quotations; the 2025 renewal replaces the old two-month domestic-violence extension with three months.",
+          "Corrected the mistaken 22-06 description of the operaio non-shift night band to 02-06 from signed Art. 12, PDF p. 37. The night-work categories row remains open until the correct time windows are demonstrated in calculation."
+        ],
+        "outcome": "flagged"
       }
     ]
   },
@@ -3658,7 +3693,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "631d54fb8abb25b2d43292c7f5aeb7a6b1a4ae7831d455e4559de296e7aabdbd",
+    "source_hash": "d69d7c3f2d860baa70a32e364f4647ff222eda6477dc7b6e01688d24c8f913ed",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4235,7 +4270,7 @@
       "supplement_bands": [
         {
           "code": "GP_NOTTURNO_OPERAI",
-          "description": "Notturno non in turni avvicendati, Gruppo 3 (22-06)",
+          "description": "Notturno non in turni avvicendati, Gruppo 3 (02-06)",
           "work": "night",
           "rate": {
             "periods": [

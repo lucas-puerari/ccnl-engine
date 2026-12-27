@@ -252,9 +252,9 @@
       "discriminant": "company",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "bonus_pdr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 24 cc. 2-3 variant company and collect specific test."
+      "remediation": "Signed base Art. 24 cc. 2-3, PDF pp. 51-52: \"Il premio di risultato, la cui erogazione viene effettuata a consuntivo e con il raggiungimento degli obiettivi fissati dalla contrattazione aziendale, ha caratteristiche proprie e diverse rispetto a tutti gli altri elementi della retribuzione.\" A company-level, measured and negotiated amount, not a national fixed rate; employer agreement and results must be supplied separately."
     },
     {
       "id": "bonus_pdr_legacy_cohorts",
@@ -342,9 +342,9 @@
       "discriminant": "extra_two_months",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "domestic_violence_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 34 c. 5-quater variant extra_two_months and collect specific test."
+      "remediation": "2025 renewal, initiatives for victims of gender violence, PDF p. 10: \"diritto ad astenersi dal lavoro per motivi connessi al percorso di protezione per un periodo retribuito ulteriore di tre mesi\" The 2023 extra two-month wording is superseded by THREE months in 2025; this historical two-month variant is no longer applicable. The current paid leave must not be interpreted as unpaid."
     },
     {
       "id": "hardship_location_group_1",
@@ -357,9 +357,9 @@
       "discriminant": "group_1",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "hardship_location",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 27 b variant group_1 and collect specific test."
+      "remediation": "Signed base Art. 27 b, PDF pp. 58-59: \"deve corrispondere un adeguato indennizzo da stabilire di comune accordo.\" No national euro amount: the two parties set the rate for that specific remote workplace."
     },
     {
       "id": "healthcare_contribution_company_scheme",
@@ -432,9 +432,9 @@
       "discriminant": "all",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "marriage_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 36 c. 1 variant all and collect specific test."
+      "remediation": "Signed base Art. 36, PDF p. 63: \"in caso di matrimonio, compete al lavoratore, non in prova, un periodo di congedo, con decorrenza della retribuzione (calcolata con riferimento agli elementi di cui all'art. 19, comma 2), pari a 15 giorni consecutivi, computati escludendo i giorni festivi.\" Paid leave days of a monthly-paid worker, not an additional monthly allowance; external INPS entitlement is offset under the following paragraph."
     },
     {
       "id": "maternity_leave_first_five_months",
@@ -492,9 +492,11 @@
       "discriminant": "continuous_cycle",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/ccnl_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_shifts_text.py::test_rotating_and_continuous_cycle_nights"
+      ],
+      "remediation": "Recheck the signed clause and its current date before changing this rule."
     },
     {
       "id": "night_work_fixed_shift_levels",
@@ -507,9 +509,11 @@
       "discriminant": "fixed_shift_levels",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/ccnl_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_shifts_text.py::test_fixed_night_shift_by_level"
+      ],
+      "remediation": "Recheck the signed clause and its current date before changing this rule."
     },
     {
       "id": "night_work_guards",
@@ -646,9 +650,9 @@
       "discriminant": "marrow_donor_extended",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 34 c. 7 variant marrow_donor_extended and collect specific test."
+      "remediation": "2023 renewal Art. 34 c. 7, PDF p. 17: \"I lavoratori donatori di midollo osseo hanno diritto a permessi retribuiti per il tempo occorrente per l'effettuazione degli accertamenti e del prelievo, alle giornate di degenza necessarie al prelievo e a quelle di convalescenza necessarie per il ripristino dello stato di salute\" Paid leave of an already monthly-paid worker; the number of certified days is an external input, not a nationally specified extra pay rate."
     },
     {
       "id": "paid_leave_rol_accrual_paternity_104",
@@ -979,9 +983,11 @@
       "discriminant": "day_night",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/ccnl_engine: shift_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_shifts_text.py::test_rotating_and_continuous_cycle_nights"
+      ],
+      "remediation": "Recheck the signed clause and its current date before changing this rule."
     },
     {
       "id": "shift_work_flexible_saturday",
@@ -1114,9 +1120,11 @@
       "discriminant": "rolling_36_months",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sickness_rules.cumulation",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_shifts_text.py::test_rolling_sickness_window"
+      ],
+      "remediation": "Recheck the signed clause and its current date before changing this rule."
     },
     {
       "id": "sickness_serious_lifesaving",
@@ -1174,9 +1182,11 @@
       "discriminant": "holidays",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sunday_holidays",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_shifts_text.py::test_closed_festivity_list"
+      ],
+      "remediation": "Recheck the signed clause and its current date before changing this rule."
     },
     {
       "id": "sunday_holiday_work",
@@ -1343,9 +1353,11 @@
       "discriminant": "daily_30_20",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.travel_allowance",
       "calculation": "src/ccnl_engine: travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_shifts_text.py::test_trip_allowance_base_and_habitual_rate"
+      ],
+      "remediation": "Recheck the signed clause and its current date before changing this rule."
     },
     {
       "id": "union_dues_voluntary_percent",
@@ -1358,9 +1370,9 @@
       "discriminant": "voluntary_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "union_dues",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 65 variant voluntary_percent and collect specific test."
+      "remediation": "Signed base Art. 65, PDF p. 94: \"La delega dovrà contenere l'indicazione precisa dell'ammontare in percentuale sul minimo contrattuale del contributo che l'azienda stessa è autorizzata a trattenere\" No default nationally fixed percentage; only a worker-signed, individually specified deduction applies."
     },
     {
       "id": "worker_category_apprentice",
@@ -1423,6 +1435,21 @@
         "tests/knowledge/ccnl_engine/absence/test_injury_net_pay_text.py::test_gomma"
       ],
       "remediation": "Recheck art. 38 cc. 4-5 and art. 39 c. 9 at the next renewal"
+    },
+    {
+      "id": "domestic_violence_leave_extra_three_months",
+      "institute": "domestic_violence_leave",
+      "variant": "extra_three_months",
+      "source": {
+        "document_id": "filctem-rinnovo-2025",
+        "section": "Initiatives for victims of gender violence"
+      },
+      "discriminant": "extra_three_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "domestic_violence_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Signed 2025 renewal, PDF p. 10: \"diritto ad astenersi dal lavoro per motivi connessi al percorso di protezione per un periodo retribuito ulteriore di tre mesi\". No extra amount on top of the ordinary monthly pay: this is paid time away, not a second payment. The existing monthly pay must be continued for all three extra months."
     }
   ]
 }

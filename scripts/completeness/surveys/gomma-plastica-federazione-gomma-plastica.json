@@ -24,6 +24,12 @@
       "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4",
       "version": "Stesura firmata 12 aprile 2021, CNEL deposito 138012",
       "signed_on": "2021-04-12"
+    },
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+      "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316",
+      "version": "Signed renewal 10 December 2025 (2026-2028)",
+      "signed_on": "2025-12-10"
     }
   ],
   "institutes": [
@@ -1048,6 +1054,17 @@
       "quote": "mentre a lui compete il trattamento dallo stesso articolo stabilito.",
       "requirement_ids": [
         "workplace_injury_all"
+      ]
+    },
+    {
+      "id": "domestic_violence_leave",
+      "variant": "extra_three_months",
+      "clause": "2025 renewal, initiatives for victims of gender violence",
+      "text": 4,
+      "page": 10,
+      "quote": "diritto ad astenersi dal lavoro per motivi connessi al percorso di protezione per un periodo retribuito ulteriore di tre mesi",
+      "requirement_ids": [
+        "domestic_violence_leave_extra_three_months"
       ]
     }
   ],
