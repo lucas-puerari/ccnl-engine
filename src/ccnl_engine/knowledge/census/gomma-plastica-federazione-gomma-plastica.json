@@ -3,6 +3,23 @@
   "ccnl_id": "gomma-plastica-federazione-gomma-plastica",
   "requirements": [
     {
+      "id": "annual_leave_adolescent_under_16",
+      "institute": "annual_leave",
+      "variant": "adolescent_under_16_all_categories",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 16 c. 5"
+      },
+      "discriminant": "adolescent_under_16",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_rubber_under_sixteen_text.py::test_every_adolescent_under_sixteen_receives_thirty_calendar_days"
+      ],
+      "remediation": "Art. 16 c. 5, p. 42: all adolescents below age sixteen receive 30 calendar days; on a five-day week the declared working-day equivalent is 150/7, including non-apprentices. The caller supplies the age role."
+    },
+    {
       "id": "annual_leave_apprentice_under_16",
       "institute": "annual_leave",
       "variant": "apprentice_under_16",

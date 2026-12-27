@@ -1483,6 +1483,23 @@
         "outcome": "confirmed"
       },
       {
+        "id": "2026-12-27-ai-rubber-adolescent-leave",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed Art. 16 cc. 1–10 p. 42 and Art. 2 cc. 9–14 p. 22 at 2026-12-27T18:21:51+01:00; under-16 leave in all employment categories.",
+        "checked": [
+          "work_rules.leave_rules",
+          "census.annual_leave_adolescent_under_16"
+        ],
+        "sources": [],
+        "findings": [
+          "Art. 16 c. 5 says 'Per gli adolescenti che non hanno compiuto i 16 anni, il periodo di cui al 1° comma è stabilito in 30 giorni di calendario.' No apprenticeship condition. Art. 2 c. 10 separately names apprentices. An ordinary level I adolescent on a five-day schedule earns 150/7 rather than 20 working days, about EUR 106.67 more on a EUR 1,614.73 minimum. Converting calendar to five-day working days is a declared schedule reading, not an exclusion of other adolescents."
+        ],
+        "outcome": "corrected"
+      },
+      {
         "id": "2026-12-27-ai-rubber-shift-average",
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
@@ -6593,7 +6610,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "ed378aa975fa9f136f33aeea348024a20c17c8867b5d9bcf76c2da3875f7c360",
+    "source_hash": "7b25a911b6289f4862ec384367acfc25e75caff1b23224785425a8829a9b4147",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9036,6 +9053,11 @@
           "role": "apprendista_sotto_16_anni"
         },
         {
+          "service_months_min": 0,
+          "annual_days": "21.42857142857142857142857143",
+          "role": "adolescente_sotto_16_anni"
+        },
+        {
           "service_months_min": 121,
           "annual_days": "25",
           "role": "gruppi_1_2"
@@ -9055,7 +9077,7 @@
           "section": "Art. 16 c. 1",
           "quote": "A) per i lavoratori di cui ai Gruppi 1) e 2) dell’art. 4 — 4 settimane (pari a 20 giorni lavorativi) per anzianità fino a 10 anni; — 5 settimane (pari a 25 giorni lavorativi) per anzianità oltre 10 anni. B) per i lavoratori di cui al Gruppo 3) dell’art. 4 — 4 settimane (pari a 20 giorni lavorativi) per anzianità fino a 18 anni; — 5 settimane (pari a 25 giorni lavorativi) per anzianità oltre 18 anni."
         },
-        "transformation": "Twenty working days until the qualifying seniority: groups 1 and 2 earn 25 from month 121, group 3 from month 217. The caller supplies the group as a role; legacy hires retain their separately modelled 2.5-day supplement. Five extra days at level I are EUR 373.35 at 1614.73 / (173 / 8). DECLARED READING: the under-16 exception in Art. 2 c. 10 (p. 22), 'La durata delle ferie è di 30 giorni di calendario per gli apprendisti di età inferiore a 16 anni', is 30 * 5 / 7 = 150/7 working days on a five-day week. The caller states the under-16 role; at level I the extra 10/7 days over 20 days are about EUR 106.67.",
+        "transformation": "Twenty working days until the qualifying seniority: groups 1 and 2 earn 25 from month 121, group 3 from month 217. The caller supplies the group as a role; legacy hires retain their separately modelled 2.5-day supplement. Five extra days at level I are EUR 373.35 at 1614.73 / (173 / 8). Art. 16 c. 5 (p. 42) grants 30 calendar days to every adolescent under 16, not just apprentices; Art. 2 c. 10 (p. 22) also names apprentices. Caller states either under-16 role. DECLARED READING: on a five-day week 30 calendar days are 30 * 5 / 7 = 150/7 working days; at level I the extra 10/7 days over 20 days are about EUR 106.67.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
