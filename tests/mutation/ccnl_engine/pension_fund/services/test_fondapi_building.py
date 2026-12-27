@@ -11,9 +11,9 @@ The minima of the table of 1 April 2025 follow the parametri 100, 117, 130,
 3): 10.00, 11.70, 13.00, 14.00, 15.00, 18.00, 20.00 EUR a month.
 
 Level 3 in January 2026: 1414.38 minimum + 520.00 contingenza + 10.33 EDR =
-1944.71.  Not enrolled: 13.00 employer, solidarity 1.30.  Enrolled at
-1.10%: employer 1944.71 x 1.10% = 21.39181 -> 21.39, plus 13.00 = 34.39;
-employee 21.39; solidarity 3.439 -> 3.44.
+1944.71, and 1934.38 in the TFR, whose list has no EDR.  Not enrolled: 13.00
+employer, solidarity 1.30.  Enrolled at 1.10%: employer 1934.38 x 1.10% =
+21.27818 -> 21.28, plus 13.00 = 34.28; employee 21.28; solidarity 3.428 -> 3.43.
 """
 
 from __future__ import annotations
@@ -94,15 +94,15 @@ def test_owed_without_enrolment(level: str, expected: str) -> None:
 
 
 def test_added_to_the_ordinary_contributions() -> None:
-    """Enrolled at 1.10%: 21.39 + 13.00 = 34.39 employer, 21.39 employee."""
+    """Enrolled at 1.10%: 21.28 + 13.00 = 34.28 employer, 21.28 employee."""
     result = _january(
         PensionFundEnrolment("FONDAPI", Decimal("0.011"), tfr_to_fund=True)
     )
     inputs = _decision_inputs(result)
     assert inputs["contractual"] == Decimal("13.00")
-    assert _entry(result, "pension_fund_employer") == Decimal("34.39")
-    assert _entry(result, "pension_fund_employee") == Decimal("21.39")
-    assert inputs["solidarity"] == Decimal("3.44")
+    assert _entry(result, "pension_fund_employer") == Decimal("34.28")
+    assert _entry(result, "pension_fund_employee") == Decimal("21.28")
+    assert inputs["solidarity"] == Decimal("3.43")
 
 
 def test_solidarity_on_the_contractual_part() -> None:

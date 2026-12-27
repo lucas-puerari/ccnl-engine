@@ -1555,11 +1555,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_tfr_of_what_is_left[coop]",
-        "tests/knowledge/ccnl_engine/severance/test_building_cooperative_tfr_text.py::test_the_extra_months_enter_it_whole[premio-annuo]",
-        "tests/knowledge/ccnl_engine/severance/test_building_cooperative_tfr_text.py::test_the_extra_months_enter_it_whole[tredicesima]",
-        "tests/knowledge/ccnl_engine/severance/test_building_cooperative_tfr_text.py::test_the_month_has_no_edr[1]",
-        "tests/knowledge/ccnl_engine/severance/test_building_cooperative_tfr_text.py::test_the_month_has_no_edr[4]",
-        "tests/knowledge/ccnl_engine/severance/test_building_cooperative_tfr_text.py::test_the_month_has_no_edr[8]"
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_the_extra_months_enter_it_whole[premio-annuo]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_the_extra_months_enter_it_whole[tredicesima]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_the_month_has_no_edr[1]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_the_month_has_no_edr[4]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_the_month_has_no_edr[8]"
       ],
       "remediation": "Recheck Art. 36 b)."
     },
@@ -1576,7 +1576,7 @@
       "calculation": "src/ccnl_engine: termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/severance/test_building_cooperative_tfr_text.py::test_the_month_has_no_edr[op]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_the_month_has_no_edr[op]",
         "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[group_a-coop]",
         "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[group_c-coop]",
         "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[overtime-coop]"

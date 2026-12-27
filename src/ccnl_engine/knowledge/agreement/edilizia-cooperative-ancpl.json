@@ -1130,6 +1130,54 @@
           "The night rates of the operai, 28% and 12%, are in the table of 2008 p. 15, lost in its text layer and read on the image.",
           "Wording of the notes on the apprentices' increments, the roles of the impiegati, the galleries, the injury in the probation, the sick pay past one illness and the base of the 0.10%."
         ]
+      },
+      {
+        "id": "2026-12-27-ai-edilizia-cooperative-ancpl-conditions",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Conditions the second model found missing in the notes when it read the corrected parts again: wording only, no value changed.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.4.text",
+          "coverage.notes.14.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.21.text",
+          "coverage.notes.24.text"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
+            "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
+          }
+        ],
+        "findings": [
+          "The conditions are written: least hours, areas, who has a sum, which article sets it. No amount moves."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-edilizia-cooperative-ancpl-first-level-and-notes",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The allowances for the handling of money and for the galleries at level 1 (Arts. 86, 88 and 101).",
+        "independence": "same_process",
+        "checked": [
+          "levels.0.fixed_allowances.2",
+          "levels.0.fixed_allowances.3"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
+            "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
+          }
+        ],
+        "findings": [
+          "Art. 101 names impiegati of level 1: the two allowances, owed to the impiegati of any level, were missing there."
+        ]
       }
     ]
   },
@@ -3245,6 +3293,94 @@
           "apprenticeship_pct_relevant": true,
           "tfr_relevant": false,
           "extra_months_in_tfr": true
+        },
+        {
+          "code": "CASH_HANDLING",
+          "description": "Indennità di cassa e di maneggio di denaro (art. 86)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cash_handler_with_error_liability",
+          "percentage_rate": "0.08",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-f016-ccnl-2004-05-24",
+                "title": "CCNL cooperative di produzione e lavoro dell'edilizia, testo integrale 24 maggio 2004 (archivio CNEL)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
+                "published_on": "2004-05-24",
+                "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
+              },
+              "section": "Art. 86 Indennità di cassa e di maneggio di denaro",
+              "quote": "All'impiegato che ha normalmente maneggio di denaro con onere per errori deve essere corrisposta una maggiorazione dell'8% dello stipendio minimo mensile e dell'indennità di contingenza della sua categoria."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T04:31:06Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T04:31:06Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-pay"
+            }
+          }
+        },
+        {
+          "code": "GALLERIA",
+          "description": "Indennità per lavori in galleria (art. 88 b)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "lavori_galleria",
+          "absorbed_by_individual_excess": true,
+          "absorbed_by_absorbable_only": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-f016-ccnl-2004-05-24",
+                "title": "CCNL cooperative di produzione e lavoro dell'edilizia, testo integrale 24 maggio 2004 (archivio CNEL)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
+                "published_on": "2004-05-24",
+                "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
+              },
+              "section": "Art. 88 b Indennità per lavori in galleria",
+              "quote": "b) per lavori in galleria: una indennità di Euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito per altri motivi specifici."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T04:31:06Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T04:31:06Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-pay"
+            }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "provenance": {
@@ -6275,7 +6411,7 @@
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/212523",
     "verification_status": "unverified",
-    "source_hash": "7db5e54d6243dd9032e7d665e818d5e52ed366ff789d49b97f08bdc90abb8fcc",
+    "source_hash": "0e6729336259af60f98372ea69e9e2d29bc2d1b07a759ff02721084a6b73f67c",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

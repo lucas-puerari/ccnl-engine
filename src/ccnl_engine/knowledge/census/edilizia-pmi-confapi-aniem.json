@@ -1895,9 +1895,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_building_confapi_quadri_text.py::test_the_tfr_has_it",
-        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_tfr_of_what_is_left[aniem]"
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_tfr_of_what_is_left[aniem]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_pmi_and_artigianato[p]"
       ],
-      "remediation": "Recheck Art. 72 (PDF pp. 100-101)."
+      "remediation": "Recheck Art. 72 (PDF pp. 100-101). The list does not name the EDR, which is out of the month; the 13th month and the premio annuo enter whole."
     },
     {
       "id": "termination_tfr_operai",
@@ -1914,9 +1915,10 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[group_a-pmi]",
         "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[group_c-pmi]",
-        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[overtime-pmi]"
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[overtime-pmi]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_pmi_and_artigianato[po]"
       ],
-      "remediation": "Recheck Art. 33 (PDF p. 67)."
+      "remediation": "Recheck Art. 33 (PDF p. 67). The closed list does not name the EDR, which is out."
     },
     {
       "id": "territorial_supplement_evr_territory",

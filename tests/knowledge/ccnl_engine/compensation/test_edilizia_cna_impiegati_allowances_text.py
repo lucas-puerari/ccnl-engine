@@ -37,6 +37,8 @@ def _items(worker: str, **facts: object) -> dict[str, Decimal]:
     ("worker", "code", "pay"),
     [
         ("5 impiegato cash_handler_with_error_liability", "CASH_HANDLING", "173.52"),
+        ("1 impiegato cash_handler_with_error_liability", "CASH_HANDLING", "128.79"),
+        ("1 impiegato lavori_galleria", "GALLERIA", "7.75"),
         ("5 impiegato direttivo_senza_limitazione_orario", "DIRETTIVO", "542.24"),
         ("5 impiegato lavori_galleria", "GALLERIA", "7.75"),
         ("5 impiegato laureato_tecnico_amministrativo", "LAUREATO", "82.30"),

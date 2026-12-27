@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 119 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 121 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -94,6 +94,8 @@ il quale è finalizzato il rela |
 | 2026-12-27 | claude-opus-5-6 (ai) | Trasferta, transfers, hardship, rail sites, higher duties, apprenticeship, custodians, call-back, piecework, notice, probation, TFR, study, fines, dues and A.P.E., read clause by clause on the signed texts. | corrected | The hardship, the rail site, the trasferta, the transfers, the piecework, the study leave, the fines and the dues had no rule.<br>Level 8 was a destination of the apprenticeship.<br>The notice of the accord of 3 March 2022 was not in.<br>The custodians of row b) had no level. |
 | 2026-12-27 | claude-opus-5-6 (ai) | The riposi annui absorbed by the shifts of six hours on six days, against Arts. 46 bis and 47 of the text of 24 May 2004. | corrected | The run paid the 4.95% whole in the weeks of these shifts: a fifty-second of the 88 hours is now absorbed, 19.22 a week at level 3. |
 | 2026-12-27 | claude-opus-5-6 (ai) | The points a second model found wrong or incomplete in the whole reading of the agreement, settled on the texts of 2004, 2008, 2010, 2018 and 2022. | corrected | An operaio of level 5 or above had the notice in months of the impiegati: he has 7 or 10 working days (Art. 32, 2022 p. 18; Art. 43 names operai of those levels).<br>The premio di ingresso of 100 euro (2022 p. 10) was in no note and in no census row: added, stated by the employer.<br>The night rates of the operai, 28% and 12%, are in the table of 2008 p. 15, lost in its text layer and read on the image.<br>Wording of the notes on the apprentices' increments, the roles of the impiegati, the galleries, the injury in the probation, the sick pay past one illness and the base of the 0.10%. |
+| 2026-12-27 | claude-opus-5-6 (ai) | Conditions the second model found missing in the notes when it read the corrected parts again: wording only, no value changed. | corrected | The conditions are written: least hours, areas, who has a sum, which article sets it. No amount moves. |
+| 2026-12-27 | claude-opus-5-6 (ai) | The allowances for the handling of money and for the galleries at level 1 (Arts. 86, 88 and 101). | corrected | Art. 101 names impiegati of level 1: the two allowances, owed to the impiegati of any level, were missing there. |
 
 ## Salary table
 

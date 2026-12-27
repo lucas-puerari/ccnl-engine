@@ -2774,9 +2774,10 @@
         "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_rights_text.py::test_the_tfr_of_the_list_of_art_70[month]",
         "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_rights_text.py::test_the_tfr_of_the_list_of_art_70[overtime]",
         "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_rights_text.py::test_the_tfr_of_the_list_of_art_70[premio_annuo]",
-        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_rights_text.py::test_the_tfr_of_the_list_of_art_70[tredicesima]"
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_impiegati_rights_text.py::test_the_tfr_of_the_list_of_art_70[tredicesima]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_pmi_and_artigianato[c]"
       ],
-      "remediation": "Recheck Art. 70 (PDF pp. 96-97) when the text changes. DECLARED READING: the pay of a holiday on a Sunday and of the 4 November is in the base, though the list does not name it."
+      "remediation": "Recheck Art. 70 (PDF pp. 96-97) when the text changes. DECLARED READING: the pay of a holiday on a Sunday and of the 4 November is in the base, though the list does not name it. The list of Art. 70 (PDF p. 96) names the EDR."
     },
     {
       "id": "termination_tfr_operai_base",
@@ -2797,9 +2798,10 @@
         "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_rights_text.py::test_the_tfr_of_the_list_of_art_38[overtime]",
         "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_rights_text.py::test_the_tfr_of_the_list_of_art_38[rail_site]",
         "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_operai_rights_text.py::test_the_tfr_of_the_list_of_art_38[rain]",
-        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_local_amounts_text.py::test_the_meals_and_the_transport_are_in_the_tfr"
+        "tests/knowledge/ccnl_engine/compensation/test_edilizia_cna_local_amounts_text.py::test_the_meals_and_the_transport_are_in_the_tfr",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_pmi_and_artigianato[co]"
       ],
-      "remediation": "Recheck Art. 38 (PDF pp. 63-64) when the text changes. DECLARED READING: the EDR is in the base, under 1.00 a month."
+      "remediation": "Recheck Art. 38 (PDF pp. 63-64) when the text changes. DECLARED READING: the EDR is in the base, under 1.00 a month. The closed list of Art. 38 (PDF p. 63) does not name the EDR, which is out."
     },
     {
       "id": "termination_tfr_operai_post_1987",
