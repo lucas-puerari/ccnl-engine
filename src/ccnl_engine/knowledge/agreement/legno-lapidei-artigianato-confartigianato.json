@@ -132,7 +132,7 @@
       },
       {
         "kind": "info",
-        "text": "LEVEL F: entry level of wood, twelve calendar months at most (2014 text, PDF p. 25), without seniority increments and without an apprenticeship track."
+        "text": "LEVEL F: entry level of wood, twelve calendar months at most (2014 text, PDF p. 25), without seniority increments and without an apprenticeship track. EXCEPTION (2018 renewal PDF p. 19): a worker in F who attends an Italian-language course after hiring (or an Italian worker learning a foreign language), outside working hours, and deposits the final attendance certificate, passes to E after six calendar months from hiring; if six months have already passed on deposit, the passage takes effect in the following month. Caller must explicitly set level E on the resulting date; the engine does not infer a course or certificate from the hire date. January 2026 artisan F EUR 1,458.99 versus E EUR 1,552.82, a difference of EUR 93.83 per full month after passage."
       },
       {
         "kind": "info",
@@ -1893,6 +1893,27 @@
         "findings": [
           "DECLARED READING: the 70 calendar-day job guarantee is summed across illnesses without a specified lookback. AbsenceBand cannot distinguish caller-attested reinsertion from regular permanent employment; ordinary wood and stone comporto is 365 days. The caller must enforce 70 days and equal-category sick pay manually. At wood D January 2026 EUR 1,639.71 monthly, paying one full additional month of sick salary in error is EUR 1,639.71 before INPS offsets; no unsupported 2022 wage is inferred.",
           "Checked: coverage.notes."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-f-language-settlement",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 classification p. 25 and 2018 renewal p. 19, language-certificate exception; checked 2026-12-27T15:15:31.413152+00:00",
+        "checked": [
+          "coverage.notes.7"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          }
+        ],
+        "findings": [
+          "Six-month route requires deposited attendance certificate; ordinary F maximum remains twelve calendar months. Caller sets the effective level explicitly."
         ],
         "outcome": "flagged"
       }
@@ -9003,7 +9024,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "ab8ebbc9690371feee636cb874e0ae6210bc0b4b8d90e2b7167df95b76827be0",
+    "source_hash": "12db148313b13cc2233d9bc4a8ef40d568f3e0206f8965538a8c1bed98c695bf",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
