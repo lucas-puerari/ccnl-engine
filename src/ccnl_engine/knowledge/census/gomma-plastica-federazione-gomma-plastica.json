@@ -907,7 +907,7 @@
       "calculation": "paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 60 cc. 10-12, 2020 base, PDF p. 90: \"permessi retribuiti per un monte ore annuo di 1,5 ore per dipendente\". The collective annual paid-time pool is allocated by the employer; approved hours preserve monthly wages. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
+      "remediation": "Art. 60 cc. 10-13, signed 2020 base PDF p. 90: the RSU has \"permessi retribuiti per un monte ore annuo di 1,5 ore per dipendente in forza all'unità produttiva\"; separately \"Le Associazioni sindacali Filctem CGIL, Femca CISL e Uiltec UIL\" have \"permessi retribuiti per un monte ore annuo pari a mezz'ora per ogni dipendente in forza all'unità\", normally used by expressly delegated RSU members. These are two separate collective paid pools, not an individual extra two hours or an extra wage; normally requested in writing 24 hours ahead without disrupting production. For 20 employees: 30 RSU hours plus 10 association hours of paid time. At D EUR 2,162.08 / 173, one eligible paid hour preserves EUR 12.50 of normal pay. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "paid_leave_university_exam",

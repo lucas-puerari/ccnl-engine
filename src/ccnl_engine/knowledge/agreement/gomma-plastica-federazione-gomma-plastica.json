@@ -2389,6 +2389,22 @@
           "The three additional paid months require a woman in the statutory protection path who requests them from the employer; the old sentence omitted both conditions. At D the retained minimum during one qualifying month is EUR 2,162.08 before and after; without the statutory path or a request this additional paid-leave entitlement is EUR 0, not EUR 2,162.08. This is clear text, not a declared reading."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-union-two-pools",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed Art. 60 par. A cc. 1–15 pp. 89–90 at 2026-12-27T18:52:32+01:00; settle 2-notes-and-rows 32.",
+        "checked": [
+          "census.paid_leave_union_representatives"
+        ],
+        "sources": [],
+        "findings": [
+          "Clause 10 grants the RSU 1.5 paid hours per employee per year; clause 12 separately grants the named signatory associations half an hour per employee, normally used by delegated RSU members. Added the second pool and 24-hour normal request condition. For 20 employees that is 30 plus 10 collective hours, not two personal hours. At D EUR 2,162.08 / 173, one approved hour preserves EUR 12.50 before and after rather than creating new pay; an unauthorized absence does not qualify. No automatic payroll change without approval."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -6804,7 +6820,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "ddd5ceaa664989dd6bd7f49c14c180cc1772a814dae95c740ad532ae4826b7ff",
+    "source_hash": "684f93068b6b2074f7769574ea2525b277b8fae6f102824db3a5ed3088a764f0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
