@@ -431,9 +431,9 @@
       "discriminant": "stone_region",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "hardship_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Provide territorial rate parameter where regional agreement grants hardship pay."
+      "remediation": "Art. 94, 2014 CCNL PDF p. 72: 'potrà essere corrisposto per tutto il tempo della prestazione nelle condizioni predette un compenso la cui misura verrà determinata con accordi a livello regionale.' This national contract specifies neither an unconditional entitlement nor a rate. A separate regional agreement, not supplied here, determines the amount; a caller must provide any locally agreed payment."
     },
     {
       "id": "hazardous_work_wood",
