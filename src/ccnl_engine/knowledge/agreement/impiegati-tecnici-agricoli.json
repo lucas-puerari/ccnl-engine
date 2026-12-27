@@ -684,6 +684,38 @@
           "Compulsory maternity is integrated to 100% of normal pay for the whole compulsory absence, not optional parental leave; previously missing."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-nonpay-census",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Twelve census clauses compared directly with signed text at 2026-12-27T11:04:06+01:00.",
+        "checked": [
+          "census: worker_category_level_one",
+          "census: worker_category_levels_two_to_six",
+          "census: working_hours_standard",
+          "census: base_salary_territorial_minimum",
+          "census: paid_leave_marriage",
+          "census: paid_leave_family_reasons",
+          "census: paid_leave_bereavement",
+          "census: paid_leave_dependent_care",
+          "census: paid_leave_study",
+          "census: paid_leave_union_officers",
+          "census: paid_leave_union_assemblies",
+          "census: paid_leave_safety_representative"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "Exact Italian quotations and page numbers for twelve rows are in the census. Job placement and territorial starting pay are caller inputs; paid leave and scheduled hours do not add wages to monthly salary."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -1897,7 +1929,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "33bdc5ab9de8a0dbb573ee6a6ae6feb781b6c5a24f1a8cd5ab7bfbd95a0fac08",
+    "source_hash": "fe70471b5747d866ac9603e018e93fd5da15c5dcc32cd5c9263d5db8d77adfb2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

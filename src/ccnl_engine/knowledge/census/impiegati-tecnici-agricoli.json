@@ -115,9 +115,9 @@
       "discriminant": "territorial_minimum",
       "rule": "ccnl/impiegati-tecnici-agricoli:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement base_salary/territorial_minimum from Art. 31 (PDF p. 34); add input facts and a collected test."
+      "remediation": "Art. 31, PDF p. 34: \"Gli stipendi contrattuali vigenti nei contratti territoriali\". No territorial starting wage is supplied here; the employer supplies the local wage above the national floor."
     },
     {
       "id": "base_salary_tranche_2025",
@@ -392,9 +392,9 @@
       "discriminant": "bereavement",
       "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/bereavement per Art. 25 and collect specific test."
+      "remediation": "Art. 25, PDF p. 31: \"permesso retribuito di giorni tre\". Paid leave of a monthly-paid worker: monthly salary continues unchanged; no extra daily payment is due."
     },
     {
       "id": "paid_leave_dependent_care",
@@ -407,9 +407,9 @@
       "discriminant": "dependent_care",
       "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/dependent_care from Art. 26 (PDF p. 31); add input facts and a collected test."
+      "remediation": "Art. 26, PDF p. 31: \"8 ore complessive annue di permessi retribuiti\". Paid leave of a monthly-paid worker: monthly salary continues unchanged; hours are an entitlement cap."
     },
     {
       "id": "paid_leave_family_reasons",
@@ -422,9 +422,9 @@
       "discriminant": "family_reasons",
       "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/family_reasons from Art. 25 (PDF p. 30); add input facts and a collected test."
+      "remediation": "Art. 25, PDF p. 30: \"permessi retribuiti pari a giorni 3\". Paid leave of a monthly-paid worker: monthly salary continues unchanged; no extra daily payment is due."
     },
     {
       "id": "paid_leave_marriage",
@@ -437,9 +437,9 @@
       "discriminant": "marriage",
       "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/marriage from Art. 25 (PDF p. 30); add input facts and a collected test."
+      "remediation": "Art. 25, PDF p. 30: \"permesso straordinario di 18 giorni\". Paid leave of a monthly-paid worker: monthly salary continues unchanged; no extra daily payment is due."
     },
     {
       "id": "paid_leave_military_recall",
@@ -467,9 +467,9 @@
       "discriminant": "safety_representative",
       "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/safety_representative from Allegato C, punto 3 (PDF p. 67); add input facts and a collected test."
+      "remediation": "Allegato C, punto 3, PDF p. 67: \"permessi retribuiti annui che le parti convengono siano pari a:\". Paid leave of a monthly-paid worker: monthly salary continues unchanged; tiered hours are entitlement caps."
     },
     {
       "id": "paid_leave_study",
@@ -482,9 +482,9 @@
       "discriminant": "study",
       "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/study from Art. 27 (PDF p. 31); add input facts and a collected test."
+      "remediation": "Art. 27, PDF p. 31: \"permessi retribuiti\". Paid leave of a monthly-paid worker: monthly salary continues unchanged; course costs outside work are refunds."
     },
     {
       "id": "paid_leave_union_assemblies",
@@ -497,9 +497,9 @@
       "discriminant": "union_assemblies",
       "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/union_assemblies per Art. 68 and collect specific test."
+      "remediation": "Art. 68, PDF p. 55: \"dieci ore annue regolarmente retribuite\". Paid leave of a monthly-paid worker: monthly salary continues unchanged; hours are an entitlement cap."
     },
     {
       "id": "paid_leave_union_officers",
@@ -512,9 +512,9 @@
       "discriminant": "union_officers",
       "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/union_officers per Art. 61 and collect specific test."
+      "remediation": "Art. 61, PDF p. 53: \"permessi retribuiti nel numero massimo di dieci ore mensili\". Paid leave of a monthly-paid worker: monthly salary continues unchanged; hours are an entitlement cap."
     },
     {
       "id": "part_time_elastic_hours",
@@ -896,9 +896,9 @@
       "discriminant": "level_one",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels",
       "calculation": "worker_category",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "remediation": "Art. 17, PDF p. 20: \"Appartengono a questa categoria gli impiegati\". The employer supplies the job level; the salary table pays it."
     },
     {
       "id": "worker_category_levels_two_to_six",
@@ -911,9 +911,9 @@
       "discriminant": "levels_two_to_six",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels",
       "calculation": "worker_category",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "remediation": "Art. 17, PDF p. 22: \"mansioni non richiedenti una particolare\". The employer supplies the job level; the salary table pays it."
     },
     {
       "id": "worker_category_professional_apprentice",
@@ -956,9 +956,9 @@
       "discriminant": "standard",
       "rule": "ccnl/impiegati-tecnici-agricoli:working_hours",
       "calculation": "working_hours",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement working_hours/standard from Art. 19 (PDF p. 26); add input facts and a collected test."
+      "remediation": "Art. 19, PDF p. 26: \"39 ore settimanali\". Ordinary scheduled hours are included in monthly salary; extra hours are caller-supplied overtime."
     },
     {
       "id": "workplace_injury_enpaia_4_to_90",
