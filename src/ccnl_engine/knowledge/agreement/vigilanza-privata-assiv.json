@@ -1337,6 +1337,30 @@
           "A level 4 April 2026 supplementary hour costs EUR 11.89 including the normal hour and the immediate 38% settlement. The extra 50% above 120 annual hours remains open."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-170740-gpt-assiv-function",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 31 table B PDF p. 40: three GPG daily operational function allowances.",
+        "checked": [
+          "parameters.daily_presence_allowances",
+          "census.function_allowance_coordinator",
+          "census.function_allowance_control_room",
+          "census.function_allowance_airport_xray"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Coordinating EUR 3, central room EUR 4.50, airport screening EUR 2 per qualifying work day; none enters TFR. Head escort EUR 0.50 per hour remains open."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -1754,6 +1778,131 @@
           }
         },
         "alternative_scaled": false
+      }
+    ],
+    "daily_presence_allowances": [
+      {
+        "code": "COORDINAMENTO",
+        "description": "Art. 31 table B: addetto al coordinamento e controllo di unità operative; only GPG levels 4-6",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2013-04-08",
+              "valid_until": null,
+              "value": "3.00"
+            }
+          ]
+        },
+        "role": "coordinamento",
+        "uncommon_role": true,
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "kind": "altro",
+              "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+              "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+            },
+            "page": "40",
+            "section": "Art. 31, Tabella B",
+            "quote": "addetto al coordinamento e controllo di unità operative | Euro 3,00 | Giornaliera"
+          },
+          "transformation": "Pay 3.00 euros per counted day of effective work in this GPG function at levels 6, 5 or 4. Art. 31 excludes the allowance from other institute bases including TFR. Caller states the role and qualifying days; omit when not held.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T17:08:32.979391+01:00",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T17:08:32.979391+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-170740-gpt-assiv-function"
+          }
+        }
+      },
+      {
+        "code": "CENTRALE_BC",
+        "description": "Art. 31 table B: operatore di centrale di tipologia B e C allegato E; only GPG levels 4-6",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2013-04-08",
+              "valid_until": null,
+              "value": "4.50"
+            }
+          ]
+        },
+        "role": "centrale_bc",
+        "uncommon_role": true,
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "kind": "altro",
+              "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+              "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+            },
+            "page": "40",
+            "section": "Art. 31, Tabella B",
+            "quote": "operatore di centrale di tipologia B e C allegato E | Euro 4,50 | Giornaliera"
+          },
+          "transformation": "Pay 4.50 euros per counted day of effective work in this GPG function at levels 6, 5 or 4. Art. 31 excludes the allowance from other institute bases including TFR. Caller states the role and qualifying days; omit when not held.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T17:08:32.979391+01:00",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T17:08:32.979391+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-170740-gpt-assiv-function"
+          }
+        }
+      },
+      {
+        "code": "RADIOGENO",
+        "description": "Art. 31 table B: addetto ai servizi di controllo radiogeno presso i siti aeroportuali; only GPG levels 4-6",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2013-04-08",
+              "valid_until": null,
+              "value": "2.00"
+            }
+          ]
+        },
+        "role": "radiogeno",
+        "uncommon_role": true,
+        "tfr_relevant": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "kind": "altro",
+              "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+              "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+            },
+            "page": "40",
+            "section": "Art. 31, Tabella B",
+            "quote": "addetto ai servizi di controllo radiogeno presso i siti aeroportuali | Euro 2,00 | Giornaliera"
+          },
+          "transformation": "Pay 2.00 euros per counted day of effective work in this GPG function at levels 6, 5 or 4. Art. 31 excludes the allowance from other institute bases including TFR. Caller states the role and qualifying days; omit when not held.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T17:08:32.979391+01:00",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T17:08:32.979391+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-170740-gpt-assiv-function"
+          }
+        }
       }
     ]
   },
@@ -3368,7 +3517,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "eaf30aa0e4a6a34a33b5ae3634980bc112c9116c7d0c10ac4eccc577b765084c",
+    "source_hash": "73f61d022692c415f9177d6306fc2f29619da5b016ffb02e1ef635bd6c2382fa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

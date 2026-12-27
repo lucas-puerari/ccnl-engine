@@ -487,11 +487,13 @@
         "section": "Art. 31 tabella B"
       },
       "discriminant": "airport_xray",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 2 daily airport radiogenic screening allowance.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.daily_presence_allowances",
+      "calculation": "src/ccnl_engine/compensation/presence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_functions_text.py::test_a_daily_function_is_paid[RADIOGENO-2.00]"
+      ],
+      "remediation": "Compared against 2013 art. 31 table B p. 40; day count and role required.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -507,11 +509,13 @@
         "section": "Art. 31 tabella B"
       },
       "discriminant": "control_room",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 4.50 daily control room allowance.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.daily_presence_allowances",
+      "calculation": "src/ccnl_engine/compensation/presence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_functions_text.py::test_a_daily_function_is_paid[CENTRALE_BC-4.50]"
+      ],
+      "remediation": "Compared against 2013 art. 31 table B p. 40; day count and role required.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -527,11 +531,13 @@
         "section": "Art. 31 tabella B"
       },
       "discriminant": "coordinator",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 3 daily coordinator allowance, excluded from TFR and other institute bases.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.daily_presence_allowances",
+      "calculation": "src/ccnl_engine/compensation/presence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_functions_text.py::test_a_daily_function_is_paid[COORDINAMENTO-3.00]"
+      ],
+      "remediation": "Compared against 2013 art. 31 table B p. 40; day count and role required.",
       "origin": "text",
       "links": {
         "limitations": [],
