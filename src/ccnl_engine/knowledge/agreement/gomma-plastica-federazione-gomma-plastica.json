@@ -1827,6 +1827,28 @@
           "Office leave keeps seniority, excludes thirteenth and ferie, and pays nothing; the maximum duration depends on prior continuous service."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-forklift-passage",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Forklift logistics progression at H, signed 2025 renewal PDF p. 26.",
+        "checked": [
+          "levels.H.role_transitions.0",
+          "census.classification_logistics_forklift_h_to_g_2027"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "From January 2027 an eligible H logistics forklift operator moves to G after twelve completed months at H; an unstated role has no automatic passage."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -2984,7 +3006,41 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "carrellista_logistica",
+          "to": "G",
+          "from_day": "2027-01-01",
+          "after_months": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "filctem-rinnovo-2025",
+                "title": "Signed renewal of 10 December 2025, 2026-2028",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+                "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+              },
+              "page": "26",
+              "section": "Art. 4 par. C - Nuove posizioni professionali",
+              "quote": "A partire dal 1° gennaio 2027, i lavoratori e le lavoratrici inquadrati/e al liv H dell’area commerciale - logistica, con posizione professionale di carrellista, saranno inquadrati/e al livello G con posizione di “carrellista movimentatore merci” dopo dodici mesi di permanenza nel livello H."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T17:03:53+01:00",
+              "effective_from": "2027-01-01",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T17:03:53+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-forklift-passage"
+            },
+            "transformation": "The worker explicitly states the logistics forklift role and the first day at H. From January 2027, after 12 complete months at H, the run uses the G minimum. At January 2027 G EUR 1,883.45 instead of H EUR 1,796.11, EUR 87.34 more monthly. The role itself cannot be inferred from the contract."
+          }
+        }
+      ]
     },
     {
       "code": "G",
@@ -5894,7 +5950,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "4335fe8ab2c8704fbb392a2950cb1a5216e1c8e6712ec84fe67a9fd1febcb0b2",
+    "source_hash": "2e981c4f847abeabea3d6ca15404f3fe0fe9200b43561191e0761740b36f463c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

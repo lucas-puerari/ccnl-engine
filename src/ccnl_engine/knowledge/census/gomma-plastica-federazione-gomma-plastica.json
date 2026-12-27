@@ -1692,11 +1692,17 @@
         "section": "Art. 4 par. C, PDF p. 26"
       },
       "discriminant": "logistics_forklift_h_to_g_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels.base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels.H.role_transitions",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed 2025 renewal, Art. 4 par. C, PDF p. 26: \"A partire dal 1° gennaio 2027, i lavoratori e le lavoratrici inquadrati/e al liv H dell’area commerciale - logistica, con posizione professionale di carrellista, saranno inquadrati/e al livello G con posizione di “carrellista movimentatore merci” dopo dodici mesi di permanenza nel livello H.\" Eligible H forklift operator after 12 months in the role from 1 January 2027: H EUR 1,796.11 versus G EUR 1,883.45 in January 2027, difference EUR 87.34. An employer must state the role and the start date; no automatic role-based promotion yet."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_forklift_text.py::test_forklift_passage_needs_role_date_and_twelve_months[before-cutoff]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_forklift_text.py::test_forklift_passage_needs_role_date_and_twelve_months[twelve-months]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_forklift_text.py::test_forklift_passage_needs_role_date_and_twelve_months[different-job]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_forklift_text.py::test_forklift_passage_needs_role_date_and_twelve_months[eleven-months]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_forklift_text.py::test_eligible_forklift_without_level_start_cannot_be_underpaid"
+      ],
+      "remediation": "Signed 2025 renewal Art. 4 par. C, PDF p. 26: \"A partire dal 1° gennaio 2027, i lavoratori e le lavoratrici inquadrati/e al liv H dell’area commerciale - logistica, con posizione professionale di carrellista, saranno inquadrati/e al livello G con posizione di “carrellista movimentatore merci” dopo dodici mesi di permanenza nel livello H.\" The caller explicitly supplies the forklift logistics role and start at H; otherwise no passage is inferred. January 2027 G EUR 1,883.45 instead of H EUR 1,796.11; EUR 87.34 difference in minimum, EUR 89.34 including the result substitute."
     },
     {
       "id": "classification_level_i_removed_2028",

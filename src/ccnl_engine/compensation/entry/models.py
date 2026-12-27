@@ -104,6 +104,23 @@ class EntryPay(BaseModel):
         return first is not None and last is not None and first <= hired_on <= last
 
 
+class RoleTransition(BaseModel):
+    """Mandatory promotion for a stated job from a cutoff date.
+
+    ``after_months`` counts complete months in the old level; zero means
+    immediate promotion from ``from_day``. The caller states the role and,
+    when months matter, the date the old level started.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    role: str = Field(pattern=r"^[a-z][a-z0-9_]*$")
+    to: str
+    from_day: date
+    after_months: int = Field(default=0, ge=0)
+    provenance: RuleProvenance
+
+
 class LevelPassage(BaseModel):
     """A passage to a higher level the CCNL sets after some months at a level.
 

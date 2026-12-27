@@ -14,7 +14,11 @@ from ccnl_engine.compensation.accrual_comparison.models import (
 from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
 from ccnl_engine.compensation.allowance.models import Allowance as Allowance  # noqa: PLC0414
 from ccnl_engine.compensation.cohort.models import ClassTable, CohortSalary
-from ccnl_engine.compensation.entry.models import LevelPassage, TransitionHireBand
+from ccnl_engine.compensation.entry.models import (
+    LevelPassage,
+    RoleTransition,
+    TransitionHireBand,
+)
 from ccnl_engine.compensation.equalisation.models import EqualisationElement
 from ccnl_engine.compensation.fixed_term.models import FixedTermPay
 from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
@@ -243,6 +247,7 @@ class Level(BaseModel):
             effective service from the hire date, pushed later by the days
             not of effective service (:mod:`~ccnl_engine.compensation.entry.service`).
         passages: Passages to a higher level the run notices and does not apply.
+        role_transitions: Mandatory promotions of explicitly stated jobs.
         fixed_allowances, category, category_open_in: Fixed allowances and optional
             worker category, not fixed for the sub-sectors named.
         flat_pay_max_weekly_hours: As the CCNL parameter, for this level alone
@@ -281,6 +286,7 @@ class Level(BaseModel):
     transition_category_months: dict[WorkerCategory, int] = Field(default_factory=dict)
     transition_category_months_by_subsector: dict[str, dict[WorkerCategory, int]] = {}
     passages: tuple[LevelPassage, ...] = ()
+    role_transitions: tuple[RoleTransition, ...] = ()
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

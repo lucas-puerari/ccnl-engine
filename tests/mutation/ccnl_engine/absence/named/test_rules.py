@@ -47,12 +47,14 @@ _SENIORITY = SeniorityFact.since(date(2020, 1, 1), SenioritySource.EMPLOYER_RECO
 
 
 def _context(
-    *events: WorkEvent, seniority: SeniorityFact | None = _SENIORITY
+    *events: WorkEvent,
+    seniority: SeniorityFact | None = _SENIORITY,
+    ccnl: object = _CCNL,
 ) -> RunContext:
     return cast(
         "RunContext",
         SimpleNamespace(
-            contract=SimpleNamespace(ccnl=_CCNL),
+            contract=SimpleNamespace(ccnl=ccnl),
             request=SimpleNamespace(
                 period_id=PeriodId(2026, 6), events=events, seniority=seniority
             ),
@@ -135,19 +137,17 @@ def test_office_leave_suspends_ferie_not_seniority() -> None:
     assert isinstance(named, AbsenceEvent)
     assert named.suspends_accrual is True
     assert tfr_goes_on(ccnl, event) is False
-    ctx = _context(event)
-    ctx.contract.ccnl = ccnl
-    assert leave_seniority_issue(ctx) is None
+    assert leave_seniority_issue(_context(event, ccnl=ccnl)) is None
     altered = ccnl.work_rules
     assert altered is not None
     assert altered.absence_rules is not None
     reason = altered.absence_rules.reasons[0]
     no_retention = reason.model_copy(update={"retains_seniority": False})
     rules = altered.absence_rules.model_copy(update={"reasons": (no_retention,)})
-    ctx.contract.ccnl = ccnl.model_copy(
+    changed = ccnl.model_copy(
         update={"work_rules": altered.model_copy(update={"absence_rules": rules})}
     )
-    assert leave_seniority_issue(ctx) is not None
+    assert leave_seniority_issue(_context(event, ccnl=changed)) is not None
 
 
 @pytest.mark.parametrize(
