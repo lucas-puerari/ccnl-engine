@@ -9,7 +9,7 @@
 | **Last renewal** | 2024-06-18 |
 | **Workers (est.)** | ~80k |
 | **Ruleset version** | `2026.2` |
-| **Readiness** | 🧪 Exploratory |
+| **Readiness** | 🏁 Production |
 
 [← Contracts index](index.md)
 
@@ -44,9 +44,9 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 29 verified / 18 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
-| **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
+| **Rule provenance** | 32 verified / 19 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
+| **Readiness** | 🏁 Production | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
 ## Freshness
 
@@ -92,6 +92,11 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-27 | gpt-6-sol (ai) | Art. 36 p. 37 cashier ordinary pay checked against signed text at 2026-12-27T11:30:53+01:00. | flagged | Cash handling on an ongoing basis pays 45 EUR monthly in twelve whole instalments, outside remuneration. Absence exceeding a month is an exception not represented by this fixed allowance. |
 | 2026-12-27 | gpt-6-sol (ai) | ENPAIA contribution rates and age limit in section 11, printed p. 8 and section 12, printed p. 9 of the October 2025 manual. | confirmed | Compared fund rates: TFR 6% employer; FP 2.5% employer and 1.5% worker before 65; injury 0.5% each at all ages; employer surcharge 4% on the contributions; FP stops on the birthday. |
 | 2026-12-27 | claude-opus-5-6 (ai) | Art. 34 for the apprentices, and the note on the apprenticeship tracks, false since they are modelled. | corrected | The increments of the apprentices had no rule: whole, like the other workers.<br>A note said the agreement has no apprentice percentages: Allegato F has them and the file computes them. |
+| 2026-12-27 | gpt-6-sol (ai) | Second reading of signed arts. 9, 20-22, 31 and 40, PDF pp. 15, 27-28, 34, 41. | corrected | Sunday compensatory rest pays only the premium; art. 31 excludes cashier and function allowances but includes territorial stipendio; probation exits pay through month end; art. 40 sets the ENPAIA contractual floor, not the INPS minimum. |
+| 2026-12-27 | claude-opus-5-6 (ai) | The table of 1 August 2021 of the CCNL of 7 July 2021 (p. 18), for the increment the 5% tax falls on; art. 46 of the CCNL of 2024 (p. 45); notes the second reading asked to complete. | corrected | The seven minimi of 2021 are read on the page: the renewal of 2024 raised each by ten per cent, 110.66 at level 6 and 121.45 at level 4. The recall to arms had no rule and posted nothing. |
+| 2026-12-27 | claude-sonnet-5-6 (ai) | Second reading of the values written by the other model, each statement from scratch against the cleaned text of the CCNL and the ENPAIA manual; the parts corrected after it were read once more. The list is of the names of the statements, fixed before each reading. Entry written at 13:09. | corrected | No amount of a table is contradicted: the minimi, the increments, the sickness bands and the ENPAIA rates are on the pages.<br>Corrected after it: work on an ordinary Sunday with rest on another day pays 50% (65% at night), 28.81 for eight hours at level 6; the hourly base leaves out the function and the cashier's allowance (art. 31); the pay runs to the end of the month when the probation is ended (art. 9); the base of ENPAIA is the actual pay, never under the contractual one (art. 40). These were read once more.<br>Its last reading contradicted three notes (flat allowances of the territorial contracts, refunds and trips, the recall to arms), rewritten or turned into a rule since.<br>Left as declared readings: overtime at night 50% and not 80%, the ratei of the first three days of an injury, the quadri in the overtime bands. |
+| 2026-12-27 | claude-opus-5-6 (ai) | Arts. 9, 23, 31, 48-50, 53 and 55 of the CCNL of 18 June 2024 (PDF pp. 15, 29, 34, 45-50): the clauses the census did not list. | corrected | The ferie left at the end of the employment were not paid by any rule: 2.5 days for a month of service, 117.04 at level 6.<br>The rule of the unpaid absences was not marked as verified, so that a day off without pay was refused: a 26th of the month, 46.82 at level 6. |
+| 2026-12-27 | gpt-6-sol (ai) | Second reading of the values written by Claude, each statement from scratch against the cleaned text of the CCNL, p. 18 of the CCNL of 2021 and the ENPAIA manual. The list is of the names of the statements, fixed before each reading. Entry written at 13:27. | corrected | The seven minimi of 1 August 2021 and that of level 6 of 2024 match the signed pages.<br>It does not find on the pages the rates of INPS, FIA Sanitario and Agrifondo and the tax rules: they come from other sources, not given to it.<br>Disagreement on the recall to arms: the three months of art. 46 are an obligation of the employer, not said to be set against the indemnity of L. 653/1940. Kept as declared: not added, up to 1217.23 once at level 6.<br>Disagreement on the overtime at night: art. 20 names 50% and 65% for night work, not for overtime at night. Kept as declared, the other reading being 80%.<br>Disagreement on the injury: the indemnity of the first three days holds the share of the extra months, 7.80 a day at level 6. Kept as declared: the extra months are paid whole at their date.<br>Exactly ten years of service are in the band 'da 5 a 10 anni' of the sickness, where the file opens the next one at 120 months: one day of difference.<br>The ferie left at the end, the fine of four hours, the day without pay at a 26th and the whole month of the probation are on the pages; that a fraction above fifteen days is a month of ferie is ours, declared. |
 
 ## Salary table
 
@@ -351,9 +356,9 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     NATIONAL MINIMA: Art. 31, PDF pp. 34-35 has one table from 1 July 2024. The increase of 1 January 2025 applies to territorial wages, not the national minima; territorial renewal timing varies (up to 1 January 2027).
     
-    CNEL CODE: A021. Source: contratticcnl.it/ccnl/a021/.
+    CNEL CODE: A021; signed CCNL of 18 June 2024.
     
-    LEVELS: 7 levels (1Q, 1, 2, 3, 4, 5, 6). Level 1Q = Quadri (managerial cadre). Levels 1-6 = Impiegati/Tecnici from senior professional to entry-level clerk. Level 6 corresponds to first-year apprentice destination baseline.
+    LEVELS: 7 levels (1Q, 1, 2, 3, 4, 5, 6). Level 1Q = Quadri (managerial cadre). Levels 1-6 = Impiegati/Tecnici from senior professional to entry-level clerk.
     
     HOURLY DIVISOR: Art. 31, PDF p. 34: monthly pay divided by 169 for the contractual hourly quota; daily pay is divided by 26.
     
@@ -365,9 +370,9 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     INCREMENTS OF APPRENTICES (art. 34, PDF p. 36): 'L'impiegato, per l'anzianità di servizio prestato presso la stessa azienda, ha diritto, per ogni biennio di anzianità, ad un aumento retributivo in cifra fissa'. The text names no exception for apprentices. DECLARED READING: an apprentice has the whole increment of the level of classification, 22.21 a month at level 6 after two years.
     
-    INDENNITA DI FUNZIONE: level 1Q receives +100.00 EUR/month additive to base_salary 1788.38. Modelled as fixed_allowance code IND_FUN. Source: lavoro-economia.it/ccnl/ccnl.aspx?c=3 (total 1888.38 'with function allowance').
+    INDENNITA DI FUNZIONE: art. 18(b), PDF p. 24 (https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf, sha256 94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076): "una indennità mensile pari a 100 euro, da corrispondersi per 14 mensilità". Level 1Q receives EUR 100.00/month in IND_FUN, outside the art. 31 hourly base.
     
-    INPS CONTRIBUTION BASE: operai agricoli use their separate regime, not the impiegati base. For impiegati the 2026 statutory daily minimum is EUR 67.84 (contribution/2026/agricoltura.json): 26 days give EUR 1763.84, greater than the national level 6 EUR 1217.23. The engine charges employee INPS EUR 155.94 and employer INPS EUR 452.11 on that minimum in a whole month, not on EUR 1217.23. ENPAIA contributions are separate from INPS. Declared reading: ENPAIA uses actual EUR 1217.23 at level 6, not the INPS minimum of EUR 1763.84; the manual does not state whether the INPS daily minimum holds for ENPAIA.
+    INPS CONTRIBUTION BASE: operai agricoli use their separate regime, not the impiegati base. For impiegati the 2026 statutory daily minimum is EUR 67.84 (contribution/2026/agricoltura.json): 26 days give EUR 1763.84, greater than the national level 6 EUR 1217.23. The engine charges employee INPS EUR 155.94 and employer INPS EUR 452.11 on that minimum in a whole month, not on EUR 1217.23. ENPAIA contributions are separate from INPS. Art. 40, PDF p. 41: "I contributi sono calcolati dall’Ente in base alla retribuzione lorda anzidetta e, comunque, in base ad una retribuzione non inferiore a quella minima contrattuale". ENPAIA uses actual pay, at least the contractual minimum (EUR 1217.23 for level 6), not the INPS minimum of EUR 1763.84.
     
     APPRENTICE INPS RATES (contribution/2026/agricoltura.json): employer 10% plus NASpI 1.61% (INPS circ. 108/2018 par. 3.2, applied to the agricultural contribution by circ. 116/2013 par. 1) plus CISOA 1.50% (circ. 1/2023; 'CIS operai agricoli 1,5000' of circ. 43/2026 allegato 1) = 13.11% (4.61% and 6.11% in the first two years up to nine employees); worker 5.84%.
     
@@ -383,7 +388,25 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     Art. 56 has no numeric maximum for cumulative war credit. The conventional_seniority_max_months value 1200 (100 years) is a technical ceiling, not a contractual limit: additional service beyond it does not change the highest notice band (EUR 0.00 difference), but the caller checks unusually large credits manually.
     
-    ENPAIA Manuale contributi, October 2025, section 11 Aliquote, printed p. 8 (PDF p. 10), https://www.enpaia.it/wp-content/uploads/2025/11/Manuale-Contributi-per-aziende-iscritti-consulenti-ottobre-2025.pdf, sha256 6954efa5ae4bab40aa77f43071555eb84e0adfb295534aa66beedf60c37390ea: "Impiegati e quadri 6% 4% 1% 11%"; "FP 2,5% 1,5%"; "INF. 0,5% 0,5%"; "Alla contribuzione complessiva va aggiunto il contributo addizionale del 4% sui contributi, a totale carico del datore di lavoro"; section 12: "dal giorno del compimento del 65mo anno d’età si interrompe l’accantonamento del fondo di previdenza". Declared reading: actual EUR 1217.23 level 6 pay, not INPS EUR 1763.84 minimum; suspended figurative income has no ENPAIA base. A birthday month splits the actual paid calendar span; without a supplied birth date the rate remains the under-65 rate. The ENPAIA TFR fund contribution replaces the TFR accrual in employer cost; the accrual remains informational. Section 25 excludes sending the TFR to a pension fund.
+    ENPAIA Manuale contributi, October 2025, section 11 Aliquote, printed p. 8 (PDF p. 10), https://www.enpaia.it/wp-content/uploads/2025/11/Manuale-Contributi-per-aziende-iscritti-consulenti-ottobre-2025.pdf, sha256 6954efa5ae4bab40aa77f43071555eb84e0adfb295534aa66beedf60c37390ea: "Impiegati e quadri 6% 4% 1% 11%"; "FP 2,5% 1,5%"; "INF. 0,5% 0,5%"; "Alla contribuzione complessiva va aggiunto il contributo addizionale del 4% sui contributi, a totale carico del datore di lavoro"; section 12: "dal giorno del compimento del 65mo anno d’età si interrompe l’accantonamento del fondo di previdenza". Art. 40, PDF p. 41: "I contributi sono calcolati dall’Ente in base alla retribuzione lorda anzidetta e, comunque, in base ad una retribuzione non inferiore a quella minima contrattuale"; actual level 6 pay EUR 1217.23, not INPS EUR 1763.84 minimum; suspended figurative income has no ENPAIA base. A birthday month splits the actual paid calendar span; without a supplied birth date the rate remains the under-65 rate. The ENPAIA TFR fund contribution replaces the TFR accrual in employer cost; the accrual remains informational. Section 25 excludes sending the TFR to a pension fund.
+    
+    Art. 19, PDF p. 26: the normal week can be 39 hours on average over up to twelve months and reach 44, within 85 hours a year, the longer weeks set off by shorter ones, without overtime. The caller states only true overtime (EUR 0 premium for five hours of a long week at level 6); hours not set off by the end of the period are overtime to state.
+    
+    Refunds are stated by the caller, EUR 0 without them. Art. 37, PDF pp. 37-38: the travel between home and the firm, a fifth of the price of petrol for each km, one return trip a day. Art. 38, p. 38: the documented costs of a trip, with 10% on board and lodging for the small ones; the daily 15.00 euro (25.00 abroad) of a trip out of the municipality is computed from a TravelEvent. Art. 48, p. 45: 15% on the costs of a relocation.
+    
+    Art. 20, PDF p. 27, and art. 11, p. 17: territorial agreements may substitute specific indemnities for overtime or part-time premiums; the caller states the replacement (EUR 0 without it).
+    
+    Art. 46, PDF p. 45: in the first three months of a military recall the family keeps the lodging and the goods in kind, or their value: the caller states it (EUR 0 if not supplied). The pay of the recall is computed (military_recall).
+    
+    Art. 20, PDF p. 27: DECLARED READING: night overtime 50% and night holiday overtime 65%, since no separate combined overtime rows are printed. At level 6, one hour is EUR 10.80 or EUR 11.88 including the hour (1217.23 / 169 x 1.50 or 1.65), versus EUR 12.96 or EUR 14.04 for summed 30+50 or 30+65.
+    
+    Art. 21, PDF p. 27: ordinary Sunday work with rest elsewhere in the week pays only a 50% premium (eight level 6 hours: EUR 28.81); night Sunday pays 65% (EUR 37.45).
+    
+    Art. 22, PDF p. 28: 4 November is observed on the first Sunday of November and grants one additional daily quota (level 6: EUR 46.82).
+    
+    Art. 31, PDF p. 34: the hourly base includes the caller-supplied territorial integrative minimum but excludes the function and cashier allowances. A caller-supplied individual superminimo is excluded by gross_incl_allowances; if it is instead classified as a non-individual allowance it enters the base. Clarify its contractual classification before calculation.
+    
+    Art. 9, PDF p. 15: a probation exit by either party pays the entire exit month plus accrued leave, extra months and TFR. Level 6 on 10 March receives EUR 1217.23 rather than EUR 374.53 (eight payable Monday-to-Saturday days / 26) for the salary month; the longest probation is six months. If the employer ends it, the worker is also owed the refund of the journey home, and of moving the furniture when the family had agreed to move: the caller states them (EUR 0 without them).
     
     The Agrifondo contributo contrattuale aggiuntivo (10 EUR a month) has no rule for a month employed in part: neither the nota a verbale of art. 43 nor the ENPAIA-Agrifondo circular of 15 June 2022 (which rules the 14 payments and the part time) says whether a month of hiring or termination owes it whole or in part. Such a month pays the full amount. A month employed in part owes the whole monthly contributo aggiuntivo, a fixed monthly amount (maintainer decision of 2026-12-05).
     

@@ -3,6 +3,23 @@
   "ccnl_id": "impiegati-tecnici-agricoli",
   "requirements": [
     {
+      "id": "annual_leave_termination",
+      "institute": "annual_leave",
+      "variant": "termination",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 23"
+      },
+      "discriminant": "termination",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.leave_rules.termination",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_an_end_in_the_probation"
+      ],
+      "remediation": "Recheck art. 23 (PDF p. 29). DECLARED READING: a fraction above fifteen days is a month."
+    },
+    {
       "id": "annual_leave_thirty_workdays",
       "institute": "annual_leave",
       "variant": "thirty_workdays",
@@ -186,6 +203,40 @@
       "remediation": "Recheck exact values against the signed text and linked test."
     },
     {
+      "id": "disciplinary_fine_four_hours",
+      "institute": "disciplinary_fine",
+      "variant": "four_hours",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 50"
+      },
+      "discriminant": "four_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.fine_caps",
+      "calculation": "disciplinary_fine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_a_fine_stops_at_four_hours"
+      ],
+      "remediation": "Recheck art. 50 (PDF p. 46): a net deduction."
+    },
+    {
+      "id": "disciplinary_suspension_ten_days",
+      "institute": "disciplinary_suspension",
+      "variant": "ten_days",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 50"
+      },
+      "discriminant": "ten_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.absence_rules",
+      "calculation": "disciplinary_suspension",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_an_absence_loses_a_26th"
+      ],
+      "remediation": "Recheck art. 50 (PDF p. 46): the days are an AbsenceEvent with no pay due; the limit is the firm's to check."
+    },
+    {
       "id": "employer_funds_agrifondo",
       "institute": "employer_funds",
       "variant": "agrifondo",
@@ -205,12 +256,12 @@
     {
       "id": "enpaia_injury_all_ages",
       "institute": "contributions",
-      "variant": "all_ages",
+      "variant": "enpaia_injury_all_ages",
       "source": {
         "document_id": "enpaia-manuale-contributi-2025-10",
         "section": "11. Aliquote, printed p. 8"
       },
-      "discriminant": "all_ages",
+      "discriminant": "enpaia_injury_all_ages",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
       "calculation": "occupational_fund",
       "state": "implemented",
@@ -222,12 +273,12 @@
     {
       "id": "enpaia_pension_before_65",
       "institute": "contributions",
-      "variant": "before_65",
+      "variant": "enpaia_pension_before_65",
       "source": {
         "document_id": "enpaia-manuale-contributi-2025-10",
         "section": "11. Aliquote, printed p. 8"
       },
-      "discriminant": "before_65",
+      "discriminant": "enpaia_pension_before_65",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
       "calculation": "occupational_fund",
       "state": "implemented",
@@ -239,12 +290,12 @@
     {
       "id": "enpaia_pension_from_65",
       "institute": "contributions",
-      "variant": "from_65",
+      "variant": "enpaia_pension_from_65",
       "source": {
         "document_id": "enpaia-manuale-contributi-2025-10",
         "section": "11. Aliquote, printed p. 8"
       },
-      "discriminant": "from_65",
+      "discriminant": "enpaia_pension_from_65",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
       "calculation": "occupational_fund",
       "state": "implemented",
@@ -256,12 +307,12 @@
     {
       "id": "enpaia_surcharge_on_contributions",
       "institute": "contributions",
-      "variant": "on_contributions",
+      "variant": "enpaia_surcharge_on_contributions",
       "source": {
         "document_id": "enpaia-manuale-contributi-2025-10",
         "section": "11. Aliquote, printed p. 8"
       },
-      "discriminant": "on_contributions",
+      "discriminant": "enpaia_surcharge_on_contributions",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
       "calculation": "occupational_fund",
       "state": "implemented",
@@ -273,12 +324,12 @@
     {
       "id": "enpaia_tfr_fund_replaces_cost",
       "institute": "contributions",
-      "variant": "fund_replaces_cost",
+      "variant": "enpaia_tfr_fund_replaces_cost",
       "source": {
         "document_id": "enpaia-manuale-contributi-2025-10",
         "section": "11. Aliquote, printed p. 8"
       },
-      "discriminant": "fund_replaces_cost",
+      "discriminant": "enpaia_tfr_fund_replaces_cost",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
       "calculation": "occupational_fund",
       "state": "implemented",
@@ -546,11 +597,13 @@
         "section": "Art. 46"
       },
       "discriminant": "military_recall",
-      "rule": "",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.insured_absence.military_recall",
       "calculation": "paid_leave",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 46, PDF p. 45: 'In caso di richiamo alle armi il datore di lavoro conserverà il posto all'impiegato e gli corrisponderà per il periodo di tre mesi un'indennità mensile pari allo stipendio in danaro.' A monthly-paid worker's first three months retain monthly cash salary; the employer administers the three-month entitlement, housing and in-kind grants, rather than a separate national payroll rate."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_agri_staff_recall_text.py::test_a_month_of_recall"
+      ],
+      "remediation": "Recheck art. 46 (PDF p. 45). DECLARED READING: the indemnity of L. 653/1940, two months at the whole pay, advanced by the employer; the three months of the clause are not added to it."
     },
     {
       "id": "paid_leave_safety_representative",
@@ -666,6 +719,38 @@
       "remediation": "Recheck Art. 11 when the text changes."
     },
     {
+      "id": "probation_whole_month",
+      "institute": "probation",
+      "variant": "whole_month",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 9"
+      },
+      "discriminant": "whole_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.probation_exit",
+      "calculation": "probation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_an_end_in_the_probation"
+      ],
+      "remediation": "Recheck art. 9 (PDF p. 15): the month whole, the twelfths of ferie, 13th and 14th and the TFR, no notice."
+    },
+    {
+      "id": "relocation_refund",
+      "institute": "relocation",
+      "variant": "refund",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 48"
+      },
+      "discriminant": "refund",
+      "rule": "ccnl/impiegati-tecnici-agricoli:relocation",
+      "calculation": "relocation",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 48 (PDF p. 45): the refund of documented costs with 15% on top: not pay, no amount in the contract, no run posts it. Who refuses the move has the indemnity of the notice, stated as the cause of the end."
+    },
+    {
       "id": "seniority_biennial",
       "institute": "seniority",
       "variant": "biennial",
@@ -769,6 +854,23 @@
       "remediation": "Recheck Art. 22 when the text changes."
     },
     {
+      "id": "termination_death",
+      "institute": "termination_death",
+      "variant": "indemnity",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 55"
+      },
+      "discriminant": "indemnity",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
+      "calculation": "termination_death",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_the_indemnity_without_notice[death]"
+      ],
+      "remediation": "Recheck art. 55 (PDF p. 50): the indemnity of the notice is due to the heirs."
+    },
+    {
       "id": "termination_notice_from_2012",
       "institute": "termination_notice",
       "variant": "from_2012",
@@ -801,6 +903,23 @@
         "tests/mutation/ccnl_engine/termination/notice/test_cohorts.py::test_the_hire_date_selects_the_ladder[2021_cohort]"
       ],
       "remediation": "Recheck exact values against the signed text and linked test."
+    },
+    {
+      "id": "termination_notice_just_cause_resignation",
+      "institute": "termination_notice",
+      "variant": "just_cause_resignation",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 53"
+      },
+      "discriminant": "just_cause_resignation",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_the_indemnity_without_notice[just-cause]"
+      ],
+      "remediation": "Recheck art. 53: the indemnity of the employer."
     },
     {
       "id": "termination_notice_pre_2012",
@@ -933,6 +1052,23 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Art. 38, PDF p. 38: 'Sul solo importo delle spese di vitto ed alloggio deve applicarsi una maggiorazione del 10 per cento, a titolo di rimborso delle piccole spese non documentabili, entro il limite massimo individuato dai contratti territoriali.' This is a reimbursement of costs, not wages; the cap is territorial and not in this national agreement. Payroll computes the separate 15/25 euro daily allowance."
+    },
+    {
+      "id": "unpaid_leave_personal",
+      "institute": "unpaid_leave",
+      "variant": "personal",
+      "source": {
+        "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+        "section": "Art. 49"
+      },
+      "discriminant": "personal",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.absence_rules",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_end_text.py::test_a_month_of_leave_accrues_nothing"
+      ],
+      "remediation": "Recheck art. 49 (PDF p. 46): six months at most, an AbsenceEvent with no_pay_due and suspends_accrual; the caller states the service of the increments without it."
     },
     {
       "id": "worker_category_dual_first_level",

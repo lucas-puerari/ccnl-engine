@@ -49,6 +49,8 @@ output, or list what it still misses at each level in
 | `edilizia-artigianato-cna` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, employee_contributions, tfr | employer_contributions, tax, net, employer_cost | — |
 | `edilizia-cooperative-ancpl` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, employee_contributions | employer_contributions, tax, net, tfr, employer_cost | — |
 | `edilizia-pmi-confapi-aniem` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, employee_contributions | employer_contributions, tax, net, tfr, employer_cost | — |
+| `impiegati-tecnici-agricoli` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | tfr | employee_contributions, employer_contributions, tax, net | base_salary, gross, employer_cost |
+| `impiegati-tecnici-agricoli` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | — | base_salary, gross, employee_contributions, employer_contributions, tfr, employer_cost | tax, net |
 | `industria-turistica-federturismo` | C3 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | — |
 | `industria-turistica-federturismo` | C3 | ordinary month, 2026-03, synthetic inputs, `imprese_viaggi_turismo` | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | — |
 | `informatica-pmi-unimatica` | 3 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, employee_contributions, tfr | employer_contributions, tax, net, employer_cost | — |
@@ -101,6 +103,7 @@ Totals matched against any independent output (provider packets, real or generat
 - `edilizia-cooperative-ancpl`: base_salary, gross, employee_contributions
 - `edilizia-pmi-confapi-aniem`: base_salary, gross, employee_contributions
 - `funzioni-locali-aran`: base_salary
+- `impiegati-tecnici-agricoli`: tfr
 - `industria-turistica-federturismo`: base_salary, gross, tfr
 - `informatica-pmi-unimatica`: base_salary, gross, employee_contributions, tfr
 - `lavoro-domestico-convivente-orario-ridotto`: base_salary, gross, employee_contributions, employer_contributions, tax, net
@@ -143,6 +146,7 @@ Proof of each total of the `production` CCNLs: `independent` (a provider output 
 | `edilizia-artigianato-cna` | independent | independent | independent | explained | explained | explained | independent | explained |
 | `edilizia-cooperative-ancpl` | independent | independent | independent | explained | explained | explained | explained | explained |
 | `edilizia-pmi-confapi-aniem` | independent | independent | independent | explained | explained | explained | explained | explained |
+| `impiegati-tecnici-agricoli` | explained | explained | explained | explained | explained | explained | independent | explained |
 | `industria-turistica-federturismo` | independent | independent | explained | explained | explained | explained | independent | explained |
 | `informatica-pmi-unimatica` | independent | independent | independent | explained | explained | explained | independent | explained |
 | `lavoro-domestico-convivente` | independent | independent | independent | independent | independent | independent | explained | explained |
@@ -166,7 +170,7 @@ Proof of each total of the `production` CCNLs: `independent` (a provider output 
 | `turismo-federalberghi-alberghi-minori` | explained | explained | explained | explained | explained | explained | explained | explained |
 | `uneba-uneba` | independent | independent | explained | explained | explained | explained | independent | explained |
 
-Totals with an independent match: 110 of 288; net 4 of 36; employer cost 1 of 36.
+Totals with an independent match: 111 of 296; net 4 of 37; employer cost 1 of 37.
 
 What the output of the provider does not prove, and the text that does:
 
@@ -205,6 +209,12 @@ What the output of the provider does not prove, and the text that does:
 | `dmo-federdistribuzione` | the renewal is of another date: 23 April 2024, and with it who has the una tantum | art. 197, p. 58; Allegato 11, p. 98 |
 | `dmo-federdistribuzione` | overtime, absences, part time, apprentices, extra months, the cash allowance and the end of the employment were not run in the program: they rest on the text and on amounts worked out by hand | the tests the census of this contract names, clause by clause |
 | `dmo-federdistribuzione` | the program knows neither E.Bi.Di.M. nor Fondo EST: their amounts rest on the text | art. 18, p. 15; art. 19, p. 16 |
+| `impiegati-tecnici-agricoli` | the florovivaisti: the program has no table for them | tables 2 of the accord of 27 October 2023 (p. 6) and of the renewal of 28 May 2026 (p. 52) |
+| `impiegati-tecnici-agricoli` | the minimi after 1 January 2022: the program does not hold them | accord of 27 October 2023, p. 6; renewal of 28 May 2026, p. 52 |
+| `impiegati-tecnici-agricoli` | the pay of a province: 400.00 is an amount of the case, not of a contratto provinciale | art. 49 of the CCNL of 23 May 2022, p. 53: the salari contrattuali are of the provinces, and the caller states them |
+| `impiegati-tecnici-agricoli` | the fixed-term workers, paid by the hour with the terzo elemento: not run in the program, compared in the reference cases with the tables of the province of Perugia | tables of Confagricoltura Umbria in force from 1 June 2026 |
+| `impiegati-tecnici-agricoli` | overtime, nights, holidays, sickness, injury, CISOA, leaves, part time, apprentices, seniority, the extra months and the end of the employment: not run in the program, they rest on the text and on amounts worked out by hand | arts. 41 to 46, 52 to 54, 58 and 61 to 64 of the CCNL of 23 May 2022 and of the renewal of 28 May 2026 |
+| `impiegati-tecnici-agricoli` | the contributions of the firm for the operai: the row of the program is of the office staff | INPS circ. 43 of 7 April 2026, allegato 1 |
 | `informatica-pmi-unimatica` | levels other than 3, not run: the table of the program holds the same pay as ours for the eleven levels, read and not computed | minimi by level: agreement of 14 April 2025 in the renewal of 8 April 2025 (CNEL 216350), p. 12; contingenza and EDR: printed edition of 9 March 2021, annex 24 |
 | `informatica-pmi-unimatica` | the hourly pay: the program divides by 170 for the office staff and 173 for the workers, the engine by 169, so no hour of its own is comparable | 169 hours: CCNL of 9 July 2018 (CNEL 90438), art. 64, p. 78 |
 | `informatica-pmi-unimatica` | events, absences and shifts, not run in the program: overtime, night and holiday work, sickness, injury, maternity, leaves, part time, apprentices, seniority, the thirteenth and the end of the employment rest on the text and on amounts worked out by hand | overtime, night and shifts: renewal of 9 March 2021 (CNEL 133946), art. 36, pp. 11-12; part time art. 27, pp. 25-26, sickness and injury pp. 75-77, ferie art. 69, pp. 80-81, thirteenth art. 72, p. 81, notice art. 74, pp. 81-83 of the CCNL of 9 July 2018 (CNEL 90438); seniority and maternity: CCNL of 12 April 2006, arts. 36 and 43 |
@@ -299,6 +309,7 @@ What the output of the provider does not prove, and the text that does:
 | `edilizia-pmi-confapi-aniem` | production | payslip generated on fictitious data, primary, validation packet | ordinary month | permanent, full time | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-27 | 2027-02-28 |
 | `funzioni-centrali-aran` | reviewed | primary | ordinary month | permanent, full time | — | — | base_salary (source-linked) | — | — | match | 2026-12-25 | 2027-12-31 |
 | `funzioni-locali-aran` | reviewed | real payslip | ordinary month | permanent, hours not stated | — | headcount 50 | base_salary (provider output) | — | — | explained variance | 2026-12-25 | 2027-01-31 |
+| `impiegati-tecnici-agricoli` | production | payslip generated on fictitious data, validation packet | — | — | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | — | explained variance, match | 2026-12-27 | 2027-02-28 |
 | `industria-turistica-federturismo` | production | payslip or official example, real payslip, validation packet | ordinary month | permanent, full time, permanent, hours not stated | — | headcount 50 | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | — | explained variance, match | 2026-12-26 | 2027-04-30 |
 | `informatica-pmi-unimatica` | production | payslip generated on fictitious data, validation packet | — | — | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | — | explained variance, match | 2026-12-26 | 2027-05-01 |
 | `lavoro-domestico-convivente-orario-ridotto` | production | payslip generated on fictitious data, primary, validation packet | ordinary month | permanent, full time | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-26 | 2027-01-31 |
@@ -324,4 +335,4 @@ What the output of the provider does not prove, and the text that does:
 | `turismo-federalberghi` | production | payslip or official example, primary, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 6-15, minimo tranche of May, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-26 | 2027-04-30 |
 | `uneba-uneba` | production | payslip generated on fictitious data, validation packet | — | — | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | — | explained variance, match | 2026-12-27 | 2027-02-28 |
 
-42 CCNLs listed; 0 without any evidence.
+43 CCNLs listed; 0 without any evidence.

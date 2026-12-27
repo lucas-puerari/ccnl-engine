@@ -1,0 +1,176 @@
+{
+  "_description": "impiegati-tecnici-agricoli level 4, 2026: Ordinary month, full time, compared with an independent payroll program on synthetic data, on its own pay table and its own INPS row: no amount of the pay and no rate was entered by us. The tax, the net and the TFR on equal pay are in impiegati-tecnici-agricoli_ordinary_month.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/impiegati-tecnici-agricoli/4-2026-03-own-table",
+    "kind": "provider_output",
+    "sha256": "f44b5a7985ca2cf951579b5e8beb2f64ee0e7a3d23877a178729bd117e4d3337"
+  },
+  "provenance": {
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 8 ('Impiegati agricoli', CNEL A021), level 4, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-27",
+    "independence": "Independent software with its own pay table, INPS row and TFR, not derived from ccnl-engine. No amount of pay and no rate was entered by us. The INPS is its row 1053, group 'Agricoltura', office staff (worker 8.84%, employer 25.63%, dated 2019). The divisors, 26 and 169, and the 14 payments a year are its own. Its table stops at 1 August 2021. How the program obtained it is not known: it may come from the same signed text as ours.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "impiegati-tecnici-agricoli",
+    "level_code": "4",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 39,
+    "full_time_weekly_hours": 39,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "34000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january",
+    "agricultural_zone": "ordinary"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1335.93",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 1214.48, the minimo of its own table of 1 August 2021. The 121.45 more is the renewal of 18 June 2024 (art. 31, table 1, PDF p. 35: 1335.93 from 1 July 2024), which its table does not have: ten per cent on each of the seven levels."
+    },
+    {
+      "output": "gross",
+      "value": "1335.93",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 1214.48, one daily line of 46.71077 x 26, none of it entered by us. Engine 1335.93: the 121.45 of the renewal."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "182.66",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 133.57 = 1511 x 8.84%, engine 182.66 = 155.94 (1764 x 8.84%) + 26.72. Two causes: 22.37 because the daily minimum of the farm office staff is 67.84 (INPS circ. 6/2026, Tabella A) and the program takes the general 58.13; 26.72 is the share of the worker of ENPAIA, 1.5% and 0.5% of 1335.93 (ENPAIA, Manuale contributi of October 2025, section 11), which the program does not have."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "579.23",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 387.27 = 1511 x 25.63%, engine 579.23 = 452.11 (1764 x 25.63%, the same rate) + 126.12 of ENPAIA (2.5%, 0.5% and 6% of 1335.93, and the 4% on the contributions, ENPAIA, Manuale contributi of October 2025, section 11) + 1.00, the solidarity contribution on the 10.00 of Agrifondo."
+    },
+    {
+      "output": "tax",
+      "value": "14.11",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Not compared here: on another pay the program presumes another year. The tax on equal pay is in impiegati-tecnici-agricoli_ordinary_month."
+    },
+    {
+      "output": "net",
+      "value": "1193.66",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Not compared here, as the tax. The net on equal pay is in impiegati-tecnici-agricoli_ordinary_month."
+    },
+    {
+      "output": "tfr",
+      "value": "90.14",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 82.41 = 1214.48 / 13.5 - 0.5% x 1511, engine 90.14 = 1335.93 / 13.5 - 0.5% x 1764: the same rule on the 121.45 more of pay, 9.00, less 1.27 of the higher INPS minimum."
+    },
+    {
+      "output": "employer_cost",
+      "value": "1926.02",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider total by components 1684.16 = gross 1214.48 + INPS 387.27 + TFR 82.41: the sum is ours, the program stores no employer cost. Engine 1926.02 = 1335.93 + 579.23 + 10.00 of Agrifondo + 0.86 of assistenza contrattuale; the TFR is out of it, for ENPAIA pays it and the firm pays the 6% held in the contributions."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-27",
+    "owner": "maintainer",
+    "review_by": "2027-06-27"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "base_salary": "1214.48",
+      "gross": "1214.48",
+      "employee_contributions": "133.57",
+      "employer_contributions": "387.27",
+      "tfr": "82.41",
+      "employer_cost": "1684.16"
+    },
+    "pending": [
+      "tax",
+      "net"
+    ],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "tax and net: compared on equal pay",
+      "no employer cost total in the provider: the cost is the sum of its components"
+    ],
+    "perimeter": {
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "employer_cost": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run"
+    },
+    "tolerances": {
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tfr": "0.01",
+      "employer_cost": "0.01"
+    },
+    "date": "2026-12-27",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "The minimo of its own table is the signed one of 2021; the differences are the renewal of 2024, the daily minimum of the farm office staff and the contributions of ENPAIA, which the program does not have",
+    "artifact_sha256": "f44b5a7985ca2cf951579b5e8beb2f64ee0e7a3d23877a178729bd117e4d3337",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  }
+}

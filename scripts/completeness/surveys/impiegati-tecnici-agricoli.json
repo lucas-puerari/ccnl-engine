@@ -17,6 +17,17 @@
   "institutes": [
     {
       "id": "annual_leave",
+      "variant": "termination",
+      "clause": "Art. 23",
+      "text": 0,
+      "page": 29,
+      "quote": "gli spetteranno tanti dodicesimi del periodo di ferie",
+      "requirement_ids": [
+        "annual_leave_termination"
+      ]
+    },
+    {
+      "id": "annual_leave",
       "variant": "thirty_workdays",
       "clause": "Art. 23",
       "text": 0,
@@ -137,6 +148,83 @@
       ]
     },
     {
+      "id": "contributions",
+      "variant": "enpaia_injury_all_ages",
+      "clause": "11. Aliquote",
+      "text": 1,
+      "page": 8,
+      "quote": "INF. 0,5% 0,5%",
+      "requirement_ids": [
+        "enpaia_injury_all_ages"
+      ]
+    },
+    {
+      "id": "contributions",
+      "variant": "enpaia_pension_before_65",
+      "clause": "11. Aliquote",
+      "text": 1,
+      "page": 8,
+      "quote": "FP 2,5% 1,5%",
+      "requirement_ids": [
+        "enpaia_pension_before_65"
+      ]
+    },
+    {
+      "id": "contributions",
+      "variant": "enpaia_pension_from_65",
+      "clause": "12. Denunce mensili",
+      "text": 1,
+      "page": 9,
+      "quote": "dal giorno del compimento del 65mo anno d’età si interrompe l’accantonamento del fondo di previdenza",
+      "requirement_ids": [
+        "enpaia_pension_from_65"
+      ]
+    },
+    {
+      "id": "contributions",
+      "variant": "enpaia_surcharge_on_contributions",
+      "clause": "11. Aliquote",
+      "text": 1,
+      "page": 8,
+      "quote": "Alla contribuzione complessiva va aggiunto il contributo addizionale del 4% sui contributi, a totale carico del datore di lavoro",
+      "requirement_ids": [
+        "enpaia_surcharge_on_contributions"
+      ]
+    },
+    {
+      "id": "contributions",
+      "variant": "enpaia_tfr_fund_replaces_cost",
+      "clause": "11. Aliquote",
+      "text": 1,
+      "page": 8,
+      "quote": "TFR 6%",
+      "requirement_ids": [
+        "enpaia_tfr_fund_replaces_cost"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "four_hours",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 46,
+      "quote": "c) multa, da applicarsi fino ad un massimo dell'importo di 4 ore di retribuzione;",
+      "requirement_ids": [
+        "disciplinary_fine_four_hours"
+      ]
+    },
+    {
+      "id": "disciplinary_suspension",
+      "variant": "ten_days",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 46,
+      "quote": "d) sospensione dal servizio e dall'assegno in danaro per un periodo non superiore a 10 giorni.",
+      "requirement_ids": [
+        "disciplinary_suspension_ten_days"
+      ]
+    },
+    {
       "id": "employer_funds",
       "variant": "agrifondo",
       "clause": "Art. 43",
@@ -233,6 +321,17 @@
       "quote": "lavoro notturno                                                         50%",
       "requirement_ids": [
         "night_work_ordinary"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "bank_premium",
+      "clause": "Art. 20",
+      "text": 0,
+      "page": 27,
+      "quote": "optare per il percepimento delle sole maggiorazioni previste, maturando correlativamente il diritto a riposi compensativi",
+      "requirement_ids": [
+        "overtime_bank_premium"
       ]
     },
     {
@@ -390,6 +489,28 @@
       ]
     },
     {
+      "id": "probation",
+      "variant": "whole_month",
+      "clause": "Art. 9",
+      "text": 0,
+      "page": 15,
+      "quote": "l'impiegato ha diritto allo stipendio per l'intero mese nel quale è avvenuto il recesso",
+      "requirement_ids": [
+        "probation_whole_month"
+      ]
+    },
+    {
+      "id": "relocation",
+      "variant": "refund",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 45,
+      "quote": "l'impiegato ha diritto al rimborso, previa documentazione delle spese sostenute",
+      "requirement_ids": [
+        "relocation_refund"
+      ]
+    },
+    {
       "id": "seniority",
       "variant": "biennial",
       "clause": "Art. 34",
@@ -456,6 +577,17 @@
       ]
     },
     {
+      "id": "termination_death",
+      "variant": "indemnity",
+      "clause": "Art. 55",
+      "text": 0,
+      "page": 50,
+      "quote": "compresa l'indennità sostitutiva del preavviso di cui all'art. 2118 del c.c.",
+      "requirement_ids": [
+        "termination_death"
+      ]
+    },
+    {
       "id": "termination_notice",
       "variant": "from_2012",
       "clause": "Art. 51",
@@ -475,6 +607,17 @@
       "quote": "Per il personale assunto a decorrere dal 7 luglio 2021",
       "requirement_ids": [
         "termination_notice_from_2021"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "just_cause_resignation",
+      "clause": "Art. 53",
+      "text": 0,
+      "page": 50,
+      "quote": "Nel caso di dimissioni per giusta causa l'impiegato ha diritto, oltre al trattamento di fine rapporto, anche all'indennità sostitutiva del periodo di preavviso.",
+      "requirement_ids": [
+        "termination_notice_just_cause_resignation"
       ]
     },
     {
@@ -563,6 +706,17 @@
       "quote": "una maggiorazione del 10 per cento",
       "requirement_ids": [
         "travel_expenses_meals_lodging_extra"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "personal",
+      "clause": "Art. 49",
+      "text": 0,
+      "page": 46,
+      "quote": "Durante tale periodo non è dovuta retribuzione, né decorre l'anzianità agli effetti degli artt. 34, 51 e 54 del presente contratto.",
+      "requirement_ids": [
+        "unpaid_leave_personal"
       ]
     },
     {
@@ -673,72 +827,6 @@
       "quote": "per 1'80 per cento a carico del Fondo ENPAIA",
       "requirement_ids": [
         "workplace_injury_enpaia_4_to_90"
-      ]
-    },
-    {
-      "id": "overtime",
-      "variant": "bank_premium",
-      "clause": "Art. 20",
-      "text": 0,
-      "page": 27,
-      "quote": "optare per il percepimento delle sole maggiorazioni previste, maturando correlativamente il diritto a riposi compensativi",
-      "requirement_ids": [
-        "overtime_bank_premium"
-      ]
-    },
-    {
-      "id": "contributions",
-      "variant": "enpaia_pension_before_65",
-      "clause": "11. Aliquote",
-      "text": 1,
-      "page": 8,
-      "quote": "FP 2,5% 1,5%",
-      "requirement_ids": [
-        "enpaia_pension_before_65"
-      ]
-    },
-    {
-      "id": "contributions",
-      "variant": "enpaia_pension_from_65",
-      "clause": "12. Denunce mensili",
-      "text": 1,
-      "page": 9,
-      "quote": "dal giorno del compimento del 65mo anno d’età si interrompe l’accantonamento del fondo di previdenza",
-      "requirement_ids": [
-        "enpaia_pension_from_65"
-      ]
-    },
-    {
-      "id": "contributions",
-      "variant": "enpaia_injury_all_ages",
-      "clause": "11. Aliquote",
-      "text": 1,
-      "page": 8,
-      "quote": "INF. 0,5% 0,5%",
-      "requirement_ids": [
-        "enpaia_injury_all_ages"
-      ]
-    },
-    {
-      "id": "contributions",
-      "variant": "enpaia_tfr_fund_replaces_cost",
-      "clause": "11. Aliquote",
-      "text": 1,
-      "page": 8,
-      "quote": "TFR 6%",
-      "requirement_ids": [
-        "enpaia_tfr_fund_replaces_cost"
-      ]
-    },
-    {
-      "id": "contributions",
-      "variant": "enpaia_surcharge_on_contributions",
-      "clause": "11. Aliquote",
-      "text": 1,
-      "page": 8,
-      "quote": "Alla contribuzione complessiva va aggiunto il contributo addizionale del 4% sui contributi, a totale carico del datore di lavoro",
-      "requirement_ids": [
-        "enpaia_surcharge_on_contributions"
       ]
     }
   ],
@@ -880,6 +968,6 @@
       "reason": "Future intention to assign two additional months of benefit to a committee pending establishment and separate agreement; not an unconditional employer payroll obligation established by this text."
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "Not certified: Art. 54 explicitly preserves pre-1 June 1982 severance under CCNL 26 January 1982 arts. 31-33; Art. 31 maintains wage floors negotiated under the 7 July 2021 CCNL and refers to 4 June 2008 pay consolidation; Art. 43 refers to the 16 November 2023 extension and the separate implementing Agrifondo agreement; these separately signed governing texts are not among texts. The 2024 signed CCNL was read in full (117 PDF pages)."
+  "perimeter_verified": true,
+  "perimeter_reason": "The signed CCNL of 18 June 2024 (117 pages) was read whole, with the rates of the ENPAIA manual: every clause that moves an amount has a row. Of the older texts it names, the table of the CCNL of 7 July 2021 is read (renewals); the severance before 1 June 1982 is paid by ENPAIA; the territorial contracts are out: the caller states their amounts."
 }
