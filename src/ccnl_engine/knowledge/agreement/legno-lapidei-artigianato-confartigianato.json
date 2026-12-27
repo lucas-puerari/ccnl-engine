@@ -144,7 +144,7 @@
       },
       {
         "kind": "info",
-        "text": "LAPIDEI (Settore Lapidei, Escavazione, Marmo, imprese artigiane): seven levels 1-7 on a ladder of their own ('lapidei'), retribuzione tabellare of the signed integrative agreement of 15 March 2024 (CNA, pp. 5-7): from 1 March 2024, 1 January 2025, 1 January 2026 and 1 October 2026, e.g. level 5 1628,71, 1678,71, 1718,71, 1762,71. The October 2026 table runs on until the next renewal ('continuerà a produrre i suoi effetti', renewal of 5 March 2024 p. 2). Seniority (Art. 45 bis, integrative agreement of 17 February 2025, pp. 3-4): every two years up to five, 12,39 (level 1) to 6,20 (level 7), from 1 January 2025 17,39 to 11,20, read on the same switch date as the Legno amounts. The Piccole e Medie Imprese tables (pp. 7-12) are not this ruleset's.",
+        "text": "LAPIDEI (Settore Lapidei, Escavazione, Marmo, imprese artigiane): seven levels 1-7 on a ladder of their own ('lapidei'), retribuzione tabellare of the signed integrative agreement of 15 March 2024 (CNA, pp. 5-7): from 1 March 2024, 1 January 2025, 1 January 2026 and 1 October 2026, e.g. level 5 1628,71, 1678,71, 1718,71, 1762,71. The October 2026 table runs on until the next renewal ('continuerà a produrre i suoi effetti', renewal of 5 March 2024 p. 2). Seniority (2014 art. 45 bis p. 44; signed renewal 5 March 2024 art. 45 bis p. 5): every two years up to five, 12,39 (level 1) to 6,20 (level 7), steps maturing from 1 January 2025 at 17,39 to 11,20. The 17 February 2025 integrative accord is not among the signed pages used here. On a promotion the old steps are revalued at the new level's current amount; without promotion old steps keep their pre-2025 amounts. State frozen pre-1995 amounts explicitly. The Piccole e Medie Imprese tables (pp. 7-12) are not this ruleset's.",
         "capability": "base_salary"
       },
       {
@@ -2025,6 +2025,8 @@
         ],
         "checked": [
           "coverage.notes.6",
+          "coverage.notes.10",
+          "work_rules.subsector_rules",
           "parameters.seniority_increments"
         ]
       },
@@ -9247,7 +9249,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "0bcbd3ac77ba963bab02ad8dd5d9ebeaf72f96fb6311013a5de69613bd83f383",
+    "source_hash": "11db0ae12963922cdc6edb38be4e1ed3979235bab570367680a4c67d14a8ba8c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
