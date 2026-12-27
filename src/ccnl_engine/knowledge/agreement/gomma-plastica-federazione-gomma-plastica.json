@@ -1669,6 +1669,34 @@
           "The signed clause caps monthly reductions at 10%; caller supplies the amount of the damage."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-default-funds",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Unenrolled pension worker still gets the mandatory employer health contribution, signed renewal Title III and 2023 Title IV.",
+        "checked": [
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "census.pension_contribution_aderenti",
+          "census.healthcare_contribution_employer_2024_14"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+            "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+          }
+        ],
+        "findings": [
+          "Title III states contributions on membership; Title IV states the EUR 14 monthly employer health contribution without opt-in for eligible workers."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -5705,7 +5733,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "1ef0a064b3c3889ed883d20722937326f61f7e2c597770c2fcff8d51c5c00ee0",
+    "source_hash": "26d7ff1d2736e3fc9202759961a52cdf4a34d204eacd54e39870a1826ce72e07",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

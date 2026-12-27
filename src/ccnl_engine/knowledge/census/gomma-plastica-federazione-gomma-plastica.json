@@ -466,7 +466,8 @@
       "calculation": "healthcare_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_rubber_health_fund_text.py::test_unnamed_industry_fund_and_named_company_scheme_pay_once"
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_health_fund_text.py::test_unnamed_industry_fund_and_named_company_scheme_pay_once",
+        "tests/knowledge/ccnl_engine/pension_fund/test_rubber_no_enrolment_text.py::test_no_pension_enrolment_still_pays_the_employer_health_fund"
       ],
       "remediation": ""
     },
@@ -965,7 +966,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_fondo_gomma_plastica",
-        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_fondo_gomma_plastica_in_2027"
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_fondo_gomma_plastica_in_2027",
+        "tests/knowledge/ccnl_engine/pension_fund/test_rubber_no_enrolment_text.py::test_no_pension_enrolment_still_pays_the_employer_health_fund"
       ],
       "remediation": "Recheck Titolo III at the next renewal: 2.00% of the employer from January 2028. The TFR share of the first employed before 29 April 1993 is the one the enrolment states (tfr_share)."
     },
