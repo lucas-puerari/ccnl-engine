@@ -2053,6 +2053,26 @@
         "limitations": [],
         "rules": []
       }
+    },
+    {
+      "id": "relocation_protected_transfer_no_lump_sum",
+      "institute": "relocation",
+      "variant": "protected_transfer_no_lump_sum",
+      "source": {
+        "document_id": "cnel-229029-accord-2023-full",
+        "section": "Congedi violenza, PDF p. 28"
+      },
+      "discriminant": "protected_transfer_no_lump_sum",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.30",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "2023 Congedi violenza, PDF p. 28: \"Il dipendente inserito nei percorsi di protezione di cui alcomma 1, può presentare domanda di trasferimento presso altro servizio/ appalto, anche ubicato in altro comune. Entro 7 giorni dalla suddetta comunicazione, l’azienda, verificata la disponibilità di posizioni lavorative in altri servizi/appalti, si impegna a trasferire il dipendente.\" No contractual relocation payment is established: the clause regulates the worker request and the availability-dependent transfer, not an allowance.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
     }
   ]
 }

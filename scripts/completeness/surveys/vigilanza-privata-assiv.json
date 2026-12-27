@@ -1106,6 +1106,17 @@
       "requirement_ids": [
         "military_recall_previous_agreement"
       ]
+    },
+    {
+      "id": "relocation",
+      "variant": "protected_transfer_no_lump_sum",
+      "clause": "2023 Congedi violenza",
+      "text": 6,
+      "page": 28,
+      "quote": "Il dipendente inserito nei percorsi di protezione di cui alcomma 1, può presentare domanda di trasferimento presso altro servizio/ appalto, anche ubicato in altro comune. Entro 7 giorni dalla suddetta comunicazione, l’azienda, verificata la disponibilità di posizioni lavorative in altri servizi/appalti, si impegna a trasferire il dipendente.",
+      "requirement_ids": [
+        "relocation_protected_transfer_no_lump_sum"
+      ]
     }
   ],
   "exclusions": [
