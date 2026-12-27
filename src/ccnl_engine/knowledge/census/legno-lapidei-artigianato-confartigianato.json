@@ -1973,6 +1973,40 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Art. 48 bis, signed 2014 CCNL PDF p. 46: \"I lavoratori che per ragioni di lavoro siano inviati fuori dei limiti del comune in cui ha sede l'impresa avranno diritto al rimborso delle spese di viaggio, vitto e alloggio\". This is the temporary travel clause, not an employer-directed permanent change of workplace; the signed agreement states no national relocation payment for this sector. The 2024 violence-leave transfer is a separate protected right, not a general relocation allowance."
+    },
+    {
+      "id": "una_tantum_2018",
+      "institute": "una_tantum",
+      "variant": "2018",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "Art. 44"
+      },
+      "discriminant": "2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.una_tantum",
+      "calculation": "una_tantum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2018_one_off_wood_and_stone"
+      ],
+      "remediation": "2018 renewal Art. 44 PDF pp. 26-27: \"Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150.00 euro.\" EUR 75 paid twice, with 70% for apprentices; worked fractions counted favourably as full months."
+    },
+    {
+      "id": "una_tantum_2022",
+      "institute": "una_tantum",
+      "variant": "2022",
+      "source": {
+        "document_id": "cnel-151126-legno-lapidei-2022",
+        "section": "Art. 44"
+      },
+      "discriminant": "2022",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.una_tantum",
+      "calculation": "una_tantum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2022_one_off_wood_and_stone"
+      ],
+      "remediation": "2022 renewal Art. 44 PDF pp. 7-8: \"Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150 euro.\" EUR 75 paid twice, with 70% for apprentices; worked fractions counted favourably as full months."
     }
   ]
 }
