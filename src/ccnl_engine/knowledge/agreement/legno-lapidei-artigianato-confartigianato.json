@@ -904,7 +904,8 @@
         ],
         "findings": [
           "Four hand-calculated travel amounts passed. Art. 48(A)(3) requires deducting the usual commute from paid travel time and bases those hours on minimum plus contingenza plus any third element; caller supplies net eligible hours and separately excluded third element. Art. 48(B) pays 15% on work of day two only for a trip protracted by excessive distance and ending then; the caller must reconcile eligible second-day work hours separately, not misstate the trip as a day trip. After three months away three paid leave days may be requested. Installers are excluded from the day-trip work premium, not the travel-hour pay. The signed text specifies no daily divisor: 26 remains a declared choice; inclusion of the allowance in TFR also rests on a reading.",
-          "Checked: wood D overnight 20% and long-mission 15% of a daily wage; wood D day-trip 15% of eight hours worked; stone 5 overnight 20% daily allowance."
+          "Checked: wood D overnight 20% and long-mission 15% of a daily wage; wood D day-trip 15% of eight hours worked; stone 5 overnight 20% daily allowance.",
+          "Re-read whole 2014 art. 48 bis pp. 46-47: 'Tale indennità, che non fa parte della retribuzione a nessun effetto' refers only to the 20% inconvenience allowance, not the preceding sentence's 'ore di viaggio ... retribuite nella misura del 100% della paga globale di fatto'. Corrected stone travel-hours TFR base: one level 5 travel hour at EUR 1718.71 / 174 adds EUR 9.88 TFR base (EUR 0.73 accrued at /13.5), formerly zero. /26 for the daily allowance is still a declared choice."
         ],
         "outcome": "flagged"
       },
@@ -9321,7 +9322,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "3bbfb8b89ec7e7319307cf4d1ed020dd1d364502c1f80659a4a471ae57b81e8c",
+    "source_hash": "90e236cac007a459498780cee36a48e0977d0cf6c5974046ddbcb72a854eb6f1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11480,7 +11481,7 @@
             "mission_from_hours": "24"
           },
           "travel_hours_share": "1",
-          "tfr_base": "none",
+          "tfr_base": "travel_hours",
           "outside_municipality_only": true,
           "provenance": {
             "status": "verified",
@@ -11496,16 +11497,16 @@
               "section": "Art. 48 bis (Settore Escavazione e Lavorazione di materiali Lapidei)",
               "quote": "I lavoratori che per ragioni di lavoro siano inviati fuori dei limiti del comune in cui ha sede l'impresa avranno diritto al rimborso delle spese di viaggio, vitto e alloggio [...] Le ore di viaggio effettuate per motivi di lavoro al di fuori del normale orario di stabilimento vengono retribuite nella misura del 100% della paga globale di fatto. Al lavoratore in missione, qualora questa superi le 24 ore, sarà corrisposta un'indennità pari al 20% della retribuzione giornaliera per tutto il periodo di durata della trasferta. Tale indennità, che non fa parte della retribuzione a nessun effetto, va intesa in qualità di compenso per il maggior disagio."
             },
-            "transformation": "A mission of more than 24 hours outside the comune pays 20% of the daily pay (monthly over 26, the text names no divisor) for every day of it; a shorter one pays none. Travel hours outside the working hours paid at 100%. Out of the pay to every effect, so out of the TFR.",
+            "transformation": "A mission of more than 24 hours outside the comune pays 20% of daily pay (monthly over 26, a declared divisor choice); a shorter one pays no daily allowance. Travel hours outside normal working time are paid at 100% of paga globale di fatto. Only 'Tale indennità' (the 20% inconvenience allowance) is excluded from all pay effects: the separately paid travel hours enter the TFR base, not the 20% allowance. Caller supplies travel_hours outside working time; the TFR base is travel_hours_pay times days.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "extraction_timestamp": "2026-12-27T17:49:07+01:00",
               "effective_from": "2014-03-25",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-04T00:00:00Z",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T17:49:07+01:00",
               "verification_status": "verified",
-              "review_id": "2026-12-04-ai-legno-lapidei-travel"
+              "review_id": "2026-12-27-ai-wood-stone-travel"
             }
           }
         },

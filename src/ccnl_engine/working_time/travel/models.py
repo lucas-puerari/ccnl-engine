@@ -177,7 +177,7 @@ class CcnlTravelAllowance(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     bands: tuple[TravelAllowanceBand, ...] = ()
-    tfr_base: Literal["none", "whole", "above_exempt"] | None = None
+    tfr_base: Literal["none", "whole", "above_exempt", "travel_hours"] | None = None
     mission_duration: bool = False
     bands_divisor: Decimal | None = Field(default=None, gt=Decimal(0))
     bands_excluded: tuple[str, ...] = ()
