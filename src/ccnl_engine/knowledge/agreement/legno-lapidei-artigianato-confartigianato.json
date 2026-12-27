@@ -182,6 +182,65 @@
       {
         "kind": "source",
         "text": "2018 renewal Art. 56(7) PDF p. 6: \"| periodi di sospensione sono ritenuti utili ai fini della determinazione della progressione retributiva dell’apprendista.\" Calendar months advance Apprentice.months_elapsed even across a sixty-day suspension. Wood D at twelve months pays EUR 1,229.78, EUR 81.98 more than at eleven. The separate extension of the contract end is not closed by this progression scenario. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6."
+      },
+      {
+        "kind": "info",
+        "text": "DIGITAL TRAINING (Art. 61 Formazione continua, 2022 renewal PDF p. 6, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126, sha256 e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88): \"A tal riguardo saranno riconosciute a ciascun lavoratore 8 ore di formazione da esercitare entro la\nscadenza del c.c.n.l. {31 dicembre 2022) per percorsi di alfabetizzazione digitale da effettuare\ndurante l’orario di lavoro.\" Paid work-time training leaves the monthly salary whole for up to eight hours exercised by 31 December 2022. No 2022 minimum is supplied: the January 2026 wood D EUR 1,639.71 illustration is not a renewed entitlement; its eight-hour unpaid comparator is EUR 75.39.",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-151126-legno-lapidei-2022",
+              "title": "Rinnovo CCNL Area Legno Lapidei, 3 maggio 2022 (CNEL 151126)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+              "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
+            },
+            "page": "6",
+            "section": "Art. 61 Formazione continua",
+            "quote": "A tal riguardo saranno riconosciute a ciascun lavoratore 8 ore di formazione da esercitare entro la\nscadenza del c.c.n.l. {31 dicembre 2022) per percorsi di alfabetizzazione digitale da effettuare\ndurante l’orario di lavoro."
+          },
+          "transformation": "Paid work-time training leaves the monthly salary whole for up to eight hours exercised by 31 December 2022. No 2022 minimum is supplied: the January 2026 wood D EUR 1,639.71 illustration is not a renewed entitlement; its eight-hour unpaid comparator is EUR 75.39.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T14:45:24+00:00",
+            "effective_from": "2022-05-03",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T14:45:24+00:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-wood-stone-151126-remaining"
+          }
+        }
+      },
+      {
+        "kind": "info",
+        "text": "REINSERTION SICKNESS NOTICE (New reinsertion article, sickness preservation, 2018 renewal PDF p. 20, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966, sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6): \"E’ previsto per il lavoratore assunto con tale contratto un periodo di conservazione del posto di lavoro pari\na giorni 70, da computarsi per sommatoria nel caso di più periodi di malattia. Nell’ambito di detto periodo\nl’azienda erogherà un trattamento economico eguale a quello spettante per i dipendenti di eguale qualifica\n(operai e impiegati).\" DECLARED READING: the 70 calendar-day job guarantee is summed across illnesses without a specified lookback. AbsenceBand cannot distinguish caller-attested reinsertion from regular permanent employment; ordinary wood and stone comporto is 365 days. The caller must enforce 70 days and equal-category sick pay manually. At wood D January 2026 EUR 1,639.71 monthly, paying one full additional month of sick salary in error is EUR 1,639.71 before INPS offsets; no unsupported 2022 wage is inferred.",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-84966-legno-lapidei-2018",
+              "title": "Rinnovo CCNL Area Legno-Lapidei 2018",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+              "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+            },
+            "page": "20",
+            "section": "New reinsertion article, sickness preservation",
+            "quote": "E’ previsto per il lavoratore assunto con tale contratto un periodo di conservazione del posto di lavoro pari\na giorni 70, da computarsi per sommatoria nel caso di più periodi di malattia. Nell’ambito di detto periodo\nl’azienda erogherà un trattamento economico eguale a quello spettante per i dipendenti di eguale qualifica\n(operai e impiegati)."
+          },
+          "transformation": "DECLARED READING: the 70 calendar-day job guarantee is summed across illnesses without a specified lookback. AbsenceBand cannot distinguish caller-attested reinsertion from regular permanent employment; ordinary wood and stone comporto is 365 days. The caller must enforce 70 days and equal-category sick pay manually. At wood D January 2026 EUR 1,639.71 monthly, paying one full additional month of sick salary in error is EUR 1,639.71 before INPS offsets; no unsupported 2022 wage is inferred.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T14:45:24+00:00",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T14:45:24+00:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-wood-stone-84966-remaining"
+          }
+        }
       }
     ]
   },
@@ -1714,6 +1773,48 @@
           "Episodes over 15 calendar days extend the training end by all eligible days once they total at least 60; 16 + 44 extends 28 February to 29 April. Salary continues to progress on the calendar: wood D is paid the full EUR 1,639.71 March 2026 minimum, EUR 0 wage difference compared with a qualified worker."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-151126-remaining",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 61 Formazione continua, renewal PDF p. 6, checked 2026-12-27T14:44:12+00:00",
+        "checked": [
+          "coverage.notes"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+            "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
+          }
+        ],
+        "findings": [
+          "Paid work-time training leaves the monthly salary whole for up to eight hours exercised by 31 December 2022. No 2022 minimum is supplied: the January 2026 wood D EUR 1,639.71 illustration is not a renewed entitlement; its eight-hour unpaid comparator is EUR 75.39."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-84966-remaining",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "New reinsertion article, sickness preservation, renewal PDF p. 20, checked 2026-12-27T14:44:12+00:00",
+        "checked": [
+          "coverage.notes"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          }
+        ],
+        "findings": [
+          "DECLARED READING: the 70 calendar-day job guarantee is summed across illnesses without a specified lookback. AbsenceBand cannot distinguish caller-attested reinsertion from regular permanent employment; ordinary wood and stone comporto is 365 days. The caller must enforce 70 days and equal-category sick pay manually. At wood D January 2026 EUR 1,639.71 monthly, paying one full additional month of sick salary in error is EUR 1,639.71 before INPS offsets; no unsupported 2022 wage is inferred."
+        ],
+        "outcome": "flagged"
       }
     ]
   },
@@ -8750,7 +8851,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "e159315e9c8ffadc4e4008f305123b8ed7206b575ca10911794181136cecc563",
+    "source_hash": "178d9c2588a1d21bad67d47419fc9945dff2511ceab5882944f6ea367c95462c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

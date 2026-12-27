@@ -2227,6 +2227,38 @@
         "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_suspension_end_text.py::test_sixty_qualifying_days_extend_training_not_salary_steps"
       ],
       "remediation": "2018 renewal Art. 56(7) PDF p. 6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Episodes of 16 + 44 days extend training from 28 February to 29 April; episodes of 15 + 45 do not. The 2018 clause supersedes the older 2014 p. 55 condition. Full monthly pay after sixty elapsed months is EUR 1,639.71 at wood D, with zero difference to qualified pay."
+    },
+    {
+      "id": "digital_training_paid_2022",
+      "institute": "digital_training",
+      "variant": "paid_2022",
+      "source": {
+        "document_id": "cnel-151126-legno-lapidei-2022",
+        "section": "Art. 61 PDF p. 6"
+      },
+      "discriminant": "paid_2022",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#coverage.notes",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_digital_training_text.py::test_paid_digital_training_keeps_month_whole"
+      ],
+      "remediation": "Art. 61, 2022 renewal PDF p. 6: \"A tal riguardo saranno riconosciute a ciascun lavoratore 8 ore di formazione da esercitare entro la\nscadenza del c.c.n.l. {31 dicembre 2022) per percorsi di alfabetizzazione digitale da effettuare\ndurante l’orario di lavoro.\" Paid hours remain in monthly gross; 2026 illustration only, 2022 minimum unavailable."
+    },
+    {
+      "id": "reinsertion_sickness_70_days_2018",
+      "institute": "reinsertion_sickness",
+      "variant": "70_days_2018",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "New reinsertion article PDF p. 20"
+      },
+      "discriminant": "70_days_2018",
+      "rule": "not_applicable",
+      "calculation": "sickness",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "NOTICE: New reinsertion article, 2018 renewal PDF p. 20: \"E’ previsto per il lavoratore assunto con tale contratto un periodo di conservazione del posto di lavoro pari\na giorni 70, da computarsi per sommatoria nel caso di più periodi di malattia. Nell’ambito di detto periodo\nl’azienda erogherà un trattamento economico eguale a quello spettante per i dipendenti di eguale qualifica\n(operai e impiegati).\" The engine cannot select a comporto from the reinsertion contract type; enforce 70 cumulative days and equal-category sick pay outside payroll (coverage.notes). Ordinary 365 days instead of 70 is 295 days too long. At wood D January 2026 a full additional month at the contractual minimum is EUR 1,639.71 before INPS offsets."
     }
   ]
 }
