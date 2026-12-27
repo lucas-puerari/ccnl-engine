@@ -1296,9 +1296,11 @@
       "discriminant": "all",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.additional_months",
       "calculation": "src/ccnl_engine: thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_minima_text.py::test_christmas_thirteenth_from_article_25"
+      ],
+      "remediation": "Signed base Art. 25 cc. 1-2, PDF pp. 57-58: \"in occasione della ricorrenza natalizia, una tredicesima mensilità di\"; monthly pay plus one extra pay before Christmas, total 13. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "thirteenth_month_pro_rata_termination",

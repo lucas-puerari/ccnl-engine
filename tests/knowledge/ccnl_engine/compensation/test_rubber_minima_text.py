@@ -16,6 +16,12 @@ from ccnl_engine.catalog.loaders import load_ccnl
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
 
+def test_christmas_thirteenth_from_article_25() -> None:
+    """Art. 25, signed base PDF pp. 57-58, adds one monthly pay at Christmas."""
+    ccnl = load_ccnl("gomma-plastica-federazione-gomma-plastica")
+    assert ccnl.parameters.additional_months.value_at(date(2026, 12, 1)) == Decimal(13)
+
+
 def test_hourly_divisor_from_article_18() -> None:
     """The signed base divides the monthly pay of every worker by 173."""
     ccnl = load_ccnl("gomma-plastica-federazione-gomma-plastica")
