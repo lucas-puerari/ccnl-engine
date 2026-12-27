@@ -21,6 +21,26 @@ from tests.knowledge.ccnl_engine.compensation.test_abi_tables_and_hours_text imp
 pytestmark = pytest.mark.census("bancari-abi")
 
 
+def test_one_day_of_approved_unpaid_family_leave() -> None:
+    """Art. 64 c. 3, signed p. 168: unpaid family leave.
+
+    At 3A1 the ordinary common daily rate is 2,742.34 x 13 / 360 = 99.03.
+    Approval and the one-year aggregate cap are not validated by this test.
+    """
+    day = date(2026, 3, 12)
+    leave = AbsenceEvent(
+        day,
+        Decimal("7.4"),
+        end_date=day,
+        working_days=1,
+        suspends_accrual=False,
+        no_pay_due=True,
+        reason="unpaid_family_leave",
+    )
+    result = _run("3A1", PayrollRun.regular(2026, 3), leave)
+    assert result.unpaid_absence_deduction == Decimal("99.03")
+
+
 def test_a_disciplinary_suspension_withholds_one_day() -> None:
     """Art. 49 c. 1(c), p. 123: one unpaid day; 13 * 2742.34 / 360 = EUR 99.03."""
     day = date(2026, 3, 12)

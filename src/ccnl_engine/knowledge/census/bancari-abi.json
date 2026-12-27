@@ -3251,15 +3251,15 @@
       "institute": "unpaid_leave",
       "variant": "personal_family",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 64 comma 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 64 c. 3, signed PDF p. 168"
       },
       "discriminant": "personal_family",
       "rule": "ccnl/bancari-abi:unpaid_leave",
       "calculation": "unpaid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Track approved unpaid leave up to one year. Add variant-specific test."
+      "remediation": "Signed art. 64 c. 3, PDF p. 168: \"una aspettativa non retribuita per motivi di studio, familiari e personali [...] fino ad un massimo di un anno utilizzabile anche in modo frazionato, di massima in non più di due periodi\". One approved unpaid day withholds EUR 99.03 at 3A1, tested, but the twelve-month aggregate and normally two-period cap and accrual effects remain unenforced. Not implemented."
     },
     {
       "id": "wage_bridge_expired_ccnl",
