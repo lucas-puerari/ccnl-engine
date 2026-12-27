@@ -1849,11 +1849,11 @@
         "section": "2023 testi condivisi, Art. Rappresentanti lavoratori sicurezza"
       },
       "discriminant": "safety_representative",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid annual safety representative leave (30/40 hours by company headcount) when elected.",
+      "rule": "src/ccnl_engine/inputs.py#PeriodFacts.events",
+      "calculation": "Paid elected-representative time remains ordinary pay; employer checks annual hours and election; no unpaid AbsenceEvent",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[safety-representative]"],
+      "remediation": "2023 replacement p. 32: \"Ogni componente avrà a disposizione il seguente monte ore di permessi retribuiti\". OCR reads '300re'/'400ore'; 30/40 hours is not treated as a verified limit. Employer validates the elected representative and signed quota before reporting paid hours. Two paid hours at level 4 preserve EUR 16.98.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2105,11 +2105,11 @@
         "section": "Art. 120"
       },
       "discriminant": "unpaid_suspension_180_calendar_days",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2013 art. 120 PDF p. 82: employer-elected suspension is tested as an unpaid month at tests/knowledge/ccnl_engine/absence/test_assiv_licence_loss_text.py::test_a_month_of_employer_elected_licence_suspension_is_unpaid. Still implement the optional termination after 180 calendar days without notice, allowing different local terms; the text does not specify accrual during suspension.",
+      "rule": "src/ccnl_engine/inputs.py#PeriodFacts.events",
+      "calculation": "Caller declares employer-elected unpaid absence; after 180 calendar days the employer may choose termination without notice unless local agreement changes the term",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/absence/test_assiv_licence_loss_text.py::test_a_month_of_employer_elected_licence_suspension_is_unpaid"],
+      "remediation": "2013 art. 120, PDF p. 82: \"il datore di lavoro potrà sospendere dal servizio e dalla retribuzione il lavoratore\"; \"Trascorso un periodo di 180 giorni di calendario ... potrà risolvere il rapporto di lavoro per tale motivo senza preavviso o indennità sostitutiva. Diversi termini potranno essere concordati in sede locale.\" Optional end and local term are employer facts, not an automatic payroll event; caller declares the end when exercised.",
       "origin": "text",
       "links": {
         "limitations": [],

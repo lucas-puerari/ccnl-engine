@@ -2064,7 +2064,49 @@
         "findings": [
           "The individual personal element is paid in the month and thirteenth; employer supplies the matured and indexed amount. Art. 110 caps the converted third element at EUR 20.66 for a worker employed at the end of 1995. No old classification tables were inferred."
         ],
-        "outcome": "verified"
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-185536-assiv-paid-safety-time",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2023 renewal PDF p. 32, elected safety representative paid time, reviewed 2026-12-27T18:55:36+01:00",
+        "checked": [
+          "census.union_leave_safety_representative"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "Paid elected-representative time preserves EUR 16.98 for two hours at level 4. OCR of annual quotas is uncertain and eligibility must be verified by employer."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-185536-assiv-licence-suspension",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 120 PDF p. 82, elected unpaid suspension, reviewed 2026-12-27T18:55:36+01:00",
+        "checked": [
+          "census.licence_loss_unpaid_suspension"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Employer-elected unpaid absence removes EUR 1,468.88 in a level-4 April month; optional no-notice end after 180 calendar days is not automatic and may be changed by local agreement."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -4406,7 +4448,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "cfdbd534badf6b756dd6b22e04cd6fe8132352f73463a875939aba1a5aa93d66",
+    "source_hash": "3ff430997ccd5ff2daa3d975fb040605123988f90cdbd3793d39d2e1c971a5d5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
