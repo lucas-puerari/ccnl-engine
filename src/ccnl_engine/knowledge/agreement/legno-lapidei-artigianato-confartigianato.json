@@ -55,28 +55,40 @@
     ],
     "sources": [
       {
-        "document_id": "direzionelavoro-it-files-ccnl_legno_lapidei_artigianato_2022-pdf",
-        "title": "SOURCE: Direzionelavoro.it — Base CCNL 2022. Tables: salary base values by level (Sep 2022), hourly divisor 174, seniority amounts pre-Jan-2025, apprenticeship percentages (3 gruppi), mensilita=13, conglobated model confirmed ('Contingenza: conglobata nei minimi retributivi').",
-        "kind": "altro",
-        "url": "https://www.direzionelavoro.it/files/ccnl_legno_lapidei_artigianato_2022.pdf",
-        "pages": [],
-        "published_on": "2022-09-01"
+        "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+        "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+        "kind": "associazione",
+        "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+        "published_on": "2024-03-21",
+        "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
       },
       {
-        "document_id": "studiodalmaschio-it-rinnovo-ccnl-legno-lapidei-artigianato-2024",
-        "title": "SOURCE: StudioDalmaschio.it — 2024 rinnovo summary (signed 5 marzo 2024). Agreement date, salary increases per tranche (Mar 2024, Jan 2025, Jan 2026, Oct 2026), new seniority amounts from Jan 2025 per level, new apprentice seniority EUR 8.00 from Jan 2025, signatories confirmed.",
-        "kind": "altro",
-        "url": "https://www.studiodalmaschio.it/rinnovo-ccnl-legno-lapidei-artigianato-2024",
-        "pages": [],
-        "published_on": "2024-03-05"
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+        "kind": "cnel",
+        "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+        "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
       },
       {
-        "document_id": "kitech-it-ccnl-legno-arredo-artigianato",
-        "title": "SOURCE: Kitech.it — CNEL code F060 confirmed. Jan 2026 salary table cross-validated: AS=2230.81, A=2079.31, B=1900.65, CS=1818.04, C=1734.61, D=1639.71, E=1552.82, F=1458.99. All 8 levels match computed values exactly.",
-        "kind": "tabella_retributiva",
-        "url": "https://www.kitech.it/ccnl/legno-arredo-artigianato",
-        "pages": [],
-        "published_on": "2024-03-05"
+        "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+        "title": "Rinnovo CCNL Area Legno-Lapidei artigianato, 5 marzo 2024",
+        "kind": "associazione",
+        "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+        "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+      },
+      {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "title": "Rinnovo CCNL Area Legno-Lapidei 2018",
+        "kind": "cnel",
+        "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+        "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+      },
+      {
+        "document_id": "cnel-151126-legno-lapidei-2022",
+        "title": "Rinnovo CCNL Area Legno Lapidei, 3 maggio 2022 (CNEL 151126)",
+        "kind": "cnel",
+        "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+        "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
       }
     ],
     "extraction": {
@@ -92,39 +104,39 @@
     "notes": [
       {
         "kind": "info",
-        "text": "SALARY MODEL: conglobated (minimi tabellari conglobati). Confirmed by primary source ('Contingenza: conglobata nei minimi retributivi'). Back-calculation at Jan 2025: AS=2176.39/174=12.508 EUR/h, D=1599.71/174=9.194 EUR/h, F=1423.40/174=8.180 EUR/h — all consistent with hourly divisor 174, confirming conglobated model."
+        "text": "PAY: one monthly amount for each level, the retribuzione tabellare of the signed tables of 15 March 2024, which hold paga base and contingenza together; monthly amounts for 174 hours (2014 text, PDF p. 20)."
       },
       {
         "kind": "info",
-        "text": "CNEL CODE: F060 confirmed from kitech.it page text ('Area Legno Lapidei (CNEL: F060)') and from direzionelavoro.it PDF URL slug."
+        "text": "CNEL CODE: F060. The signed texts are the CNEL deposits 83 (2014), 84966 (2018) and 151126 (2022), the renewal of 5 March 2024 and its tables of 15 March 2024."
       },
       {
         "kind": "info",
-        "text": "TRANCHE DATES: four tranches — 2024-03-01 (retroactive from renewal 5 Mar 2024), 2025-01-01, 2026-01-01, 2026-10-01. Source: studiodalmaschio.it rinnovo summary, cross-validated Jan 2026 values against kitech.it."
+        "text": "PAY DATES: four tranches, 1 March 2024, 1 January 2025, 1 January 2026 and 1 October 2026 (signed tables of 15 March 2024)."
       },
       {
         "kind": "info",
-        "text": "HOURLY DIVISOR: 174. Source: primary CCNL text ('Coefficiente orario = 174'). Derived: 40h/week x 52/12 = 173.33, rounded to 174 per contract clause."
+        "text": "HOURLY DIVISOR: 174 (2014 text, PDF p. 37: \"La retribuzione oraria si ottiene dividendo la retribuzione mensile per 174\")."
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS: 13 (tredicesima only). No quattordicesima in this CCNL. Source: direzionelavoro.it base CCNL PDF (mensilita aggiuntive clause)."
+        "text": "ADDITIONAL MONTHS: thirteen payments, the gratifica natalizia of arts. 47 (wood) and 47 bis (stone), PDF p. 45. No fourteenth in the texts."
       },
       {
         "kind": "info",
-        "text": "SENIORITY: biennale (every 24 months), maximum 5 scatti. Per-level amounts pre-Jan-2025 from 2022 base CCNL: AS=15.494, A=13.944, B=11.879, CS=11.181, C=10.329, D=9.296, E=8.522, F=none. From Jan 2025 (2024 rinnovo): AS=20.49, A=18.94, B=16.88, CS=16.18, C=15.33, D=14.30, E=13.52, F=none. Level F: transitional level (max 12 months), no seniority applies."
+        "text": "SENIORITY: increments every two years, five at most. The amounts that rose on 1 January 2025 are those of the increments that mature from that date. Level F has none: \"in quanto la stessa è transitoria\" (2014 text, art. 45, PDF p. 42)."
       },
       {
         "kind": "info",
-        "text": "APPRENTICE SENIORITY: EUR 8.00 from Jan 2025. New clause introduced by 2024 rinnovo. Source: studiodalmaschio.it rinnovo summary."
+        "text": "APPRENTICE SENIORITY: 8.00 euro an increment from 1 January 2025 (renewal of 5 March 2024)."
       },
       {
         "kind": "info",
-        "text": "LEVEL F: transitional insertion level, maximum duration 12 months. No seniority and no apprenticeship track apply. Workers in F are re-levelled to E or higher after the transitional period."
+        "text": "LEVEL F: entry level of wood, twelve calendar months at most (2014 text, PDF p. 25), without seniority increments and without an apprenticeship track."
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP: 3 gruppi from base CCNL 2022 (unchanged in 2024 rinnovo). Gruppo 1 (dest AS, A, B — operai 5 years = 60m), Gruppo 2 (dest CS, C, D — operai 5 years = 60m), Gruppo 3 (dest E — operai 2.5 years = 30m). Level F has no apprenticeship track."
+        "text": "APPRENTICESHIP: three groups for each sector, with tracks of their own for operai and impiegati (art. 55 of 2014, art. 56 of 2018). Level F has no track."
       },
       {
         "kind": "info",
@@ -137,26 +149,19 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP: Art. 55 sections 6 and 8 of the signed 2014 CCNL (PDF pp. 55–56) distinguish operai and impiegati in the wood sector. Impiegati use three-year tracks: group 1 pays 70%, 73%, 80% by year; group 2 pays 70%, 75%, 88% by year; group 3 pays 70%, 75%, 80%, 90%, 95%, 95% by semester. For overlapping destination levels set Apprentice.track to gruppo_1_legno_impiegati, gruppo_2_legno_impiegati or gruppo_3_legno_impiegati for clerical apprentices; use the existing gruppo_*_legno tracks for operai. The caller ends the apprentice contract at its agreed end; the last rate remains available for qualifying extensions. The six-month reduction for relevant post-compulsory qualifications and the SME reduction of durations above three years are not derived from these tracks. Lapidei pay tables remain unmodelled."
-      },
-      {
-        "kind": "simplification",
-        "text": "LEVEL CATEGORY: all levels left null. Primary source text shows multiple levels map to both operai and impiegati (e.g. level B = 'Impiegati di concetto - Operai specializzati provetti') — this is a genuine one-to-many mapping that the schema cannot represent as a single category value, not a data gap. 2026-artigianato.json applies rate 0.2693 (default/operaio) for null category; impiegato rate 0.2471 not applied to impiegato-eligible levels.",
-        "capability": "inps_employer",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "null_category_operaio_rate",
-          "remediation": "Resolved (review of 2026-10-30): a level without category takes the category the employment declares (employment/category/rules.py resolve_worker_category), and contribution/rate/rules.py inps_employer_rate applies employer_rate_by_category to it; a run that declares none gets the provisional issue employer_rate_category_assumed. Tests: tests/mutation/ccnl_engine/contribution/rate/test_rules_wiring.py::test_declared_category_needs_no_issue, ::test_level_without_category_gets_a_provisional_issue.",
-          "status": "resolved"
-        }
+        "text": "APPRENTICESHIP: Art. 55 sections 6 and 8 of the signed 2014 CCNL (PDF pp. 55–56) distinguish operai and impiegati in the wood sector. Impiegati use three-year tracks: group 1 pays 70%, 73%, 80% by year; group 2 pays 70%, 75%, 88% by year; group 3 pays 70%, 75%, 80%, 90%, 95%, 95% by semester. For overlapping destination levels set Apprentice.track to gruppo_1_legno_impiegati, gruppo_2_legno_impiegati or gruppo_3_legno_impiegati for clerical apprentices; use the existing gruppo_*_legno tracks for operai. The caller ends the apprentice contract at its agreed end; the last rate remains available for qualifying extensions. The six-month reduction for relevant post-compulsory qualifications and the SME reduction of durations above three years are not derived from these tracks."
       },
       {
         "kind": "info",
-        "text": "INPS: reuses 2026-artigianato.json (ARTIGIANATO sector)."
+        "text": "CATEGORY: many levels hold both operai and impiegati, so no level states a category: the caller states it for the worker, and the INPS sickness contribution and the clauses by category follow it."
+      },
+      {
+        "kind": "info",
+        "text": "INPS SECTOR: the craft firms of wood and stone are read on the rates of the artigianato."
       },
       {
         "kind": "source",
-        "text": "INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json)."
+        "text": "INPS RATES: the employer and worker rates of the artigianato come from the INPS tables of 2007 (circ. 136/2007, allegato 2) and 2014 (circ. 194/2014, allegato 1, Tabella 4.1), with the Fondo di garanzia TFR at the 0.20% of circ. 70/2023. No INPS table of the sector later than 2014 was found: that the same rates hold in 2026 is a maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). The contributions of every run rest on them."
       },
       {
         "kind": "info",
@@ -3156,7 +3161,7 @@
     {
       "code": "F",
       "order": 1,
-      "description": "Level F — entry grade (transitional, max 12 months)",
+      "description": "Level F: entry grade (transitional, max 12 months)",
       "base_salary": {
         "periods": [
           {
@@ -3334,22 +3339,31 @@
       ],
       "category": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-legno-lapidei-artigianato-2022-pdf",
-            "title": "ccnl-legno-lapidei-artigianato-2022-pdf",
-            "kind": "rivista",
-            "url": "https://www.direzionelavoro.it/files/ccnl_legno_lapidei_artigianato_2022.pdf"
+            "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+            "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+            "kind": "associazione",
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+            "published_on": "2024-03-21",
+            "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
           },
-          "section": "Livelli contrattuali"
+          "page": "3",
+          "section": "Retribuzione tabellare - Imprese Artigiane, Settore Legno, Arredamento, Mobili; table 'Prima tranche di incremento dal 01/03/2024', column 'Retribuzione tabellare dal 01/03/2024', row F",
+          "quote": "F 1329,97 48,94 1378,91"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-18T11:53:55Z",
+          "effective_from": "2024-03-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-18T11:53:55Z",
+          "review_id": "2026-10-18-ai-tables"
+        },
+        "note": "Retribuzione tabellare conglobata, Imprese Artigiane, Settore Legno, Arredamento, Mobili (art. 44 CCNL Area Legno-Lapidei as renewed on 5 March 2024)."
       },
       "base_salary_by_subsector": {
         "pmi": {
@@ -3485,7 +3499,7 @@
     {
       "code": "E",
       "order": 2,
-      "description": "Level E — general worker / clerical staff",
+      "description": "Level E: general worker / clerical staff",
       "base_salary": {
         "periods": [
           {
@@ -3663,22 +3677,31 @@
       ],
       "category": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-legno-lapidei-artigianato-2022-pdf",
-            "title": "ccnl-legno-lapidei-artigianato-2022-pdf",
-            "kind": "rivista",
-            "url": "https://www.direzionelavoro.it/files/ccnl_legno_lapidei_artigianato_2022.pdf"
+            "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+            "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+            "kind": "associazione",
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+            "published_on": "2024-03-21",
+            "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
           },
-          "section": "Livelli contrattuali"
+          "page": "3",
+          "section": "Retribuzione tabellare - Imprese Artigiane, Settore Legno, Arredamento, Mobili; table 'Prima tranche di incremento dal 01/03/2024', column 'Retribuzione tabellare dal 01/03/2024', row E",
+          "quote": "E 1415,50 52,09 1467,59"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-18T11:53:55Z",
+          "effective_from": "2024-03-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-18T11:53:55Z",
+          "review_id": "2026-10-18-ai-tables"
+        },
+        "note": "Retribuzione tabellare conglobata, Imprese Artigiane, Settore Legno, Arredamento, Mobili (art. 44 CCNL Area Legno-Lapidei as renewed on 5 March 2024)."
       },
       "base_salary_by_subsector": {
         "pmi": {
@@ -3814,7 +3837,7 @@
     {
       "code": "D",
       "order": 3,
-      "description": "Level D — qualified worker / employee",
+      "description": "Level D: qualified worker / employee",
       "base_salary": {
         "periods": [
           {
@@ -3992,22 +4015,31 @@
       ],
       "category": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-legno-lapidei-artigianato-2022-pdf",
-            "title": "ccnl-legno-lapidei-artigianato-2022-pdf",
-            "kind": "rivista",
-            "url": "https://www.direzionelavoro.it/files/ccnl_legno_lapidei_artigianato_2022.pdf"
+            "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+            "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+            "kind": "associazione",
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+            "published_on": "2024-03-21",
+            "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
           },
-          "section": "Livelli contrattuali"
+          "page": "3",
+          "section": "Retribuzione tabellare - Imprese Artigiane, Settore Legno, Arredamento, Mobili; table 'Prima tranche di incremento dal 01/03/2024', column 'Retribuzione tabellare dal 01/03/2024', row D",
+          "quote": "D 1494,71 55 1549,71"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-18T11:53:55Z",
+          "effective_from": "2024-03-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-18T11:53:55Z",
+          "review_id": "2026-10-18-ai-tables"
+        },
+        "note": "Retribuzione tabellare conglobata, Imprese Artigiane, Settore Legno, Arredamento, Mobili (art. 44 CCNL Area Legno-Lapidei as renewed on 5 March 2024)."
       },
       "base_salary_by_subsector": {
         "pmi": {
@@ -4143,7 +4175,7 @@
     {
       "code": "C",
       "order": 4,
-      "description": "Level C — skilled worker / white-collar employee",
+      "description": "Level C: skilled worker / white-collar employee",
       "base_salary": {
         "periods": [
           {
@@ -4321,22 +4353,31 @@
       ],
       "category": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-legno-lapidei-artigianato-2022-pdf",
-            "title": "ccnl-legno-lapidei-artigianato-2022-pdf",
-            "kind": "rivista",
-            "url": "https://www.direzionelavoro.it/files/ccnl_legno_lapidei_artigianato_2022.pdf"
+            "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+            "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+            "kind": "associazione",
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+            "published_on": "2024-03-21",
+            "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
           },
-          "section": "Livelli contrattuali"
+          "page": "3",
+          "section": "Retribuzione tabellare - Imprese Artigiane, Settore Legno, Arredamento, Mobili; table 'Prima tranche di incremento dal 01/03/2024', column 'Retribuzione tabellare dal 01/03/2024', row C (printed '1639,4', i.e. 1.639,40)",
+          "quote": "C 1581,22 58,18 1639,4"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-18T11:53:55Z",
+          "effective_from": "2024-03-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-18T11:53:55Z",
+          "review_id": "2026-10-18-ai-tables"
+        },
+        "note": "Retribuzione tabellare conglobata, Imprese Artigiane, Settore Legno, Arredamento, Mobili (art. 44 CCNL Area Legno-Lapidei as renewed on 5 March 2024)."
       },
       "base_salary_by_subsector": {
         "pmi": {
@@ -4472,7 +4513,7 @@
     {
       "code": "CS",
       "order": 5,
-      "description": "Level CS — expert skilled worker / senior white-collar employee",
+      "description": "Level CS: expert skilled worker / senior white-collar employee",
       "base_salary": {
         "periods": [
           {
@@ -4650,22 +4691,31 @@
       ],
       "category": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-legno-lapidei-artigianato-2022-pdf",
-            "title": "ccnl-legno-lapidei-artigianato-2022-pdf",
-            "kind": "rivista",
-            "url": "https://www.direzionelavoro.it/files/ccnl_legno_lapidei_artigianato_2022.pdf"
+            "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+            "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+            "kind": "associazione",
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+            "published_on": "2024-03-21",
+            "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
           },
-          "section": "Livelli contrattuali"
+          "page": "3",
+          "section": "Retribuzione tabellare - Imprese Artigiane, Settore Legno, Arredamento, Mobili; table 'Prima tranche di incremento dal 01/03/2024', column 'Retribuzione tabellare dal 01/03/2024', row C Super",
+          "quote": "C Super 1657,27 60,98 1718,25"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-18T11:53:55Z",
+          "effective_from": "2024-03-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-18T11:53:55Z",
+          "review_id": "2026-10-18-ai-tables"
+        },
+        "note": "Retribuzione tabellare conglobata, Imprese Artigiane, Settore Legno, Arredamento, Mobili (art. 44 CCNL Area Legno-Lapidei as renewed on 5 March 2024)."
       },
       "base_salary_by_subsector": {
         "pmi": {
@@ -4801,7 +4851,7 @@
     {
       "code": "B",
       "order": 6,
-      "description": "Level B — white-collar employees / expert skilled workers",
+      "description": "Level B: white-collar employees / expert skilled workers",
       "base_salary": {
         "periods": [
           {
@@ -4979,22 +5029,31 @@
       ],
       "category": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-legno-lapidei-artigianato-2022-pdf",
-            "title": "ccnl-legno-lapidei-artigianato-2022-pdf",
-            "kind": "rivista",
-            "url": "https://www.direzionelavoro.it/files/ccnl_legno_lapidei_artigianato_2022.pdf"
+            "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+            "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+            "kind": "associazione",
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+            "published_on": "2024-03-21",
+            "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
           },
-          "section": "Livelli contrattuali"
+          "page": "3",
+          "section": "Retribuzione tabellare - Imprese Artigiane, Settore Legno, Arredamento, Mobili; table 'Prima tranche di incremento dal 01/03/2024', column 'Retribuzione tabellare dal 01/03/2024', row B",
+          "quote": "B 1732,57 63,75 1796,32"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-18T11:53:55Z",
+          "effective_from": "2024-03-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-18T11:53:55Z",
+          "review_id": "2026-10-18-ai-tables"
+        },
+        "note": "Retribuzione tabellare conglobata, Imprese Artigiane, Settore Legno, Arredamento, Mobili (art. 44 CCNL Area Legno-Lapidei as renewed on 5 March 2024)."
       },
       "base_salary_by_subsector": {
         "pmi": {
@@ -5130,7 +5189,7 @@
     {
       "code": "A",
       "order": 7,
-      "description": "Level A — managerial employee / highly specialised technician",
+      "description": "Level A: managerial employee / highly specialised technician",
       "base_salary": {
         "periods": [
           {
@@ -5308,22 +5367,31 @@
       ],
       "category": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-legno-lapidei-artigianato-2022-pdf",
-            "title": "ccnl-legno-lapidei-artigianato-2022-pdf",
-            "kind": "rivista",
-            "url": "https://www.direzionelavoro.it/files/ccnl_legno_lapidei_artigianato_2022.pdf"
+            "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+            "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+            "kind": "associazione",
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+            "published_on": "2024-03-21",
+            "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
           },
-          "section": "Livelli contrattuali"
+          "page": "3",
+          "section": "Retribuzione tabellare - Imprese Artigiane, Settore Legno, Arredamento, Mobili; table 'Prima tranche di incremento dal 01/03/2024', column 'Retribuzione tabellare dal 01/03/2024', row A",
+          "quote": "A 1895,44 69,75 1965,19"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-18T11:53:55Z",
+          "effective_from": "2024-03-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-18T11:53:55Z",
+          "review_id": "2026-10-18-ai-tables"
+        },
+        "note": "Retribuzione tabellare conglobata, Imprese Artigiane, Settore Legno, Arredamento, Mobili (art. 44 CCNL Area Legno-Lapidei as renewed on 5 March 2024)."
       },
       "base_salary_by_subsector": {
         "pmi": {
@@ -5459,7 +5527,7 @@
     {
       "code": "AS",
       "order": 8,
-      "description": "Level AS — quadro / senior technical manager (top level)",
+      "description": "Level AS: quadro / senior technical manager (top level)",
       "base_salary": {
         "periods": [
           {
@@ -5637,22 +5705,31 @@
       ],
       "category": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-legno-lapidei-artigianato-2022-pdf",
-            "title": "ccnl-legno-lapidei-artigianato-2022-pdf",
-            "kind": "rivista",
-            "url": "https://www.direzionelavoro.it/files/ccnl_legno_lapidei_artigianato_2022.pdf"
+            "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+            "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+            "kind": "associazione",
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+            "published_on": "2024-03-21",
+            "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
           },
-          "section": "Livelli contrattuali"
+          "page": "3",
+          "section": "Retribuzione tabellare - Imprese Artigiane, Settore Legno, Arredamento, Mobili; table 'Prima tranche di incremento dal 01/03/2024', column 'Retribuzione tabellare dal 01/03/2024', row AS",
+          "quote": "AS 2033,54 74,83 2108,37"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-18T11:53:55Z",
+          "effective_from": "2024-03-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-18T11:53:55Z",
+          "review_id": "2026-10-18-ai-tables"
+        },
+        "note": "Retribuzione tabellare conglobata, Imprese Artigiane, Settore Legno, Arredamento, Mobili (art. 44 CCNL Area Legno-Lapidei as renewed on 5 March 2024)."
       },
       "base_salary_by_subsector": {
         "pmi": {
@@ -8926,7 +9003,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "9aaeb2cbebe42a454a79f43f77cfdd5b227a08337e5681ef76ba827f3ca2fb51",
+    "source_hash": "ab8ebbc9690371feee636cb874e0ae6210bc0b4b8d90e2b7167df95b76827be0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
