@@ -714,6 +714,27 @@
         ]
       },
       {
+        "id": "2026-12-27-ai-wood-stone-maternity-reading",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 arts. 47, 47 bis PDF p. 45 and 51 PDF p. 50; maternity insurer extra-month offset; checked 2026-12-27T17:55:17+01:00.",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "Art. 51 says 'Nel periodo di congedo di maternità (cinque mesi) ... integrazione ... fino a garantire il 100% della retribuzione di fatto netta'; arts. 47/47 bis count the absence 'ad integrazione delle quote erogate dagli Istituti preposti'. Neither assigns the insurer's Christmas quota to a particular payment. DECLARED: count the entire indemnity including quota once against monthly top-up and pay the full 13th; alternative excludes the quota monthly and nets it on 13th. EUR 100 net target, EUR 60 INPS incl. EUR 5 Christmas: employer monthly EUR 40 versus EUR 45 under alternative; EUR 5 then moves to 13th, not an extra payment."
+        ]
+      },
+      {
         "id": "2026-12-27-ai-wood-stone-ferie",
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
@@ -9323,7 +9344,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "55bffa1653071734042fa43afcf87a60fbd3efaf078ad63f31e7d0e94a8990c9",
+    "source_hash": "c4d9b493edfc039a0f27f6c6ed062a56b5c3ff041e4b3f3258532908e350ae75",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14001,7 +14022,7 @@
             "section": "Art. 51 - Trattamento in caso di gravidanza e puerperio",
             "quote": "Nel periodo di congedo di maternità (cinque mesi) alla lavoratrice sarà corrisposta una integrazione del trattamento corrisposto dall'Istituto assicuratore fino a garantire il 100% della retribuzione di fatto netta."
           },
-          "transformation": "Top-up of the INPS indemnity to 100% of the net pay, in the legno and in the lapidei. integration_months 5: five months of the calendar from the first day of the leave. The days of an extension or of a late birth past the five months have the INPS indemnity alone. The whole INPS indemnity is set against the top-up, the quotas of the extra months included.",
+          "transformation": "Top-up of the INPS indemnity to 100% of the net pay, in the legno and in the lapidei. integration_months 5: five months of the calendar from the first day of the leave. The days of an extension or of a late birth past the five months have the INPS indemnity alone. DECLARED READING: the whole INPS indemnity, including the insurer's extra-month quotas, is set against the monthly top-up once, while art. 47/47 bis credits insurer quotas against the Christmas payment separately. Art. 51 does not specify which payment absorbs the quota; excluding the quota from the monthly offset would increase a EUR 100 net daily target with EUR 60 INPS including EUR 5 Christmas quota from EUR 40 to EUR 45 employer top-up. Do not deduct the EUR 5 again from the thirteenth.",
           "note": "The renewal of 5 March 2024 (p. 4) adds to art. 51 a paragraph on the length of service and leaves the clause.",
           "extraction": {
             "method": "ai",
