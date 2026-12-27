@@ -165,7 +165,7 @@
       },
       {
         "kind": "source",
-        "text": "INPS RATES: the employer and worker rates of the artigianato come from the INPS tables of 2007 (circ. 136/2007, allegato 2) and 2014 (circ. 194/2014, allegato 1, Tabella 4.1), with the Fondo di garanzia TFR at the 0.20% of circ. 70/2023. No INPS table of the sector later than 2014 was found: that the same rates hold in 2026 is a maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). The base contributions of every run rest on them. INPS circ. 76/2022 p. 7 additionally charges CIGO at 3.30% for stone operai and apprentices (1.70%/2.00% for stone impiegati/quadri at up to/over 50 workers) when the employer attests the CIGO activity; FSBA is then excluded."
+        "text": "INPS RATES: the employer and worker rates of the artigianato come from the INPS tables of 2007 (circ. 136/2007, allegato 2) and 2014 (circ. 194/2014, allegato 1, Tabella 4.1), with the Fondo di garanzia TFR at the 0.20% of circ. 70/2023. No INPS table of the sector later than 2014 was found: that the same rates hold in 2026 is a maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). The base contributions of every run rest on them. INPS circ. 76/2022 p. 7 charges CIGO at 3.30% for stone operai (1.70%/2.00% for stone impiegati/quadri at up to/over 50 workers) when the employer attests covered CIGO activity; FSBA is then excluded. Its p. 23 expressly directs apprentices of ANY type in lapidei to art. 13(1)(d), the 3.30% operaio rate, even where an apprentice's duties are clerical: on EUR 1,203.10 stone 5 first-semester pay that adds EUR 39.70 to employer contributions compared with no CIGO, against EUR 20.45 at 1.70% (+EUR 19.25). The circular alone does not establish whether an individual firm satisfies art. 10(o): caller attests actual CIGO eligibility and headcount separately."
       },
       {
         "kind": "info",
@@ -2220,6 +2220,21 @@
         ],
         "checked": [
           "coverage.notes.13"
+        ]
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-stone-apprentice-cigo",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Groups 4: read INPS circular 76/2022 full CIGO section 3 p. 7 and apprentice paragraph 11.2 p. 23; checked existing activity-dependent rates without changing the engine.",
+        "outcome": "confirmed",
+        "sources": [],
+        "findings": [
+          "P. 23 refers apprentices of any type employed in stone to art. 13(1)(d) at 3.30%, not the office worker 1.70%/2.00% rates. For stone 5 first-semester EUR 1,203.10, extra CIGO EUR 39.70 versus EUR 20.45 at 1.70%, a EUR 19.25 difference. Selection of the stone salary table alone is not proof of CIGO coverage; the caller must attest actual eligible activity. Engine already applies the operaio CIGO tier to all apprentices."
+        ],
+        "checked": [
+          "coverage.notes.15"
         ]
       }
     ]
@@ -9358,7 +9373,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "56959682c1be42f08742661954c7e1cb91764e1a783f816264029e3322442afb",
+    "source_hash": "143d2a64911fb3f1ccc2d27f56bc1605db315d9430a8f6a2230ff41607f4464e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
