@@ -1895,7 +1895,7 @@
           }
         ],
         "findings": [
-          "DECLARED READING: the 70 calendar-day job guarantee is summed across illnesses without a specified lookback. AbsenceBand cannot distinguish caller-attested reinsertion from regular permanent employment; ordinary wood and stone comporto is 365 days. The caller must enforce 70 days and equal-category sick pay manually. At wood D January 2026 EUR 1,639.71 monthly, paying one full additional month of sick salary in error is EUR 1,639.71 before INPS offsets; no unsupported 2022 wage is inferred.",
+          "DECLARED READING: 2018 new reinsertion article p. 20 says 'giorni 70, da computarsi per sommatoria' without specifying calendar versus working days or lookback. Retain 70 calendar days across illnesses without a specified lookback; the alternative 70 working days on a five-day week would preserve the post about 98 calendar days, 28 more. One additional full month of sick salary at wood D January 2026 would be EUR 1,639.71 before INPS offsets, if paid. AbsenceBand cannot distinguish reinsertion from regular permanent employment (365-day ordinary comporto); caller must enforce the shorter limit and equal-category pay manually.",
           "Checked: coverage.notes."
         ],
         "outcome": "flagged"
@@ -9219,7 +9219,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "033e7d87c6e63a207830840238aa9e989f03c3616a1e8d4c17662260f4ca25bc",
+    "source_hash": "ee66be66ef357289ddadc170dd1b014c150cb8059c990991767eb8aaa698b3d9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
