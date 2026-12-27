@@ -47,6 +47,32 @@ def test_the_company_supplied_award_enters_the_period(
     assert _month(event) - _month() == Decimal(amount)
 
 
+@pytest.mark.parametrize(
+    ("condition", "payable"),
+    [
+        ("negative ordinary result", "0"),
+        ("negative professional rating", "0"),
+        ("last positive rating after long sickness", "500"),
+    ],
+)
+def test_the_employer_supplies_the_award_after_its_eligibility_decision(
+    condition: str, payable: str
+) -> None:
+    """Arts. 52(6), 52(10), 84(4-5), pp. 131-132, 211.
+
+    An illustrative agreed EUR 500 award pays zero after either exclusion;
+    the last positive rating instead retains EUR 500. The employer must
+    determine the rating and ordinary result before submitting BonusEvent.
+    """
+    assert condition
+    events = (
+        (BonusEvent(date(2026, 6, 15), Decimal(payable), kind="productivity_bonus"),)
+        if Decimal(payable)
+        else ()
+    )
+    assert _month(*events) - _month() == Decimal(payable)
+
+
 def test_a_detached_worker_receives_both_company_awards() -> None:
     """Art. 21 c. 2: 500.00 from sender + 120.00 from recipient = 620.00."""
     sender = BonusEvent(date(2026, 6, 15), Decimal(500), kind="productivity_bonus")

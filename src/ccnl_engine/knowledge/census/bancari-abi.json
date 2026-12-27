@@ -129,15 +129,17 @@
       "institute": "base_salary",
       "variant": "legacy_1999_nonabsorbable_personal",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 87 note, legacy 1999 tabular restructuring allowance"
+        "document_id": "cnel-221747",
+        "section": "Art. 91 note, signed PDF p. 224"
       },
       "discriminant": "legacy_1999_nonabsorbable_personal",
-      "rule": "ccnl/bancari-abi:base_salary",
+      "rule": "src/ccnl_engine/compensation/individual/inputs.py#IndividualElement",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Preserve 1999 tabular-restructuring personal allowance without absorption and include in legacy performance pay, TFR and company pension bases; test cohort and earnings components."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[art. 91 legacy 1999-restructuring_1999-60-False]"
+      ],
+      "remediation": "Signed Art. 91 note, signed PDF p. 224: \"l’assegno ad personam derivante dalla ristrutturazione tabellare ex art. 66 del contratto collettivo nazionale 11 luglio 1999 è computabile ai fini dell’eventuale ex premio di rendimento, del trattamento di fine rapporto\". Transformation: IndividualElement monthly=60 preserves a stated historical personal amount; extra-month and TFR flags default on. The amount and eligibility come from employer records, not an invented 1999 table. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
     },
     {
       "id": "base_salary_2023_una_tantum",
@@ -217,15 +219,17 @@
       "institute": "base_salary",
       "variant": "conversion_ad_personam_absorbable",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "PDF page 280"
+        "document_id": "cnel-221747",
+        "section": "Appendix 1, signed PDF p. 334"
       },
       "discriminant": "conversion_ad_personam_absorbable",
-      "rule": "ccnl/bancari-abi:base_salary",
+      "rule": "src/ccnl_engine/compensation/individual/inputs.py#IndividualElement",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model preserved excess salary as absorbable personal allowance for converted workers. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[appendix 1 conversion-converted_excess-50-True]"
+      ],
+      "remediation": "Signed Appendix 1, signed PDF p. 334: \"L’eventuale maggiore retribuzione già percepita dal lavoratore, rispetto al trattamento determinato come suesposto, verrà mantenuta come “assegno ad personam”\". Transformation: IndividualElement monthly=50, absorbable=True pays the employer-reconciled conversion excess. Later absorption by seniority steps/advancements is not established by this scenario. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
     },
     {
       "id": "base_salary_criminal_case_detention",
@@ -281,30 +285,34 @@
       "institute": "base_salary",
       "variant": "insourced",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 4"
+        "document_id": "cnel-221747",
+        "section": "Art. 4 c. 1, signed PDF p. 13"
       },
       "discriminant": "insourced",
-      "rule": "ccnl/bancari-abi:base_salary",
+      "rule": "src/ccnl_engine/compensation/individual/inputs.py#IndividualElement",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Preserve transferred pay and apply negotiated alignment within four years subject to ceiling; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[art. 4 insourced protected pay-insourced_excess-90-False]"
+      ],
+      "remediation": "Signed Art. 4 c. 1, signed PDF p. 13: \"mantengono il trattamento economico percepito all’atto del passaggio secondo le intese previste dal Protocollo stesso\". Transformation: IndividualElement monthly=90 preserves the employer-stated protected excess above the national table. Four-year alignment and maximum ceiling are employer-agreement eligibility restrictions, not inferred. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
     },
     {
       "id": "base_salary_legacy_2a3",
       "institute": "base_salary",
       "variant": "legacy_2a3",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 100 norma di raccordo"
+        "document_id": "cnel-221747",
+        "section": "Art. 100 c. 3, signed PDF p. 243"
       },
       "discriminant": "legacy_2a3",
-      "rule": "ccnl/bancari-abi:base_salary",
+      "rule": "src/ccnl_engine/compensation/individual/inputs.py#IndividualElement",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Preserve 2019 2A3 stipendio and scatti difference for existing cohort. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[art. 100 legacy 2A3-integration_2019-75-False]"
+      ],
+      "remediation": "Signed Art. 100 c. 3, signed PDF p. 243: \"“Integrazione stipendio ex ccnl 2019”, non riassorbibile in caso di futuri incrementi retributivi\". Transformation: IndividualElement monthly=75, absorbable=False preserves the employer-recorded difference; it is not guessed from a missing old table. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
     },
     {
       "id": "base_salary_multiperiod_exit_balance",
@@ -420,15 +428,17 @@
       "institute": "base_salary",
       "variant": "transition_ad_personam",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Appendice 1"
+        "document_id": "cnel-221747",
+        "section": "Appendix 1, signed PDF p. 334"
       },
       "discriminant": "transition_ad_personam",
-      "rule": "ccnl/bancari-abi:base_salary",
+      "rule": "src/ccnl_engine/compensation/individual/inputs.py#IndividualElement",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Preserve positive salary difference for employees migrating from another sector, absorbing against later seniority increments or promotion; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[appendix 1 transition-transition_excess-65-True]"
+      ],
+      "remediation": "Signed Appendix 1, signed PDF p. 334: \"assorbibile con successivi scatti di anzianità e/o avanzamenti\". Transformation: IndividualElement monthly=65, absorbable=True pays the employer-stated transition excess. The separate seniority-step/advancement absorption limitation remains declared. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
     },
     {
       "id": "blind_switchboard_five_days",
@@ -465,15 +475,17 @@
       "institute": "bonus_pdr",
       "variant": "absence_last_rating",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 80 comma 4, missing evaluation during long absence"
+        "document_id": "cnel-221747",
+        "section": "Art. 84 c. 4, signed PDF p. 211"
       },
       "discriminant": "absence_last_rating",
-      "rule": "ccnl/bancari-abi:bonus_pdr",
+      "rule": "src/ccnl_engine/events.py#BonusEvent",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use last available professional rating for bonus/legacy seniority when long sickness, injury, pregnancy or service prevents an annual rating; distinguish negative-rating nonpayment; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_employer_supplies_the_award_after_its_eligibility_decision[last positive rating after long sickness-500]"
+      ],
+      "remediation": "Signed Art. 84 c. 4, signed PDF p. 211: \"si fa riferimento - agli effetti degli automatismi, del premio aziendale, dell’ex premio di rendimento e del premio variabile di risultato - all’ultimo giudizio conseguito\". Transformation: BonusEvent pays the employer-approved EUR 500 after applying the last available rating; other legacy automatics require their own rule. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
     },
     {
       "id": "bonus_pdr_agency_workers",
@@ -531,30 +543,34 @@
       "institute": "bonus_pdr",
       "variant": "negative_company_result",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 51 comma 6, negative ordinary operating result"
+        "document_id": "cnel-221747",
+        "section": "Art. 52 c. 6, signed PDF p. 131"
       },
       "discriminant": "negative_company_result",
-      "rule": "ccnl/bancari-abi:bonus_pdr",
+      "rule": "src/ccnl_engine/events.py#BonusEvent",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Suppress company performance bonus on negative ordinary activity result net of extraordinary credit/participation valuation changes; test result boundary and group exception."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_employer_supplies_the_award_after_its_eligibility_decision[negative ordinary result-0]"
+      ],
+      "remediation": "Signed Art. 52 c. 6, signed PDF p. 131: \"Le imprese che presentino un risultato delle attività ordinarie negativo\". Transformation: BonusEvent is omitted when the employer reports a negative ordinary result; extraordinary valuation adjustments and the company result are determined by the employer. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
     },
     {
       "id": "bonus_pdr_negative_rating",
       "institute": "bonus_pdr",
       "variant": "negative_rating",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 84 comma 5"
+        "document_id": "cnel-221747",
+        "section": "Art. 84 c. 5, signed PDF p. 211"
       },
       "discriminant": "negative_rating",
-      "rule": "ccnl/bancari-abi:bonus_pdr",
+      "rule": "src/ccnl_engine/events.py#BonusEvent",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Suppress company PDR and guarantee on negative professional evaluation. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_employer_supplies_the_award_after_its_eligibility_decision[negative professional rating-0]"
+      ],
+      "remediation": "Signed Art. 84 c. 5, signed PDF p. 211: \"non vengono erogati in caso di giudizio di sintesi negativo\". Transformation: The employer omits BonusEvent after its negative professional rating; this scenario tests no award, not the rating procedure. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
     },
     {
       "id": "bonus_pdr_receiving_company_incentive",
@@ -1915,15 +1931,17 @@
       "institute": "role_allowance",
       "variant": "retained_quadri",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 91 comma 7"
+        "document_id": "cnel-221747",
+        "section": "Art. 91 c. 7, signed PDF p. 224"
       },
       "discriminant": "retained_quadri",
-      "rule": "ccnl/bancari-abi:role_allowance",
+      "rule": "src/ccnl_engine/compensation/individual/inputs.py#IndividualElement",
       "calculation": "role_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Retain key-role allowance as absorbable personal allowance after twelve months and assignment withdrawal. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[art. 91 withdrawn key role-retained_key_role-120-True]"
+      ],
+      "remediation": "Signed Art. 91 c. 7, signed PDF p. 224: \"in caso di revoca dell’incarico cui è correlata l‘indennità stessa, un importo corrispondente sotto forma di assegno ad personam riassorbibile\". Transformation: IndividualElement monthly=120 absorbable=True records the former role allowance after the employer verifies twelve months and revocation. Absorption against national minimum changes is automatic; absorption against scatti remains untested. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
     },
     {
       "id": "saturday_work_day_guard_flat",
@@ -2664,15 +2682,17 @@
       "institute": "temporary_assignment",
       "variant": "quadri_level_pay",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 18 comma 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 106 cc. 1-3, signed PDF p. 252"
       },
       "discriminant": "quadri_level_pay",
-      "rule": "ccnl/bancari-abi:temporary_assignment",
+      "rule": "src/ccnl_engine/compensation/change/rules.py#MonthSegment",
       "calculation": "temporary_assignment",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay higher QD contractual level during qualifying substitution before definitive level assignment (six months) or return; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_substitution_text.py::test_a_quadro_substitute_receives_the_assigned_qd3_rate"
+      ],
+      "remediation": "Signed Art. 106 cc. 1-3, signed PDF p. 252: \"deve essere corrisposto per il periodo della sostituzione, fino all’attribuzione del livello o al rientro dell’assente\". Transformation: Caller-supplied MonthSegment QD3 pays seven April weekdays at the higher table, EUR 137.26 above QD2. Vesting after five or six months is not inferred by this short assignment. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
     },
     {
       "id": "termination_bonus_justified_employee",

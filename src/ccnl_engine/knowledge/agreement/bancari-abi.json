@@ -1909,7 +1909,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "68dd00567970ae674975bf4cbeb9a4b9e09f4a6d5d992628832438dc92828d1e",
+    "source_hash": "abb97439d37febf8c686b55b0cbf134c79943f084bfa6750852ccb6f69d59497",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5493,6 +5493,76 @@
         ],
         "findings": [
           "These limits govern agreed working hours and training eligibility, not additional pay; caller supplies the contracted working time."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-awards-census",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.bonus_pdr_negative_company_result",
+          "census.bonus_pdr_negative_rating",
+          "census.bonus_pdr_absence_last_rating"
+        ],
+        "scope": "Compared signed arts. 52 and 84, pages 131-132 and 211, with the three award scenarios. Checked at 2026-12-27T19:06:46+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "The employer supplies BonusEvent after its result and rating decisions. A negative decision supplies no event; last available positive rating admits the stated award."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-personal-census",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.base_salary_insourced",
+          "census.base_salary_legacy_2a3",
+          "census.base_salary_1999_nonabsorbable_personal",
+          "census.role_allowance_retained_quadri",
+          "census.base_salary_conversion_ad_personam_absorbable",
+          "census.base_salary_transition_ad_personam"
+        ],
+        "scope": "Compared signed art. 4, art. 91, art. 100 and appendix 1 with the stated personal element scenarios. Checked at 2026-12-27T19:06:46+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "IndividualElement pays protected employer-recorded amounts. Seniority-step and promotion absorption and legacy eligibility are not derived from this scenario."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-substitution-census",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.temporary_assignment_quadri_level_pay"
+        ],
+        "scope": "Compared signed art. 106 p. 252 with a QD2-to-QD3 seven-day assignment. Checked at 2026-12-27T19:06:46+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "MonthSegment pays EUR 137.26 extra; the vesting threshold is not tested."
         ],
         "outcome": "confirmed"
       }
