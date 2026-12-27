@@ -1416,9 +1416,12 @@
       "discriminant": "denominator_and_legacy",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 57 c. 4; Nota a verbale variant denominator_and_legacy and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_rubber_tfr_denominator_text.py::test_thirty_thirtieths_of_the_month_over_thirteen_point_five",
+        "tests/knowledge/ccnl_engine/severance/test_rubber_tfr_denominator_text.py::test_earlier_service_is_in_the_fund_stated_by_the_caller"
+      ],
+      "remediation": "Signed base Art. 57 c. 4, PDF p. 87: 'La quota annua ottenuta dividendo per 13.5 i surriportati elementi retributivi corrisposti nell'anno al lavoratore, sarà computata nella misura di 30/30.' Note to Art. 57, PDF p. 88: 'L'indennità di anzianità maturata secondo la previgente disciplina viene accantonata e rivalutata secondo le disposizioni della legge 297/82.' The engine uses 13.5; the employer must provide the earlier reserve as TfrFundBalance, never infer it from current wages. The two special legacy cohorts are a separate still-open row."
     },
     {
       "id": "termination_tfr_included_elements",

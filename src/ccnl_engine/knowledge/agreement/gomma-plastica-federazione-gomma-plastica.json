@@ -1388,6 +1388,27 @@
           "Only employees already in service on 30 April 2000 retain their historically fixed personal allowance. EUR 30 becomes EUR 25.87 when they also receive the result substitute; the caller must supply that historical sum."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-tfr-denominator",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T15:54:00+01:00 with signed base Art. 57 PDF pp. 87-88.",
+        "checked": [
+          "census.termination_tfr_denominator_and_legacy"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Thirteen and a half as denominator, 30/30 of the monthly pay, and caller-stated historical fund; at I in September 2026 the 1644.73 minimum plus result substitute yields a TFR monthly quota EUR 113.60 after the statutory employee deduction. The scan of the special legacy sums on p. 88 is doubtful and remains open."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -5424,7 +5445,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "8faa3b5b00a4c7bc933291246270918efc59000bc17b166be1687a12eefc3334",
+    "source_hash": "cbf9d0c10eb034afea250f97143e6aa3dffd6a0f0ab4808f85e2dbc05acac6cf",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
