@@ -8,6 +8,7 @@ The latter wage continuation is not computed by the notice decision.
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 
 import pytest
 
@@ -78,3 +79,25 @@ def test_no_notice_on_end_during_probation(cause: TerminationCause) -> None:
         probation_until=date(2026, 5, 31),
     )
     assert decision(result, "notice_not_owed_in_probation").amount == 0
+
+
+def test_employer_ending_resignation_notice_pays_the_remainder() -> None:
+    """Art. 88 c. 2, signed p. 217: pay through the notice expiry.
+
+    From 2 March to 1 April is 31 days; 20 March through 1 April is 13.
+    At 3A1, 2,742.34 x 13 / 12 x 13 / 31 = 1,245.85.
+    """
+    worker = Leaver("bancari-abi", "3A1", date(2024, 1, 1), WorkerCategory.IMPIEGATO)
+    result = terminate(
+        worker, date(2026, 3, 1), TerminationCause.RESIGNATION,
+        ended=date(2026, 3, 19), early_end=True,
+    )
+    assert [
+        item.amount for item in result.pay_items
+        if item.kind == "notice_indemnity_item"
+    ] == [Decimal("1245.85")]
+    worked = terminate(
+        worker, date(2026, 3, 1), TerminationCause.RESIGNATION,
+        ended=date(2026, 3, 19), early_end=False,
+    )
+    assert not [item for item in worked.pay_items if item.kind == "notice_indemnity_item"]

@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "e007efbc65aa7dbe14aeeb7173c4b1be83cb7eafd55f906d37c5fea6249ab553",
+    "source_hash": "f5f82b0b134efd64aeb4af655d353d0476bb8f805657bdd4dfef6950482b6dd2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3380,11 +3380,11 @@
             "published_on": "2025-07-14",
             "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
           },
-          "page": "214, 216, 217, 304",
-          "section": "Art. 86 c. 1 lett. c; art. 87 c. 4; art. 88 cc. 1-2; annex 6 point 3",
-          "quote": "3. In caso di risoluzione del rapporto di lavoro ai sensi\ndella lett. c) dell'art. 86, il preavviso - o in difetto la\ncorrispondente indennità - compete nelle seguenti\n\nmisure:\n[...]\nIn caso di risoluzione del rapporto ai sensi della\nlett. e) dell'art. 86, le dimissioni debbono essere presen-\ntate per iscritto o in modalità telematica laddove previsto\ndalla normativa con il preavviso di un mese"
+          "page": "217, 304",
+          "section": "Art. 88 cc. 1-2; annex 6 point 3",
+          "quote": "3. In caso di risoluzione del rapporto di lavoro ai sensi\ndella lett. c) dell'art. 86, il preavviso - o in difetto la\ncorrispondente indennità - compete nelle seguenti\n\nmisure:\n[...]\nIn caso di risoluzione del rapporto ai sensi della\nlett. e) dell'art. 86, le dimissioni debbono essere presen-\ntate per iscritto o in modalità telematica laddove previsto\ndalla normativa con il preavviso di un mese\n2. È in facoltà dell'impresa di far cessare il servizio\nnel giorno delle dimissioni, o in qualsiasi giorno entro la\nscadenza del preavviso corrispondendo al dimissionario\nVintero trattamento economico fino alla scadenza."
         },
-        "transformation": "For employer dismissal on justified grounds, apply annex 6 point 3 by area and service: quadro 5/6/7/8 months, third area 3/4/5/6 months, unified area 2 months/2 months and 8 days/3/4 months. Calendar months, not thirty-day periods. Other causes are separate. Ordinary written resignation requires one calendar month of notice. If the employer releases the worker earlier, pay the whole compensation until its expiry (art. 88 cc. 1-2); this does not change just-cause resignation.",
+        "transformation": "For employer dismissal on justified grounds, apply annex 6 point 3 by area and service: quadro 5/6/7/8 months, third area 3/4/5/6 months, unified area 2 months/2 months and 8 days/3/4 months. Calendar months, not thirty-day periods. Other causes are separate. Ordinary written resignation requires one calendar month of notice. If the employer releases the worker earlier, pay the whole compensation until its expiry (art. 88 cc. 1-2); this does not change just-cause resignation. When the employer ends resignation notice early, pay the full remuneration of the remaining period.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -3394,7 +3394,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-27-gpt-6-sol-resignation"
         }
-      }
+      },
+      "early_end_indemnity": true
     },
     "insured_absence": {
       "injury": {
@@ -4746,6 +4747,28 @@
           "Signed art. 113 pays normal pay in high and low periods and ordinary hourly pay for hours over the balance at exit; both rows remain absent. Other uncovered pay clauses are listed by page in audit.md."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-resignation-early-release",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice",
+          "census.termination_notice_resignation"
+        ],
+        "scope": "Compared signed art. 88 cc. 1-2, PDF p. 217, at 2026-12-27T17:44:58+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Employer may stop service during a resignation notice but must pay through its expiry; the notice mechanism supports the early-end indemnity."
+        ],
+        "outcome": "corrected"
       }
     ]
   }

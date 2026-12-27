@@ -2831,9 +2831,11 @@
       "discriminant": "resignation",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed art. 88 cc. 1-2, p. 217: \"preavviso di un mese\". The one-month band passes in all three areas, but employer early-release salary through notice expiry is not computed: a March 20 release leaves eleven days, EUR 1,089.32 at 3A1 (EUR 2,742.34 x 13/360 x 11). Row remains absent."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_one_calendar_month_of_resignation_notice[3A1]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_employer_ending_resignation_notice_pays_the_remainder"
+      ]
     },
     {
       "id": "termination_tfr_acri_full_historical_basis",
