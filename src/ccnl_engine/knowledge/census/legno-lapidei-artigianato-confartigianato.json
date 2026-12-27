@@ -1764,6 +1764,24 @@
         "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py::test_fonte_without_worker_enrolment_does_not_withhold_contributions"
       ],
       "remediation": ""
+    },
+    {
+      "id": "death_notice_heirs",
+      "institute": "death_notice",
+      "variant": "heirs_both_sectors",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 81 PDF p. 68"
+      },
+      "discriminant": "heirs_both_sectors",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_death_text.py::test_heirs_receive_notice_indemnity[legno-D-1791.84]",
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_death_text.py::test_heirs_receive_notice_indemnity[lapidei-5-1875.75]"
+      ],
+      "remediation": null
     }
   ]
 }

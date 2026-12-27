@@ -1334,6 +1334,29 @@
         "outcome": "corrected",
         "date": "2026-12-27",
         "scope": "Arts. 29 and 29 bis, signed 2014 p. 32 checked 2026-12-27"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-death-notice",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice.bands causes for death",
+          "Art. 81 2014 p. 68",
+          "2024 arts. 91 and 99 pp. 5-6"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "Death formerly had no matching notice band; heirs are owed the same notice indemnity as a dismissed worker."
+        ],
+        "outcome": "corrected",
+        "scope": "Art. 81 p. 68 and 2024 arts. 91, 99 pp. 5-6 checked 2026-12-27T14:26:53.038726+01:00"
       }
     ]
   },
@@ -7802,7 +7825,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "4a2d03c3aad132c24c578a71e5f1635c96e4b538b8836f44ddb7026d0cc0115f",
+    "source_hash": "b815561f60562cc275cf7d1f200cdf985b97c4ec2f1522ef5fc16adc3f615894",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11680,7 +11703,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "months": 2
         },
@@ -11694,7 +11718,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "months": 2
         },
@@ -11709,7 +11734,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "months": 1
         },
@@ -11722,7 +11748,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "days": 15
         },
@@ -11732,7 +11759,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "up_to_months": 60,
           "months": 1,
@@ -11748,7 +11776,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "up_to_months": 60,
           "months": 1,
@@ -11761,7 +11790,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "up_to_months": 120,
           "months": 2,
@@ -11776,7 +11806,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "up_to_months": 120,
           "months": 2,
@@ -11788,7 +11819,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "months": 2,
           "days": 15,
@@ -11803,7 +11835,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "months": 2,
           "days": 15,
@@ -11821,7 +11854,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "up_to_months": 60,
           "months": 1,
@@ -11839,7 +11873,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "up_to_months": 120,
           "months": 1,
@@ -11858,7 +11893,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "months": 2,
           "starts": "first_or_sixteenth"
@@ -11870,7 +11906,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "months": 2,
           "starts": "first_or_sixteenth"
@@ -11885,7 +11922,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "months": 2,
           "starts": "first_or_sixteenth"
@@ -11899,7 +11937,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "months": 2
         },
@@ -11912,7 +11951,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "months": 2
         },
@@ -11926,7 +11966,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "months": 1,
           "starts": "first_or_sixteenth"
@@ -11940,7 +11981,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "months": 1
         },
@@ -11953,7 +11995,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "months": 1
         },
@@ -11963,7 +12006,8 @@
           ],
           "causes": [
             "dismissal",
-            "resignation"
+            "resignation",
+            "death"
           ],
           "days": 15,
           "working_days": true
@@ -11980,10 +12024,10 @@
             "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
           },
           "page": "5-6",
-          "section": "Art. 91 (legno, operai) e art. 99 (lapidei) - Preavviso",
-          "quote": "Il licenziamento dell'operaio non in prova e non ai sensi dell'articolo 90 (licenziamento per mancanze) e le dimissioni del lavoratore non in prova potranno aver luogo in qualunque giorno della settimana con un preavviso di:"
+          "section": "Art. 91 (legno, operai) e art. 99 (lapidei) - Preavviso; Art. 81 p. 68 (death)",
+          "quote": "Il licenziamento dell'operaio non in prova e non ai sensi dell'articolo 90 (licenziamento per mancanze) e le dimissioni del lavoratore non in prova potranno aver luogo in qualunque giorno della settimana con un preavviso di: Art. 81: In caso di morte le indennità di preavviso e di t.f.r. saranno corrisposte in base alle disposizioni dell'art. 2122 del codice civile."
         },
-        "transformation": "Renewal of 5 March 2024, art. 91 (wood, operai, p. 5): AS, B and CS 2 months, C, D and E 1 month, F 15 days, on any day; art. 99 (stone, p. 6): levels 1 to 4 2 months, 5 and 6 1 month, 7 15 working days, the impiegati from the middle or the end of the month. CCNL of 2014, art. 86 (wood, impiegati, p. 69), unchanged: A and B 1 1/2, 2, 2 1/2 months up to 5 years, up to 10 and beyond; CS, C, D and E 1, 1 1/2, 2; from the middle or the end of the month. The same terms for either cause. AS takes the 2 months art. 91 names whatever the category; A is impiegato (classification pp. 20-21), stone 1 and 2 impiegati, stone 7 operai; the other levels hold both, so their bands name the category.",
+        "transformation": "Renewal of 5 March 2024, art. 91 (wood, operai, p. 5): AS, B and CS 2 months, C, D and E 1 month, F 15 days, on any day; art. 99 (stone, p. 6): levels 1 to 4 2 months, 5 and 6 1 month, 7 15 working days, the impiegati from the middle or the end of the month. CCNL of 2014, art. 86 (wood, impiegati, p. 69), unchanged: A and B 1 1/2, 2, 2 1/2 months up to 5 years, up to 10 and beyond; CS, C, D and E 1, 1 1/2, 2; from the middle or the end of the month. The same terms for either cause. AS takes the 2 months art. 91 names whatever the category; A is impiegato (classification pp. 20-21), stone 1 and 2 impiegati, stone 7 operai; the other levels hold both, so their bands name the category. Art. 81 p. 68 gives heirs the notice indemnity: one month of actual pay with the thirteenth: wood D (EUR 1,639.71 + EUR 14.296 step) x 13/12 = EUR 1,791.84 and stone 5 (EUR 1,718.71 + EUR 12.75 step) x 13/12 = EUR 1,875.75 in January 2026.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

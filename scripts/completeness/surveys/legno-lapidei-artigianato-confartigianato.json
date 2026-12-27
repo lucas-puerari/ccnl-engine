@@ -1193,6 +1193,17 @@
       "requirement_ids": [
         "supplementary_pension_without_enrolment"
       ]
+    },
+    {
+      "id": "death_notice",
+      "variant": "heirs_both_sectors",
+      "clause": "Art. 81",
+      "text": 0,
+      "page": 68,
+      "quote": "In caso di morte le indennità di preavviso e di t.f.r. saranno corrisposte in base alle disposizioni dell'art. 2122 del codice civile.",
+      "requirement_ids": [
+        "death_notice_heirs"
+      ]
     }
   ],
   "exclusions": [
