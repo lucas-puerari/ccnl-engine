@@ -1050,6 +1050,28 @@
       "requirement_ids": [
         "overtime_wood_41_to_44"
       ]
+    },
+    {
+      "id": "unpaid_absence",
+      "variant": "day",
+      "clause": "Art. 72",
+      "text": 0,
+      "page": 65,
+      "quote": "L'assenza, ancorché giustificata e autorizzata, non dà luogo a decorrenza di retribuzione.",
+      "requirement_ids": [
+        "unpaid_absence_day"
+      ]
+    },
+    {
+      "id": "unpaid_absence",
+      "variant": "hour",
+      "clause": "Art. 42; Art. 72",
+      "text": 0,
+      "page": 37,
+      "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 174.",
+      "requirement_ids": [
+        "unpaid_absence_hour"
+      ]
     }
   ],
   "exclusions": [

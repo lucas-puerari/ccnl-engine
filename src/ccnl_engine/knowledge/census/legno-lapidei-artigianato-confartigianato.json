@@ -1545,6 +1545,38 @@
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_ordinary_overtime_does_not_take_wood_tier"
       ],
       "remediation": ""
+    },
+    {
+      "id": "unpaid_absence_day",
+      "institute": "unpaid_absence",
+      "variant": "day",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 72"
+      },
+      "discriminant": "day",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.absence_rules",
+      "calculation": "unpaid_absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_unpaid_text.py::test_unpaid_day_uses_worker_favourable_daily_divisor"
+      ]
+    },
+    {
+      "id": "unpaid_absence_hour",
+      "institute": "unpaid_absence",
+      "variant": "hour",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 42; Art. 72"
+      },
+      "discriminant": "hour",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.absence_rules.hours",
+      "calculation": "unpaid_absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_unpaid_text.py::test_unpaid_hour_uses_174_hourly_divisor"
+      ]
     }
   ]
 }
