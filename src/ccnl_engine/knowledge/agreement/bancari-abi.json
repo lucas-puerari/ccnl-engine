@@ -1909,7 +1909,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "b98ef12e4a4100f4b100d6bb9ba5377d73a55c2ed62030f13684a4a188c15fcd",
+    "source_hash": "e60f3345f0fabcd6388f73eb5f81145e98d6196edcb43200419fad1889cb3520",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5360,7 +5360,7 @@
         "findings": [
           "Seven substituted April weekdays raise pay by EUR 83.64 at the sampled levels; level vesting remains untested."
         ],
-        "outcome": "verified"
+        "outcome": "confirmed"
       }
     ]
   }

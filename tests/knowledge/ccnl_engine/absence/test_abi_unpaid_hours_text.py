@@ -90,6 +90,26 @@ def test_a_disciplinary_suspension_withholds_one_day() -> None:
     assert result.unpaid_absence_deduction == Decimal("99.03")
 
 
+def test_ten_days_of_disciplinary_suspension_at_the_signed_ceiling() -> None:
+    """Art. 49 c. 1(c), p. 123: at most ten unpaid days.
+
+    At 3A1 each day costs 2,742.34 x 13 / 360 = EUR 99.03;
+    ten full scheduled days therefore withhold EUR 990.30. This scenario
+    checks the amount at the ceiling, not refusal of an eleventh day.
+    """
+    suspension = AbsenceEvent(
+        date(2026, 3, 2),
+        Decimal("74"),
+        end_date=date(2026, 3, 13),
+        working_days=10,
+        suspends_accrual=False,
+        no_pay_due=True,
+        reason="disciplinary_suspension",
+    )
+    result = _run("3A1", PayrollRun.regular(2026, 3), suspension)
+    assert result.unpaid_absence_deduction == Decimal("990.30")
+
+
 @pytest.mark.parametrize(
     ("hours", "days", "expected"),
     [("1", None, "13.38"), ("7.4", 1, "99.03")],
