@@ -1854,6 +1854,57 @@
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_stone_personal_family_leave_excludes_ferie_and_tfr"
       ],
       "remediation": ""
+    },
+    {
+      "id": "disciplinary_suspension_wood_operaio_three_days",
+      "institute": "disciplinary_suspension",
+      "variant": "wood_operaio_three_days",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 89, PDF p. 70"
+      },
+      "discriminant": "caller supplies authorised disciplinary unpaid days within contractual maximum",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.absence_rules",
+      "calculation": "unpaid_absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_suspension_text.py::test_disciplinary_suspension_withholds_only_the_authorised_days[legno-D-operaio-3-189.20]"
+      ],
+      "remediation": ""
+    },
+    {
+      "id": "disciplinary_suspension_wood_impiegato_five_days",
+      "institute": "disciplinary_suspension",
+      "variant": "wood_impiegato_five_days",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 85, PDF p. 68"
+      },
+      "discriminant": "caller supplies authorised disciplinary unpaid days within contractual maximum",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.absence_rules",
+      "calculation": "unpaid_absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_suspension_text.py::test_disciplinary_suspension_withholds_only_the_authorised_days[legno-D-impiegato-5-315.33]"
+      ],
+      "remediation": ""
+    },
+    {
+      "id": "disciplinary_suspension_stone_three_days",
+      "institute": "disciplinary_suspension",
+      "variant": "stone_three_days",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 97, PDF p. 73"
+      },
+      "discriminant": "caller supplies authorised disciplinary unpaid days within contractual maximum",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.absence_rules",
+      "calculation": "unpaid_absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_suspension_text.py::test_disciplinary_suspension_withholds_only_the_authorised_days[lapidei-5-operaio-3-198.31]"
+      ],
+      "remediation": ""
     }
   ]
 }
