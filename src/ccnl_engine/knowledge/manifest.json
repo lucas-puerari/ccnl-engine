@@ -4018,7 +4018,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "132db720b7e09a751e93e76d7b004fbb40998c28397b79a59e43c26135d9ef90",
+      "source_hash": "5bcb321e9f3d4c719cf4910bb01e45bac1395b1fe31ba530c3b911558e20054e",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/legno-lapidei-artigianato-confartigianato.json.gz",

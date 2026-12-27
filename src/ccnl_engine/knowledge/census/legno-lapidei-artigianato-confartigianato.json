@@ -356,9 +356,9 @@
       "discriminant": "travel_expenses",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.travel_allowance",
       "calculation": "board_lodging",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add reimbursable meal and accommodation expenses on overnight trip."
+      "remediation": "Arts. 48 and 48 bis, 2014 CCNL PDF pp. 46-47: \"rimborso delle spese di vitto e alloggio, nei limiti della normalità\" and \"rimborso delle spese di viaggio, vitto e alloggio, in base a nota documentata\": reimbursement of actual documented costs, not a fixed national wage amount; the travel indemnities are separate rows."
     },
     {
       "id": "cash_allowance_stone_impiegati",
@@ -506,9 +506,9 @@
       "discriminant": "all",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules",
       "calculation": "marriage_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 15 calendar days, 80 paid hours net of INPS."
+      "remediation": "Art. 50, 2014 CCNL PDF p. 50: \"un congedo matrimoniale di 15 giorni consecutivi di calendario remunerati con la retribuzione di fatto (pari ad 80 ore) comprensiva di quanto corrisposto dall'INPS\": paid leave of a monthly-paid worker, with the INPS share included rather than added; the monthly wage and accruals continue without a separate additional wage item."
     },
     {
       "id": "maternity_supplement_100_net",
@@ -628,9 +628,9 @@
       "discriminant": "wood_shift",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "paid_break",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid 30-minute meal break for uninterrupted 8h shifts."
+      "remediation": "Art. 40, 2014 CCNL PDF p. 37: \"Ai lavoratori che effettuano l'orario continuo di 8 ore giornaliere è concesso un riposo retribuito di mezz'ora per consumare il pasto.\" Paid time within the ordinary monthly wage; there is no separate amount to add to a monthly-paid worker's payroll."
     },
     {
       "id": "paid_break_wood_shortened",
@@ -643,9 +643,9 @@
       "discriminant": "wood_shortened",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "paid_break",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Support exceptional mutually agreed 15-minute paid break."
+      "remediation": "Art. 31, 2014 CCNL PDF p. 33: \"tale pausa potrà essere ridotta eccezionalmente, di comune accordo, a 15 minuti retribuiti.\" This is paid time within the ordinary monthly wage, not an additional wage item."
     },
     {
       "id": "paid_leave_abolished_holidays",
@@ -718,9 +718,11 @@
       "discriminant": "proportional_all_institutes",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Test prorating of all contractual paid entitlements for horizontal, vertical and mixed schedules."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_part_time_text.py::test_wood_part_time_base_salary_is_proportional"
+      ],
+      "remediation": "Art. 53(a), 2014 CCNL PDF p. 51: \"Il trattamento economico e tutti gli istituti contrattuali sono proporzionati all'orario concordato\"; a 20/40 weekly-hours run is verified for wood D base pay."
     },
     {
       "id": "part_time_supplementary_ten_percent",
@@ -975,9 +977,9 @@
       "discriminant": "courses",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules",
       "calculation": "study_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement study leave pool and 150h per three years; 200h compulsory school."
+      "remediation": "Art. 58, 2014 CCNL PDF p. 62: \"Il lavoratore potrà richiedere permessi retribuiti per un massimo di 150 (centocinquanta) ore di un triennio\" and \"Per i lavoratori che frequentino i corsi per la scuola d' obbligo il monte ore pro-capite previsto è di 200.\" Paid leave for a monthly-paid worker preserves the monthly wage; the employer controls eligibility and the pool, with no separate payroll amount."
     },
     {
       "id": "study_leave_exam_days",
@@ -990,9 +992,9 @@
       "discriminant": "exam_days",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "study_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid days for exams separate from course-hour pool."
+      "remediation": "Art. 57, 2014 CCNL PDF pp. 61-62: \"I lavoratori studenti, compresi quelli universitari, che devono sostenere prova di esame, hanno diritto a fruire di permessi giornalieri retribuiti.\" A paid absence of a monthly-paid worker, without a separate amount beyond continuing monthly pay."
     },
     {
       "id": "sunday_holiday_coincident_sunday",
@@ -1202,9 +1204,9 @@
       "discriminant": "wood_personal_tools",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "tools_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allow territorial amount for personally supplied tools."
+      "remediation": "Art. 79, 2014 CCNL PDF p. 67: \"una indennità di consumo ferri la cui misura verrà stabilita dalle Organizzazioni territoriali.\" The national agreement provides no amount; this is a locally negotiated reimbursement for personal tools, not a computable national wage rate."
     },
     {
       "id": "travel_allowance_stone_overnight",
@@ -1262,9 +1264,9 @@
       "discriminant": "assembly_10_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 10 hours paid assembly time per year."
+      "remediation": "Art. 10, 2014 CCNL PDF p. 14: \"dieci ore annue di permessi retribuiti per ogni lavoratore dipendente, da usufruirsi collettivamente.\" Paid assembly time leaves a monthly-paid worker's monthly wage unchanged and creates no separate payroll amount."
     },
     {
       "id": "union_leave_union_officers",
@@ -1277,9 +1279,9 @@
       "discriminant": "union_officers",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Accrue paid union-officer leave with minimum 16h."
+      "remediation": "Art. 11, 2014 CCNL PDF p. 14: \"verranno concessi permessi retribuiti nella misura di 4 ore per dipendente con un minimo di 16 ore annue.\" Employer-managed paid union leave, without an additional wage item for a monthly-paid worker."
     },
     {
       "id": "violence_leave_additional_two_months",
@@ -1307,9 +1309,9 @@
       "discriminant": "stone_entry_seven",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[7].description",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement level 7 to 6 progression at 12 months."
+      "remediation": "Art. 24 bis, 2014 CCNL PDF p. 29: \"trascorsi 12 mesi di addestramento accederanno al 6° livello.\" This is placement in a grade after training, recorded in the worker's level by the employer; the payroll engine prices the level supplied, rather than deciding whether training has been completed."
     },
     {
       "id": "worker_category_wood_entry_f",
@@ -1322,9 +1324,9 @@
       "discriminant": "wood_entry_f",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[F].description",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement automatic F to E progression after 12 months and 6-month language-course exception."
+      "remediation": "Art. 24, 2018 accord PDF p. 19: \"assunzione, decorsi i quali saranno automaticamente inquadrati nella categoria E.\" The six-month exception depends on a deposited language-course certificate; this is an employer-recorded level placement, not a payment separate from the chosen level's salary."
     },
     {
       "id": "working_hours_stone_standard",
