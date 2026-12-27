@@ -265,9 +265,11 @@
         "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica[a day of July]",
         "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica[all July but a day]",
         "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica[a week of February]",
-        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica[the week of 2 June]"
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica[the week of 2 June]",
+        "tests/knowledge/ccnl_engine/absence/test_rubber_unpaid_day_hour_text.py::test_the_unpaid_hour_and_day[hour]",
+        "tests/knowledge/ccnl_engine/absence/test_rubber_unpaid_day_hour_text.py::test_the_unpaid_hour_and_day[day]"
       ],
-      "remediation": "Recheck art. 20 at the next renewal."
+      "remediation": "Signed base Art. 20 c. 8 PDF p. 46: \"173 / ore lavorative del mese\"; Art. 50 PDF p. 81: \"L’assenza, ancorché giustificata o autorizzata, non consente la decorrenza della retribuzione.\" At level F in January 2026 EUR 2,021.12 / 176 is EUR 11.48 per hour, EUR 91.87 for eight hours. AbsenceEvent states hours and no_pay_due; provenance of work_rules.absence_rules is verified."
     },
     {
       "id": "base_salary_work_interruption",

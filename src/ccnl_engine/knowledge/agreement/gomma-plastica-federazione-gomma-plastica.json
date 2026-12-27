@@ -1625,6 +1625,28 @@
           "EUR 60,000 of caller-stated reserve produces EUR 217.81 of January 2026 revaluation. Historical lump-sum figures remain OCR-uncertain and are not inferred."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-unpaid-hours",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T16:17:38+01:00 with signed base Arts. 20 and 50 PDF pp. 46 and 81.",
+        "checked": [
+          "work_rules.absence_rules",
+          "census.base_salary_unpaid_absence"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Level F EUR 2,021.12 / 176 is EUR 11.48 for one unpaid hour and EUR 91.87 for an eight-hour day in January 2026. Provenance status is verified."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -5661,7 +5683,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "ad9b2ff11fe17791d7cbcf665435aaab696e02121ebf0dcae34f71d373eac534",
+    "source_hash": "541a8384d7ff513f799acafe568cf5e5e9b9725f78a6fbd2ee33dd91fe6ffe21",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
