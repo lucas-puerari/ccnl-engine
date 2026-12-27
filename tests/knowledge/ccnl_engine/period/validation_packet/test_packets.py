@@ -9,9 +9,9 @@ Distribuzione moderna, the Informatica Unimatica, the Acconciatura ed estetica,
 the Area comunicazione, the Chimica affini Unionchimica, the Chimica
 farmaceutica of Federchimica, the Area meccanica of the crafts, the building
 crafts, cooperatives and PMI, the operai agricoli, the nursery schools of FISM,
-the porters of Confedilizia and the three of domestic work, has a packet for
-each scenario of the minimum set of the validation review, ready to hand to a
-payroll provider. Until a provider
+the social care of UNEBA, the porters of Confedilizia and the three of domestic
+work, has a packet for each scenario of the minimum set of the validation
+review, ready to hand to a payroll provider. Until a provider
 computes them they are ``engine_provisional``: valid, covering nothing, and
 pinned to what the engine computes today. A packet a provider has computed
 covers the totals it matched.
@@ -78,6 +78,7 @@ _PILOTS = (
     "portieri-fabbricati-confedilizia",
     "multiservizi-cooperative-confapi",
     "scuole-materne-fism",
+    "uneba-uneba",
     "terziario-confesercenti",
     "dmo-federdistribuzione",
     "informatica-pmi-unimatica",
@@ -145,6 +146,7 @@ _PROVIDED = {
     "turismo-federalberghi-alberghi-minori_ordinary_month": tuple(READER_OF),
     "multiservizi-cooperative-confapi_ordinary_month": tuple(READER_OF),
     "scuole-materne-fism_ordinary_month": tuple(READER_OF),
+    "uneba-uneba_ordinary_month": tuple(READER_OF),
     "scuole-materne-fism_ordinary_month_auxiliary": tuple(READER_OF),
     "scuole-materne-fism_ordinary_month_coordinator": tuple(READER_OF),
     "autoscuole-unasca_ordinary_month": ("net", "tax", "tfr"),

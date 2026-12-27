@@ -157,6 +157,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "informatica-pmi-unimatica": frozenset(),
     "multiservizi-cooperative-confapi": frozenset(),
     "scuole-materne-fism": frozenset(),
+    "uneba-uneba": frozenset(),
     "commercio-confcommercio": frozenset(),
     "cooperative-sociali": frozenset(),
     "logistica-trasporto-confetra": frozenset(),
@@ -204,6 +205,7 @@ _UNDER_MILAN_THRESHOLD: Final = frozenset({
     _FARM,
     "multiservizi-cooperative-confapi",
     "scuole-materne-fism",
+    "uneba-uneba",
 })
 #: Pilots whose middle level drops under Milan's threshold once the renewal
 #: increment is taxed at 5% and leaves the IRPEF base.
