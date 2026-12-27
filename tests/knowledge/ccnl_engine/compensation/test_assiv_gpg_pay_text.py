@@ -5,11 +5,9 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import PeriodResult
-
 import pytest
 
-from ccnl_engine import PayrollRun
+from ccnl_engine import PayrollRun, PeriodResult
 from ccnl_engine.events import HolidayWorkEvent, HolidayWorkKind
 from ccnl_engine.inputs import EmploymentPeriod, Weekday, WeeklyHours, WorkerCategory
 from tests.knowledge.ccnl_engine.employment.builders import commercio_run
@@ -25,7 +23,7 @@ def _run(*events: HolidayWorkEvent, month: int = 4, **worker: object) -> PeriodR
         "employment_period": EmploymentPeriod(date(2026, 1, 1)),
     }
     fields.update(worker)
-    return commercio_run(*events, month=month, **fields)
+    return commercio_run(*events, month=month, **fields)  # type: ignore[arg-type]
 
 
 @pytest.mark.parametrize(

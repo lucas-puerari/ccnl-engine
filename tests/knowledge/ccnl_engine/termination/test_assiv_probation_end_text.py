@@ -17,7 +17,9 @@ pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 def test_a_guard_leaving_during_probation_keeps_the_accrued_month() -> None:
     """Hired 1 March, leaves 20 March: one month over 15 days, 1,468.88 / 12."""
     result = terminate(
-        Leaver("vigilanza-privata-assiv", "4", date(2026, 3, 1), WorkerCategory.OPERAIO),
+        Leaver(
+            "vigilanza-privata-assiv", "4", date(2026, 3, 1), WorkerCategory.OPERAIO
+        ),
         date(2026, 3, 20),
         probation_until=date(2026, 4, 30),
     )
