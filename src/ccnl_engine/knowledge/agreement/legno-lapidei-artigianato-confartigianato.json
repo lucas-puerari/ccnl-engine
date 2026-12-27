@@ -912,7 +912,16 @@
                   "section": "Art. 45, 2024 renewal",
                   "quote": "Gli importi degli scatti di anzianità che matureranno a far data 1° gennaio 2025 saranno i seguenti: AS: euro 20,494; -A: euro 18,944; - B: euro 16,879; -CS: euro 16,181; - Ci euro 15,329; - D: euro 14,296; - E: euro 13,522."
                 },
-                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents."
+                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T12:23:47+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T12:23:47+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-scatto-precision"
+                }
               }
             }
           ]
@@ -942,7 +951,16 @@
                   "section": "Art. 45, 2024 renewal",
                   "quote": "Gli importi degli scatti di anzianità che matureranno a far data 1° gennaio 2025 saranno i seguenti: AS: euro 20,494; -A: euro 18,944; - B: euro 16,879; -CS: euro 16,181; - Ci euro 15,329; - D: euro 14,296; - E: euro 13,522."
                 },
-                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents."
+                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T12:23:47+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T12:23:47+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-scatto-precision"
+                }
               }
             }
           ]
@@ -972,7 +990,16 @@
                   "section": "Art. 45, 2024 renewal",
                   "quote": "Gli importi degli scatti di anzianità che matureranno a far data 1° gennaio 2025 saranno i seguenti: AS: euro 20,494; -A: euro 18,944; - B: euro 16,879; -CS: euro 16,181; - Ci euro 15,329; - D: euro 14,296; - E: euro 13,522."
                 },
-                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents."
+                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T12:23:47+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T12:23:47+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-scatto-precision"
+                }
               }
             }
           ]
@@ -1002,7 +1029,16 @@
                   "section": "Art. 45, 2024 renewal",
                   "quote": "Gli importi degli scatti di anzianità che matureranno a far data 1° gennaio 2025 saranno i seguenti: AS: euro 20,494; -A: euro 18,944; - B: euro 16,879; -CS: euro 16,181; - Ci euro 15,329; - D: euro 14,296; - E: euro 13,522."
                 },
-                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents."
+                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T12:23:47+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T12:23:47+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-scatto-precision"
+                }
               }
             }
           ]
@@ -1032,7 +1068,16 @@
                   "section": "Art. 45, 2024 renewal",
                   "quote": "Gli importi degli scatti di anzianità che matureranno a far data 1° gennaio 2025 saranno i seguenti: AS: euro 20,494; -A: euro 18,944; - B: euro 16,879; -CS: euro 16,181; - Ci euro 15,329; - D: euro 14,296; - E: euro 13,522."
                 },
-                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents."
+                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T12:23:47+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T12:23:47+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-scatto-precision"
+                }
               }
             }
           ]
@@ -1062,7 +1107,16 @@
                   "section": "Art. 45, 2024 renewal",
                   "quote": "Gli importi degli scatti di anzianità che matureranno a far data 1° gennaio 2025 saranno i seguenti: AS: euro 20,494; -A: euro 18,944; - B: euro 16,879; -CS: euro 16,181; - Ci euro 15,329; - D: euro 14,296; - E: euro 13,522."
                 },
-                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents."
+                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T12:23:47+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T12:23:47+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-scatto-precision"
+                }
               }
             }
           ]
@@ -1092,7 +1146,16 @@
                   "section": "Art. 45, 2024 renewal",
                   "quote": "Gli importi degli scatti di anzianità che matureranno a far data 1° gennaio 2025 saranno i seguenti: AS: euro 20,494; -A: euro 18,944; - B: euro 16,879; -CS: euro 16,181; - Ci euro 15,329; - D: euro 14,296; - E: euro 13,522."
                 },
-                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents."
+                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T12:23:47+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T12:23:47+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-scatto-precision"
+                }
               }
             }
           ]
@@ -6421,7 +6484,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "2f8ba8894e6f6ca764cb2825aaa1e28bd50c6068332cfbc97a9477d2015a01b6",
+    "source_hash": "c152e61a6a2fdab48f760ae1c19148247ab8f4b41ed130a4b295453895a3948a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
