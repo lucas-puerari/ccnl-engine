@@ -1370,6 +1370,17 @@
       "requirement_ids": [
         "una_tantum_2024"
       ]
+    },
+    {
+      "id": "probation_exit",
+      "variant": "wood_impiegato_later",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 30,
+      "quote": "In tutti gli altri casi l'azienda è tenuta a corrispondere la retribuzione fino alla metà o alla fine del mese in corso, a seconda che il licenziamento o le dimissioni avvengano entro la prima o entro la seconda quindicina del mese stesso.",
+      "requirement_ids": [
+        "probation_exit_legno_impiegato_later"
+      ]
     }
   ],
   "exclusions": [

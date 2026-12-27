@@ -1554,6 +1554,27 @@
           "EUR 130 is paid as EUR 65 in April and May; the 15 March 2024 signed tables p. 2 exclude it from TFR, although the OCR misreads the abbreviation. The covered period is a declared reading."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-probation-settlement",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Wood impiegato probation settlement, art. 25 PDF p. 30, checked 2026-12-27T15:09:40+01:00",
+        "checked": [
+          "work_rules.subsector_rules.legno.probation_exit"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "The later sentence pays impiegati to the half or end of the month after first two months of group A or first month of B/C. The explicit mention of resignations conflicts with the earlier service-only language; the worker-favourable reading pays both."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -8554,7 +8575,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "591fde36e07238c73c13a6bf90440a93dd9c68f1d138534e36537e1a950a9e13",
+    "source_hash": "7466a4f1edead00fb772466a314587926ddd8ace4582d9b7cf1fa3a991cd3d77",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12440,7 +12461,45 @@
               }
             }
           }
-        ]
+        ],
+        "probation_exit": {
+          "longest_months": 6,
+          "dismissal_only": false,
+          "categories": [
+            "impiegato"
+          ],
+          "apprentices": false,
+          "first_months": 1,
+          "first_months_by_level": {
+            "AS": 2,
+            "A": 2
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+                "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+              },
+              "page": "30",
+              "section": "Art. 25, Periodo di prova per il Settore Legno",
+              "quote": "In tutti gli altri casi l'azienda è tenuta a corrispondere la retribuzione fino alla metà o alla fine del mese in corso, a seconda che il licenziamento o le dimissioni avvengano entro la prima o entro la seconda quindicina del mese stesso."
+            },
+            "transformation": "Wood impiegati only: after two elapsed months for group A (levels A and AS), after one for groups B/C, pay to the 15th for exit on days 1-15 or to month end for exit on days 16-end. No payment past service on earlier exits. DECLARED READING: the last sentence explicitly names both dismissal and resignation although an earlier sentence limits resignation to service; follow the later worker-favourable wording. At a monthly EUR 1,965.19 (wood A, April 2024) an exit on April 10 adds five days at monthly /26, EUR 377.92. Stone retains its separate art. 25 bis; this clause never reaches stone.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T15:09:40+01:00",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T15:09:40+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-wood-stone-probation-settlement"
+            }
+          }
+        }
       }
     },
     "travel_allowance": {

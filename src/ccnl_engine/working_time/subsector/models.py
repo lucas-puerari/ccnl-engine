@@ -22,6 +22,7 @@ from ccnl_engine.compensation.entry.models import EntryPay
 from ccnl_engine.compensation.hardship.models import HardshipAllowances
 from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
 from ccnl_engine.compensation.home_work.models import HomeWorkRules
+from ccnl_engine.compensation.probation_exit.models import ProbationExitPay
 from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.leave.flexibility.models import FlexibilityPermits
@@ -151,6 +152,7 @@ class SubsectorRules(BaseModel):
         default_factory=dict
     )
     notice: NoticeRules | None = None
+    probation_exit: ProbationExitPay | None = None
     additional_months: TimeSeries | None = None
     accrual_rule: ExtraMonthAccrualRule | None = None
     standby_rules: StandbyRules | None = None
