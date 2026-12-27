@@ -17,7 +17,11 @@ from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.inputs import EmploymentPeriod
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import bundled_policies, bundled_repository, calculate_period
+from ccnl_engine.period.services import (
+    bundled_policies,
+    bundled_repository,
+    calculate_period,
+)
 from ccnl_engine.run.types import PeriodId
 from ccnl_engine.working_time.inputs import OvertimeEvent, OvertimeKind
 
@@ -37,7 +41,9 @@ def test_four_shifted_hours_receive_twenty_percent_of_normal_hour() -> None:
             employment_period=EmploymentPeriod(date(2025, 1, 1)),
             events=(
                 OvertimeEvent(
-                    date(2026, 4, 8), Decimal(4), kind=OvertimeKind("elastica_collocazione")
+                    date(2026, 4, 8),
+                    Decimal(4),
+                    kind=OvertimeKind("elastica_collocazione"),
                 ),
             ),
         ),
@@ -46,5 +52,6 @@ def test_four_shifted_hours_receive_twenty_percent_of_normal_hour() -> None:
     )
     assert isinstance(result, PeriodResult)
     assert sum(
-        (item.amount for item in result.pay_items if "_evt0" in item.item_id), Decimal(0)
+        (item.amount for item in result.pay_items if "_evt0" in item.item_id),
+        Decimal(0),
     ) == Decimal("6.79")
