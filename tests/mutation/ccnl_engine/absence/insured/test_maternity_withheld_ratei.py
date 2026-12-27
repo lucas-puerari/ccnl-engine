@@ -177,6 +177,14 @@ def test_the_share_needs_the_clause_and_the_extra_months() -> None:
     assert _share(_rules(extra_months_withheld=False), "13") == 0
 
 
+def test_a_part_of_the_extra_month_leaves_the_ratei_to_the_worker() -> None:
+    """ANASTE art. 46 c. 23: 20% of the 13th, INPS paying the rest of it."""
+    part = {"extra_months_withheld": False, "extra_month_share": Decimal("0.20")}
+
+    assert _share(_rules(**part), "13") == Decimal("0.1")
+    assert _share(_rules(**part), None) == 0
+
+
 @pytest.mark.parametrize(
     "changes",
     [

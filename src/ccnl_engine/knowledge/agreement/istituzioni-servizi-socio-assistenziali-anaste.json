@@ -613,6 +613,69 @@
           "The waiting days are paid up to 21 a calendar year; past them nothing.",
           "The comporto was of 180 days in 36 months: it is of 270 since 2026, the hospital stays and the serious illnesses left out."
         ]
+      },
+      {
+        "id": "2026-12-27-ai-anaste-health-fund-and-withholdings",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 11 to 13, 79, 91, 103 and 104 of the text of 9 October 2026 (PDF pp. 15-17, 67-68, 73-74, 82-83) and art. 104 of the coordinated text of 2023-2025 (PDF p. 73).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds",
+          "work_rules.fine_caps",
+          "work_rules.board_prices"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+          },
+          {
+            "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+            "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+          }
+        ],
+        "findings": [
+          "The health fund was missing: 10.00 of the employer and 2.00 of the worker a month, or 16.00 of pay on thirteen payments without the enrolment.",
+          "The dues of art. 13 have no national rate: the union states it. The pension fund of art. 103 is to be named by 15 November 2026 and has no contribution."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-anaste-leaves-and-end",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Leaves and end of the employment: arts. 22, 45 to 54 bis, 57, 59, 98 and 99 of the text of 9 October 2026 (PDF pp. 25, 49-55, 57-58, 79-81).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.parental_none",
+          "work_rules.insured_absence.military_recall",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.study_permits",
+          "work_rules.supplement_tfr",
+          "work_rules.notice",
+          "work_rules.leave_rules.termination"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+          },
+          {
+            "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+            "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+          }
+        ],
+        "findings": [
+          "The maternity leave had no top-up to the whole pay for five months: 270.76 for a month of 31 days at level 4.",
+          "The article of the parents is art. 46 of the text of 2026.",
+          "Overtime, work on holidays and the indemnity of the ferie were not marked out of the TFR.",
+          "The leave for gender violence, the hours of study and the notice at the end of an apprenticeship were missing."
+        ]
       }
     ]
   },
@@ -926,6 +989,92 @@
           "page": "63-64",
           "section": "Art. 69 - Minimi contrattuali conglobati mensili; Verbale di accordo of 16 September 2026",
           "quote": "a) euro 40,00 sul livello IV, riproporzionati sugli altri livelli, a decorrere dal 1° ottobre 2026;"
+        }
+      }
+    ],
+    "health_funds": [
+      {
+        "code": "sanita_anaste",
+        "description": "Assistenza sanitaria integrativa, art. 104",
+        "levels": [
+          "10",
+          "9",
+          "8",
+          "7",
+          "6",
+          "5",
+          "4",
+          "3S",
+          "3",
+          "2",
+          "1"
+        ],
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "10.00"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "2.00"
+              }
+            ]
+          }
+        },
+        "extra_months": false,
+        "employee_deductible": true,
+        "solidarity_rate": "0.1",
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "16.00"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_tfr": true,
+        "alternative_scaled": false,
+        "alternative_in_pay": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "anaste-ccnl-2026-2028",
+              "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.anaste.com/download/?wpdmdl=11171",
+              "published_on": "2026-10-09",
+              "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+            },
+            "page": "83",
+            "section": "Art. 104 cc. 2, 4 and 5 - Assistenza medica sanitaria integrativa",
+            "quote": "La contribuzione ai suddetti Enti, che ne cureranno la riscossione come da proprio regolamento, è stabilita, per ciascun dipendente, in 10 euro mensili a carico del datore di lavoro, e 2 euro a carico del lavoratore su 12 mensilità. [...] ad esclusione dei quadri e dirigenti. [...] Il datore che ometta l’iscrizione del personale o il versamento della quota di iscrizione di cui al paragrafo 2) che precede, sarà tenuto ad erogare al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari ad euro 16,00 lordi, da corrispondere per 13 mensilità e che rientra nella retribuzione di fatto."
+          },
+          "transformation": "EUR 10 of the employer and 2 of the worker on twelve payments, not for the quadri; the 10% solidarity contribution on the share of the employer. Without the enrolment EUR 16.00 gross on thirteen payments; \"rientra nella retribuzione di fatto\" (art. 68), so it is in the hour, in the day and in the TFR. DECLARED READING: both are whole in a part time, the clause being \"per ciascun dipendente\": 8.00 a month of the element at half the hours. The same in the CCNL 2023-2025 (PDF p. 73).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T09:45:18Z",
+            "effective_from": "2023-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T09:45:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-anaste-health-fund-and-withholdings"
+          }
         }
       }
     ]
@@ -3674,7 +3823,7 @@
     "effective_until": null,
     "source": "https://snalv.it/docs/anaste25/pdf6.pdf",
     "verification_status": "verified",
-    "source_hash": "c9f96442cd6c5ee119b99bef3321b3d839328bb81694c29a8b8e38e177963195",
+    "source_hash": "ad71d2e87c96f48a6e7b2239834483fec1065f04534be105a96ffc9860d8ea24",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4189,7 +4338,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-anaste-hours-and-holidays"
             }
-          }
+          },
+          "tfr": "excluded"
         },
         {
           "code": "U_NIGHT_HOLIDAY_COMPENSATORY_REST_7",
@@ -4231,7 +4381,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-anaste-hours-and-holidays"
             }
-          }
+          },
+          "tfr": "excluded"
         },
         {
           "code": "U_HOLIDAY_2",
@@ -4273,7 +4424,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-anaste-hours-and-holidays"
             }
-          }
+          },
+          "tfr": "excluded"
         },
         {
           "code": "U_NIGHT_HOLIDAY_5",
@@ -4315,7 +4467,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-anaste-hours-and-holidays"
             }
-          }
+          },
+          "tfr": "excluded"
         }
       ],
       "normal_week": {
@@ -4609,7 +4762,8 @@
             "verification_status": "verified",
             "review_id": "2026-12-27-ai-anaste-hours-and-holidays"
           }
-        }
+        },
+        "ferie_in_tfr": false
       },
       "permit_deadline": {
         "carry_until_month": 6,
@@ -4737,27 +4891,27 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "snalv-it-docs-anaste25-pdf6-pdf",
-              "title": "pdf6",
-              "kind": "altro",
-              "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-              "pages": [],
-              "published_on": "2025-11-03",
-              "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+              "document_id": "anaste-ccnl-2026-2028",
+              "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.anaste.com/download/?wpdmdl=11171",
+              "published_on": "2026-10-09",
+              "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
             },
-            "page": "43",
-            "section": "Art. 45(23)",
-            "quote": "Per le festività cadenti nei periodi di assenza obbligatoria per la gravidanza ed il puerperio, la lavoratrice ha diritto ad una indennità integrativa di quella a carico dell’INPS, da corrispondersi a carico del datore di lavoro in modo da raggiungere complessivamente il 100% della retribuzione giornaliera. Per i periodi di assenza obbligatoria per gravidanza e puerperio, la lavoratrice ha anche diritto a percepire dal datore di lavoro la 13° mensilità limitatamente all’aliquota corrispondente al 20% della retribuzione."
+            "page": "51",
+            "section": "Art. 46 - Tutela della genitorialità, cc. 15 and 23",
+            "quote": "Durante il periodo di interdizione obbligatoria, le relative indennità saranno ripartite tra il datore di lavoro e l’INPS, sino al raggiungimento del 100% della retribuzione del dipendente, entro il limite massimo di 5 (cinque) mesi; [...] Per i periodi di assenza obbligatoria per gravidanza e puerperio, la lavoratrice ha anche diritto a percepire dal datore di lavoro la 13° mensilità limitatamente all’aliquota corrispondente al 20% della retribuzione."
           },
-          "transformation": "Top up weekday national holidays during compulsory maternity leave to 100% of daily pay, net of INPS and ordinary CCNL integration; no ordinary maternity integration is inferred. Paternity and optional leave are not handled by this rule. The 13th of the compulsory leave is paid at 20%: the months only the leave makes accrue count at that share (extra_month_share), the INPS indemnity holding the rest.",
+          "transformation": "The employer brings the indemnity of INPS to the whole gross pay for five months from the first day of the leave; a longer leave has INPS alone. The 13th of the leave is paid at 20% (extra_month_share), INPS paying the other 80% month by month: DECLARED READING, that part of the indemnity is not set against the top-up, 104.14 a month at level 4, or the worker would lose it twice. The father in place of the mother has the same (c. 6).",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-08T10:36:13Z",
-            "verified_at": "2026-11-08T10:36:13Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T09:45:18Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T09:45:18Z",
             "verification_status": "verified",
-            "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-maternity-holiday",
-            "verified_by": "claude-opus-5-5"
+            "review_id": "2026-12-27-ai-anaste-leaves-and-end"
           }
         },
         "holiday": {
@@ -4766,31 +4920,34 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "snalv-it-docs-anaste25-pdf6-pdf",
-                "title": "pdf6",
-                "kind": "altro",
-                "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-                "pages": [],
-                "published_on": "2025-11-03",
-                "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+                "document_id": "anaste-ccnl-2026-2028",
+                "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                "published_on": "2026-10-09",
+                "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
               },
-              "page": "43",
-              "section": "Art. 45(23)",
-              "quote": "Per le festività cadenti nei periodi di assenza obbligatoria per la gravidanza ed il puerperio, la lavoratrice ha diritto ad una indennità integrativa di quella a carico dell’INPS, da corrispondersi a carico del datore di lavoro in modo da raggiungere complessivamente il 100% della retribuzione giornaliera."
+              "page": "51",
+              "section": "Art. 46 - Tutela della genitorialità, c. 23",
+              "quote": "Per le festività cadenti nei periodi di assenza obbligatoria per la gravidanza ed il puerperio, la lavoratrice ha diritto ad una indennità integrativa di quella a carico dell’INPS, da corrispondersi a carico del datore di lavoro in modo da raggiungere complessivamente il 100% della retribuzione giornaliera."
             },
-            "transformation": "Top up weekday national holidays during compulsory maternity leave to 100% of daily pay, net of INPS and ordinary CCNL integration; no ordinary maternity integration is inferred. Paternity and optional leave are not handled by this rule. Include a stated local patron day; Sunday holidays receive their own quota. From 2026 4 October is a national holiday (L. 151/2025): the clause names the festività without a closed list, so it covers it (decision of 2026-11-17).",
+            "transformation": "The weekday holidays of the compulsory leave reach the whole daily pay, past the five months of the top-up too; a stated local patron day included. A holiday on a Sunday has its own quota (art. 55 c. 5). DECLARED READING: the day of art. 68 is a 26th, more than the day of a month topped up to the whole, so a holiday has the difference too, 6.22 at level 4 in a month of 31 days. The clause names the festività without a list, so from 2026 it covers 4 October (L. 151/2025; decision of 2026-11-17).",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-09T21:29:23Z",
-              "verified_at": "2026-11-09T21:29:23Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T09:45:18Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T09:45:18Z",
               "verification_status": "verified",
-              "review_id": "2026-11-09-ai-anaste-maternity-patron",
-              "verified_by": "claude-opus-5-5"
+              "review_id": "2026-12-27-ai-anaste-leaves-and-end"
             }
           },
           "includes_patron_saint": true
-        }
+        },
+        "integration_rate": "1",
+        "integration_months": 5,
+        "net_basis": false
       },
       "injury": {
         "carenza_rate": "1",
@@ -4821,6 +4978,93 @@
             "verified_at": "2026-12-23T18:08:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-istituzioni-servizi-socio-assistenziali-anaste-work-injury-pay"
+          }
+        }
+      },
+      "parental_none": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+            "kind": "associazione",
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+          },
+          "page": "50",
+          "section": "Art. 46 - Tutela della genitorialità, c. 9",
+          "quote": "Per la disciplina normativa ed economica del congedo parentale, si rinvia alle disposizioni di legge vigenti."
+        },
+        "transformation": "No top-up of the statutory indemnities of D.Lgs. 151/2001 art. 34.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:45:18Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:45:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-anaste-leaves-and-end"
+        }
+      },
+      "military_recall": {
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "anaste-ccnl-2026-2028",
+              "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.anaste.com/download/?wpdmdl=11171",
+              "published_on": "2026-10-09",
+              "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+            },
+            "page": "49",
+            "section": "Art. 45 - Servizio militare o chiamata alle armi o servizi assimilati per legge",
+            "quote": "In caso di interruzione del servizio per chiamata alle armi, o all’espletamento di servizi assimilati per legge, ai sensi della normativa vigente, il rapporto di lavoro rimane sospeso per tutto il periodo e il lavoratore ha diritto alla conservazione del posto"
+          },
+          "transformation": "The clause keeps the job and sets no pay: the indemnity of L. 653/1940 is due by law, to every worker since C. Cost. 136/1984, two months whole and then the difference. DECLARED READING on the silence, as in the other agreements: the days stop the ferie and the ratei and stay in the TFR base.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T09:45:18Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T09:45:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-anaste-leaves-and-end"
+          }
+        }
+      },
+      "gender_violence": {
+        "employer_days": 30,
+        "employer_rate": "1",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "anaste-ccnl-2026-2028",
+              "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.anaste.com/download/?wpdmdl=11171",
+              "published_on": "2026-10-09",
+              "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+            },
+            "page": "55",
+            "section": "Art. 54 bis - Congedo per le donne vittime di violenza di genere",
+            "quote": "è riconosciuto il diritto di assentarsi dal lavoro per un periodo massimo di 120 giorni nell’arco di 3 anni. [...] le lavoratrici avranno diritto a percepire un’indennità pari al 100% delle voci fisse e continuative della retribuzione"
+          },
+          "transformation": "INPS pays the first 90 working days (art. 24 D.Lgs. 80/2015). DECLARED READING: the other 30 are working days too and the employer pays them, no law giving them to INPS: 60.08 a day at level 4, 1,802.42 in all. They count for the ferie, the 13th and the TFR.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T09:45:18Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T09:45:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-anaste-leaves-and-end"
           }
         }
       }
@@ -5008,25 +5252,244 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "istituzioni-servizi-socio-assistenziali-anaste-notice-text",
-            "title": "Art. 98 - Notice periods — istituzioni servizi socio assistenziali anaste",
-            "kind": "altro",
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+            "kind": "associazione",
             "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+          },
+          "page": "79-80",
+          "section": "Art. 98 - Termini del preavviso; Art. 99 c. 2",
+          "quote": "Livello 1 giorni 15 di calendario Livello 2 giorni 25 di calendario Livello 3 giorni 25 di calendario Livello 3s giorni 30 di calendario Livello 4 giorni 40 di calendario Livello 5 giorni 40 di calendario Livello 6 giorni 40 di calendario Livello 7 giorni 40 di calendario Livello 8 giorni 60 di calendario Livello 9 giorni 60 di calendario Livello 10 giorni 90 di calendario Quadri giorni 90 di calendario [...] I termini di preavviso decorrono dalla data di ricezione della comunicazione del recesso. [...] comprensiva dei ratei di 13° mensilità"
+        },
+        "transformation": "Calendar days by level, for a dismissal and a resignation, from the day the notice is received, that day included (DECLARED READING, as in the other contracts with the same words: 56.41 at level 4). The indemnity is on the pay of art. 68 with the ratei of the 13th; out of the TFR base (art. 99 c. 2). The end of an apprenticeship has the notice of the level (art. 22 c. 16, PDF p. 25: \"secondo quanto previsto dalla legge e dal presente CCNL\").",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:45:18Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:45:18Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-anaste-leaves-and-end"
+        }
+      },
+      "fixed_term_resignation": {
+        "bands": [],
+        "within_term": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "anaste-ccnl-2026-2028",
+              "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.anaste.com/download/?wpdmdl=11171",
+              "published_on": "2026-10-09",
+              "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+            },
+            "page": "80",
+            "section": "Art. 98 c. 4 - Termini del preavviso",
+            "quote": "Ove il dipendente receda dal contratto di lavoro senza preavviso, lo stesso sarà tenuto a corrispondere al datore di lavoro una somma corrispondente alla retribuzione dovuta per il periodo di preavviso omesso."
+          },
+          "transformation": "DECLARED READING: the clause names every contract, so a worker who leaves a fixed term before its end without a just cause owes the same terms, never past the end of the contract: at most 2,199.96 at level 4.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T09:45:18Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T09:45:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-anaste-leaves-and-end"
+          }
+        }
+      },
+      "apprentice_end_by_level": true
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "Q",
+          "10",
+          "9",
+          "8",
+          "7",
+          "6",
+          "5",
+          "4",
+          "3S",
+          "3",
+          "2",
+          "1"
+        ],
+        "hours": "3",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "anaste-ccnl-2026-2028",
+              "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.anaste.com/download/?wpdmdl=11171",
+              "published_on": "2026-10-09",
+              "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+            },
+            "page": "74",
+            "section": "Art. 91 c. 4 - Provvedimenti disciplinari",
+            "quote": "multa sino a 3 ore di normale retribuzione;"
+          },
+          "transformation": "Three hours of the normal pay, over 164 (art. 68). A suspension, \"sino a 10 giorni dal lavoro e dalla retribuzione\", is an unpaid absence.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T09:45:18Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T09:45:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-anaste-health-fund-and-withholdings"
+          }
+        }
+      }
+    ],
+    "board_prices": {
+      "meal": {
+        "periods": [
+          {
+            "valid_from": "2023-01-01",
+            "valid_until": null,
+            "value": "0.52",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
+                  "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+                },
+                "page": "68",
+                "section": "Art. 79 cc. 2 and 4 - Uso della mensa e dell’alloggio",
+                "quote": "In ogni caso l’importo non può essere inferiore ad Euro 0,52 per ciascun pasto ed ad Euro 10,33 mensili per l’alloggio."
+              },
+              "transformation": "The least the worker refunds for a meal; a higher price is the caller's (BoardTakenEvent.meal_price). Not pay: \"non costituiscono ad alcun titolo elemento della retribuzione\" (c. 4).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:45:18Z",
+                "effective_from": "2023-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:45:18Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-anaste-health-fund-and-withholdings"
+              }
+            }
+          }
+        ]
+      },
+      "lodging_month": {
+        "periods": [
+          {
+            "valid_from": "2023-01-01",
+            "valid_until": null,
+            "value": "10.33",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
+                  "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+                },
+                "page": "68",
+                "section": "Art. 79 cc. 2 and 4 - Uso della mensa e dell’alloggio",
+                "quote": "In ogni caso l’importo non può essere inferiore ad Euro 0,52 per ciascun pasto ed ad Euro 10,33 mensili per l’alloggio."
+              },
+              "transformation": "The least the worker refunds for a month of lodging.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:45:18Z",
+                "effective_from": "2023-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:45:18Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-anaste-health-fund-and-withholdings"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "190",
+        "years": 1,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "anaste-ccnl-2026-2028",
+              "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.anaste.com/download/?wpdmdl=11171",
+              "published_on": "2026-10-09",
+              "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+            },
+            "page": "57",
+            "section": "Art. 57 cc. 1 and 3 - Diritto allo studio",
+            "quote": "Il periodo massimo di permessi per il diritto allo studio è individuato - complessivamente, per quanto attiene al presente capo - in 190 ore annue individuali."
+          },
+          "transformation": "190 paid hours a year, with the 40 of the ECM of art. 59 c. 2 in them. DECLARED READING: whole in a part time, the clause being silent, 904.88 at level 4 for the 95 hours in question at half time. The shares of the staff and the certificates are checked by the firm.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T09:45:18Z",
+            "effective_from": "2026-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T09:45:18Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-anaste-leaves-and-end"
+          }
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+            "kind": "associazione",
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
             "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
           },
           "page": "80",
-          "section": "Art. 98 - Notice periods",
-          "quote": "Art. 98 Termini del preavviso 1. Fatte salve le ipotesi di giusta causa, il recesso dal rapporto di lavoro per licenziamento o in ipotgsi di dimissioni <k 79 del lavoratore dovrà essere comunicato nel rispetto dei seguenti termini di preavviso: Livello 1 giorni 15 di calendario Livello 2 giorni 25 di calendario Livello 3 giorni 25 di calendario Livello 3s giorni 30 di calendario Livello 4 giorni40 di calendario Livello 5 giorni 40 di calendario Livello 6 giorni 40 di calendario Livello 7 giorni 40 di calendario Livello 8 giorni 60 di calendario Livello 9 giorni 60 di calendario Livello 10 giorni 90 di calendario Quadri giorni 90 di calendario 2.1 termini di preavviso decorrono dalla data di ricezione della comunicazione del recesso. 3. In ipotesi di mancato preavviso, ai lavoratori sarà corrisposta un’indennita equivalente corrispondente, calcolata sulla base delle disposizioni di cui all’art. 68 del CCNL, comprensiva dei ratei di 13° mensilità, tale ultima ove dovuta, avuto riguardo a quanto statuito dall’art. 74, comma 2, del CCNL. 4. Ove il dipendente receda dal contratto di lavoro senza preavviso, lo stesso sarà tenuto a corrispondere al datore di lavoro una somma corrispondente alla retribuzione dovuta per il periodo di preavviso omesso. [...] Art. 99: - l’indennità sostitutiva del preavviso, di cui agli artt. 98 del CCNL;"
+          "section": "Art. 99 c. 2 - Trattamento di fine rapporto",
+          "quote": "sono escluse dalla quota annua della retribuzione utile ai fini del calcolo del trattamento di fine rapporto le seguenti somme: [...] - i compensi per lavoro straordinario e per lavoro festivo; [...] - l’indennità sostitutiva per ferie non godute, calcolata ai sensi del CCNL;"
         },
-        "transformation": "Level 3s is the agreement level 3S and Quadri is Q; calendar-day bands cover both causes without service thresholds.",
+        "transformation": "Overtime is out whatever its frequency, and so is the pay for work on a holiday (the bands of art. 55 c. 4 and art. 78 on holidays carry their own exclusion). The premiums for the night and for the Sunday are not in the closed list: the law decides, in when not occasional. DECLARED READING: \"lavoro festivo\" is not the Sunday, which art. 78 names apart (\"domenicale e/o festivo\"): 0.85 of TFR for a Sunday of eight hours at level 4.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-11T20:57:21Z",
-          "verified_at": "2026-12-11T20:57:21Z",
-          "verified_by": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:45:18Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:45:18Z",
           "verification_status": "verified",
-          "review_id": "2026-12-11-ai-notice-c-istituzioni-servizi-socio-assistenziali-anaste"
+          "review_id": "2026-12-27-ai-anaste-leaves-and-end"
         }
       }
     }

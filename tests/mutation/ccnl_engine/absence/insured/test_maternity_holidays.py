@@ -50,14 +50,15 @@ def _pay(ccnl_id: str, year: int = 2026) -> InsuredPay:
     [
         ("studi-professionali-confprofessioni", "232.90"),
         ("ced-assoced", "20.00"),
-        ("istituzioni-servizi-socio-assistenziali-anaste", "20.00"),
+        ("istituzioni-servizi-socio-assistenziali-anaste", "523.23"),
     ],
 )
 def test_may_day_reaches_daily_pay(ccnl_id: str, extra: str) -> None:
     """May: daily 3000/30 = 100, minus INPS 80 = 20 extra.
 
     Studi art. 113 first tops 2480 up to 90% of the month, 2700: 220, 7.10 a
-    day; the holiday takes the rest, 100 - 80 - 7.10 = 12.90.
+    day; the holiday takes the rest, 100 - 80 - 7.10 = 12.90.  ANASTE art. 46
+    c. 15 tops up to the month, 520, 16.77 a day: 3.23 more.
     """
     result = _pay(ccnl_id)
     assert result.indemnity == Decimal(2480)
@@ -207,7 +208,7 @@ def _october(ccnl_id: str) -> InsuredPay:
     [
         ("studi-professionali-confprofessioni", "248.28"),
         ("ced-assoced", "35.38"),
-        ("istituzioni-servizi-socio-assistenziali-anaste", "0"),
+        ("istituzioni-servizi-socio-assistenziali-anaste", "520.00"),
     ],
 )
 def test_a_sunday_holiday_is_topped_up_only_where_the_clause_says_so(
@@ -218,7 +219,8 @@ def test_a_sunday_holiday_is_topped_up_only_where_the_clause_says_so(
     Studi art. 110 c. 8 tops up "le festività", Sundays too: one daily quota
     3000/26 = 115.38, less the INPS 80 and the 7.10 of the 220 of art. 113
     = 28.28, 248.28 in all.  CED art. 157 covers "le festività" of the leave as
-    well: 115.38 - 80 = 35.38.  A clause without Sundays: nothing.
+    well: 115.38 - 80 = 35.38.  A clause without Sundays: nothing
+    beside the 520 of the month.
     """
     assert _october(ccnl_id).integration == Decimal(extra)
 
