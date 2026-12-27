@@ -823,6 +823,27 @@
           "Four hand-calculated travel amounts passed. Article 48 excludes installation workers from day-trip premium; their different role remains untested. The signed text does not specify a daily divisor; 26 is the existing engine reading and remains unverified."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-scatto-precision",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2024 renewal art. 45 pp. 4-5; checked 2026-12-27 12:22 CET",
+        "checked": [
+          "wood AS A B CS C D E three-decimal step amounts that mature from 1 January 2025"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+            "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+          }
+        ],
+        "findings": [
+          "Restored the seven three-decimal values. Historical and already-maxed cohort computation is not verified; both wood scatto census rows remain open."
+        ],
+        "outcome": "flagged"
       }
     ]
   },
@@ -876,7 +897,23 @@
             {
               "valid_from": "2025-01-01",
               "valid_until": null,
-              "value": "20.49"
+              "value": "20.494",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+                    "title": "Rinnovo CCNL Area Legno-Lapidei artigianato, 5 marzo 2024",
+                    "kind": "associazione",
+                    "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+                    "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+                  },
+                  "page": "4-5",
+                  "section": "Art. 45, 2024 renewal",
+                  "quote": "Gli importi degli scatti di anzianità che matureranno a far data 1° gennaio 2025 saranno i seguenti: AS: euro 20,494; -A: euro 18,944; - B: euro 16,879; -CS: euro 16,181; - Ci euro 15,329; - D: euro 14,296; - E: euro 13,522."
+                },
+                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents."
+              }
             }
           ]
         },
@@ -890,7 +927,23 @@
             {
               "valid_from": "2025-01-01",
               "valid_until": null,
-              "value": "18.94"
+              "value": "18.944",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+                    "title": "Rinnovo CCNL Area Legno-Lapidei artigianato, 5 marzo 2024",
+                    "kind": "associazione",
+                    "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+                    "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+                  },
+                  "page": "4-5",
+                  "section": "Art. 45, 2024 renewal",
+                  "quote": "Gli importi degli scatti di anzianità che matureranno a far data 1° gennaio 2025 saranno i seguenti: AS: euro 20,494; -A: euro 18,944; - B: euro 16,879; -CS: euro 16,181; - Ci euro 15,329; - D: euro 14,296; - E: euro 13,522."
+                },
+                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents."
+              }
             }
           ]
         },
@@ -904,7 +957,23 @@
             {
               "valid_from": "2025-01-01",
               "valid_until": null,
-              "value": "16.88"
+              "value": "16.879",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+                    "title": "Rinnovo CCNL Area Legno-Lapidei artigianato, 5 marzo 2024",
+                    "kind": "associazione",
+                    "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+                    "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+                  },
+                  "page": "4-5",
+                  "section": "Art. 45, 2024 renewal",
+                  "quote": "Gli importi degli scatti di anzianità che matureranno a far data 1° gennaio 2025 saranno i seguenti: AS: euro 20,494; -A: euro 18,944; - B: euro 16,879; -CS: euro 16,181; - Ci euro 15,329; - D: euro 14,296; - E: euro 13,522."
+                },
+                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents."
+              }
             }
           ]
         },
@@ -918,7 +987,23 @@
             {
               "valid_from": "2025-01-01",
               "valid_until": null,
-              "value": "16.18"
+              "value": "16.181",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+                    "title": "Rinnovo CCNL Area Legno-Lapidei artigianato, 5 marzo 2024",
+                    "kind": "associazione",
+                    "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+                    "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+                  },
+                  "page": "4-5",
+                  "section": "Art. 45, 2024 renewal",
+                  "quote": "Gli importi degli scatti di anzianità che matureranno a far data 1° gennaio 2025 saranno i seguenti: AS: euro 20,494; -A: euro 18,944; - B: euro 16,879; -CS: euro 16,181; - Ci euro 15,329; - D: euro 14,296; - E: euro 13,522."
+                },
+                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents."
+              }
             }
           ]
         },
@@ -932,7 +1017,23 @@
             {
               "valid_from": "2025-01-01",
               "valid_until": null,
-              "value": "15.33"
+              "value": "15.329",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+                    "title": "Rinnovo CCNL Area Legno-Lapidei artigianato, 5 marzo 2024",
+                    "kind": "associazione",
+                    "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+                    "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+                  },
+                  "page": "4-5",
+                  "section": "Art. 45, 2024 renewal",
+                  "quote": "Gli importi degli scatti di anzianità che matureranno a far data 1° gennaio 2025 saranno i seguenti: AS: euro 20,494; -A: euro 18,944; - B: euro 16,879; -CS: euro 16,181; - Ci euro 15,329; - D: euro 14,296; - E: euro 13,522."
+                },
+                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents."
+              }
             }
           ]
         },
@@ -946,7 +1047,23 @@
             {
               "valid_from": "2025-01-01",
               "valid_until": null,
-              "value": "14.30"
+              "value": "14.296",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+                    "title": "Rinnovo CCNL Area Legno-Lapidei artigianato, 5 marzo 2024",
+                    "kind": "associazione",
+                    "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+                    "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+                  },
+                  "page": "4-5",
+                  "section": "Art. 45, 2024 renewal",
+                  "quote": "Gli importi degli scatti di anzianità che matureranno a far data 1° gennaio 2025 saranno i seguenti: AS: euro 20,494; -A: euro 18,944; - B: euro 16,879; -CS: euro 16,181; - Ci euro 15,329; - D: euro 14,296; - E: euro 13,522."
+                },
+                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents."
+              }
             }
           ]
         },
@@ -960,7 +1077,23 @@
             {
               "valid_from": "2025-01-01",
               "valid_until": null,
-              "value": "13.52"
+              "value": "13.522",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+                    "title": "Rinnovo CCNL Area Legno-Lapidei artigianato, 5 marzo 2024",
+                    "kind": "associazione",
+                    "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+                    "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+                  },
+                  "page": "4-5",
+                  "section": "Art. 45, 2024 renewal",
+                  "quote": "Gli importi degli scatti di anzianità che matureranno a far data 1° gennaio 2025 saranno i seguenti: AS: euro 20,494; -A: euro 18,944; - B: euro 16,879; -CS: euro 16,181; - Ci euro 15,329; - D: euro 14,296; - E: euro 13,522."
+                },
+                "transformation": "Use the exact three-decimal monthly amount per newly matured biennial wood step, without rounding each step to cents."
+              }
             }
           ]
         },
@@ -6288,7 +6421,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "cbbe1b6e8f74795cd0a0f851b6c10de2a348570539beb7e7d500db70365d43c4",
+    "source_hash": "2f8ba8894e6f6ca764cb2825aaa1e28bd50c6068332cfbc97a9477d2015a01b6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
