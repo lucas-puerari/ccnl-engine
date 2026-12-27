@@ -179,6 +179,37 @@
             "review_id": "2026-12-27-ai-rubber-interruption"
           }
         }
+      },
+      {
+        "kind": "info",
+        "text": "TFR closed list, signed base Art. 57 PDF p. 87: the monthly minimum, substitute result bonus, retained shift premium and meal allowance enter; reimbursements do not. Caller-stated IndividualElement must mark its TFR relevance according to the clause. EUR 1,744.73 TFR base and EUR 1,764.73 gross at level I in January 2026 with EUR 80 shift retention, EUR 20 meal pay and EUR 20 expense reimbursement. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4. Transformation: listed elements enter the TFR base; other sums do not.",
+        "capability": "tfr",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b371-138012",
+              "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+              "kind": "cnel",
+              "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+              "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+            },
+            "page": "87",
+            "section": "Art. 57 c. 2",
+            "quote": "La retribuzione annua per la determinazione della quota TFR spettante è composta esclusivamente dai seguenti elementi retributivi: paga mensile o stipendio (minimo contrattuale, scatti di anzianità ed aumenti periodici di anzianità congelati, eventuali aumenti di merito, eventuale importo retributivo individuale, indennità di funzione per la qualifica dei quadri ed eventuali altre eccedenze sul minimo contrattuale); maggiorazioni per lavoro in turni avvicendati e \"ad personam\" per mantenimento della maggiorazione; premio di produzione nonché indennità sostitutiva del premio di risultato; cottimo o \"ad personam\"; compenso per lavoro discontinuo sino alle 48 ore settimanali; indennità di mensa; dagli elementi suindicati corrisposti a titolo di tredicesima mensilità e di indennità sostitutiva del preavviso."
+          },
+          "transformation": "Caller labels its historical or company-specific individual elements with tfr_relevant true only when Art. 57 lists them; EUR 20 reimbursement leaves EUR 1,744.73 base unchanged.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T16:07:28+01:00",
+            "effective_from": "2020-09-16",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T16:07:28+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-rubber-tfr-components"
+          }
+        }
       }
     ]
   },
@@ -1527,6 +1558,28 @@
         ],
         "findings": [
           "An hour paid while retained on site does not reduce regular pay; one hour recovered at normal rate adds EUR 9.33 at level I."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-tfr-components",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T16:07:28+01:00 with signed base Art. 57 PDF p. 87.",
+        "checked": [
+          "coverage.notes.12",
+          "census.termination_tfr_included_elements"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "At level I the monthly minimum and EUR 30 result substitute enter; EUR 80 shift retention and EUR 20 meal pay enter; EUR 20 expense reimbursement does not."
         ],
         "outcome": "confirmed"
       }
@@ -5565,7 +5618,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "200fe78b63aeb38e10b38d4832bd794fdabe99246eb1855123154918aba372b9",
+    "source_hash": "579d2aa8aef3fd6b40dd762174f8def35b357546c5435e4bc91514eb2a3c9526",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

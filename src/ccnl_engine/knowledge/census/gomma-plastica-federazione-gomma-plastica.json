@@ -1449,9 +1449,11 @@
       "discriminant": "included_elements",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 57 c. 2 variant included_elements and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_rubber_tfr_elements_text.py::test_shift_retention_and_meal_pay_enter_the_closed_tfr_base"
+      ],
+      "remediation": "Signed base Art. 57 PDF p. 87 closed list; caller labels its individual pay and reimbursements with TFR relevance. EUR 100 listed premium and mensa enter; EUR 20 reimbursement does not."
     },
     {
       "id": "termination_tfr_legacy_cohorts",
