@@ -1686,7 +1686,7 @@
           }
         ],
         "findings": [
-          "The clause pays 1/25 for a Sunday, coincident or compensatory rest day holiday unless it was moved. The caller must state the moved day; Epiphany for I with the EUR 30 substitute is EUR 65.79 if paid, no extra cash if moved."
+          "The clause pays 1/25 for a Sunday, coincident or compensatory rest day holiday «qualora non si proceda a spostamento». DECLARED: any actually moved holiday suppresses the extra quota; the caller records the move, independently of who requested it. The competing reading limits the exception to employer-initiated moves or requires a rest within the same month: neither condition appears on the page. I Epiphany with EUR 30 substitute: EUR 65.79 without a move, EUR 0 extra cash with a move (EUR 65.79 difference); ordinary pay and the actual substitute rest are unaffected. No permission is implied merely by a request without an actual move."
         ],
         "outcome": "confirmed"
       },
@@ -6902,7 +6902,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "831c2684e8cd39c2fbb25f03902b7863d33bbc6c5649534913da23a1c45a0fa2",
+    "source_hash": "69fe644a523fc2959a1e0cf3718f3f3e8df2356eb1514b7a8014830b782b7760",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9923,14 +9923,14 @@
           "section": "Art. 15 par. A c. 2",
           "quote": "In occasione della Pasqua, e comunque in coincidenza di una o più festività di cui alle lettere b) e c) del presente articolo tra di loro, o con la domenica, o con il giorno destinato al riposo compensativo, qualora non si proceda a spostamento, verrà corrisposto al lavoratore, in aggiunta alla retribuzione mensile, l'importo di 1/25 della retribuzione mensile, calcolata con riferimento agli elementi ed alle modalità di cui all'art. 19, comma 2."
         },
-        "transformation": "Pay one additional 1/25 of monthly pay when Easter or a listed holiday coincides with Sunday, another listed holiday, or a compensatory weekly rest day, unless the holiday is moved. The signed PDF p. 41 names the rest day expressly; the former on_rest_day=false dropped EUR 64.59 for a level I worker on a Tuesday 6 January 2026 rest. DECLARED READING: the caller states the employer's moved listed holiday as PeriodFacts.holidays_as_permit, which suppresses its extra daily quota while a compensatory rest day is granted outside this pay run. At level I in January 2026 that is EUR 65.79 instead of cash for Epiphany; without a move the quota remains paid. Art. 15 par. A also covers other holidays established in substitution or addition: 4 November cannot be inferred merely from these pages, but a caller-stated established holiday on a rest day qualifies for the same extra quota unless moved.",
+        "transformation": "Pay one additional 1/25 of monthly pay when Easter or a listed holiday coincides with Sunday, another listed holiday, or a compensatory weekly rest day, unless the holiday is moved. The signed PDF p. 41 names the rest day expressly; the former on_rest_day=false dropped EUR 64.59 for a level I worker on a Tuesday 6 January 2026 rest. DECLARED READING: the caller states an actually moved holiday as PeriodFacts.holidays_as_permit regardless of which party requested it; the text does not specify the mover or the month of the substitute rest. This suppresses the extra daily quota, not ordinary pay, while the actual substitute rest is recorded separately. At level I in January 2026 that is EUR 65.79 instead of cash for Epiphany; without a move the quota remains paid. Art. 15 par. A also covers other holidays established in substitution or addition: 4 November cannot be inferred merely from these pages, but a caller-stated established holiday on a rest day qualifies for the same extra quota unless moved.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-14T00:00:00Z",
+          "extraction_timestamp": "2026-12-27T19:31:34+01:00",
           "effective_from": "2021-04-12",
           "verified_by": "gpt-6-sol",
-          "verified_at": "2026-12-27T15:56:00+01:00",
+          "verified_at": "2026-12-27T19:31:34+01:00",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-rubber-moved-holiday"
         }

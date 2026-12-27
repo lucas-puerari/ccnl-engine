@@ -3,7 +3,7 @@
 When Epiphany falls on the Tuesday rest day, absent an employer-declared
 move, level I gets one extra daily quota including the EUR 30 result
 substitute: (EUR 1,614.73 + EUR 30) / 25 = EUR 65.79.
-The abolished 4 November is not a holiday of the closed list.
+The contract does not itself establish 4 November as a holiday; its future list is open.
 """
 
 from datetime import date

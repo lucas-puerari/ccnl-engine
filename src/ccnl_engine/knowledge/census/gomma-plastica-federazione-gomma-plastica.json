@@ -1372,7 +1372,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_rubber_rest_holiday_text.py::test_epiphany_on_tuesday_compensatory_rest",
         "tests/knowledge/ccnl_engine/compensation/test_rubber_rest_holiday_text.py::test_epiphany_moved_instead_of_paid_on_rest_day"
       ],
-      "remediation": "Signed base Art. 15 par. A c. 2, PDF p. 41: 'qualora non si proceda a spostamento, verrà corrisposto al lavoratore, in aggiunta alla retribuzione mensile, l'importo di 1/25 della retribuzione mensile'. DECLARED READING: the employer-stated moved holiday uses PeriodFacts.holidays_as_permit: no extra cash quota, while the employer grants the compensatory rest outside this month's pay. EUR 65.79 for level I Epiphany without a move, EUR 0 additional cash with the move."
+      "remediation": "Signed base Art. 15 par. A c. 2, PDF p. 41: 'qualora non si proceda a spostamento, verrà corrisposto al lavoratore, in aggiunta alla retribuzione mensile, l'importo di 1/25 della retribuzione mensile'. DECLARED READING: an actually moved holiday (regardless of who requested it) is recorded in PeriodFacts.holidays_as_permit: no extra cash quota; substitute rest is recorded separately, with no same-month condition in the clause. Alternative: only employer-initiated moves suppress the quota, although Art. 15 specifies no actor. EUR 65.79 for level I Epiphany without a move, EUR 0 additional cash with the move."
     },
     {
       "id": "sunday_holiday_holidays",
