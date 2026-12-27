@@ -1,7 +1,7 @@
 """The share of the tredicesima a compulsory maternity leave is paid at.
 
 ANASTE pays the rateo of a month the compulsory maternity leave alone makes
-accrue at 20% (art. 45 c. 23).  Level 4, hired on 1 January 2026:
+accrue at 20% (art. 46 c. 23).  Level 4, hired on 1 January 2026:
 
 - leave from March to July: 7 + 5 x 0.20 = 8 months, 1,068.07, also for
   the tredicesima computed alone on the state of November;
@@ -135,6 +135,7 @@ def _resigning(day: date) -> object:
     )
 
 
+@pytest.mark.census("istituzioni-servizi-socio-assistenziali-anaste")
 def test_the_ratei_settled_at_the_end_weigh_the_share() -> None:
     """Resigning on 30 September after the leave from March to July.
 

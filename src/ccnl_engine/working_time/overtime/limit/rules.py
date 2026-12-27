@@ -73,7 +73,7 @@ def limit_notices(
         limited = patterned or not limits.elastic_patterned_only
         share = limits.elastic_share if limited else None
         return _yearly(event, limits, limits.elastic_hours, share)
-    if event.kind is OvertimeKind.SUPPLEMENTARY:
+    if event.kind in {OvertimeKind.SUPPLEMENTARY, OvertimeKind.SUPPLEMENTARY_NIGHT}:
         hours, share = limits.supplementary_hours, limits.supplementary_share
         return _yearly(event, limits, hours, share)
     return _overtime(event, limits)

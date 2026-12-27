@@ -202,6 +202,12 @@ def _part_time(before: str | None, kind: OvertimeKind) -> OvertimeEvent:
     ("kind", "last", "code", "word"),
     [
         (OvertimeKind.SUPPLEMENTARY, 30, SUPPLEMENTARY_LIMIT_PASSED, "supplementary"),
+        (
+            OvertimeKind.SUPPLEMENTARY_NIGHT,
+            30,
+            SUPPLEMENTARY_LIMIT_PASSED,
+            "supplementary",
+        ),
         (OvertimeKind.ELASTIC_INCREASE, 50, ELASTIC_LIMIT_PASSED, "elastic"),
         (
             OvertimeKind.ELASTIC_INCREASE_SHORT_NOTICE,
