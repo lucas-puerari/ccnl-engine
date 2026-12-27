@@ -476,10 +476,10 @@
     {
       "id": "disciplinary_suspension",
       "variant": "unpaid",
-      "clause": "Art. 49",
+      "clause": "Art. 49 c. 1(c)",
       "text": 0,
-      "page": 73,
-      "quote": "la sospensione dal servizio e dal trattamento economico per un periodo non supe-\n                  riore a 10 giorni;",
+      "page": 123,
+      "quote": "la sospensione dal servizio e dal trattamento economico per un periodo non superiore a 10 giorni",
       "requirement_ids": [
         "disciplinary_suspension_unpaid"
       ]

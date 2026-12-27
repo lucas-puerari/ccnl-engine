@@ -21,6 +21,22 @@ from tests.knowledge.ccnl_engine.compensation.test_abi_tables_and_hours_text imp
 pytestmark = pytest.mark.census("bancari-abi")
 
 
+def test_a_disciplinary_suspension_withholds_one_day() -> None:
+    """Art. 49 c. 1(c), p. 123: one unpaid day; 13 * 2742.34 / 360 = EUR 99.03."""
+    day = date(2026, 3, 12)
+    suspension = AbsenceEvent(
+        day,
+        Decimal("7.4"),
+        end_date=day,
+        working_days=1,
+        suspends_accrual=False,
+        no_pay_due=True,
+        reason="disciplinary_suspension",
+    )
+    result = _run("3A1", PayrollRun.regular(2026, 3), suspension)
+    assert result.unpaid_absence_deduction == Decimal("99.03")
+
+
 @pytest.mark.parametrize(
     ("hours", "days", "expected"),
     [("1", None, "13.38"), ("7.4", 1, "99.03")],

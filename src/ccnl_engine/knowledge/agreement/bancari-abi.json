@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "387335de1dba209fd7c755ded1ac50aa632f41f09be1f2b8e10d062e27e5add2",
+    "source_hash": "524281026fe376b2ef3088ba23fefdebf69cbfec5c09a001c06cb60da1c2b69a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4515,6 +4515,28 @@
         ],
         "findings": [
           "22 days apply after 5 years, not at exactly 5; 25 days after 10, not at exactly 10. The 3A4 and quadri exceptions remain open."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-disciplinary-suspension",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules",
+          "census.disciplinary_suspension_unpaid"
+        ],
+        "scope": "Compared the one-day suspension deduction with art. 49 c. 1(c) at 2026-12-27T17:21:57+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "One 3A1 unpaid day deducts EUR 99.03; the signed maximum is ten days and the caller remains responsible for not entering a longer sanction."
         ],
         "outcome": "flagged"
       }

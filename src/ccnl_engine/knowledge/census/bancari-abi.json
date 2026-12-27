@@ -628,15 +628,17 @@
       "institute": "disciplinary_suspension",
       "variant": "unpaid",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 49"
+        "document_id": "cnel-221747",
+        "section": "Art. 49 c. 1(c), signed PDF p. 123"
       },
       "discriminant": "unpaid",
-      "rule": "ccnl/bancari-abi:disciplinary_suspension",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.absence_rules",
       "calculation": "disciplinary_suspension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate unpaid disciplinary suspension up to ten days. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_unpaid_hours_text.py::test_a_disciplinary_suspension_withholds_one_day"
+      ],
+      "remediation": "Signed art. 49 c. 1(c), p. 123: \"la sospensione dal servizio e dal trattamento economico per un periodo non superiore a 10 giorni\". AbsenceEvent.reason disciplinary_suspension and no_pay_due withholds the day at the common hourly rate. The ten-day statutory cap is not validated by the engine; caller must state a lawful sanction."
     },
     {
       "id": "domestic_violence_leave_accrual",
