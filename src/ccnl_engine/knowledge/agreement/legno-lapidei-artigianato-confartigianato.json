@@ -1225,7 +1225,7 @@
           }
         ],
         "findings": [
-          "Checked: wood-only 5% of tabellare piecework floor; stone numeric levels have no wood floor."
+          "Art. 46 applies only to wood operai: tariffs guarantee a normally capable worker at least 5% of tabellare; the group's average at or above 5% presumes this met. An individual shortfall is topped up only when independent of their capacity and will. Caller must attest those conditions before submitting piecework hours and shortfall; the numeric stone ladder does not have this clause. On wood D January 2026 EUR 1,639.71, 5% is EUR 81.99 per full month of qualifying piecework; no automatic change for a nonqualifying worker."
         ],
         "outcome": "confirmed"
       },
@@ -9166,7 +9166,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "db5a2559c0003ffc78e58da6387f35b7ade7721b4d23fb7af266f548e87f4565",
+    "source_hash": "67e0d5bd0640d7c20e967a4be9f63eb04c0d4ee5ec268c12b8ea7f920cafeca8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13977,7 +13977,7 @@
           "section": "Art. 46, Lavoro a cottimo per il Settore Legno, Arredamento, Mobili",
           "quote": "Le tariffe di cottimo devono essere fissate dall'impresa in modo di garantire all'operaio di normale capacità ed operosità il conseguimento di un utile di cottimo non inferiore al 5% del minimo di paga tabellare."
         },
-        "transformation": "Only wood levels (letter codes) have a 5% minimum of the tabellare per hour for the hours actually on piecework; numeric stone levels have no floor from this wood-only article. The piecework event supplies hours and profit; pay the difference if profit is below the floor.",
+        "transformation": "Only wood levels (letter codes) have a 5% minimum of the tabellare per hour for the hours actually on piecework; numeric stone levels have no floor from this wood-only article. The caller must supply a piecework event only for a wood operaio and attest normal capacity, the group's average presumption, and that any individual shortfall is independent of the worker's capacity and will; then the event supplies hours and profit and the engine pays the difference below the floor. Absent those eligibility facts there is no automatic top-up (wood D EUR 81.99 for 174 qualifying hours at zero profit, versus EUR 0 if ineligible).",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
