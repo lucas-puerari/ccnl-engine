@@ -1879,10 +1879,10 @@
     {
       "id": "termination_bonus",
       "variant": "justified_employee",
-      "clause": "Art. 88 comma 4",
-      "text": 0,
-      "page": 124,
-      "quote": "con anzianità fino a 10 anni di effettivo servizio 4 mensilità;",
+      "clause": "Art. 88 c. 4",
+      "text": 5,
+      "page": 217,
+      "quote": "con anzianità fino a 10 anni di effettivo servizio 4",
       "requirement_ids": [
         "termination_bonus_justified_employee"
       ]
@@ -2209,10 +2209,10 @@
     {
       "id": "training",
       "variant": "unpaid_hours",
-      "clause": "Art. 80 comma 3",
-      "text": 0,
-      "page": 116,
-      "quote": "le residue 13 non retribuite",
+      "clause": "Art. 80 c. 3",
+      "text": 5,
+      "page": 201,
+      "quote": "le residue 13 non retribuite (18 fino al 31 dicembre 2023), da svolgere fuori dal normale orario di lavoro",
       "requirement_ids": [
         "training_unpaid_hours"
       ]
@@ -2220,10 +2220,10 @@
     {
       "id": "training_pay",
       "variant": "extra_thirteen_hours",
-      "clause": "Art. 16",
-      "text": 3,
-      "page": 34,
-      "quote": "un ulteriore “pacchetto” di 26 ore annuali, di cui 8 13 retribuite (8 fino\nal 31 dicembre 2023)",
+      "clause": "Art. 80 c. 3",
+      "text": 5,
+      "page": 201,
+      "quote": "un ulteriore “pacchetto” di 26 ore annuali, di cui 13 retribuite {8 fino al 31 dicembre 2023)",
       "requirement_ids": [
         "training_pay_extra_thirteen_hours"
       ]

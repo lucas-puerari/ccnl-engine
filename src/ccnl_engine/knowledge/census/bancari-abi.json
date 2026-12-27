@@ -2576,15 +2576,15 @@
       "institute": "termination_bonus",
       "variant": "justified_employee",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 88 comma 4"
+        "document_id": "cnel-221747",
+        "section": "Art. 88 c. 4, signed PDF p. 217"
       },
       "discriminant": "justified_employee",
       "rule": "ccnl/bancari-abi:termination_bonus",
       "calculation": "termination_bonus",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay four months or six months salary plus substitute notice on justified employee resignation. Add variant-specific test."
+      "remediation": "Signed Art. 88 c. 4, PDF p. 217: \"con anzianità fino a 10 anni di effettivo servizio 4\". Four monthly salaries up to ten years, six after, plus employer-scale notice indemnity when the worker resigns with just cause; unimplemented."
     },
     {
       "id": "termination_notice_acri_1994_three_months",
@@ -3033,15 +3033,15 @@
       "institute": "training_pay",
       "variant": "extra_thirteen_hours",
       "source": {
-        "document_id": "accordo-rinnovo-abi-2023",
-        "section": "Art. 16"
+        "document_id": "cnel-221747",
+        "section": "Art. 80 c. 3, signed PDF p. 201"
       },
       "discriminant": "extra_thirteen_hours",
       "rule": "ccnl/bancari-abi:training_pay",
       "calculation": "training_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay 13 of the supplementary 26 annual training hours from 2024; model training attendance and collect test."
+      "remediation": "Signed Art. 80 c. 3, PDF p. 201: \"un ulteriore “pacchetto” di 26 ore annuali, di cui 13 retribuite {8 fino al 31 dicembre 2023)\". The 2024+ 26-hour package has 13 paid hours during work and 13 unpaid hours outside normal working time; the paid half still needs a wage-preservation test."
     },
     {
       "id": "training_pay_part_time_excess_hours",
@@ -3063,15 +3063,15 @@
       "institute": "training",
       "variant": "unpaid_hours",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 80 comma 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 80 c. 3, signed PDF p. 201"
       },
       "discriminant": "unpaid_hours",
       "rule": "ccnl/bancari-abi:training",
       "calculation": "training",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Track thirteen unpaid training hours outside regular hours. Add variant-specific test."
+      "remediation": "Signed Art. 80 c. 3, PDF p. 201: \"le residue 13 non retribuite (18 fino al 31 dicembre 2023), da svolgere fuori dal normale orario di lavoro\". These 13 training hours are outside the normal schedule and unpaid, not 13 deductions from ordinary monthly pay; computation and a boundary test are still absent."
     },
     {
       "id": "transport_allowance_city_over_200000",
