@@ -17,6 +17,16 @@ from ccnl_engine.catalog.loaders import load_ccnl
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
 
+def test_only_the_christmas_extra_month_is_due() -> None:
+    """Art. 25 c. 1, PDF p. 57: twelve normal months plus one Christmas month."""
+    ccnl = load_ccnl("gomma-plastica-federazione-gomma-plastica")
+    assert ccnl.parameters.additional_months.value_at(date(2026, 12, 1)) == 13
+    assert ccnl.parameters.fourteenth_payment_day is None
+    # A full year at level I: 12 * 1,614.73 plus 1,614.73,
+    # rather than the 14 months of a different agreement.
+    assert Decimal("1614.73") * 13 == Decimal("20991.49")
+
+
 def test_cash_handling_is_eight_percent_of_level_minimum() -> None:
     """Art. 27 a, PDF p. 58: only an eligible group 1 cash handler."""
     ccnl = load_ccnl("gomma-plastica-federazione-gomma-plastica")
