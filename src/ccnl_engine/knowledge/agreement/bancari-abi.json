@@ -1909,7 +1909,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "b4613425e62f294987867aa09192c86e1ddd461c57590b3fa237de3489d49878",
+    "source_hash": "2867854e1ae0b6d934bf3b600fd2abff3179e5be146239371a3ee59b01bca90f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5061,6 +5061,29 @@
         ],
         "findings": [
           "The prior provenance cited an unsigned source and a conditional travel clause as if it were an unconditional amount; the 1e2A level actually has EUR 62.75 for centres up to 200,000. Travel row remains unverified."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-fund-renewal-audit",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.solidarity_fund_employee_contribution",
+          "census.solidarity_fund_employer_ordinary_contribution",
+          "census.solidarity_fund_employer_additional_contribution"
+        ],
+        "scope": "Compared three open fund contribution rows with signed renewal art. 6 p. 14 at 2026-12-27T18:10:45+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022",
+            "sha256": "144b070a9c43abad31923ad7932a6cf39dd5c1cd591138546b15b87059e096d2"
+          }
+        ],
+        "findings": [
+          "Ordinary rate is 0.2% split two-thirds employer, one-third employee on pensionable wages; additional employer rate is at least 1.5% of lost wages when eligible. Effective legal fund rate and implementation remain open."
         ],
         "outcome": "flagged"
       }
