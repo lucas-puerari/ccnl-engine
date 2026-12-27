@@ -2095,6 +2095,21 @@
         "checked": [
           "parameters.una_tantum"
         ]
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-supplementary-cap",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Complete arts. 53(c) p. 51 and wood 29 p. 32: 25% of annual ordinary hours and separate overtime limit.",
+        "outcome": "confirmed",
+        "sources": [],
+        "findings": [
+          "Keep declared full-time 40 x 52 x 25% = 520 supplementary hours; alternative part-timer 20 x 52 x 25% = 260 hours, EUR 245.01 in 10% wood D premiums for 260 hours. Ordinary annual hours net of leave are another interpretation. Art. 29 caps wood genuine overtime separately at 250 hours; do not strip earned pay when a cap is exceeded."
+        ],
+        "checked": [
+          "work_rules.time_supplements.annual_limits"
+        ]
       }
     ]
   },
@@ -9203,7 +9218,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "6db6725ae1bf4ffadf91b24f27ec6c98dc25f6388ac9b54849273b59dc7f15d2",
+    "source_hash": "782a7a91b84807ebcc82aa4729a6c6d28a87c8de97c70138eec15094a4d1599e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9225,7 +9240,7 @@
             "section": "Art. 53, lett. c, lavoro supplementare",
             "quote": "è consentita, con il consenso del lavoratore, la prestazione di lavoro supplementare fino al raggiungimento del 25% del normale orario di lavoro annuo."
           },
-          "transformation": "Forty normal weekly hours (arts. 27 and 27 bis) over 52 weeks yields 2080 annual hours; 25% is 520 supplementary hours in a year. Crossing that cap raises a notice, not forfeiture of pay for hours actually worked.",
+          "transformation": "DECLARED READING: forty full-time weekly hours over 52 weeks (arts. 27, 27 bis) gives 2080 annual hours, 25% = 520 supplementary hours. The other reading uses a part-timer's own annual agreed hours (20 x 52 x 25% = 260), or annual hours net of leave and holidays. For 260 extra wood D hours the 10% premium is EUR 245.01 (EUR 1639.71 / 174 x 10% x 260); actual hours remain payable either way. Art. 29 p. 32 separately caps genuine wood overtime at 250 hours a year, not art. 53 supplementary hours. Crossing a cap raises a notice, not forfeiture of pay for worked hours.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -11610,7 +11625,7 @@
                 "section": "Art. 53, lett. c, lavoro supplementare",
                 "quote": "è consentita, con il consenso del lavoratore, la prestazione di lavoro supplementare fino al raggiungimento del 25% del normale orario di lavoro annuo."
               },
-              "transformation": "Forty normal weekly hours (arts. 27 and 27 bis) over 52 weeks yields 2080 annual hours; 25% is 520 supplementary hours in a year. Crossing that cap raises a notice, not forfeiture of pay for hours actually worked.",
+              "transformation": "DECLARED READING: forty full-time weekly hours over 52 weeks (arts. 27, 27 bis) gives 2080 annual hours, 25% = 520 supplementary hours. The other reading uses a part-timer's own annual agreed hours (20 x 52 x 25% = 260), or annual hours net of leave and holidays. For 260 extra wood D hours the 10% premium is EUR 245.01 (EUR 1639.71 / 174 x 10% x 260); actual hours remain payable either way. Art. 29 p. 32 separately caps genuine wood overtime at 250 hours a year, not art. 53 supplementary hours. Crossing a cap raises a notice, not forfeiture of pay for worked hours.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
