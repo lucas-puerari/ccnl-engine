@@ -11,6 +11,8 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.events import DisciplinaryFineEvent
+from tests.knowledge.ccnl_engine.support import regular_period
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
@@ -22,6 +24,18 @@ def test_fine_at_three_hours_and_three_days_suspension() -> None:
     assert len(rules.fine_caps) == 1
     assert rules.fine_caps[0].hours == Decimal(3)
     assert Decimal("1614.73") / 173 * rules.fine_caps[0].hours > Decimal(28)
+
+
+def test_fine_above_three_hours_is_withheld_only_to_the_cap() -> None:
+    """Art. 52 c. 1, PDF p. 83: three hours of 1,614.73 / 173 is 28.00."""
+    result = regular_period(
+        ccnl_id="gomma-plastica-federazione-gomma-plastica",
+        level_code="I",
+        events=(DisciplinaryFineEvent(date(2026, 1, 15), Decimal(50)),),
+    )
+    assert [
+        d.amount for d in result.decisions if d.reason_code == "disciplinary_fine_withheld"
+    ] == [Decimal("28.00")]
 
 
 def test_non_shift_night_categories() -> None:
