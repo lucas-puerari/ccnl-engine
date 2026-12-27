@@ -2421,6 +2421,22 @@
           "Art. 2 c. 26 sets fixed-term retention to one quarter of contract duration (max six months); Art. 39 c. 9 ties sick pay to the retention limits 'sopra indicati'. Declared worker-favourable reference to the limits immediately above in Art. 39 c. 8 rather than importing Art. 2's cap into pay. Under the alternative a D sick day 92 in a 12-month fixed term could lose EUR 55.44 daily after the three-month job-retention cap, if employment has actually ended; declared reading never overrides a real contract end. No engine payout on unstated facts."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-safety-day-paid-reading",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read whole signed 2025 renewal Title V A p. 13 and 2023 renewal Art. 41 par. A c. 11 p. 18 at 2026-12-27T18:59:20+01:00; settle 2-notes-and-rows 42.",
+        "checked": [
+          "census.safety_day_rlssa_extra_permit_2026_2028"
+        ],
+        "sources": [],
+        "findings": [
+          "The 2025 'apposito permesso' does not expressly say paid; 2023 Art. 41 calls the ordinary RLSSA permit 'permesso retribuito'. Declared worker-favourable paid permission rather than the alternative unpaid new permit. I eight ordinary hours: EUR 74.67 preserved versus EUR 0 unpaid, EUR 74.67 difference; no additional EUR 74.67 wage and no fixed hours in the clause."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -6836,7 +6852,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "f3e780a85ca139434f49902a74ca918d18fb6a9618d17e6c684c2236fd8e8846",
+    "source_hash": "0bc355154a8aad116876a72c84230583957e03e3f4c0ea5ad6232fcca77c89f6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
