@@ -52,15 +52,15 @@
       "institute": "annual_leave",
       "variant": "part_time_current_rate",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 37(2)(a), vacation pay after schedule conversion"
+        "document_id": "cnel-221747",
+        "section": "Art. 38 c. 2(a), signed PDF p. 93"
       },
       "discriminant": "part_time_current_rate",
-      "rule": "ccnl/bancari-abi:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Pay vacation at the compensation rate current on the date taken after full-time/part-time conversion; separately prorate vertical days; test midyear conversion."
+      "remediation": "Art. 38 c. 2(a), signed PDF p. 93: 'Per i giorni di ferie goduti durante la prestazione a tempo parziale la lavoratrice/lavoratore interessato continuerà ad essere compensato con la misura retributiva corrente al momento in cui fruisce delle ferie.' A part-time termination in March pays EUR 82.52 for the month's unused leave at the current half-time rate (test_abi_part_time_current_rate_text.py); taking leave after a midyear conversion is not yet demonstrated and vertical leave-day proportionality is still wrong. Do not mark implemented yet."
     },
     {
       "id": "annual_leave_part_time_vertical",

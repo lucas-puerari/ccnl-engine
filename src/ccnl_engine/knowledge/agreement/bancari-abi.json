@@ -1909,7 +1909,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "4550fcae24c78354664371199b521a1afa10b1e90eba4404fea507bb32edf8c3",
+    "source_hash": "f6f3252285d09299a967faca80dc66af11d41c9ddcac2996a5629cd0dc19e9c5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5232,6 +5232,27 @@
         ],
         "findings": [
           "Both clauses have an existing census row; annual meetings permit up to three, semiannual meetings three or four per union depending on 300-worker threshold. No computed entitlement yet."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-part-time-current-leave",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.annual_leave_part_time_current_rate"
+        ],
+        "scope": "Compared signed art. 38 c. 2(a), PDF p. 93, with half-time termination pay at 2026-12-27T18:32:08+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "One month of half-time unused leave at 3A1 pays EUR 82.52; midyear schedule conversion and leave taken are not tested, so the row stays unverified."
         ],
         "outcome": "flagged"
       }
