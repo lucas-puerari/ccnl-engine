@@ -49,6 +49,29 @@ def test_only_a_stated_eligible_role_after_the_cutoff_activates() -> None:
     ) == ("G", 12, None)
 
 
+def test_immediate_i_passage_does_not_need_a_level_start() -> None:
+    """The level-I closure applies on its day, not after a tenure period."""
+    worker = Employment(
+        ccnl_id=_CCNL.meta.ccnl_id,
+        level_code="I",
+        roles=frozenset({"produzione_aiuto_esecutivo"}),
+        contract_type=Permanent(),
+    )
+    before = with_role_transitions(_CCNL, worker, date(2028, 11, 1))
+    assert before.level_by_code("I").transition_to is None
+    ready = with_role_transitions(_CCNL, worker, date(2028, 12, 1))
+    level = ready.level_by_code("I")
+    assert (
+        level.transition_to,
+        level.transition_by,
+        level.transition_after_months,
+    ) == (
+        "H",
+        date(2028, 12, 1),
+        None,
+    )
+
+
 def test_missing_start_and_conflicting_jobs_cannot_be_priced() -> None:
     """No provisional minimum when the job or tenure cannot be selected."""
     worker = _worker(frozenset({"carrellista_logistica"}), None)

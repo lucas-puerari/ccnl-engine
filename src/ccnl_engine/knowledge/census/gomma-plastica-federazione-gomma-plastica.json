@@ -1713,11 +1713,19 @@
         "section": "Art. 4 par. C, PDF p. 26"
       },
       "discriminant": "level_i_removed_2028",
-      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels.base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels.I.role_transitions",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed 2025 renewal, Art. 4 par. C, PDF p. 26: \"A far data dal 1° dicembre 2028 sarà eliminato il livello I nelle aree di produzione e delle funzioni integrate trasversali. Pertanto, le posizioni di “addetti/e a lavori di preparazione”, “aiuto esecutivo” per l’area produzione e le posizioni di “addetto/a a lavori non rientranti nel ciclo produttivo”, “addetto/a al prelievo e consegna di documenti” e “addetto/a all’archivio” saranno inquadrati nel livello H.\" Eligible I to H on 1 December 2028: EUR 1,722.57 versus EUR 1,916.08, difference EUR 193.51 monthly; no automatic role-based promotion yet."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_level_i_2028_text.py::test_only_five_named_i_positions_advance_in_december[preparation]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_level_i_2028_text.py::test_only_five_named_i_positions_advance_in_december[assistant]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_level_i_2028_text.py::test_only_five_named_i_positions_advance_in_december[non-production]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_level_i_2028_text.py::test_only_five_named_i_positions_advance_in_december[documents]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_level_i_2028_text.py::test_only_five_named_i_positions_advance_in_december[archive]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_level_i_2028_text.py::test_only_five_named_i_positions_advance_in_december[before-cutoff]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_level_i_2028_text.py::test_only_five_named_i_positions_advance_in_december[other-job]"
+      ],
+      "remediation": "Signed 2025 renewal, Art. 4 par. C, PDF p. 26: \"A far data dal 1° dicembre 2028 sarà eliminato il livello I nelle aree di produzione e delle funzioni integrate trasversali. Pertanto, le posizioni di “addetti/e a lavori di preparazione”, “aiuto esecutivo” per l’area produzione e le posizioni di “addetto/a a lavori non rientranti nel ciclo produttivo”, “addetto/a al prelievo e consegna di documenti” e “addetto/a all’archivio” saranno inquadrati nel livello H.\" The five caller-stated roles are promoted immediately from December 2028: EUR 1,916.08 instead of EUR 1,722.57, EUR 193.51 monthly minimum difference. A complete December 2028 payroll remains blocked by missing 2028 statutory tax tables; classification pricing is tested separately."
     }
   ]
 }

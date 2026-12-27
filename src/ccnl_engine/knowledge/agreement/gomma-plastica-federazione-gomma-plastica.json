@@ -1849,6 +1849,28 @@
           "From January 2027 an eligible H logistics forklift operator moves to G after twelve completed months at H; an unstated role has no automatic passage."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-i-level-closure",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Level I eliminated for five named roles from December 2028, signed renewal PDF p. 26.",
+        "checked": [
+          "levels.I.role_transitions",
+          "census.classification_level_i_removed_2028"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "The signed renewal specifies five positions from December 2028, not all level I workers; the struck-through January 2021 passage is superseded."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -2709,7 +2731,164 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "produzione_lavori_preparazione",
+          "to": "H",
+          "from_day": "2028-12-01",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "filctem-rinnovo-2025",
+                "title": "Signed renewal of 10 December 2025, 2026-2028",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+                "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+              },
+              "page": "26",
+              "section": "Art. 4 par. C - Eliminazione del livello I nelle aree indicate",
+              "quote": "A far data dal 1° dicembre 2028 sarà eliminato il livello I nelle aree di produzione e delle funzioni integrate trasversali. Pertanto, le posizioni di “addetti/e a lavori di preparazione”, “aiuto esecutivo” per l’area produzione e le posizioni di “addetto/a a lavori non rientranti nel ciclo produttivo”, “addetto/a al prelievo e consegna di documenti” e “addetto/a all’archivio” saranno inquadrati nel livello H."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T17:07:59+01:00",
+              "effective_from": "2028-12-01",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T17:07:59+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-i-level-closure"
+            },
+            "transformation": "The five explicitly named positions in production and integrated transversal functions are caller-stated role codes; from 1 December 2028 each moves from I to H immediately. Signed minima: I EUR 1,722.57 and H EUR 1,916.08, a monthly EUR 193.51 increase. A worker outside the five positions stays at the stated level; no other I position is inferred."
+          }
+        },
+        {
+          "role": "produzione_aiuto_esecutivo",
+          "to": "H",
+          "from_day": "2028-12-01",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "filctem-rinnovo-2025",
+                "title": "Signed renewal of 10 December 2025, 2026-2028",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+                "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+              },
+              "page": "26",
+              "section": "Art. 4 par. C - Eliminazione del livello I nelle aree indicate",
+              "quote": "A far data dal 1° dicembre 2028 sarà eliminato il livello I nelle aree di produzione e delle funzioni integrate trasversali. Pertanto, le posizioni di “addetti/e a lavori di preparazione”, “aiuto esecutivo” per l’area produzione e le posizioni di “addetto/a a lavori non rientranti nel ciclo produttivo”, “addetto/a al prelievo e consegna di documenti” e “addetto/a all’archivio” saranno inquadrati nel livello H."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T17:07:59+01:00",
+              "effective_from": "2028-12-01",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T17:07:59+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-i-level-closure"
+            },
+            "transformation": "The five explicitly named positions in production and integrated transversal functions are caller-stated role codes; from 1 December 2028 each moves from I to H immediately. Signed minima: I EUR 1,722.57 and H EUR 1,916.08, a monthly EUR 193.51 increase. A worker outside the five positions stays at the stated level; no other I position is inferred."
+          }
+        },
+        {
+          "role": "funzioni_integrate_lavori_non_produttivi",
+          "to": "H",
+          "from_day": "2028-12-01",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "filctem-rinnovo-2025",
+                "title": "Signed renewal of 10 December 2025, 2026-2028",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+                "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+              },
+              "page": "26",
+              "section": "Art. 4 par. C - Eliminazione del livello I nelle aree indicate",
+              "quote": "A far data dal 1° dicembre 2028 sarà eliminato il livello I nelle aree di produzione e delle funzioni integrate trasversali. Pertanto, le posizioni di “addetti/e a lavori di preparazione”, “aiuto esecutivo” per l’area produzione e le posizioni di “addetto/a a lavori non rientranti nel ciclo produttivo”, “addetto/a al prelievo e consegna di documenti” e “addetto/a all’archivio” saranno inquadrati nel livello H."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T17:07:59+01:00",
+              "effective_from": "2028-12-01",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T17:07:59+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-i-level-closure"
+            },
+            "transformation": "The five explicitly named positions in production and integrated transversal functions are caller-stated role codes; from 1 December 2028 each moves from I to H immediately. Signed minima: I EUR 1,722.57 and H EUR 1,916.08, a monthly EUR 193.51 increase. A worker outside the five positions stays at the stated level; no other I position is inferred."
+          }
+        },
+        {
+          "role": "funzioni_integrate_documenti",
+          "to": "H",
+          "from_day": "2028-12-01",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "filctem-rinnovo-2025",
+                "title": "Signed renewal of 10 December 2025, 2026-2028",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+                "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+              },
+              "page": "26",
+              "section": "Art. 4 par. C - Eliminazione del livello I nelle aree indicate",
+              "quote": "A far data dal 1° dicembre 2028 sarà eliminato il livello I nelle aree di produzione e delle funzioni integrate trasversali. Pertanto, le posizioni di “addetti/e a lavori di preparazione”, “aiuto esecutivo” per l’area produzione e le posizioni di “addetto/a a lavori non rientranti nel ciclo produttivo”, “addetto/a al prelievo e consegna di documenti” e “addetto/a all’archivio” saranno inquadrati nel livello H."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T17:07:59+01:00",
+              "effective_from": "2028-12-01",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T17:07:59+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-i-level-closure"
+            },
+            "transformation": "The five explicitly named positions in production and integrated transversal functions are caller-stated role codes; from 1 December 2028 each moves from I to H immediately. Signed minima: I EUR 1,722.57 and H EUR 1,916.08, a monthly EUR 193.51 increase. A worker outside the five positions stays at the stated level; no other I position is inferred."
+          }
+        },
+        {
+          "role": "funzioni_integrate_archivio",
+          "to": "H",
+          "from_day": "2028-12-01",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "filctem-rinnovo-2025",
+                "title": "Signed renewal of 10 December 2025, 2026-2028",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+                "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+              },
+              "page": "26",
+              "section": "Art. 4 par. C - Eliminazione del livello I nelle aree indicate",
+              "quote": "A far data dal 1° dicembre 2028 sarà eliminato il livello I nelle aree di produzione e delle funzioni integrate trasversali. Pertanto, le posizioni di “addetti/e a lavori di preparazione”, “aiuto esecutivo” per l’area produzione e le posizioni di “addetto/a a lavori non rientranti nel ciclo produttivo”, “addetto/a al prelievo e consegna di documenti” e “addetto/a all’archivio” saranno inquadrati nel livello H."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T17:07:59+01:00",
+              "effective_from": "2028-12-01",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T17:07:59+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-i-level-closure"
+            },
+            "transformation": "The five explicitly named positions in production and integrated transversal functions are caller-stated role codes; from 1 December 2028 each moves from I to H immediately. Signed minima: I EUR 1,722.57 and H EUR 1,916.08, a monthly EUR 193.51 increase. A worker outside the five positions stays at the stated level; no other I position is inferred."
+          }
+        }
+      ]
     },
     {
       "code": "H",
@@ -5950,7 +6129,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "2e981c4f847abeabea3d6ca15404f3fe0fe9200b43561191e0761740b36f463c",
+    "source_hash": "dd2c8f5df5a7658319681d1e5bf8c7dec50f9cf534b0f1e586d9805c661fd8fc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
