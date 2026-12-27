@@ -311,6 +311,10 @@
       {
         "kind": "info",
         "text": "2013 Art. 138 - Recesso, PDF p. 96, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"senza preavviso, per giusta causa;\" and \"per dimissioni con le modalità di cui alla Legge 92/2012.\" Transformation: DECLARED READING in favour of the employee: the resignation with just cause requires no notice worked but pays the indemnity in place of notice; plain resignation does not. Art. 139 p. 96 sets 15 days for level 4. With only the EUR 1,468.88 April 2026 minimum and no seniority increment the half-month difference is EUR 734.44 versus EUR 0 for an ordinary resignation. The signed article does not explicitly say whether the employer owes it; the engine general termination mechanism applies."
+      },
+      {
+        "kind": "info",
+        "text": "2023 unpaid elected public/union office leave, PDF p. 5, https://www.cnel.it/Archivio-Contratti, sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e: \"I lavoratori che siano eletti membri del Parlamento nazionale o di assemblee regionali ovvero siano chiamati ad altre funzioni pubbliche elettive possono, a richiesta, essere collocati in aspettativa non retribuita per tutta la durata del loro mandato; la medesima disposizione si applica ai lavoratori chiamati a ricoprire cariche sindacali, provinciali e nazionali.\" Transformation: Unpaid elected public or provincial/national union office leave deducts the unworked days at the normal daily wage over 26. DECLARED READING: the text does not exclude accrual; preserve deferred months and ferie rather than suspending them. At level 4 in April 2026 a whole month deducts EUR 1,468.88; the two extra-month twelfths of EUR 244.81 remain versus EUR 0 under non-accrual. Caller certifies elected office and duration."
       }
     ]
   },
@@ -1726,6 +1730,28 @@
           "Annual EUR 350 employer and EUR 56 employee apply at Q, not FASIV EUR 10. Annual amounts are prorated monthly by the existing fund model."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-assiv-elected-leave",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2023 renewal p. 5 unpaid elected public and national/provincial union-office leave.",
+        "checked": [
+          "coverage.notes.36",
+          "census.elected_office_leave_unpaid"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "DECLARED READING: no exclusion of accrual stated. A level 4 April 2026 whole month removes EUR 1,468.88 cash but keeps EUR 244.81 of two deferred twelfths rather than EUR 0. Eligibility remains caller-verified."
+        ],
+        "outcome": "flagged"
       }
     ]
   },
@@ -4067,7 +4093,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "d20e311edce072a823a2e6cea626ad17403daebc79aad074bff73c5e19b34a97",
+    "source_hash": "7d661b985dd0778f47b3e7c592cc3a4dbc121d6214c51c825c5e1b5df233d211",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

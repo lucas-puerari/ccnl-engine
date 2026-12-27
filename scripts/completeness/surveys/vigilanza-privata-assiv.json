@@ -1172,6 +1172,17 @@
       "requirement_ids": [
         "termination_just_cause_resignation_notice"
       ]
+    },
+    {
+      "id": "elected_office_leave",
+      "variant": "unpaid",
+      "clause": "2023 Art. ... - Permessi sindacali non retribuiti (3)",
+      "text": 6,
+      "page": 5,
+      "quote": "I lavoratori che siano eletti membri del Parlamento nazionale o di assemblee regionali ovvero siano chiamati ad altre funzioni pubbliche elettive possono, a richiesta, essere collocati in aspettativa non retribuita per tutta la durata del loro mandato; la medesima disposizione si applica ai lavoratori chiamati a ricoprire cariche sindacali, provinciali e nazionali.",
+      "requirement_ids": [
+        "elected_office_leave_unpaid"
+      ]
     }
   ],
   "exclusions": [

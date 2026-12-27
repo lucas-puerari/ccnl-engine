@@ -2197,6 +2197,28 @@
         "limitations": [],
         "rules": []
       }
+    },
+    {
+      "id": "elected_office_leave_unpaid",
+      "institute": "elected_office_leave",
+      "variant": "unpaid",
+      "source": {
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "section": "2023 Art. ... - Permessi sindacali non retribuiti (3), PDF p. 5"
+      },
+      "discriminant": "unpaid",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.36",
+      "calculation": "unpaid elected office day with continued deferred accrual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_elected_office_text.py::test_elected_office_leave_deducts_pay_but_preserves_extra_months"
+      ],
+      "remediation": "Caller must verify election, duration and entitlement before stating the named absence.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
     }
   ]
 }
