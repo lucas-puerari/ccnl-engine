@@ -11,7 +11,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.events import DisciplinaryFineEvent
+from ccnl_engine.events import AbsenceEvent, DisciplinaryFineEvent
 from tests.knowledge.ccnl_engine.support import regular_period
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
@@ -36,6 +36,27 @@ def test_fine_above_three_hours_is_withheld_only_to_the_cap() -> None:
     assert [
         d.amount for d in result.decisions if d.reason_code == "disciplinary_fine_withheld"
     ] == [Decimal("28.00")]
+
+
+def test_three_day_disciplinary_suspension_has_no_pay() -> None:
+    """Arts. 20 and 52, pp. 46 and 83: three days cost 24/176 of January pay."""
+    result = regular_period(
+        ccnl_id="gomma-plastica-federazione-gomma-plastica",
+        level_code="I",
+        events=(
+            AbsenceEvent(
+                date(2026, 1, 7),
+                Decimal(24),
+                end_date=date(2026, 1, 9),
+                reason="disciplinary_suspension",
+                no_pay_due=True,
+                suspends_accrual=True,
+            ),
+        ),
+    )
+    assert [d.amount for d in result.decisions if d.capability == "absence"] == [
+        -Decimal("220.19")
+    ]
 
 
 def test_non_shift_night_categories() -> None:

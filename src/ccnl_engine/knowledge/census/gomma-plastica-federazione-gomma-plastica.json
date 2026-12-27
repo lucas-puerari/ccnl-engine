@@ -383,9 +383,11 @@
       "calculation": "disciplinary_deduction",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_rubber_discipline_night_text.py::test_fine_at_three_hours_and_three_days_suspension"
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_discipline_night_text.py::test_fine_at_three_hours_and_three_days_suspension",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_discipline_night_text.py::test_fine_above_three_hours_is_withheld_only_to_the_cap",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_discipline_night_text.py::test_three_day_disciplinary_suspension_has_no_pay"
       ],
-      "remediation": "Signed base Art. 52 c. 1, PDF p. 83; tested the signed rates and caps."
+      "remediation": "Signed base Arts. 20 and 52 c. 1, PDF pp. 46 and 83; a EUR 50 fine is capped at EUR 28.00 and three suspension days deduct EUR 220.19 at level I in January 2026."
     },
     {
       "id": "domestic_violence_leave_extra_three_months",
