@@ -173,7 +173,7 @@
       },
       {
         "kind": "source",
-        "text": "APPRENTICE SICKNESS (2014 art. 55 section 13, PDF p. 58): the apprentice receives the sickness pay of the qualified category through day 180 only; the job is preserved for nine consecutive months or nine in 12 months in wood and nine in 18 months in stone. The 2022 serious oncology renewal is treated separately."
+        "text": "APPRENTICE SICKNESS (2014 art. 55 sections 4 and 13, PDF pp. 54, 58): qualified-category sickness pay through day 180 also in probation; only job preservation says 'non in prova'. During probation the job is kept for one month, not nine; caller monitors it. Outside probation job is preserved nine months (nine in twelve in wood, nine in eighteen in stone). The 2022 serious oncology renewal is treated separately."
       },
       {
         "kind": "source",
@@ -1962,6 +1962,23 @@
           "The signed 2014 clause prints EUR 10.42 x 12 employer contribution and EUR 25 x 13 non-contributor EAR; the signed 2022 incorporation does not state its successor amount. The reader overlooked the 2014 amount, not evidence for replacing later amounts."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-operai-insurer-ratei",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2014 art. 49, complete wood and stone clauses pp. 47–49, especially Nota 2 of each: insurer-paid Christmas quota and whole thirteenth; checked 2026-12-27T17:15:28+01:00.",
+        "checked": [
+          "work_rules.sickness_rules_by_category",
+          "work_rules.subsector_rules",
+          "work_rules.insured_absence.injury"
+        ],
+        "findings": [
+          "For operai both sectors count the insurer's 13th quota against the 100% sickness top-up, but still pay the full 13th later. Existing counted_indemnity default WHOLE and no extra-month withholding already implement this. On a EUR 100 net target with EUR 60 INPS including EUR 5 rateo, employer pays EUR 40, not EUR 45, on the day, then pays the full separate 13th. Stone carenza >6 and 45% late rate, wood >7 and 34%, remain unchanged. The injury clause also nets the whole insurer indemnity and pays the full 13th."
+        ],
+        "outcome": "confirmed",
+        "sources": []
       },
       {
         "id": "2026-12-27-gpt-6-sol-fsba-eligibility",
@@ -9268,7 +9285,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "af2b0d5da5003405805110465d970457c0de7d8e5c3404a7f3e53aabfd425144",
+    "source_hash": "b03520f0b55e49835fafa5b4a06648b432c0f9dfef05aa62147aa78cc6b6ca17",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

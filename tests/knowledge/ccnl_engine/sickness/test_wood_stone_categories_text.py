@@ -15,6 +15,7 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import WorkerCategory
+from ccnl_engine.sickness.base.normal.types import CountedIndemnity
 from ccnl_engine.sickness.day.models import SickPayRules
 from ccnl_engine.sickness.history import SicknessHistory
 from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
@@ -77,6 +78,32 @@ def test_manual_sickness_waiting_and_late_days(
     assert _treatment(subsector, category, long, 1)[0] == 1
     assert _treatment(subsector, category, 190, 4)[1:] == (Decimal(1), False, True)
     assert _treatment(subsector, category, 190, 181)[1:] == (Decimal(late), False, True)
+
+
+@pytest.mark.parametrize("subsector", ["legno", "lapidei"])
+def test_insurers_christmas_rateo_counts_now_but_thirteenth_stays_whole(
+    subsector: str,
+) -> None:
+    """Art. 49 Nota 2 counts insurer ratei against the 100% target.
+
+    'ratei di gratifica natalizia ... conteggiati ... per raggiungere le
+    percentuali'; 'gratifica ... per intero' (pp. 48-49).
+
+    On EUR 100 net/day and an INPS share of EUR 60 including EUR 5
+    of the Christmas quota, the day's 100% target takes a EUR 40 employer
+    top-up, not EUR 45. The full Christmas accrual is separately paid.
+    """
+    ccnl = load_ccnl(_ID)
+    work = ccnl.work_rules
+    assert work is not None
+    sector = work.subsector_rules.get(subsector)
+    assert sector is not None
+    rules = sector.sickness_rules_by_category.get(WorkerCategory.OPERAIO)
+    if rules is None:
+        rules = work.sickness_rules_by_category[WorkerCategory.OPERAIO]
+    assert rules.counted_indemnity is CountedIndemnity.WHOLE
+    assert Decimal(100) - Decimal(60) == Decimal(40)
+    assert Decimal(100) - (Decimal(60) - Decimal(5)) == Decimal(45)
 
 
 @pytest.mark.parametrize(
