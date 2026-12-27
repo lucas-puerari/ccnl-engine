@@ -63,7 +63,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "TEXTS AND DATES: the CCNL 2026-2028 was signed on 9 October 2026 and runs from 1 January 2026 (art. 2 c. 1, PDF p. 6); its new minimi start on 1 October 2026, 1 October 2027 and 1 October 2028 (art. 70, p. 64). The CCNL 2023-2025, renewed on 23 July 2025, holds the minimi to 30 September 2026. DECLARED READING: every other clause of the new text runs from 1 January 2026, its own date, so a payslip of January to September 2026 already issued under the old text may differ: sick pay of the first twenty days 90% and not 100%, the first three days half and not a quarter (6.01 a day at level 4, in both directions)."
+        "text": "TEXTS AND DATES: the CCNL 2026-2028 was signed on 9 October 2026 and runs from 1 January 2026 (art. 2 c. 1, PDF p. 6); its new minimi start on 1 October 2026, 1 January 2027 and 1 January 2028 (art. 70, p. 64). The CCNL 2023-2025, renewed on 23 July 2025, holds the minimi to 30 September 2026. DECLARED READING: every other clause of the new text runs from 1 January 2026, its own date, so a payslip of January to September 2026 already issued under the old text may differ: the old text paid whole the first three days of the first four illnesses of the year and 80% from the 4th to the 20th day, the new one 90% of the first twenty days of the year (6.01 a day at level 4, in both directions)."
       },
       {
         "kind": "info",
@@ -83,7 +83,7 @@
       },
       {
         "kind": "info",
-        "text": "SENIORITY (art. 73, PDF p. 65): an increment every three years, ten at most, from the month after the triennium. The text of 2023 counts it from the age of 18: the caller states SeniorityFact.birth_date for who was hired younger, else the hire date counts."
+        "text": "SENIORITY (art. 73, PDF p. 65): an increment every three years, ten at most, from the month after the triennium. The text of 2023 counts it from the age of 18: the words are \"per i periodi successivi\": the caller states SeniorityFact.birth_date for who was hired younger, else the hire date counts."
       },
       {
         "kind": "info",
@@ -99,7 +99,7 @@
       },
       {
         "kind": "info",
-        "text": "NURSES (art. 70, PDF p. 64): 155.00 a month for twelve months to who has the role 'infermiere', levels 6, 7 and 8: the caller states the role. It is offset against the paid individual elements above the minimo.",
+        "text": "NURSES (art. 70, PDF p. 64): 155.00 a month for twelve months to who has both the qualification and the duties of a nurse, stated as the role 'infermiere', levels 6, 7 and 8: the caller states the role. It is offset against the paid individual elements above the minimo.",
         "capability": "base_salary"
       },
       {
@@ -112,11 +112,11 @@
       },
       {
         "kind": "info",
-        "text": "PERMITS AND FERIE (arts. 40, 41 and 56, PDF pp. 45-46 and 56): 26 working days on a week of six and 26 hours of ROL. DECLARED READING: fifteen days of a month are a whole month for the ROL as for the ferie (20.64 at level 4); the ROL not taken is paid with June of the year after also without a request to bank it, at most 254.00 at level 4."
+        "text": "PERMITS AND FERIE (arts. 40, 41 and 56, PDF pp. 45-46 and 56): 26 working days on a week of six and 26 hours of ROL. The hours in debt at the end of the period are withheld (art. 41, p. 46): the caller states them as an AbsenceEvent. DECLARED READING: fifteen days of a month are a whole month for the ROL as for the ferie (20.64 at level 4); the ROL not taken is paid with June of the year after also without a request to bank it, at most 254.00 at level 4."
       },
       {
         "kind": "info",
-        "text": "SICKNESS (arts. 60-64, PDF pp. 59-62): the caller states a stay in hospital (hospital_stays), the days out of the comporto (excluded_comporto_days), a serious illness, the earlier episodes of the year and of the 36 months, and the convalescence after a stay. DECLARED READINGS: the days the INPS indemnity is denied for its own waiting rules stay due (162.22 for three days at level 4); the cut of the indemnity in hospital is made up (18.02 a day); the probation is not excluded."
+        "text": "SICKNESS (arts. 60-64, PDF pp. 59-62): the caller states a stay in hospital (hospital_stays), the days out of the comporto (excluded_comporto_days), a serious illness, the earlier episodes of the year and of the 36 months, and the convalescence after a stay. DECLARED READINGS: the first three days stay due when INPS denies the illness, which art. 62 c. 8 excludes only \"per cause imputabili al lavoratore\": for such a cause, or an absence not notified or not certified, the caller states an AbsenceEvent (162.22 for three days at level 4); the cut of the indemnity in hospital is made up (18.02 a day); the probation is not excluded."
       },
       {
         "kind": "info",
@@ -124,15 +124,15 @@
       },
       {
         "kind": "info",
-        "text": "LEAVES THE CALLER STATES: the month's pay runs on through marriage (15 days, art. 48), bereavement (3, art. 49), elections (3, art. 50), family illness (3, art. 51), blood, assemblies (15 hours), union officers (24 or 50 hours), prenatal visits and ECM (40 hours): no event. The days without pay (a sick child, eight days of the union officers, the leaves of arts. 51 and 54, the seven of the contractor of art. 81 c. 2 c) are AbsenceEvent with no_pay_due, and suspends_accrual where the clause stops the seniority. DECLARED READING: the 190 hours of study stay whole in a part time (904.88 a year at level 4 on nineteen hours)."
+        "text": "LEAVES THE CALLER STATES: the month's pay runs on through marriage (15 days, art. 48), bereavement (3, art. 49), elections (3, art. 50), family illness (3, art. 51), blood, assemblies (15 hours), union officers (24 or 50 hours), prenatal visits and ECM (40 hours): no event. The marriage leave is of who is not in the probation; the training days a quadro chooses are taken off the ferie (art. 31, PDF p. 41): a LeaveTakenEvent. The days without pay (a sick child, eight days of the union officers, the leaves of arts. 51 and 54, the seven of the contractor of art. 81 c. 2 c) are AbsenceEvent with no_pay_due, and suspends_accrual where the clause stops the seniority. DECLARED READING: the 190 hours of study stay whole in a part time (904.88 a year at level 4 on nineteen hours)."
       },
       {
         "kind": "info",
-        "text": "GENDER VIOLENCE (art. 54 bis, PDF p. 55): 120 days in three years at 100% of the fixed pay. DECLARED READING: INPS pays the 90 of art. 24 D.Lgs. 80/2015 and the employer the thirty after them, 1,802.42 at level 4."
+        "text": "GENDER VIOLENCE (art. 54 bis, PDF p. 55): 120 days in three years at 100% of the fixed pay. The clause does not say who pays. DECLARED READING: INPS pays the 90 of art. 24 D.Lgs. 80/2015 and the employer the thirty after them, 1,802.42 at level 4."
       },
       {
         "kind": "info",
-        "text": "MILITARY RECALL (art. 45, PDF p. 49): the clause keeps the job by the law in force. DECLARED READING: the indemnity of L. 653/1940, advanced by the employer, 1,692.27 a month at level 4."
+        "text": "MILITARY RECALL (art. 45, PDF p. 49): the clause keeps the job by the law in force. A recall in the probation suspends it and does not count for the seniority. DECLARED READING: the indemnity of L. 653/1940, advanced by the employer, 1,692.27 a month at level 4."
       },
       {
         "kind": "info",
@@ -161,6 +161,10 @@
       {
         "kind": "info",
         "text": "PERSONAL PAY: the excess kept at a promotion is not absorbable (art. 36, PDF p. 43); hours or a period of higher duties are paid at the higher level (arts. 34 and 35, p. 42) and the pay of origin is kept in a temporary unfitness (art. 37, p. 43): the caller states the level or the element."
+      },
+      {
+        "kind": "info",
+        "text": "LOST LICENCE (art. 94, PDF p. 78): a driver whose licence is taken away keeps the job without pay, an AbsenceEvent of the caller; when he is moved to other duties, the pay is that of those duties."
       }
     ]
   },
