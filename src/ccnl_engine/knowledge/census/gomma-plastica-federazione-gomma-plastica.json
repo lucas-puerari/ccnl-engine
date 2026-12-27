@@ -1522,6 +1522,21 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Signed 2025 renewal, PDF p. 10: \"diritto ad astenersi dal lavoro per motivi connessi al percorso di protezione per un periodo retribuito ulteriore di tre mesi\". No extra amount on top of the ordinary monthly pay: this is paid time away, not a second payment. The existing monthly pay must be continued for all three extra months."
+    },
+    {
+      "id": "military_recall_statutory_treatment",
+      "institute": "military_recall",
+      "variant": "statutory_treatment",
+      "source": {
+        "document_id": "cnel-b371-138012",
+        "section": "Art. 37 c. 2, PDF p. 64"
+      },
+      "discriminant": "statutory_treatment",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.insured_absence.military_recall",
+      "calculation": "military_recall",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Signed base Art. 37 c. 2, PDF p. 64: 'Il richiamo alle armi non risolve il rapporto di lavoro, ed il lavoratore ha diritto, oltre che alla conservazione del posto, al trattamento previsto dalle disposizioni in vigore all'atto del richiamo.' The agreement delegates the treatment to whichever external law applies at the date of recall, without defining an employer-paid percentage, cap or duration. No CCNL-specific military_recall indemnity can be encoded from these words alone; statutory insurance requires separately sourced law."
     }
   ]
 }

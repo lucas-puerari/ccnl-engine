@@ -1066,6 +1066,17 @@
       "requirement_ids": [
         "domestic_violence_leave_extra_three_months"
       ]
+    },
+    {
+      "id": "military_recall",
+      "variant": "statutory_treatment",
+      "clause": "Art. 37 c. 2",
+      "text": 3,
+      "page": 64,
+      "quote": "Il richiamo alle armi non risolve il rapporto di lavoro, ed il lavoratore ha diritto, oltre che alla conservazione del posto, al trattamento previsto dalle disposizioni in vigore all'atto del richiamo.",
+      "requirement_ids": [
+        "military_recall_statutory_treatment"
+      ]
     }
   ],
   "exclusions": [
