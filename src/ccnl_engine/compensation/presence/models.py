@@ -29,6 +29,11 @@ class DailyPresenceAllowance(BaseModel):
     retribuzione tabellare" a day; art. 19: the monthly pay "per 22 [...]
     5 giorni settimanali e per 26 [...] 6"); an unstated week takes the
     divisor of the fewest days.
+    ``uncommon_role`` marks a role few workers hold: with the roles unstated a
+    run leaves the rate out with a notice, and is not blocked for the others.
+    ``hired_after`` pays only the workers hired after that day (UNEBA art. 23:
+    "Per gli assunti a far data dalla sottoscrizione"); an unstated hire date
+    is paid.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -43,6 +48,8 @@ class DailyPresenceAllowance(BaseModel):
     tfr_relevant: bool = True
     ferie_from: date | None = None
     tabellare_divisors: Mapping[int, int] = Field(default_factory=dict)
+    uncommon_role: bool = False
+    hired_after: date | None = None
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
@@ -71,6 +78,18 @@ class DailyPresenceAllowance(BaseModel):
             week_days or 0, self.tabellare_divisors[min(self.tabellare_divisors)]
         )
         return Decimal(rate * tabellare / divisor)
+
+    def open_to(self, hired_on: date | None) -> bool:
+        """Return whether the hire date may give the worker the rate.
+
+        Returns:
+            ``False`` for a worker hired on ``hired_after`` or before it.
+        """
+        return (
+            self.hired_after is None
+            or hired_on is None
+            or (hired_on > self.hired_after)
+        )
 
     def applies(self, roles: frozenset[str]) -> bool:
         """Whether the stated worker facts select this allowance.

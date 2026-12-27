@@ -64,7 +64,7 @@
       },
       {
         "kind": "info",
-        "text": "SENIORITY: triennial (every 36 months), maximum 10 scatti. Per-level amounts from Art. 48 table (CCNL 2025 signed PDF). Valid from first tranche date Oct 2024."
+        "text": "SENIORITY: every 36 months, at most ten increments, amounts of art. 48 (PDF p. 57). The seniority is suspended from 1 June 2020 to 31 December 2022 for who was hired by 14 February 2020, the day the CCNL 2017-2019 was signed; the later hires, of the TEP of its art. 80, are out of the suspension, and from 1 February 2025 their hire date counts (art. 80, p. 85)."
       },
       {
         "kind": "info",
@@ -72,7 +72,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP OSS/4S rule (Art. 22 CCNL 2020, unchanged by the 2025 renewal; primary source olympus.uniurb.it): destination 4S (OSS), 18 months, 85% months 1-9 and 90% months 10-18, track 'oss_4S'. Select it with Apprentice(track='oss_4S'): level 4S is also covered by the generic 24-month track."
+        "text": "APPRENTICESHIP OF THE OSS (art. 22, PDF p. 37; All. 4 profile 10, p. 107): 18 months, 85% for nine and 90% for nine, at level 4S and at level 4. Select it with Apprentice(track='oss'): the two levels are covered by the 24-month track of the other profiles too."
       },
       {
         "kind": "info",
@@ -80,7 +80,7 @@
       },
       {
         "kind": "info",
-        "text": "TEP ABOLISHED: Art. 80 of the 2025 renewal abolishes the Trattamento Economico Progressivo (progressive 36-month phased salary for new hires). Not modelled as it is no longer in force from 01.02.2025."
+        "text": "TEP REPEALED: the Trattamento Economico Progressivo of the CCNL 2017-2019 (20%, 45% and 70% of the quattordicesima, no ROL and then half of it, first increment counted from the 37th month) ended with the renewal: from 1 February 2025 all of it is whole (art. 80, PDF p. 85). No run of 2026 has it."
       },
       {
         "kind": "info",
@@ -93,7 +93,15 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICE SENIORITY (Art. 22, p. 31 of the CCNL 2023-2025): the apprenticeship does not count for the scatti of art. 48; no increment during it (seniority_increments.apprentice_amount 0.00)."
+        "text": "APPRENTICE SENIORITY (art. 22, PDF p. 36): the apprenticeship does not count for the increments of art. 48; none during it (seniority_increments.apprentice_amount 0.00)."
+      },
+      {
+        "kind": "info",
+        "text": "GRADUALITY (art. 43 bis, PDF pp. 54-55): a company agreement signed with the unions may spread the increases after the first tranche, never past 31 December 2026. Without one the tables hold; a pay below them is not computed."
+      },
+      {
+        "kind": "info",
+        "text": "TABLE B (art. 43, PDF p. 53): in the regions with a second-level agreement on the elemento di garanzia the increases are counted from the Tabella B of the CCNL 2017-2019 (level 4S 1397.86), the same table that held everywhere else from 1 January 2022: 1397.86 + 70.00 = 1467.86. The minimi of Tabella A 2024-2026 are therefore those of every region."
       }
     ]
   },
@@ -337,6 +345,43 @@
           "MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.",
           "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months."
         ]
+      },
+      {
+        "id": "2026-12-27-ai-uneba-uneba-pay-clauses",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Pay clauses on the text layer of the signed text: art. 22 (pp. 34-39) and All. 4 (pp. 102-118), art. 23 (p. 41), art. 37 (pp. 47-49), arts. 42 and 43 (pp. 52-54), art. 45 (p. 56), art. 48 (p. 57), art. 80 (p. 85), with the CCNL 2017-2019 for the table before the renewal, the suspension of the increments and the day it was signed.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.hourly_divisor",
+          "parameters.accrual_rule",
+          "parameters.seniority_increments",
+          "parameters.renewals",
+          "parameters.daily_presence_allowances",
+          "parameters.fourteenth_prior_extra_offset",
+          "levels[*].fixed_allowances[COORDINAMENTO]",
+          "levels[Q].fixed_allowances[IND_FUN]",
+          "levels[2,5].passages",
+          "apprenticeship"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+          },
+          {
+            "url": "https://www.uneba.org/wp-content/uploads/2021/10/CONTRATTO-UNEBA-TESTO-UFFICIALE.pdf",
+            "sha256": "c3e95f87c3de20b0aceec1b2dad227efa509bfe40da4eb97fee78c1c844c812d"
+          }
+        ],
+        "findings": [
+          "The file had no suspension of the increments from 1 June 2020 to 31 December 2022: a worker of level 4S hired on 1 January 2017 was paid the third increment, 28.41 a month, 31 months early.",
+          "The coordination allowance (50.00 on fourteen months), the home care allowance (0.50 a day) and the minimo before the renewal were not in the file.",
+          "The OSS apprentice of level 4 has the 18 months of the profile, not 24.",
+          "Table B of the CCNL 2017-2019 plus the increases gives the Tabella A of every level: 70.00 at 4S."
+        ]
       }
     ]
   },
@@ -346,7 +391,33 @@
         {
           "valid_from": "2024-10-01",
           "valid_until": null,
-          "value": "164"
+          "value": "164",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "52",
+              "section": "Art. 42 - Elementi della retribuzione",
+              "quote": "L’importo orario della retribuzione si ottiene dividendo l’importo mensile per 164."
+            },
+            "transformation": "The hour is the month over 164, the day the month over 26.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:45:14Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:45:14Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
+            }
+          }
         }
       ]
     },
@@ -486,22 +557,37 @@
           ]
         }
       },
+      "freezes": [
+        {
+          "valid_from": "2020-06-01",
+          "valid_until": "2023-01-01",
+          "hired_until": "2020-02-14"
+        }
+      ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "contratto-uneba-2025-testo-firmato-pdf",
-            "title": "contratto-uneba-2025-testo-firmato-pdf",
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
             "kind": "associazione",
-            "url": "https://www.uneba.org/wp-content/uploads/2025/01/contratto-uneba-2025-testo-firmato.pdf"
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
           },
-          "section": "Scatti di anzianità"
+          "page": "57",
+          "section": "Art. 48 - Scatti di anzianità",
+          "quote": "spettano scatti triennali di anzianità per l’attività svolta presso la stessa Istituzione, fino ad un massimo di 10 (dieci) scatti. Gli importi mensili degli scatti sono i seguenti: Quadri €.: 34,09 1 €.: 32,54 2 €.: 30,99 3 super €.: 29,95 3 €.: 28,92 4 super €.: 28,41 4 €.: 27,89 5 super €.: 27,37 5 €.: 26,86 6 super €.: 26,34 6 €.: 25,82"
         },
+        "transformation": "Ten increments, one every 36 months. The seniority is suspended from 1 June 2020 to 31 December 2022: \"per il periodo 01.06.2020 - 31.12.2022 è stata sospesa l’anzianità relativa alla maturazione degli scatti\", \"con esclusione del personale neoassunto a cui veniva applicata la normativa prevista dall’art. 80 (TEP)\". The art. 80 of the CCNL 2017-2019, signed on 14 February 2020 (\"In data 14.2.2020\", its first page), was of \"tutti gli assunti dopo la sottoscrizione\": the suspension is of who was hired by 14 February 2020. From 1 February 2025 the hire date counts for the first increment of the later hires too (art. 80, p. 85). The months the caller states as recognised on a day are taken as they are; those the engine counts from the hire lose the 31 months.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T07:45:14Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T07:45:14Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
         }
       },
       "apprentice_amount": {
@@ -511,26 +597,29 @@
             "valid_until": null,
             "value": "0.00",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "fpcgil-ccnl-uneba-2023-2025",
-                  "title": "CCNL UNEBA 2023-2025 (FP-CGIL)",
+                  "document_id": "ccnl-uneba-2023-2025",
+                  "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
                   "kind": "associazione",
-                  "url": "https://www.fpcgil.it/wp-content/uploads/2017/12/CCNL-UNEBA-2023-2025.pdf",
-                  "sha256": "d17e610b45222238c83c4e9201262e111c3371c4afd3dcb515c256703e15bcaa"
+                  "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                  "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
                 },
-                "page": "31",
-                "section": "Art. 22 - Apprendistato",
-                "quote": "Il periodo di apprendistato non è considerato utile ai fini della maturazione degli scatti di anzianità previsti dall’art.48 del presente contratto"
+                "page": "36",
+                "section": "Art. 22 - Apprendistato, trattamento normativo",
+                "quote": "Il periodo di apprendistato non è considerato utile ai fini della maturazione degli scatti di anzianità previsti dall’art. 48 del presente contratto"
               },
               "transformation": "No increment accrues during the apprenticeship, and the period does not count for the increments afterwards.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-02T14:29:09Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T07:45:14Z",
                 "effective_from": "2024-10-01",
-                "verification_status": "unverified"
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T07:45:14Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
               }
             }
           }
@@ -544,27 +633,26 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "uneba-uneba-ccnl-testo",
-            "title": "Contratto collettivo nazionale di lavoro per il personale dipendente dai settori socio-assistenziale, socio-sanitario ed educativo UNEBA 2010-2012 (Testo Ufficiale, Roma 08/05/2013)",
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
             "kind": "associazione",
-            "url": "https://www.uneba.org/wp-content/uploads/2016/09/CCNL-UNEBA-2010-2012.pdf",
-            "published_on": "2013-05-08",
-            "sha256": "3ddfc41a332b63a4f174e5ef7d2c7f211196b400815d1895cc1de12caac44c85"
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
           },
-          "page": "44",
-          "section": "Art. 44 - Tredicesima mensilità",
+          "page": "56",
+          "section": "Art. 45 - Tredicesima mensilità",
           "quote": "Nel caso di inizio o di cessazione del rapporto di lavoro durante il corso dell’anno la lavoratrice ed il lavoratore avranno diritto a tanti dodicesimi dell’ammontare della 13° mensilità per quanti sono i mesi di servizio prestato. Le frazioni di mese pari o superiori ai 15 giorni saranno considerate come mese intero."
         },
         "transformation": "Fractions of a month of 15 days or more count as a whole month.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T11:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T07:45:14Z",
           "effective_from": "2024-10-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T11:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T07:45:14Z",
           "verification_status": "verified",
-          "review_id": "2026-10-18-ai-accrual-rule"
+          "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
         }
       }
     },
@@ -594,6 +682,123 @@
           "verified_at": "2026-12-24T22:55:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-uneba-uneba-fourteenth-accrual"
+        }
+      }
+    },
+    "renewals": [
+      {
+        "signed_on": "2025-01-24",
+        "tables_from": "2024-10-01",
+        "source": {
+          "source_document": {
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+            "kind": "associazione",
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+          },
+          "page": "52",
+          "section": "Art. 43 - Tabella A, minimi retributivi mensili nazionali",
+          "quote": "4° S 1.467,86 € 1.517,86 € 1.542,86 €"
+        },
+        "minimum_before": {
+          "Q": "1863.82",
+          "1": "1752.87",
+          "2": "1653.03",
+          "3S": "1530.98",
+          "3": "1475.51",
+          "4S": "1397.86",
+          "4": "1353.49",
+          "5S": "1331.32",
+          "5": "1298.01",
+          "6S": "1264.74",
+          "6": "1231.45"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "uneba-uneba-official-2017-2019",
+            "title": "CCNL UNEBA 2017-2019, testo ufficiale (UNEBA)",
+            "kind": "associazione",
+            "url": "https://www.uneba.org/wp-content/uploads/2021/10/CONTRATTO-UNEBA-TESTO-UFFICIALE.pdf",
+            "sha256": "c3e95f87c3de20b0aceec1b2dad227efa509bfe40da4eb97fee78c1c844c812d"
+          },
+          "page": "50 (printed)",
+          "section": "Art. 43 - Tabella B, valore mensile complessivo, from 1 January 2022",
+          "quote": "4° S 1397,86"
+        }
+      }
+    ],
+    "daily_presence_allowances": [
+      {
+        "code": "FLESSIBILITA_DOMICILIARE",
+        "description": "Indennità aggiuntiva di flessibilità of the home care (art. 23): each day of effective home care work",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2024-10-01",
+              "valid_until": null,
+              "value": "0.50"
+            }
+          ]
+        },
+        "role": "assistenza_domiciliare",
+        "uncommon_role": true,
+        "hired_after": "2020-02-14",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-uneba-2023-2025",
+              "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+              "kind": "associazione",
+              "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+              "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+            },
+            "page": "41",
+            "section": "Art. 23 - Assistenza Domiciliare",
+            "quote": "Per gli assunti a far data dalla sottoscrizione del presente contratto verrà corrisposta una indennità aggiuntiva di flessibilità pari a € 0,50 per ogni giornata di effettivo lavoro di assistenza domiciliare."
+          },
+          "transformation": "0.50 for each day of home care worked (PeriodFacts.presence_days of a worker with the role), not in the extra months. DECLARED READING: the clause stands word for word in the CCNL 2017-2019 (art. 23, p. 38 printed), signed on 14 February 2020, and art. 23 is not among the articles changed by the renewal of 24 January 2025: who was hired between the two dates had the right already and keeps it, so the first hires are those after 14 February 2020. Counting from 24 January 2025 would take about 11.00 a month (22 days) from the hires of those five years. It is an allowance of every day worked, so it stays in the TFR base (art. 76 leaves out only the non-continuous ones), 0.81 of TFR a month on 11.00.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T07:45:14Z",
+            "effective_from": "2024-10-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T07:45:14Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
+          }
+        }
+      }
+    ],
+    "fourteenth_prior_extra_offset": {
+      "entry_on": "2023-01-01",
+      "notice_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+            "kind": "associazione",
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+          },
+          "page": "56",
+          "section": "Art. 46 - Quattordicesima mensilità",
+          "quote": "Non hanno diritto alla 14° mensilità tutte le lavoratrici e tutti i lavoratori che alla data di entrata in vigore del presente contratto già percepiscano mensilità di retribuzione oltre la tredicesima mensilità. Ove la parte di retribuzione eccedente la tredicesima non raggiunga l’intero importo di una mensilità, le lavoratrici ed i lavoratori hanno diritto alla differenza tra l’ammontare della 14° mensilità e l’importo in atto percepito."
+        },
+        "transformation": "The pay beyond the tredicesima a worker had at the entry of the contract (1 January 2023, art. 2 a) is taken off the quattordicesima. The clause comes from the first contracts and few workers still meet it: with the amount not stated the quattordicesima is paid whole, with a notice.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T07:45:14Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T07:45:14Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
         }
       }
     }
@@ -697,7 +902,54 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "COORDINAMENTO",
+          "description": "Salario accessorio per funzioni di coordinamento (art. 43)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "50.00"
+              }
+            ]
+          },
+          "role": "coordinatore",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "coordinamento_in_atto"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "53",
+              "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
+              "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
+            },
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:45:14Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:45:14Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -815,7 +1067,54 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "COORDINAMENTO",
+          "description": "Salario accessorio per funzioni di coordinamento (art. 43)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "50.00"
+              }
+            ]
+          },
+          "role": "coordinatore",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "coordinamento_in_atto"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "53",
+              "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
+              "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
+            },
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:45:14Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:45:14Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -933,7 +1232,54 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "COORDINAMENTO",
+          "description": "Salario accessorio per funzioni di coordinamento (art. 43)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "50.00"
+              }
+            ]
+          },
+          "role": "coordinatore",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "coordinamento_in_atto"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "53",
+              "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
+              "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
+            },
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:45:14Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:45:14Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -951,7 +1297,40 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "5S",
+          "after_months": 24,
+          "condition": "who are operatore generico di assistenza, with 24 months of service in the institution and in the job",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "49",
+              "section": "Art. 37 - Classificazione del personale",
+              "quote": "Operatore generico di assistenza fino a 24 mesi di anzianità nella struttura e nella"
+            },
+            "transformation": "Level 5 holds the operatore generico di assistenza up to 24 months of service and job, level 5 Super the one past them; the other profiles of level 5 have no passage, so the run names it and the caller changes the level.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:45:14Z",
+              "effective_from": "2025-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:45:14Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "5S",
@@ -1051,7 +1430,54 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "COORDINAMENTO",
+          "description": "Salario accessorio per funzioni di coordinamento (art. 43)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "50.00"
+              }
+            ]
+          },
+          "role": "coordinatore",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "coordinamento_in_atto"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "53",
+              "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
+              "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
+            },
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:45:14Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:45:14Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1169,7 +1595,54 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "COORDINAMENTO",
+          "description": "Salario accessorio per funzioni di coordinamento (art. 43)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "50.00"
+              }
+            ]
+          },
+          "role": "coordinatore",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "coordinamento_in_atto"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "53",
+              "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
+              "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
+            },
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:45:14Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:45:14Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1287,7 +1760,54 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "COORDINAMENTO",
+          "description": "Salario accessorio per funzioni di coordinamento (art. 43)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "50.00"
+              }
+            ]
+          },
+          "role": "coordinatore",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "coordinamento_in_atto"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "53",
+              "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
+              "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
+            },
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:45:14Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:45:14Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1405,7 +1925,54 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "COORDINAMENTO",
+          "description": "Salario accessorio per funzioni di coordinamento (art. 43)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "50.00"
+              }
+            ]
+          },
+          "role": "coordinatore",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "coordinamento_in_atto"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "53",
+              "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
+              "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
+            },
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:45:14Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:45:14Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1523,7 +2090,54 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "COORDINAMENTO",
+          "description": "Salario accessorio per funzioni di coordinamento (art. 43)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "50.00"
+              }
+            ]
+          },
+          "role": "coordinatore",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "coordinamento_in_atto"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "53",
+              "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
+              "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
+            },
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:45:14Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:45:14Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1641,7 +2255,54 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "COORDINAMENTO",
+          "description": "Salario accessorio per funzioni di coordinamento (art. 43)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "50.00"
+              }
+            ]
+          },
+          "role": "coordinatore",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "coordinamento_in_atto"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "53",
+              "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
+              "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
+            },
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:45:14Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:45:14Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1659,7 +2320,40 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "passages": [
+        {
+          "to": "1",
+          "after_months": 24,
+          "condition": "who are medico specialista, with more than 24 months of service",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "47",
+              "section": "Art. 37 - Classificazione del personale",
+              "quote": "Medico specialista con più di 24 mesi di anzianità."
+            },
+            "transformation": "Level 1 holds the medico specialista past 24 months of service; the other profiles of level 2 have no passage.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:45:14Z",
+              "effective_from": "2025-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:45:14Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "1",
@@ -1759,7 +2453,54 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "COORDINAMENTO",
+          "description": "Salario accessorio per funzioni di coordinamento (art. 43)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "50.00"
+              }
+            ]
+          },
+          "role": "coordinatore",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "coordinamento_in_atto"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "53",
+              "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
+              "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
+            },
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:45:14Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:45:14Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1916,21 +2657,75 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "contratto-uneba-2025-testo-firmato-pdf",
-                "title": "contratto-uneba-2025-testo-firmato-pdf",
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
                 "kind": "associazione",
-                "url": "https://www.uneba.org/wp-content/uploads/2025/01/contratto-uneba-2025-testo-firmato.pdf"
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
               },
-              "section": "Tabella retributiva"
+              "page": "53",
+              "section": "Art. 43 - Indennità di funzione",
+              "quote": "Alla categoria Quadri verrà corrisposta mensilmente, per 14 mensilità, una indennità di funzioni pari a € 100,00 mensili lorde, valide ad ogni effetto di legge e di contratto."
             },
+            "transformation": "100.00 a month on fourteen months to every quadro.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:45:14Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:45:14Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
+            }
+          }
+        },
+        {
+          "code": "COORDINAMENTO",
+          "description": "Salario accessorio per funzioni di coordinamento (art. 43)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-10-01",
+                "valid_until": null,
+                "value": "50.00"
+              }
+            ]
+          },
+          "role": "coordinatore",
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": false,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "coordinamento_in_atto"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "53",
+              "section": "Art. 43 - Salario accessorio per funzioni di coordinamento",
+              "quote": "Alle lavoratrici ed ai lavoratori ai quali vengano formalmente attribuite per iscritto anche pro-tempore la funzione di coordinamento di figure professionali di pari e/o inferiore livello, anche per effetto di norme legislative o regolamentari regionali o nazionali, verrà riconosciuto un salario accessorio di € 50,00 mensili lorde per 14 mensilità, valide ad ogni effetto di legge e di contratto, per tutta la durata dell’incarico. Eventuali erogazioni in atto allo stesso titolo assorbiranno, fino a concorrenza, il salario accessorio di cui sopra."
+            },
+            "transformation": "50.00 a month on fourteen months to the worker given the coordination in writing (role coordinatore), until the task ends, at every level. The text gives no first day of its own, and the contract runs from 1 January 2023 (art. 2 a): it holds in every table of this file (it was 41.32). An amount already paid for the same title, stated as an individual element coordinamento_in_atto, absorbs it up to its own.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:45:14Z",
+              "effective_from": "2024-10-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:45:14Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
             }
           }
         }
@@ -1959,9 +2754,10 @@
   "apprenticeship": [
     {
       "type": "percentage",
-      "name": "oss_4S",
+      "name": "oss",
       "destination_levels": [
-        "4S"
+        "4S",
+        "4"
       ],
       "periods": [
         {
@@ -1979,7 +2775,33 @@
           "months_until": null,
           "percentage": "1.00"
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+            "kind": "associazione",
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+          },
+          "page": "37",
+          "section": "Art. 22 - Durata dell’apprendistato, nota a verbale; All. 4, profilo 10 (PDF p. 107)",
+          "quote": "La durata del contratto instaurato nei confronti degli operatori sociosanitari di livello 4S viene ridotta a 18 mesi con la seguente progressione retributiva: - dal 1° al 9° mese: 85% - dal 10° al 18° mese: 90%"
+        },
+        "transformation": "Track of the operatore socio-sanitario, 18 months: 85% to the ninth month, 90% to the eighteenth. DECLARED READING: the note names level 4S; the training profile 10 (p. 107) gives \"INQUADRAMENTO: 4s (non auto)-4 (auto)\" and \"DURATA COMPLESSIVA: 18 mesi\", so the OSS of level 4 has the same length, not the 24 months of the other profiles of level 4. It moves the months 10-12 (90% for 85%: 74.69 a month on 1493.89) and 19-24 (100% for 90%: 149.39 a month).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T07:45:14Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T07:45:14Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
+        }
+      }
     },
     {
       "type": "percentage",
@@ -2010,25 +2832,26 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "fpcgil-ccnl-uneba-2023-2025",
-            "title": "CCNL UNEBA 2023-2025 (FP-CGIL)",
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
             "kind": "associazione",
-            "url": "https://www.fpcgil.it/wp-content/uploads/2017/12/CCNL-UNEBA-2023-2025.pdf",
-            "sha256": "d17e610b45222238c83c4e9201262e111c3371c4afd3dcb515c256703e15bcaa"
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
           },
-          "page": "32",
+          "page": "37",
           "section": "Art. 22 - Apprendistato, trattamento economico",
-          "quote": "Per contratti di durata fino a 18 mesi: - dal 1° al 9° mese: 85% [...]; - dal 10° al 18° mese: 90% [...] Per contratti di durata fino a 24 mesi: - dal 1° al 12° mese: 85% [...]; - dal 13° al 24° mese: 90% [...] Per contratti di durata fino a 36 mesi: dal 1° al 18° mese 85%, dal 19° al 36° mese 90%"
+          "quote": "dal 1° al 18° mese: 85% della retribuzione pertinente alla qualifica da conseguire; - dal 19° al 36° mese: 90% della retribuzione pertinente alla qualifica da conseguire."
         },
-        "transformation": "85% of the minimo conglobato of the destination level for the first 18 months, 90% to month 36, then the destination level. The renewal of 2025 does not change art. 22.",
+        "transformation": "Durations of the clause (p. 37), 36 mesi: levels 2, 3S and 3. The percentage is of the \"minimo contrattuale mensile conglobato previsto all’art. 43\" (p. 36), so the allowances with their own title stay whole.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-15T01:40:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T01:40:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T07:45:14Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T07:45:14Z",
           "verification_status": "verified",
-          "review_id": "2026-11-15-ai-uneba-apprenticeship-bands"
+          "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
         }
       }
     },
@@ -2060,25 +2883,26 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "fpcgil-ccnl-uneba-2023-2025",
-            "title": "CCNL UNEBA 2023-2025 (FP-CGIL)",
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
             "kind": "associazione",
-            "url": "https://www.fpcgil.it/wp-content/uploads/2017/12/CCNL-UNEBA-2023-2025.pdf",
-            "sha256": "d17e610b45222238c83c4e9201262e111c3371c4afd3dcb515c256703e15bcaa"
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
           },
-          "page": "32",
+          "page": "37",
           "section": "Art. 22 - Apprendistato, trattamento economico",
-          "quote": "Per contratti di durata fino a 18 mesi: - dal 1° al 9° mese: 85% [...]; - dal 10° al 18° mese: 90% [...] Per contratti di durata fino a 24 mesi: - dal 1° al 12° mese: 85% [...]; - dal 13° al 24° mese: 90% [...] Per contratti di durata fino a 36 mesi: dal 1° al 18° mese 85%, dal 19° al 36° mese 90%"
+          "quote": "dal 1° al 12° mese: 85% della retribuzione pertinente alla qualifica da conseguire; - dal 13° al 24° mese: 90% della retribuzione pertinente alla qualifica da conseguire."
         },
-        "transformation": "85% of the minimo conglobato of the destination level for the first 12 months, 90% to month 24, then the destination level. The renewal of 2025 does not change art. 22.",
+        "transformation": "Durations of the clause (p. 37), 24 mesi: levels 4S and 4. The percentage is of the \"minimo contrattuale mensile conglobato previsto all’art. 43\" (p. 36), so the allowances with their own title stay whole.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-15T01:40:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T01:40:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T07:45:14Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T07:45:14Z",
           "verification_status": "verified",
-          "review_id": "2026-11-15-ai-uneba-apprenticeship-bands"
+          "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
         }
       }
     },
@@ -2111,25 +2935,26 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "fpcgil-ccnl-uneba-2023-2025",
-            "title": "CCNL UNEBA 2023-2025 (FP-CGIL)",
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
             "kind": "associazione",
-            "url": "https://www.fpcgil.it/wp-content/uploads/2017/12/CCNL-UNEBA-2023-2025.pdf",
-            "sha256": "d17e610b45222238c83c4e9201262e111c3371c4afd3dcb515c256703e15bcaa"
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
           },
-          "page": "32",
+          "page": "36",
           "section": "Art. 22 - Apprendistato, trattamento economico",
-          "quote": "Per contratti di durata fino a 18 mesi: - dal 1° al 9° mese: 85% [...]; - dal 10° al 18° mese: 90% [...] Per contratti di durata fino a 24 mesi: - dal 1° al 12° mese: 85% [...]; - dal 13° al 24° mese: 90% [...] Per contratti di durata fino a 36 mesi: dal 1° al 18° mese 85%, dal 19° al 36° mese 90%"
+          "quote": "dal 1° al 9° mese: 85% della retribuzione pertinente alla qualifica da conseguire; - dal 10° al 18° mese: 90% della retribuzione pertinente alla qualifica da conseguire."
         },
-        "transformation": "85% of the minimo conglobato of the destination level for the first 9 months, 90% to month 18, then the destination level. The renewal of 2025 does not change art. 22.",
+        "transformation": "Durations of the clause (p. 37), 18 mesi: levels 5S, 5 and 6. The percentage is of the \"minimo contrattuale mensile conglobato previsto all’art. 43\" (p. 36), so the allowances with their own title stay whole.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-15T01:40:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T01:40:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T07:45:14Z",
+          "effective_from": "2024-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T07:45:14Z",
           "verification_status": "verified",
-          "review_id": "2026-11-15-ai-uneba-apprenticeship-bands"
+          "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
         }
       }
     }
@@ -2141,7 +2966,7 @@
     "effective_until": null,
     "source": "https://www.uneba.org/wp-content/uploads/2025/01/contratto-uneba-2025-testo-firmato.pdf",
     "verification_status": "unverified",
-    "source_hash": "9db6297decb3de6f941e4801ba013c4cc16113d436ae338f256658c82a2c80da",
+    "source_hash": "5805c20b85fc2d04811f07b16b68b6afc98aaa18db9a3b1d30eccf65d012651e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

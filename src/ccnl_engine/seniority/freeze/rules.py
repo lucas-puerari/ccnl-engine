@@ -12,6 +12,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "freezes_at",
+    "freezes_of_hire",
     "frozen_training",
     "months_in_cohort",
     "months_without_freeze",
@@ -62,6 +63,29 @@ def freezes_at(
     if start is None:
         return rules.freezes
     return (*rules.freezes, SeniorityFreeze(valid_from=date.min, valid_until=start))
+
+
+def freezes_of_hire(
+    freezes: tuple[SeniorityFreeze, ...],
+    months: int,
+    competence: date,
+    hired_on: date | None,
+) -> tuple[SeniorityFreeze, ...]:
+    """Return the ``freezes`` that apply to a worker by the day of the hire.
+
+    UNEBA art. 48: the seniority is suspended from 1 June 2020 to 31 December
+    2022 "con esclusione del personale neoassunto" of art. 80.  The hire date
+    decides when stated; else the start of the service of ``months``.
+
+    Returns:
+        The freezes without the ones of staff hired by an earlier day.
+    """
+    return tuple(
+        f
+        for f in freezes
+        if months_in_cohort(1, f.hired_until, competence, hired_on)
+        or (hired_on is None and months_in_cohort(months, f.hired_until, competence))
+    )
 
 
 def _whole_months(start: date, end: date) -> int:

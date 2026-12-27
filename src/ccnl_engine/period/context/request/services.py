@@ -17,7 +17,7 @@ from ccnl_engine.compensation.duties.rules import split_month
 from ccnl_engine.compensation.entry.term.rules import on_term_level
 from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
 from ccnl_engine.compensation.hourly.services import upcoming_percentages
-from ccnl_engine.compensation.presence.rules import add_daily_presence
+from ccnl_engine.compensation.presence.rules import add_daily_presence, rates_of
 from ccnl_engine.compensation.proration.services import run_proration
 from ccnl_engine.compensation.una_tantum.rules import una_tantum_events
 from ccnl_engine.employment.category.rules import resolve_worker_category
@@ -252,7 +252,7 @@ def build_context(
     if payment.run_id.kind == "regular":
         chain = add_daily_presence(
             absence_pay(chain, contract.ccnl, request, competence, regular_chain, repo),
-            contract.ccnl.parameters.daily_presence_allowances,
+            rates_of(contract.ccnl.parameters, request.employment_period),
             competence,
             request.held_roles,
             request.presence_days,

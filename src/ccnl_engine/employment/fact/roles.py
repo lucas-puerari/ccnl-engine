@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.element.supplement.rules import role_supplements
 from ccnl_engine.compensation.holiday_bonus.services import bonus_needs_roles
+from ccnl_engine.compensation.presence.rules import rates_of
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.employment.category.models import QUADRO_ROLE
 from ccnl_engine.event.facade import (
@@ -81,6 +82,7 @@ def roles_issue(ctx: RunContext) -> CalculationIssue | None:
             a.code
             for a in ctx.contract.ccnl.parameters.daily_presence_allowances
             if (a.role is not None or a.excluded_role is not None)
+            and not a.uncommon_role
             and a.rate.applies_on(competence)
         ]
     )
@@ -132,7 +134,13 @@ def uncommon_role_issue(ctx: RunContext) -> CalculationIssue | None:
         and a.monthly.applies_on(day)
         and _open_to(a, ctx)
     ]
-    if not uncommon:
+    parameters = ctx.contract.ccnl.parameters
+    daily = [
+        f"{r.role} ({r.code}, {r.rate.value_at(day)} a day)"
+        for r in rates_of(parameters, ctx.request.employment_period)
+        if r.uncommon_role and r.rate.applies_on(day)
+    ]
+    if not uncommon and not daily:
         return None
     common = tuple(
         (a, a.monthly.value_at(day))
@@ -150,11 +158,12 @@ def uncommon_role_issue(ctx: RunContext) -> CalculationIssue | None:
             day,
         )
         due.append(f"{allowance.role} ({allowance.code}, {priced[-1][1]} a month)")
+    named = ", ".join((*due, *daily))
     return CalculationIssue(
         code=UNCOMMON_ROLE_UNSTATED,
         capability="base_salary",
         message=(
-            f"an allowance is due to a worker with the role {', '.join(due)}, "
+            f"an allowance is due to a worker with the role {named}, "
             "at full time, and the roles are not stated: it is not paid; state "
             "the role in Employment.roles, or an empty set for none"
         ),
