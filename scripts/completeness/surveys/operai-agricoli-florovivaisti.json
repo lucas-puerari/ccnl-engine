@@ -469,6 +469,17 @@
     },
     {
       "id": "job_protection",
+      "variant": "end_of_the_period",
+      "clause": "Artt. 61 e 62",
+      "text": 0,
+      "page": 37,
+      "quote": "è reciproco il diritto di risolvere il rapporto di lavoro",
+      "requirement_ids": [
+        "job_protection_end_of_the_period"
+      ]
+    },
+    {
+      "id": "job_protection",
       "variant": "violence_twelve_months",
       "clause": "Art. 70",
       "text": 0,
@@ -861,6 +872,17 @@
       "quote": "1 per cento a carico del datore di lavoro",
       "requirement_ids": [
         "pension_fund_employer"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "start_and_end",
+      "clause": "Allegato n. 15",
+      "text": 3,
+      "page": 152,
+      "quote": "la contribuzione a carico dei datori di lavoro è",
+      "requirement_ids": [
+        "pension_fund_start_and_end"
       ]
     },
     {
@@ -1558,6 +1580,17 @@
     },
     {
       "id": "working_time",
+      "variant": "flexible_hours",
+      "clause": "Art. 34",
+      "text": 3,
+      "page": 39,
+      "quote": "consentita nel limite di 85 ore annue, con un massimo di orario settimanale di 44 ore",
+      "requirement_ids": [
+        "working_time_flexible_hours"
+      ]
+    },
+    {
+      "id": "working_time",
       "variant": "health_reductions",
       "clause": "Art. 69",
       "text": 3,
@@ -1576,6 +1609,17 @@
       "quote": "remunerazione alcuna, sempre che non si superino per detti recuperi le ore due giornaliere",
       "requirement_ids": [
         "working_time_recovery_of_stops"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "short_stops_florovivaisti",
+      "clause": "Art. 46",
+      "text": 3,
+      "page": 50,
+      "quote": "solo nel caso che superino mezz’ora di lavoro complessi",
+      "requirement_ids": [
+        "working_time_short_stops_florovivaisti"
       ]
     },
     {

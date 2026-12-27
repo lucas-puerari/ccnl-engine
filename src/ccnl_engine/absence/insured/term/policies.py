@@ -60,6 +60,8 @@ def term_issues(
     clause = None if rules is None else rules.fixed_term
     if rules is None or clause is None or terms.period is None:
         return ()
+    if not rules.integration_bands:
+        return ()
     if terms.permanent or terms.apprentice:
         return ()
     hired = terms.period.started_on

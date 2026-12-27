@@ -55,7 +55,8 @@ class WorkInjuryEvent:
             twelve months, 0 for none; ``None`` for an injury.
         contractual_wage_by_year: Contractual daily wage of 1 February of each
             year of the inability, for a CCNL whose top-up is measured on it
-            (operai florovivaisti art. 62), a part-time worker's in proportion;
+            (operai florovivaisti art. 62), the increments in, a part-time
+            worker's in proportion;
             ``None`` takes the tables of that day.
         top_up_days_in_year: Days of the year of the injury the CCNL has already
             topped up for earlier injuries, read for a fixed-term worker it tops

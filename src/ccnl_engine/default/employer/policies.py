@@ -193,7 +193,7 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown membership: on a CCNL whose sickness integration a cassa "
         "extra legem pays for its members, the employer pays none and the "
         "sick days it covers have a missing_fact extra_legem_fund_member "
-        "blocker; false means the employer pays it",
+        "blocker; false, or a cassa only a province can name: the employer pays",
     ),
     "EmployerProfile.contractual_funds": requires_fact(
         "contractual_funds",

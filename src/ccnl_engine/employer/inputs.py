@@ -132,7 +132,10 @@ class EmployerProfile:
             (Cooperative agricole art. 12 c)): ``True`` the cassa pays it,
             outside the payroll; ``False`` the employer pays it.  ``None``
             means unknown: a sick day the integration covers is paid without
-            it, with a ``missing_fact`` blocker.
+            it, with a ``missing_fact`` blocker.  Where the CCNL has the
+            employer pay unless the provincial contract says otherwise
+            (operai florovivaisti art. 62, sickness and injury) ``None``
+            is ``False``.
         contractual_funds: Codes of the health and bilateral funds of the
             CCNL the employer pays (``parameters.health_funds``, e.g.
             ``"fondo_est"``); a fund of the CCNL not named owes the worker its

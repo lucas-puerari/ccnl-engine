@@ -39,12 +39,14 @@ from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
 from ccnl_engine.sickness.fund.rules import MEMBER_FACT, fund_issues, fund_rules
 from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.sickness.pay.handlers import EpisodePay
+from tests.knowledge.ccnl_engine.employment.agri_builders import agri_run, posted
 
 if TYPE_CHECKING:
     from ccnl_engine.period.results import PeriodResult
     from ccnl_engine.sickness.integration.models import SicknessRules
 
 _CCNL = "cooperative-consorzi-agricoli"
+_AGRI = "operai-agricoli-florovivaisti"
 _MONDAY = date(2026, 7, 6)
 
 
@@ -52,6 +54,37 @@ def _operai() -> SicknessRules:
     work = load_ccnl(_CCNL).work_rules
     assert work is not None
     return work.sickness_rules_by_category[WorkerCategory.OPERAIO]
+
+
+@pytest.mark.parametrize("member", [None, False, True])
+def test_the_daily_share_of_a_florovivaista(member: bool | None) -> None:
+    """Art. 62: of the employer, unless the province has a cassa pay its members."""
+    work = load_ccnl(_AGRI).work_rules
+    assert work is not None
+    rules = work.subsector_rules["florovivaisti"].sickness_rules
+    assert rules is not None
+    found, unstated = fund_rules(rules, member)
+    assert found is not None
+    assert unstated is False
+    shares = (found.annual_daily_share, found.fixed_term_daily_share)
+    kept = (rules.annual_daily_share, rules.fixed_term_daily_share)
+    assert kept[0] == Decimal("0.25")
+    assert shares == ((None, None) if member else kept)
+    assert found.inps_regime == rules.inps_regime
+
+
+@pytest.mark.census("operai-agricoli-florovivaisti")
+def test_the_sickness_of_a_member_florovivaista() -> None:
+    """INPS alone, and the daily wage is not asked for."""
+    ill = SicknessEpisode(
+        "a", date(2026, 3, 2), date(2026, 3, 15), inps_recognized=True
+    )
+    firm = {"extra_legem_fund_member": True}
+    result = agri_run(ill, sector="florovivaisti", firm=firm)
+    found = posted(result)
+    assert found["evt0_inps"] == Decimal("242.53")
+    assert {"evt0_intg", "evt0_crnz"}.isdisjoint(found)
+    assert "contractual_daily_wage_by_year" not in {i.fact for i in result.issues}
 
 
 def test_a_non_member_keeps_the_rule() -> None:

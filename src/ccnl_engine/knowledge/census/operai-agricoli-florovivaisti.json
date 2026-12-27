@@ -206,7 +206,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allegato n. 10 (CCNL of 23 May 2022, p. 122): An absence of more than thirty days moves the end of the apprenticeship by as much: the caller states the new end, and the months of the periods of the track."
+      "remediation": "Allegato n. 10 (CCNL of 23 May 2022, p. 122): A sickness, an injury or another suspension the worker did not choose, of more than thirty days, moves the end of the apprenticeship by as much; an absence of his choice does not. The caller states the new end, and the months of the periods of the track."
     },
     {
       "id": "base_salary_agricultural_oti",
@@ -704,6 +704,21 @@
       "remediation": "Recheck Artt. 43 e 44 (CCNL of 23 May 2022, p. 48) when the text changes."
     },
     {
+      "id": "job_protection_end_of_the_period",
+      "institute": "job_protection",
+      "variant": "end_of_the_period",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Artt. 61 e 62 (renewal of 28 May 2026, p. 37)"
+      },
+      "discriminant": "end_of_the_period",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Artt. 61 e 62 (renewal of 28 May 2026, p. 37): Past the 180 days, or the fifteen months of an injury, either side may end the employment with the TFR, the 13th, the 14th and the ferie matured, which the run of the end pays. DECLARED READING: the clause does not name the notice, and it stays due (art. 77, CCNL of 2022, p. 69: every dismissal without just cause; art. 2110 c. 2 of the civil code): the caller states it with its event."
+    },
+    {
       "id": "job_protection_violence_twelve_months",
       "institute": "job_protection",
       "variant": "violence_twelve_months",
@@ -1139,7 +1154,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 69 (CCNL of 23 May 2022, p. 66): The amount is of the contratto provinciale, which this file does not hold: the provinces set the visits of who does noxious work. The month is whole, and the hours of a fixed-term worker are among those the caller states."
+      "remediation": "Art. 69 (CCNL of 23 May 2022, p. 66): The pay is that of the hours of work: the provinces set the visits of who does noxious work, not an amount. The month is whole, and the hours of a fixed-term worker are among those the caller states."
     },
     {
       "id": "paid_leave_safety_representative",
@@ -1331,6 +1346,21 @@
         "tests/mutation/ccnl_engine/pension_fund/test_agrifondo.py::test_agrifondo_takes_one_percent_each"
       ],
       "remediation": "Recheck Art. 60 (renewal of 28 May 2026, p. 36) when the text changes."
+    },
+    {
+      "id": "pension_fund_start_and_end",
+      "institute": "pension_fund",
+      "variant": "start_and_end",
+      "source": {
+        "document_id": "agricoli-ccnl-2022-flai",
+        "section": "Allegato n. 15 (CCNL of 23 May 2022, p. 152)"
+      },
+      "discriminant": "start_and_end",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Allegato n. 15 (CCNL of 23 May 2022, p. 152): The payment starts from the month after the form of enrolment and stops from the second month after a request to move to another fund (p. 153): the caller states the enrolment in those months alone. A month without pay has no pay to measure it on."
     },
     {
       "id": "pension_fund_tfr_post_1993",
@@ -1660,11 +1690,14 @@
         "section": "Art. 62 (renewal of 28 May 2026, p. 39)"
       },
       "discriminant": "florovivaisti_bilateral_substitution",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
-      "calculation": "No amount passes through the payslip",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 62 (renewal of 28 May 2026, p. 39): Where the province has the Casse pay the supplements of art. 62, they are not of the firm: 'a cura degli enti bilaterali territoriali'. The caller leaves out the daily wage that asks for the 25% of an illness (SicknessEpisode.contractual_daily_wage_by_year); the top-up of an injury is of the firm in the run."
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.subsector_rules.florovivaisti.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/sickness/fund/test_rules.py::test_the_sickness_of_a_member_florovivaista",
+        "tests/mutation/ccnl_engine/absence/insured/reference/test_rules.py::test_the_injury_of_a_member_of_a_cassa"
+      ],
+      "remediation": "Recheck Art. 62 (renewal of 28 May 2026, p. 39) when the text changes."
     },
     {
       "id": "sickness_florovivaisti_otd",
@@ -1947,8 +1980,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_the_tfr",
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_the_regular_overtime_in_the_tfr[agricoli-128.90]",
-        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_the_regular_overtime_in_the_tfr[florovivaisti-132.23]"
+        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_the_regular_overtime_in_the_tfr[agricoli-120.20]",
+        "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_the_regular_overtime_in_the_tfr[florovivaisti-123.30]"
       ],
       "remediation": "Recheck Art. 58 (renewal of 28 May 2026, p. 35) when the text changes."
     },
@@ -2259,7 +2292,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 72 (CCNL of 23 May 2022, p. 67): Three years at most for the worker and four months for who helps a relative, without pay and without seniority: the caller states an AbsenceEvent with suspends_accrual True."
+      "remediation": "Art. 72 (CCNL of 23 May 2022, p. 67): Of the permanent workers alone: three years at most for the worker and four months for who helps a relative, without pay and without seniority: the caller states an AbsenceEvent with suspends_accrual True."
     },
     {
       "id": "unpaid_leave_serious_illness_nine_months",
@@ -2274,7 +2307,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Artt. 61 e 62 (renewal of 28 May 2026, p. 37): Nine months without pay after the time the place is kept: the caller states them as an AbsenceEvent, with suspends_accrual for the twelfths."
+      "remediation": "Artt. 61 e 62 (renewal of 28 May 2026, p. 37): Nine months without pay after the time the place is kept: the caller states them as an AbsenceEvent, with suspends_accrual True. DECLARED READING: the text says 'non retribuita' and is silent on the twelfths: no month without pay has them, 113.69 for the 13th and as much for the 14th at 1,364.33."
     },
     {
       "id": "unpaid_leave_union_officers",
@@ -2413,6 +2446,21 @@
       "remediation": "Art. 28 (renewal of 28 May 2026, p. 17): The amount is of the contratto provinciale, which this file does not hold: the provinces 'possono prevedere' an inquadramento of its own for who has several duties: its wage is the provincial wage the caller states."
     },
     {
+      "id": "working_time_flexible_hours",
+      "institute": "working_time",
+      "variant": "flexible_hours",
+      "source": {
+        "document_id": "agricoli-ccnl-2022-flai",
+        "section": "Art. 34 (CCNL of 23 May 2022, p. 39)"
+      },
+      "discriminant": "flexible_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 34 (CCNL of 23 May 2022, p. 39): The 39 hours may be the average of up to twelve months, in the ways of the province: those hours are ordinary and the month stays whole. The caller states as overtime only the hours past them."
+    },
+    {
       "id": "working_time_health_reductions",
       "institute": "working_time",
       "variant": "health_reductions",
@@ -2440,7 +2488,22 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Artt. 45 e 46 (CCNL of 23 May 2022, p. 51): The hours lost for the weather are given back within fifteen days, two a day at most, with no pay: for the agricoli only where the province says so (art. 45, C p. 50), for the florovivaisti past half an hour of stop (art. 46). The month is whole and the caller states no overtime, and no WeatherStopEvent for them: in the firm that has them given back art. 45 leaves the CISOA out. The hours a fixed-term worker is held at disposal are among his hours of work."
+      "remediation": "Artt. 45 e 46 (CCNL of 23 May 2022, p. 51): Of the permanent workers alone. The hours lost for the weather are given back within fifteen days, two a day and twelve a week at most, with no pay: for the agricoli only where the province says so (art. 45, C p. 50), for the florovivaisti past half an hour of stop (art. 46). The month is whole and the caller states no overtime, and no WeatherStopEvent for them: in the firm that has them given back art. 45 leaves the CISOA out. The hours a fixed-term worker is held at disposal are among his hours of work."
+    },
+    {
+      "id": "working_time_short_stops_florovivaisti",
+      "institute": "working_time",
+      "variant": "short_stops_florovivaisti",
+      "source": {
+        "document_id": "agricoli-ccnl-2022-flai",
+        "section": "Art. 46 (CCNL of 23 May 2022, p. 50)"
+      },
+      "discriminant": "short_stops_florovivaisti",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 46 (CCNL of 23 May 2022, p. 50): The stops of up to half an hour in a day, all together, are neither given back nor taken off: the caller states no event for them."
     },
     {
       "id": "workplace_injury_agricultural_job_protection",
@@ -2498,7 +2561,7 @@
       "calculation": "src/ccnl_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_month_of_injury[florovivaisti-97.01-176.08]",
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_month_of_injury[florovivaisti-97.01-204.90]",
         "tests/mutation/ccnl_engine/absence/insured/reference/test_rules.py::test_the_top_up_of_the_month"
       ],
       "remediation": "Recheck Art. 62 (renewal of 28 May 2026, p. 38) when the text changes."

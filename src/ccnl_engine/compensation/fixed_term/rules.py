@@ -165,11 +165,16 @@ def with_fixed_term_tfr(
     """Return ``year_rules`` with the TFR rate of a fixed-term worker.
 
     The quota of a worker covered by a ``tfr_rate`` is that share of the
-    TFR pay: the divisor becomes its inverse.
+    TFR pay: the divisor becomes its inverse.  The 0.50% of L. 297/1982 art. 3
+    comes off the quota of art. 2120 c.c. and so off a rate that only rounds
+    it (7.40%, ortofrutticoli art. 72); a rate above it is the contract's own
+    and is paid whole (8.63%, operai agricoli art. 58, as the provincial
+    tables print it).
 
     Returns:
         ``year_rules`` unchanged, or a copy whose TFR accrual divisor is
-        one over the rate in force on ``day``.
+        one over the rate in force on ``day``, with no additional IVS when
+        the rate is above the quota of the law.
     """
     rule = ccnl.parameters.fixed_term_pay
     if (
@@ -179,7 +184,10 @@ def with_fixed_term_tfr(
     ):
         return year_rules
     rate = rule.tfr_rate.value_at(day)
-    tfr = year_rules.tfr.model_copy(update={"accrual_divisor": 1 / rate})
+    changes: dict[str, object] = {"accrual_divisor": 1 / rate}
+    if rate * year_rules.tfr.accrual_divisor > 1:
+        changes["additional_ivs"] = None
+    tfr = year_rules.tfr.model_copy(update=changes)
     return year_rules.model_copy(update={"tfr": tfr})
 
 

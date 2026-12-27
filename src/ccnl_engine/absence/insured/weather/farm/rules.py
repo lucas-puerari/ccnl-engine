@@ -96,12 +96,17 @@ def days_possible_before(first: date, hired: date | None) -> int:
 
 
 def contractual_wage(chain: MonthlyPayChain) -> Decimal:
-    """Return the monthly wage of the profile, without what is of the worker.
+    """Return the contractual monthly wage of a farm worker.
+
+    Operai agricoli, art. 54: the increments are part of the pay and are counted
+    "ad ogni effetto per il calcolo delle indennità".
 
     Returns:
-        The minimo and the elements of the contratto provinciale of ``chain``.
+        The minimo, the increments and the elements of the contratto provinciale
+        of ``chain``, without the elements of the firm.
     """
-    return chain.base + sum((v for a, v in chain.allowances if a.territorial), _ZERO)
+    local = sum((v for a, v in chain.allowances if a.territorial), _ZERO)
+    return chain.base + chain.seniority + local
 
 
 def farm_pay(
@@ -118,7 +123,7 @@ def farm_pay(
         days: Days not worked.
         pay: The monthly pay the days take off and the CISOA is measured on;
             ``None`` for the days INPS pays itself to a worker paid by the hour.
-        wage: Monthly contractual wage of the profile.
+        wage: Monthly contractual wage of the worker.
         rules: The clause of the CCNL.
         rates: The wage guarantee.
         before: Daily pay of the month before, which the CISOA is measured on;

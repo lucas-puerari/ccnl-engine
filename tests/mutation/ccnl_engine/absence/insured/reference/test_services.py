@@ -14,6 +14,8 @@ import pytest
 
 from ccnl_engine.absence.insured.reference.services import february_pay, minimum_moved
 from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.inputs import SeniorityFact, SenioritySource
 from tests.knowledge.ccnl_engine.employment.agri_builders import provincial
 
 if TYPE_CHECKING:
@@ -24,7 +26,13 @@ D = Decimal
 _JUNE = date(2026, 6, 1)
 
 
-def _ctx(day: date, *elements: SecondLevelElement, since: int = 2024) -> RunContext:
+def _ctx(
+    day: date,
+    *elements: SecondLevelElement,
+    since: int = 2024,
+    increments: str = "0",
+    seniority: SeniorityFact | None = None,
+) -> RunContext:
     start = date(since, 1, 1)
     pay = TimeSeries(
         periods=(
@@ -37,13 +45,16 @@ def _ctx(day: date, *elements: SecondLevelElement, since: int = 2024) -> RunCont
     return cast(
         "RunContext",
         SimpleNamespace(
-            cp=SimpleNamespace(year=day.year),
+            cp=SimpleNamespace(year=day.year, month=day.month),
+            full_time_chain=SimpleNamespace(seniority=D(increments)),
             contract=SimpleNamespace(
                 level=SimpleNamespace(base_salary=pay),
                 tctx=SimpleNamespace(competence=day),
+                ccnl=load_ccnl("operai-agricoli-florovivaisti"),
             ),
             request=SimpleNamespace(
                 level_code="Area2",
+                seniority=seniority,
                 employer=SimpleNamespace(second_level_elements=elements),
             ),
         ),
@@ -72,6 +83,45 @@ def test_the_pay_of_the_first_of_february(
 def test_a_table_that_starts_later() -> None:
     """No minimo on 1 February."""
     assert february_pay(_ctx(date(2026, 7, 1), since=2026)) is None
+
+
+@pytest.mark.parametrize(
+    ("month", "recognised", "paid", "pay"),
+    [
+        (7, date(2020, 1, 1), "30", D(1330)),
+        (7, date(2020, 2, 1), "30", D(1330)),
+        (7, date(2020, 2, 2), "30", D(1320)),
+        (7, date(2020, 7, 1), "30", D(1320)),
+        (7, date(2024, 7, 1), "10", D(1300)),
+        (7, date(2026, 5, 1), "0", D(1300)),
+        (7, date(2010, 7, 1), "50", D(1350)),
+        (1, date(2020, 2, 1), "20", D(1320)),
+        (7, date(2026, 5, 1), "10", D(1300)),
+    ],
+    ids=[
+        "three-steps",
+        "on-the-day",
+        "a-day-late",
+        "matured-in-july",
+        "the-first-in-july",
+        "hired-in-may",
+        "the-most",
+        "january",
+        "stated-apart",
+    ],
+)
+def test_the_increments_of_the_first_of_february(
+    month: int, recognised: date, paid: str, pay: Decimal
+) -> None:
+    """10 euro a step every 24 months: those matured since are left out."""
+    fact = SeniorityFact.since(recognised, SenioritySource.EMPLOYER_RECORDS)
+    ctx = _ctx(date(2026, month, 1), increments=paid, seniority=fact)
+    assert february_pay(ctx) == pay
+
+
+def test_increments_without_a_seniority() -> None:
+    """Nothing says which were there on 1 February."""
+    assert february_pay(_ctx(date(2026, 7, 1), increments="30")) == D(1300)
 
 
 @pytest.mark.parametrize(

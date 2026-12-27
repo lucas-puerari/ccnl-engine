@@ -157,7 +157,7 @@ to the Fondo di Tesoreria (INPS message 1493 of 5 May 2026, par. 2.2).
 `WeatherStopEvent`, CCNL rule `farm_stop` (Operai agricoli art. 64): each day
 takes a 26th off the month, the employer advances 80% of the daily pay with the
 twelfths of the extra months, less 5.84%, without a ceiling (L. 457/1972, D.Lgs.
-148/2015 art. 18 c. 2), and adds 10% of the contractual wage, in the INPS base.
+148/2015 art. 18 c. 2), and adds 10% of the contractual wage, increments included, in the INPS base.
 Whole days, 90 a year: `days_in_year` unstated is a `missing_fact` when they could
 be passed. `other_cause` is a stop not of the weather. For the weather from July
 to December 2026 INPS pays it, fixed-term workers and half days too (INPS msg.
@@ -169,11 +169,16 @@ twelfths); unstated, the pay of the month of the run is used, with a `missing_fa
 ## Injury of a florovivaista
 
 `injury_rules.february_wage` (operai florovivaisti art. 62): the top-up brings the
-INAIL indemnity to the contractual daily wage of 1 February of the year, the minimo
-and the provincial element of that day over 26, without the increments;
+INAIL indemnity to the contractual daily wage of 1 February of the year, the minimo,
+the provincial element and the increments of that day over 26;
 `WorkInjuryEvent.contractual_wage_by_year` replaces it. With a provincial element
 that starts later the wage of the month is used, with a `missing_fact`
 `injury_reference_wage_unknown`.
+
+A provincial contract may have a cassa extra legem pay the supplements of art. 62 to
+the workers of its members: with `EmployerProfile.extra_legem_fund_member` true the
+run posts neither the top-up of an injury nor the 25% of an illness. Unstated, the
+employer pays them, as the article has it.
 
 A fixed-term worker has the top-up from day 31 of the employment and for 45 days of
 each calendar year (`injury_rules.fixed_term`). `top_up_days_in_year` states those
@@ -188,4 +193,5 @@ Operai agricoli a tempo determinato, art. 58: 10% of the salario on the hours of
 "lavoro non ordinario" that are not occasional, 8.63% on the others. The overtime
 stated `non_occasional` has the 10%; the ordinary hours of a night or a holiday
 stated `regular`, and the night of a shift unless stated occasional, are among the
-hours worked and add the difference, 1.37%.
+hours worked and add the difference, 1.37%. The 0.50% of L. 297/1982 art. 3, taken
+off the TFR of a permanent worker, is not taken off these rates of the contract.

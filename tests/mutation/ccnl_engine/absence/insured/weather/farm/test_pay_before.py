@@ -44,8 +44,8 @@ def test_the_month_after_a_rise_is_measured_on_the_one_before() -> None:
     """The advance alone moves: the deduction and the share of the CCNL do not."""
     unknown, stated = posted(_run(6)), posted(_run(6, "52.47"))
     keys = ("evt0_days", "evt0_inps", "evt0_top_up")
-    assert [unknown[k] for k in keys] == [D("55.08"), D("48.41"), D("5.38")]
-    assert [stated[k] for k in keys] == [D("55.08"), D("46.11"), D("5.38")]
+    assert [unknown[k] for k in keys] == [D("55.08"), D("48.41"), D("5.51")]
+    assert [stated[k] for k in keys] == [D("55.08"), D("46.11"), D("5.51")]
 
 
 def test_the_pay_is_asked_for_after_a_rise_only() -> None:

@@ -100,8 +100,8 @@ _CHAIN = MonthlyPayChain(
 
 
 def test_the_contractual_wage() -> None:
-    """The minimo and the province: neither the increments nor what is personal."""
-    assert contractual_wage(_CHAIN) == 1560
+    """The minimo, the increments and the province: not what the firm pays."""
+    assert contractual_wage(_CHAIN) == 1586
 
 
 def _month(months: str) -> MonthPay:

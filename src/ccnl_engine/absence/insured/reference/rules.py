@@ -3,10 +3,10 @@
 Operai florovivaisti art. 62: "una indennità giornaliera pari alla differenza
 tra la indennità di legge e il salario giornaliero contrattuale relativo al
 profilo professionale di appartenenza, in vigore al 1° febbraio dell'anno in
-corso".  The wage is that of the profile: the minimo and the contratto
-provinciale, without the increments, as in the sickness of the same article and
-in the CISOA of art. 64.  The deduction, the first three days and the pay INAIL
-counts stay on the pay of the month.
+corso".  The wage is the minimo, the contratto provinciale and the increments,
+which art. 54 counts "ad ogni effetto per il calcolo delle indennità", as in the
+sickness of the same article and in the CISOA of art. 64.  The deduction, the first
+three days and the pay INAIL counts stay on the pay of the month.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.injury_models import InjuryRules
     from ccnl_engine.absence.insured.services import InsuredTerms
 
-__all__ = ["WAGE_UNKNOWN", "on_february_wage"]
+__all__ = ["WAGE_UNKNOWN", "on_february_wage", "paid_by_fund"]
 
 #: The wage of 1 February the top-up is measured on is not known.
 WAGE_UNKNOWN = "injury_reference_wage_unknown"
@@ -40,14 +40,30 @@ def _unknown() -> CalculationIssue:
         code=WAGE_UNKNOWN,
         message=(
             "the CCNL tops the injury up to the contractual daily wage of 1 February "
-            f"of the year: state WorkInjuryEvent.{_FACT}, or the provincial element "
-            "in force on that day; the wage of the month is used meanwhile"
+            f"of the year: state WorkInjuryEvent.{_FACT}, with the increments, or "
+            "the provincial element in force on that day; the wage of the month is "
+            "used meanwhile"
         ),
         status=CalculationStatus.PROVISIONAL,
         capability="workplace_injury",
         cause=IssueCause.FACT,
         fact=_FACT,
     )
+
+
+def paid_by_fund(rules: InjuryRules, terms: InsuredTerms) -> bool:
+    """Whether a cassa extra legem pays the top-up in place of the employer.
+
+    Operai florovivaisti art. 62, last comma: the contratti provinciali "possono
+    disporre che le indennità integrative previste dal presente articolo siano
+    effettuate a cura degli enti bilaterali territoriali", for their members.
+
+    Returns:
+        True for a member of one (``EmployerProfile.extra_legem_fund_member``).
+    """
+    employer = terms.employer
+    member = employer is not None and employer.extra_legem_fund_member
+    return rules.february_wage and bool(member)
 
 
 def on_february_wage(

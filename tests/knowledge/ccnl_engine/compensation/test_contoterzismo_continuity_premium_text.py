@@ -161,9 +161,9 @@ def test_the_absences_leave_it_whole() -> None:
 
 
 def test_the_tfr_counts_it() -> None:
-    """Art. 26 sends to L. 297/1982: 170.92 for January."""
+    """Art. 26 sends to L. 297/1982: 170.92 less 0.50% (art. 3), 159.38."""
     (quota,) = [
         i for i in _run(date(2010, 1, 1)).pay_items if i.item_id.startswith("tfr_2026")
     ]
 
-    assert quota.amount == Decimal("170.92")
+    assert quota.amount == Decimal("159.38")

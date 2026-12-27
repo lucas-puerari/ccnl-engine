@@ -30,11 +30,31 @@ def _territorial(ctx: RunContext, day: date) -> list[Decimal]:
     ]
 
 
+def _increments(ctx: RunContext, day: date) -> Decimal:
+    """Return the monthly increments the worker had on ``day``, full time.
+
+    Returns:
+        Those of the run, less the ones matured since; none for a worker
+        hired later.
+    """
+    now, fact = ctx.full_time_chain.seniority, ctx.request.seniority
+    if not now or fact is None:
+        return Decimal(0)
+    rules = ctx.contract.ccnl.parameters.seniority_increments
+
+    def count(at: date) -> int:
+        months = fact.service_months_on(at) or 0
+        return min(months // rules.cadence_months, rules.maximum_count)
+
+    paid = count(date(ctx.cp.year, ctx.cp.month, 1)) or 1
+    return now * min(count(day), paid) / paid
+
+
 def february_pay(ctx: RunContext) -> Decimal | None:
     """Return the contractual monthly wage of 1 February of the run's year.
 
-    The minimo of the level and the elements of the contratto provinciale, full
-    time, without the increments.
+    The minimo of the level, the elements of the contratto provinciale and the
+    increments of that day, full time.
 
     Returns:
         ``None`` when the table does not reach that day, or when the employer
@@ -47,7 +67,7 @@ def february_pay(ctx: RunContext) -> Decimal | None:
     then = _territorial(ctx, day)
     if not then and _territorial(ctx, ctx.contract.tctx.competence):
         return None
-    return period.value + sum(then, Decimal(0))
+    return period.value + sum(then, _increments(ctx, day))
 
 
 def minimum_moved(ctx: RunContext) -> bool:
