@@ -255,6 +255,26 @@
         "kind": "info",
         "capability": "termination_notice",
         "text": "JUST-CAUSE DISMISSAL (2013 PDF p. 96, art. 138, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79): \"senza preavviso, per giusta causa;\" Transformation: employer dismissal for just cause is without a notice period or its indemnity; caller supplies EmploymentPeriod.just_cause=True. No NoticeIndemnityEvent is owed."
+      },
+      {
+        "kind": "info",
+        "text": "PAID PAID_TIME_OFF_COURT_WITNESS (2013 PDF p. 82, Art. 121, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79): \"La G.P.G. chiamata a testimoniare in processi inerenti il servizio prestato (non in conflitto con gli interessi dell’Istituto), è da considerarsi in servizio a tutti gli effetti con diritto alla normale retribuzione\" Transformation: Treat qualifying service-related testimony as paid working time; the caller checks eligibility and sends no unpaid absence."
+      },
+      {
+        "kind": "info",
+        "text": "PAID UNION_LEAVE_ASSEMBLY_THIRTEEN_HOURS (2023 PDF p. 4, Art. ... - Assemblee, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e): \"Le riunioni potranno essere tenute fuori dall'orario di lavoro nonché, entro il limite di 13 ore annue, regolarmente retribuite, durante l'orario di lavoro, compatibilmente con le esigenze di servizio.\" Transformation: Keep full monthly pay for an authorised assembly hour within the thirteen-hour annual cap; caller tracks the cap per unit."
+      },
+      {
+        "kind": "info",
+        "text": "PAID PRENATAL_LEAVE_PAID_VISITS (2013 PDF p. 87, Art. 129 n. 6, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79): \"Le lavoratrici gestanti hanno diritto a permessi retribuiti per l’effettuazione di esami prenatali, accertamenti clinici o visite mediche specialistiche, nel caso in cui questi debbono essere eseguiti durante l’orario di lavoro.\" Transformation: Keep ordinary wage for documented prenatal visits during working hours, without an unpaid absence."
+      },
+      {
+        "kind": "info",
+        "text": "PAID DISABILITY_LEAVE_THREE_DAYS_MONTHLY (2023 PDF p. 27, Art. ... - Congedi e permessi per handicap (2), https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e): \"il lavoratore ha diritto a fruire di tre giorni di permesso mensile retribuito coperto da contribuzione figurativa\" Transformation: Keep normal pay for up to three authorised monthly disability-care leave days; statutory INPS financing and eligibility checked upstream."
+      },
+      {
+        "kind": "info",
+        "text": "PAID DISABILITY_LEAVE_HOURLY_DAILY (2023 PDF p. 27, Art. ... - Congedi e permessi per handicap (4), https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e): \"può usufruire alternativamente di due ore di permesso giornaliero retribuito (se l'orario di lavoro è inferiore a 6 ore giornaliere, il permesso retribuito è pari a un’ora) oppure di tre giorni di permesso retribuito mensile, anche frazionabile in ore.\" Transformation: Keep normal pay for two authorised hours (one under six daily hours) or three days monthly for the disabled worker; caller verifies the choice."
       }
     ]
   },
@@ -1042,6 +1062,116 @@
         ],
         "findings": [
           "Dismissal for just cause has no notice indemnity; employee resignation with just cause and death require a separate source-grounded treatment."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-164241-gpt-assiv-court-witness",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 121: paid time, 2013 signed PDF p. 82.",
+        "checked": [
+          "coverage.notes.22",
+          "census.paid_time_off_court_witness"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Treat qualifying service-related testimony as paid working time; the caller checks eligibility and sends no unpaid absence. A wrongly unpaid day costs EUR 56.50 at level 4 in April 2026; two unpaid hours cost EUR 16.98."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-164241-gpt-assiv-union-assembly",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. ... - Assemblee: paid time, 2023 signed PDF p. 4.",
+        "checked": [
+          "coverage.notes.23",
+          "census.union_leave_assembly_thirteen_hours"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "Keep full monthly pay for an authorised assembly hour within the thirteen-hour annual cap; caller tracks the cap per unit. A wrongly unpaid day costs EUR 56.50 at level 4 in April 2026; two unpaid hours cost EUR 16.98."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-164241-gpt-assiv-prenatal-visit",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 129 n. 6: paid time, 2013 signed PDF p. 87.",
+        "checked": [
+          "coverage.notes.24",
+          "census.prenatal_leave_paid_visits"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Keep ordinary wage for documented prenatal visits during working hours, without an unpaid absence. A wrongly unpaid day costs EUR 56.50 at level 4 in April 2026; two unpaid hours cost EUR 16.98."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-164241-gpt-assiv-disabled-relative",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. ... - Congedi e permessi per handicap (2): paid time, 2023 signed PDF p. 27.",
+        "checked": [
+          "coverage.notes.25",
+          "census.disability_leave_three_days_monthly"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "Keep normal pay for up to three authorised monthly disability-care leave days; statutory INPS financing and eligibility checked upstream. A wrongly unpaid day costs EUR 56.50 at level 4 in April 2026; two unpaid hours cost EUR 16.98."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-164241-gpt-assiv-disabled-worker-hourly",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. ... - Congedi e permessi per handicap (4): paid time, 2023 signed PDF p. 27.",
+        "checked": [
+          "coverage.notes.26",
+          "census.disability_leave_hourly_daily"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "Keep normal pay for two authorised hours (one under six daily hours) or three days monthly for the disabled worker; caller verifies the choice. A wrongly unpaid day costs EUR 56.50 at level 4 in April 2026; two unpaid hours cost EUR 16.98."
         ],
         "outcome": "confirmed"
       }
@@ -3075,7 +3205,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "9767c4cef9daac47a3ace1b2ca2aac22c6c33c37d16df95e4ee30b743212b802",
+    "source_hash": "bfb8cbf43e2f8f5394e0167c6c01314cc0af62e97068fbf36f6330c704bb4e49",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

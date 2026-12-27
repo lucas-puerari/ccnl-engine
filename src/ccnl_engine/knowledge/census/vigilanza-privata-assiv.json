@@ -399,11 +399,13 @@
         "section": "2023 testi condivisi, Art. Congedi e permessi handicap"
       },
       "discriminant": "hourly_daily",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement alternative 1/2 paid hours per day for disabled worker or parent alongside three monthly days.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.26",
+      "calculation": "Keep normal pay for two authorised hours (one under six daily hours) or three days monthly for the disabled worker; caller verifies the choice.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[disabled-worker-hourly]"
+      ],
+      "remediation": "Recheck the signed clause and paid-time scenario if eligibility changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -419,11 +421,13 @@
         "section": "2023 Permessi handicap"
       },
       "discriminant": "three_days_monthly",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.25",
+      "calculation": "Keep normal pay for up to three authorised monthly disability-care leave days; statutory INPS financing and eligibility checked upstream.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[disabled-relative]"
+      ],
+      "remediation": "Recheck the signed clause and paid-time scenario if eligibility changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -897,11 +901,13 @@
         "section": "Art. 121"
       },
       "discriminant": "court_witness",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.22",
+      "calculation": "Treat qualifying service-related testimony as paid working time; the caller checks eligibility and sends no unpaid absence.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[court-witness]"
+      ],
+      "remediation": "Recheck the signed clause and paid-time scenario if eligibility changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -999,11 +1005,13 @@
         "section": "Art. 129 n. 6"
       },
       "discriminant": "paid_visits",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.24",
+      "calculation": "Keep ordinary wage for documented prenatal visits during working hours, without an unpaid absence.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[prenatal-visit]"
+      ],
+      "remediation": "Recheck the signed clause and paid-time scenario if eligibility changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1755,11 +1763,13 @@
         "section": "Art. 20"
       },
       "discriminant": "assembly_thirteen_hours",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.23",
+      "calculation": "Keep full monthly pay for an authorised assembly hour within the thirteen-hour annual cap; caller tracks the cap per unit.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[union-assembly]"
+      ],
+      "remediation": "Recheck the signed clause and paid-time scenario if eligibility changes.",
       "origin": "text",
       "links": {
         "limitations": [],
