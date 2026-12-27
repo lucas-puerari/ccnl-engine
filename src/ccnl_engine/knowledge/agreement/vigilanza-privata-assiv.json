@@ -1834,7 +1834,7 @@
             },
             "page": "40",
             "section": "Art. 31, Tabella B",
-            "quote": "addetto al coordinamento e controllo di unità operative | Euro 3,00 | Giornaliera"
+            "quote": "Euro 3,00         Giornaliera"
           },
           "transformation": "Pay 3.00 euros per counted day of effective work in this GPG function at levels 6, 5 or 4. Art. 31 excludes the allowance from other institute bases including TFR. Caller states the role and qualifying days; omit when not held.",
           "extraction": {
@@ -1875,7 +1875,7 @@
             },
             "page": "40",
             "section": "Art. 31, Tabella B",
-            "quote": "operatore di centrale di tipologia B e C allegato E | Euro 4,50 | Giornaliera"
+            "quote": "Euro 4,50         Giornaliera"
           },
           "transformation": "Pay 4.50 euros per counted day of effective work in this GPG function at levels 6, 5 or 4. Art. 31 excludes the allowance from other institute bases including TFR. Caller states the role and qualifying days; omit when not held.",
           "extraction": {
@@ -1916,7 +1916,7 @@
             },
             "page": "40",
             "section": "Art. 31, Tabella B",
-            "quote": "addetto ai servizi di controllo radiogeno presso i siti aeroportuali | Euro 2,00 | Giornaliera"
+            "quote": "Euro 2,00         Giornaliera"
           },
           "transformation": "Pay 2.00 euros per counted day of effective work in this GPG function at levels 6, 5 or 4. Art. 31 excludes the allowance from other institute bases including TFR. Caller states the role and qualifying days; omit when not held.",
           "extraction": {
@@ -3543,7 +3543,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "6f315f04a4156692bf094f0d2bb2d516b93845836617e93885297d8345ed9885",
+    "source_hash": "01d2f6d2fc1965a1a17409e9133ec18f65bf12aec7641d7e36552aeb0dfe6293",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
