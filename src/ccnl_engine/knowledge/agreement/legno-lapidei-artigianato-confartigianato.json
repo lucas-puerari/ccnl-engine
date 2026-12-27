@@ -7608,7 +7608,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "4cac94a4155822294aa5f91ada2f5b1b9a2a4382e6b2d6a0cd15def977513e40",
+    "source_hash": "d466b25a6a861b9ef99c590b5fa5cca34acc221c8f4eb9d3e555a1bb9b995e8d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10637,17 +10637,17 @@
               },
               "page": "60-61",
               "section": "Art. 56, commi 4-5, Regolamento del lavoro a domicilio per il Settore Legno",
-              "quote": "Ad ogni periodo di paga, oppure in coincidenza delle ferie e delle festività natalizie, sarà corrisposta al lavoratore a domicilio, a titolo di indennità sostitutiva della gratifica natalizia, delle ferie annuali, delle festività nazionali ed infrasettimanali, una maggiorazione del 22% (ventidue per cento) da computarsi sull'ammontare complessivo della retribuzione globale percepita dal lavoratore stesso, nel corso del periodo considerato. Dal 1° gennaio 1989, in applicazione della legge 29 maggio 1982, n. 297, l'indennità sostitutiva del t.f.r. viene determinata mensilmente sull'imponibile complessivo della retribuzione percepita nella misura del 7,4%."
+              "quote": "Ad ogni periodo di paga, oppure in coincidenza delle ferie e delle festività natalizie, sarà corrisposta al lavoratore a domicilio, a titolo di indennità sostitutiva della gratifica natalizia, delle ferie annuali, delle festività nazionali ed infrasettimanali, una maggiorazione del 22% (ventidue per cento) da computarsi sull'ammontare complessivo della retribuzione globale percepita dal lavoratore stesso, nel corso del periodo considerato. Inoltre con le stesse modalità sarà retribuita al lavoratore a domicilio una indennità a titolo di rimborso spese per uso macchine, locali ed energia pari ad un minimo del 2% (due per cento) dell'ammontare della retribuzione globale retribuita. Dal 1° gennaio 1989, in applicazione della legge 29 maggio 1982, n. 297, l'indennità sostitutiva del t.f.r. viene determinata mensilmente sull'imponibile complessivo della retribuzione percepita nella misura del 7,4%."
             },
             "transformation": "Wood alone: 22% of full piecework tariffs replaces the thirteenth, paid leave and holidays; 2% refunds expenses; 7.4% of tariffs enters TFR provision. No 14th is substituted, as the wood agreement grants none.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-27T13:22:54+01:00",
+              "extraction_timestamp": "2026-12-27T13:42:25.859737+01:00",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-27T13:22:54+01:00",
+              "verified_at": "2026-12-27T13:42:25.859751+01:00",
               "verification_status": "verified",
-              "review_id": "2026-12-27-ai-wood-stone-piecework"
+              "review_id": "2026-12-27-ai-wood-stone-home-work"
             }
           }
         }
