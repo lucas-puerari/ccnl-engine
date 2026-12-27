@@ -439,16 +439,16 @@
         "tables_from": "2023-07-01",
         "source": {
           "source_document": {
-            "document_id": "abi-ipotesi-2023-norme",
-            "title": "Ipotesi di accordo di rinnovo del CCNL ABI, 23 novembre 2023, testo delle norme e tabelle economiche (FISAC CGIL)",
-            "kind": "associazione",
-            "url": "https://www.fisac-cgil.it/wp-content/uploads/NORME2.pdf",
+            "document_id": "cnel-173022",
+            "title": "Signed ABI renewal, 23 November 2023",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022",
             "published_on": "2023-11-23",
-            "sha256": "c6506346fe9e68332ddd33d960f28ec965c42eaeb15170f6da2bd7bcd70f1ddd"
+            "sha256": "144b070a9c43abad31923ad7932a6cf39dd5c1cd591138546b15b87059e096d2"
           },
-          "page": "35",
-          "section": "Tabelle economiche, 'Dal 1° luglio 2023', 3ª Area 1° livello; ipotesi of 23 November 2023 (page header of the coordinated text, sha256 4d92bc52..., p. 273)",
-          "quote": "3ª Area 1° Livello 2.599,29"
+          "page": "42",
+          "section": "Tabelle economiche, Dal 1° luglio 2023",
+          "quote": "3a Area 1° Livello | 2.599,29 41,55 7,99"
         }
       }
     ]
@@ -1909,7 +1909,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "1a36ebd292b2e236c340f31e86bb8377df7e3c15d3f45e138aed708364273733",
+    "source_hash": "cea13a9a370b889a3f1a82db86fe9cb6b733c6c1a9b6c837c4ac73c7f1a689d3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4997,7 +4997,7 @@
         "findings": [
           "13 off-schedule hours are unpaid without a deduction from scheduled monthly wages; 13 in-schedule paid training hours are a distinct open clause."
         ],
-        "outcome": "verified"
+        "outcome": "confirmed"
       },
       {
         "id": "2026-12-27-gpt-6-sol-sunday-holiday-audit",
@@ -5019,7 +5019,28 @@
         "findings": [
           "The signed text lists only 25 April, 1 May and 2 June. When the employee has not agreed to bank the day, the additional day of pay is still absent. The old survey cited an unsigned page."
         ],
-        "outcome": "open"
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-renewal-source",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "parameters.renewals"
+        ],
+        "scope": "Compared historical renewal source with signed table p. 42 at 2026-12-27T18:08:31+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022",
+            "sha256": "144b070a9c43abad31923ad7932a6cf39dd5c1cd591138546b15b87059e096d2"
+          }
+        ],
+        "findings": [
+          "July 2023 and September 2024 3A1 stipendio values in signed renewal are EUR 2599.29 and EUR 2676.62. The earlier citation was not a signed source."
+        ],
+        "outcome": "corrected"
       }
     ]
   }

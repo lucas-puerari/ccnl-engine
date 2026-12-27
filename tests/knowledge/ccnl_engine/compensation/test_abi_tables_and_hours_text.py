@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from ccnl_engine import Employment, PayrollRun, PeriodFacts, PeriodInput, PeriodResult
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -106,6 +107,13 @@ def test_the_nine_signed_minima(level: str) -> None:
     assert _run(level, PayrollRun.regular(2026, 3)).period_gross == Decimal(
         _TABLE[level]
     )
+
+
+def test_the_signed_renewal_also_identifies_the_earlier_table() -> None:
+    """Renewal p. 42: 3A1 is EUR 2,599.29 from July 2023 and 2,676.62 from September 2024."""
+    salary = load_ccnl("bancari-abi").level_by_code("3A1").base_salary
+    assert salary.value_at(date(2023, 7, 1)) == Decimal("2599.29")
+    assert salary.value_at(date(2024, 9, 1)) == Decimal("2676.62")
 
 
 def test_the_new_table_starts_in_march_not_february() -> None:
