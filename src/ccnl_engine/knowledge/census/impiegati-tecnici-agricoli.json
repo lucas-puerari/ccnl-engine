@@ -213,7 +213,7 @@
       "calculation": "fixed_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement fixed_allowance/cashier from Art. 36 (PDF p. 37); add input facts and a collected test."
+      "remediation": "Art. 36 (PDF p. 37): 'L'indennità è corrisposta per dodici mensilità, salvo casi di assenza per periodi superiori al mese, e nella sua misura mensile non è frazionabile.' A 45 EUR ordinary monthly role allowance is now computed and tested (test_agri_staff_cashier_text.py); the clause remains open because the fixed allowance mechanism cannot suspend the entire 45 EUR for absences longer than one month. Add an absence-duration selector and a collected long-absence test before marking implemented."
     },
     {
       "id": "fixed_allowance_historic_degree",

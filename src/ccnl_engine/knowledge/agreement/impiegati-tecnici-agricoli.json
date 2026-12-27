@@ -853,6 +853,27 @@
           "Art. 54 refers post-June-1982 TFR to L. 297/1982; level 6 ordinary month accrues 84.08 EUR, using the statutory 13.5 divisor and 0.5% IVS offset.",
           "Art. 67 requires an annual contribution and delegates its amount to a separate agreement. The current 0.86 EUR per side monthly is supported by a recorded quote of an external ENPAIA manual, not independently re-read in this continuation; scenario confirms the engine pays it, not the manual itself."
         ]
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-cashier",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 36 p. 37 cashier ordinary pay checked against signed text at 2026-12-27T11:30:53+01:00.",
+        "checked": [
+          "levels[*].fixed_allowances[IND_CASSA]"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "Cash handling on an ongoing basis pays 45 EUR monthly in twelve whole instalments, outside remuneration. Absence exceeding a month is an exception not represented by this fixed allowance."
+        ],
+        "outcome": "flagged"
       }
     ]
   },
@@ -1632,7 +1653,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Cash handling risk allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2008-06-01",
+                "valid_until": null,
+                "value": "45.00"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "37",
+              "section": "Art. 36 - Indennità di cassa",
+              "quote": "Agli impiegati cui è affidata la mansione di cassiere con responsabilità del movimento di cassa e relativo rischio è riconosciuta, per tale rischio contabile - amministrativo, a decorrere dal 1° giugno 2008, una indennità mensile nella misura di € 45,00.\n\nDetta indennità compete sia agli impiegati che svolgono tale mansione in via esclusiva, sia a coloro che la svolgono congiuntamente ad altre mansioni purché, in questo ultimo caso, non si tratti di mansione occasionale ma di carattere continuativo nel corso del rapporto di lavoro.\n\nL'indennità è corrisposta per dodici mensilità, salvo casi di assenza per periodi superiori al mese, e nella sua misura mensile non è frazionabile.\n\nTale indennità non fa parte, a tutti gli effetti, della retribuzione."
+            },
+            "transformation": "Pay 45 EUR to a worker assigned ongoing cash-handling risk in each of twelve regular months, not the extra months and not the salary, TFR or absence/notice bases. A long absence exceeding a month suspends payment; the present fixed allowance mechanism cannot express that exception, so the census row remains open.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:30:53+01:00",
+              "effective_from": "2008-06-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -1694,7 +1759,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Cash handling risk allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2008-06-01",
+                "valid_until": null,
+                "value": "45.00"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "37",
+              "section": "Art. 36 - Indennità di cassa",
+              "quote": "Agli impiegati cui è affidata la mansione di cassiere con responsabilità del movimento di cassa e relativo rischio è riconosciuta, per tale rischio contabile - amministrativo, a decorrere dal 1° giugno 2008, una indennità mensile nella misura di € 45,00.\n\nDetta indennità compete sia agli impiegati che svolgono tale mansione in via esclusiva, sia a coloro che la svolgono congiuntamente ad altre mansioni purché, in questo ultimo caso, non si tratti di mansione occasionale ma di carattere continuativo nel corso del rapporto di lavoro.\n\nL'indennità è corrisposta per dodici mensilità, salvo casi di assenza per periodi superiori al mese, e nella sua misura mensile non è frazionabile.\n\nTale indennità non fa parte, a tutti gli effetti, della retribuzione."
+            },
+            "transformation": "Pay 45 EUR to a worker assigned ongoing cash-handling risk in each of twelve regular months, not the extra months and not the salary, TFR or absence/notice bases. A long absence exceeding a month suspends payment; the present fixed allowance mechanism cannot express that exception, so the census row remains open.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:30:53+01:00",
+              "effective_from": "2008-06-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -1756,7 +1865,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Cash handling risk allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2008-06-01",
+                "valid_until": null,
+                "value": "45.00"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "37",
+              "section": "Art. 36 - Indennità di cassa",
+              "quote": "Agli impiegati cui è affidata la mansione di cassiere con responsabilità del movimento di cassa e relativo rischio è riconosciuta, per tale rischio contabile - amministrativo, a decorrere dal 1° giugno 2008, una indennità mensile nella misura di € 45,00.\n\nDetta indennità compete sia agli impiegati che svolgono tale mansione in via esclusiva, sia a coloro che la svolgono congiuntamente ad altre mansioni purché, in questo ultimo caso, non si tratti di mansione occasionale ma di carattere continuativo nel corso del rapporto di lavoro.\n\nL'indennità è corrisposta per dodici mensilità, salvo casi di assenza per periodi superiori al mese, e nella sua misura mensile non è frazionabile.\n\nTale indennità non fa parte, a tutti gli effetti, della retribuzione."
+            },
+            "transformation": "Pay 45 EUR to a worker assigned ongoing cash-handling risk in each of twelve regular months, not the extra months and not the salary, TFR or absence/notice bases. A long absence exceeding a month suspends payment; the present fixed allowance mechanism cannot express that exception, so the census row remains open.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:30:53+01:00",
+              "effective_from": "2008-06-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -1818,7 +1971,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Cash handling risk allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2008-06-01",
+                "valid_until": null,
+                "value": "45.00"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "37",
+              "section": "Art. 36 - Indennità di cassa",
+              "quote": "Agli impiegati cui è affidata la mansione di cassiere con responsabilità del movimento di cassa e relativo rischio è riconosciuta, per tale rischio contabile - amministrativo, a decorrere dal 1° giugno 2008, una indennità mensile nella misura di € 45,00.\n\nDetta indennità compete sia agli impiegati che svolgono tale mansione in via esclusiva, sia a coloro che la svolgono congiuntamente ad altre mansioni purché, in questo ultimo caso, non si tratti di mansione occasionale ma di carattere continuativo nel corso del rapporto di lavoro.\n\nL'indennità è corrisposta per dodici mensilità, salvo casi di assenza per periodi superiori al mese, e nella sua misura mensile non è frazionabile.\n\nTale indennità non fa parte, a tutti gli effetti, della retribuzione."
+            },
+            "transformation": "Pay 45 EUR to a worker assigned ongoing cash-handling risk in each of twelve regular months, not the extra months and not the salary, TFR or absence/notice bases. A long absence exceeding a month suspends payment; the present fixed allowance mechanism cannot express that exception, so the census row remains open.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:30:53+01:00",
+              "effective_from": "2008-06-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -1880,7 +2077,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Cash handling risk allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2008-06-01",
+                "valid_until": null,
+                "value": "45.00"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "37",
+              "section": "Art. 36 - Indennità di cassa",
+              "quote": "Agli impiegati cui è affidata la mansione di cassiere con responsabilità del movimento di cassa e relativo rischio è riconosciuta, per tale rischio contabile - amministrativo, a decorrere dal 1° giugno 2008, una indennità mensile nella misura di € 45,00.\n\nDetta indennità compete sia agli impiegati che svolgono tale mansione in via esclusiva, sia a coloro che la svolgono congiuntamente ad altre mansioni purché, in questo ultimo caso, non si tratti di mansione occasionale ma di carattere continuativo nel corso del rapporto di lavoro.\n\nL'indennità è corrisposta per dodici mensilità, salvo casi di assenza per periodi superiori al mese, e nella sua misura mensile non è frazionabile.\n\nTale indennità non fa parte, a tutti gli effetti, della retribuzione."
+            },
+            "transformation": "Pay 45 EUR to a worker assigned ongoing cash-handling risk in each of twelve regular months, not the extra months and not the salary, TFR or absence/notice bases. A long absence exceeding a month suspends payment; the present fixed allowance mechanism cannot express that exception, so the census row remains open.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:30:53+01:00",
+              "effective_from": "2008-06-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -1942,7 +2183,51 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Cash handling risk allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2008-06-01",
+                "valid_until": null,
+                "value": "45.00"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "37",
+              "section": "Art. 36 - Indennità di cassa",
+              "quote": "Agli impiegati cui è affidata la mansione di cassiere con responsabilità del movimento di cassa e relativo rischio è riconosciuta, per tale rischio contabile - amministrativo, a decorrere dal 1° giugno 2008, una indennità mensile nella misura di € 45,00.\n\nDetta indennità compete sia agli impiegati che svolgono tale mansione in via esclusiva, sia a coloro che la svolgono congiuntamente ad altre mansioni purché, in questo ultimo caso, non si tratti di mansione occasionale ma di carattere continuativo nel corso del rapporto di lavoro.\n\nL'indennità è corrisposta per dodici mensilità, salvo casi di assenza per periodi superiori al mese, e nella sua misura mensile non è frazionabile.\n\nTale indennità non fa parte, a tutti gli effetti, della retribuzione."
+            },
+            "transformation": "Pay 45 EUR to a worker assigned ongoing cash-handling risk in each of twelve regular months, not the extra months and not the salary, TFR or absence/notice bases. A long absence exceeding a month suspends payment; the present fixed allowance mechanism cannot express that exception, so the census row remains open.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:30:53+01:00",
+              "effective_from": "2008-06-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -2038,6 +2323,49 @@
               "model": "gpt-6-sol",
               "extraction_timestamp": "2026-12-27T11:08:28+01:00",
               "effective_from": "2024-07-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Cash handling risk allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2008-06-01",
+                "valid_until": null,
+                "value": "45.00"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "37",
+              "section": "Art. 36 - Indennità di cassa",
+              "quote": "Agli impiegati cui è affidata la mansione di cassiere con responsabilità del movimento di cassa e relativo rischio è riconosciuta, per tale rischio contabile - amministrativo, a decorrere dal 1° giugno 2008, una indennità mensile nella misura di € 45,00.\n\nDetta indennità compete sia agli impiegati che svolgono tale mansione in via esclusiva, sia a coloro che la svolgono congiuntamente ad altre mansioni purché, in questo ultimo caso, non si tratti di mansione occasionale ma di carattere continuativo nel corso del rapporto di lavoro.\n\nL'indennità è corrisposta per dodici mensilità, salvo casi di assenza per periodi superiori al mese, e nella sua misura mensile non è frazionabile.\n\nTale indennità non fa parte, a tutti gli effetti, della retribuzione."
+            },
+            "transformation": "Pay 45 EUR to a worker assigned ongoing cash-handling risk in each of twelve regular months, not the extra months and not the salary, TFR or absence/notice bases. A long absence exceeding a month suspends payment; the present fixed allowance mechanism cannot express that exception, so the census row remains open.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:30:53+01:00",
+              "effective_from": "2008-06-01",
               "verification_status": "unverified"
             }
           }
@@ -2307,7 +2635,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "334b50c15b10f6c220db09e4cb406a906e1101a648d59d4a0bb51f70d367909d",
+    "source_hash": "f0db41da81b77d816f728beb260ef6d87edd38668866fcdafcf15faafe41fefb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
