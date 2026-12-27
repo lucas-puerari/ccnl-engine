@@ -2026,6 +2026,22 @@
           "\"fino a 3 anni\" includes 36 months; \"oltre 3 e fino a 6 anni\" includes 72. Move higher pay and comporto thresholds from 36/72 to 37/73 completed months, also for disability and injury. This is clear text, not a declared choice."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-injury-recovery",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read 2020 Art. 38 cc. 1–6, p. 64 and Art. 39 cc. 7–17 and chiarimento 1, pp. 65–67: separate retention until recovery from limited pay and conditional INAIL advances.",
+        "checked": [
+          "work_rules.insured_absence.injury"
+        ],
+        "sources": [],
+        "findings": [
+          "Art. 38 c. 5: \"fino alla guarigione clinica o stabilizzazione\" is job retention, not unlimited employer wage. Chiarimento 1 conditions the INAIL advance on no contribution liability and guaranteed insurer reimbursement, also for probation. No signed clause states INAIL pays 75%; the previous transformation inferred zero employer top-up after 3/4/5 months without evidence. Rule values unchanged; insurer and employee facts remain required."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -6441,7 +6457,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "adcaa5a5c344fcc4ce331092fdff1aadf51ad1e76b9a4c46ee58d7eba4009c03",
+    "source_hash": "4efaa72f5478b950f6a4c5f4728a6582416dc52e1d8ffdaff58840039146684d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10125,16 +10141,16 @@
             "section": "Art. 38 c. 4; art. 39 cc. 8-9 e chiarimento a verbale n. 1",
             "quote": "Nel caso di malattia o di infortunio professionali, il lavoratore dovrà attenersi alle istruzioni previste dall'art. 39 [...] mentre a lui compete il trattamento dallo stesso articolo stabilito [...] corresponsione di un'integrazione della predetta indennità sino a raggiungere complessivamente l'importo netto dell'intera retribuzione [...] nei primi 3, 4 o 5 mesi [...] L'azienda anticiperà ai lavoratori, anche se in prova, le indennità a carico dell'Inail"
           },
-          "transformation": "Art. 38 c. 4 gives a work injury the treatment of art. 39 c. 9: the INAIL indemnity topped up to the net of the whole pay for the first 3 months through exactly 36 completed months of seniority, 4 through exactly 72 months, 5 after 72 months, a worker in the probation left out. The waiting days are in the 3, 4 or 5 months, so they are paid in full too. After those months Gruppo 3 has no top-up, and Gruppi 1 and 2 are owed two thirds or half of the pay: INAIL pays 75% by then, which is more, so nothing is added. The company advances the INAIL indemnity (chiarimento 1). Each injury is counted alone: the restart after 4 months without sickness (c. 10) is of the sickness. The advance goes on after those months, to the recovery: chiarimento 1 (p. 67) gives it no end, \"L'azienda anticiperà ai lavoratori, anche se in prova, le indennità a carico dell'Inail\".",
+          "transformation": "Art. 38 c. 4 gives a work injury the treatment of art. 39 c. 9: the INAIL indemnity topped up to the net of the whole pay for the first 3 months through exactly 36 completed months of seniority, 4 through exactly 72 months, 5 after 72 months, a worker in the probation left out. The waiting days are in the 3, 4 or 5 months, so they are paid in full too. Art. 38 c. 5 keeps the job \"fino alla guarigione clinica o stabilizzazione\" independently of the 6/9/12-month sickness comporto. Art. 38 c. 4 imports art. 39 c. 9 pay only within the pay/retention periods stated there. After the first 3/4/5 months Gruppo 3 has half pay only if the insurer ceases to pay exclusively due to its time limit; Gruppi 1 and 2 have two thirds subject to the insurer time-limit proviso, otherwise half where the earlier bands do not apply. This signed contract does not state an INAIL 75% rate or establish that the insurer always pays more than contractual pay; never infer zero employer pay from that assumption. The company advances the INAIL indemnity (chiarimento 1). Each injury is counted alone: the restart after 4 months without sickness (c. 10) is of the sickness. The INAIL advance of chiarimento 1 p. 67 is conditional on no contributions being owed on the advance and on guaranteed reimbursement through offset or similar means; it also covers probation. It does not extend the contractual employer top-up until recovery.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-12-27T16:49:43+00:00",
+            "extraction_timestamp": "2026-12-27T16:51:52+00:00",
             "effective_from": null,
             "verified_by": "gpt-6-sol",
-            "verified_at": "2026-12-27T16:49:43+00:00",
+            "verified_at": "2026-12-27T16:51:52+00:00",
             "verification_status": "verified",
-            "review_id": "2026-12-27-ai-rubber-sickness-strict-bounds"
+            "review_id": "2026-12-27-ai-rubber-injury-recovery"
           }
         }
       },
