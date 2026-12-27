@@ -322,9 +322,9 @@
       "discriminant": "local_agreement",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allow locally specified cash handling allowance with location/agreement discriminant.",
+      "remediation": "Art. 118, 2013 PDF p. 81: 'Il personale adibito a operazioni di cassa o alla riscossione delle quote di abbonamento alla vigilanza, avrà diritto ad una indennità di cassa o maneggio denaro, che sarà fissata nei contratti integrativi locali.' This national agreement fixes no amount, rate, or formula. The entitlement is conditional on a separate local supplementary agreement not among the supplied signed texts; no national amount can be computed without that agreement. It must not be silently valued at zero if a local agreement applies.",
       "origin": "text",
       "links": {
         "limitations": [],

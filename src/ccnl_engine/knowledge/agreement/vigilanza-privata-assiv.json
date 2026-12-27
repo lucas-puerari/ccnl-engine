@@ -1925,6 +1925,27 @@
           "EUR 51,650 death and EUR 103,300 disability capital above 50% are insurer-paid benefits upon claim, not wages; no premium amount appears in the agreement. No payroll row is computed."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-assiv-local-cash-allowance",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 118 PDF p. 81, local cash handling rate, reviewed 2026-12-27 18:39:59 +0100",
+        "checked": [
+          "census.cash_handling_local_agreement"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Cash handling is due when locally established, but the national agreement supplies no numerical rate. A local agreement must be provided before calculating this worker-specific allowance."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -4266,7 +4287,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "fd96d37d9492cc37d58bd04dceb97ecf6e86ac8dd146821a1544eba57bc770d3",
+    "source_hash": "8b7b0f82166bd0d17b4fc64eccbc3b15d764306f85fab2ac78fa7382e8161c04",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
