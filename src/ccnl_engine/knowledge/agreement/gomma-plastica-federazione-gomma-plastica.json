@@ -2292,6 +2292,22 @@
           "Art. 10 c. 5 already grants 10% on relocated and increased hours until the 2025 revision raises increased hours to 16% from 2026; c. 6 already grants 20% for short notice. Pre-2026 zero is contrary to clear text: on four eligible level-I hours at the minimum EUR 1,614.73 / 173, the 10% premium alone is EUR 3.73 rather than zero, and short notice is EUR 7.47. The art. 19 c. 2 result-substitute base and employee-request exception remain pending implementation."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-production-i-probation-scope",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed renewal 2025 Art. 4 par. C cc. 16–18, pp. 25–26 at 2026-12-27T18:35:41+01:00: specify which level-I production jobs move to H on completion of probation.",
+        "checked": [
+          "census.base_salary_production_i_to_h"
+        ],
+        "sources": [],
+        "findings": [
+          "C.17 limits the post-probation change to production machinery operators and assembly workers; it does not move all level-I workers. The correct 2026 minimum for an eligible worker after employer reclassification is H EUR 1,796.11 rather than I EUR 1,614.73, a conditional EUR 181.38/month. Other positions are governed by a separate C.18 effective December 2028. The engine already takes the worker's recorded level; this fixes the overbroad census sentence."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -6707,7 +6723,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "98012019588a82f5cf0bc077e6d83100d656c72a8e7d179cf1a0a874cd519bbf",
+    "source_hash": "4fb5a34461cc1f9566ab096665c6e305f84318cbae346e43b6be53d44982d423",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
