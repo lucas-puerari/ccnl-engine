@@ -1,0 +1,183 @@
+{
+  "_description": "istituzioni-servizi-socio-assistenziali-anaste level 4 (a care worker, OSS), 2026: Ordinary month, full time, compared with an independent payroll program on synthetic data, on a pay entered by us.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/istituzioni-servizi-socio-assistenziali-anaste/4-2026-03",
+    "kind": "provider_output",
+    "sha256": "279b69aa593d212f92225d2f8af81a2953454b26ca8361e53da195ca7626954a"
+  },
+  "provenance": {
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-27",
+    "independence": "Independent software with its own INPS row, IRPEF and TFR, not derived from ccnl-engine. It has no pay table of this CCNL, so the pay of the month, 1562.10, was entered by us: 1542.86 of the level 4S of another table (contract detail 303) and 19.24 typed on top. So the base salary, the gross and the employer cost are not confirmed by an independent source and are not counted; the INPS, the tax, the net and the TFR compare the rates and the calculation of the program over that pay. INPS is its row 1171, 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed; 26 days and 13 payments a year are those of the CCNL too.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "istituzioni-servizi-socio-assistenziali-anaste",
+    "level_code": "4",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 38,
+    "full_time_weekly_hours": 38,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [
+      "sanita_anaste"
+    ],
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1562.10",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "The provider payslip has one daily line for the whole pay (60.08077 x 26) and the pay was entered by us so as to make 1562.10, the minimo of level 4 in art. 69 of the CCNL: not independent. The program has no table of this CCNL. A second model read the minimo on the signed text, on its own."
+    },
+    {
+      "output": "gross",
+      "value": "1562.10",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "1562.10 on both sides, and it is the pay entered by us: not independent."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "152.40",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 146.98 = 1562 x 9.41% on its own row of 2019, engine 152.40 = 1562 x 9.75667%. The 5.42 is in rates later than that row, from 1 January 2022, for an employer outside the CIGO and the bilateral funds (D.Lgs. 148/2015): 4.69 of CIGS above fifteen employees (art. 23 c. 1-bis, 0.30% to the worker) and 0.73 of FIS (art. 29 c. 8, 0.80%, a third to the worker)."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "471.37",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 459.38 = 1562 x 29.41% on its own row of 2019, engine 471.37. Of the 11.99, 10.99 is 0.70333% of the same later rates of CIGS and FIS, and 1.00 the 10% INPS solidarity contribution (art. 9-bis D.L. 103/1991, converted by L. 166/1991) on the 10.00 of the health fund (art. 104 of the CCNL), which the program does not know. Neither side has INAIL."
+    },
+    {
+      "output": "tax",
+      "value": "62.40",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 88.60 (325.48 of gross tax on 1415.12 less 236.88 of deduction, on 13 payments a year, as the CCNL) against 62.40 (58.15 of IRPEF and 4.25 of substitute tax). The -26.20 has three causes. (1) -23.90, the 85.00 of the renewal of 23 July 2025 (1562.10 less the 1477.10 before it): out of the IRPEF base, -19.55, and of the income of the year, -8.59, and taxed at 5%, +4.25 (L. 199/2025 art. 1 c. 7), due with 30,000 of employment income in 2025. The program computes no substitute tax. (2) -1.79, the 5.42 of INPS above. (3) -0.51, the 2.00 a month of the worker to the health fund, deducted: 0.46 on the month and 0.05 on the income of the year, which takes off the three months paid so far. 0.01 of rounding is in (1). No trattamento integrativo on either side."
+    },
+    {
+      "output": "net",
+      "value": "1408.79",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 1400.11 = 1562.10 - 146.98 - 88.60 + 73.59, engine 1408.79 = 1562.10 - 152.40 - 2.00 - 62.40 + 63.49. The +8.68 is 26.20 less of tax, 5.42 more of INPS, 2.00 to the health fund and 10.10 less in the last term, the somma esente of art. 1 c. 4 L. 207/2024, 4.8% on both sides. Its 10.10: 5.66 because the program pays a twelfth of the year on 13 payments and the engine the month, as AdE circ. 4/E of 16 May 2025, pp. 14-15; 4.08 for the 85.00 taxed at 5%, out of the income of the month; 0.36 for the INPS and the fund."
+    },
+    {
+      "output": "tfr",
+      "value": "107.90",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "1562.10 / 13.5 - 0.5% x 1562 = 107.90 on both sides (art. 2120 c.c., INPS adjustment of art. 3 L. 297/1982)."
+    },
+    {
+      "output": "employer_cost",
+      "value": "2151.37",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "The provider stores no employer cost, and the gross in it was entered by us: not independent. By components it is 2129.38 = 1562.10 + 459.38 + 107.90. Engine 2151.37 = 1562.10 + 471.37 + 107.90 + 10.00 of the health fund (art. 104). The 21.99 is 11.99 of INPS and the 10.00."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-27",
+    "owner": "maintainer",
+    "review_by": "2027-06-27"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "gross": "1562.10",
+      "employee_contributions": "146.98",
+      "employer_contributions": "459.38",
+      "tax": "88.60",
+      "net": "1400.11",
+      "tfr": "107.90"
+    },
+    "pending": [
+      "base_salary",
+      "gross",
+      "employer_cost"
+    ],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "every element of the pay was entered by us: no evidence for the base salary, the gross and the employer cost that holds it",
+      "no INAIL and no employer cost total in the provider"
+    ],
+    "perimeter": {
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tax": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "net": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "employer_cost": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run"
+    },
+    "tolerances": {
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01",
+      "employer_cost": "0.01"
+    },
+    "date": "2026-12-27",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "TFR equal; the contributions differ by the rates of CIGS and FIS in force from 2022 and by the solidarity contribution on the health fund; tax and net by those rates, by the 5% on the increment of the renewal of 2025, by the worker share of the fund and by the somma esente paid on the month, each to the cent. The pay was entered by us and is not counted",
+    "artifact_sha256": "279b69aa593d212f92225d2f8af81a2953454b26ca8361e53da195ca7626954a",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  }
+}

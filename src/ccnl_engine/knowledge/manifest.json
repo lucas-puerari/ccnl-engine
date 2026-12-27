@@ -1224,9 +1224,9 @@
       "valid_to": null,
       "ruleset_id": "ccnl/istituzioni-servizi-socio-assistenziali-anaste",
       "ruleset_version": "2026.2",
-      "source_hash": "fb95b89408382225972317d0372268d8a7a8575ebcfb87f6d3b9224526f00c3d",
+      "source_hash": "585bc2a7be835328625d76274eeff8d80f6ef9189020aff6ae28103317e79ea1",
       "source_type": "contracting_party",
-      "owner": "ccnl-engine maintainers",
+      "owner": "maintainer",
       "wheel_resource": "agreement/istituzioni-servizi-socio-assistenziali-anaste.json.gz"
     },
     {

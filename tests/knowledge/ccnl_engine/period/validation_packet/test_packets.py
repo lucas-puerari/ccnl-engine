@@ -76,6 +76,7 @@ _PILOTS = (
     "edilizia-artigianato-cna",
     "edilizia-cooperative-ancpl",
     "edilizia-pmi-confapi-aniem",
+    "istituzioni-servizi-socio-assistenziali-anaste",
     "portieri-fabbricati-confedilizia",
     "multiservizi-cooperative-confapi",
     "scuole-materne-fism",
@@ -88,8 +89,13 @@ _PILOTS = (
     "lavoro-domestico-non-convivente",
 )
 #: CCNLs without a pension fund of the sector: Terme, art. 76 II, dissolved; UNEBA,
-#: art. 79, not chosen yet.
-_NO_PENSION_FUND = frozenset({"aziende-termali-federterme", "uneba-uneba"})
+#: art. 79, and ANASTE, not chosen yet.
+_NO_PENSION_FUND = frozenset({
+    "aziende-termali-federterme",
+    "istituzioni-servizi-socio-assistenziali-anaste",
+    "uneba-uneba",
+})
+_CARE_HOMES = "istituzioni-servizi-socio-assistenziali-anaste"
 _CATERING = "pubblici-esercizi-fipe-angem-ristorazione-collettiva"
 #: A second run of a scenario: PagheOpen on its own pay table and INPS row.
 _EXTRA = {
@@ -183,6 +189,13 @@ _PROVIDED = {
         "employer_contributions",
         "employer_cost",
         "gross",
+        "tfr",
+    ),
+    f"{_CARE_HOMES}_ordinary_month": (
+        "employee_contributions",
+        "employer_contributions",
+        "net",
+        "tax",
         "tfr",
     ),
     "impiegati-tecnici-agricoli_ordinary_month": (

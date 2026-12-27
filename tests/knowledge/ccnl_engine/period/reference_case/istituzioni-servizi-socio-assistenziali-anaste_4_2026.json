@@ -1,0 +1,31 @@
+{
+  "verification": "source_linked",
+  "axes": [
+    "base_salary",
+    "gross"
+  ],
+  "_description": "CCNL ANASTE (T131), level 4, March 2026 regular run, permanent, full time.",
+  "_notes": [
+    "Minimo 1562.10, the 'tabellare vigente' before the increase of 1 October 2026.",
+    "Level 4 has no fixed allowance: the period gross is the minimo."
+  ],
+  "source": {
+    "document": "CCNL ANASTE 2026-2028, signed 9 October 2026",
+    "url": "https://www.anaste.com/download/?wpdmdl=11171",
+    "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381",
+    "page": "64",
+    "section": "Art. 69, salary table, row 4",
+    "verified_at": "2026-12-27"
+  },
+  "inputs": {
+    "ccnl_id": "istituzioni-servizi-socio-assistenziali-anaste",
+    "level_code": "4",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20
+  },
+  "expected": {
+    "base_salary": "1562.10",
+    "period_gross": "1562.10"
+  }
+}
