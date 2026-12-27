@@ -1,7 +1,9 @@
 """2014 signed CCNL art. 56, PDF pp. 60-61, wood home workers only.
 
 On EUR 1,000 of full tariffs the replacement is 22% = EUR 220 and the
-expense allowance is 2% = EUR 20. Stone has no such tariff clause.
+expense allowance is 2% = EUR 20. The TFR provision is EUR 74, less
+0.5% of the EUR 1,240 contribution base (EUR 6.20), hence EUR 67.80.
+Stone has no such tariff clause.
 """
 
 from datetime import date
@@ -33,6 +35,9 @@ def test_wood_home_worker_receives_indirect_pay_and_expenses() -> None:
     assert [i.amount for i in result.pay_items if "home_work" in i.item_id] == [
         Decimal("220.00"),
         Decimal("20.00"),
+    ]
+    assert [i.amount for i in result.pay_items if i.item_id.startswith("tfr_")] == [
+        Decimal("67.80")
     ]
 
 
