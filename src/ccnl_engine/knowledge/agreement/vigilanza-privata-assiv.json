@@ -878,6 +878,28 @@
           "Eight ordinary holiday hours on level 4 April 2026 add EUR 23.77, not eight additional base hours."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-162020-gpt-assiv-parental",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Hourly parental leave; 2023 replacement p. 41; 16:20:20 +0100",
+        "checked": [
+          "work_rules.parental_hourly",
+          "census.parental_leave_hourly"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "Two half days each four hours deduct EUR 67.93 at level 4 April 2026. INPS indemnity unresolved: insured_absence_ccnl_not_modelled; keep census open."
+        ],
+        "outcome": "partial"
       }
     ]
   },
@@ -2909,7 +2931,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "01ccf17409d8de6767ebe2a3ff1818a89864cdbef9250ffdc60498051e1f5f1b",
+    "source_hash": "39d51d3510b59e6faaba74926e46149d087c3d7708bf6ce29011f3b7ccaeb3a4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3758,13 +3780,13 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "univ-testi-condivisi-2023-05-30",
-            "title": "Ipotesi di accordo 30 maggio 2023, tabelle e testi condivisi (UNIV)",
-            "kind": "associazione",
-            "url": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Accordo_Vigilanza_Privata_e_Servizi_di_Sicurezza_Filcams_Fisascat_UILTuCS_30_Maggio_2023.pdf",
-            "sha256": "629fdc8b61bc21746e7a36e0e97242b8256aa3d7dd478bf6e06d4de8f94f7232"
+            "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+            "title": "Renewal 30 May 2023, replacement articles, CNEL 229029",
+            "kind": "altro",
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
           },
-          "page": "38",
+          "page": "41",
           "section": "Articolo ... - Congedo parentale, comma (2)",
           "quote": "(2) Il congedo parentale può essere frazionato, anche a ore, secondo quanto previsto dalle vigenti disposizioni di legge, in misura pari alla metà dell'orario giornaliero e, comunque, non inferiore a quattro ore giornaliere. Il predetto congedo può essere cumulato con il riposo giornaliero di cui articolo ... e con permessi retribuiti di cui all'articolo ... , fino a concorrenza dell'orario giornaliero."
         },

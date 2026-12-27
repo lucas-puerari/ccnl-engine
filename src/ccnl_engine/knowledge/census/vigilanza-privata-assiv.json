@@ -922,8 +922,10 @@
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.parental_hourly",
       "calculation": "parental hourly",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle regulated=true, but no GPG payroll test proves half daily hours and four-hour minimum.",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_parental_text.py::test_two_half_days_of_parental_leave"
+      ],
+      "remediation": "Hourly wage deduction tested; INPS indemnity still reports insured_absence_ccnl_not_modelled. Resolve the incomplete insured-absence rule and test the four-hour minimum before implementing.",
       "origin": "text",
       "links": {
         "limitations": [],
