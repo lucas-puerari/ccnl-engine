@@ -34,7 +34,10 @@ from ccnl_engine.limitation.models import (
     MonetaryImpact,
     NoteLimitation,
 )
-from ccnl_engine.personal_withholding.damage.models import DamageCharge
+from ccnl_engine.personal_withholding.damage.models import (
+    DamageCharge,
+    DamageInstalments,
+)
 from ccnl_engine.personal_withholding.fine.absence.models import (
     AbsenceFineCap,
 )
@@ -251,6 +254,7 @@ class CCNLWorkRules(BaseModel):
     fine_caps: tuple[FineCap, ...] = ()
     absence_fine_cap: AbsenceFineCap | None = None
     damage_charge: DamageCharge | None = None
+    damage_instalments: DamageInstalments | None = None
     thermal_cure: ThermalCure | None = None
     notice_sickness: NoticeSickness | None = None
     monthly_extra_months: RuleProvenance | None = None

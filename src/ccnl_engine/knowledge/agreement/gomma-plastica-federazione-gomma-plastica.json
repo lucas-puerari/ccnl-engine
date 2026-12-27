@@ -1647,6 +1647,28 @@
           "Level F EUR 2,021.12 / 176 is EUR 11.48 for one unpaid hour and EUR 91.87 for an eight-hour day in January 2026. Provenance status is verified."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-damage-instalments",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 29 c. 2 damage instalment cap against signed base PDF p. 59.",
+        "checked": [
+          "work_rules.damage_instalments",
+          "census.base_salary_damage_deduction_limit"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "The signed clause caps monthly reductions at 10%; caller supplies the amount of the damage."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -5683,7 +5705,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "541a8384d7ff513f799acafe568cf5e5e9b9725f78a6fbd2ee33dd91fe6ffe21",
+    "source_hash": "1ef0a064b3c3889ed883d20722937326f61f7e2c597770c2fcff8d51c5c00ee0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9485,6 +9507,34 @@
         "verified_at": "2026-12-27T15:41:29+01:00",
         "verification_status": "verified",
         "review_id": "2026-12-27-ai-rubber-shift-average"
+      }
+    },
+    "damage_instalments": {
+      "monthly_share": "0.10",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b371-138012",
+            "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          "page": "59",
+          "section": "Art. 29 c. 2",
+          "quote": "Le trattenute per risarcimento danni devono essere rateizzate in modo che la retribuzione mensile non subisca riduzioni superiori al 10% del suo importo."
+        },
+        "transformation": "The caller states the documented damage in total_due. The sum of monthly instalments is capped at 10% of the monthly regular base. DECLARED READING: use the regular base rather than the whole monthly gross when different; this favours the worker.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T16:28:47+01:00",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T16:28:47+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-rubber-damage-instalments"
+        }
       }
     }
   }

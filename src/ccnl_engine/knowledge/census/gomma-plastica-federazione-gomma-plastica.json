@@ -69,11 +69,13 @@
         "section": "Art. 29 c. 2"
       },
       "discriminant": "damage_deduction_limit",
-      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.damage_instalments",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 29 c. 2 variant damage_deduction_limit and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_rubber_damages_text.py::test_two_damages_share_the_monthly_cap"
+      ],
+      "remediation": "Signed base Art. 29 c. 2, PDF p. 59: \"Le trattenute per risarcimento danni devono essere rateizzate in modo che la retribuzione mensile non subisca riduzioni superiori al 10% del suo importo.\" Caller states the cost; instalments share one 10% cap."
     },
     {
       "id": "base_salary_higher_duties",
