@@ -2437,6 +2437,22 @@
           "The 2025 'apposito permesso' does not expressly say paid; 2023 Art. 41 calls the ordinary RLSSA permit 'permesso retribuito'. Declared worker-favourable paid permission rather than the alternative unpaid new permit. I eight ordinary hours: EUR 74.67 preserved versus EUR 0 unpaid, EUR 74.67 difference; no additional EUR 74.67 wage and no fixed hours in the clause."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-training-schedule-reading",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed renewal 2025 Art. 45 cc. 1–8 p. 35 at 2026-12-27T18:59:20+01:00; settle 2-notes-and-rows 41.",
+        "checked": [
+          "census.training_permanent_not_in_probation_12_hours_2026_2028"
+        ],
+        "sources": [],
+        "findings": [
+          "Art. 45 grants 12 training hours per eligible worker over the renewal period, with on-the-job training a priority, not an exclusive format. The hours' place in the paid schedule is not express. Declared worker-favourable paid normal schedule versus an off-schedule unpaid alternative: D twelve hours preserve EUR 149.97 versus EUR 0, conditional EUR 149.97 difference, no extra wage or cash-out. Corrected census sentence that had treated all hours as on-the-job."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -6852,7 +6868,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "0bc355154a8aad116876a72c84230583957e03e3f4c0ea5ad6232fcca77c89f6",
+    "source_hash": "5dbebfeffe9f170d6ee8b2c73e58dffbf7f443513d7edd308e1574ae0e931886",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
