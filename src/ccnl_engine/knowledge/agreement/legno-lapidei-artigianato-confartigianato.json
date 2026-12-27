@@ -865,6 +865,50 @@
           "The 2024 renewal replaces the unpaid two months in the 2022 amendment with two months of employer indemnity at 30% of table pay. Wood D October 2026 full month EUR 502.41."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-part-time-premiums",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 CCNL art. 53 lett. b and c, PDF p. 51, checked 2026-12-27 12:32 CET",
+        "checked": [
+          "8% moved hours",
+          "10% supplementary hours in both sectors"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "The caller must distinguish moved hours from newly added supplementary hours; article 53 limits the latter to 25% of annual ordinary hours."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-flexibility",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 CCNL art. 30 bis PDF p. 33; 2018 amendment art. 30 PDF p. 11, checked 2026-12-27 12:32 CET",
+        "checked": [
+          "stone 10% flexibility premium",
+          "wood 2018 replaced the 2014 96-hour ceiling with 104 hours and annual thresholds 80 and 96"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "Wood flexibility remains open until the 2018 signed amendment can be cited with its own established URL and SHA; no wood band added."
+        ],
+        "outcome": "flagged"
       }
     ]
   },
@@ -6505,14 +6549,176 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "846d331e8ac69e5ba3913806b58099d271ccfbb362dfe97045870d50d45d6ee1",
+    "source_hash": "58187e4844c20f65d25e979d90f9f56a07a99401d7cfc670f81f293a919a8963",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
     "time_supplements": {
+      "annual_limits": {
+        "supplementary_hours": "520",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-f060-83",
+              "title": "CCNL Legno e Lapidei artigianato 25 marzo 2014",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+              "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+            },
+            "page": "51",
+            "section": "Art. 53, lett. c, lavoro supplementare",
+            "quote": "è consentita, con il consenso del lavoratore, la prestazione di lavoro supplementare fino al raggiungimento del 25% del normale orario di lavoro annuo."
+          },
+          "transformation": "Forty normal weekly hours (arts. 27 and 27 bis) over 52 weeks yields 2080 annual hours; 25% is 520 supplementary hours in a year. Crossing that cap raises a notice, not forfeiture of pay for hours actually worked.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T12:32:13+01:00",
+            "effective_from": "2014-03-25",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T12:32:13+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-wood-stone-part-time-premiums"
+          }
+        }
+      },
       "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Part-time supplementary hours: 10% up to 25% of annual ordinary hours",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-25",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-f060-83",
+                "title": "CCNL Legno e Lapidei artigianato 25 marzo 2014",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+              },
+              "page": "51",
+              "section": "Art. 53, lett. c, lavoro supplementare",
+              "quote": "è consentita, con il consenso del lavoratore, la prestazione di lavoro supplementare fino al raggiungimento del 25% del normale orario di lavoro annuo. Tale lavoro supplementare, verrà compensato, salvo condizioni di miglior favore, con la maggiorazione del 10%."
+            },
+            "transformation": "On the caller's supplementary hours in either sector, pay the hour and 10% of its hourly pay; up to 25% of ordinary annual hours. Vertical part-time days at full-time hours instead follow arts. 29 and 29 bis.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T12:32:13+01:00",
+              "effective_from": "2014-03-25",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T12:32:13+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-wood-stone-part-time-premiums"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Part-time hours moved in time: 8% premium",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-25",
+                "valid_until": null,
+                "value": "0.08"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "premium_on_actual_pay": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-f060-83",
+                "title": "CCNL Legno e Lapidei artigianato 25 marzo 2014",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+              },
+              "page": "51",
+              "section": "Art. 53, lett. b, collocazione temporale",
+              "quote": "Le variazioni della collocazione temporale della prestazione lavorativa comportano, per il periodo in cui la variazione stessa viene effettuata, una maggiorazione retributiva dell'8%."
+            },
+            "transformation": "Pay 8% of each hour worked at a moved time in either sector, premium alone; the ordinary hour remains in monthly part-time pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T12:32:13+01:00",
+              "effective_from": "2014-03-25",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T12:32:13+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-wood-stone-part-time-premiums"
+            }
+          }
+        },
+        {
+          "code": "OT_LAPIDEI_FLESSIBILITA",
+          "description": "Stone flexibility beyond the normal week, recovered as rest: 10%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-25",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "subsectors": [
+            "lapidei"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-f060-83",
+                "title": "CCNL Legno e Lapidei artigianato 25 marzo 2014",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+              },
+              "page": "33",
+              "section": "Art. 30 bis, flessibilità lapidei",
+              "quote": "Per le ore prestate oltre l'orario contrattuale verrà corrisposta una maggiorazione del 10% da calcolarsi sulla retribuzione oraria normale di fatto, da liquidare nei periodi di superamento dell'orario."
+            },
+            "transformation": "Stone only: pay 10% premium in the month the flexible hours are worked, up to 88 in the year; the ordinary hours are repaid in compensatory rest and not paid again.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T12:32:13+01:00",
+              "effective_from": "2014-03-25",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T12:32:13+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-wood-stone-flexibility"
+            }
+          }
+        },
         {
           "code": "OT_DIURNO",
           "description": "Straordinario feriale diurno",

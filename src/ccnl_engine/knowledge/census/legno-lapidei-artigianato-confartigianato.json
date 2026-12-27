@@ -401,9 +401,11 @@
       "discriminant": "stone_88_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "flexibility",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement stone flexibility 10% to 88 hours per year."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_stone_flexible_week"
+      ],
+      "remediation": null
     },
     {
       "id": "flexibility_wood_61_to_96_hours",
@@ -718,9 +720,12 @@
       "discriminant": "elastic_eight_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 8% elastic-time premium."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_wood_relocated_hours",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_stone_relocated_hours"
+      ],
+      "remediation": null
     },
     {
       "id": "part_time_proportional_all_institutes",
@@ -750,9 +755,12 @@
       "discriminant": "supplementary_ten_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement part-time supplement 10% up to 25% of annual ordinary hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_wood_supplementary_hours",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_stone_supplementary_hours"
+      ],
+      "remediation": null
     },
     {
       "id": "piecework_homeworkers",
