@@ -293,3 +293,34 @@ def test_a_permit_deadline_names_buckets_with_permits() -> None:
                 "buckets": [LeaveBucket.EX_FESTIVITA],
             },
         })
+
+
+@pytest.mark.parametrize(
+    ("roles", "months", "days"),
+    [
+        ({"driver"}, 119, 22),
+        ({"driver"}, 120, 25),
+        ({"driver"}, None, 22),
+        ({"driver", "guard"}, 120, 26),
+        ({"driver", "clerk"}, 120, 25),
+    ],
+)
+def test_seniority_selects_within_a_role_and_the_days_among_roles(
+    roles: set[str], months: int | None, days: int
+) -> None:
+    """The tier reached in each role, then the better role."""
+    rules = LeaveRules(
+        default_annual_days=Decimal(20),
+        entitlement_tiers=tuple(
+            LeaveEntitlementTier(
+                service_months_min=reached, annual_days=Decimal(annual), role=role
+            )
+            for role, reached, annual in (
+                ("guard", 0, 26),
+                ("driver", 120, 25),
+                ("driver", 0, 22),
+            )
+        ),
+    )
+    found = rules.annual_days(months, date(2026, 6, 1), frozenset(roles))
+    assert found == Decimal(days)

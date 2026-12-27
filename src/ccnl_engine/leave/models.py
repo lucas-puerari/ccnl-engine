@@ -217,7 +217,10 @@ class LeaveRules(BaseModel):
             and t.service_months_min <= (service_months or 0)
         ]
         if held:
-            return max(held, key=lambda t: t.service_months_min).annual_days
+            latest = {
+                t.role: t for t in sorted(held, key=lambda t: t.service_months_min)
+            }
+            return max(t.annual_days for t in latest.values())
         if service_months is None:
             return self.default_annual_days
         general = [t for t in current if t.role is None]

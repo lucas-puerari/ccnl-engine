@@ -19,28 +19,34 @@
     ],
     "sources": [
       {
-        "document_id": "lexplain-it-tabelle-retributive-gomma-plastica",
-        "title": "https://www.lexplain.it/tabelle-retributive-gomma-plastica/",
-        "kind": "tabella_retributiva",
-        "url": "https://www.lexplain.it/tabelle-retributive-gomma-plastica/",
-        "pages": [],
-        "published_on": null
+        "document_id": "cnel-b371-138012",
+        "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+        "kind": "cnel",
+        "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+        "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
       },
       {
-        "document_id": "contratticcnl-it-gomma-plastica-tabelle-retributive",
-        "title": "https://www.contratticcnl.it/gomma-plastica/tabelle-retributive/",
-        "kind": "tabella_retributiva",
-        "url": "https://www.contratticcnl.it/gomma-plastica/tabelle-retributive/",
-        "pages": [],
-        "published_on": "2025-12-10"
+        "document_id": "filctem-gomma-plastica-rinnovo-2023-2025",
+        "title": "Ipotesi di accordo di rinnovo CCNL gomma plastica 2023-2025, 26 gennaio 2023 con integrazione del 2 febbraio 2023 (scansione firmata, copia FILCTEM-CGIL)",
+        "kind": "associazione",
+        "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+        "published_on": "2023-02-02",
+        "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
       },
       {
-        "document_id": "kitech-it-retribuzione-stipendio-ccnl-aspx-codicecateg-156",
-        "title": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=156",
-        "kind": "tabella_retributiva",
-        "url": "https://www.kitech.it/Retribuzione-stipendio-ccnl.aspx?CodiceCateg=156",
-        "pages": [],
-        "published_on": "2026-01-01"
+        "document_id": "filctem-gomma-plastica-rinnovo-2026-2028",
+        "title": "Accordo di rinnovo del CCNL gomma, cavi elettrici e materie plastiche 2026-2028",
+        "kind": "associazione",
+        "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+        "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+      },
+      {
+        "document_id": "filctem-gomma-plastica-tabelle-minimi-2026-2028",
+        "title": "Rinnovo CCNL gomma plastica 2026-2028 (ipotesi 10 dicembre 2025): tabella dei minimi retributivi per livello, Art. 17 (copia FILCTEM-CGIL)",
+        "kind": "associazione",
+        "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
+        "published_on": "2025-12-11",
+        "sha256": "8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d"
       }
     ],
     "extraction": {
@@ -2798,22 +2804,31 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "gomma-plastica-federazione-gomma-plastica",
-            "title": "gomma-plastica-federazione-gomma-plastica",
-            "kind": "tabella_retributiva",
-            "url": "https://www.lexplain.it/tabelle-retributive-gomma-plastica/"
+            "document_id": "filctem-gomma-plastica-tabelle-minimi-2026-2028",
+            "title": "Rinnovo CCNL gomma plastica 2026-2028 (ipotesi 10 dicembre 2025): tabella dei minimi retributivi per livello, Art. 17 (copia FILCTEM-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
+            "published_on": "2025-12-11",
+            "sha256": "8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d"
           },
-          "section": "Livelli contrattuali"
+          "page": "1",
+          "section": "Art. 17, 'Dal 1° gennaio 2026 i minimi retributivi sono fissati per ciascun livello nella seguente tabella', column '01/12/2028', row I",
+          "quote": "I 1.614,73 1.662,66 1.710,59 1.722,57"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-18T11:42:28Z",
+          "effective_from": "2028-12-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-18T11:42:28Z",
+          "review_id": "2026-10-18-ai-tables"
+        },
+        "note": "Trattamento economico minimo (TEM), Art. 17 Paragrafo A CCNL gomma plastica: the file's base_salary is the conglobated TEM."
       },
       "role_transitions": [
         {
@@ -3252,22 +3267,31 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "gomma-plastica-federazione-gomma-plastica",
-            "title": "gomma-plastica-federazione-gomma-plastica",
-            "kind": "tabella_retributiva",
-            "url": "https://www.lexplain.it/tabelle-retributive-gomma-plastica/"
+            "document_id": "filctem-gomma-plastica-tabelle-minimi-2026-2028",
+            "title": "Rinnovo CCNL gomma plastica 2026-2028 (ipotesi 10 dicembre 2025): tabella dei minimi retributivi per livello, Art. 17 (copia FILCTEM-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
+            "published_on": "2025-12-11",
+            "sha256": "8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d"
           },
-          "section": "Livelli contrattuali"
+          "page": "1",
+          "section": "Art. 17, 'Dal 1° gennaio 2026 i minimi retributivi sono fissati per ciascun livello nella seguente tabella', column '01/12/2028', row H",
+          "quote": "H 1.796,11 1.849,43 1.902,75 1.916,08"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-18T11:42:28Z",
+          "effective_from": "2028-12-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-18T11:42:28Z",
+          "review_id": "2026-10-18-ai-tables"
+        },
+        "note": "Trattamento economico minimo (TEM), Art. 17 Paragrafo A CCNL gomma plastica: the file's base_salary is the conglobated TEM."
       },
       "role_transitions": [
         {
@@ -3583,22 +3607,31 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "gomma-plastica-federazione-gomma-plastica",
-            "title": "gomma-plastica-federazione-gomma-plastica",
-            "kind": "tabella_retributiva",
-            "url": "https://www.lexplain.it/tabelle-retributive-gomma-plastica/"
+            "document_id": "filctem-gomma-plastica-tabelle-minimi-2026-2028",
+            "title": "Rinnovo CCNL gomma plastica 2026-2028 (ipotesi 10 dicembre 2025): tabella dei minimi retributivi per livello, Art. 17 (copia FILCTEM-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
+            "published_on": "2025-12-11",
+            "sha256": "8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d"
           },
-          "section": "Livelli contrattuali"
+          "page": "1",
+          "section": "Art. 17, 'Dal 1° gennaio 2026 i minimi retributivi sono fissati per ciascun livello nella seguente tabella', column '01/12/2028', row G",
+          "quote": "G 1.883,45 1.939,36 1.995,27 2.009,25"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-18T11:42:28Z",
+          "effective_from": "2028-12-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-18T11:42:28Z",
+          "review_id": "2026-10-18-ai-tables"
+        },
+        "note": "Trattamento economico minimo (TEM), Art. 17 Paragrafo A CCNL gomma plastica: the file's base_salary is the conglobated TEM."
       }
     },
     {
@@ -3928,22 +3961,31 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "gomma-plastica-federazione-gomma-plastica",
-            "title": "gomma-plastica-federazione-gomma-plastica",
-            "kind": "tabella_retributiva",
-            "url": "https://www.lexplain.it/tabelle-retributive-gomma-plastica/"
+            "document_id": "filctem-gomma-plastica-tabelle-minimi-2026-2028",
+            "title": "Rinnovo CCNL gomma plastica 2026-2028 (ipotesi 10 dicembre 2025): tabella dei minimi retributivi per livello, Art. 17 (copia FILCTEM-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
+            "published_on": "2025-12-11",
+            "sha256": "8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d"
           },
-          "section": "Livelli contrattuali"
+          "page": "1",
+          "section": "Art. 17, 'Dal 1° gennaio 2026 i minimi retributivi sono fissati per ciascun livello nella seguente tabella', column '01/12/2028', row F",
+          "quote": "F 2.021,12 2.081,12 2.141,12 2.156,12"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-18T11:42:28Z",
+          "effective_from": "2028-12-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-18T11:42:28Z",
+          "review_id": "2026-10-18-ai-tables"
+        },
+        "note": "Trattamento economico minimo (TEM), Art. 17 Paragrafo A CCNL gomma plastica: the file's base_salary is the conglobated TEM."
       }
     },
     {
@@ -4273,22 +4315,31 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "gomma-plastica-federazione-gomma-plastica",
-            "title": "gomma-plastica-federazione-gomma-plastica",
-            "kind": "tabella_retributiva",
-            "url": "https://www.lexplain.it/tabelle-retributive-gomma-plastica/"
+            "document_id": "filctem-gomma-plastica-tabelle-minimi-2026-2028",
+            "title": "Rinnovo CCNL gomma plastica 2026-2028 (ipotesi 10 dicembre 2025): tabella dei minimi retributivi per livello, Art. 17 (copia FILCTEM-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
+            "published_on": "2025-12-11",
+            "sha256": "8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d"
           },
-          "section": "Livelli contrattuali"
+          "page": "1",
+          "section": "Art. 17, 'Dal 1° gennaio 2026 i minimi retributivi sono fissati per ciascun livello nella seguente tabella', column '01/12/2028', row E",
+          "quote": "E 2.074,83 2.136,43 2.198,03 2.213,43"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-18T11:42:28Z",
+          "effective_from": "2028-12-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-18T11:42:28Z",
+          "review_id": "2026-10-18-ai-tables"
+        },
+        "note": "Trattamento economico minimo (TEM), Art. 17 Paragrafo A CCNL gomma plastica: the file's base_salary is the conglobated TEM."
       }
     },
     {
@@ -4618,22 +4669,31 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "gomma-plastica-federazione-gomma-plastica",
-            "title": "gomma-plastica-federazione-gomma-plastica",
-            "kind": "tabella_retributiva",
-            "url": "https://www.lexplain.it/tabelle-retributive-gomma-plastica/"
+            "document_id": "filctem-gomma-plastica-tabelle-minimi-2026-2028",
+            "title": "Rinnovo CCNL gomma plastica 2026-2028 (ipotesi 10 dicembre 2025): tabella dei minimi retributivi per livello, Art. 17 (copia FILCTEM-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
+            "published_on": "2025-12-11",
+            "sha256": "8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d"
           },
-          "section": "Livelli contrattuali"
+          "page": "1",
+          "section": "Art. 17, 'Dal 1° gennaio 2026 i minimi retributivi sono fissati per ciascun livello nella seguente tabella', column '01/12/2028', row D",
+          "quote": "D 2.162,08 2.226,26 2.290,44 2.306,49"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-18T11:42:28Z",
+          "effective_from": "2028-12-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-18T11:42:28Z",
+          "review_id": "2026-10-18-ai-tables"
+        },
+        "note": "Trattamento economico minimo (TEM), Art. 17 Paragrafo A CCNL gomma plastica: the file's base_salary is the conglobated TEM."
       }
     },
     {
@@ -4963,22 +5023,31 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "gomma-plastica-federazione-gomma-plastica",
-            "title": "gomma-plastica-federazione-gomma-plastica",
-            "kind": "tabella_retributiva",
-            "url": "https://www.lexplain.it/tabelle-retributive-gomma-plastica/"
+            "document_id": "filctem-gomma-plastica-tabelle-minimi-2026-2028",
+            "title": "Rinnovo CCNL gomma plastica 2026-2028 (ipotesi 10 dicembre 2025): tabella dei minimi retributivi per livello, Art. 17 (copia FILCTEM-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
+            "published_on": "2025-12-11",
+            "sha256": "8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d"
           },
-          "section": "Livelli contrattuali"
+          "page": "1",
+          "section": "Art. 17, 'Dal 1° gennaio 2026 i minimi retributivi sono fissati per ciascun livello nella seguente tabella', column '01/12/2028', row C",
+          "quote": "C 2.189,60 2.254,60 2.319,60 2.335,85"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-18T11:42:28Z",
+          "effective_from": "2028-12-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-18T11:42:28Z",
+          "review_id": "2026-10-18-ai-tables"
+        },
+        "note": "Trattamento economico minimo (TEM), Art. 17 Paragrafo A CCNL gomma plastica: the file's base_salary is the conglobated TEM."
       }
     },
     {
@@ -5308,22 +5377,31 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "gomma-plastica-federazione-gomma-plastica",
-            "title": "gomma-plastica-federazione-gomma-plastica",
-            "kind": "tabella_retributiva",
-            "url": "https://www.lexplain.it/tabelle-retributive-gomma-plastica/"
+            "document_id": "filctem-gomma-plastica-tabelle-minimi-2026-2028",
+            "title": "Rinnovo CCNL gomma plastica 2026-2028 (ipotesi 10 dicembre 2025): tabella dei minimi retributivi per livello, Art. 17 (copia FILCTEM-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
+            "published_on": "2025-12-11",
+            "sha256": "8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d"
           },
-          "section": "Livelli contrattuali"
+          "page": "1",
+          "section": "Art. 17, 'Dal 1° gennaio 2026 i minimi retributivi sono fissati per ciascun livello nella seguente tabella', column '01/12/2028', row B",
+          "quote": "B 2.218,74 2.284,61 2.350,48 2.366,95"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-18T11:42:28Z",
+          "effective_from": "2028-12-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-18T11:42:28Z",
+          "review_id": "2026-10-18-ai-tables"
+        },
+        "note": "Trattamento economico minimo (TEM), Art. 17 Paragrafo A CCNL gomma plastica: the file's base_salary is the conglobated TEM."
       }
     },
     {
@@ -5654,22 +5732,31 @@
       ],
       "category": "quadro",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "gomma-plastica-federazione-gomma-plastica",
-            "title": "gomma-plastica-federazione-gomma-plastica",
-            "kind": "tabella_retributiva",
-            "url": "https://www.lexplain.it/tabelle-retributive-gomma-plastica/"
+            "document_id": "filctem-gomma-plastica-tabelle-minimi-2026-2028",
+            "title": "Rinnovo CCNL gomma plastica 2026-2028 (ipotesi 10 dicembre 2025): tabella dei minimi retributivi per livello, Art. 17 (copia FILCTEM-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
+            "published_on": "2025-12-11",
+            "sha256": "8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d"
           },
-          "section": "Livelli contrattuali"
+          "page": "1",
+          "section": "Art. 17, 'Dal 1° gennaio 2026 i minimi retributivi sono fissati per ciascun livello nella seguente tabella', column '01/12/2028', row A",
+          "quote": "A 2.351,85 2.421,67 2.491,49 2.508,94"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-18T11:42:28Z",
+          "effective_from": "2028-12-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-18T11:42:28Z",
+          "review_id": "2026-10-18-ai-tables"
+        },
+        "note": "Trattamento economico minimo (TEM), Art. 17 Paragrafo A CCNL gomma plastica: the file's base_salary is the conglobated TEM."
       }
     },
     {
@@ -6045,22 +6132,31 @@
       ],
       "category": "quadro",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "gomma-plastica-federazione-gomma-plastica",
-            "title": "gomma-plastica-federazione-gomma-plastica",
-            "kind": "tabella_retributiva",
-            "url": "https://www.lexplain.it/tabelle-retributive-gomma-plastica/"
+            "document_id": "filctem-gomma-plastica-tabelle-minimi-2026-2028",
+            "title": "Rinnovo CCNL gomma plastica 2026-2028 (ipotesi 10 dicembre 2025): tabella dei minimi retributivi per livello, Art. 17 (copia FILCTEM-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
+            "published_on": "2025-12-11",
+            "sha256": "8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d"
           },
-          "section": "Livelli contrattuali"
+          "page": "1",
+          "section": "Art. 17, 'Dal 1° gennaio 2026 i minimi retributivi sono fissati per ciascun livello nella seguente tabella', column '01/12/2028', row Q",
+          "quote": "Q 2.497,83 2.571,98 2.646,13 2.664,67"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+          "method": "ai",
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-18T11:42:28Z",
+          "effective_from": "2028-12-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-5",
+          "verified_at": "2026-10-18T11:42:28Z",
+          "review_id": "2026-10-18-ai-tables"
+        },
+        "note": "Trattamento economico minimo (TEM), Art. 17 Paragrafo A CCNL gomma plastica: the file's base_salary is the conglobated TEM."
       }
     }
   ],
@@ -6212,7 +6308,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "8e582af078c4e78ef835601bb27f3f442037eb2873eb7c3dad50f727ea7abc79",
+    "source_hash": "77e99017223b084412f218f1212fd6269bcb4a3c82485fc82cf50a0c33e255d9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
