@@ -8,6 +8,7 @@ from ccnl_engine.contribution.domestic.services import (
     compute_domestic_breakdown,
 )
 from ccnl_engine.contribution.fpls.services import with_minor_ceiling
+from ccnl_engine.contribution.occupational_fund.services import with_occupational_fund
 from ccnl_engine.contribution.rate.rules import resolve_rates
 from ccnl_engine.contribution.rules import resolve_contributions
 from ccnl_engine.contribution.sick_pay_supplement.services import (
@@ -169,10 +170,11 @@ def run_contributions(inp: _AmountsInput) -> tuple[ContributionBreakdown, Decima
         breakdown, enam = with_enam(inp, breakdown)
         breakdown, fund = with_solidarity_fund(inp, breakdown)
         breakdown = with_sick_pay_supplement(inp, breakdown, base)
+        breakdown, occupational_rate = with_occupational_fund(inp, breakdown)
         rates = resolve_rates(inp.rules, inp.contract_type, inp.category)
         public = end_of_service_employee_rate(inp) + credit + life + enam
         public += special.employee_rate
-        employee = rates.employee_rate + public + fund
+        employee = rates.employee_rate + public + fund + occupational_rate
         return breakdown, employee
     breakdown = compute_domestic_breakdown(
         inp.rules,

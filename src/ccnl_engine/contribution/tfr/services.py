@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.employment.fact.inputs import PublicEndOfService
 from ccnl_engine.employment.inputs import Apprentice
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO
@@ -208,7 +209,16 @@ def tfr_accrual(inp: _AmountsInput, breakdown: ContributionBreakdown) -> TfrAccr
     Returns:
         The quota over the accrual divisor, the deduction taken from it and
         its destination.
+
+    Raises:
+        InvalidInputError: When the occupational TFR is sent to a pension fund.
     """
+    funded_tfr = (
+        inp.occupational_fund is not None and inp.occupational_fund.tfr_employer > _ZERO
+    )
+    if funded_tfr and _tfr_paid_to_fund(inp):
+        msg = "occupational fund TFR cannot be sent to a pension fund"
+        raise InvalidInputError(msg, feature="pension_fund")
     tfr = inp.rules.tfr
     base = inp.tfr_pay
     quota = money(base / tfr.accrual_divisor) + inp.extra_tfr_quota
@@ -217,7 +227,7 @@ def tfr_accrual(inp: _AmountsInput, breakdown: ContributionBreakdown) -> TfrAccr
         quota=_ZERO if public is PublicEndOfService.TFS else quota,
         to_pension_fund=_tfr_paid_to_fund(inp),
         fund_share=Decimal(1) if inp.pension is None else inp.pension.tfr_share,
-        treasury_fund=inp.tfr_treasury_fund,
+        treasury_fund=(False if funded_tfr else inp.tfr_treasury_fund),
         public=public,
     )
     extra = tfr.additional_ivs
