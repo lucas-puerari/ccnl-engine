@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from datetime import date
 from typing import TYPE_CHECKING
 
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.category_months.rules import subsector_months
+from ccnl_engine.employment.change.inputs import EmploymentChange
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.inputs import WorkerCategory
 from ccnl_engine.period.context.request.material import employer_with_level_material
 from ccnl_engine.year.payment.category import rules
 from tests.unit.ccnl_engine.builders import year_plan
@@ -61,3 +65,39 @@ def test_only_an_unstated_employer_uses_the_level(level: str, material: str) -> 
         plan.employer,
         False,
     )
+
+
+def test_calendar_category_precedence_and_unknown_level() -> None:
+    """Explicit category precedes classification; an unknown level has none."""
+    plan = year_plan(2026, _ID, "5", category=WorkerCategory.IMPIEGATO)
+    assert rules._category(_CCNL, plan.employment) == WorkerCategory.IMPIEGATO
+    unknown = year_plan(2026, _ID, "unknown")
+    assert rules._category(_CCNL, unknown.employment) is None
+
+
+def test_calendar_retains_months_across_a_same_entitlement_change() -> None:
+    """A change of category with equal extra months still has one calendar."""
+    plan = year_plan(2026, _ID, "5", category=WorkerCategory.OPERAIO)
+    plan = replace(
+        plan,
+        employment_changes=(
+            EmploymentChange(date(2026, 6, 1), category=WorkerCategory.IMPIEGATO),
+        ),
+    )
+    assert rules.year_ccnl(_CCNL, plan).parameters.additional_months == (
+        rules.year_ccnl(_CCNL, year_plan(2026, _ID, "5")).parameters.additional_months
+    )
+
+
+def test_calendar_rejects_different_category_entitlements() -> None:
+    """A year cannot have two incompatible extra-month calendars."""
+    ccnl_id = "edilizia-pmi-confapi-aniem"
+    plan = year_plan(2026, ccnl_id, "1", category=WorkerCategory.OPERAIO)
+    plan = replace(
+        plan,
+        employment_changes=(
+            EmploymentChange(date(2026, 6, 1), category=WorkerCategory.IMPIEGATO),
+        ),
+    )
+    with pytest.raises(InvalidInputError, match="different number of months"):
+        rules.year_ccnl(load_ccnl(ccnl_id), plan)
