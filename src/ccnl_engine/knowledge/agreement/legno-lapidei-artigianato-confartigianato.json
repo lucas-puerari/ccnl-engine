@@ -177,7 +177,7 @@
       },
       {
         "kind": "source",
-        "text": "TRAVEL DAILY PAY (arts. 48 B d and 48 bis): the 20% is of the \"retribuzione giornaliera\", which the CCNL does not define; the engine takes the monthly pay over 26. The retribuzione giornaliera is the monthly pay over 26 (maintainer decision of 2026-12-05)."
+        "text": "TRAVEL DAILY PAY (arts. 48 B d and 48 bis): the 20% is of the \"retribuzione giornaliera\", which the CCNL does not define. DECLARED READING (maintainer decision of 2026-12-05): monthly pay /26 for the daily allowance, against eight hourly shares (/174), which would pay more. At wood D January 2026, 20% x EUR 1,639.71 /26 = EUR 12.61; the alternative 20% x 8 x EUR 1,639.71 /174 = EUR 15.08, EUR 2.47 more per day. At stone 5 EUR 1,718.71, /26 yields EUR 13.22 versus /174 x 8 EUR 15.80, EUR 2.58 more. The text does not fix a divisor."
       },
       {
         "kind": "info",
@@ -2147,6 +2147,23 @@
         ],
         "checked": [
           "work_rules.time_supplements.annual_limits"
+        ]
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-travel-daily-reading",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2014 art. 48(B)(d) p. 46 and art. 48 bis pp. 46-47, entire travel clauses: daily allowance divisor choice.",
+        "outcome": "confirmed",
+        "sources": [],
+        "findings": [
+          "The clauses say 20% of daily pay, without a divisor. Retain the existing /26 decision; /174 x 8 is EUR 2.47 more on wood D and EUR 2.58 more on stone 5 for one 20% day. This is a declared choice, not words of the agreement."
+        ],
+        "checked": [
+          "coverage.notes.18",
+          "work_rules.travel_allowance",
+          "work_rules.subsector_rules"
         ]
       }
     ]
@@ -9285,7 +9302,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "b03520f0b55e49835fafa5b4a06648b432c0f9dfef05aa62147aa78cc6b6ca17",
+    "source_hash": "928dfd6cf97c88ae6dbdb85eebbf41516bc7f81d208b0b08cb56d4c0a5a6f472",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
