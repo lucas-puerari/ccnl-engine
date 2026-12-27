@@ -388,7 +388,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_rubber_end_cash_text.py::test_cash_handling_is_eight_percent_of_level_minimum"
       ],
-      "remediation": "Signed base Art. 27 a, PDF p. 58; checked against the clause and test."
+      "remediation": "Signed base Art. 27 a, PDF p. 58: normal cash-handling duty, financial liability for errors, Group 1 and 8% of the level minimum. Declared exclusion of this special indemnity from Art. 19 c. 1 hourly pay and the Art. 57 closed TFR list; Art. 19's 'eventuali altre eccedenze sul minimo contrattuale' permits the competing inclusion reading. At D minimum EUR 2162.08 the monthly 8% is EUR 172.97; competing inclusion adds EUR 12.81 to a full month's TFR base / 13.5 and EUR 2.00 to eight hours of 25% premium (172.97 / 173 * 8 * .25), while declared exclusion adds zero. Existing monthly cash is unchanged."
     },
     {
       "id": "disciplinary_deduction_fine_suspension",
