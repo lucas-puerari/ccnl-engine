@@ -13,27 +13,40 @@
     "tax_sector": "terziario",
     "signatories": [
       "ANASTE",
-      "FISASCAT-CISL",
-      "UILTuCS-UIL",
-      "UGL Terziario"
+      "CIU-Unionquadri",
+      "SNALV Confsal",
+      "Confsal",
+      "CSE",
+      "CSE Sanità",
+      "CSE Fulscam",
+      "CONFELP"
     ],
     "sources": [
-      {
-        "document_id": "snalv-it-docs-anaste25-pdf6-pdf",
-        "title": "https://snalv.it/docs/anaste25/pdf6.pdf",
-        "kind": "altro",
-        "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-        "pages": [],
-        "published_on": "2025-07-23"
-      },
       {
         "document_id": "anaste-ccnl-2026-2028",
         "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
         "kind": "associazione",
         "url": "https://www.anaste.com/download/?wpdmdl=11171",
-        "pages": [],
         "published_on": "2026-10-09",
-        "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+        "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381",
+        "pages": []
+      },
+      {
+        "document_id": "anaste-ccnl-2023-2025",
+        "title": "CCNL ANASTE 2023-2025, testo coordinato del 3 novembre 2025 (SNALV Confsal)",
+        "kind": "associazione",
+        "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+        "published_on": "2025-11-03",
+        "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98",
+        "pages": []
+      },
+      {
+        "document_id": "anaste-verbale-integrativo-2025",
+        "title": "Verbale integrativo del CCNL ANASTE 2023-2025, 16 dicembre 2025",
+        "kind": "associazione",
+        "published_on": "2025-12-16",
+        "sha256": "c5985389bb8c2643f4122ddc8749273713e93d7bac946d06ce6794452981b4ba",
+        "pages": []
       }
     ],
     "extraction": {
@@ -43,7 +56,8 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": "~120k"
+    "workers_estimate": "~120k",
+    "agreement_date": "2026-10-09"
   },
   "coverage": {
     "notes": [
@@ -498,6 +512,47 @@
         "findings": [
           "The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours."
         ]
+      },
+      {
+        "id": "2026-12-27-ai-anaste-pay-clauses",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Pay on the page images and the text layer: arts. 22, 27, 29, 68 to 75 and 88 of the text of 9 October 2026 (PDF pp. 24-25, 35-40, 63-66, 72), arts. 22, 68 to 75 of the coordinated text of 2023-2025 (PDF pp. 18-20, 54-57) and the two scanned pages of the Verbale integrativo of 16 December 2025 (sha256 c5985389bb8c2643f4122ddc8749273713e93d7bac946d06ce6794452981b4ba).",
+        "independence": "same_process",
+        "checked": [
+          "levels.base_salary",
+          "levels.fixed_allowances",
+          "levels.description",
+          "apprenticeship",
+          "parameters.hourly_divisor",
+          "parameters.additional_months",
+          "parameters.seniority_increments",
+          "parameters.accrual_rule",
+          "parameters.renewals",
+          "work_rules.absence_rules",
+          "work_rules.time_supplements.hourly_base_method",
+          "work_rules.time_supplements.individual_elements"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+          },
+          {
+            "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+            "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+          }
+        ],
+        "findings": [
+          "The minimo of level 1 before August 2025 was set equal to the one after: it is 1,224.94, as the Verbale integrativo of 16 December 2025 prints; the increment of level 1 was therefore measured as zero, 70.49 a month.",
+          "The professional allowance of the nurses was missing at level 8, whose jobs name the infermiere who coordinates a complex unit: 155.00 a month.",
+          "The same allowance was in the hour of the supplements: art. 68 does not list it, 0.95 an hour at level 6.",
+          "The quadri had the 32-month apprenticeship of levels 6 to 10: art. 22 lists none for them.",
+          "The increments count the service after the age of 18 only.",
+          "The renewal of 16 September 2026 was not among the renewals. The signatories were those of another contract."
+        ]
       }
     ]
   },
@@ -507,7 +562,34 @@
         {
           "valid_from": "2023-01-01",
           "valid_until": null,
-          "value": "164"
+          "value": "164",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "anaste-ccnl-2026-2028",
+                "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                "published_on": "2026-10-09",
+                "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+              },
+              "page": "63",
+              "section": "Art. 68 c. 3 - Elementi della retribuzione",
+              "quote": "L’importo orario della retribuzione si ottiene dividendo l’importo mensile per 164."
+            },
+            "transformation": "The hour is a 164th of the month; the same words in the CCNL 2023-2025 (PDF p. 54).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T09:33:56Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T09:33:56Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-anaste-pay-clauses"
+            }
+          }
         }
       ]
     },
@@ -518,20 +600,31 @@
           "valid_until": null,
           "value": "13",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "pdf6.pdf",
-                "title": "Art. 75, comma 1",
+                "document_id": "anaste-ccnl-2026-2028",
+                "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                 "kind": "associazione",
-                "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-                "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+                "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                "published_on": "2026-10-09",
+                "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
               },
-              "page": "57",
-              "section": "Art. 75, comma 1",
-              "quote": "1. In sostituzione della quattordicesima mensilità al dipendente è corrisposto un importo equivalente, già inserito e calcolato nel minimo conglobato di cui all’art. 68 del CCNL, non assorbibile in ipotesi di futuri rinnovi ed aumenti contrattuali."
+              "page": "66",
+              "section": "Art. 74 - Tredicesima mensilità; Art. 75 - Quattordicesima mensilità",
+              "quote": "In sostituzione della quattordicesima mensilità al dipendente è corrisposto un importo equivalente, già inserito e calcolato nel minimo conglobato di cui all’art. 68 del CCNL"
             },
-            "transformation": "13 monthly pays: twelve and the additional months the article sets."
+            "transformation": "Thirteen payments: the 13th by 16 December (art. 74 c. 1); the amount of a 14th is inside the minimo and no 14th is paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T09:33:56Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T09:33:56Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-anaste-pay-clauses"
+            }
           }
         }
       ]
@@ -650,24 +743,64 @@
         }
       },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "pdf6-pdf",
-            "title": "pdf6-pdf",
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
             "kind": "associazione",
-            "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
           },
-          "section": "Scatti di anzianità"
+          "page": "65",
+          "section": "Art. 73 - Scatti di anzianità",
+          "quote": "ai lavoratori che abbiano compiuto la maggiore età, per i periodi successivi spettano scatti triennali di anzianità per l’attività svolta presso lo stesso datore di lavoro e fino ad un massimo di 10 scatti. [...] viene corrisposto con decorrenza dal primo giorno del mese immediatamente successivo a quello in cui si compie il triennio di anzianità"
         },
+        "transformation": "One increment every three years from the hire, ten at most, paid from the first day of the month after the one in which the three years end, at the amounts of the table (read on the page image; the CCNL 2023-2025, PDF p. 56, has the same). No text suspends them. An apprentice has the treatment of the qualified workers (art. 22 c. 12): the increments at the amount of the level. DECLARED READING: whole and not at the percentage of the minimo, 2.79 a month at level 4 in the band of 90%.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:33:56Z",
+          "effective_from": "2023-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:33:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-anaste-pay-clauses"
         }
       },
-      "apprentice_level_amount": true
+      "apprentice_level_amount": true,
+      "counted_from_age": {
+        "age": 18,
+        "hired_from": "2023-01-01",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "anaste-ccnl-2026-2028",
+              "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.anaste.com/download/?wpdmdl=11171",
+              "published_on": "2026-10-09",
+              "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+            },
+            "page": "65",
+            "section": "Art. 73 c. 1 - Scatti di anzianità",
+            "quote": "ai lavoratori che abbiano compiuto la maggiore età, per i periodi successivi spettano scatti triennali di anzianità"
+          },
+          "transformation": "The service before the age of 18 matures no increment. DECLARED READING: applied to the hires from 1 January 2023, the first text read with the clause.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T09:33:56Z",
+            "effective_from": "2023-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T09:33:56Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-anaste-pay-clauses"
+          }
+        }
+      }
     },
     "accrual_rule": {
       "min_days": 15,
@@ -676,27 +809,27 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "istituzioni-servizi-socio-assistenziali-anaste-ccnl-testo",
-            "title": "Contratto Collettivo Nazionale di Lavoro ANASTE per il personale dipendente delle strutture territoriali 1° gennaio 2023 - 31 dicembre 2025 (Testo ufficiale, 3 novembre 2025, versione consolidata al verbale di accordo del 23 luglio 2025)",
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
             "kind": "associazione",
-            "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-            "published_on": "2025-11-03",
-            "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
           },
-          "page": "57",
+          "page": "66",
           "section": "Art. 74 - Tredicesima mensilità",
-          "quote": "4. Le frazioni di mese pari o superiori ai 15 giorni saranno considerate come mese intero."
+          "quote": "Le frazioni di mese pari o superiori ai 15 giorni saranno considerate come mese intero."
         },
-        "transformation": "Fractions of a month of 15 days or more count as a whole month.",
+        "transformation": "Twelfths of the calendar year: a month of 15 days or more of service counts whole.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T11:00:00Z",
-          "effective_from": "2023-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T11:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:33:56Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:33:56Z",
           "verification_status": "verified",
-          "review_id": "2026-10-18-ai-accrual-rule"
+          "review_id": "2026-12-27-ai-anaste-pay-clauses"
         }
       }
     },
@@ -706,8 +839,8 @@
         "tables_from": "2025-08-01",
         "source": {
           "source_document": {
-            "document_id": "istituzioni-servizi-socio-assistenziali-anaste-ccnl-testo",
-            "title": "Contratto Collettivo Nazionale di Lavoro ANASTE per il personale dipendente delle strutture territoriali 1° gennaio 2023 - 31 dicembre 2025 (Testo ufficiale, 3 novembre 2025, versione consolidata al verbale di accordo del 23 luglio 2025)",
+            "document_id": "anaste-ccnl-2023-2025",
+            "title": "CCNL ANASTE 2023-2025, testo coordinato del 3 novembre 2025 (SNALV Confsal)",
             "kind": "associazione",
             "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
             "published_on": "2025-11-03",
@@ -717,6 +850,23 @@
           "section": "Art. 69, tabellare aggiornato, row 5; signed on 23 July 2025 (p. 3)",
           "quote": "5 1.547,98 € 89,08 € 1.637,06 €"
         }
+      },
+      {
+        "signed_on": "2026-09-16",
+        "tables_from": "2026-10-01",
+        "source": {
+          "source_document": {
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+            "kind": "associazione",
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+          },
+          "page": "63-64",
+          "section": "Art. 69 - Minimi contrattuali conglobati mensili; Verbale di accordo of 16 September 2026",
+          "quote": "a) euro 40,00 sul livello IV, riproporzionati sugli altri livelli, a decorrere dal 1° ottobre 2026;"
+        }
       }
     ]
   },
@@ -724,7 +874,7 @@
     {
       "code": "Q",
       "order": 12,
-      "description": "Quadro (dirigente di struttura o coordinatore senior)",
+      "description": "Quadro: functions of particular importance given on a continuous basis (art. 29)",
       "base_salary": {
         "periods": [
           {
@@ -735,25 +885,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2023-2025",
+                  "title": "CCNL ANASTE 2023-2025, testo coordinato del 3 novembre 2025 (SNALV Confsal)",
                   "kind": "associazione",
                   "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+                  "published_on": "2025-11-03",
                   "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
                 },
                 "page": "55",
-                "section": "Art. 69, minimi in vigore nel triennio 2020/2022",
-                "quote": "2.014,24 €              115,91 €"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "Quadro 2.014,24 € 115,91 € 2.130,15 €"
               },
+              "transformation": "The minimo of the three years 2020-2022, in force until the first tranche of 1 August 2025. Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2023-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -765,25 +917,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
-                  "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-                  "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+                  "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
+                  "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
-                "page": "55",
-                "section": "Art. 69, tabellare aggiornato (cf. A26 p.64, vigente)",
-                "quote": "Quadro                                                                  2.130,15 €"
+                "page": "64",
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "Quadro € 2.130,15 € 54,55 € 2.184,70 € 34,09 € 2.218,79 € 34,09 € 2.252,88"
               },
+              "transformation": "The \"Tabellare vigente\" on 9 October 2026, in force from 1 August 2025 to 30 September 2026 (table of the renewal of 23 July 2025). Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2025-08-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -795,25 +949,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.10.2026",
-                "quote": "[Quadro][    € 2.130,15][        € 54,55|[__€ 2.184,70|[             € 34,09|[_   € 2218,79]        €34,09]    €2.252,88]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "Quadro € 2.130,15 € 54,55 € 2.184,70 € 34,09 € 2.218,79 € 34,09 € 2.252,88"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2026-10-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -825,25 +981,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2027",
-                "quote": "[Quadro][    € 2.130,15][        € 54,55|[__€ 2.184,70|[             € 34,09|[_   € 2218,79]        €34,09]    €2.252,88]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "Quadro € 2.130,15 € 54,55 € 2.184,70 € 34,09 € 2.218,79 € 34,09 € 2.252,88"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2027-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -855,25 +1013,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2028",
-                "quote": "[Quadro][    € 2.130,15][        € 54,55|[__€ 2.184,70|[             € 34,09|[_   € 2218,79]        €34,09]    €2.252,88]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "Quadro € 2.130,15 € 54,55 € 2.184,70 € 34,09 € 2.218,79 € 34,09 € 2.252,88"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2028-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           }
@@ -882,7 +1042,7 @@
       "fixed_allowances": [
         {
           "code": "INDENNITA_FUNZIONE",
-          "description": "Indennita di funzione Quadri (Art. 70)",
+          "description": "Indennità di funzione of the quadri (art. 70 c. 1)",
           "monthly": {
             "periods": [
               {
@@ -893,49 +1053,67 @@
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "pdf6-pdf",
-                "title": "pdf6-pdf",
+                "document_id": "anaste-ccnl-2026-2028",
+                "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                 "kind": "associazione",
-                "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+                "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                "published_on": "2026-10-09",
+                "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
               },
-              "section": "Tabella retributiva"
+              "page": "64",
+              "section": "Art. 70 c. 1 - Indennità di funzione",
+              "quote": "Le Parti convengono di attribuire al personale con livello di inquadramento di quadro un’indennità di funzione, corrisposta in aggiunta a ciascuna mensilità e corrispondente ad Euro 77,47."
             },
+            "transformation": "EUR 77.47 on each of the thirteen payments; art. 68 c. 1 lists it in the normal pay, so it is in the day, in the hour and in the TFR. The CCNL 2023-2025 has the same words (PDF p. 55).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T09:33:56Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T09:33:56Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-anaste-pay-clauses"
             }
           },
           "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "pdf6-pdf",
-            "title": "pdf6-pdf",
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
             "kind": "associazione",
-            "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
           },
-          "section": "Livelli contrattuali"
+          "page": "40",
+          "section": "Art. 29 - Declaratoria",
+          "quote": "Appartengono alla categoria dei quadri, in conformità a quanto previsto dalla Legge 13 maggio 1985, n. 190, i prestatori di lavoro subordinato, esclusi i dirigenti, che svolgano con carattere continuativo funzioni di particolare importanza"
         },
+        "transformation": "The jobs of the level: the job done decides it (art. 27 c. 1).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:33:56Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:33:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-anaste-pay-clauses"
         }
       }
     },
     {
       "code": "10",
       "order": 11,
-      "description": "Livello 10 — Responsabile di area/servizio",
+      "description": "Livello 10: direttore di struttura",
       "base_salary": {
         "periods": [
           {
@@ -946,25 +1124,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2023-2025",
+                  "title": "CCNL ANASTE 2023-2025, testo coordinato del 3 novembre 2025 (SNALV Confsal)",
                   "kind": "associazione",
                   "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+                  "published_on": "2025-11-03",
                   "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
                 },
                 "page": "55",
-                "section": "Art. 69, minimi in vigore nel triennio 2020/2022",
-                "quote": "10                    1.864,82 €              107,31 €                1.972,13 €"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "10 1.864,82 € 107,31 € 1.972,13 €"
               },
+              "transformation": "The minimo of the three years 2020-2022, in force until the first tranche of 1 August 2025. Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2023-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -976,25 +1156,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
-                  "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-                  "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+                  "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
+                  "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
-                "page": "55",
-                "section": "Art. 69, tabellare aggiornato (cf. A26 p.64, vigente)",
-                "quote": "10                    1.864,82 €              107,31 €                1.972,13 €"
+                "page": "64",
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "10 € 1.972,13 € 50,50 € 2.022,63 € 31,56 € 2.054,19 € 31,56 € 2.085,75"
               },
+              "transformation": "The \"Tabellare vigente\" on 9 October 2026, in force from 1 August 2025 to 30 September 2026 (table of the renewal of 23 July 2025). Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2025-08-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -1006,25 +1188,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.10.2026",
-                "quote": "10      [    e197213]            €50,50] €2.022,63]]                 €31,56]      €2.054,19]        €31,56]    € 2.085,75"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "10 € 1.972,13 € 50,50 € 2.022,63 € 31,56 € 2.054,19 € 31,56 € 2.085,75"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2026-10-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -1036,25 +1220,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2027",
-                "quote": "10      [    e197213]            €50,50] €2.022,63]]                 €31,56]      €2.054,19]        €31,56]    € 2.085,75"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "10 € 1.972,13 € 50,50 € 2.022,63 € 31,56 € 2.054,19 € 31,56 € 2.085,75"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2027-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -1066,25 +1252,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2028",
-                "quote": "10      [    e197213]            €50,50] €2.022,63]]                 €31,56]      €2.054,19]        €31,56]    € 2.085,75"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "10 € 1.972,13 € 50,50 € 2.022,63 € 31,56 € 2.054,19 € 31,56 € 2.085,75"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2028-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           }
@@ -1092,28 +1280,37 @@
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "pdf6-pdf",
-            "title": "pdf6-pdf",
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
             "kind": "associazione",
-            "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
           },
-          "section": "Livelli contrattuali"
+          "page": "39-40",
+          "section": "Art. 27, 10° livello",
+          "quote": "Vi rientrano: - Direttore di Struttura"
         },
+        "transformation": "The jobs of the level: the job done decides it (art. 27 c. 1).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:33:56Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:33:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-anaste-pay-clauses"
         }
       }
     },
     {
       "code": "9",
       "order": 10,
-      "description": "Livello 9 — Coordinatore/Professionista senior",
+      "description": "Livello 9: responsabile di area; psicologo with five years in the role and a coordination",
       "base_salary": {
         "periods": [
           {
@@ -1124,25 +1321,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2023-2025",
+                  "title": "CCNL ANASTE 2023-2025, testo coordinato del 3 novembre 2025 (SNALV Confsal)",
                   "kind": "associazione",
                   "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+                  "published_on": "2025-11-03",
                   "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
                 },
                 "page": "55",
-                "section": "Art. 69, minimi in vigore nel triennio 2020/2022",
-                "quote": "9                    1.790,45 €              103,03 €                1.893,48 €"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "9 1.790,45 € 103,03 € 1.893,48 €"
               },
+              "transformation": "The minimo of the three years 2020-2022, in force until the first tranche of 1 August 2025. Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2023-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -1154,25 +1353,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
-                  "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-                  "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+                  "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
+                  "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
-                "page": "55",
-                "section": "Art. 69, tabellare aggiornato (cf. A26 p.64, vigente)",
-                "quote": "9                    1.790,45 €              103,03 €                1.893,48 €"
+                "page": "64",
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "9 € 1.893,48 € 48,49 € 1.941,97 € 30,30 € 1.972,27 € 30,30 € 2.002,57"
               },
+              "transformation": "The \"Tabellare vigente\" on 9 October 2026, in force from 1 August 2025 to 30 September 2026 (table of the renewal of 23 July 2025). Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2025-08-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -1184,25 +1385,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.10.2026",
-                "quote": "B       [    €1.893,45]          €48,49[ €1.941,97]                  €3030]       €1.972,27]        €30,30]    € 2.002,57"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "9 € 1.893,48 € 48,49 € 1.941,97 € 30,30 € 1.972,27 € 30,30 € 2.002,57"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2026-10-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -1214,25 +1417,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2027",
-                "quote": "B       [    €1.893,45]          €48,49[ €1.941,97]                  €3030]       €1.972,27]        €30,30]    € 2.002,57"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "9 € 1.893,48 € 48,49 € 1.941,97 € 30,30 € 1.972,27 € 30,30 € 2.002,57"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2027-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -1244,25 +1449,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2028",
-                "quote": "B       [    €1.893,45]          €48,49[ €1.941,97]                  €3030]       €1.972,27]        €30,30]    € 2.002,57"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "9 € 1.893,48 € 48,49 € 1.941,97 € 30,30 € 1.972,27 € 30,30 € 2.002,57"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2028-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           }
@@ -1270,28 +1477,37 @@
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "pdf6-pdf",
-            "title": "pdf6-pdf",
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
             "kind": "associazione",
-            "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
           },
-          "section": "Livelli contrattuali"
+          "page": "39",
+          "section": "Art. 27, 9° livello",
+          "quote": "Vi rientrano: - Responsabile di area; - Psicologo, se in possesso di 5 (cinque) anni di esperienza nel ruolo e con funzioni di coordinamento."
         },
+        "transformation": "The jobs of the level: the job done decides it (art. 27 c. 1).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:33:56Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:33:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-anaste-pay-clauses"
         }
       }
     },
     {
       "code": "8",
       "order": 9,
-      "description": "Livello 8 — Operatore specializzato senior",
+      "description": "Livello 8: professions of level 6 that coordinate a complex unit; psicologo",
       "base_salary": {
         "periods": [
           {
@@ -1302,25 +1518,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2023-2025",
+                  "title": "CCNL ANASTE 2023-2025, testo coordinato del 3 novembre 2025 (SNALV Confsal)",
                   "kind": "associazione",
                   "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+                  "published_on": "2025-11-03",
                   "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
                 },
                 "page": "55",
-                "section": "Art. 69, minimi in vigore nel triennio 2020/2022",
-                "quote": "8                    1.673,30 €                96,29 €               1.769,59 €"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "8 1.673,30 € 96,29 € 1.769,59 €"
               },
+              "transformation": "The minimo of the three years 2020-2022, in force until the first tranche of 1 August 2025. Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2023-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -1332,25 +1550,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
-                  "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-                  "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+                  "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
+                  "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
-                "page": "55",
-                "section": "Art. 69, tabellare aggiornato (cf. A26 p.64, vigente)",
-                "quote": "8                    1.673,30 €                96,29 €               1.769,59 €"
+                "page": "64",
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "8 € 1.769,59 € 45,31 € 1.814,90 € 28,32 € 1.843,22 € 28,32 € 1.871,54"
               },
+              "transformation": "The \"Tabellare vigente\" on 9 October 2026, in force from 1 August 2025 to 30 September 2026 (table of the renewal of 23 July 2025). Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2025-08-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -1362,25 +1582,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.10.2026",
-                "quote": "(8      [    €1769,59]           €4531][ €1.814,90]                  €28,32][     €1.843,02]        €283       €1.871,54"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "8 € 1.769,59 € 45,31 € 1.814,90 € 28,32 € 1.843,22 € 28,32 € 1.871,54"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2026-10-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -1400,18 +1622,19 @@
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69 c. 3 - Minimi contrattuali conglobati mensili",
-                "quote": "8 [...] Tabellare 1.1.2027 € 1843,22"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "8 € 1.769,59 € 45,31 € 1.814,90 € 28,32 € 1.843,22 € 28,32 € 1.871,54"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T14:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2027-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T14:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-ai-anaste-2026-2028"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -1423,54 +1646,137 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2028",
-                "quote": "(8      [    €1769,59]           €4531][ €1.814,90]                  €28,32][     €1.843,02]        €283       €1.871,54"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "8 € 1.769,59 € 45,31 € 1.814,90 € 28,32 € 1.843,22 € 28,32 € 1.871,54"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2028-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "INDENNITA_PROFESSIONALE_INFERMIERI",
+          "description": "Indennità professionale degli infermieri (Art. 70 c. 2), with the role 'infermiere'",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "155.00",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "anaste-ccnl-2026-2028",
+                      "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+                      "kind": "associazione",
+                      "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                      "published_on": "2026-10-09",
+                      "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+                    },
+                    "page": "64",
+                    "section": "Art. 70 c. 2 - Indennità professionale",
+                    "quote": "Con riferimento al solo personale con qualifica e mansioni di infermiere, è riconosciuta un’indennità professionale mensile, per soli 12 mesi annui, pari ad Euro 155,00, da ritenersi assorbita ed assorbibile, fino a concorrenza, in ipotesi di eccedenza del trattamento retributivo individuale del personale interessato."
+                  },
+                  "transformation": "EUR 155.00 a month for the nurses (role \"infermiere\") on twelve payments: not on the 13th, computed on the pay of art. 68, which does not list it. Due at levels 6, 7 and 8, the three whose jobs name the infermiere (PDF pp. 38-39). Absorbed by what the individual pay exceeds the CCNL (Employment.individual_elements). The CCNL 2023-2025 has the same words (PDF p. 55).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-27T09:33:56Z",
+                    "effective_from": "2026-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-27T09:33:56Z",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-27-ai-anaste-pay-clauses"
+                  }
+                }
+              }
+            ]
+          },
+          "role": "infermiere",
+          "months_per_year": 12,
+          "absorbed_by_individual_excess": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "anaste-ccnl-2026-2028",
+                "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                "published_on": "2026-10-09",
+                "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+              },
+              "page": "64",
+              "section": "Art. 70 c. 2 - Indennità professionale",
+              "quote": "Con riferimento al solo personale con qualifica e mansioni di infermiere, è riconosciuta un’indennità professionale mensile, per soli 12 mesi annui, pari ad Euro 155,00, da ritenersi assorbita ed assorbibile, fino a concorrenza, in ipotesi di eccedenza del trattamento retributivo individuale del personale interessato."
+            },
+            "transformation": "EUR 155.00 a month for the nurses (role \"infermiere\") on twelve payments: not on the 13th, computed on the pay of art. 68, which does not list it. Due at levels 6, 7 and 8, the three whose jobs name the infermiere (PDF pp. 38-39). Absorbed by what the individual pay exceeds the CCNL (Employment.individual_elements). The CCNL 2023-2025 has the same words (PDF p. 55).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T09:33:56Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T09:33:56Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-anaste-pay-clauses"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "pdf6-pdf",
-            "title": "pdf6-pdf",
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
             "kind": "associazione",
-            "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
           },
-          "section": "Livelli contrattuali"
+          "page": "38-39",
+          "section": "Art. 27, 8° livello",
+          "quote": "Assistente sociale, infermiere, educatore professionale, terapista occupazionale, logopedista, terapista della riabilitazione, psicomotricista, ove tali figure professionali svolgano funzioni di coordinamento di unità complesse; - Psicologo."
         },
+        "transformation": "The jobs of the level: the job done decides it (art. 27 c. 1).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:33:56Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:33:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-anaste-pay-clauses"
         }
       }
     },
     {
       "code": "7",
       "order": 8,
-      "description": "Livello 7 — Operatore specializzato",
+      "description": "Livello 7: professions of level 6 that coordinate a simple unit; impiegato amministrativo coordinating an office",
       "base_salary": {
         "periods": [
           {
@@ -1481,25 +1787,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2023-2025",
+                  "title": "CCNL ANASTE 2023-2025, testo coordinato del 3 novembre 2025 (SNALV Confsal)",
                   "kind": "associazione",
                   "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+                  "published_on": "2025-11-03",
                   "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
                 },
                 "page": "55",
-                "section": "Art. 69, minimi in vigore nel triennio 2020/2022",
-                "quote": "7                    1.657,55 €                95,38 €               1.752,93 €"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "7 1.657,55 € 95,38 € 1.752,93 €"
               },
+              "transformation": "The minimo of the three years 2020-2022, in force until the first tranche of 1 August 2025. Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2023-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -1511,25 +1819,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
-                  "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-                  "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+                  "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
+                  "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
-                "page": "55",
-                "section": "Art. 69, tabellare aggiornato (cf. A26 p.64, vigente)",
-                "quote": "7                    1.657,55 €                95,38 €               1.752,93 €"
+                "page": "64",
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "7 € 1.752,93 € 44,89 € 1.797,82 € 28,05 € 1.825,87 € 28,05 € 1.853,92"
               },
+              "transformation": "The \"Tabellare vigente\" on 9 October 2026, in force from 1 August 2025 to 30 September 2026 (table of the renewal of 23 July 2025). Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2025-08-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -1549,18 +1859,19 @@
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69 c. 3 - Minimi contrattuali conglobati mensili",
-                "quote": "7 [...] Tabellare 1.10.2026 € 1797,82"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "7 € 1.752,93 € 44,89 € 1.797,82 € 28,05 € 1.825,87 € 28,05 € 1.853,92"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T14:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2026-10-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T14:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-ai-anaste-2026-2028"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -1572,25 +1883,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2027",
-                "quote": "7       [    €1.75299            €4489 €1.797,87                     €28,03]]     €1.825,87)        €28,05]    €1.853,97]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "7 € 1.752,93 € 44,89 € 1.797,82 € 28,05 € 1.825,87 € 28,05 € 1.853,92"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2027-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -1610,18 +1923,19 @@
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69 c. 3 - Minimi contrattuali conglobati mensili",
-                "quote": "7 [...] Tabellare 1.1.2028 € 1853,92"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "7 € 1.752,93 € 44,89 € 1.797,82 € 28,05 € 1.825,87 € 28,05 € 1.853,92"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T14:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2028-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T14:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-ai-anaste-2026-2028"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           }
@@ -1641,26 +1955,27 @@
                   "status": "verified",
                   "location": {
                     "source_document": {
-                      "document_id": "anaste-ccnl-2023-2025",
-                      "title": "CCNL ANASTE 2023-2025, testo coordinato (SNALV)",
+                      "document_id": "anaste-ccnl-2026-2028",
+                      "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                       "kind": "associazione",
-                      "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-                      "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+                      "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                      "published_on": "2026-10-09",
+                      "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                     },
-                    "page": "55",
-                    "section": "Art. 70 c. 2 - Indennità professionale infermieri",
+                    "page": "64",
+                    "section": "Art. 70 c. 2 - Indennità professionale",
                     "quote": "Con riferimento al solo personale con qualifica e mansioni di infermiere, è riconosciuta un’indennità professionale mensile, per soli 12 mesi annui, pari ad Euro 155,00, da ritenersi assorbita ed assorbibile, fino a concorrenza, in ipotesi di eccedenza del trattamento retributivo individuale del personale interessato."
                   },
-                  "transformation": "EUR 155 a month on 12 payments (not in the tredicesima of art. 74, computed on the pay of art. 68, which does not list it) with the role 'infermiere' on levels 6 and 7, the levels whose declaratoria names the infermiere (p. 31). Art. 70 states no starting date: the series starts with the CCNL of 1 January 2023. Absorbed up to its amount against paid Employment.individual_elements above the CCNL minimum.",
+                  "transformation": "EUR 155.00 a month for the nurses (role \"infermiere\") on twelve payments: not on the 13th, computed on the pay of art. 68, which does not list it. Due at levels 6, 7 and 8, the three whose jobs name the infermiere (PDF pp. 38-39). Absorbed by what the individual pay exceeds the CCNL (Employment.individual_elements). The CCNL 2023-2025 has the same words (PDF p. 55).",
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T14:28:01Z",
-                    "effective_from": "2023-01-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T14:28:01Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-27T09:33:56Z",
+                    "effective_from": "2026-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-27T09:33:56Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-anaste-nurse-offset"
+                    "review_id": "2026-12-27-ai-anaste-pay-clauses"
                   }
                 }
               }
@@ -1670,57 +1985,67 @@
           "months_per_year": 12,
           "absorbed_by_individual_excess": true,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "anaste-ccnl-2023-2025",
-                "title": "CCNL ANASTE 2023-2025, testo coordinato (SNALV)",
+                "document_id": "anaste-ccnl-2026-2028",
+                "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                 "kind": "associazione",
-                "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-                "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+                "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                "published_on": "2026-10-09",
+                "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
               },
-              "page": "55",
-              "section": "Art. 70 c. 2 - Indennità professionale infermieri",
+              "page": "64",
+              "section": "Art. 70 c. 2 - Indennità professionale",
               "quote": "Con riferimento al solo personale con qualifica e mansioni di infermiere, è riconosciuta un’indennità professionale mensile, per soli 12 mesi annui, pari ad Euro 155,00, da ritenersi assorbita ed assorbibile, fino a concorrenza, in ipotesi di eccedenza del trattamento retributivo individuale del personale interessato."
             },
-            "transformation": "EUR 155 a month on 12 payments (not in the tredicesima of art. 74, computed on the pay of art. 68, which does not list it) with the role 'infermiere' on levels 6 and 7, the levels whose declaratoria names the infermiere (p. 31). Art. 70 states no starting date: the series starts with the CCNL of 1 January 2023. Absorbed up to its amount against paid Employment.individual_elements above the CCNL minimum.",
+            "transformation": "EUR 155.00 a month for the nurses (role \"infermiere\") on twelve payments: not on the 13th, computed on the pay of art. 68, which does not list it. Due at levels 6, 7 and 8, the three whose jobs name the infermiere (PDF pp. 38-39). Absorbed by what the individual pay exceeds the CCNL (Employment.individual_elements). The CCNL 2023-2025 has the same words (PDF p. 55).",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-08T14:28:01Z",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-08T14:28:01Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T09:33:56Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T09:33:56Z",
               "verification_status": "verified",
-              "review_id": "2026-11-08-ai-anaste-nurse-offset"
+              "review_id": "2026-12-27-ai-anaste-pay-clauses"
             }
           },
           "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "pdf6-pdf",
-            "title": "pdf6-pdf",
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
             "kind": "associazione",
-            "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
           },
-          "section": "Livelli contrattuali"
+          "page": "38",
+          "section": "Art. 27, 7° livello",
+          "quote": "Impiegato amministrativo con funzioni di coordinamento dell’ufficio."
         },
+        "transformation": "The jobs of the level: the job done decides it (art. 27 c. 1).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:33:56Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:33:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-anaste-pay-clauses"
         }
       }
     },
     {
       "code": "6",
       "order": 7,
-      "description": "Livello 6 — Operatore qualificato senior",
+      "description": "Livello 6: assistente sociale, infermiere, educatore professionale, terapista, logopedista, psicomotricista, impiegato di concetto",
       "base_salary": {
         "periods": [
           {
@@ -1731,25 +2056,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2023-2025",
+                  "title": "CCNL ANASTE 2023-2025, testo coordinato del 3 novembre 2025 (SNALV Confsal)",
                   "kind": "associazione",
                   "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+                  "published_on": "2025-11-03",
                   "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
                 },
                 "page": "55",
-                "section": "Art. 69, minimi in vigore nel triennio 2020/2022",
-                "quote": "6                    1.604,06 €                92,31 €               1.696,37 €"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "6 1.604,06 € 92,31 € 1.696,37 €"
               },
+              "transformation": "The minimo of the three years 2020-2022, in force until the first tranche of 1 August 2025. Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2023-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -1761,25 +2088,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
-                  "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-                  "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+                  "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
+                  "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
-                "page": "55",
-                "section": "Art. 69, tabellare aggiornato (cf. A26 p.64, vigente)",
-                "quote": "6                    1.604,06 €                92,31 €               1.696,37 €"
+                "page": "64",
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "6 € 1.696,37 € 43,44 € 1.739,81 € 27,15 € 1.766,96 € 27,15 € 1.794,11"
               },
+              "transformation": "The \"Tabellare vigente\" on 9 October 2026, in force from 1 August 2025 to 30 September 2026 (table of the renewal of 23 July 2025). Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2025-08-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -1791,25 +2120,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.10.2026",
-                "quote": "6         Î{_ €1.696,37]         €4344        €1.739,81]]            €27,15]_€1.766,96]             €27,15]_€1.794,11]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "6 € 1.696,37 € 43,44 € 1.739,81 € 27,15 € 1.766,96 € 27,15 € 1.794,11"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2026-10-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -1821,25 +2152,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2027",
-                "quote": "6         Î{_ €1.696,37]         €4344        €1.739,81]]            €27,15]_€1.766,96]             €27,15]_€1.794,11]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "6 € 1.696,37 € 43,44 € 1.739,81 € 27,15 € 1.766,96 € 27,15 € 1.794,11"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2027-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -1851,25 +2184,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2028",
-                "quote": "6         Î{_ €1.696,37]         €4344        €1.739,81]]            €27,15]_€1.766,96]             €27,15]_€1.794,11]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "6 € 1.696,37 € 43,44 € 1.739,81 € 27,15 € 1.766,96 € 27,15 € 1.794,11"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2028-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           }
@@ -1889,26 +2224,27 @@
                   "status": "verified",
                   "location": {
                     "source_document": {
-                      "document_id": "anaste-ccnl-2023-2025",
-                      "title": "CCNL ANASTE 2023-2025, testo coordinato (SNALV)",
+                      "document_id": "anaste-ccnl-2026-2028",
+                      "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                       "kind": "associazione",
-                      "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-                      "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+                      "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                      "published_on": "2026-10-09",
+                      "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                     },
-                    "page": "55",
-                    "section": "Art. 70 c. 2 - Indennità professionale infermieri",
+                    "page": "64",
+                    "section": "Art. 70 c. 2 - Indennità professionale",
                     "quote": "Con riferimento al solo personale con qualifica e mansioni di infermiere, è riconosciuta un’indennità professionale mensile, per soli 12 mesi annui, pari ad Euro 155,00, da ritenersi assorbita ed assorbibile, fino a concorrenza, in ipotesi di eccedenza del trattamento retributivo individuale del personale interessato."
                   },
-                  "transformation": "EUR 155 a month on 12 payments (not in the tredicesima of art. 74, computed on the pay of art. 68, which does not list it) with the role 'infermiere' on levels 6 and 7, the levels whose declaratoria names the infermiere (p. 31). Art. 70 states no starting date: the series starts with the CCNL of 1 January 2023. Absorbed up to its amount against paid Employment.individual_elements above the CCNL minimum.",
+                  "transformation": "EUR 155.00 a month for the nurses (role \"infermiere\") on twelve payments: not on the 13th, computed on the pay of art. 68, which does not list it. Due at levels 6, 7 and 8, the three whose jobs name the infermiere (PDF pp. 38-39). Absorbed by what the individual pay exceeds the CCNL (Employment.individual_elements). The CCNL 2023-2025 has the same words (PDF p. 55).",
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T14:28:01Z",
-                    "effective_from": "2023-01-01",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T14:28:01Z",
+                    "model": "claude-opus-5-6",
+                    "extraction_timestamp": "2026-12-27T09:33:56Z",
+                    "effective_from": "2026-01-01",
+                    "verified_by": "claude-opus-5-6",
+                    "verified_at": "2026-12-27T09:33:56Z",
                     "verification_status": "verified",
-                    "review_id": "2026-11-08-ai-anaste-nurse-offset"
+                    "review_id": "2026-12-27-ai-anaste-pay-clauses"
                   }
                 }
               }
@@ -1918,57 +2254,67 @@
           "months_per_year": 12,
           "absorbed_by_individual_excess": true,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "anaste-ccnl-2023-2025",
-                "title": "CCNL ANASTE 2023-2025, testo coordinato (SNALV)",
+                "document_id": "anaste-ccnl-2026-2028",
+                "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                 "kind": "associazione",
-                "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-                "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+                "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                "published_on": "2026-10-09",
+                "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
               },
-              "page": "55",
-              "section": "Art. 70 c. 2 - Indennità professionale infermieri",
+              "page": "64",
+              "section": "Art. 70 c. 2 - Indennità professionale",
               "quote": "Con riferimento al solo personale con qualifica e mansioni di infermiere, è riconosciuta un’indennità professionale mensile, per soli 12 mesi annui, pari ad Euro 155,00, da ritenersi assorbita ed assorbibile, fino a concorrenza, in ipotesi di eccedenza del trattamento retributivo individuale del personale interessato."
             },
-            "transformation": "EUR 155 a month on 12 payments (not in the tredicesima of art. 74, computed on the pay of art. 68, which does not list it) with the role 'infermiere' on levels 6 and 7, the levels whose declaratoria names the infermiere (p. 31). Art. 70 states no starting date: the series starts with the CCNL of 1 January 2023. Absorbed up to its amount against paid Employment.individual_elements above the CCNL minimum.",
+            "transformation": "EUR 155.00 a month for the nurses (role \"infermiere\") on twelve payments: not on the 13th, computed on the pay of art. 68, which does not list it. Due at levels 6, 7 and 8, the three whose jobs name the infermiere (PDF pp. 38-39). Absorbed by what the individual pay exceeds the CCNL (Employment.individual_elements). The CCNL 2023-2025 has the same words (PDF p. 55).",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-08T14:28:01Z",
-              "effective_from": "2023-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-08T14:28:01Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T09:33:56Z",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T09:33:56Z",
               "verification_status": "verified",
-              "review_id": "2026-11-08-ai-anaste-nurse-offset"
+              "review_id": "2026-12-27-ai-anaste-pay-clauses"
             }
           },
           "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "pdf6-pdf",
-            "title": "pdf6-pdf",
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
             "kind": "associazione",
-            "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
           },
-          "section": "Livelli contrattuali"
+          "page": "38",
+          "section": "Art. 27, 6° livello",
+          "quote": "Vi rientrano: - Assistente sociale; - Infermiere; - Educatore professionale; - Terapista occupazionale; - Logopedista; - Terapista della riabilitazione; - Psicomotricista; - Impiegato di concetto."
         },
+        "transformation": "The jobs of the level: the job done decides it (art. 27 c. 1).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:33:56Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:33:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-anaste-pay-clauses"
         }
       }
     },
     {
       "code": "5",
       "order": 6,
-      "description": "Livello 5 — Operatore qualificato",
+      "description": "Livello 5: operatore socio-sanitario with a coordination, assistente infermiere",
       "base_salary": {
         "periods": [
           {
@@ -1979,25 +2325,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2023-2025",
+                  "title": "CCNL ANASTE 2023-2025, testo coordinato del 3 novembre 2025 (SNALV Confsal)",
                   "kind": "associazione",
                   "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+                  "published_on": "2025-11-03",
                   "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
                 },
                 "page": "55",
-                "section": "Art. 69, minimi in vigore nel triennio 2020/2022",
-                "quote": "5                    1.547,98 €                89,08 €               1.637,06 €"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "5 1.547,98 € 89,08 € 1.637,06 €"
               },
+              "transformation": "The minimo of the three years 2020-2022, in force until the first tranche of 1 August 2025. Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2023-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2009,25 +2357,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
-                  "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-                  "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+                  "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
+                  "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
-                "page": "55",
-                "section": "Art. 69, tabellare aggiornato (cf. A26 p.64, vigente)",
-                "quote": "5                    1.547,98 €                89,08 €               1.637,06 €"
+                "page": "64",
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "5 € 1.637,06 € 41,92 € 1.678,98 € 26,20 € 1.705,18 € 26,20 € 1.731,38"
               },
+              "transformation": "The \"Tabellare vigente\" on 9 October 2026, in force from 1 August 2025 to 30 September 2026 (table of the renewal of 23 July 2025). Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2025-08-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2047,18 +2397,19 @@
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69 c. 3 - Minimi contrattuali conglobati mensili",
-                "quote": "5 [...] Tabellare 1.10.2026 € 1678,98"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "5 € 1.637,06 € 41,92 € 1.678,98 € 26,20 € 1.705,18 € 26,20 € 1.731,38"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T14:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2026-10-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T14:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-ai-anaste-2026-2028"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2070,25 +2421,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2027",
-                "quote": "5          [ €1.637,04]           €41,92[ €1.678,99]]                €26,20] €1.705,18]              €26,20] €1.731,38]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "5 € 1.637,06 € 41,92 € 1.678,98 € 26,20 € 1.705,18 € 26,20 € 1.731,38"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2027-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2100,25 +2453,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2028",
-                "quote": "5          [ €1.637,04]           €41,92[ €1.678,99]]                €26,20] €1.705,18]              €26,20] €1.731,38]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "5 € 1.637,06 € 41,92 € 1.678,98 € 26,20 € 1.705,18 € 26,20 € 1.731,38"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2028-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           }
@@ -2126,28 +2481,37 @@
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "pdf6-pdf",
-            "title": "pdf6-pdf",
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
             "kind": "associazione",
-            "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
           },
-          "section": "Livelli contrattuali"
+          "page": "37",
+          "section": "Art. 27, 5° livello",
+          "quote": "Vi rientrano, rispettivamente: - Operatore socio-sanitario con funzioni di coordinamento; - Assistente infermiere."
         },
+        "transformation": "The jobs of the level: the job done decides it (art. 27 c. 1).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:33:56Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:33:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-anaste-pay-clauses"
         }
       }
     },
     {
       "code": "4",
       "order": 5,
-      "description": "Livello 4 — Operatore",
+      "description": "Livello 4: operatore socio-sanitario, assistente domiciliare with a coordination, impiegato d'ordine, operaio specializzato, cuoco, autista D/C/CQC",
       "base_salary": {
         "periods": [
           {
@@ -2158,25 +2522,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2023-2025",
+                  "title": "CCNL ANASTE 2023-2025, testo coordinato del 3 novembre 2025 (SNALV Confsal)",
                   "kind": "associazione",
                   "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+                  "published_on": "2025-11-03",
                   "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
                 },
                 "page": "55",
-                "section": "Art. 69, minimi in vigore nel triennio 2020/2022",
-                "quote": "4                    1.477,10 €                85,00 €               1.562,10 €"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "4 1.477,10 € 85,00 € 1.562,10 €"
               },
+              "transformation": "The minimo of the three years 2020-2022, in force until the first tranche of 1 August 2025. Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2023-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2188,25 +2554,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
-                  "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-                  "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+                  "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
+                  "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
-                "page": "55",
-                "section": "Art. 69, tabellare aggiornato (cf. A26 p.64, vigente)",
-                "quote": "4                    1.477,10 €                85,00 €               1.562,10 €"
+                "page": "64",
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "4 € 1.562,10 € 40,00 € 1.602,10 € 25,00 € 1.627,10 € 25,00 € 1.652,10"
               },
+              "transformation": "The \"Tabellare vigente\" on 9 October 2026, in force from 1 August 2025 to 30 September 2026 (table of the renewal of 23 July 2025). Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2025-08-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2218,25 +2586,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.10.2026",
-                "quote": "4            €1.562,10]]          € 40,00][_ €1.602,10]]             €25,00] €1.627,10]              €25,00] €1.652,10]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "4 € 1.562,10 € 40,00 € 1.602,10 € 25,00 € 1.627,10 € 25,00 € 1.652,10"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2026-10-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2248,25 +2618,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2027",
-                "quote": "4            €1.562,10]]          € 40,00][_ €1.602,10]]             €25,00] €1.627,10]              €25,00] €1.652,10]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "4 € 1.562,10 € 40,00 € 1.602,10 € 25,00 € 1.627,10 € 25,00 € 1.652,10"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2027-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2278,25 +2650,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2028",
-                "quote": "4            €1.562,10]]          € 40,00][_ €1.602,10]]             €25,00] €1.627,10]              €25,00] €1.652,10]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "4 € 1.562,10 € 40,00 € 1.602,10 € 25,00 € 1.627,10 € 25,00 € 1.652,10"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2028-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           }
@@ -2304,28 +2678,37 @@
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "pdf6-pdf",
-            "title": "pdf6-pdf",
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
             "kind": "associazione",
-            "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
           },
-          "section": "Livelli contrattuali"
+          "page": "37",
+          "section": "Art. 27, 4° livello",
+          "quote": "Vi rientrano: - Operatore socio-sanitario in possesso di titoli riconosciuti da normativa nazionali;"
         },
+        "transformation": "The jobs of the level: the job done decides it (art. 27 c. 1).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:33:56Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:33:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-anaste-pay-clauses"
         }
       }
     },
     {
       "code": "3S",
       "order": 4,
-      "description": "Livello 3 Super — Operatore ausiliario specializzato",
+      "description": "Livello 3 Super: assistente domiciliare e dei servizi tutelari, operatore tecnico dell'assistenza, operatore socio-assistenziale",
       "base_salary": {
         "periods": [
           {
@@ -2336,25 +2719,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2023-2025",
+                  "title": "CCNL ANASTE 2023-2025, testo coordinato del 3 novembre 2025 (SNALV Confsal)",
                   "kind": "associazione",
                   "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+                  "published_on": "2025-11-03",
                   "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
                 },
                 "page": "55",
-                "section": "Art. 69, minimi in vigore nel triennio 2020/2022",
-                "quote": "3                    1.442,05 €                82,98 €"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "3 1.442,05 € 82,98 € 1.525,03 €"
               },
+              "transformation": "The minimo of the three years 2020-2022, in force until the first tranche of 1 August 2025. The coordinated text prints the row against level 3; the Verbale integrativo of 16 December 2025 (two scanned pages, sha256 c5985389bb8c2643f4122ddc8749273713e93d7bac946d06ce6794452981b4ba, no public address known) gives it to level 3S. Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2023-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2366,25 +2751,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
-                  "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-                  "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+                  "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
+                  "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
-                "page": "55",
-                "section": "Art. 69, tabellare aggiornato (cf. A26 p.64, vigente)",
-                "quote": "1.525,03 €"
+                "page": "64",
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "3S € 1.525,03 € 39,05 € 1.564,08 € 24,41 € 1.588,49 € 24,41 € 1.612,90"
               },
+              "transformation": "The \"Tabellare vigente\" on 9 October 2026, in force from 1 August 2025 to 30 September 2026 (table of the renewal of 23 July 2025). Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2025-08-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2404,18 +2791,19 @@
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69 c. 3 - Minimi contrattuali conglobati mensili",
-                "quote": "3S [...] Tabellare 1.10.2026 € 1564,08"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "3S € 1.525,03 € 39,05 € 1.564,08 € 24,41 € 1.588,49 € 24,41 € 1.612,90"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T14:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2026-10-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T14:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-ai-anaste-2026-2028"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2427,25 +2815,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2027",
-                "quote": "Bs         ] €1.525,09            € 39,05|[_ €1.564,0]               €24,41|| €1.588,49]             €24,41]|_€1.612,90)"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "3S € 1.525,03 € 39,05 € 1.564,08 € 24,41 € 1.588,49 € 24,41 € 1.612,90"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2027-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2457,25 +2847,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2028",
-                "quote": "Bs         ] €1.525,09            € 39,05|[_ €1.564,0]               €24,41|| €1.588,49]             €24,41]|_€1.612,90)"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "3S € 1.525,03 € 39,05 € 1.564,08 € 24,41 € 1.588,49 € 24,41 € 1.612,90"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2028-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           }
@@ -2483,28 +2875,37 @@
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "pdf6-pdf",
-            "title": "pdf6-pdf",
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
             "kind": "associazione",
-            "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
           },
-          "section": "Livelli contrattuali"
+          "page": "36-37",
+          "section": "Art. 27, 3° livello Super",
+          "quote": "Vi rientrano: - Assistente Domiciliare e dei Servizi Tutelari; - Operatore Tecnico dell’Assistenza; - Operatore Socio Assistenziali."
         },
+        "transformation": "The jobs of the level: the job done decides it (art. 27 c. 1).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:33:56Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:33:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-anaste-pay-clauses"
         }
       }
     },
     {
       "code": "3",
       "order": 3,
-      "description": "Livello 3 — Operatore ausiliario",
+      "description": "Livello 3: ausiliario socio-sanitario, operaio qualificato, centralinista, autista generico, bagnino, aiuto cuoco",
       "base_salary": {
         "periods": [
           {
@@ -2515,25 +2916,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2023-2025",
+                  "title": "CCNL ANASTE 2023-2025, testo coordinato del 3 novembre 2025 (SNALV Confsal)",
                   "kind": "associazione",
                   "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+                  "published_on": "2025-11-03",
                   "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
                 },
                 "page": "55",
-                "section": "Art. 69, minimi in vigore nel triennio 2020/2022",
-                "quote": "2                    1.406,99 €                80,97 €               1.487,96 €"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "2 1.406,99 € 80,97 € 1.487,96 €"
               },
+              "transformation": "The minimo of the three years 2020-2022, in force until the first tranche of 1 August 2025. The coordinated text prints the row against level 2; the Verbale integrativo of 16 December 2025 (two scanned pages, sha256 c5985389bb8c2643f4122ddc8749273713e93d7bac946d06ce6794452981b4ba, no public address known) gives it to level 3. Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2023-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2545,25 +2948,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
-                  "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-                  "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+                  "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
+                  "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
-                "page": "55",
-                "section": "Art. 69, tabellare aggiornato (cf. A26 p.64, vigente)",
-                "quote": "2                    1.406,99 €                80,97 €               1.487,96 €"
+                "page": "64",
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "3 € 1.487,96 € 38,10 € 1.526,06 € 23,81 € 1.549,87 € 23,81 € 1.573,68"
               },
+              "transformation": "The \"Tabellare vigente\" on 9 October 2026, in force from 1 August 2025 to 30 September 2026 (table of the renewal of 23 July 2025). Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2025-08-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2583,18 +2988,19 @@
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69 c. 3 - Minimi contrattuali conglobati mensili",
-                "quote": "3 [...] Tabellare 1.10.2026 € 1526,06"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "3 € 1.487,96 € 38,10 € 1.526,06 € 23,81 € 1.549,87 € 23,81 € 1.573,68"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T14:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2026-10-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T14:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-07-ai-anaste-2026-2028"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2606,25 +3012,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2027",
-                "quote": "B          [ €1.487,9]            €38,10[ €1.526,0                   €2381] €1.549,87]               €23,81[ € 1.573,68]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "3 € 1.487,96 € 38,10 € 1.526,06 € 23,81 € 1.549,87 € 23,81 € 1.573,68"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2027-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2636,25 +3044,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2028",
-                "quote": "B          [ €1.487,9]            €38,10[ €1.526,0                   €2381] €1.549,87]               €23,81[ € 1.573,68]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "3 € 1.487,96 € 38,10 € 1.526,06 € 23,81 € 1.549,87 € 23,81 € 1.573,68"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2028-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           }
@@ -2662,28 +3072,37 @@
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "pdf6-pdf",
-            "title": "pdf6-pdf",
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
             "kind": "associazione",
-            "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
           },
-          "section": "Livelli contrattuali"
+          "page": "36",
+          "section": "Art. 27, 3° livello",
+          "quote": "Vi rientrano: - Ausiliario socio-sanitario; - Operaio qualificato; - Centralinista;"
         },
+        "transformation": "The jobs of the level: the job done decides it (art. 27 c. 1).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:33:56Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:33:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-anaste-pay-clauses"
         }
       }
     },
     {
       "code": "2",
       "order": 2,
-      "description": "Livello 2 — Addetto generico",
+      "description": "Livello 2: addetto alla sorveglianza, alla lavanderia, al guardaroba, alla cucina, fattorino, telefonista, operaio generico, portiere",
       "base_salary": {
         "periods": [
           {
@@ -2694,25 +3113,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2023-2025",
+                  "title": "CCNL ANASTE 2023-2025, testo coordinato del 3 novembre 2025 (SNALV Confsal)",
                   "kind": "associazione",
                   "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+                  "published_on": "2025-11-03",
                   "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
                 },
                 "page": "55",
-                "section": "Art. 69, minimi in vigore nel triennio 2020/2022",
-                "quote": "1                    1.314,48 €                75,64 €               1.390,12 €"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "1 1.314,48 € 75,64 € 1.390,12 €"
               },
+              "transformation": "The minimo of the three years 2020-2022, in force until the first tranche of 1 August 2025. The coordinated text prints the row against level 1; the Verbale integrativo of 16 December 2025 (two scanned pages, sha256 c5985389bb8c2643f4122ddc8749273713e93d7bac946d06ce6794452981b4ba, no public address known) gives it to level 2. Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2023-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2724,25 +3145,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-0104ada3",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (pdf6.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
-                  "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-                  "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+                  "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
+                  "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
-                "page": "55",
-                "section": "Art. 69, tabellare aggiornato (cf. A26 p.64, vigente)",
-                "quote": "1                    1.314,48 €                75,64 €               1.390,12 €"
+                "page": "64",
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "2 € 1.390,12 € 35,60 € 1.425,72 € 22,25 € 1.447,97 € 22,25 € 1.470,22"
               },
+              "transformation": "The \"Tabellare vigente\" on 9 October 2026, in force from 1 August 2025 to 30 September 2026 (table of the renewal of 23 July 2025). Read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2025-08-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2754,25 +3177,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.10.2026",
-                "quote": "B          [ €1390,12             € 35,60|[__€ 1.425,72][            € 22,25]|_€ 1.447,97]|          € 22,25]|__€ 1.470,22]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "2 € 1.390,12 € 35,60 € 1.425,72 € 22,25 € 1.447,97 € 22,25 € 1.470,22"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2026-10-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2784,25 +3209,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2027",
-                "quote": "B          [ €1390,12             € 35,60|[__€ 1.425,72][            € 22,25]|_€ 1.447,97]|          € 22,25]|__€ 1.470,22]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "2 € 1.390,12 € 35,60 € 1.425,72 € 22,25 € 1.447,97 € 22,25 € 1.470,22"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2027-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2814,25 +3241,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2028",
-                "quote": "B          [ €1390,12             € 35,60|[__€ 1.425,72][            € 22,25]|_€ 1.447,97]|          € 22,25]|__€ 1.470,22]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "2 € 1.390,12 € 35,60 € 1.425,72 € 22,25 € 1.447,97 € 22,25 € 1.470,22"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2028-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           }
@@ -2840,50 +3269,100 @@
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "pdf6-pdf",
-            "title": "pdf6-pdf",
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
             "kind": "associazione",
-            "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
           },
-          "section": "Livelli contrattuali"
+          "page": "36",
+          "section": "Art. 27, 2° livello",
+          "quote": "Addetto alla sorveglianza e custodia locali, alla lavanderia, alla stireria, al guardaroba, alla cucina;"
         },
+        "transformation": "The jobs of the level: the job done decides it (art. 27 c. 1).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:33:56Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:33:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-anaste-pay-clauses"
         }
       }
     },
     {
       "code": "1",
       "order": 1,
-      "description": "Livello 1 — Addetto base (introdotto nel rinnovo 2025)",
+      "description": "Livello 1: addetto alle pulizie",
       "base_salary": {
         "periods": [
           {
             "valid_from": "2023-01-01",
-            "valid_until": "2026-10-01",
-            "value": "1295.43",
+            "valid_until": "2025-08-01",
+            "value": "1224.94",
             "provenance": {
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "pdf6-pdf",
-                  "title": "pdf6-pdf",
+                  "document_id": "anaste-ccnl-2023-2025",
+                  "title": "CCNL ANASTE 2023-2025, testo coordinato del 3 novembre 2025 (SNALV Confsal)",
                   "kind": "associazione",
-                  "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+                  "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+                  "published_on": "2025-11-03",
+                  "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
                 },
-                "section": "Tabella retributiva"
+                "page": "55",
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "livello 1: row missing from the table"
               },
+              "transformation": "1.224,94 + 70,49 = 1.295,43: the coordinated text omits the row, printed in the Verbale integrativo of 16 December 2025 (two scanned pages, sha256 c5985389bb8c2643f4122ddc8749273713e93d7bac946d06ce6794452981b4ba, no public address known), read on its page image.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
-                "verification_status": "unverified",
-                "effective_from": "2020-01-01"
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
+                "effective_from": "2023-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
+              }
+            }
+          },
+          {
+            "valid_from": "2025-08-01",
+            "valid_until": "2026-10-01",
+            "value": "1295.43",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+                  "kind": "associazione",
+                  "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
+                  "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+                },
+                "page": "64",
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "1 € 1.295,43 € 33,17 € 1.328,60 € 20,73 € 1.349,33 € 20,73 € 1.370,06"
+              },
+              "transformation": "The \"Tabellare vigente\" on 9 October 2026, in force from 1 August 2025 to 30 September 2026 (table of the renewal of 23 July 2025). Read on the page image.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
+                "effective_from": "2025-08-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2895,25 +3374,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.10.2026",
-                "quote": "I          [ €1.29543             €337 €1.328,60]                    €20,73] €1.349,33               € 20,73||_ € 1.370,06]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "1 € 1.295,43 € 33,17 € 1.328,60 € 20,73 € 1.349,33 € 20,73 € 1.370,06"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2026-10-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2925,25 +3406,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2027",
-                "quote": "I          [ €1.29543             €337 €1.328,60]                    €20,73] €1.349,33               € 20,73||_ € 1.370,06]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "1 € 1.295,43 € 33,17 € 1.328,60 € 20,73 € 1.349,33 € 20,73 € 1.370,06"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2027-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           },
@@ -2955,25 +3438,27 @@
               "status": "verified",
               "location": {
                 "source_document": {
-                  "document_id": "istituzioni-servizi-socio-assistenziali-anaste-tables-e02bac8a",
-                  "title": "istituzioni-servizi-socio-assistenziali-anaste: tabelle retributive (anaste-2026.pdf)",
+                  "document_id": "anaste-ccnl-2026-2028",
+                  "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
                   "kind": "associazione",
                   "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                  "published_on": "2026-10-09",
                   "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
                 },
                 "page": "64",
-                "section": "Art. 69, tabellare 1.1.2028",
-                "quote": "I          [ €1.29543             €337 €1.328,60]                    €20,73] €1.349,33               € 20,73||_ € 1.370,06]"
+                "section": "Art. 69 - Minimi contrattuali conglobati mensili",
+                "quote": "1 € 1.295,43 € 33,17 € 1.328,60 € 20,73 € 1.349,33 € 20,73 € 1.370,06"
               },
+              "transformation": "The column of the date, read on the page image.",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T09:33:56Z",
                 "effective_from": "2028-01-01",
-                "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T09:33:56Z",
                 "verification_status": "verified",
-                "review_id": "2026-11-08-ai-istituzioni-servizi-socio-assistenziali-anaste-tables"
+                "review_id": "2026-12-27-ai-anaste-pay-clauses"
               }
             }
           }
@@ -2981,21 +3466,30 @@
       },
       "fixed_allowances": [],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "pdf6-pdf",
-            "title": "pdf6-pdf",
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
             "kind": "associazione",
-            "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
           },
-          "section": "Livelli contrattuali"
+          "page": "35-36",
+          "section": "Art. 27, 1° livello",
+          "quote": "Vi rientrano a titolo esemplificativo: - Addetto alle pulizie."
         },
+        "transformation": "The jobs of the level: the job done decides it (art. 27 c. 1).",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:33:56Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:33:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-anaste-pay-clauses"
         }
       }
     }
@@ -3030,27 +3524,30 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "snalv-ccnl-anaste-2025",
-            "title": "CCNL ANASTE 23 luglio 2025 (testo pubblicato da SNALV)",
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
             "kind": "associazione",
-            "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-            "published_on": "2025-11-03",
-            "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
           },
-          "page": "19",
-          "section": "Art. 22 c. 12-15, Apprendistato professionalizzante",
-          "quote": "per contratti di durata fino a 32 mesi per le qualifiche dal liv. 1 a 5: - dal 1° al 6° mese: 90% della retribuzione pertinente alla qualifica da conseguire; - dal 7° mese: 95% [...] 12 mesi: Liv. 1, 2, 3, 3S, 4, 5"
+          "page": "24-25",
+          "section": "Art. 22 cc. 7 and 14 - Disciplina del rapporto di apprendistato",
+          "quote": "a) per contratti di durata fino a 12 mesi, relativi alle qualifiche dei livelli da 1 a 5: dal 1° al 6° mese: 90% della retribuzione pertinente alla qualifica da conseguire; dal 7° mese: 95% della retribuzione pertinente alla qualifica da conseguire;"
         },
-        "transformation": "90% for months 1-6, 95% from month 7 to the end of the 12 months of c. 15, then the pay of the qualification (c. 13).",
+        "transformation": "Twelve months: a share of the minimo conglobato of the destination level, then the whole of it. The same in the CCNL 2023-2025 as rectified by the Verbale integrativo of 16 December 2025.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-02T00:03:52Z",
-          "verification_status": "unverified",
-          "effective_from": "2025-08-01"
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:33:56Z",
+          "effective_from": "2023-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:33:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-anaste-pay-clauses"
         }
       }
     },
@@ -3058,7 +3555,6 @@
       "type": "percentage",
       "name": "professionalizzante_32",
       "destination_levels": [
-        "Q",
         "10",
         "9",
         "8",
@@ -3083,27 +3579,30 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "snalv-ccnl-anaste-2025",
-            "title": "CCNL ANASTE 23 luglio 2025 (testo pubblicato da SNALV)",
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
             "kind": "associazione",
-            "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
-            "published_on": "2025-11-03",
-            "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
           },
-          "page": "19",
-          "section": "Art. 22 c. 12-15, Apprendistato professionalizzante",
-          "quote": "per contratti di durata fino a 32 mesi per le qualifiche di cui ai liv. Da 6 a10: - dal 1°al 28° mese: 90% [...] - dal 29° mese: 95% [...] 32 mesi: Liv. 6, 7, 8, 9, 10."
+          "page": "24-25",
+          "section": "Art. 22 cc. 7 and 14 - Disciplina del rapporto di apprendistato",
+          "quote": "b) per contratti di durata fino a 32 mesi, relativi alle qualifiche dei livelli da 6 a 10: dal 1° al 28° mese: 90% della retribuzione pertinente alla qualifica da conseguire; dal 29° mese: 95% della retribuzione pertinente alla qualifica da conseguire."
         },
-        "transformation": "90% for months 1-28, 95% for months 29-32, then the pay of the qualification (c. 13). Level Q is not in the lists of c. 12 and 15: it keeps this track.",
+        "transformation": "Thirty-two months for levels 6 to 10; art. 22 lists no quadri, who have no track.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-02T00:03:52Z",
-          "verification_status": "unverified",
-          "effective_from": "2025-08-01"
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:33:56Z",
+          "effective_from": "2023-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:33:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-anaste-pay-clauses"
         }
       }
     }
@@ -3115,7 +3614,7 @@
     "effective_until": null,
     "source": "https://snalv.it/docs/anaste25/pdf6.pdf",
     "verification_status": "verified",
-    "source_hash": "ef352b684dc6201fee122b23ce014906e67b6e252fab906d1178eda6bdbf2e1c",
+    "source_hash": "30ae0b7486dded1e49c9061e7757ea30e80f8fe5a34e2f0ba87eb8a5e9f05738",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3306,26 +3805,27 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "https-www-anaste-com-download-wpdmdl-11171",
-            "title": "?wpdmdl=11171",
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
             "kind": "associazione",
             "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
             "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
           },
           "page": "63",
-          "section": "Art. 68 cc. 1-3",
-          "quote": "1. Gli elementi che concorrono a formare la normale retribuzione sono i seguenti: - minimo contrattuale conglobato; - salario di anzianita; - eventuale elemento integrativo derivante dalla contrattazione integrativa territoriale o aziendale; = eventuali super minimi e/o assegni ad personam; - indennita di funzione. 2. Limporto giornaliero della retribuzione si ottiene dividendo per 26 l’importo mensile. 3. L’importo orario della retribuzione si ottiene dividendo l’importo mensile per 164."
+          "section": "Art. 68 cc. 1, 3 and 4 - Elementi della retribuzione",
+          "quote": "Gli elementi che concorrono a formare la normale retribuzione sono i seguenti: - minimo contrattuale conglobato; - salario di anzianità; - eventuale elemento integrativo derivante dalla contrattazione integrativa territoriale o aziendale; - eventuali super minimi e/o assegni ad personam; - indennità di funzione."
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "transformation": "The hour is a 164th of the listed elements. The list is closed and does not name the professional allowance of the nurses, which is out of the hour (0.95 at levels 6 to 8) as it is out of the 13th.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-15T00:00:00Z",
-          "effective_from": "2026-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T00:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:33:56Z",
+          "effective_from": "2023-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:33:56Z",
           "verification_status": "verified",
-          "review_id": "2026-11-15-ai-istituzioni-servizi-socio-assistenziali-anaste-time-supplements"
+          "review_id": "2026-12-27-ai-anaste-pay-clauses"
         }
       },
       "supplement_bands": [
@@ -3611,27 +4111,99 @@
             "review_id": "2026-12-24-ai-istituzioni-servizi-socio-assistenziali-anaste-contract-week"
           }
         }
+      },
+      "hourly_base_excluded": [
+        "INDENNITA_PROFESSIONALE_INFERMIERI"
+      ],
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "anaste-ccnl-2026-2028",
+              "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.anaste.com/download/?wpdmdl=11171",
+              "published_on": "2026-10-09",
+              "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+            },
+            "page": "63",
+            "section": "Art. 68 c. 1 - Elementi della retribuzione",
+            "quote": "eventuali super minimi e/o assegni ad personam;"
+          },
+          "transformation": "Superminimi and ad personam elements are in the normal pay the hour is taken from.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T09:33:56Z",
+            "effective_from": "2023-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T09:33:56Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-anaste-pay-clauses"
+          }
+        }
       }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-anaste-2025",
-            "title": "CCNL Istituzioni e Servizi Socio-Assistenziali (ANASTE) 2025",
-            "kind": "tabella_retributiva",
-            "url": "https://snalv.it/docs/anaste25/pdf6.pdf"
+            "document_id": "anaste-ccnl-2026-2028",
+            "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+            "kind": "associazione",
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "published_on": "2026-10-09",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
           },
-          "section": "Art. orario — divisore mensile standard"
+          "page": "63",
+          "section": "Art. 68 c. 2 - Elementi della retribuzione",
+          "quote": "L’importo giornaliero della retribuzione si ottiene dividendo per 26 l’importo mensile."
         },
+        "transformation": "A day of absence is a 26th of the month.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T09:33:56Z",
+          "effective_from": "2023-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T09:33:56Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-anaste-pay-clauses"
+        }
+      },
+      "hours": {
+        "method": "each_hour",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "anaste-ccnl-2026-2028",
+              "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.anaste.com/download/?wpdmdl=11171",
+              "published_on": "2026-10-09",
+              "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+            },
+            "page": "72",
+            "section": "Art. 88 - Ritardi ed assenze",
+            "quote": "ove ciò non sia possibile, al datore di lavoro è riservato il diritto di decurtare e trattenere, nei normali periodi di paga, l’equivalente del tempo di lavoro non effettuato dal dipendente."
+          },
+          "transformation": "The hours not worked and not made up are withheld one by one, at the hour of art. 68 c. 3.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T09:33:56Z",
+            "effective_from": "2023-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T09:33:56Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-anaste-pay-clauses"
+          }
         }
       }
     },
