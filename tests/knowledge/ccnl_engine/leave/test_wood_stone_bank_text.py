@@ -52,6 +52,31 @@ def test_stone_individual_bank() -> None:
     _bank("5", "lapidei")
 
 
+def test_stone_sixth_day_bank_declared_default() -> None:
+    """Art. 29 bis pp. 32 and 34 bis p. 35: 28% first, 50% later."""
+    result = commercio_run(
+        OvertimeEvent(
+            date(2026, 1, 17),
+            Decimal(1),
+            kind=OvertimeKind.SATURDAY,
+            multiplier=Decimal("1.28"),
+            banked=True,
+        ),
+        month=1,
+        employer=EmployerProfile(headcount=Headcount(20), subsector="lapidei"),
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code="5",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    (bank,) = (b for b in result.leave_balances if b.bucket is LeaveBucket.BANCA_ORE)
+    assert bank.accrued == Decimal("1.56")
+    assert Decimal("1.28") * Decimal("1.04") == Decimal("1.3312")
+    assert ((bank.accrued - Decimal("1.3312")) * Decimal("1628.71") / 174).quantize(
+        Decimal("0.01")
+    ) == Decimal("2.14")
+
+
 def test_wood_night_holiday_bank_sixty_percent() -> None:
     """Art. 29 p. 32: 'lavoro straordinario festivo notturno 60%'."""
     result = commercio_run(

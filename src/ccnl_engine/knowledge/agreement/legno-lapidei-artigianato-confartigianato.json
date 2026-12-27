@@ -1972,7 +1972,7 @@
           "work_rules.subsector_rules"
         ],
         "findings": [
-          "Wood night-holiday overtime is 60%, hence 1.664 rather than 1.56 credited hours with the 4% additional permit. Weekly wood 41-44 hours are at 25%, but the untiered weekday bank uses the worker-favourable 28% default: EUR 2.35 more per eight hours at D. Stone first two sixth-day hours are at 28%, but the untiered Saturday bank uses the worker-favourable 50% default: EUR 2.26 more per hour at level 5. Wood art. 34 pays premiums immediately rather than converting them; the banked flag uses art. 33 instead."
+          "Wood night-holiday overtime is 60%, hence 1.664 rather than 1.56 credited hours with the 4% additional permit. Weekly wood 41-44 hours are at 25%, but the untiered weekday bank uses the worker-favourable 28% default: EUR 2.35 more per eight hours at D. Stone first two sixth-day hours are at 28%, but the untiered Saturday bank uses the worker-favourable 50% default: EUR 2.14 more per hour at level 5 (EUR 1,628.71 / 174). Wood art. 34 pays premiums immediately rather than converting them; the banked flag uses art. 33 instead."
         ],
         "sources": []
       }
@@ -9083,7 +9083,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "b447c131bcd63efa8b7a1997e2cbebf8e56d1653bb7831f76d4b15689a6ae3a9",
+    "source_hash": "f328bfed2aa4ab59878dac893ecd2b75c80dbf85a06743d958747ef8c6be3edf",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11355,7 +11355,7 @@
                 "section": "Art. 34 bis, Banca delle ore individuale, Lapidei",
                 "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore permesso retribuito pari al 4% delle ore accumulate come previsto dal comma precedente."
               },
-              "transformation": "Only the stone individual bank: one weekday hour at 28% plus 4% of 1.28 converts into 1.3312 hours of paid rest, with no pay of the premium on that date. DECLARED READING: settle unused annual hours at December pay, within twelve months of accumulation. DECLARED READING: the stone sixth-day tier after the first two hours is 50%; where it is 28%, 1.56 bank hours rather than 1.3312 favours the worker by 0.2288 hour per hour, EUR 2.26 at level 5 January 2026.",
+              "transformation": "Only the stone individual bank: one weekday hour at 28% plus 4% of 1.28 converts into 1.3312 hours of paid rest, with no pay of the premium on that date. DECLARED READING: settle unused annual hours at December pay, within twelve months of accumulation. DECLARED READING: art. 29 bis p. 32 prints 'lavoro straordinario effettuato nel sesto giorno: prime due ore: 28%, ore successive: 50%'. Art. 34 bis p. 35 converts the applicable premium and adds 4%. The bank has no sixth-day position input: keep 1.56 hours as the worker-favourable default rather than 1.3312 for the first two hours. The alternative saves 0.2288 hour per first-tier hour, EUR 2.14 at stone level 5 on EUR 1,628.71 / 174 in January 2026. A caller seeking the exact first tier must not assume this untiered bank is exact.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
