@@ -29,7 +29,10 @@ def test_night_service_pays_each_actual_night(service: str, rate: str) -> None:
         category=WorkerCategory.OPERAIO,
         employment_period=EmploymentPeriod(date(2026, 1, 1)),
     )
-    assert [
-        item.amount for item in result.pay_items if item.item_id.endswith(("_evt0", "_evt1"))
-    ] == [Decimal(rate), Decimal(rate)]
+    event_amounts = [
+        item.amount
+        for item in result.pay_items
+        if item.item_id.endswith(("_evt0", "_evt1"))
+    ]
+    assert event_amounts == [Decimal(rate), Decimal(rate)]
     assert result.period_gross == Decimal("1468.88") + 2 * Decimal(rate)
