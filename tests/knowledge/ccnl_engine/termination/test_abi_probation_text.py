@@ -53,6 +53,18 @@ def test_employer_notice_by_area_and_service(
     assert (band.months, band.days) == (months, days)
 
 
+@pytest.mark.parametrize("level", ["QD1", "3A1", "1e2A"])
+def test_one_calendar_month_of_resignation_notice(level: str) -> None:
+    """Art. 88 c. 1, signed p. 217: one month for each area, zero days."""
+    work = load_ccnl("bancari-abi").work_rules
+    assert work is not None
+    assert work.notice is not None
+    band = work.notice.band(level, TerminationCause.RESIGNATION, 48)
+    assert band is not None
+    assert band.months == 1
+    assert band.days == 0
+
+
 @pytest.mark.parametrize(
     "cause", [TerminationCause.DISMISSAL, TerminationCause.RESIGNATION]
 )

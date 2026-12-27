@@ -2044,10 +2044,10 @@
     {
       "id": "termination_notice",
       "variant": "resignation",
-      "clause": "Art. 88 comma 1",
+      "clause": "Art. 88 cc. 1-2",
       "text": 0,
-      "page": 124,
-      "quote": "con il preavviso di un mese",
+      "page": 217,
+      "quote": "1. In caso di risoluzione del rapporto ai sensi della\nlett. e) dell'art. 86, le dimissioni debbono essere presen-\ntate per iscritto o in modalità telematica laddove previsto\ndalla normativa con il preavviso di un mese, salvo di-\nverso termine concordato e fermo che, comunque, al di-\nmissionario compete l'intero trattamento economico fino\nalla scadenza del preavviso.",
       "requirement_ids": [
         "termination_notice_resignation"
       ]

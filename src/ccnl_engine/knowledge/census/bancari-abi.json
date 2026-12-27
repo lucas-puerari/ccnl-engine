@@ -2825,15 +2825,15 @@
       "institute": "termination_notice",
       "variant": "resignation",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 88 comma 1"
+        "document_id": "cnel-221747",
+        "section": "Art. 88 cc. 1-2, signed PDF p. 217"
       },
       "discriminant": "resignation",
-      "rule": "ccnl/bancari-abi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "One month resignation notice, employer early-release salary through notice end. Add variant-specific test."
+      "remediation": "Signed art. 88 cc. 1-2, p. 217: \"preavviso di un mese\". The one-month band passes in all three areas, but employer early-release salary through notice expiry is not computed: a March 20 release leaves eleven days, EUR 1,089.32 at 3A1 (EUR 2,742.34 x 13/360 x 11). Row remains absent."
     },
     {
       "id": "termination_tfr_acri_full_historical_basis",
