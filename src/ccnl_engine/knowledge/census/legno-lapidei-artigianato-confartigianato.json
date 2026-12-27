@@ -369,11 +369,13 @@
         "section": "Art. 101"
       },
       "discriminant": "stone_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[*].fixed_allowances[maneggio_denaro]",
       "calculation": "cash_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement stone cash handling 6% for responsible impiegati."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_cash_role_text.py::test_cash_handling_is_six_percent_for_eligible_clerk[5-lapidei-105.76]"
+      ],
+      "remediation": ""
     },
     {
       "id": "cash_allowance_wood_impiegati",
@@ -384,11 +386,13 @@
         "section": "Art. 83"
       },
       "discriminant": "wood_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[*].fixed_allowances[maneggio_denaro]",
       "calculation": "cash_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement cash handling 6% of contractual salary and contingency."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_cash_role_text.py::test_cash_handling_is_six_percent_for_eligible_clerk[D-legno-100.48]"
+      ],
+      "remediation": ""
     },
     {
       "id": "flexibility_stone_88_hours",
@@ -476,11 +480,15 @@
         "section": "Art. 18"
       },
       "discriminant": "sanarti_nonmember",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add alternative EUR 25 x 13 to non-enrolled workers without double counting bilateral alternative."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_wood_stone_sanarti_text.py::test_non_enrolled_sanarti_employee_receives_25_euros",
+        "tests/knowledge/ccnl_engine/fund/test_wood_stone_sanarti_text.py::test_sanarti_alternative_on_thirteenth",
+        "tests/knowledge/ccnl_engine/fund/test_wood_stone_sanarti_text.py::test_sanarti_fixed_term_requires_twelve_months_in_original_contract"
+      ],
+      "remediation": ""
     },
     {
       "id": "holiday_pay_abolished_november_fourth",
@@ -491,11 +499,14 @@
         "section": "Art. 36"
       },
       "discriminant": "abolished_november_fourth",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.sunday_holidays",
       "calculation": "holiday_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay former 4 November holiday as Sunday-coincident holiday when applicable."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_sunday_holidays_text.py::test_abolished_fourth_november_and_all_saints_sunday_quotas",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_sunday_holidays_text.py::test_fourth_october_is_not_a_contractual_holiday"
+      ],
+      "remediation": ""
     },
     {
       "id": "marriage_leave_all",
@@ -673,11 +684,13 @@
         "section": "Art. 36"
       },
       "discriminant": "abolished_holidays",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue four eight-hour former-holiday leave blocks and pay unused balance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_unused_permits_paid_at_the_following_january_deadline"
+      ],
+      "remediation": ""
     },
     {
       "id": "paid_leave_stone_rol_16_hours",
@@ -688,11 +701,14 @@
         "section": "Art. 27 bis"
       },
       "discriminant": "stone_rol_16_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue 16 hours annually for stone workers."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_annual_permit_hours_in_each_sector[lapidei-5]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_unused_permits_paid_at_the_following_january_deadline"
+      ],
+      "remediation": ""
     },
     {
       "id": "paid_leave_wood_rol_16_hours",
@@ -703,11 +719,14 @@
         "section": "Art. 37"
       },
       "discriminant": "wood_rol_16_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue wood 16 hours ROL annually with twelfths and settlement in January."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_annual_permit_hours_in_each_sector[legno-D]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_unused_permits_paid_at_the_following_january_deadline"
+      ],
+      "remediation": ""
     },
     {
       "id": "part_time_elastic_eight_percent",
@@ -801,11 +820,14 @@
         "section": "Art. 55, comma 21"
       },
       "discriminant": "apprentice_from_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.seniority_increments",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.seniority_increments.apprentice_amount",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Support biennial apprentice EUR 8 scatto from Jan 2025 for existing apprentices."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentice_steps_text.py::test_ongoing_apprentice_earns_eight_euros_after_two_years[D-legno-gruppo_2_legno]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentice_steps_text.py::test_ongoing_apprentice_earns_eight_euros_after_two_years[5-lapidei-gruppo_2_lapidei]"
+      ],
+      "remediation": ""
     },
     {
       "id": "seniority_stone_level_five_post_2025",
@@ -850,9 +872,11 @@
       "discriminant": "stone_other_post_2025",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.seniority_increments.amount_by_level",
       "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify other six stone rates and pre-2025 transition."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_step_cohorts_text.py::test_older_steps_keep_their_pre_2025_value[5-lapidei-28.25]"
+      ],
+      "remediation": ""
     },
     {
       "id": "seniority_wood_maxed_2024",
@@ -880,9 +904,11 @@
       "discriminant": "wood_other_post_2025",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.seniority_increments.amount_by_level",
       "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Wood 3-decimal rates differ from rounded bundle (AS 20.494 versus 20.49, D 14.296 versus 14.30); preserve contract precision and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_step_cohorts_text.py::test_older_steps_keep_their_pre_2025_value[D-legno-32.89]"
+      ],
+      "remediation": ""
     },
     {
       "id": "sickness_apprentice_stone",
@@ -1030,9 +1056,12 @@
       "discriminant": "coincident_sunday",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute extra daily pay for holiday falling on Sunday."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_sunday_holidays_text.py::test_abolished_fourth_november_and_all_saints_sunday_quotas",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_sunday_holidays_text.py::test_fourth_october_is_not_a_contractual_holiday"
+      ],
+      "remediation": ""
     },
     {
       "id": "sunday_holiday_stone_worked",
@@ -1078,11 +1107,14 @@
         "section": "Art. 77"
       },
       "discriminant": "employer_employee",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute Fon.Te. 1% employer and 1% employee contributions on table pay, plus TFR choice."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py::test_fonte_one_percent_on_each_sector_tabellare[D-legno-16.75-1.68]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py::test_fonte_one_percent_on_each_sector_tabellare[5-lapidei-17.63-1.76]"
+      ],
+      "remediation": ""
     },
     {
       "id": "termination_notice_stone_all",

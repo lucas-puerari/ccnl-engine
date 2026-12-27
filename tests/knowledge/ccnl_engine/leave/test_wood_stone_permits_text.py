@@ -1,0 +1,52 @@
+"""2014 signed CCNL arts. 27 bis (p. 31), 36 and 37 (p. 36).
+
+Both sectors receive 32 annual hours in lieu of four abolished holidays;
+stone art. 27 bis and wood art. 37 add 16 hours each. For a full month,
+32 / 12 = 2.666667 and 16 / 12 = 1.333333 hours accrued. Unused hours
+are settled by the end of the following January. Wood D January 2026:
+EUR 1,639.71 tabellare plus two old steps at EUR 9.296 and one new at
+EUR 14.296 = EUR 1,672.598; at /174, 16h = EUR 153.80 and 32h =
+EUR 307.60. The separately elected wood hours bank remains open.
+"""
+
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine import EmployerProfile, Headcount
+from ccnl_engine.events import LeaveBucket
+from ccnl_engine.inputs import LeaveBalance, WorkerCategory
+from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
+from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+
+pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
+
+
+@pytest.mark.parametrize(("sector", "level"), [("legno", "D"), ("lapidei", "5")])
+def test_annual_permit_hours_in_each_sector(sector: str, level: str) -> None:
+    """The two independent subsectors get the same 16 + 32 hourly accrual."""
+    result = commercio_run(
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code=level,
+        category=WorkerCategory.OPERAIO,
+        employer=EmployerProfile(headcount=Headcount(10), subsector=sector),
+    )
+    annual = {str(b.bucket): round(b.accrued * 12) for b in result.leave_balances}
+    assert annual["rol"] == 16
+    assert annual["ex_festivita"] == 32
+
+
+def test_unused_permits_paid_at_the_following_january_deadline() -> None:
+    """The 2025 balance is valued at the pay in effect in January 2026."""
+    left = (
+        LeaveBalance(LeaveBucket.ROL, 2025, Decimal(16) * 12, Decimal(0)),
+        LeaveBalance(LeaveBucket.EX_FESTIVITA, 2025, Decimal(32) * 12, Decimal(0)),
+    )
+    result = commercio_run(
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code="D",
+        category=WorkerCategory.OPERAIO,
+        month=1,
+        opening=fresh_tax_year(2026, leave_balances=left),
+    )
+    assert sorted(amounts(result, "leave_")) == [Decimal("153.80"), Decimal("307.60")]
