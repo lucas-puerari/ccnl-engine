@@ -298,7 +298,7 @@
       },
       {
         "kind": "info",
-        "text": "Page-by-page audit of the signed 2023 renewal, PDF p. 26, https://www.cnel.it/Archivio-Contratti, sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e: \"aspettativa non retribuita per concorrere al programma terapeutico e socio-riabilitativo del tossicodipendente\" and \"per un periodo massimo di tre mesi non frazionabile e non ripetibile.\" Transformation: record a distinct open census row for this family leave, not paid marrow donor leave. Its accrued benefits are not specified; do not infer them from another agreement."
+        "text": "Page-by-page audit of the signed 2023 renewal, PDF p. 26, https://www.cnel.it/Archivio-Contratti, sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e: \"aspettativa non retribuita per concorrere al programma terapeutico e socio-riabilitativo del tossicodipendente\" and \"per un periodo massimo di tre mesi non frazionabile e non ripetibile.\" Transformation: model the unpaid month separately from paid marrow donor leave. DECLARED READING: accrue deferred months because this article does not exclude them (EUR 244.81 per month at level 4); the caller verifies the three-month limit and certification. Payroll method: AbsenceEvent(no_pay_due=True, suspends_accrual=False), using the verified daily divisor under work_rules.absence_rules."
       }
     ]
   },
@@ -1576,6 +1576,28 @@
         ],
         "findings": [
           "A three-month unpaid family rehabilitation leave had no census row; accrued benefits remain unstated and the row remains open."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-assiv-family-rehabilitation-pay",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Family rehabilitation unpaid leave and worker-favourable deferred-accrual reading against signed 2023 page 26",
+        "checked": [
+          "census.drug_rehabilitation_family_unpaid_leave",
+          "coverage.notes.32"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "The signed clause specifies unpaid leave but does not disallow deferred accrual; one April level 4 month loses EUR 1468.88 salary and retains EUR 244.81 nominal deferred months."
         ],
         "outcome": "flagged"
       }
@@ -3815,7 +3837,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "c75ee6b8dbe54a44d30b6423676e2d2f721a6a22cbbf823785181eae6f9e4645",
+    "source_hash": "19568b8e3c9518c33b3bfadeda319514630afbd37fef9ebfd510870c551cec68",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

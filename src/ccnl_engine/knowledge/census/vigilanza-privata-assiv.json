@@ -2159,11 +2159,13 @@
         "section": "2023 Congedo per tossicodipendenza"
       },
       "discriminant": "family_unpaid_three_months",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2023 signed renewal PDF p. 26: family member may take up to three months unpaid for the rehabilitation programme. Implement a documented absence with no salary and establish the accrual treatment; the clause does not state whether deferred benefits accrue.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.32",
+      "calculation": "unpaid absence with worker-favourable deferred accrual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_rehabilitation_text.py::test_family_rehabilitation_month_is_unpaid_but_keeps_deferred_accrual"
+      ],
+      "remediation": "Caller verifies certification and the non-repeatable three-month limit; revisit deferred accrual if an authoritative text resolves the silence.",
       "origin": "text",
       "links": {
         "limitations": [],
