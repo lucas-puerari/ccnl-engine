@@ -1267,11 +1267,14 @@
         "section": "Art. 47"
       },
       "discriminant": "six_day_rotating",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "shift_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 47: the 6% is paid (role turni_sei_per_sei, tests test_the_shifts_of_the_cooperatives). OPEN: 'con assorbimento dei riposi annui [...] (1/52 dell'entità annua dei riposi per ogni settimana di lavoro a turno)': the run pays the 4.95% whole, 22.49 a week too much at level 3; it needs a rule that leaves the percentage out for the weeks of these shifts."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_rights_text.py::test_the_shifts_of_the_cooperatives[day_six]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_rights_text.py::test_a_week_of_six_hour_shifts_absorbs_the_rests"
+      ],
+      "remediation": "Recheck Arts. 46 bis and 47 when the text changes."
     },
     {
       "id": "sickness_control_absence",

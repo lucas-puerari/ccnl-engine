@@ -206,7 +206,7 @@
       {
         "kind": "info",
         "capability": "shift_work",
-        "text": "SHIFTS OF SIX HOURS ON SIX DAYS (Art. 47): 6% by day and by night (role turni_sei_per_sei), 36 hours paid as 40, with no 8% for the Saturday. DECLARED READING: the 6% takes the place of the 12% of the night too, 4.09 less for a night of six hours at level 3. The text also absorbs a fifty-second of the riposi annui for each week of these shifts: the run does not do it, and pays the 4.95% whole, 22.49 a week more at level 3."
+        "text": "SHIFTS OF SIX HOURS ON SIX DAYS (Art. 47): 6% by day and by night (role turni_sei_per_sei), 36 hours paid as 40, with no 8% for the Saturday. The caller states the 40 hours paid with those of the month and the hours worked in the ShiftWorkEvent. DECLARED READING: the 6% takes the place of the 12% of the night too, 4.09 less for a night of six hours at level 3. A week of these shifts absorbs a fifty-second of the 88 hours of riposi annui: 1.6923 hours of pay off the 4.95%, 19.22 of the 22.49 of the week at level 3 (3.27 stay: the 4.95% is set on the weeks worked, the clause counts all the 52)."
       },
       {
         "kind": "info",
@@ -1076,6 +1076,27 @@
           "The notice of the accord of 3 March 2022 was not in.",
           "The custodians of row b) had no level."
         ]
+      },
+      {
+        "id": "2026-12-27-ai-edilizia-cooperative-ancpl-shift-rests",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The riposi annui absorbed by the shifts of six hours on six days, against Arts. 46 bis and 47 of the text of 24 May 2004.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.hourly_pay"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
+            "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
+          }
+        ],
+        "findings": [
+          "The run paid the 4.95% whole in the weeks of these shifts: a fifty-second of the 88 hours is now absorbed, 19.22 a week at level 3."
+        ]
       }
     ]
   },
@@ -1424,6 +1445,11 @@
           "include_individual": true,
           "include_territorial": true,
           "settlement": "cash",
+          "absorbed": {
+            "role": "turni_sei_per_sei",
+            "yearly_hours": "88",
+            "weekly_hours": "36"
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -1435,19 +1461,20 @@
                 "published_on": "2004-05-24",
                 "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
               },
-              "section": "Art. 46 bis Riposi annui; Art. 64 point 3",
-              "quote": "La percentuale per i riposi annui pari al 4,95% calcolata sugli elementi della retribuzione di cui al punto 3) dell'art. 64 è corrisposta alla scadenza di ciascun periodo di paga direttamente dall'impresa al lavoratore per tutte le ore di lavoro normale contrattuale di cui all'art. 46 effettivamente prestate e sul trattamento economico delle festività di cui al punto 3) dell'art. 57. Detta percentuale va computata anche sull'utile effettivo di cottimo e sui premi di produzione o cottimi impropri. [...] -l'eventuale indennità per apporto di attrezzi di lavoro; -le quote supplementari dell'indennità di caropane non conglobate nella paga base (cioè per lavori pesantissimi, per minatori e boscaioli); -la retribuzione e la relativa maggiorazione per lavoro straordinario, sia esso diurno, notturno o festivo; -la retribuzione e la maggiorazione per lavoro normale festivo; -le maggiorazioni sulla retribuzione per lavoro normale o notturno; -la diaria e le indennità di cui all'articolo 61; -i premi ed emolumenti similari. [...] 3) Ai fini dell'applicazione degli artt. 48, 59, 60, 61, 68, 69, debbono essere assunti a base di calcolo i seguenti elementi della retribuzione: a) per gli operai che lavorano ad economia: -paga base di fatto; -indennità di contingenza; -ex-indennità territoriale di settore. b)"
+              "section": "Art. 46 bis Riposi annui; Art. 47 Regimi di orario e lavoro a turni; Art. 64 point 3",
+              "quote": "A decorrere dal 1° ottobre 2000 gli operai hanno diritto di usufruire di riposi annui mediante permessi individuali per 88 ore. [...] La percentuale per i riposi annui pari al 4,95% calcolata sugli elementi della retribuzione di cui al punto 3) dell'art. 64 è corrisposta alla scadenza di ciascun periodo di paga direttamente dall'impresa al lavoratore per tutte le ore di lavoro normale contrattuale di cui all'art. 46 effettivamente prestate e sul trattamento economico delle festività di cui al punto 3) dell'art. 57. Detta percentuale va computata anche sull'utile effettivo di cottimo e sui premi di produzione o cottimi impropri. [...] -l'eventuale indennità per apporto di attrezzi di lavoro; -le quote supplementari dell'indennità di caropane non conglobate nella paga base (cioè per lavori pesantissimi, per minatori e boscaioli); -la retribuzione e la relativa maggiorazione per lavoro straordinario, sia esso diurno, notturno o festivo; -la retribuzione e la maggiorazione per lavoro normale festivo; -le maggiorazioni sulla retribuzione per lavoro normale o notturno; -la diaria e le indennità di cui all'articolo 61; -i premi ed emolumenti similari. [...] 3) Ai fini dell'applicazione degli artt. 48, 59, 60, 61, 68, 69, debbono essere assunti a base di calcolo i seguenti elementi della retribuzione: a) per gli operai che lavorano ad economia: -paga base di fatto; -indennità di contingenza; -ex-indennità territoriale di settore. b) [Art. 47] In caso di più turni regolari articolati su 6 giorni alla settimana l'orario giornaliero sarà pari a 6 ore lavorative a parità di salario con assorbimento dei riposi annui di cui all'art. 46 Bis, in proporzione alla durata del lavoro a turni (1/52 dell'entità annua dei riposi per ogni settimana di lavoro a turno)."
             },
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-27T04:31:06Z",
+              "extraction_timestamp": "2026-12-27T05:35:16Z",
               "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-27T04:31:06Z",
+              "verified_at": "2026-12-27T05:35:16Z",
               "verification_status": "verified",
-              "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-pay"
-            }
+              "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-shift-rests"
+            },
+            "transformation": "A week of the shifts of Art. 47 (role turni_sei_per_sei) takes 88 / 52 = 1.6923 hours of the same pay off the 4.95%, a part of a week by its hours over 36, from the hours of the ShiftWorkEvent."
           },
           "absence": {
             "sickness": [
@@ -6215,7 +6242,7 @@
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/212523",
     "verification_status": "unverified",
-    "source_hash": "b643a72dd71ef97e2b51b764fe919bf07d19833b6a351f40f0b4ed4105b7259d",
+    "source_hash": "e3784442498cb72f5ac774e630f3db6d6b19ea161e17e40bf66d918177e87522",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
