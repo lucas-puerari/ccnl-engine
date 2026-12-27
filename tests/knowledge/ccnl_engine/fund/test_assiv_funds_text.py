@@ -9,6 +9,7 @@ import pytest
 
 from ccnl_engine import EmployerProfile, Headcount
 from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours, WorkerCategory
+from ccnl_engine.run.models import PayrollRun
 from tests.knowledge.ccnl_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
@@ -73,3 +74,23 @@ def test_fasiv_default_pays_thirty_even_to_part_timer() -> None:
     """2023 health art. p. 30: EUR 30 each month, no proration stated."""
     entries = _funds(frozenset({"ebn", "coasco"}), part_time=True)
     assert entries["allowance_fasiv_element"] == Decimal("30.00"), entries
+
+
+@pytest.mark.parametrize("extra", ["thirteenth", "fourteenth"])
+def test_fasiv_default_is_due_also_on_extra_months(extra: str) -> None:
+    """2023 health art. p. 30: EUR 30 'ivi incluse quelle aggiuntive'."""
+    result = commercio_run(
+        ccnl_id="vigilanza-privata-assiv",
+        level_code="4",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+        month=6,
+        run=getattr(PayrollRun, extra)(year=2026, payment_month=6),
+        employer=EmployerProfile(
+            headcount=Headcount(10), contractual_funds=frozenset({"ebn", "coasco"})
+        ),
+    )
+    assert sum(
+        (entry.amount for entry in result.ledger_entries if "allowance_fasiv_element" in entry.entry_id),
+        Decimal(0),
+    ) == Decimal("30.00")
