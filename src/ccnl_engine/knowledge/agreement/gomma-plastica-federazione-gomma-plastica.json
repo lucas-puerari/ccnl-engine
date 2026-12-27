@@ -1960,6 +1960,22 @@
           "12 employer-scheduled on-the-job training hours exclude probationary and fixed-term employees; no added wages. The safety-day permit is extra to regular RLSSA permissions but has no fixed hours or separate cash amount."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-pension-enrolment-settlement",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Signed 2020 Titolo III, PDF pp. 12-13, paragraphs 5-8, and signed 2025 renewal Titolo III, PDF p. 12; checked each enrolment fee and TFR share clause.",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "sources": [],
+        "findings": [
+          "The firm pays EUR 3.62 per employee in force unless already paid, in addition to the worker's EUR 3.62 at enrolment. Contributions start in the month after delivery of the application, not necessarily the month after joining; first employed after 28 April 1993 remit all TFR, whereas earlier workers select 33/50/75/100%. The payroll fee is placed in the joining month."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -2274,7 +2290,7 @@
             "section": "Titolo III - Previdenza complementare, Contribuzioni",
             "quote": "a carico del lavoratore/della lavoratrice, l’1,56% della retribuzione annua utile per il TFR; - a carico dell’azienda, l’1,56% della retribuzione annua utile per il TFR; [...] con decorrenza dal 1° gennaio 2027 al 1,78%; - con decorrenza dal 1° gennaio 2028 al 2,00%."
           },
-          "transformation": "Employer 1.56%, 1.78% from 2027 and 2.00% from 2028, worker at least 1.56%, of the pay useful for the TFR; the TFR share is the choice of the worker in the enrolment.",
+          "transformation": "Employer 1.56%, 1.78% from 2027 and 2.00% from 2028, worker at least 1.56%, of the pay useful for the TFR. First employed after 28 April 1993: 100% of TFR; everyone else: worker chooses 33%, 50%, 75% or 100%. The caller states the first-employment date and the share in PensionFundEnrolment; the engine does not infer a share from the enrolment date. Contributions begin the first day of the month after the application is delivered to the employer, which the caller must represent in the contribution months.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-22T20:27:24Z",
@@ -2289,22 +2305,22 @@
           "employer": {
             "periods": [
               {
-                "valid_from": "2026-01-01",
+                "valid_from": "2020-09-16",
                 "valid_until": null,
-                "value": "0"
+                "value": "3.62"
               }
             ]
           },
           "employee": {
             "periods": [
               {
-                "valid_from": "2026-01-01",
+                "valid_from": "2020-09-16",
                 "valid_until": null,
                 "value": "3.62"
               }
             ]
           },
-          "timing": "next_month",
+          "timing": "joining_month",
           "provenance": {
             "status": "verified",
             "location": {
@@ -2317,18 +2333,19 @@
               },
               "page": "13",
               "section": "Titolo III - Previdenza complementare, Contribuzioni c. 8",
-              "quote": "€ 3,62 a carico di ciascun lavoratore che aderisca al Fondo, da versare al momento dell’iscrizione."
+              "quote": "€ 3,62 per ciascun dipendente in forza a carico delle aziende che applichino il presente contratto e che non abbiano già provveduto a tale versamento; € 3,62 a carico di ciascun lavoratore che aderisca al Fondo, da versare al momento dell’iscrizione."
             },
-            "transformation": "Worker 3.62, once, in the month after the worker joined the fund (PensionFundEnrolment.enrolled_on), the first pay with contributions.",
-            "note": "The fund confirms the amount (scheda 'I costi' in force from 18 December 2026, p. 1, sha256 1a5f3268f1525d1f1786e7b58141c8de462bedfdd9b7b4aaa15e418eca04d775) and has it 'trattenuto dalla busta paga' (page 'Quanto costa', read on 22 December 2026). The contributions start 'dal primo giorno del mese successivo alla consegna della domanda' (c. 6): the fee is placed in the same pay, the clause saying only 'al momento dell'iscrizione'. The 3.62 EUR of the employer in the same comma were for the workers in force who had not been paid for, at the start of the fund, and are not modelled. A worker already a member of the fund owes none. valid_from is the first day of the bundled tax year.",
+            "transformation": "EUR 3.62 once on the employer for each employee in force unless already paid; EUR 3.62 once on the joining worker at enrolment. Payroll posts both in the joining month. The existing fund-membership input means the caller must not restate a previously paid enrolment as a new one.",
+            "note": "The signed text does not date the employer's once-only fee to the fund's founding: it says 'che non abbiano già provveduto'. Payroll cannot independently know whether a previous employer has paid it. The joining-month booking follows 'al momento dell’iscrizione'; the first contribution is separately due the month after delivery of the application.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-12-22T20:27:24Z",
-              "effective_from": "2026-01-01",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-22T20:27:24Z",
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T17:35:30+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T17:35:30+01:00",
               "verification_status": "verified",
-              "review_id": "2026-12-22-ai-gomma-plastica-federazione-gomma-plastica-fondo-fund"
+              "review_id": "2026-12-27-ai-rubber-pension-enrolment-settlement"
             }
           }
         }
@@ -6308,7 +6325,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "77e99017223b084412f218f1212fd6269bcb4a3c82485fc82cf50a0c33e255d9",
+    "source_hash": "14c64ff217a4820bbfbb09356fdc875b68f0feec62f3c13a6eea949d8023abba",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
