@@ -1055,9 +1055,9 @@
       "id": "part_time",
       "variant": "supplementary_hours",
       "clause": "Art. 38 comma 16",
-      "text": 0,
-      "page": 60,
-      "quote": "nei limiti di 2 ore al giorno e 50 ore per anno (dal 1° gennaio\n                  al 31 dicembre)",
+      "text": 5,
+      "page": 99,
+      "quote": "nei limiti di 2 ore al giorno e 50 ore per\nanno (dal 1° gennaio al 31 dicembre)",
       "requirement_ids": [
         "part_time_supplementary_hours"
       ]

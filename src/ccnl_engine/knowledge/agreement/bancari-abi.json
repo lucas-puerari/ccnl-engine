@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "4c9cb8766379a5af67b8c1169dd58e1ebd50456a53137bd7ad76e6d6aa1f0cf0",
+    "source_hash": "b3c503f1a0b42321070e37cbde9c9e30b08e282701456f8af8d81cf9f0493f30",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2334,6 +2334,57 @@
             "QD1"
           ],
           "hour_paid": true
+        },
+        {
+          "code": "OT_SUPPLEMENTARE_ABI",
+          "description": "Part-time supplementary hour of a professional-area worker, paid at the full-time hourly rate of the same level.",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-11-23",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1",
+            "1e2A"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "99",
+              "section": "Art. 38 c. 16",
+              "quote": "un compenso, per gli appartenenti alle 2 aree professionali,\ncorrispondente alla paga oraria calcolata secondo i\ncriteri stabiliti all’art. 114"
+            },
+            "transformation": "Pay the full-time hourly rate without premium for each supplementary hour, not a prorated part-time hourly rate. The worker may elect rest instead.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T17:52:18+01:00",
+              "effective_from": "2023-11-23",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T17:52:18+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-gpt-6-sol-supplementary-hours"
+            }
+          }
         }
       ],
       "supplement_bands": [
@@ -2712,7 +2763,37 @@
             "QD1"
           ]
         }
-      ]
+      ],
+      "annual_limits": {
+        "supplementary_hours": "50",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "99",
+            "section": "Art. 38 c. 16",
+            "quote": "nei limiti di 2 ore al giorno e 50 ore per\nanno (dal 1° gennaio al 31 dicembre)"
+          },
+          "transformation": "Warn on a supplementary hour past 50 in the calendar year; the daily maximum is 2 hours and must also be observed by the timesheet.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T17:52:18+01:00",
+            "effective_from": "2023-11-23",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T17:52:18+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-gpt-6-sol-supplementary-hours"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_hourly",
@@ -4811,6 +4892,28 @@
           "The signed coordinated table reads 4.297,64; the existing numeric amount 4297.64 was right but its quote was malformed. Only this cell was rechecked, not the entire table."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-supplementary-hours",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.annual_limits",
+          "census.part_time_supplementary_hours"
+        ],
+        "scope": "Compared professional-area supplementary hours with signed art. 38 c. 16, pp. 99-100 at 2026-12-27T17:51:47+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Full-time hourly rate without a premium; 50 per calendar year. Two hours daily and worker election of recovery are not enforced by this band."
+        ],
+        "outcome": "flagged"
       }
     ]
   }
