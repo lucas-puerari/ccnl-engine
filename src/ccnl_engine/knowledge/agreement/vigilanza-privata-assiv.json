@@ -1201,6 +1201,28 @@
           "The same p. 42 limits short shifts under six hours to one nursing rest hour; at half time level 4, April 2026, EUR 8.49 is advanced for that hour."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-165124-gpt-assiv-union-dues",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 22 p. 28 union dues on delegated monthly and extra-month payments.",
+        "checked": [
+          "work_rules.union_dues",
+          "census.union_dues_delegated_employee"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Level 4 April 2026 table EUR 1468.88, one per cent EUR 14.69 on each of fourteen payslips."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -3232,7 +3254,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "1ec634f749426d3a06c10c4d562801e95eb8121c1cab26691d518a31d543e23c",
+    "source_hash": "d3f583efccf58a0327e1df774cf6b0c02bf261083d349c9ce39f78dd06cdaab9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4331,6 +4353,46 @@
           }
         }
       }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2013-04-08",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+                  "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+                  "kind": "altro",
+                  "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+                  "published_on": "2013-04-08",
+                  "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+                },
+                "page": "28",
+                "section": "Art. 22 - Contributi Associativi Sindacali",
+                "quote": "Gli Istituti provvederanno alla trattenuta del contributo sindacale ai dipendenti che ne facciano richiesta, mediante consegna di una delega debitamente sottoscritta dal lavoratore nella misura stabilita dalle OO.SS. Nazionali dei lavoratori stipulanti il presente Contratto dell’ 1% sulla paga tabellare conglobata per 14 mensilità."
+              },
+              "transformation": "Withhold 1% of the current bundled minimum on each of fourteen payments only after a signed delegation; at level 4 April 2026, 1468.88 x 0.01 rounds to EUR 14.69.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-27T16:51:24.523442+01:00",
+                "effective_from": "2013-04-08",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-27T16:51:24.523442+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-165124-gpt-assiv-union-dues"
+              }
+            }
+          }
+        ]
+      },
+      "reference": "month",
+      "payments": 14
     }
   }
 }

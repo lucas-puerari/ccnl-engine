@@ -1746,11 +1746,15 @@
         "section": "Art. 22"
       },
       "discriminant": "delegated_employee",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.union_dues",
+      "calculation": "one per cent of bundled table pay on fourteen payments when delegated",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_assiv_union_dues_text.py::test_delegated_dues_on_fourteen_payments[None]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_assiv_union_dues_text.py::test_delegated_dues_on_fourteen_payments[thirteenth]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_assiv_union_dues_text.py::test_delegated_dues_on_fourteen_payments[fourteenth]"
+      ],
+      "remediation": "Recheck art. 22 and these scenarios when the signed text changes",
       "origin": "text",
       "links": {
         "limitations": [],
