@@ -988,11 +988,13 @@
         "section": "Art. 59"
       },
       "discriminant": "changed_schedule",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 20% on all hours moved under agreed part-time elasticity clause.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "20% of normal hourly wage for all hours moved under a signed elastic placement agreement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_assiv_elastic_placement_text.py::test_four_shifted_hours_receive_twenty_percent_of_normal_hour"
+      ],
+      "remediation": "Recheck the linked test against art. 59 when the agreement changes",
       "origin": "text",
       "links": {
         "limitations": [],
