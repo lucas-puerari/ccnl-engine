@@ -579,7 +579,7 @@
       "clause": "Art. 59 c. 4",
       "text": 6,
       "page": 152,
-      "quote": "l’impresa ha facoltà di riconoscere, d’intesa con la lavoratrice/lavoratore, in alternativa al compenso aggiuntivo, altrettante giornate di permesso, da fruire compatibilmente con le esigenze di servizio.",
+      "quote": "l'impresa ha facoltà di riconoscere, d'intesa con la lavo-\nratrice/lavoratore, in alternativa al compenso aggiun-\ntivo, altrettante giornate di permesso, da fruire compa-\ntibilmente con le esigenze di servizio.",
       "requirement_ids": [
         "holiday_pay_sunday_coincidence"
       ]
