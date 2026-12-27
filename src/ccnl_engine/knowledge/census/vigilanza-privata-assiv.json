@@ -1865,6 +1865,50 @@
         "limitations": [],
         "rules": []
       }
+    },
+    {
+      "id": "disciplinary_fine_four_hours",
+      "institute": "fine",
+      "variant": "four_hours",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 102"
+      },
+      "discriminant": "four_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.fine_caps",
+      "calculation": "Four hourly shares maximum fine or up to six unpaid suspension days",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_discipline_text.py::test_four_hours_cap_the_fine[over-cap]"
+      ],
+      "remediation": "Recheck the signed disciplinary clause if changed",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "disciplinary_suspension_six_days",
+      "institute": "disciplinary_suspension",
+      "variant": "six_days",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 102"
+      },
+      "discriminant": "six_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
+      "calculation": "Four hourly shares maximum fine or up to six unpaid suspension days",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_discipline_text.py::test_six_days_are_the_maximum_disciplinary_suspension"
+      ],
+      "remediation": "Recheck the signed disciplinary clause if changed",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
     }
   ]
 }

@@ -832,6 +832,30 @@
           "DECLARED READING: full omitted FASIV EUR 30 also to part-timer, EUR 15 more than half-time proration."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-161150-gpt-assiv-discipline",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-27 16:11:50 +0100: 2013 art. 102 maximum fine and disciplinary suspension",
+        "checked": [
+          "work_rules.fine_caps",
+          "work_rules.absence_rules",
+          "census.disciplinary_fine_four_hours",
+          "census.disciplinary_suspension_six_days"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Four hourly wages as the maximum fine; suspension of one to six working days without pay. DECLARED READING: four hourly wages not four daily quotas, EUR 192.04 smaller at level 4."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -2863,7 +2887,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "e3791b51baf984aa5c148f4acfec022dd027592b9f020ddafa92815f9f0a69d9",
+    "source_hash": "8887488e64b3433f0a6ca004fd7db268acccdc0a60306f0ac6a832af143219be",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3822,6 +3846,46 @@
           "review_id": "2026-12-18-ai-assiv-notice"
         }
       }
-    }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "6",
+          "5",
+          "4",
+          "3",
+          "2",
+          "1",
+          "Q"
+        ],
+        "hours": "4",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+              "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+              "kind": "altro",
+              "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+              "published_on": "2013-04-08",
+              "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+            },
+            "page": "70",
+            "section": "Art. 102 - Provvedimenti disciplinari",
+            "quote": "multa in misura non eccedente le quattro ore della retribuzione giornaliera;\n\n    -   sospensione della retribuzione e dal servizio da uno a sei giorni."
+          },
+          "transformation": "The fine is capped at four normal hourly quotas (EUR 33.96 at level 4, April 2026); suspension takes one daily quota for each of one to six days. DECLARED READING: four hours rather than four daily quotas, a difference of EUR 192.04 in the fine cap at level 4.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T16:11:50.818908+01:00",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T16:11:50.818908+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-161150-gpt-assiv-discipline"
+          }
+        }
+      }
+    ]
   }
 }

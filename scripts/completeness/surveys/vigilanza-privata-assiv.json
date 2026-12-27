@@ -1034,6 +1034,28 @@
       "requirement_ids": [
         "termination_probation_no_notice_and_accrual"
       ]
+    },
+    {
+      "id": "fine",
+      "variant": "four_hours",
+      "clause": "Art. 102",
+      "text": 4,
+      "page": 70,
+      "quote": "multa in misura non eccedente le quattro ore della retribuzione giornaliera;",
+      "requirement_ids": [
+        "disciplinary_fine_four_hours"
+      ]
+    },
+    {
+      "id": "disciplinary_suspension",
+      "variant": "six_days",
+      "clause": "Art. 102",
+      "text": 4,
+      "page": 70,
+      "quote": "sospensione della retribuzione e dal servizio da uno a sei giorni.",
+      "requirement_ids": [
+        "disciplinary_suspension_six_days"
+      ]
     }
   ],
   "exclusions": [
