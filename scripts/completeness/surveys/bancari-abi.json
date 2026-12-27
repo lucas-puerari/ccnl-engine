@@ -36,6 +36,12 @@
       "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76",
       "version": "Signed coordinated CCNL of 14 July 2025, CNEL 221747",
       "signed_on": "2025-07-14"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+      "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76",
+      "version": "Signed coordinated CCNL of 23 November 2023, 14 July 2025",
+      "signed_on": "2025-07-14"
     }
   ],
   "institutes": [
@@ -570,10 +576,10 @@
     {
       "id": "holiday_pay",
       "variant": "sunday_coincidence",
-      "clause": "Art. 59 comma 4",
-      "text": 0,
-      "page": 89,
-      "quote": "in alternativa al compenso aggiuntivo, altrettante\n              giornate di permesso",
+      "clause": "Art. 59 c. 4",
+      "text": 6,
+      "page": 152,
+      "quote": "l’impresa ha facoltà di riconoscere, d’intesa con la lavoratrice/lavoratore, in alternativa al compenso aggiuntivo, altrettante giornate di permesso, da fruire compatibilmente con le esigenze di servizio.",
       "requirement_ids": [
         "holiday_pay_sunday_coincidence"
       ]

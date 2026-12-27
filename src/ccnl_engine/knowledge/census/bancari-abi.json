@@ -750,15 +750,15 @@
       "institute": "holiday_pay",
       "variant": "sunday_coincidence",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 59 comma 4"
+        "document_id": "cnel-221747",
+        "section": "Art. 59 c. 4, signed PDF p. 152"
       },
       "discriminant": "sunday_coincidence",
       "rule": "ccnl/bancari-abi:holiday_pay",
       "calculation": "holiday_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute holiday-on-Sunday added compensation or agreed compensatory leave. Add variant-specific test."
+      "remediation": "Signed art. 59 c. 4, PDF p. 152: \"l’impresa ha facoltà di riconoscere, d’intesa con la lavoratrice/lavoratore, in alternativa al compenso aggiuntivo, altrettante giornate di permesso, da fruire compatibilmente con le esigenze di servizio.\" Compute one additional paid day for the three listed holidays on Sunday unless the worker agrees to bank equivalent days. At 3A1, the common 1/360 annual daily amount is EUR 99.03. Do not treat 4 October as a listed holiday."
     },
     {
       "id": "incentive_bonus_company",
