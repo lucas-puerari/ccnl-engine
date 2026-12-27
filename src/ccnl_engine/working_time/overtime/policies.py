@@ -65,6 +65,7 @@ CALLER_MULTIPLIER_DIFFERS = "caller_multiplier_differs_from_ccnl"
 TIER_NOT_APPLIED = "overtime_tier_not_applied"
 _OVERTIME_PREFIX = "OT_"
 _FALLBACK = {
+    WorkKind.SUPPLEMENTARE_NOTTURNO: WorkKind.SUPPLEMENTARE,
     WorkKind.HOLIDAY_COMPENSATORY_REST: WorkKind.HOLIDAY,
     WorkKind.NIGHT_HOLIDAY_COMPENSATORY_REST: WorkKind.NIGHT_HOLIDAY,
     WorkKind.REST_DAY: WorkKind.HOLIDAY,

@@ -142,6 +142,23 @@ def test_the_hours_of_a_part_time(kind: OvertimeKind, banked: bool, pay: str) ->
     assert _paid(event, **PART_TIME) == Decimal(pay)
 
 
+def test_supplementary_hours_at_night() -> None:
+    """Art. 44 c. 6: ten hours at 1562.10 / 164 = 9.525 each.
+
+    At 25% instead of 15%, 10 x 9.525 x 1.25 = 119.0625,
+    rounded to 119.06; banked, 10 x 9.525 x 0.25 = 23.8125,
+    rounded to 23.81. The part-time monthly base stays 781.05.
+    """
+    assert _paid(
+        OvertimeEvent(_DAY, _TEN, kind=OvertimeKind.SUPPLEMENTARY_NIGHT),
+        **PART_TIME,
+    ) == Decimal("119.06")
+    assert _paid(
+        OvertimeEvent(_DAY, _TEN, kind=OvertimeKind.SUPPLEMENTARY_NIGHT, banked=True),
+        **PART_TIME,
+    ) == Decimal("23.81")
+
+
 def test_the_supplementary_hours_of_a_holiday() -> None:
     """Art. 44 c. 6: "alle sole maggiorazioni previste dall'art. 78", not 15% more."""
     event = HolidayWorkEvent(_DAY, hours=_EIGHT, kind=HolidayWorkKind.HOLIDAY)

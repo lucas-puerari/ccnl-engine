@@ -818,9 +818,10 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_the_supplementary_hours_of_a_holiday"
+        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_the_supplementary_hours_of_a_holiday",
+        "tests/knowledge/ccnl_engine/working_time/test_anaste_hours_text.py::test_supplementary_hours_at_night"
       ],
-      "remediation": "Recheck art. 44 c. 6 (PDF p. 48): on holidays the caller states HolidayWorkEvent. OPEN: a supplementary hour on a weekday night has 15% and not 20% or 25%, 0.48 or 0.95 an hour at level 4."
+      "remediation": "Recheck art. 44 c. 6 (PDF p. 48): on holidays the caller states HolidayWorkEvent; at night the caller states OvertimeKind.SUPPLEMENTARY_NIGHT. DECLARED READING: hours beyond the agreed ones are not in the planned rota, so art. 78 c. 3 b pays 25% rather than 20%."
     },
     {
       "id": "paternity_mandatory",

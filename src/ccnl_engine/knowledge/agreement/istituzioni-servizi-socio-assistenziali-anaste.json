@@ -108,7 +108,7 @@
       },
       {
         "kind": "info",
-        "text": "HOURS (arts. 41, 44, 55, 77 and 78, PDF pp. 46-67): work on a holiday with the compensatory rest has the premium alone, without it the hours too. DECLARED READING: overtime put in the bank pays the premium of art. 77 at once, 2.38 an hour at level 4, not that of art. 78. Supplementary hours have 15% by day; at night, on Sundays and on holidays art. 44 gives them the premiums of art. 78 alone: the caller states them on Sundays and holidays as HolidayWorkEvent, while a supplementary hour on a weekday night, stated as supplementary, has 15% and not 20% or 25%, 0.48 or 0.95 an hour less at level 4. The hours only moved by an elastic clause have no premium; those added have 8%."
+        "text": "HOURS (arts. 41, 44, 55, 77 and 78, PDF pp. 46-67): work on a holiday with the compensatory rest has the premium alone, without it the hours too. DECLARED READING: overtime put in the bank pays the premium of art. 77 at once, 2.38 an hour at level 4, not that of art. 78. Supplementary hours have 15% by day; at night, on Sundays and on holidays art. 44 gives them the premiums of art. 78 alone: the caller states them on Sundays and holidays as HolidayWorkEvent, while a supplementary hour on a weekday night is stated as OvertimeKind.SUPPLEMENTARY_NIGHT and takes 25% alone, not 15%: 0.95 more an hour at level 4. DECLARED READING: hours beyond the agreed ones are not in the planned rota, so art. 78 c. 3 b applies rather than the 20% of c. 3 a. The hours only moved by an elastic clause have no premium; those added have 8%."
       },
       {
         "kind": "info",
@@ -736,6 +736,33 @@
           "The article of the parents is art. 46 of the text of 2026.",
           "Overtime, work on holidays and the indemnity of the ferie were not marked out of the TFR.",
           "The leave for gender violence, the hours of study and the notice at the end of an apprenticeship were missing."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-anaste-after-the-reading",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What the reading by another model led to change, on arts. 2, 41, 44, 45, 54 bis, 62, 70, 73, 78 and 94 of the text of 9 October 2026. Entry written at 11:19.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "coverage.notes"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.anaste.com/download/?wpdmdl=11171",
+            "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+          },
+          {
+            "url": "https://snalv.it/docs/anaste25/pdf6.pdf",
+            "sha256": "0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98"
+          }
+        ],
+        "findings": [
+          "A supplementary hour on a weekday night had 15% and not the premium of art. 78: 0.95 an hour less at level 4.",
+          "The first note dated the minimi of 2027 and 2028 on 1 October: the table and the text say 1 January."
         ]
       }
     ]
@@ -3884,7 +3911,7 @@
     "effective_until": null,
     "source": "https://snalv.it/docs/anaste25/pdf6.pdf",
     "verification_status": "verified",
-    "source_hash": "4c9d004a8de4f8646618d9191cf768b3b639f9cab22dd1e22738afc49311f9ce",
+    "source_hash": "6bcd8f4ffed5786d5d450d49c609bf2ea14087d8cbe2521680a7399d6fbf1669",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4112,6 +4139,51 @@
               "verified_at": "2026-12-27T09:36:48Z",
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-anaste-hours-and-holidays"
+            }
+          }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE_NOTTURNO",
+          "description": "Lavoro supplementare notturno non programmato (art. 44 c. 6 e art. 78 c. 3 b)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare_notturno"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "anaste-ccnl-2026-2028",
+                "title": "CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026",
+                "kind": "associazione",
+                "url": "https://www.anaste.com/download/?wpdmdl=11171",
+                "published_on": "2026-10-09",
+                "sha256": "e02bac8a5fd3587d63518dda5547adf4ac1e01ea835c3cc23703506c47bfb381"
+              },
+              "page": "48, 67",
+              "section": "Art. 44 c. 6; Art. 78 c. 3 b",
+              "quote": "Le ore di lavoro supplementare - svolte nelle giornate festive o nell'orario notturno - daranno diritto, per quanto concerne al dipendente, alle sole maggiorazioni previste dall'art. 78 del CCNL. [...] b) Servizio ordinario notturno non programmato 25%"
+            },
+            "transformation": "DECLARED READING: hours beyond the agreed ones are not of the planned rota; the 25% of art. 78 c. 3 b, not the 20% in a planned rota of c. 3 a, replaces the 15% of art. 44 c. 5. At level 4 this is 0.95 more an hour than 15%, or 0.48 more than 20%. Like the supplementary band, the premium includes the deferred institutes and is excluded from TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T10:19:17Z",
+              "effective_from": "2025-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T10:19:17Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-anaste-after-the-reading"
             }
           }
         },

@@ -182,7 +182,7 @@ class HourlyPay(BaseModel):
             ad un servizio minimo di quattro ore"); ``None`` without a minimum.
         minimum_service_provenance: Source of the minimum.
         supplementary_factor: Weight of a supplementary hour of a part-time
-            worker (``OvertimeKind.SUPPLEMENTARY``) in the bases of the
+            worker (``OvertimeKind.SUPPLEMENTARY``, by night too) in the bases of the
             percentages and of the TFR, its hour and premium (Edilizia ANCE
             Art. 78: 1.20, "che avrà incidenza su tutti gli istituti");
             ``None`` when its compensation enters neither.

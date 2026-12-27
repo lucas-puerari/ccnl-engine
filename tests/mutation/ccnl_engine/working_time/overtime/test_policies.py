@@ -193,6 +193,17 @@ def test_explicit_multiplier_different_from_the_band_prevails() -> None:
 _NO_BANDS = DegradedRepository(without_overtime_bands)
 
 
+def test_supplementary_night_falls_back_without_its_own_band() -> None:
+    """Autoscuole has only supplementary bands; night uses the same first tier."""
+    bands = CCNLOvertimeBands.of(load_ccnl("autoscuole-unasca"), 2026)
+    day = OvertimeEvent(date(2026, 3, 10), Decimal(1), kind=OvertimeKind.SUPPLEMENTARY)
+    night = replace(day, kind=OvertimeKind.SUPPLEMENTARY_NIGHT)
+    plain = resolve_overtime_rate(day, bands)
+    fallback = resolve_overtime_rate(night, bands)
+    assert fallback.multiplier == plain.multiplier
+    assert fallback.band == plain.band
+
+
 def test_no_band_and_no_multiplier_is_rejected() -> None:
     """A CCNL with no overtime band gives no multiplier: fail closed."""
     with pytest.raises(MissingRuleError, match="leaves the rate to the CCNL"):

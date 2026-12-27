@@ -108,7 +108,8 @@ def _week_notice(
             if WorkKind(event.kind.value) in band.applies_to_kinds
             and band.hour_threshold_per_week is not None
             and (
-                event.kind is OvertimeKind.SUPPLEMENTARY
+                event.kind
+                in {OvertimeKind.SUPPLEMENTARY, OvertimeKind.SUPPLEMENTARY_NIGHT}
                 or band.weekly_count is DailyCount.OVERTIME
             )
             and rate_on(band, event.event_date) is not None

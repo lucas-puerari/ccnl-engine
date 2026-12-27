@@ -40,6 +40,8 @@ class OvertimeKind(StrEnum):
             day (Federmeccanica row m); without it, ``NIGHT_HOLIDAY`` (row l).
         SUPPLEMENTARY: Part-time hours beyond the agreed ones within the full
             week (D.Lgs. 81/2015 art. 6 c. 2), at the supplementare band.
+        SUPPLEMENTARY_NIGHT: Part-time supplementary hours at night where the
+            CCNL pays them apart; without their own band, as SUPPLEMENTARY.
         ELASTIC_PLACEMENT: Part-time hours moved to another time under an
             elastic clause (D.Lgs. 81/2015 art. 6 c. 4): already in the pay,
             they take the premium of their band only.
@@ -80,6 +82,7 @@ class OvertimeKind(StrEnum):
     SATURDAY = "saturday"
     SUNDAY = "sunday"
     SUPPLEMENTARY = "supplementare"
+    SUPPLEMENTARY_NIGHT = "supplementare_notturno"
     ELASTIC_PLACEMENT = "elastica_collocazione"
     ELASTIC_PLACEMENT_SHORT_NOTICE = "elastica_collocazione_breve_preavviso"
     ELASTIC_INCREASE = "elastica_aumento"
