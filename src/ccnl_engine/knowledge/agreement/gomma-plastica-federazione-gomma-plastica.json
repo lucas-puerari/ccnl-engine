@@ -256,6 +256,26 @@
     "verified_cases": 0,
     "reviews": [
       {
+        "id": "2026-12-27-ai-rubber-apprenticeship-cohort-service",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read complete signed 2020 Art. 2 par. A pp. 21-23, Art. 23 pp. 50-51, renewal 2025 Art. 2 par. A pp. 18-22 and Art. 70 p. 38 at 2026-12-27T19:46:29+01:00; settle 1-rules 5 and 8, confirm 1-values 4 with the existing Art. 23 review. No automatic cohort or qualification inferred.",
+        "checked": [
+          "apprenticeship",
+          "parameters.seniority_increments",
+          "census.worker_category_apprentice",
+          "census.seniority_biennial_levels"
+        ],
+        "sources": [],
+        "findings": [
+          "The new 2026 maximum of 36 months is shortened by 6 months for relevant EQF 4/5 or 12 for relevant EQF 6/7; up to 6 documented prior apprenticeship months with another CCNL employer may instead reduce it. The greater, not the sum, applies. Existing apprentices keep 2023 rules. Level I cannot be the professionalising destination. These clear words have no diploma/cohort input in the agreement model: a D destination on January 2026 minima reaches EUR 2162.08 rather than F EUR 2021.12 six months sooner when qualified (EUR 140.96 monthly difference in that interval), not for every apprentice.",
+          "Art. 2 counts apprenticeship service after continuation; Art. 23 begins a D scatto of EUR 16.53 per month from the month after 24 completed months of counted service, without paying a scatto during training. An apprentice confirmed after 36 months does not begin a new 24-month clock. Existing promotion conversion retains whole and fractional steps, EUR 30.99 for three I steps plus EUR 11.88 for one H step is EUR 42.87; no modelled euro changes here."
+        ],
+        "outcome": "flagged"
+      },
+      {
         "id": "2026-12-27-ai-rubber-cash-indemnity-reading",
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
@@ -6919,7 +6939,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "a798bf8a2820db47dab549d1654d907e2e7d48e1ffe34bc92cdfeec8138b8a68",
+    "source_hash": "f81e4a7eac5ae87016de11c1503ba707813fc4b93c15183b36d5f81a9a62fe06",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

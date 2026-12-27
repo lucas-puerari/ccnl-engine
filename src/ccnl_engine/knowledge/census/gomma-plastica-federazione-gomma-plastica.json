@@ -1096,7 +1096,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_rubber_seniority_function_text.py::test_five_biennia_and_signed_level_amounts"
       ],
-      "remediation": "Signed base Art. 23, PDF pp. 50-51; verified against the signed text."
+      "remediation": "Signed base Art. 23, PDF pp. 50-51: five biennia at most, payable from the month after completion. Base Art. 2 c. 14 p. 22 and 2025 renewal Art. 2 c. 12 p. 20 count the apprenticeship period as service on continuation; Art. 2 c. 9 / renewal c. 7 pays only the minimum during training, not scatti. On confirmation, do not restart the service clock: a D worker confirmed after 36 months has one D scatto of EUR 16.53 per month (not EUR 0), subject to the actual confirmation and start dates. Caller service facts remain necessary."
     },
     {
       "id": "seniority_qualification_transfer",
@@ -1641,7 +1641,7 @@
       "calculation": "src/ccnl_engine: worker_category",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 2, par. A, 2025 renewal, PDF p. 19: \"L'inquadramento dell’apprendista non potrà essere inferiore per più di due livelli\". The hiring level and target qualification are employer inputs; the rule limits placement, not a payroll calculation. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf sha256 0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316."
+      "remediation": "Signed 2025 renewal Art. 2 cc. 6-7, 18-19 pp. 19, 21-22 and Art. 70 p. 38: at most two levels below destination; minimum alone during training; no professionalising destination at level I. New 2026 professionalising contracts last at most 36 months, reduced by 6 for relevant EQF 4/5 or 12 for relevant EQF 6/7; up to 6 documented months of prior same-qualification apprenticeship at another CCNL employer may instead reduce the term, but reductions do NOT add: take the greater. Apprentices already in force on 2026-01-01 retain the 26 January 2023 rules (the old three-year maximum without these reductions). At a stated D destination on the January 2026 minimum, six months earlier at the D minimum EUR 2162.08 rather than the F minimum EUR 2021.12 is a conditional EUR 140.96 per month; no automatic promotion from an unstated diploma, certification, cohort or training-end date. Hiring level and completion are employer facts, not inferred by payroll."
     },
     {
       "id": "worker_category_group_qualifications",
@@ -1720,7 +1720,8 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_rubber_promotion_scatti_text.py::test_matured_i_scatti_stay_fixed_at_promotion_to_h[hired0-42.87]",
         "tests/knowledge/ccnl_engine/compensation/test_rubber_promotion_scatti_text.py::test_matured_i_scatti_stay_fixed_at_promotion_to_h[hired1-53.20]"
-      ]
+      ],
+      "remediation": "Signed Art. 23 cc. 4-6 p. 51: retain the old euro scatti, divide by the NEW level's scatto to count already accrued whole and fractional steps, and accrue only the difference to five, preserving the running biennium. This is not five NEW steps after promotion. Three I steps EUR 30.99 plus one H step EUR 11.88 = EUR 42.87; promotion alone does not reset either money or service. Art. 2 c. 14 p. 22 / renewal c. 12 p. 20 also counts apprenticeship on confirmation; it does not pay scatti during training."
     },
     {
       "id": "classification_logistics_forklift_h_to_g_2027",
