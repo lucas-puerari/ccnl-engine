@@ -22,6 +22,7 @@ from ccnl_engine.contribution.additional_ivs.services import additional_ivs_posi
 from ccnl_engine.contribution.domestic.services import _domestic_hourly_rate
 from ccnl_engine.contribution.enam.services import enam_stipendio
 from ccnl_engine.contribution.fpls.services import fpls_days
+from ccnl_engine.contribution.occupational_fund.services import occupational_terms
 from ccnl_engine.contribution.special_fund.services import uplift_excluded
 from ccnl_engine.employment.spell.models import spell_days, unpaid_days_between
 from ccnl_engine.event.allocation.services import _process_events
@@ -275,6 +276,8 @@ def amounts_input(
         tfr_treasury_fund=tfr_treasury_fund(ctx),
         public=_public_terms(ctx),
         assistance=assistance_terms(contract.ccnl, contract.tctx.competence),
+        occupational_fund=contract.ccnl.parameters.occupational_fund,
+        occupational_pension_fraction=occupational_terms(ctx),
         solidarity_fund=covered_fund(ctx),
         solidarity_fixed=permanent_amount(ctx),
         sick_pay_regime=_sick_pay_regime(ctx),
@@ -311,9 +314,8 @@ def _contributable_hours(request: PeriodCalculationRequest) -> Decimal | None:
 def _period_days(ctx: RunContext) -> int:
     """Return the days of the pay period the deductions are proportioned to.
 
-    Art. 23 c. 2 lett. a) DPR 600/1973 applies the art. 12 and 13 TUIR
-    deductions "rapportate al periodo stesso": the days of the month of a
-    regular run the employment covers and pays, as the year counts them.
+    Art. 23 c. 2 lett. a) DPR 600/1973: deductions "rapportate al periodo
+    stesso", counting employed paid calendar days of the regular run.
 
     Returns:
         Zero for a run that is not a regular month: it takes no deduction.

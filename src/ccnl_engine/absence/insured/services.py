@@ -11,6 +11,8 @@ from ccnl_engine.absence.insured.clause.rules import (
     injury_sundays,
     of_section,
 )
+from ccnl_engine.absence.insured.insurer.services import injury_rates
+from ccnl_engine.absence.insured.models import InjuryRates
 from ccnl_engine.absence.insured.public.rules import public_payer
 from ccnl_engine.absence.insured.qualified.services import qualified_pay
 from ccnl_engine.absence.insured.reference.services import february_pay, minimum_moved
@@ -151,6 +153,12 @@ class InsuredTerms:
     percentages: Decimal | None = None
     february_pay: Decimal | None = None
     minimum_moved: bool = False
+
+    @property
+    def injury_rates(self) -> InjuryRates:
+        """Use the agreement's insurer bands, else the unchanged INAIL law."""
+        clause = None if self.rules is None else self.rules.injury
+        return injury_rates(self.rates.injury, clause)
 
     @property
     def inps_advanced(self) -> bool:

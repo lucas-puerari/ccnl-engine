@@ -123,7 +123,7 @@ def _ratei_pay(event: WorkInjuryEvent, terms: InsuredTerms, pay: MonthPay) -> De
         The amount the event states, else the derived one.
     """
     daily = monthly_daily(
-        pay, terms.hourly_divisor, terms.weekly_hours, terms.rates.injury
+        pay, terms.hourly_divisor, terms.weekly_hours, terms.injury_rates
     )
     return daily_ratei(daily, pay.extra_months, event.inail_extra_months_pay)
 
@@ -154,7 +154,7 @@ def with_injury_ratei(
         return
     if not (rules.extra_months_withheld or rules.whole_indemnity_kept):
         return
-    rates = terms.rates.injury
+    rates = terms.injury_rates
     paid = _paid_days(event.injury_on, span, rates, rules)
     if rules.whole_indemnity_kept:
         paid = _above_treatment(event.injury_on, paid, rates, rules)

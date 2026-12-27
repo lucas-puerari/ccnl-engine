@@ -177,8 +177,10 @@ def test_an_indemnity_inail_pays_itself_is_recorded(
     rules = work.insured_absence.injury.model_copy(update={"integration_bands": bands})
     july = (date(2026, 7, 1), date(2026, 7, 31))
     event = WorkInjuryEvent(*july, Decimal(10), Decimal(0))
+    rates = load_insured_absence_rates()
     terms = SimpleNamespace(
-        rates=load_insured_absence_rates(),
+        rates=rates,
+        injury_rates=rates.injury,
         pay=SimpleNamespace(monthly=Decimal(1700), extra_months=2),
         hourly_divisor=Decimal(170),
         weekly_hours=Decimal(40),

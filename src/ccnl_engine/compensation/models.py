@@ -33,6 +33,7 @@ from ccnl_engine.compensation.task.models import TaskAllowances
 from ccnl_engine.compensation.una_tantum.models import UnaTantum
 from ccnl_engine.compensation.welfare.models import WelfareCredit
 from ccnl_engine.contribution.fpls.models import FplsDiscontinuousWorkers
+from ccnl_engine.contribution.occupational_fund.models import OccupationalFund
 from ccnl_engine.contribution.special_fund.models import SpecialPensionFund
 from ccnl_engine.employer.option.models import EmployerOption, check_declared
 from ccnl_engine.employment.category.models import WorkerCategory
@@ -85,15 +86,13 @@ class CCNLParameters(BaseModel):
     ``fpls_discontinuity``: the workers whose fixed term owes the FPLS
     discontinuity regime (D.Lgs. 175/2023 art. 7); ``special_pension_fund``:
     the INPS fund that replaces the FPLD (Fondo di quiescenza ex IPOST).
-    Loyalty awards recur or pay once, by worker category and employer subsector.
     ``daily_presence_allowances``: rates paid per counted qualifying day,
     rather than a fraction of monthly pay; ``meal_benefit_daily``: the
     non-remunerative meal voucher value per eligible day;
     ``meal_indennity_daily``: the valore convenzionale of a meal owed and not given;
     ``meal_benefit_min_headcount``: the employees the employer needs for it.
-    ``equalisation_element``: a yearly element; ``equalisation_elements``: others.
-    ``apprenticeship_unsourced``: destinations the CCNL admits whose pay
-    schedule is not sourced (:class:`UnsourcedDestination`).
+    ``equalisation_element``: yearly; ``equalisation_elements``: others.
+    ``apprenticeship_unsourced``: unsourced apprenticeship destinations.
     ``apprentice_net_cap``: an apprentice's net pay capped at the qualified worker's
     (Turismo art. 58 c. 3); ``net_cap_after_training``: the worker kept on too.
     ``employer_options``: the alternatives the employer chooses
@@ -152,6 +151,7 @@ class CCNLParameters(BaseModel):
     seasonal_supplement: SeasonalSupplement | None = None
     fpls_discontinuity: FplsDiscontinuousWorkers | None = None
     special_pension_fund: SpecialPensionFund | None = None
+    occupational_fund: OccupationalFund | None = None
     renewals: tuple[RenewalAgreement, ...] = ()
     health_funds: tuple[ContractualFund, ...] = ()
     una_tantum: tuple[UnaTantum, ...] = ()

@@ -243,15 +243,14 @@ class TestLoadImpiegatiTecniciAgricoli:
         ccnl = load_ccnl("impiegati-tecnici-agricoli")
         assert ccnl.parameters.hourly_divisor.value_at(date(2026, 9, 1)) == Decimal(169)
 
-    def test_impiegati_tecnici_agricoli_no_fixed_allowances(self) -> None:
-        """Levels 1-6 have no allowances; 1Q has IND_FUN 100.00."""
+    def test_impiegati_tecnici_agricoli_fixed_allowances(self) -> None:
+        """1Q has IND_FUN; the cashier allowance is of the role at every level."""
         ccnl = load_ccnl("impiegati-tecnici-agricoli")
         for lv in ccnl.levels:
             if lv.code == "1Q":
-                assert len(lv.fixed_allowances) == 1
-                assert lv.fixed_allowances[0].code == "IND_FUN"
+                assert {a.code for a in lv.fixed_allowances} == {"IND_FUN", "IND_CASSA"}
             else:
-                assert lv.fixed_allowances == (), lv.code
+                assert all(a.role for a in lv.fixed_allowances), lv.code
 
     def test_impiegati_tecnici_agricoli_tax_sector(self) -> None:
         """Contract declares AGRICOLTURA tax sector."""

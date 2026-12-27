@@ -18,6 +18,7 @@ from ccnl_engine.tax_credit.recovery.models import InstallmentRun
 if TYPE_CHECKING:
     from ccnl_engine.balance.cash.models import TaxCashState
     from ccnl_engine.contribution.exemption.social import SocialRelief
+    from ccnl_engine.contribution.occupational_fund.models import OccupationalFund
     from ccnl_engine.contribution.special_fund.models import SpecialPensionFund
     from ccnl_engine.contribution.tfr.services import TfrAccrual
     from ccnl_engine.decision.models import (
@@ -184,6 +185,8 @@ class _AmountsInput:
     tfr_excluded: Decimal = Decimal(0)
     public: PublicTerms = field(default_factory=PublicTerms)
     solidarity_fund: SolidarityFund | None = None
+    occupational_fund: OccupationalFund | None = None
+    occupational_pension_fraction: Decimal = Decimal(1)
     solidarity_fixed: Decimal = Decimal(0)
     sick_pay_regime: str | None = None
     mother_cap: Decimal | None = None
