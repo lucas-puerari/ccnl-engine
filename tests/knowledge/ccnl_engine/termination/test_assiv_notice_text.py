@@ -130,7 +130,8 @@ def test_a_resignation_for_just_cause_is_paid_the_notice() -> None:
     """Art. 138 p. 96: no worked notice; worker-favourable indemnity."""
     due = _due("4", date(2014, 1, 1), TerminationCause.RESIGNATION, just_cause=True)
     assert due.inputs["notice_last_day"] == "2026-03-30"
-    assert due.amount is not None and due.amount > 0
+    assert due.amount is not None
+    assert due.amount > 0
 
 
 def test_a_protected_resignation_is_paid_the_notice() -> None:
