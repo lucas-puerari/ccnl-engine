@@ -813,7 +813,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-pmi-confapi-aniem",
       "ruleset_version": "2025.1",
-      "source_hash": "97df1790f04d178b7cd75df340a418a38395bb5c9621e3126cd164497c663bcc",
+      "source_hash": "b1338fcbc3a4ce04b2ad94837d63babe4bf67d1c3b3f09e11e2d3ea1dc2cc3b2",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-pmi-confapi-aniem.json.gz"
@@ -3378,7 +3378,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "fcce95feeb40e74a2f6d092334d0753e99bd66cc5db6cfa079a59e1bcfb1198e",
+      "source_hash": "baede0ff38c866c77410dd2f16e1c52657d51895f8d904f880c4ea8644ec29ee",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/edilizia-pmi-confapi-aniem.json.gz",

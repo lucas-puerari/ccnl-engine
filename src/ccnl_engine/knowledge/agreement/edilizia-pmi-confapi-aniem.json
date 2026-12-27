@@ -41,11 +41,11 @@
     "notes": [
       {
         "kind": "info",
-        "text": "SPLIT MODEL: paga_base (changes each tranche) + contingenza (frozen) + EDR (frozen at 10.33). Tranche 1: 01/04/2025; Tranche 2: 01/03/2027. Source: FILLEA CGIL testo armonizzato 15/04/2025 (Art. 25 and tabelle allegate)."
+        "text": "SPLIT MODEL: paga_base (changes each tranche) + contingenza (frozen) + EDR (frozen at 10.33). Tranche 1: 01/04/2025; Tranche 2: 01/03/2027. Source: FILLEA CGIL testo armonizzato 15/04/2025 (Art. 24, the elements of the pay, and Allegati A and B)."
       },
       {
         "kind": "info",
-        "text": "HOURLY DIVISOR: 173, from Art. 25 CCNL: 'dividendo per 173 i valori minimi mensili'. Confirmed by official hourly rate column in FILLEA CGIL salary table."
+        "text": "HOURLY DIVISOR: 173, from Art. 11 (PDF p. 35): 'dividendo per 173 i valori minimi mensili'. Confirmed by official hourly rate column in FILLEA CGIL salary table."
       },
       {
         "kind": "info",
@@ -55,12 +55,12 @@
       {
         "kind": "info",
         "capability": "bilateral_funds",
-        "text": "EDILCASSA: the operai are paid by the hour (Art. 11 and Art. 24: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 5 in cash and the 18.5% of Art. 18 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Edilcassa, 14.20% of the base withheld from the net pay (Allegato E); both on the Art. 24 point 4 elements (the 10% of the caposquadra in) of the hours worked and of the paid holidays (8 hours, 9.5 on the 48-hour week of Art. 6), and on the normal hours of the sick and injury days within the comporto at the Allegato E rates; never on the EVR, the mensa, the trasporto, the reperibilità, the tools and the driving allowance (lists of exclusions, PDF pp. 30-31 and 42). A month without any hour worked accrues the gross less its real contributions and taxes (Allegato E point 4). The operai take 12 monthly payments. The run pays the contributions the national text fixes (parameters.health_funds, on Art. 24 point 3): 2.25% of Art. 36 (1.875% the firm, 0.375% the operaio), the quota nazionale of 0.22221% each (Art. 36 c), training and safety 1%, qualification 0.20% (Art. 93), prepensionamenti 0.20% (Art. 41) and the employment fund 0.10% (Art. 95), which stays due in 2026 and 2027: Confapi Aniem did not sign the accord of 8 October 2025 that suspends it for the other building CCNLs. TRAINING AND SAFETY: Allegato D2025 (PDF p. 259) writes 'nella misura massima dell’1%', the table of Art. 21 (p. 55) '(1%) (aliquota fissata da CCNL)': the 1% is a declared reading, 0.4% (7.67 a month at level 3, all of the firm) more than the 0.60% in force until 2024. A firm not registered leaves them out of EmployerProfile.contractual_funds. The territorial contributions are stated with BilateralFundEvent."
+        "text": "EDILCASSA: the operai are paid by the hour (Art. 11 and Art. 24: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 5 in cash and the 18.5% of Art. 18 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Edilcassa, 14.20% of the base withheld from the net pay (Allegato E); both on the Art. 24 point 4 elements (the 10% of the caposquadra in) of the hours worked and of the paid holidays (8 hours, 9.5 on the 48-hour week of Art. 6), and on the normal hours of the sick and injury days within the comporto at the Allegato E rates; never on the EVR, the mensa, the trasporto, the reperibilità, the tools and the driving allowance (lists of exclusions, PDF pp. 30-31 and 42). A month without any hour worked accrues the gross less its real contributions and taxes (Allegato E point 4). The operai take 12 monthly payments. The run pays the contributions the national text fixes (parameters.health_funds, on Art. 24 point 3): 2.25% of Art. 36 (1.875% the firm, 0.375% the operaio), the quota nazionale of 0.22221% each (Art. 36 c), training and safety 1%, qualification 0.20% (Art. 93), prepensionamenti 0.20% (Art. 41) and the employment fund 0.10% (Art. 95), which stays due in 2026 and 2027: Confapi Aniem did not sign the accord of 8 October 2025 that suspends it for the other building CCNLs. TRAINING AND SAFETY: Allegato D2025 (PDF p. 259) writes 'nella misura massima dell’1%', the table of Art. 21 (p. 55) '(1%) (aliquota fissata da CCNL)': the 1% is a declared reading, 0.4% (7.67 a month at level 3, all of the firm) more than the 0.60% in force until 2024. A firm not registered leaves them out of EmployerProfile.contractual_funds. The territorial contributions are stated with BilateralFundEvent. Both percentages are also on the piecework profit and on the production premiums (Arts. 5 and 18): stated as individual elements, they are in the base."
       },
       {
         "kind": "info",
         "capability": "base_salary",
-        "text": "PREMIO DI FEDELTÀ (Art. 65, PDF p. 96): one month of the Art. 45 items 1-14 each year after twenty uninterrupted years, on the hire anniversary; on a dismissal not for disciplinary reasons after the first award, the whole months since the last award in twelfths (parameters.loyalty_premium.dismissal_pro_rata)."
+        "text": "PREMIO DI FEDELTÀ (Art. 65, PDF p. 96): one month of the Art. 45 items 1-14 each year after twenty uninterrupted years, on the hire anniversary; on a dismissal not for disciplinary reasons after the first award, the whole months since the last award in twelfths (parameters.loyalty_premium.dismissal_pro_rata). Of the impiegati and quadri alone."
       },
       {
         "kind": "info",
@@ -69,12 +69,12 @@
       },
       {
         "kind": "info",
-        "text": "INPS: reuses 2026-edilizia.json (the edilizia rates by employer size and worker category). Cassa Edile ~18.5% contribution is separate and not included in INPS rates (review of 2026-10-30)"
+        "text": "INPS: reuses 2026-edilizia.json (the edilizia rates by employer size and worker category). The 18.5% accrued with the Edilcassa is pay of the operaio and not a contribution: it is separate and not included in INPS rates (review of 2026-10-30)"
       },
       {
         "kind": "info",
         "capability": "base_salary",
-        "text": "APPRENTICESHIP (Art. 94 F to I, PDF pp. 163-165), contracts signed from 1 April 2024. Operai: group 1 60 months to levels 4 and 5 and group 2 51 months to level 3, on the pay of level 3; group 4 36 months and group 3 48 months to level 2, on level 2 (both reach it: Apprentice.track names the group 3; without it the shorter runs). Impiegati: levels 2 and 3 as group 3, levels 4 and 5 as group 2, levels 6 and 7 as group 1. Specialist: 54, 45 and 42 months at 78, 80 and 86% by year, then 91 and 96%, named by the caller. The rates are on the minimo, the contingenza, the ITS, the EVR and the 4.95% (Art. 94 G; the EVR though Art. 39 keeps it out of the other institutes); mensa, trasporto and the allowances by role whole. The semesters of the same training with another firm are stated in Apprentice.prior_periods. A contract signed before 1 April 2024 keeps the earlier pay (letter S, PDF p. 169): the signed accord of 12 November 2014, Art. 94 (PDF pp. 26-30), 75, 85, 87 and 95% by semester to level 2 and 80, 83, 85, 87, 90 and 95% to levels 3 to 7, on the pay of the level of destination, at most 24 and 36 months: the last ends in March 2027 but for the suspensions. The caller names it (track contratto_ante_aprile_2024_livello_2 or contratto_ante_aprile_2024): a run whose employment started before 1 April 2024 asks for it (signed_before); with no start stated it pays the tracks of 2024, 174.09 a month less at level 3 and 384.91 at level 5 in the 31st month. The earlier rules also give those contracts a probation of 35 working days, a resignation with 10, 20 and 30 working days in the first, second and later years, and 30 working days at the end of the training: the run does not hold them, and uses the notice of 2025. First and third level (Art. 94, PDF p. 161): left to further accords, no track. Before this reading an operaio bound for level 3 had the pay of level 2: at 74% 106.77 a month less in 2026."
+        "text": "APPRENTICESHIP (Art. 94 F to I, PDF pp. 163-165), contracts signed from 1 April 2024. Operai: group 1 60 months to levels 4 and 5 and group 2 51 months to level 3, on the pay of level 3; group 4 36 months and group 3 48 months to level 2, on level 2 (both reach it: Apprentice.track names the group 3; without it the shorter runs). Impiegati: levels 2 and 3 as group 3, levels 4 and 5 as group 2, levels 6 and 7 as group 1. Specialist: 54, 45 and 42 months at 78, 80 and 86% by year, then 91 and 96%, named by the caller. The rates are on the minimo, the contingenza, the ITS, the EVR and the 4.95% (Art. 94 G; the EVR though Art. 39 keeps it out of the other institutes); mensa, trasporto and the allowances by role whole. The semesters of the same training with another firm are stated in Apprentice.prior_periods. A contract signed before 1 April 2024 keeps the earlier pay (letter S, PDF p. 169): the signed accord of 12 November 2014, Art. 94 (PDF pp. 26-30), 75, 85, 87 and 95% by semester to level 2 and 80, 83, 85, 87, 90 and 95% to levels 3 to 7, on the pay of the level of destination, at most 24 and 36 months: the last ends in March 2027 but for the suspensions. The caller names it (track contratto_ante_aprile_2024_livello_2 or contratto_ante_aprile_2024): a run whose employment started before 1 April 2024 asks for it (signed_before); with no start stated it pays the tracks of 2024, 174.09 a month less at level 3 and 384.91 at level 5 in the 31st month. The earlier rules also give those contracts a probation of 35 working days, a resignation with 10, 20 and 30 working days in the first, second and later years, and 30 working days at the end of the training: the run does not hold them, and uses the notice of 2025. First and third level (Art. 94, PDF p. 161): left to further accords, no track. Before this reading an operaio bound for level 3 had the pay of level 2: at 74% 106.77 a month less in 2026. A contract of before April 2024 lasts six months less for who has a secondary diploma relevant to the job (accord of 2014, p. 29): the employer states the end of the training. DECLARED READING: the third specialist group, that ends at level 3, is paid on level 3; letter G gives level 3 by name to the groups 1 and 2 alone."
       },
       {
         "kind": "source",
@@ -112,12 +112,12 @@
       {
         "kind": "info",
         "capability": "sunday_holiday",
-        "text": "4 NOVEMBER OF THE OPERAI (Art. 17, PDF p. 42): eight hours of the elements of Art. 24 point 4, paid by themselves in November, outside the 4.95%, the 18.5% and the contributions of the Edilcassa, which are on the festività of point 3 of the article alone. At level 3 in 2026 89.45. DISCONTINUI: the text gives 9.5 hours to those of the 48-hour week; the run pays 8, as the hours of the 4 November have no week of their own: the employer states the hour and a half (16.77 at level 3, once a year) with a BonusEvent. The impiegati have 1/25 of the month (Art. 44, p. 85)."
+        "text": "4 NOVEMBER OF THE OPERAI (Art. 17, PDF p. 42): eight hours of the elements of Art. 24 point 4, paid by themselves in November, outside the 4.95%, the 18.5% and the contributions of the Edilcassa, which are on the festività of point 3 of the article alone. At level 3 in 2026 89.45, without an ITS. DISCONTINUI: the text gives 9.5 hours to those of the 48-hour week; the run pays 8, as the hours of the 4 November have no week of their own: the employer states the hour and a half (16.77 at level 3, once a year) with a BonusEvent. The impiegati have 1/25 of the month (Art. 44, p. 85). 4 OCTOBER: the list of the operai (Art. 17, p. 41) does not name it, that of the impiegati does (Art. 61). Art. 17 pays the holidays 'a norma di legge': the employer counts it among PeriodFacts.paid_holiday_days, as in the other building texts."
       },
       {
         "kind": "info",
         "capability": "base_salary",
-        "text": "ALLOWANCES BY ROLE (Employment.roles): caposquadra 10% of the elements of Art. 24 point 3, never less than the operaio qualificato with his 10% (Art. 77, PDF p. 124), 14% for more track-laying groups (p. 113, role caposquadra_armamento_piu_gruppi), both in the 4.95% and in the 18.5% and outside the overtime premium; cassa 8% (Art. 50), direttivo 25% (Art. 48), galleria 25.82 (Art. 52 b), graduates kept in the 2nd category 5% and diplomati kept in the 3rd 8% of the minimo (Art. 77, pp. 123-124)."
+        "text": "ALLOWANCES BY ROLE (Employment.roles): caposquadra 10% of the elements of Art. 24 point 3, never less than the operaio qualificato with his 10% (Art. 77, PDF p. 124), 14% for more track-laying groups (p. 113, role caposquadra_armamento_piu_gruppi), both in the 4.95% and in the 18.5% and outside the overtime premium; cassa 8% (Art. 50), direttivo 25% (Art. 48), galleria 25.82 (Art. 52 b), graduates kept in the 2nd category 5% and diplomati kept in the 3rd 8% of the minimo (Art. 77, pp. 123-124). Cassa (who answers for the errors), direttivo, galleria (continuous work, absorbed by a superminimo not of merit) and the graduates' percentages (once the probation is over) are of the impiegati: the employer names none of these roles for an operaio. The direttivo is paid whole: a firm that deducts it from a superminimo set for those duties states the superminimo net of it. DECLARED READINGS: the premio di produzione of an impiegato is in the base of the caposquadra and of the direttivo, as the territorial element that for the operai is the ITS; the percentage of the caposquadra is out of the TFR, whose list is closed (Art. 33, 'esclusivamente'), though Art. 24 n. 4 names Art. 33 among the bases it enters: 14.33 a month of quota at level 3."
       },
       {
         "kind": "info",
@@ -137,7 +137,7 @@
       {
         "kind": "info",
         "capability": "base_salary",
-        "text": "CUSTODIANS (Art. 6 and Allegato A, letter b): level D1, 5.66 euro an hour, over 208 as the contingenza (Art. 11). A discontinuous worker on row a) is his level. DECLARED READING: the EDR over 208 too, as in the industry. The night guard has 8% (Art. 19 n. 7); who sleeps on the site when asked in writing 0.52 euro a night, stated as a BonusEvent."
+        "text": "CUSTODIANS (Art. 6 and Allegato A, letter b): level D1, 5.66 euro an hour, over 208 as the contingenza (Art. 11). A discontinuous worker on row a), as the driver of a concrete mixer, is his level: Art. 6 pays his hours at the hourly minimi printed in the row a) of Allegato A, over 173. DECLARED READING: the contingenza over 173 too, as in the industry, while Art. 11 divides the pay of the discontinui by 208: 105.20 a month more at level 3 on 208 hours. DECLARED READING: the EDR over 208 too, as in the industry. The night guard has 8% (Art. 19 n. 7); who sleeps on the site when asked in writing 0.52 euro a night, stated as a BonusEvent."
       },
       {
         "kind": "info",
@@ -157,7 +157,7 @@
       {
         "kind": "info",
         "capability": "bilateral_funds",
-        "text": "A.P.E. (Art. 29, PDF p. 64; Allegato B2025): the contribution of the firm is a rate of the province, paid by Edilcassa to the operaio. Confapi Aniem did not sign the accord of 8 October 2025 that lists the rates of the Casse Edili, and no table of its Edilcasse is published: the firm states it with BilateralFundEvent (fund 'ape')."
+        "text": "A.P.E. (Art. 29, PDF p. 64; Allegato B2025): the contribution of the firm is a rate of the province, paid by Edilcassa to the operaio. Confapi Aniem did not sign the accord of 8 October 2025 that lists the rates of the Casse Edili, and no table of its Edilcasse is published: the firm states it with BilateralFundEvent (fund 'ape'). The same event holds the 35 euro a firm owes for an operaio declared with fewer than 100 hours not justified (PDF p. 65)."
       },
       {
         "kind": "info",
@@ -5904,7 +5904,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
     "verification_status": "verified",
-    "source_hash": "97df1790f04d178b7cd75df340a418a38395bb5c9621e3126cd164497c663bcc",
+    "source_hash": "b1338fcbc3a4ce04b2ad94837d63babe4bf67d1c3b3f09e11e2d3ea1dc2cc3b2",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -10098,6 +10098,28 @@
         ],
         "findings": [
           "An operaio of level 5 had the months of the impiegati: he has a week or ten days, as every operaio."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-after-reading",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The points a second model found wrong or incomplete in the whole reading of the agreement, settled on the print of 15 April 2025: wording only, no value changed.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
+        "findings": [
+          "Articles of the pay split and of the divisor, who has the allowances by role, the diploma of the contracts of before April 2024, 4 October of the operai.",
+          "Kept as declared readings, with their size: the caposquadra out of the TFR, the contingenza of the discontinui over 173, the premio di produzione in two bases, the third specialist group."
         ]
       }
     ],
