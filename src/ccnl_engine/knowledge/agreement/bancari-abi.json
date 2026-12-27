@@ -105,8 +105,9 @@
         "capability": "seniority"
       },
       {
-        "kind": "warning",
-        "text": "Art. 41 c. 4, signed coordinated PDF p. 112: 'Nell'ipotesi di recesso ad iniziativa dell'impresa dette competenze devono essere corrisposte sino alla fine del mese in corso.' A trial of work_rules.probation_exit.whole_month with the ABI by_hourly absence divisor paid EUR 2,178.67 instead of EUR 2,742.34 on a 3A1 dismissal on 10 March 2026. A full month must pay the monthly table rather than only 22 weekday daily rates; no probation_exit rule is installed until that is fixed. The signed source is https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
+        "kind": "missing",
+        "text": "Art. 41 c. 4, signed coordinated PDF p. 112: 'Nell'ipotesi di recesso ad iniziativa dell'impresa dette competenze devono essere corrisposte sino alla fine del mese in corso.' A trial of work_rules.probation_exit.whole_month with the ABI by_hourly absence divisor paid EUR 2,178.67 instead of EUR 2,742.34 on a 3A1 dismissal on 10 March 2026. A full month must pay the monthly table rather than only 22 weekday daily rates; no probation_exit rule is installed until that is fixed. The signed source is https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76).",
+        "capability": "base_salary"
       }
     ]
   },
@@ -370,21 +371,31 @@
       "employer_rate": "0.00133",
       "employee_rate": "0.00067",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "inps-circolare-90-2015",
-            "title": "INPS Circolare n. 90 del 6 maggio 2015, Fondo di solidarietà del personale del credito (D.I. 83486/2014)",
-            "kind": "inps_circolare",
-            "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%2090%20del%2006-05-2015.pdf",
-            "published_on": "2015-05-06"
+            "document_id": "cnel-221747",
+            "title": "Signed ABI coordinated CCNL, 14 July 2025",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76",
+            "published_on": "2025-07-14"
           },
-          "page": "11",
-          "section": "C. Finanziamento, punto 1, lett. a",
-          "quote": "a) contributo ordinario dello 0,20% (di cui lo 0,133% a carico del datore di lavoro e lo 0,067% a carico dei lavoratori) calcolato sulla retribuzione imponibile ai fini previdenziali di tutti i lavoratori dipendenti con contratto a tempo indeterminato, compresi i dirigenti"
+          "page": "321",
+          "section": "Annex 10 art. 6 c. 1(a)",
+          "quote": "un contributo ordinario deilo 0,2%, di cui due terzi a\ncarico del datore di lavoro e un terzo a carico dei\nlavoratori, calcolato sulla retribuzione imponibile ai\nfini previdenziali di tutti i lavoratori dipendenti,\ncompresi i dirigenti, con contratto a tempo\nindeterminato;"
         },
-        "transformation": "0.133% employer and 0.067% worker of the INPS taxable pay of every permanent worker.",
-        "note": "PDF sha256 17165601e0b65710bd79220f09f88b184c320b0347a2662dedb276a26ff951f0. Still in force in 2026: INPS bilancio preventivo 2026, cap. 31, p. 7 (https://servizi2.inps.it/servizi/ProvvedimentiFE/ProvvedimentiCDA/DownloadDocumentazioneAggiuntiva/326?nomefile=x.pdf, sha256 87277ac7102951e8ab702a24f08c30bec03c6e9538676c7b9156d37b5c787eb4): 'dal contributo ordinario (0,20 %) ripartito tra datore di lavoro e lavoratore nella misura rispettivamente, di due terzi (pari allo 0,133%) ed un terzo (pari allo 0,067%)'. Apprentices included: an apprenticeship is 'un contratto di lavoro a tempo indeterminato' (D.Lgs. 81/2015 art. 41 c. 1, Normattiva, read on 2026-10-10); fixed-term workers excluded. Only the ordinary contribution is modelled: the additional contribution due when the fund pays a benefit and the straordinario contribution of the employers that use the assegno straordinario are not."
+        "transformation": "Ordinary 0.2% on pension-taxable pay for permanent employees including managers: two thirds employer and one third worker. Rounded rates 0.133% and 0.067%. Additional employer contributions on fund benefits are not covered by this rule. Verify separately when the proposed annex amendment becomes legally effective.",
+        "note": "PDF sha256 17165601e0b65710bd79220f09f88b184c320b0347a2662dedb276a26ff951f0. Still in force in 2026: INPS bilancio preventivo 2026, cap. 31, p. 7 (https://servizi2.inps.it/servizi/ProvvedimentiFE/ProvvedimentiCDA/DownloadDocumentazioneAggiuntiva/326?nomefile=x.pdf, sha256 87277ac7102951e8ab702a24f08c30bec03c6e9538676c7b9156d37b5c787eb4): 'dal contributo ordinario (0,20 %) ripartito tra datore di lavoro e lavoratore nella misura rispettivamente, di due terzi (pari allo 0,133%) ed un terzo (pari allo 0,067%)'. Apprentices included: an apprenticeship is 'un contratto di lavoro a tempo indeterminato' (D.Lgs. 81/2015 art. 41 c. 1, Normattiva, read on 2026-10-10); fixed-term workers excluded. Only the ordinary contribution is modelled: the additional contribution due when the fund pays a benefit and the straordinario contribution of the employers that use the assegno straordinario are not.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-27T17:57:29+01:00",
+          "effective_from": "2023-11-23",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T17:57:29+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-gpt-6-sol-signed-fund"
+        }
       }
     },
     "accrual_rule": {
@@ -1893,7 +1904,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "8f1623d20b159838e701148ad666c76d4792b594ddaffcc658d1d7220d18395b",
+    "source_hash": "00cd871138493c95d6653d122a4a86da1fc15555a17363fb0191ab0391270f8a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4940,6 +4951,27 @@
           "A whole-month dismissal cannot use by_hourly weekday proration: observed EUR 2,178.67 instead of the full signed March 2026 3A1 table of EUR 2,742.34. Keep the row absent."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-signed-fund",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "parameters.solidarity_fund"
+        ],
+        "scope": "Compared ordinary contribution split in signed annex 10 art. 6, p. 321 at 2026-12-27T17:57:29+01:00; amendment commencement still to verify.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "0.2% ordinary contribution with 2/3 employer and 1/3 employee on pension-taxable pay of permanent workers; old provenance was from an external circular. Additional employer contribution remains open."
+        ],
+        "outcome": "corrected"
       }
     ]
   }
