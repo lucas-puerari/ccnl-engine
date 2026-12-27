@@ -1581,11 +1581,13 @@
         "section": "Art. 64, PDF p. 94"
       },
       "discriminant": "unpaid office leave with seniority accruing except for thirteenth and ferie",
-      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.absence_rules.reasons",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed base Art. 64, PDF p. 94: 'Durante l'aspettativa non compete retribuzione alcuna, mentre decorre l'anzianità (non però agli effetti della tredicesima mensilità e del godimento delle ferie), fino ad una durata massima di 2 anni, prolungata a 3'. Unlike Art. 35 unpaid personal leave, service is retained for seniority except the thirteenth and ferie. Test no pay and separate accrual, including scatti and permits; do not model this as a generic unpaid leave that erases all service. EUR 137.06 for one unearned monthly twelfth at level I on the minimum and EUR 30 result substitute: (1614.73 + 30)/12."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_office_leave_text.py::test_office_leave_has_no_pay_or_ferie_but_keeps_service"
+      ],
+      "remediation": "Art. 64, signed base PDF p. 94: 'Durante l'aspettativa non compete retribuzione alcuna, mentre decorre l'anzianità (non però agli effetti della tredicesima mensilità e del godimento delle ferie)'. Named leave deducts the whole pay, suspends 13th and ferie accrual but retains seniority; caller verifies the two/three-year duration and eligibility. For a full month at level I in January 2026, EUR 1,644.73 unpaid and 20/12 = 1.6667 ferie days unearned."
     },
     {
       "id": "worker_category_apprentice",
