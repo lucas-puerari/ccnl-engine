@@ -1592,7 +1592,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_and_rol_left_at_resignation_are_paid",
-        "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_month_credit_requires_more_than_fifteen_days[16-105.11]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_month_credit_requires_more_than_fifteen_days[16-125.65]",
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_month_credit_requires_more_than_fifteen_days[17-0]"
       ]
     },

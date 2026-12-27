@@ -1246,9 +1246,9 @@
           }
         ],
         "findings": [
-          "Declared the 26-day divisor for ferie pay; the CCNL explicitly states only the hourly divisor 174."
+          "Corrected the initial 26-day divisor: Art. 41 explicitly equates a ferie day to eight hours, and Art. 42 divides pay by 174. The exact equivalent divisor is 21.75; a wood D ferie day pays EUR 75.39, EUR 12.32 more than at 26."
         ],
-        "outcome": "flagged"
+        "outcome": "corrected"
       }
     ]
   },
@@ -7717,7 +7717,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "bf181ea562b3671690d028d5f620cbd1549ede339b68c734a239c29c705bc64b",
+    "source_hash": "4f0d42348c9569bbcf33bb5be447bca845d4fe24359080059342e23c07845f1b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9130,7 +9130,7 @@
         }
       },
       "termination": {
-        "ferie_divisor": "26",
+        "ferie_divisor": "21.75",
         "permits_hourly": true,
         "provenance": {
           "status": "verified",
@@ -9146,7 +9146,7 @@
             "section": "Art. 41, Ferie; Art. 37, Permessi retribuiti legno; Art. 42, Determinazione della retribuzione oraria",
             "quote": "In caso di licenziamento o di dimissioni al lavoratore spetterà il pagamento delle ferie in proporzione dei dodicesimi maturati."
           },
-          "transformation": "Pay each unused accrued ferie day at the daily share of the monthly retribuzione di fatto and each unused permit hour at monthly pay divided by 174 (Art. 42, p. 37). DECLARED READING: the text does not state a divisor for a full ferie day: use 26, the lower worker-favourable deduction and standard daily share. One unused day at wood D tabular salary EUR 1,639.71 therefore pays EUR 63.07. The permit hours use the stated 174 divisor, EUR 9.42 per hour at wood D. DECLARED READING: on termination the unused ROL is paid immediately rather than withheld until the following January under Art. 37; at wood D the January accrued 16/12 hours plus one carried hour pays EUR 21.99. Art. 36 establishes the same twelfths for dismissed and resigning workers for the 32 ex-festivity hours.",
+          "transformation": "Pay each unused accrued ferie day as eight hours of the factual monthly pay divided by 174: Art. 41 makes a ferie day eight hours and Art. 42 fixes the hourly divisor. The equivalent daily divisor is 174 / 8 = 21.75, not an unsourced 26, so one unused day at wood D tabular salary EUR 1,639.71 pays EUR 75.39. Pay each permit hour at monthly pay divided by 174. DECLARED READING: on termination pay unused ROL immediately rather than withholding it until the following January under Art. 37; at wood D January accrued 16/12 hours plus one carried hour pays EUR 21.99. Art. 36 establishes the same twelfths for dismissed and resigning workers for the 32 ex-festivity hours.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",

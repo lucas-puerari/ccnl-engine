@@ -1,7 +1,7 @@
 """2014 signed CCNL art. 41 PDF p. 37, ferie left upon termination.
 
 Wood D, EUR 1,639.71 tabular pay, one unused old day plus 20 / 12
-new days gives 2 2/3 days: 2 2/3 x 1,639.71 / 26 = EUR 168.18.
+new days gives 2 2/3 days: 2 2/3 x 8 x 1,639.71 / 174 = EUR 201.04.
 One old ROL hour plus 16 / 12 new hours gives 2 1/3 hours:
 2 1/3 x 1,639.71 / 174 = EUR 21.99 (Art. 42, p. 37).
 """
@@ -40,11 +40,11 @@ def test_ferie_and_rol_left_at_resignation_are_paid() -> None:
         for item in paid.pay_items
         if item.item_id.startswith("leave_")
     }
-    assert amounts["ferie"] == Decimal("168.18")
+    assert amounts["ferie"] == Decimal("201.04")
     assert amounts["rol"] == Decimal("21.99")
 
 
-@pytest.mark.parametrize(("hired", "expected"), [(16, "105.11"), (17, "0")])
+@pytest.mark.parametrize(("hired", "expected"), [(16, "125.65"), (17, "0")])
 def test_ferie_month_credit_requires_more_than_fifteen_days(
     hired: int, expected: str
 ) -> None:
