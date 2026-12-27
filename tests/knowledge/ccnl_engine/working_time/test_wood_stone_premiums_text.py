@@ -221,6 +221,23 @@ def test_wood_night_holiday_overtime_sixty_percent() -> None:
     assert _difference("5", stone) == Decimal("14.82")
 
 
+def test_wood_night_hours_41_to_44_declared_reading() -> None:
+    """Arts. 27/29 pp. 31-32: 41-44 are 25%, not 'straordinario'.
+
+    DECLARED worker-favourable reading: night work at that threshold
+    takes the 50% night-overtime band (EUR 14.14 per D hour) instead of
+    the 35% ordinary night band (EUR 12.72): EUR 1.42 difference.
+    Caller must identify the night and weekly hours actually worked.
+    """
+    event = OvertimeEvent(
+        _DAY,
+        hours=Decimal(1),
+        kind=OvertimeKind.NIGHT,
+        weekly_hours_before=Decimal(40),
+    )
+    assert _difference("D", event) == Decimal("14.14")
+
+
 def test_wood_weekday_overtime() -> None:
     """Art. 29: 8 * (1639.71 / 174) * 1.28 = EUR 96.50."""
     assert _difference("D", OvertimeEvent(_DAY, hours=Decimal(8))) == Decimal("96.50")

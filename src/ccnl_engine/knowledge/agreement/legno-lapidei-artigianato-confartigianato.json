@@ -853,7 +853,8 @@
           "2014 CCNL PDF p. 31 art. 27 specifies 25% for wood hours 41 to 44, distinct from art. 29 ordinary 28%; the missing tier is still open.",
           "2014 CCNL PDF p. 18 art. 18 states the employer SAN.ARTI. contribution of EUR 10.42 per month; 2022 renewal p. 2 incorporates an unavailable 2021 bilateral accord, so current bilateral amounts are unknown.",
           "Art. 27 PDF p. 31 states a 25% premium for the first four hours beyond 40 in wood; art. 29 p. 32 returns to 28% for other ordinary overtime. Art. 29 bis p. 32 states 12% for festive work with compensatory rest in stone. Added and tested distinct sector bands.",
-          "Checked: wood D and stone 5 January 2026 ordinary night and shift-night premiums; wood D and stone 5 Sunday on weekly rest-day premiums; wood D weekday overtime at 28%; stone 5 sixth-day first two and subsequent two overtime hours; 40-hour standard and half-time minimum for wood D and stone 5; employer-to-fund payments separated from employee pay; wood D weekday hours 41 to 44 at 25% and above 44 at 28%, stone 5 control at 28%; stone 5 festive work with compensatory rest at 12%, separate from Sunday on the weekly rest day."
+          "Checked: wood D and stone 5 January 2026 ordinary night and shift-night premiums; wood D and stone 5 Sunday on weekly rest-day premiums; wood D weekday overtime at 28%; stone 5 sixth-day first two and subsequent two overtime hours; 40-hour standard and half-time minimum for wood D and stone 5; employer-to-fund payments separated from employee pay; wood D weekday hours 41 to 44 at 25% and above 44 at 28%, stone 5 control at 28%; stone 5 festive work with compensatory rest at 12%, separate from Sunday on the weekly rest day.",
+          "Re-read complete 2014 arts. 27 p. 31 and 29 p. 32: art. 27 calls hours 41-44 'in aggiunta alla normale retribuzione' with 25%; art. 29 defines overtime only above that limit, and lists 35% night and 50% night overtime, 60% holiday night overtime. DECLARED worker-favourable reading for a night hour 41-44: retain the 50% night-overtime band (wood D EUR 14.14) against literal ordinary-night 35% (EUR 12.72), difference EUR 1.42/hour; do not combine 25% and 50% or apply the ordinary weekday 25% to this night hour. Night holiday overtime 60% is already derived (EUR 15.08 vs formerly manual 50% EUR 14.14); only wood has this line, stone caller supplies its combined rate. Repeated row 25l follows the same clause."
         ],
         "outcome": "flagged"
       },
@@ -9322,7 +9323,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "90e236cac007a459498780cee36a48e0977d0cf6c5974046ddbcb72a854eb6f1",
+    "source_hash": "55bffa1653071734042fa43afcf87a60fbd3efaf078ad63f31e7d0e94a8990c9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
