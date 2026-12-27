@@ -154,6 +154,12 @@ class YearTreatment:
         ordinary = (
             self.limit_of(band) if band is not None else self.rules.max_duration_days
         )
+        if self.episode.serious_illness:
+            kind = self.episode.serious_illness_kind
+            if kind is SeriousIllnessKind.CERTIFIED_LISTED_GRAVE_PATHOLOGY:
+                ordinary = self.rules.other_serious_comporto_days or ordinary
+            if kind is SeriousIllnessKind.CERTIFIED_RELATED_LIFE_SAVING_THERAPY:
+                ordinary = self.rules.therapy_comporto_days or ordinary
         return disability_limit(
             ordinary, self.worker.disabled, self.rules.disabled_comporto_days
         )
@@ -165,6 +171,17 @@ class YearTreatment:
             The qualifying limit, otherwise the ordinary limit.
         """
         kind = self.episode.serious_illness_kind
+        if self.episode.serious_illness:
+            if (
+                kind is SeriousIllnessKind.CERTIFIED_LISTED_GRAVE_PATHOLOGY
+                and self.rules.other_serious_comporto_days is not None
+            ):
+                return self.rules.other_serious_comporto_days
+            if (
+                kind is SeriousIllnessKind.CERTIFIED_RELATED_LIFE_SAVING_THERAPY
+                and self.rules.therapy_comporto_days is not None
+            ):
+                return self.rules.therapy_comporto_days
         if band.oncological_comporto_days is None:  # Studi: the stated illness
             serious = bool(self.episode.serious_illness)
         elif kind is SeriousIllnessKind.ONCOLOGICAL:  # ABI c. 5

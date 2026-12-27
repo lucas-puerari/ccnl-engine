@@ -971,14 +971,18 @@
       "variant": "serious_illness",
       "source": {
         "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
-        "section": "Art. 49, comporto grave infermità"
+        "section": "Art. 49, 2014 p. 50; 2022 renewal p. 7"
       },
       "discriminant": "serious_illness",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.sickness_rules.serious_day_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.sickness_rules.serious_therapy_provenance",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement extended 12-month job preservation and do not substitute the unsupported 50% late-sickness band."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_serious_text.py::test_2022_therapy_late_pay_and_2014_other_grave_comporto[legno-0.34]",
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_serious_text.py::test_2022_therapy_late_pay_and_2014_other_grave_comporto[lapidei-0.45]",
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_serious_text.py::test_2022_certified_therapy_includes_apprentices[legno]",
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_serious_text.py::test_2022_certified_therapy_includes_apprentices[lapidei]"
+      ]
     },
     {
       "id": "sickness_stone_impiegati",

@@ -181,6 +181,11 @@ class SicknessRules(BaseModel):
     day_bands: tuple[SicknessDayBand, ...] = Field(default=())
     entitlement: SicknessEntitlement | None = None
     serious_day_bands: tuple[SicknessDayBand, ...] = Field(default=())
+    serious_therapy_only: bool = False
+    other_serious_comporto_days: int | None = Field(default=None, ge=1)
+    therapy_comporto_days: int | None = Field(default=None, ge=1)
+    other_serious_provenance: RuleProvenance | None = None
+    serious_therapy_provenance: RuleProvenance | None = None
     excluded_treatment_days: bool = False
     comporto_calendar_year: bool = False
     integration_year_days: int | None = Field(default=None, ge=1)
