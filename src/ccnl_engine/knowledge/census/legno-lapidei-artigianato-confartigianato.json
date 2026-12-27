@@ -2243,7 +2243,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_wood_stone_digital_training_text.py::test_paid_digital_training_keeps_month_whole"
       ],
-      "remediation": "Art. 61, 2022 renewal PDF p. 6: \"A tal riguardo saranno riconosciute a ciascun lavoratore 8 ore di formazione da esercitare entro la\nscadenza del c.c.n.l. {31 dicembre 2022) per percorsi di alfabetizzazione digitale da effettuare\ndurante l’orario di lavoro.\" Paid hours remain in monthly gross; 2026 illustration only, 2022 minimum unavailable."
+      "remediation": "Art. 61, 2022 renewal PDF p. 6: \"A tal riguardo saranno riconosciute a ciascun lavoratore 8 ore di formazione da esercitare entro la\nscadenza del c.c.n.l. {31 dicembre 2022) per percorsi di alfabetizzazione digitale da effettuare\ndurante l'orario di lavoro.\" Paid hours remain in monthly gross; 2026 illustration only, 2022 minimum unavailable."
     },
     {
       "id": "reinsertion_sickness_70_days_2018",
@@ -2258,7 +2258,7 @@
       "calculation": "sickness",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "NOTICE: New reinsertion article, 2018 renewal PDF p. 20: \"E’ previsto per il lavoratore assunto con tale contratto un periodo di conservazione del posto di lavoro pari\na giorni 70, da computarsi per sommatoria nel caso di più periodi di malattia. Nell’ambito di detto periodo\nl’azienda erogherà un trattamento economico eguale a quello spettante per i dipendenti di eguale qualifica\n(operai e impiegati).\" The engine cannot select a comporto from the reinsertion contract type; enforce 70 cumulative days and equal-category sick pay outside payroll (coverage.notes). Ordinary 365 days instead of 70 is 295 days too long. At wood D January 2026 a full additional month at the contractual minimum is EUR 1,639.71 before INPS offsets."
+      "remediation": "NOTICE: New reinsertion article, 2018 renewal PDF p. 20: \"E’ previsto per il lavoratore assunto con tale contratto un periodo di conservazione del posto di lavoro pari\na giorni 70, da computarsi per sommatoria nel caso di più periodi di malattia. Nell'ambito di detto periodo\nl'azienda erogherà un trattamento economico eguale a quello spettante per i dipendenti di eguale qualifica\n(operai e impiegati).\" The engine cannot select a comporto from the reinsertion contract type; enforce 70 cumulative days and equal-category sick pay outside payroll (coverage.notes). Ordinary 365 days instead of 70 is 295 days too long. At wood D January 2026 a full additional month at the contractual minimum is EUR 1,639.71 before INPS offsets."
     }
   ]
 }
