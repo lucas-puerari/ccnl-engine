@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "61ac5e2e2a6323cbe14a587de23df45d3c2b6a5eac2985b465cc25c1012c22d2",
+    "source_hash": "d0a2657de5689df742e0f5adb755da5bb12be90312e7a3aad25214ba4acdb8b3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2364,7 +2364,7 @@
               },
               "page": "273",
               "section": "Art. 115 c. 3",
-              "quote": "Il lavoro compiuto in giorno prestabilito per il riposo dà diritto —- oltre al riposo compensativo — ad un compenso pari alla paga oraria calcolata come all’art. 114, maggiorata del 25%"
+              "quote": "ad un\ncompenso pari alla paga oraria calcolata come all’art.\n114, maggiorata del 25%"
             },
             "transformation": "For ordinary work on the weekly rest day pay hourly base plus 25% and grant compensatory rest.",
             "extraction": {
@@ -2413,7 +2413,7 @@
               },
               "page": "273",
               "section": "Art. 115 c. 4",
-              "quote": "Per ogni ora di prestazione effettuata nella giornata di domenica, nei casi in cui detta giornata non coincida con quella destinata al riposo settimanale, alla lavoratrice/lavoratore spetta un compenso pari al 20% della paga oraria."
+              "quote": "compenso pari al 20% della\npaga oraria."
             },
             "transformation": "For ordinary Sunday work that is not on the weekly rest day pay a 20% hourly premium only.",
             "extraction": {
@@ -2462,7 +2462,7 @@
               },
               "page": "273",
               "section": "Art. 115 c. 5",
-              "quote": "Nei casi di prestazione in giorni festivi infrasettimanali, la lavoratrice/lavoratore può chiedere di fruire, compatibilmente con le esigenze di servizio, di un corrispondente permesso, in sostituzione del compenso pari alla paga oraria, calcolato come all’art. 114, maggiorata del 30%."
+              "quote": "alla paga oraria, calcolato come all’art. 114, maggiorata\ndel 30%."
             },
             "transformation": "For ordinary holiday work pay hourly base plus 30%, unless the worker elects corresponding paid leave instead.",
             "extraction": {
@@ -2595,7 +2595,7 @@
               },
               "page": "273",
               "section": "Art. 115 c. 3",
-              "quote": "Il lavoro compiuto in giorno prestabilito per il riposo dà diritto —- oltre al riposo compensativo — ad un compenso pari alla paga oraria calcolata come all’art. 114, maggiorata del 25%"
+              "quote": "ad un\ncompenso pari alla paga oraria calcolata come all’art.\n114, maggiorata del 25%"
             },
             "transformation": "For ordinary work on the weekly rest day pay hourly base plus 25% and grant compensatory rest.",
             "extraction": {
@@ -2643,7 +2643,7 @@
               },
               "page": "273",
               "section": "Art. 115 c. 4",
-              "quote": "Per ogni ora di prestazione effettuata nella giornata di domenica, nei casi in cui detta giornata non coincida con quella destinata al riposo settimanale, alla lavoratrice/lavoratore spetta un compenso pari al 20% della paga oraria."
+              "quote": "compenso pari al 20% della\npaga oraria."
             },
             "transformation": "For ordinary Sunday work that is not on the weekly rest day pay a 20% hourly premium only.",
             "extraction": {
@@ -2691,7 +2691,7 @@
               },
               "page": "273",
               "section": "Art. 115 c. 5",
-              "quote": "Nei casi di prestazione in giorni festivi infrasettimanali, la lavoratrice/lavoratore può chiedere di fruire, compatibilmente con le esigenze di servizio, di un corrispondente permesso, in sostituzione del compenso pari alla paga oraria, calcolato come all’art. 114, maggiorata del 30%."
+              "quote": "alla paga oraria, calcolato come all’art. 114, maggiorata\ndel 30%."
             },
             "transformation": "For ordinary holiday work pay hourly base plus 30%, unless the worker elects corresponding paid leave instead.",
             "extraction": {
