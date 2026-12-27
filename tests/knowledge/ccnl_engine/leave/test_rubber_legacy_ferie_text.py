@@ -1,0 +1,55 @@
+"""Signed base Art. 16, PDF pp. 42-43: legacy groups 1 and 2.
+
+An employee hired before 31 March 1996 who has completed 18 years
+keeps five weeks plus 2.5 days, or 27.5 working days a year. A January
+2026 accrual is 27.5/12 days; a 31 March 1996 hire does not qualify.
+The ordinary twenty days give 20/12 days for the same month.
+"""
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine import Employment
+from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.inputs import NoPensionFund, Permanent
+from ccnl_engine.leave.types import LeaveBucket
+from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
+from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
+from tests.knowledge.ccnl_engine.support import regular_period
+
+pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
+
+
+@pytest.mark.parametrize(
+    ("hire_date", "roles", "days"),
+    [
+        (date(1996, 3, 30), frozenset({"gruppi_1_2"}), "27.5"),
+        (date(1996, 3, 31), frozenset({"gruppi_1_2"}), "20"),
+        (date(1996, 3, 30), frozenset(), "20"),
+    ],
+    ids=["legacy-group", "hired-on-cutoff", "other-group"],
+)
+def test_legacy_entitlement_accrues_in_january(
+    hire_date: date, roles: frozenset[str], days: str
+) -> None:
+    """The hire boundary is exclusive and the groups must be stated."""
+    employment = Employment(
+        ccnl_id="gomma-plastica-federazione-gomma-plastica",
+        level_code="C",
+        seniority=SeniorityFact.since(hire_date, SenioritySource.EMPLOYER_RECORDS),
+        employment_period=EmploymentPeriod(hire_date, None),
+        roles=roles,
+        tfr_fund=no_tfr_fund(2026),
+        tfr_treasury_fund=False,
+        contract_type=Permanent(),
+        pension_fund=NoPensionFund(),
+    )
+    result = regular_period(employment=employment)
+    (ferie,) = (
+        balance
+        for balance in result.closing_state.accrual.leave.balances
+        if balance.bucket is LeaveBucket.FERIE
+    )
+    assert Decimal(ferie.accrued_twelfths) == Decimal(days)

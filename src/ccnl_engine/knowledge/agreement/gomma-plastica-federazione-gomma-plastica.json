@@ -1031,6 +1031,28 @@
           "Art. 9 c. 3: 'I riposi di cui al comma 1 del presente articolo saranno riproporzionati qualora nel corso dell’anno si verifichino i seguenti casi: assunzione, risoluzione del rapporto di lavoro, assenze non retribuite, sospensione del rapporto di lavoro con l'intervento della Cassa integrazione guadagni.' The text has no express permit settlement price: declared worker-favourable reading pays remaining hours at /173 rather than forfeiting EUR 298.68 for 32 ex-festivita hours at I."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-legacy-ferie",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T14:46:18+01:00 with signed base Art. 16 c. 9 and Norma transitoria, PDF pp. 42-43.",
+        "checked": [
+          "work_rules.hire_cohorts.0.annual_leave_days",
+          "work_rules.hire_cohorts.0.hired_until"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Art. 16 Norma transitoria, PDF pp. 42-43: 'assunti precedentemente al 31.3.1996, al compimento del 18mo anno di anzianità' and 'pari a 27,5 giorni lavorativi'. For a hire on 30 March 1996 or earlier, all 18 years have elapsed by 2020; a hire on 31 March does not qualify. Group 1 or 2 must be supplied as an employment role. This does not close the open row for the other seniority tiers or termination."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -5042,7 +5064,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "52dd242c139aac7576203be857119c3a3b75f8dce43f678cf50ac2c880220a12",
+    "source_hash": "53161a43a6c15543594deb052d886f0efbec9fc26af57055fe2f946385d8f11f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7672,6 +7694,39 @@
         }
       ]
     },
+    "hire_cohorts": [
+      {
+        "hired_until": "1996-03-30",
+        "annual_leave_days": "27.5",
+        "annual_leave_role": "gruppi_1_2",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b371-138012",
+              "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+              "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+            },
+            "page": "42-43",
+            "section": "Art. 16, Norma transitoria",
+            "quote": "I lavoratori di cui ai Gruppi 1) e 2) dell'art. 4, assunti precedentemente al 31.3.1996, al compimento del 18mo anno di anzianità, hanno diritto a 5 settimane e 2,5 giorni di ferie (pari a 27,5 giorni lavorativi)."
+          },
+          "transformation": "Workers hired strictly before 31 March 1996 in groups 1 and 2 have completed 18 years by the start of the signed agreement. Match the hire date through 30 March 1996 inclusive and require the stated group role; replace the ordinary annual entitlement with 27.5 working days. The group must be stated by the caller because the level alone does not distinguish the groups. The other group and seniority tiers remain open.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T14:46:18+01:00",
+            "effective_from": "2020-09-16",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T14:46:18+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-rubber-legacy-ferie"
+          }
+        }
+      }
+    ],
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
