@@ -17,7 +17,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_overtime_banking_and_annual_leave"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 23 when the text changes."
     },
     {
       "id": "base_salary_daily_divisor",
@@ -34,7 +34,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 31 when the text changes."
     },
     {
       "id": "base_salary_first_employment",
@@ -53,7 +53,7 @@
         "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_first_employment_fifteen_months[6-973.78]",
         "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_first_employment_fifteen_months[11-1095.51]"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 12 when the text changes."
     },
     {
       "id": "base_salary_higher_duties",
@@ -87,7 +87,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 31 when the text changes."
     },
     {
       "id": "base_salary_national_2024",
@@ -104,7 +104,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_national_minimum_and_biennial_increment[6-1217.23-22.21]"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 31, Tab. 1 when the text changes."
     },
     {
       "id": "base_salary_territorial_minimum",
@@ -151,7 +151,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_contractual_bilateral_contribution_from_recorded_source"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 67 when the text changes."
     },
     {
       "id": "board_lodging_territorial_withholdings",
@@ -203,6 +203,92 @@
       "remediation": "Recheck exact values against the signed text and linked test."
     },
     {
+      "id": "enpaia_injury_all_ages",
+      "institute": "contributions",
+      "variant": "all_ages",
+      "source": {
+        "document_id": "enpaia-manuale-contributi-2025-10",
+        "section": "11. Aliquote, printed p. 8"
+      },
+      "discriminant": "all_ages",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "calculation": "occupational_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month"
+      ],
+      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
+    },
+    {
+      "id": "enpaia_pension_before_65",
+      "institute": "contributions",
+      "variant": "before_65",
+      "source": {
+        "document_id": "enpaia-manuale-contributi-2025-10",
+        "section": "11. Aliquote, printed p. 8"
+      },
+      "discriminant": "before_65",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "calculation": "occupational_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month"
+      ],
+      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
+    },
+    {
+      "id": "enpaia_pension_from_65",
+      "institute": "contributions",
+      "variant": "from_65",
+      "source": {
+        "document_id": "enpaia-manuale-contributi-2025-10",
+        "section": "11. Aliquote, printed p. 8"
+      },
+      "discriminant": "from_65",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "calculation": "occupational_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_age_limit"
+      ],
+      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
+    },
+    {
+      "id": "enpaia_surcharge_on_contributions",
+      "institute": "contributions",
+      "variant": "on_contributions",
+      "source": {
+        "document_id": "enpaia-manuale-contributi-2025-10",
+        "section": "11. Aliquote, printed p. 8"
+      },
+      "discriminant": "on_contributions",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "calculation": "occupational_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month"
+      ],
+      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
+    },
+    {
+      "id": "enpaia_tfr_fund_replaces_cost",
+      "institute": "contributions",
+      "variant": "fund_replaces_cost",
+      "source": {
+        "document_id": "enpaia-manuale-contributi-2025-10",
+        "section": "11. Aliquote, printed p. 8"
+      },
+      "discriminant": "fund_replaces_cost",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "calculation": "occupational_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month",
+        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_tfr_cannot_go_to_a_pension_fund"
+      ],
+      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
+    },
+    {
       "id": "fixed_allowance_cashier",
       "institute": "fixed_allowance",
       "variant": "cashier",
@@ -249,7 +335,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_quadri_function_allowance_on_regular_and_extra_month"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 18 lett. b when the text changes."
     },
     {
       "id": "fourteenth_month_impiegati",
@@ -267,7 +353,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines",
         "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_leaver_at_end_of_fourteenth_year_receives_all_twelve_twelfths"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 35 when the text changes."
     },
     {
       "id": "health_funds_fia",
@@ -301,7 +387,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_agri_staff_maternity_text.py::test_mandatory_maternity_top_up_reaches_full_pay"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 40 lett. c when the text changes."
     },
     {
       "id": "night_work_holiday",
@@ -318,7 +404,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_holiday_night_premium"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 20 when the text changes."
     },
     {
       "id": "night_work_ordinary",
@@ -352,7 +438,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_bank_pays_only_the_premium"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 20, PDF p. 27 when the text changes."
     },
     {
       "id": "overtime_holiday",
@@ -542,7 +628,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[elastica_aumento-None-1-8.28]",
         "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[elastica_collocazione-None-1-1.08]"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 11 when the text changes."
     },
     {
       "id": "part_time_proportional",
@@ -559,7 +645,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_half_time_monthly_pay_is_proportional"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 11 when the text changes."
     },
     {
       "id": "part_time_supplemental_hours",
@@ -577,7 +663,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[supplementare-249-2-18.01]",
         "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[supplementare-250-4-38.89]"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 11 when the text changes."
     },
     {
       "id": "seniority_biennial",
@@ -592,9 +678,10 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_an_apprentice_has_the_increment_of_the_level",
         "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_national_minimum_and_biennial_increment[6-1217.23-22.21]"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 34 when the text changes."
     },
     {
       "id": "seniority_conventional_war",
@@ -628,7 +715,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_notice_and_sickness_thresholds"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 39 lett. A when the text changes."
     },
     {
       "id": "sunday_holiday_sunday",
@@ -645,7 +732,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_sunday_national_holidays_are_a_closed_list"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 21 when the text changes."
     },
     {
       "id": "sunday_holiday_suppressed_festivals",
@@ -679,7 +766,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_work_on_weekday_holiday_is_paid_in_addition_to_monthly_pay"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 22 when the text changes."
     },
     {
       "id": "termination_notice_from_2012",
@@ -747,7 +834,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_notice_and_sickness_thresholds"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 51 when the text changes."
     },
     {
       "id": "termination_tfr_post_1982",
@@ -764,7 +851,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_tfr_accrues_after_june_1982"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 54 when the text changes."
     },
     {
       "id": "termination_tfr_pre_1982",
@@ -796,7 +883,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_divisors_and_extra_month_deadlines"
       ],
-      "remediation": ""
+      "remediation": "Recheck Art. 35 when the text changes."
     },
     {
       "id": "travel_allowance_domestic",
@@ -896,7 +983,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_first_level_apprentice_work_and_training[qualifica-3-0.55]"
       ],
-      "remediation": ""
+      "remediation": "Recheck Allegato F, punto 4 when the text changes."
     },
     {
       "id": "worker_category_first_level_70",
@@ -913,7 +1000,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_first_level_apprentice_work_and_training[diploma-5-0.70]"
       ],
-      "remediation": ""
+      "remediation": "Recheck Allegato F, punto 4 when the text changes."
     },
     {
       "id": "worker_category_level_one",
@@ -960,7 +1047,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_professional_apprentice_three_periods[6-1217.23]"
       ],
-      "remediation": ""
+      "remediation": "Recheck Allegato E when the text changes."
     },
     {
       "id": "worker_category_seasonal_apprentice",
@@ -977,7 +1064,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_seasonal_apprentice_fourth_category_floor"
       ],
-      "remediation": ""
+      "remediation": "Recheck Allegato E when the text changes."
     },
     {
       "id": "working_hours_standard",
@@ -1010,92 +1097,6 @@
         "tests/knowledge/ccnl_engine/absence/test_agri_staff_injury_text.py::test_enpaia_bands"
       ],
       "remediation": "Art. 39 B: ENPAIA 80% days 4-90 and 100% thereafter; employer bears days 1-3 and remaining 20%, advances insurer share. See declared reading in coverage.notes for tax, recovery and ratei."
-    },
-    {
-      "id": "enpaia_pension_before_65",
-      "institute": "contributions",
-      "variant": "before_65",
-      "source": {
-        "document_id": "enpaia-manuale-contributi-2025-10",
-        "section": "11. Aliquote, printed p. 8"
-      },
-      "discriminant": "before_65",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
-      "calculation": "occupational_fund",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month"
-      ],
-      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
-    },
-    {
-      "id": "enpaia_pension_from_65",
-      "institute": "contributions",
-      "variant": "from_65",
-      "source": {
-        "document_id": "enpaia-manuale-contributi-2025-10",
-        "section": "11. Aliquote, printed p. 8"
-      },
-      "discriminant": "from_65",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
-      "calculation": "occupational_fund",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_age_limit"
-      ],
-      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
-    },
-    {
-      "id": "enpaia_injury_all_ages",
-      "institute": "contributions",
-      "variant": "all_ages",
-      "source": {
-        "document_id": "enpaia-manuale-contributi-2025-10",
-        "section": "11. Aliquote, printed p. 8"
-      },
-      "discriminant": "all_ages",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
-      "calculation": "occupational_fund",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month"
-      ],
-      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
-    },
-    {
-      "id": "enpaia_tfr_fund_replaces_cost",
-      "institute": "contributions",
-      "variant": "fund_replaces_cost",
-      "source": {
-        "document_id": "enpaia-manuale-contributi-2025-10",
-        "section": "11. Aliquote, printed p. 8"
-      },
-      "discriminant": "fund_replaces_cost",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
-      "calculation": "occupational_fund",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month",
-        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_tfr_cannot_go_to_a_pension_fund"
-      ],
-      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
-    },
-    {
-      "id": "enpaia_surcharge_on_contributions",
-      "institute": "contributions",
-      "variant": "on_contributions",
-      "source": {
-        "document_id": "enpaia-manuale-contributi-2025-10",
-        "section": "11. Aliquote, printed p. 8"
-      },
-      "discriminant": "on_contributions",
-      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
-      "calculation": "occupational_fund",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month"
-      ],
-      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
     }
   ]
 }

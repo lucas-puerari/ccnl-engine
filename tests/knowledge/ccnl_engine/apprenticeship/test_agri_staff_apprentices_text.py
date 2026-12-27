@@ -32,7 +32,9 @@ from ccnl_engine.inputs import (
 pytestmark = pytest.mark.census("impiegati-tecnici-agricoli")
 
 
-def _gross(level: str, apprentice: Apprentice) -> Decimal:
+def _gross(
+    level: str, apprentice: Apprentice, hired: date = date(2025, 1, 1)
+) -> Decimal:
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 3),
@@ -41,7 +43,7 @@ def _gross(level: str, apprentice: Apprentice) -> Decimal:
                 ccnl_id="impiegati-tecnici-agricoli",
                 level_code=level,
                 contract_type=apprentice,
-                employment_period=EmploymentPeriod(date(2025, 1, 1)),
+                employment_period=EmploymentPeriod(hired),
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
             ),
@@ -58,6 +60,12 @@ def _gross(level: str, apprentice: Apprentice) -> Decimal:
 def test_professional_apprentice_three_periods(months: int, expected: str) -> None:
     """Annex E, pp. 72-73: fourth category at -2, -1, 0 levels."""
     assert _gross("4", Apprentice(months_elapsed=months)) == Decimal(expected)
+
+
+def test_an_apprentice_has_the_increment_of_the_level() -> None:
+    """Art. 34, p. 36: after two years 1335.93 + 24.79 at category 4."""
+    pay = _gross("4", Apprentice(months_elapsed=26), hired=date(2024, 1, 1))
+    assert pay == Decimal("1360.72")
 
 
 def test_seasonal_apprentice_fourth_category_floor() -> None:

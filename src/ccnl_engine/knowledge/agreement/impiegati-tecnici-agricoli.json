@@ -88,7 +88,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP. A021 specifica apprendistato professionalizzante per D.Lgs. 81/2015. Le percentuali retributive sono definite nel Piano Formativo Individuale (PFI) concordato tra le parti del singolo rapporto di lavoro e non pubblicate come tabella contrattuale. Non esiste una tabella fissa di percentuali nel testo del CCNL: l'array apprenticeship è vuoto per struttura contrattuale, non per omissione di modellazione. Analogo ai contratti pubblici dove l'apprendistato è escluso dall'ambito di applicazione. (Fonte: contratticcnl.it/ccnl/a021, leggeinchiaro.it CCNL A021.)"
+        "text": "INCREMENTS OF APPRENTICES (art. 34, PDF p. 36): 'L'impiegato, per l'anzianità di servizio prestato presso la stessa azienda, ha diritto, per ogni biennio di anzianità, ad un aumento retributivo in cifra fissa'. The text names no exception for apprentices. DECLARED READING: an apprentice has the whole increment of the level of classification, 22.21 a month at level 6 after two years."
       },
       {
         "kind": "info",
@@ -915,6 +915,29 @@
         "checked": [
           "parameters.occupational_fund"
         ]
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-apprentice-increments",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 34 for the apprentices, and the note on the apprenticeship tracks, false since they are modelled.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.seniority_increments",
+          "coverage.notes"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "The increments of the apprentices had no rule: whole, like the other workers.",
+          "A note said the agreement has no apprentice percentages: Allegato F has them and the file computes them."
+        ]
       }
     ]
   },
@@ -1237,7 +1260,8 @@
           "effective_from": "2024-07-01",
           "verification_status": "unverified"
         }
-      }
+      },
+      "apprentice_level_amount": true
     },
     "employer_funds": [
       {
@@ -2712,7 +2736,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "0fb770276195e4c64b57295ecf50b7d46dd132a22f2d6791179b4ae809879826",
+    "source_hash": "15f93375cb2ef540d37f91bd657131db58ffbdeb868175955fa4c9766b985ee9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
