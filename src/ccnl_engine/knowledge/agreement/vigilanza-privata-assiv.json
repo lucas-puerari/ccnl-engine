@@ -1652,6 +1652,28 @@
           "Two consecutively printed paragraphs (4) disagree on accrual. Worker-favourable continued accrual is EUR 244.81 for level 4 April 2026; INPS indemnity remains open."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-assiv-escort-hours",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 31 p. 40 head-escort hourly function allowance",
+        "checked": [
+          "parameters.task_allowances",
+          "census.function_allowance_escort_lead"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "The EUR 0.50 head-escort rate applies to actual service hours only at levels 4-6 and does not enter other contractual institutes. Eight hours pay EUR 4.00."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -2276,7 +2298,55 @@
           "quote": "Livello Paga Conglobata 01/06/23 Paga Conglobata 01/06/24 Paga Conglobata 01/06/25 Paga Conglobata 01/12/25 Paga Conglobata 01/04/26\nQ 2049,03 2097,24 2145,46 2184,03 2222,60\n1 1772,60 1811,89 1851,17 1882,60 1914,03\n2 1660,38 1696,09 1731,81 1760,38 1788,95\n3 1483,31 1513,31 1543,31 1567,31 1591,31\n4 1328,88 1353,88 1378,88 1398,88 1418,88\n5 1261,87 1285,44 1309,02 1327,87 1346,73\n6 1108,06 1125,92 1143,78 1158,06 1172,35"
         }
       }
-    ]
+    ],
+    "task_allowances": {
+      "valid_from": "2013-04-08",
+      "tasks": [
+        {
+          "code": "escort_lead_hours",
+          "description": "Head escort actual hours, art. 31 table B",
+          "prices": [
+            {
+              "levels": [
+                "6",
+                "5",
+                "4"
+              ],
+              "each": "0.50"
+            }
+          ],
+          "divisible": true,
+          "extra_months": false,
+          "part_time_proportionable": false,
+          "absence_relevant": false
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT, UILTUCS), copia ricercabile ADAPT",
+            "kind": "altro",
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          },
+          "page": "40",
+          "section": "Art. 31, Tabella B",
+          "quote": "responsabile del servizio e/o caposcorta (già capo macchina) nell’attività di trasporto e scorta valori Euro 0,50 Oraria"
+        },
+        "transformation": "The caller states only actual head-escort service hours as assigned_tasks. Pay EUR 0.50 for each hour, levels 4-6 only. Do not include the allowance in extra months or the base of legal and contractual institutes, including TFR. Do not scale it again for part time.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T18:01:41.523689+01:00",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T18:01:41.523689+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-assiv-escort-hours"
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -3889,7 +3959,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "7fa1e8949052e1c11454aba088fc9d096f19f2b28edc1fb5ce6caf2c1bcb3c27",
+    "source_hash": "451d602ef29a8ecbd8d1abe568348d30450822c88b8a0ceab2f5cfc94131ada5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

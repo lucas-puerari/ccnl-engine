@@ -555,11 +555,13 @@
         "section": "Art. 31 tabella B"
       },
       "discriminant": "escort_lead",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 0.50 hourly head-escort allowance.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.task_allowances",
+      "calculation": "Actual head-escort service hours times EUR 0.50",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_escort_text.py::test_eight_head_escort_hours_pay_four_euros"
+      ],
+      "remediation": "Recheck the signed art. 31 table B when amended.",
       "origin": "text",
       "links": {
         "limitations": [],
