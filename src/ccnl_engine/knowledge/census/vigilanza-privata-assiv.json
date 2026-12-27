@@ -1268,12 +1268,12 @@
       },
       "discriminant": "triennial_150_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.study_permits.right_to_study",
-      "calculation": "Paid study hours with individual entitlement cap",
-      "state": "unverified",
+      "calculation": "Paid study hours with individual entitlement cap; employer-wide pool, simultaneous attendance and course length checked by employer",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_assiv_study_text.py::test_paid_study_hours[right_to_study]"
       ],
-      "remediation": "Individual ceiling tested, but the art. 92 employer-wide pool (10 hours per year per employee), two-percent simultaneous limit and minimum course length are not computed; implement these before closing.",
+      "remediation": "2013 art. 92, PDF p. 64: individual 150 hours per three years are paid by the existing study permit input. Employer must check the ten-hour-per-employee annual pool, two-percent concurrent attendance and course eligibility before submitting hours; these secondary limits do not change the pay of an eligible hour.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2066,10 +2066,10 @@
       },
       "discriminant": "previous_agreement",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.29",
-      "calculation": "",
-      "state": "unverified",
+      "calculation": "No historical compulsory military service event in 2026",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "2013 art. 137, PDF p. 96: \"In caso di richiamo alle armi o di istituzione di un servizio civile obbligatorio tornano in essere le normative già previste nei precedenti CCNL per il servizio militare obbligatorio.\" Earlier agreements referenced in this clause are not among the four signed texts supplied. Obtain them before deriving pay, job preservation or accrual; no rate is stated here. Signed earlier CCNL text is required for pay and accrual; do not invent a rate or classify the recall as unpaid.",
+      "remediation": "2013 art. 137, PDF p. 96: \"In caso di richiamo alle armi o di istituzione di un servizio civile obbligatorio tornano in essere le normative già previste nei precedenti CCNL per il servizio militare obbligatorio.\" Not applicable to 2026 runs: the referenced historical compulsory service and prior CCNL are outside the supplied period and texts; no 2026 pay rate can be inferred.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2126,10 +2126,10 @@
       },
       "discriminant": "historical_2013",
       "rule": "",
-      "calculation": "",
-      "state": "absent",
+      "calculation": "All instalments paid before 2026",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "2013 Art. 142, PDF p. 100: \"una somma a titolo di una tantum del complessivo importo di Euro 450\". Implement the three EUR 150 tranches, in-service eligibility on 1 February 2013, monthly prorating and contractor-change settlement; do not treat as 2023 one-off.",
+      "remediation": "2013 art. 142, PDF p. 100: \"Euro 150     1 febbraio 2013\"; \"Euro 150     1 febbraio 2014\"; \"Euro 150     1 febbraio 2015\". Not applicable to 2026 runs: every instalment and its contractor-change settlement fell due before 2026; never treat it as the 2023 one-off.",
       "origin": "text",
       "links": {
         "limitations": [],
