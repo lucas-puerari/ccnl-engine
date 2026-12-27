@@ -773,9 +773,9 @@
     {
       "id": "sickness",
       "variant": "apprentice",
-      "clause": "Art. 2 c. 12",
-      "text": 0,
-      "page": 13,
+      "clause": "Art. 2 par. A cc. 9-10",
+      "text": 4,
+      "page": 19,
       "quote": "corresponsione di una integrazione della predetta indennità sino a raggiungere il 75% della retribuzione netta",
       "requirement_ids": [
         "sickness_apprentice"
