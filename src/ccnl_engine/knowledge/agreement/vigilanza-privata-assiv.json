@@ -2107,6 +2107,69 @@
           "Employer-elected unpaid absence removes EUR 1,468.88 in a level-4 April month; optional no-notice end after 180 calendar days is not automatic and may be changed by local agreement."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-190106-assiv-pre2013-seniority",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 111 PDF p. 77, six-step maximum, reviewed 2026-12-27T19:01:06+01:00",
+        "checked": [
+          "census.seniority_legacy_2013_cohort"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Pre-2013 hire at six steps receives level-4 2026 pay EUR 1,595.66: EUR 1,468.88 plus six times EUR 21.13. Historical fractions need an employer-supplied amount."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-190107-assiv-holiday-in-maternity",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2023 renewal PDF p. 41, holiday within maternity or parental leave, reviewed 2026-12-27T19:01:06+01:00",
+        "checked": [
+          "census.maternity_leave_holiday_integration"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "The two listed April holidays inside maternity yield EUR 21.60 employer integration after the INPS daily share at level 4. Parental leave uses the same holiday target; 4 October is excluded by the closed holiday list."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-190108-assiv-union-overtime",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 80 PDF pp. 58-59, overtime rate on unanswered union request, reviewed 2026-12-27T19:01:06+01:00",
+        "checked": [
+          "census.overtime_union_data_noncompliance"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "The caller's stated multiplier 1.50 pays two level-4 overtime hours EUR 25.47, EUR 3.39 more than normal overtime. Employer must establish the missed 30-day deadline."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -4448,7 +4511,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "3ff430997ccd5ff2daa3d975fb040605123988f90cdbd3793d39d2e1c971a5d5",
+    "source_hash": "0111108bd1649e90b131d826f9b31e5e9f63f13c121da77b9793862b37c5edb0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5359,6 +5422,70 @@
             "verified_at": "2026-11-28T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-28-ai-vigilanza-privata-assiv-night-travel-parental"
+          }
+        },
+        "holiday": {
+          "rate": "1",
+          "excluded_days": [
+            "10-04"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+                "title": "Signed renewal of 30 May 2023, replacement shared clauses, CNEL deposit 229029",
+                "kind": "cnel",
+                "url": "https://www.cnel.it/Archivio-Contratti",
+                "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+              },
+              "page": "41",
+              "section": "Art. ... - Festività (replacement shared text)",
+              "quote": "per le festività cadenti nel periodo di congedo di maternità e congedo parentale, il genitore ha diritto a un'indennità integrativa di quella a carico dell’INPS, da corrispondersi a carico del datore di lavoro in modo da raggiungere complessivamente il cento per cento della quota giornaliera della retribuzione di fatto"
+            },
+            "transformation": "Top up a listed weekday holiday within compulsory maternity to the full daily actual wage, net of INPS and ordinary employer integration. Exclude 4 October, absent from the closed list of art. 88; employer states local patron day separately.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T18:57:29+01:00",
+              "effective_from": "2023-06-01",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T18:57:29+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-185729-assiv-maternity-holiday"
+            }
+          }
+        },
+        "parental_holiday": {
+          "rate": "1",
+          "excluded_days": [
+            "10-04"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+                "title": "Signed renewal of 30 May 2023, replacement shared clauses, CNEL deposit 229029",
+                "kind": "cnel",
+                "url": "https://www.cnel.it/Archivio-Contratti",
+                "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+              },
+              "page": "41",
+              "section": "Art. ... - Festività (replacement shared text)",
+              "quote": "per le festività cadenti nel periodo di congedo di maternità e congedo parentale, il genitore ha diritto a un'indennità integrativa di quella a carico dell’INPS, da corrispondersi a carico del datore di lavoro in modo da raggiungere complessivamente il cento per cento della quota giornaliera della retribuzione di fatto"
+            },
+            "transformation": "Apply the same full daily-pay holiday target during parental leave, net of INPS. Exclude 4 October, absent from the contract's closed list of holidays.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T18:57:29+01:00",
+              "effective_from": "2023-06-01",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T18:57:29+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-185729-assiv-maternity-holiday"
+            }
           }
         }
       },

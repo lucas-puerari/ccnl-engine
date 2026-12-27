@@ -3,7 +3,9 @@
 At level 4 in April 2026 the pay is EUR 1,468.88. INPS pays 80% of
 1,468.88 x 14 / 12 = EUR 1,370.95 for thirty days. This is already
 more than the normal pay net of a 9.19% worker contribution
-(EUR 1,333.89), so the employer owes no additional top-up this month.
+(EUR 1,333.89), so the employer owes no ordinary net top-up. But 6 and
+25 April are listed holidays: each receives the extra share of the full
+daily quota (1,468.88 / 26 minus 1,370.95 / 30 = EUR 10.80), EUR 21.60.
 """
 
 from __future__ import annotations
@@ -29,8 +31,12 @@ from ccnl_engine.run.types import PeriodId
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 
 
-def test_a_month_of_compulsory_maternity_with_inps_above_net_pay() -> None:
-    """The INPS indemnity is advanced, but there is no negative top-up."""
+def _maternity_month() -> PeriodResult:
+    """Return the signed maternity month with two named April holidays.
+
+    Returns:
+        The April 2026 payroll including INPS and employer integration.
+    """
     result = calculate_period(
         PeriodCalculationRequest(
             employer=EmployerProfile(headcount=Headcount(20)),
@@ -47,8 +53,26 @@ def test_a_month_of_compulsory_maternity_with_inps_above_net_pay() -> None:
         resolver=bundled_policies(),
     )
     assert isinstance(result, PeriodResult)
+    return result
+
+
+def test_a_month_of_compulsory_maternity_with_inps_above_net_pay() -> None:
+    """The INPS indemnity is advanced with the two holiday top-ups."""
     amounts = {
-        item.item_id.rsplit("_", 1)[-1]: item.amount for item in result.pay_items
+        item.item_id.rsplit("_", 1)[-1]: item.amount for item in _maternity_month().pay_items
     }
     assert amounts["inps"] == Decimal("1370.95")
-    assert amounts.get("intg", Decimal(0)) == 0
+    # 6 and 25 April: each listed holiday reaches 1,468.88 / 26 =
+    # 56.495..., less INPS daily 1,370.95 / 30 = 45.698...,
+    # so the employer adds 10.80 per holiday, EUR 21.60 altogether.
+    assert amounts["intg"] == Decimal("21.60")
+
+
+def test_a_month_with_two_maternity_holidays_has_the_daily_top_up() -> None:
+    """2023 p. 41: 6 and 25 April 2026 each reach a full daily quota."""
+    supplements = [
+        item.amount
+        for item in _maternity_month().pay_items
+        if item.item_id.endswith("_intg")
+    ]
+    assert supplements == [Decimal("21.60")]

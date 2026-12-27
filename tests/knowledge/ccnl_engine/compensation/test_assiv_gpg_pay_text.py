@@ -81,6 +81,16 @@ def test_six_triennial_steps_at_most(hired: date, steps: int) -> None:
     assert result.period_gross == Decimal("1468.88") + steps * Decimal("21.13")
 
 
+def test_a_pre_2013_hire_at_the_six_step_maximum() -> None:
+    """Art. 111 p. 77: six current level-4 steps, 6 * 21.13 = 126.78.
+
+    This 1990 hire was already at the step ceiling when the 2013 rates
+    changed; the printed rule revalues the existing maximum.
+    """
+    result = _run(employment_period=EmploymentPeriod(date(1990, 1, 1)))
+    assert result.period_gross == Decimal("1595.66")
+
+
 def test_the_fourteenth_pays_the_normal_month() -> None:
     """Art. 117 p. 81: a full July-June year gives one monthly pay by 15 July."""
     result = commercio_run(
