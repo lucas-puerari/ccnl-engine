@@ -1001,9 +1001,12 @@
       "discriminant": "pre_2000_cohort",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 22 Norma transitoria variant pre_2000_cohort and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_pre_2000_text.py::test_the_historical_amount_is_stated_net_of_the_substitute_reduction[historical-alone]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_pre_2000_text.py::test_the_historical_amount_is_stated_net_of_the_substitute_reduction[with-result-substitute]"
+      ],
+      "remediation": "Signed base Art. 22 Norme transitorie c. 2, PDF p. 50: 'continuerà ad essere erogato “ad personam” ai soli lavoratori in forza alla data del 30 aprile 2000'; 'Gli importi di cui sopra saranno corrisposti diminuiti di una cifra pari a € 4,13 nel caso in cui il lavoratore interessato usufruisca anche dell’indennità sostitutiva del premio di risultato'. Historical amount and cohort are caller-stated as an IndividualElement: EUR 30 or EUR 25.87 if also receiving result substitute; never infer a historic amount from current minima."
     },
     {
       "id": "piecework_retained_80_percent",
