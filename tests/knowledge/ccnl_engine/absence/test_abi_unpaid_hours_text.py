@@ -49,7 +49,7 @@ def test_an_unpaid_personal_leave_hour_loses_only_the_common_hour() -> None:
     day = date(2026, 3, 12)
     leave = AbsenceEvent(
         day,
-        Decimal("1"),
+        Decimal(1),
         end_date=day,
         no_pay_due=True,
         suspends_accrual=False,

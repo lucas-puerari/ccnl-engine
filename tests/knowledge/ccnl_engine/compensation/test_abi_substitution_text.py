@@ -9,7 +9,9 @@ import pytest
 
 from ccnl_engine.compensation.change.rules import MonthSegment
 from ccnl_engine.inputs import WorkerCategory
-from tests.knowledge.ccnl_engine.compensation.test_higher_duties_stretch_text import _base
+from tests.knowledge.ccnl_engine.compensation.test_higher_duties_stretch_text import (
+    _base,
+)
 
 pytestmark = pytest.mark.census("bancari-abi")
 
@@ -21,6 +23,5 @@ def test_a_substitute_receives_the_higher_table_during_the_assignment() -> None:
         MonthSegment(date(2026, 4, 10), "3A1"),
         MonthSegment(date(2026, 4, 21), "1e2A"),
     )
-    assert _base("bancari-abi", WorkerCategory.IMPIEGATO, "1e2A", 4, segments) == Decimal(
-        "2563.10"
-    )
+    paid = _base("bancari-abi", WorkerCategory.IMPIEGATO, "1e2A", 4, segments)
+    assert paid == Decimal("2563.10")

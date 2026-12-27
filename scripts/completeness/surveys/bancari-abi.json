@@ -569,7 +569,9 @@
       "text": 0,
       "page": 71,
       "quote": "Fondo direttamente all'impresa interessata, al supera-",
-      "requirement_ids": ["foc_employer_grants"]
+      "requirement_ids": [
+        "foc_employer_grants"
+      ]
     },
     {
       "id": "foc_support",
@@ -578,7 +580,9 @@
       "text": 0,
       "page": 74,
       "quote": "il F.O.C. eroga ai soggetti stessi le seguenti prestazioni:",
-      "requirement_ids": ["foc_post_employment_support"]
+      "requirement_ids": [
+        "foc_post_employment_support"
+      ]
     },
     {
       "id": "health_fund",
@@ -2591,6 +2595,17 @@
       "quote": "Gli aumenti mensili per il periodo intercorrente tra il 1° luglio 2023 e il 30 novembre 2023 vengono riconosciuti sotto forma di importo “una tantum”",
       "requirement_ids": [
         "base_salary_2023_una_tantum"
+      ]
+    },
+    {
+      "id": "wage_deduction",
+      "variant": "cash_deficit",
+      "clause": "Art. 43 c. 4, signed PDF p. 115",
+      "text": 5,
+      "page": 115,
+      "quote": "Le deficienze di cassa devono essere rimborsate\nnel termine stabilito dall'impresa che, ciopo aver sentito\nVinteressato, valuta i singoli casi anche in rapporto\nall'entità di tali deficienze.",
+      "requirement_ids": [
+        "wage_deduction_cash_deficit"
       ]
     }
   ],

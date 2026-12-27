@@ -3567,6 +3567,21 @@
       "remediation": null
     },
     {
+      "id": "wage_deduction_cash_deficit",
+      "institute": "wage_deduction",
+      "variant": "cash_deficit",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 43 c. 4, signed PDF p. 115"
+      },
+      "discriminant": "cash_deficit",
+      "rule": "ccnl/bancari-abi:wage_deduction",
+      "calculation": "wage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Signed art. 43 c. 4, PDF p. 115: 'Le deficienze di cassa devono essere rimborsate nel termine stabilito dall'impresa che, ciopo aver sentito Vinteressato, valuta i singoli casi' (OCR of the signed page). Requires evidence of an actual deficit, an employee hearing and an employer-set deadline; do not make an automatic deduction. No amount is specified by the national text."
+    },
+    {
       "id": "workplace_injury_inail_offset",
       "institute": "workplace_injury",
       "variant": "inail_offset",

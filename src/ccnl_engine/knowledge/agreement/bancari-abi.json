@@ -74,7 +74,7 @@
       },
       {
         "kind": "source",
-        "text": "Apprenticeship: https://www.ccnlbancari.it/ Art. 35, post-rinnovo 2023-11-23."
+        "text": "Signed coordinated CCNL, art. 36 c. 1, PDF p. 85, CNEL 221747, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'trascorsi i primi 18 mesi viene attribuito il trattamento economico tabellare, da riconoscere con assegno temporaneo, corrispondente, al netto'. The initial lower level and later net parity temporary allowance are distinct stages; the allowance is not the higher-level gross table. No additional amount is inferred from this note."
       },
       {
         "kind": "source",
@@ -1909,7 +1909,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "c4767f709b32cf09fc2702988528b61c49656ecc145943a3843270fcb39681a1",
+    "source_hash": "7543136b2a5096aa2fc7f5be7251bdd766718324c8787f64d621987f2b118eb2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5298,6 +5298,48 @@
           "Employer hiring grants go directly from FOC to the firm; post-employment support goes from FOC to an unemployed former worker. Neither is salary paid by a current employer. The separate national wage-bridge and paid-training clauses on pp. 77-78 remain open."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-apprentice-note-signed-page",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.3"
+        ],
+        "scope": "Compared the whole apprenticeship source note with the signed art. 36 c. 1, PDF p. 85, at 2026-12-27T18:44:20+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "The former note cited an unsigned website and the wrong article. Signed art. 36 distinguishes the initial lower-level pay from the temporary net-parity allowance after 18 months."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-cash-deficit-audit",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.wage_deduction_cash_deficit"
+        ],
+        "scope": "Compared the cash-deficit row against signed art. 43 c. 4, PDF p. 115, at 2026-12-27T18:44:20+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "An actual cash shortfall may be recovered only after the worker is heard. The signed text gives no fixed amount, so the new row is open rather than computing a default deduction."
+        ],
+        "outcome": "flagged"
       }
     ]
   }
