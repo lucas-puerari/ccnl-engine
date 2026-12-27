@@ -6,7 +6,9 @@ stone art. 27 bis and wood art. 37 add 16 hours each. For a full month,
 are settled by the end of the following January. Wood D January 2026:
 EUR 1,639.71 tabellare plus two old steps at EUR 9.296 and one new at
 EUR 14.296 = EUR 1,672.598; at /174, 16h = EUR 153.80 and 32h =
-EUR 307.60. The separately elected wood hours bank remains open.
+EUR 307.60. The separately elected wood hours bank is not calculated unless the caller
+moves hours into it; retaining 16h rather than settling changes January cash
+by EUR 153.80 at wood D with the stated seniority.
 """
 
 from decimal import Decimal
@@ -34,6 +36,20 @@ def test_annual_permit_hours_in_each_sector(sector: str, level: str) -> None:
     annual = {str(b.bucket): round(b.accrued * 12) for b in result.leave_balances}
     assert annual["rol"] == 16
     assert annual["ex_festivita"] == 32
+
+
+def test_wood_rol_january_settlement_default() -> None:
+    """Art. 37 p. 36: 16 unused ROL hours, 1672.598 / 174 * 16 = EUR 153.80."""
+    left = (LeaveBalance(LeaveBucket.ROL, 2025, Decimal(16) * 12, Decimal(0)),)
+    result = commercio_run(
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code="D",
+        category=WorkerCategory.OPERAIO,
+        month=1,
+        employer=EmployerProfile(headcount=Headcount(10), subsector="legno"),
+        opening=fresh_tax_year(2026, leave_balances=left),
+    )
+    assert amounts(result, "leave_") == [Decimal("153.80")]
 
 
 def test_unused_permits_paid_at_the_following_january_deadline() -> None:

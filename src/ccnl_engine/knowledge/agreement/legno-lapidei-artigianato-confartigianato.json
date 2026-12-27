@@ -1575,6 +1575,27 @@
           "The later sentence pays impiegati to the half or end of the month after first two months of group A or first month of B/C. The explicit mention of resignations conflicts with the earlier service-only language; the worker-favourable reading pays both."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-rol-default",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Wood January ROL settlement and worker bank choice, checked 2026-12-27T15:11:05+01:00",
+        "checked": [
+          "work_rules.leave_rules.permit_deadline default January settlement"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "Art. 37 PDF p. 36 says unused hours are paid by 31 January or managed under art. 34. Default is payment; caller must move hours for the worker-elected bank. EUR 153.80 is the difference at wood D with three steps."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -8575,7 +8596,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "7466a4f1edead00fb772466a314587926ddd8ace4582d9b7cf1fa3a991cd3d77",
+    "source_hash": "832e8974c8a436410ddf9a8b26964e94530ad116f0e8ee889fa1ea727e9ee8c7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9997,15 +10018,15 @@
             "section": "Arts. 27 bis, 36 and 37: January settlement",
             "quote": "qualora ciò non avvenga decadranno e saranno pagati con la retribuzione globale di fatto in atto al momento della loro scadenza. [Art. 27 bis] La parte eventualmente non utilizzata sarà direttamente retribuita al lavoratore entro il 31 gennaio dell’anno successivo. [Art. 37] nel caso essi non siano del tutto o in parte utilizzati saranno direttamente retribuiti al lavoratore entro il 31 gennaio dell’anno successivo oppure gestiti secondo quanto previsto dall’art 34"
           },
-          "transformation": "The four abolished-holiday groups and the 16 sector-specific hours are carried into January and paid at that month’s hourly retribuzione globale di fatto if not used. Wood art. 37 also offers the art. 34 bank as an alternative; this case requires a separately recorded banking choice and is left open under the bank row.",
+          "transformation": "January settlement is the default for unused ROL: pay 16 annual hours at the January hourly factual salary. Art. 37 lets the wood worker choose an individual bank under art. 34; no bank is computed unless the caller moves the hours to the bank. Keeping 16 hours instead of paying them changes January cash by EUR 153.80 at wood D with three steps in January 2026. Stone retains its own January deadline under art. 27 bis; no wood bank rule is applied to stone.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-12-27T12:51:04+01:00",
+            "extraction_timestamp": "2026-12-27T15:11:05+01:00",
             "verified_by": "gpt-6-sol",
-            "verified_at": "2026-12-27T12:51:04+01:00",
+            "verified_at": "2026-12-27T15:11:05+01:00",
             "verification_status": "verified",
-            "review_id": "2026-12-27-ai-wood-stone-permit-settlement"
+            "review_id": "2026-12-27-ai-wood-stone-rol-default"
           }
         }
       },

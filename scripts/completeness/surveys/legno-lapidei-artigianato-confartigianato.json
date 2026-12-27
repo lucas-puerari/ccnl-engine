@@ -1381,6 +1381,17 @@
       "requirement_ids": [
         "probation_exit_legno_impiegato_later"
       ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "wood_rol_january_settlement",
+      "clause": "Arts. 34 and 37",
+      "text": 0,
+      "page": 36,
+      "quote": "Tali permessi verranno utilizzati nel corso dell'anno; nel caso essi non siano del tutto o in parie utilizzati saranno direttamente retribuiti al lavoratore entro il 31 gennaio dell'anno successivo oppure gestiti secondo quanto previsto dall'art 34",
+      "requirement_ids": [
+        "paid_leave_wood_rol_january_settlement"
+      ]
     }
   ],
   "exclusions": [

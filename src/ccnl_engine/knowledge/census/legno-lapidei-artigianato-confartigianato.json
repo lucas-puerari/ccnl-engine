@@ -2043,6 +2043,23 @@
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_probation_settlement_text.py::test_wood_impiegato_probation_end"
       ],
       "remediation": "2014 art. 25 PDF p. 30: \"In tutti gli altri casi l'azienda è tenuta a corrispondere la retribuzione fino alla metà o alla fine del mese in corso, a seconda che il licenziamento o le dimissioni avvengano entro la prima o entro la seconda quindicina del mese stesso.\" After two months A/AS, after one month B/C; not for stone."
+    },
+    {
+      "id": "paid_leave_wood_rol_january_settlement",
+      "institute": "paid_leave",
+      "variant": "wood_rol_january_settlement",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Arts. 34 and 37 PDF pp. 35-36"
+      },
+      "discriminant": "wood_rol_january_settlement",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.permit_deadline",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_wood_rol_january_settlement_default"
+      ],
+      "remediation": "2014 Art. 37 PDF p. 36: \"nel caso essi non siano del tutto o in parie utilizzati saranno direttamente retribuiti al lavoratore entro il 31 gennaio dell'anno successivo oppure gestiti secondo quanto previsto dall'art 34\". January settlement by default, EUR 153.80 for 16h at wood D with three steps. Worker choice of the bank is not computed unless the caller moves the hours."
     }
   ]
 }
