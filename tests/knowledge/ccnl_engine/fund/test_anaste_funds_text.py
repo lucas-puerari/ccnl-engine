@@ -9,7 +9,7 @@ pages.  Level 4, March 2026: 1,562.10 a month, 9.525 an hour over 164.
 - C. 5: without the enrolment 16.00 "per 13 mensilità", "rientra nella
   retribuzione di fatto": ten hours of overtime at 25% are 1,578.10 / 164 x 1.25
   x 10 = 120.28, the TFR 1,578.10 / 13.5 less 0.50% = 109.01.
-- Art. 13 (p. 17): the dues are the "quota mensile" the union states.
+- Art. 13 (p. 14): the dues are a "quota mensile" the union sets.
 - Art. 91 (p. 74): "multa sino a 3 ore di normale retribuzione": 28.58.
 - Art. 79 (p. 68): 0.52 a meal and 10.33 a month of lodging, no pay.
 """
@@ -81,6 +81,27 @@ def test_the_element_is_in_the_hour_and_in_the_tfr() -> None:
     assert paid == [Decimal("120.28")]
     assert tfr_quota(_run(enrolled=False)) == Decimal("109.01")
     assert tfr_quota(_run()) == Decimal("107.90")
+
+
+@pytest.mark.parametrize(
+    ("run", "stated", "dues"),
+    [
+        (_MARCH, Decimal("15.00"), ["15.00"]),
+        (_LAST, Decimal("15.00"), []),
+        (_MARCH, None, []),
+    ],
+    ids=["march", "13th", "unstated"],
+)
+def test_the_dues_the_delegation_states(
+    run: PayrollRun, stated: Decimal | None, dues: list[str]
+) -> None:
+    """The amount of the union, twelve times a year; without it the run asks."""
+    since = date(2026, 1, 1)
+    result = _run(run=run, union_dues_from=since, union_dues_amount=stated)
+    asked = "union_dues_amount_unknown" in {issue.code for issue in result.issues}
+
+    assert amounts(result, "union_dues") == [Decimal(amount) for amount in dues]
+    assert asked is (stated is None)
 
 
 def test_a_fine_stops_at_three_hours() -> None:

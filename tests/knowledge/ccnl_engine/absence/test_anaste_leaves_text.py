@@ -16,7 +16,7 @@ pages.  Level 4, no increment, March 2026: 1,562.10 a month, 60.0808 a day over
 - Art. 54 bis (p. 55): 120 days "pari al 100% delle voci fisse e continuative":
   90 from INPS, 30 from the employer (declared).
 - Art. 45 (p. 49): the recall keeps the job; the indemnity of L. 653/1940.
-- Arts. 11-13 (pp. 14-17), 51 cc. 2-3, 54 (pp. 53-54) and 81 (p. 69): days with
+- Arts. 12 (p. 14), 51 cc. 2-3, 54 (pp. 53-54) and 81 (p. 69): days with
   no pay, "senza decorrenza dell'anzianità ad alcun effetto".
 - Art. 57 (p. 57): 190 paid hours a year; c. 9 withholds those of who resigns
   within two years of the qualification: 20 hours, 190.50.
