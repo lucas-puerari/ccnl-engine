@@ -38,9 +38,13 @@ def _treatment(
     assert work is not None
     sector = work.subsector_rules.get(subsector)
     rules = (
-        sector.sickness_rules_by_category.get(category, sector.sickness_rules)
-        if sector is not None
-        else work.sickness_rules_by_category.get(category, work.sickness_rules)
+        (
+            (sector.sickness_rules_by_category.get(category) or sector.sickness_rules)
+            if sector is not None
+            else None
+        )
+        or work.sickness_rules_by_category.get(category)
+        or work.sickness_rules
     )
     assert rules is not None
     episode = SicknessEpisode("ill", _START, _START + timedelta(days=duration - 1))
