@@ -16,6 +16,24 @@ from ccnl_engine.catalog.loaders import load_ccnl
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
 
+def test_pre_renewal_minimum_for_taxable_increments() -> None:
+    """2023 renewal Art. 17, PDF p. 15: the 2025 minima precede 2026.
+
+    At I: EUR 1,614.73 less EUR 1,566.80 gives EUR 47.93;
+    at F: EUR 2,021.12 less EUR 1,961.12 gives EUR 60.00.
+    """
+    ccnl = load_ccnl("gomma-plastica-federazione-gomma-plastica")
+    renewal = ccnl.parameters.renewals[0]
+    assert renewal.stated_minimum_before("I", None) == Decimal("1566.80")
+    assert renewal.stated_minimum_before("F", None) == Decimal("1961.12")
+    assert ccnl.level_by_code("I").base_salary.value_at(date(2026, 1, 1)) - Decimal(
+        "1566.80"
+    ) == Decimal("47.93")
+    assert ccnl.level_by_code("F").base_salary.value_at(date(2026, 1, 1)) - Decimal(
+        "1961.12"
+    ) == Decimal("60.00")
+
+
 def test_christmas_thirteenth_from_article_25() -> None:
     """Art. 25, signed base PDF pp. 57-58, adds one monthly pay at Christmas."""
     ccnl = load_ccnl("gomma-plastica-federazione-gomma-plastica")

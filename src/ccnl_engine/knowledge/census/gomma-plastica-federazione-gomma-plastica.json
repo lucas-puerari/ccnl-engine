@@ -217,6 +217,23 @@
       "remediation": "Signed base Art. 28 c. 5, PDF p. 59; verified against the signed text."
     },
     {
+      "id": "base_salary_renewal_prior_minimum",
+      "institute": "base_salary",
+      "variant": "renewal_prior_minimum",
+      "source": {
+        "document_id": "filctem-gomma-plastica-rinnovo-2023-2025",
+        "section": "Art. 17 c. 3, PDF p. 15"
+      },
+      "discriminant": "minimum before 2026 renewal",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.renewals.0.minimum_before",
+      "calculation": "renewal_minimum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_minima_text.py::test_pre_renewal_minimum_for_taxable_increments"
+      ],
+      "remediation": "Signed 2023 renewal Art. 17 c. 3, PDF p. 15: \"I 1.493,30 1.529,25 1.566,80\" (OCR renders I as ]). The 2025 minimum is the 2026 renewal prior baseline: EUR 1,614.73 less EUR 1,566.80 gives EUR 47.93 at I; other levels use their stated 2025 column. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf sha256 64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573."
+    },
+    {
       "id": "base_salary_unpaid_absence",
       "institute": "base_salary",
       "variant": "unpaid_absence",
@@ -348,6 +365,21 @@
         "tests/knowledge/ccnl_engine/working_time/test_rubber_discipline_night_text.py::test_fine_at_three_hours_and_three_days_suspension"
       ],
       "remediation": "Signed base Art. 52 c. 1, PDF p. 83; tested the signed rates and caps."
+    },
+    {
+      "id": "domestic_violence_leave_extra_three_months",
+      "institute": "domestic_violence_leave",
+      "variant": "extra_three_months",
+      "source": {
+        "document_id": "filctem-rinnovo-2025",
+        "section": "Initiatives for victims of gender violence"
+      },
+      "discriminant": "extra_three_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "domestic_violence_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Signed 2025 renewal, PDF p. 10: \"diritto ad astenersi dal lavoro per motivi connessi al percorso di protezione per un periodo retribuito ulteriore di tre mesi\". No extra amount on top of the ordinary monthly pay: this is paid time away, not a second payment. The existing monthly pay must be continued for all three extra months."
     },
     {
       "id": "domestic_violence_leave_extra_two_months",
@@ -493,6 +525,21 @@
         "tests/knowledge/ccnl_engine/absence/test_rubber_leave_maternity_text.py::test_maternity_preserves_the_whole_christmas_month"
       ],
       "remediation": ""
+    },
+    {
+      "id": "military_recall_statutory_treatment",
+      "institute": "military_recall",
+      "variant": "statutory_treatment",
+      "source": {
+        "document_id": "cnel-b371-138012",
+        "section": "Art. 37 c. 2, PDF p. 64"
+      },
+      "discriminant": "statutory_treatment",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.insured_absence.military_recall",
+      "calculation": "military_recall",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Signed base Art. 37 c. 2, PDF p. 64: 'Il richiamo alle armi non risolve il rapporto di lavoro, ed il lavoratore ha diritto, oltre che alla conservazione del posto, al trattamento previsto dalle disposizioni in vigore all'atto del richiamo.' The agreement delegates the treatment to whichever external law applies at the date of recall, without defining an employer-paid percentage, cap or duration. No CCNL-specific military_recall indemnity can be encoded from these words alone; statutory insurance requires separately sourced law."
     },
     {
       "id": "night_work_categories",
@@ -1449,6 +1496,21 @@
       "remediation": "Signed base Art. 65, PDF p. 94: \"La delega dovrà contenere l'indicazione precisa dell'ammontare in percentuale sul minimo contrattuale del contributo che l'azienda stessa è autorizzata a trattenere\" No default nationally fixed percentage; only a worker-signed, individually specified deduction applies."
     },
     {
+      "id": "unpaid_public_union_office_service_credit",
+      "institute": "unpaid_leave",
+      "variant": "public_union_office_service_credit",
+      "source": {
+        "document_id": "cnel-b371-138012",
+        "section": "Art. 64, PDF p. 94"
+      },
+      "discriminant": "unpaid office leave with seniority accruing except for thirteenth and ferie",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Signed base Art. 64, PDF p. 94: 'Durante l'aspettativa non compete retribuzione alcuna, mentre decorre l'anzianità (non però agli effetti della tredicesima mensilità e del godimento delle ferie), fino ad una durata massima di 2 anni, prolungata a 3'. Unlike Art. 35 unpaid personal leave, service is retained for seniority except the thirteenth and ferie. Test no pay and separate accrual, including scatti and permits; do not model this as a generic unpaid leave that erases all service. EUR 137.06 for one unearned monthly twelfth at level I on the minimum and EUR 30 result substitute: (1614.73 + 30)/12."
+    },
+    {
       "id": "worker_category_apprentice",
       "institute": "worker_category",
       "variant": "apprentice",
@@ -1509,51 +1571,6 @@
         "tests/knowledge/ccnl_engine/absence/test_injury_net_pay_text.py::test_gomma"
       ],
       "remediation": "Recheck art. 38 cc. 4-5 and art. 39 c. 9 at the next renewal"
-    },
-    {
-      "id": "domestic_violence_leave_extra_three_months",
-      "institute": "domestic_violence_leave",
-      "variant": "extra_three_months",
-      "source": {
-        "document_id": "filctem-rinnovo-2025",
-        "section": "Initiatives for victims of gender violence"
-      },
-      "discriminant": "extra_three_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
-      "calculation": "domestic_violence_leave",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Signed 2025 renewal, PDF p. 10: \"diritto ad astenersi dal lavoro per motivi connessi al percorso di protezione per un periodo retribuito ulteriore di tre mesi\". No extra amount on top of the ordinary monthly pay: this is paid time away, not a second payment. The existing monthly pay must be continued for all three extra months."
-    },
-    {
-      "id": "military_recall_statutory_treatment",
-      "institute": "military_recall",
-      "variant": "statutory_treatment",
-      "source": {
-        "document_id": "cnel-b371-138012",
-        "section": "Art. 37 c. 2, PDF p. 64"
-      },
-      "discriminant": "statutory_treatment",
-      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.insured_absence.military_recall",
-      "calculation": "military_recall",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Signed base Art. 37 c. 2, PDF p. 64: 'Il richiamo alle armi non risolve il rapporto di lavoro, ed il lavoratore ha diritto, oltre che alla conservazione del posto, al trattamento previsto dalle disposizioni in vigore all'atto del richiamo.' The agreement delegates the treatment to whichever external law applies at the date of recall, without defining an employer-paid percentage, cap or duration. No CCNL-specific military_recall indemnity can be encoded from these words alone; statutory insurance requires separately sourced law."
-    },
-    {
-      "id": "unpaid_public_union_office_service_credit",
-      "institute": "unpaid_leave",
-      "variant": "public_union_office_service_credit",
-      "source": {
-        "document_id": "cnel-b371-138012",
-        "section": "Art. 64, PDF p. 94"
-      },
-      "discriminant": "unpaid office leave with seniority accruing except for thirteenth and ferie",
-      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
-      "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed base Art. 64, PDF p. 94: 'Durante l'aspettativa non compete retribuzione alcuna, mentre decorre l'anzianità (non però agli effetti della tredicesima mensilità e del godimento delle ferie), fino ad una durata massima di 2 anni, prolungata a 3'. Unlike Art. 35 unpaid personal leave, service is retained for seniority except the thirteenth and ferie. Test no pay and separate accrual, including scatti and permits; do not model this as a generic unpaid leave that erases all service. EUR 137.06 for one unearned monthly twelfth at level I on the minimum and EUR 30 result substitute: (1614.73 + 30)/12."
     }
   ]
 }

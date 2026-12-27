@@ -1076,6 +1076,28 @@
           "Art. 15 par. A c. 2, PDF p. 41, expressly includes 'con il giorno destinato al riposo compensativo, qualora non si proceda a spostamento'; Tuesday 6 January 2026 at level I pays (1614.73 + 30)/25 = EUR 65.79. The moved-holiday branch remains open; 4 November is outside the closed holiday list."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-renewal-baseline",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T15:10:10+01:00 with signed 2023 renewal Art. 17 PDF p. 15 and 2025 tables p. 1.",
+        "checked": [
+          "parameters.renewals.0.minimum_before",
+          "parameters.renewals.0.minimum_before_source"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+            "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+          }
+        ],
+        "findings": [
+          "The signed 2023 table column Dal 1/4/2025 gives the prior minimum before the 2026 tranche. At level I the minimum moves from EUR 1,566.80 to EUR 1,614.73, a EUR 47.93 increment. The OCR reads the level glyph I as ] and F as È; row amounts agree with the previously verified 2025 periods."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -1435,6 +1457,31 @@
           "page": "1",
           "section": "Art. 17, column '01/01/2026', row D; ipotesi signed 'Addì, 10 dicembre 2025' (signed scan of the renewal, sha256 0e54790b..., p. 1)",
           "quote": "D 2.162,08 2.226,26 2.290,44 2.306,49"
+        },
+        "minimum_before": {
+          "I": "1566.80",
+          "H": "1742.79",
+          "G": "1827.54",
+          "F": "1961.12",
+          "E": "2013.23",
+          "D": "2097.90",
+          "C": "2124.60",
+          "B": "2152.87",
+          "A": "2282.03",
+          "Q": "2423.68"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "filctem-gomma-plastica-rinnovo-2023-2025",
+            "title": "Ipotesi di accordo di rinnovo CCNL gomma plastica 2023-2025, 26 gennaio 2023 con integrazione del 2 febbraio 2023 (scansione firmata, copia FILCTEM-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+            "published_on": "2023-02-02",
+            "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+          },
+          "page": "15",
+          "section": "Art. 17 c. 3, column Dal 1/4/2025, rows I through Q",
+          "quote": "Dal 1° gennaio 2023 4°-gennaie-2024 i minimi retributivi sono fissati per ciascun livello nella seguente tabella LIV.|Dal 1/1/2023 |Dal 1/1/2024 Dal 1/4/2025 ] 1.493,30 1.529,25 1.566,80 H 1.661,03 1.701,02 1.742,79 G 1.741,80 1.783,74 1.827,54 È 1.869,12 1.914,12 1.961,12 E 1.918,78 1.964,98 2.013,23, D 1.999,48 2.047,62 2.097,90 C 2.024,93 2.073,68 2.124,60 B 2.051,87 2.101,27 2.152,87 A 2.174,98 2.227,34 2.282,03 Q 2.309,97 2.365,59 2.423,68"
         }
       }
     ],
@@ -5087,7 +5134,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "8517bee701d3959d46046374a36e8c6b492835d305fd705ee949065fb36a7763",
+    "source_hash": "174dc6e9511c83c7475b736328bdf7e870ed432ee846dd52719cfdfaf1fab063",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

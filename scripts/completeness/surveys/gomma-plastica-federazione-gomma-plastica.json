@@ -1088,6 +1088,17 @@
       "requirement_ids": [
         "unpaid_public_union_office_service_credit"
       ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "renewal_prior_minimum",
+      "clause": "Art. 17 c. 3, 2023 renewal",
+      "text": 1,
+      "page": 15,
+      "quote": "] 1.493,30 1.529,25 1.566,80",
+      "requirement_ids": [
+        "base_salary_renewal_prior_minimum"
+      ]
     }
   ],
   "exclusions": [
