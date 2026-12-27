@@ -1150,6 +1150,17 @@
       "requirement_ids": [
         "base_salary_renewal_minimum_before_all_levels"
       ]
+    },
+    {
+      "id": "drug_rehabilitation_leave",
+      "variant": "family_unpaid_three_months",
+      "clause": "2023 Congedo per tossicodipendenza",
+      "text": 6,
+      "page": 26,
+      "quote": "aspettativa non retribuita per concorrere al programma terapeutico e socio-riabilitativo del tossicodipendente",
+      "requirement_ids": [
+        "drug_rehabilitation_family_unpaid_leave"
+      ]
     }
   ],
   "exclusions": [

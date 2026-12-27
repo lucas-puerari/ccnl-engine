@@ -295,6 +295,10 @@
       {
         "kind": "info",
         "text": "Military recall (2013 Art. 137, PDF p. 96, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79): \"In caso di richiamo alle armi o di istituzione di un servizio civile obbligatorio tornano in essere le normative già previste nei precedenti CCNL per il servizio militare obbligatorio.\" Transformation: the clause incorporates the earlier agreements without stating a benefit or rate; those agreements are not among the signed supplied texts. Do not invent a recall indemnity or close the census row. Euro impact cannot be determined from the supplied sources."
+      },
+      {
+        "kind": "info",
+        "text": "Page-by-page audit of the signed 2023 renewal, PDF p. 26, https://www.cnel.it/Archivio-Contratti, sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e: \"aspettativa non retribuita per concorrere al programma terapeutico e socio-riabilitativo del tossicodipendente\" and \"per un periodo massimo di tre mesi non frazionabile e non ripetibile.\" Transformation: record a distinct open census row for this family leave, not paid marrow donor leave. Its accrued benefits are not specified; do not infer them from another agreement."
       }
     ]
   },
@@ -1550,6 +1554,28 @@
         ],
         "findings": [
           "Article 137 states no amount, rate or duration. The previous agreements that it incorporates are not supplied, so the recall calculation remains unverified."
+        ],
+        "outcome": "needs_follow_up"
+      },
+      {
+        "id": "2026-12-27-assiv-family-rehabilitation-audit",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Second pass over renewal pages 1-40, identifying previously omitted unpaid leave on page 26",
+        "checked": [
+          "coverage.notes.32",
+          "census.drug_rehabilitation_family_unpaid_leave"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "A three-month unpaid family rehabilitation leave had no census row; accrued benefits remain unstated and the row remains open."
         ],
         "outcome": "needs_follow_up"
       }
@@ -3789,7 +3815,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "5a3a286db165e8b0b0072644a97cd14be1b215f61ac8e76a13fdd4648c92f42b",
+    "source_hash": "9643d9b1bccfe36b62f834f396be2ebaeb43241b3abd776ee72e69e24ed0bc0b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

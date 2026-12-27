@@ -2149,6 +2149,26 @@
         "limitations": [],
         "rules": []
       }
+    },
+    {
+      "id": "drug_rehabilitation_family_unpaid_leave",
+      "institute": "drug_rehabilitation_leave",
+      "variant": "family_unpaid_three_months",
+      "source": {
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "section": "2023 Congedo per tossicodipendenza"
+      },
+      "discriminant": "family_unpaid_three_months",
+      "rule": "",
+      "calculation": "",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "2023 signed renewal PDF p. 26: family member may take up to three months unpaid for the rehabilitation programme. Implement a documented absence with no salary and establish the accrual treatment; the clause does not state whether deferred benefits accrue.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
     }
   ]
 }
