@@ -41,6 +41,24 @@ def test_one_day_of_approved_unpaid_family_leave() -> None:
     assert result.unpaid_absence_deduction == Decimal("99.03")
 
 
+def test_an_unpaid_personal_leave_hour_loses_only_the_common_hour() -> None:
+    """Art. 64 c. 3, p. 168: personal leave is unpaid, 99.03 / 7.4 = 13.38.
+
+    This checks deduction only, not the one-year aggregate entitlement.
+    """
+    day = date(2026, 3, 12)
+    leave = AbsenceEvent(
+        day,
+        Decimal("1"),
+        end_date=day,
+        no_pay_due=True,
+        suspends_accrual=False,
+        reason="unpaid_personal_leave",
+    )
+    result = _run("3A1", PayrollRun.regular(2026, 3), leave)
+    assert result.unpaid_absence_deduction == Decimal("13.38")
+
+
 def test_a_whole_month_of_unpaid_family_leave_loses_the_whole_salary() -> None:
     """Art. 64 c. 3, p. 168: March leave is unpaid: EUR 2,742.34 lost."""
     leave = AbsenceEvent(
