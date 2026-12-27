@@ -7870,7 +7870,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "099250d9bb68059c17eaf21ff5055903ea244ce9e070b595a6e37d3a222f1356",
+    "source_hash": "7ba3a9d494d01c0480181576879645977d6bf3ef77ce90b3dd843a9ee4d694c7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12126,8 +12126,8 @@
             "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
           },
           "page": "5-6",
-          "section": "Art. 91 (legno, operai) e art. 99 (lapidei) - Preavviso; Art. 81 p. 68 (death); Art. 86 p. 69 (wood impiegati)",
-          "quote": "Il licenziamento dell'operaio non in prova e non ai sensi dell'articolo 90 (licenziamento per mancanze) e le dimissioni del lavoratore non in prova potranno aver luogo in qualunque giorno della settimana con un preavviso di: Art. 81: In caso di morte le indennità di preavviso e di t.f.r. saranno corrisposte in base alle disposizioni dell'art. 2122 del codice civile. Art. 86: La parte che risolve il rapporto di lavoro senza l'osservanza dei predetti termini di preavviso deve corrispondere all'altra una indennità pari all'importo della retribuzione per il periodo di mancato preavviso."
+          "section": "Art. 91 (legno, operai) e art. 99 (lapidei) - Preavviso",
+          "quote": "Il licenziamento dell'operaio non in prova e non ai sensi dell'articolo 90 (licenziamento per mancanze) e le dimissioni del lavoratore non in prova potranno aver luogo in qualunque giorno della settimana con un preavviso di:"
         },
         "transformation": "Renewal of 5 March 2024, art. 91 (wood, operai, p. 5): AS, B and CS 2 months, C, D and E 1 month, F 15 days, on any day; art. 99 (stone, p. 6): levels 1 to 4 2 months, 5 and 6 1 month, 7 15 working days, the impiegati from the middle or the end of the month. CCNL of 2014, art. 86 (wood, impiegati, p. 69), unchanged: A and B 1 1/2, 2, 2 1/2 months up to 5 years, up to 10 and beyond; CS, C, D and E 1, 1 1/2, 2; from the middle or the end of the month. The same terms for either cause. AS takes the 2 months art. 91 names whatever the category; A is impiegato (classification pp. 20-21), stone 1 and 2 impiegati, stone 7 operai; the other levels hold both, so their bands name the category. Art. 81 p. 68 gives heirs the notice indemnity: one month of actual pay with the thirteenth: wood D (EUR 1,639.71 + EUR 14.296 step) x 13/12 = EUR 1,791.84 and stone 5 (EUR 1,718.71 + EUR 12.75 step) x 13/12 = EUR 1,875.75 in January 2026. A worker stating just cause in the termination input receives rather than pays the indemnity on immediate resignation; wood D operaio in January 2026 with one step receives (EUR 1,639.71 + EUR 14.296) x 13/12 = EUR 1,791.84. The agreement does not define grounds for just cause.",
         "extraction": {
