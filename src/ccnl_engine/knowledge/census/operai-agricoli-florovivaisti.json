@@ -2292,7 +2292,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 72 (CCNL of 23 May 2022, p. 67): Of the permanent workers alone: three years at most for the worker and four months for who helps a relative, without pay and without seniority: the caller states an AbsenceEvent with suspends_accrual True."
+      "remediation": "Art. 72 (CCNL of 23 May 2022, p. 67): Of the permanent agricoli alone: three years at most for the worker and four months for who helps a relative, without pay and without seniority: the caller states an AbsenceEvent with suspends_accrual True."
     },
     {
       "id": "unpaid_leave_serious_illness_nine_months",
@@ -2307,7 +2307,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Artt. 61 e 62 (renewal of 28 May 2026, p. 37): Nine months without pay after the time the place is kept: the caller states them as an AbsenceEvent, with suspends_accrual True. DECLARED READING: the text says 'non retribuita' and is silent on the twelfths: no month without pay has them, 113.69 for the 13th and as much for the 14th at 1,364.33."
+      "remediation": "Artt. 61 e 62 (renewal of 28 May 2026, p. 37): Nine months without pay after the time the place is kept, for who asks them with a tumour or after major surgery: the caller states them as an AbsenceEvent, with suspends_accrual True. DECLARED READING: the text says 'non retribuita' and is silent on the twelfths: no month without pay has them, 113.69 for the 13th and as much for the 14th at 1,364.33."
     },
     {
       "id": "unpaid_leave_union_officers",
@@ -2458,7 +2458,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 34 (CCNL of 23 May 2022, p. 39): The 39 hours may be the average of up to twelve months, in the ways of the province: those hours are ordinary and the month stays whole. The caller states as overtime only the hours past them."
+      "remediation": "Art. 34 (CCNL of 23 May 2022, p. 39): The 39 hours may be the average of up to twelve months, in the ways of the province: those hours are ordinary and the month stays whole. At most 85 hours a year and 44 in a week: the caller states as overtime the hours past the 39 that are out of those limits or that no lighter week gives back."
     },
     {
       "id": "working_time_health_reductions",

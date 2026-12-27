@@ -48,7 +48,8 @@
     "subsector": "agricoli",
     "territorial_elements": {
       "contratto_provinciale": "400.00"
-    }
+    },
+    "agricultural_zone": "ordinary"
   },
   "outputs": [
     {

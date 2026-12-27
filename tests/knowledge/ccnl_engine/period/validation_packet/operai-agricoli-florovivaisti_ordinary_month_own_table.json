@@ -45,7 +45,8 @@
     },
     "opening": "zero_balances_at_january",
     "subsector": "agricoli",
-    "provincial_pay_element": false
+    "provincial_pay_element": false,
+    "agricultural_zone": "ordinary"
   },
   "outputs": [
     {
