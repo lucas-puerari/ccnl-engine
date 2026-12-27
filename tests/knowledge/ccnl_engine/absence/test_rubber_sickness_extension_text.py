@@ -6,17 +6,20 @@ the 6, 9 or 12 ordinary comporto months. Certified therapy days are
 excluded up to the ordinary comporto's length.
 """
 
+from collections.abc import Mapping
 from datetime import date
 from decimal import Decimal
 
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.sickness.integration.models import SicknessRules
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
 
-def _sickness():
+def _sickness() -> tuple[SicknessRules, Mapping[WorkerCategory, SicknessRules]]:
     work = load_ccnl("gomma-plastica-federazione-gomma-plastica").work_rules
     assert work is not None
     sick = work.sickness_rules

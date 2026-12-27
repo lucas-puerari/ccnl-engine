@@ -23,7 +23,8 @@ def test_apprentice_sickness_top_up_and_comporto() -> None:
     assert sick is not None
     assert sick.full_pay_integration_rate == Decimal("0.75")
     assert sick.carenza_integration_rate == Decimal("0.75")
-    assert sick.net_basis and sick.integration_follows_indemnity
+    assert sick.net_basis
+    assert sick.integration_follows_indemnity
     assert sick.after_probation == "apprentices"
     assert sick.cumulation is not None
     assert sick.cumulation.bands[0].full_pay_days == 61

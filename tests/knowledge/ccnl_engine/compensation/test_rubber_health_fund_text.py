@@ -13,12 +13,13 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.fund.health.models import ContractualFund
 from tests.knowledge.ccnl_engine.support import EMPLOYER, regular_period
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
 
-def _funds():
+def _funds() -> dict[str, ContractualFund]:
     return {
         fund.code: fund
         for fund in load_ccnl(
@@ -30,12 +31,13 @@ def _funds():
 def test_fasg_p_employer_pays_without_a_worker_option() -> None:
     """2023 renewal Title IV A 1 and C 6, p. 6: EUR 14 mandatory."""
     fund = _funds()["fasg_p"]
-    assert fund.default_paid and fund.excludes_probation
+    assert fund.default_paid
+    assert fund.excludes_probation
     assert fund.minimum_fixed_term_months == 12
     assert fund.apprentices_permanent
     assert fund.employer is not None
     assert fund.employer.monthly is not None
-    assert fund.employer.monthly.value_at(date(2026, 1, 1)) == Decimal("14")
+    assert fund.employer.monthly.value_at(date(2026, 1, 1)) == Decimal(14)
     assert not fund.extra_months
 
 
@@ -43,13 +45,16 @@ def test_company_scheme_and_optional_upgraded_plan() -> None:
     """2023 renewal Title IV C 7-8, pp. 6-7: EUR 14 or EUR 7."""
     scheme = _funds()["fasg_p_company"]
     assert scheme.on_statement
-    assert scheme.employer is not None and scheme.employer.monthly is not None
-    assert scheme.employer.monthly.value_at(date(2026, 1, 1)) == Decimal("14")
+    assert scheme.employer is not None
+    assert scheme.employer.monthly is not None
+    assert scheme.employer.monthly.value_at(date(2026, 1, 1)) == Decimal(14)
     upgrade = _funds()["fasg_p_plus"]
     assert upgrade.opt_in_from == date(2024, 1, 1)
-    assert upgrade.employee is not None and upgrade.employee.monthly is not None
-    assert upgrade.employee.monthly.value_at(date(2026, 1, 1)) == Decimal("7")
-    assert upgrade.employer is not None and upgrade.employer.monthly is not None
+    assert upgrade.employee is not None
+    assert upgrade.employee.monthly is not None
+    assert upgrade.employee.monthly.value_at(date(2026, 1, 1)) == Decimal(7)
+    assert upgrade.employer is not None
+    assert upgrade.employer.monthly is not None
     assert upgrade.employer.monthly.value_at(date(2026, 1, 1)) == Decimal(0)
 
 
@@ -69,4 +74,4 @@ def test_unnamed_industry_fund_and_named_company_scheme_pay_once() -> None:
             for item in result.pay_items
             if "fasg_p" in item.item_id
         }
-        assert contributions == {f"{fund}_2026-01-regular_er": Decimal("14")}
+        assert contributions == {f"{fund}_2026-01-regular_er": Decimal(14)}

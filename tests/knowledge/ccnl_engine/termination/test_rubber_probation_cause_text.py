@@ -15,6 +15,7 @@ import pytest
 
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.inputs import TerminationCause
+from ccnl_engine.period.results import PeriodResult
 from tests.knowledge.ccnl_engine.termination.builders import Leaver, decision, terminate
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
@@ -22,8 +23,10 @@ pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 _CCNL = "gomma-plastica-federazione-gomma-plastica"
 
 
-def _base(result) -> Decimal:
-    return next(i.amount for i in result.pay_items if i.item_id.startswith("base_salary"))
+def _base(result: PeriodResult) -> Decimal:
+    return next(
+        i.amount for i in result.pay_items if i.item_id.startswith("base_salary")
+    )
 
 
 def test_first_group_probation_dismissal_pays_until_half_month() -> None:

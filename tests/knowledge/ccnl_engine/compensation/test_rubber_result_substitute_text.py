@@ -22,7 +22,7 @@ def test_annex_one_all_ten_monthly_amounts() -> None:
     expected = dict(
         zip(
             "IHGFEDCBAQ",
-            map(Decimal, "30 33 35 37 39 42 43 44 47 51".split()),
+            map(Decimal, [30, 33, 35, 37, 39, 42, 43, 44, 47, 51]),
             strict=True,
         )
     )
