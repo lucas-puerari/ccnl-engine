@@ -63,8 +63,10 @@ def _rule(ctx: RunContext) -> tuple[DamageCharge | None, Decimal]:
             as_of=ctx.contract.tctx.competence,
             remediation="State the sum charged as total_due, without damage.",
         )
-    share = rule.monthly_share if instalments is None else instalments.monthly_share
-    return rule, share
+    if instalments is not None:
+        return rule, instalments.monthly_share
+    assert rule is not None
+    return rule, rule.monthly_share
 
 
 def _measured(

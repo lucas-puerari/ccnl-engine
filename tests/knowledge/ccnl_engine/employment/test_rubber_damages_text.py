@@ -13,16 +13,17 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine import Employment
 from ccnl_engine.inputs import (
     DamageClaim,
     DamagedThing,
+    NoPensionFund,
+    Permanent,
     PersonalWithholding,
     PersonalWithholdingKind,
 )
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
-from ccnl_engine import Employment
-from ccnl_engine.inputs import NoPensionFund, Permanent
 from tests.knowledge.ccnl_engine.support import regular_period
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
