@@ -1909,7 +1909,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "cea13a9a370b889a3f1a82db86fe9cb6b733c6c1a9b6c837c4ac73c7f1a689d3",
+    "source_hash": "b4613425e62f294987867aa09192c86e1ddd461c57590b3fa237de3489d49878",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3236,17 +3236,18 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "bancari-abi-travel-source",
-            "title": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/accordo-di-rinnovo-23-11-2023.pdf",
-            "kind": "associazione",
-            "url": "https://www.ccnlbancari.it/wp-content/uploads/2024/12/accordo-di-rinnovo-23-11-2023.pdf",
-            "sha256": "0e9f61004ff3d713f586e3805772eff0fe23f017f37d85edd804668eba87bae7"
+            "document_id": "cnel-221747",
+            "title": "Signed ABI coordinated CCNL, 14 July 2025",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "published_on": "2025-07-14",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
           },
-          "page": "30",
-          "section": "Art. 14, sostituzione art. 74, c. 4",
-          "quote": "4. Il trattamento di diaria è corrisposto per intero quando vi sia la\nconsumazione dei due pasti principali ed il pernottamento fuori residenza. In\ncaso diverso, viene corrisposto in proporzione di un terzo, rispettivamente"
+          "page": "306",
+          "section": "Allegato n. 7, Missioni e diarie, centri fino a 200.000",
+          "quote": "200.000 133,665 79,40 62,75"
         },
-        "transformation": "The trasferta allowance of the signed text (pi proposal with quote checked by validate_supp; the full article read for the model); amounts before the first decorrenza read are a declared missing gap.",
+        "transformation": "The signed table sets EUR 79.40 for third area and EUR 133.665 for quadri only in centres up to 200,000 inhabitants; EUR 62.75 applies to the unified area. These are not unconditional daily payments: art. 78 applies monthly mission thresholds, distance, meal/overnight fractions and location bands. This present rule remains unverified pending those conditions; do not treat it as a complete travel allowance.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -5041,6 +5042,27 @@
           "July 2023 and September 2024 3A1 stipendio values in signed renewal are EUR 2599.29 and EUR 2676.62. The earlier citation was not a signed source."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-mission-table-source",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.travel_allowance_italy"
+        ],
+        "scope": "Compared the open travel census row with the signed mission table and conditions at 2026-12-27T18:09:28+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "The prior provenance cited an unsigned source and a conditional travel clause as if it were an unconditional amount; the 1e2A level actually has EUR 62.75 for centres up to 200,000. Travel row remains unverified."
+        ],
+        "outcome": "flagged"
       }
     ]
   }
