@@ -1,6 +1,7 @@
 """Medical permits and marriage leaves the CCNL or the facts leave open.
 
-Edilizia PMI has no rule on either.  An impiegato of level 1 in March 2026 has
+Edilizia PMI has no rule on a medical permit, the impiegati of Edilizia ANCE none on a
+marriage leave.  A PMI impiegato of level 1 in March 2026 has
 1,087.99 of minimo, 513.46 of contingenza and 10.33 of EDR: 1,611.78.
 """
 
@@ -11,6 +12,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
+from pydantic import ValidationError
 
 from ccnl_engine import (
     EmployerProfile,
@@ -26,7 +28,9 @@ from ccnl_engine.absence.insured.permit.allowance.handlers import (
     MARRIAGE_CATEGORY_UNKNOWN,
     MEDICAL_HOURS_UNDERIVED,
 )
+from ccnl_engine.absence.insured.permit.models import MarriageLeaveRules
 from ccnl_engine.agreement.types import TaxSector
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import DisabilityPermitEvent, InsuredPermitKind, LeaveHours
@@ -38,6 +42,8 @@ from ccnl_engine.inputs import (
     SenioritySource,
 )
 from ccnl_engine.period.repositories import BundledKnowledgeRepository
+from ccnl_engine.types import present
+from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
 from tests.mutation.ccnl_engine.absence.insured.permit.test_handlers import (
     NO_HOURLY_BASE,
     NoHourlyBase,
@@ -48,6 +54,7 @@ if TYPE_CHECKING:
 
 _HIRED = date(2025, 1, 1)
 _FEDERMECCANICA = ("metalmeccanico-federmeccanica", "C3")
+_ANCE_CLERKS = ("edilizia-ance-impiegati", "5")
 _MEDICAL = DisabilityPermitEvent(
     (),
     (LeaveHours(date(2026, 3, 3), Decimal(4)),),
@@ -142,7 +149,7 @@ def test_the_hours_of_an_unsourced_base_post_nothing() -> None:
 
 def test_a_marriage_leave_without_a_rule_is_not_offset() -> None:
     """The month is paid whole and the missing CCNL rule is declared."""
-    result = _run(_MARRIAGE)
+    result = _run(_MARRIAGE, _ANCE_CLERKS)
 
     assert _posted(result) == {}
     assert NOT_MODELLED in _codes(result)
@@ -169,3 +176,36 @@ def test_a_marriage_leave_is_offset_by_the_sector() -> None:
     )
     assert offset == {"abs": Decimal("524.15"), "inps": Decimal("524.15")}
     assert borne == {}
+
+
+def test_the_allowance_beside_the_hours_or_in_their_place() -> None:
+    """Edilizia cooperative art. 68 counts the hours of the leave in the month.
+
+    Level 3, 176 hours: 1,964.85 and 10.33 x 7 / 26 = 531.78 of INPS.
+    """
+    events = (_MARRIAGE,)
+    worker = "edilizia-cooperative-ancpl 3 operaio"
+    lines = _posted(building_payslip(worker, hours=176, events=events))
+    assert lines == {"abs": Decimal("531.78"), "inps": Decimal("531.78")}
+    pmi = "edilizia-pmi-confapi-aniem 3 operaio"
+    assert "abs" not in _posted(building_payslip(pmi, hours=88, events=events))
+
+
+def test_the_hours_of_the_leave_are_in_the_month_or_apart() -> None:
+    """A clause says one of the two."""
+    rule = _marriage_rule()
+    both = {**rule.model_dump(), "paid_hours": Decimal(104), "hours_in_month": True}
+    with pytest.raises(ValidationError, match="or its hours_in_month, not both"):
+        MarriageLeaveRules.model_validate(both)
+    assert not rule.hours_in_month
+    assert MarriageLeaveRules.model_validate({**both, "paid_hours": None})
+
+
+def _marriage_rule() -> MarriageLeaveRules:
+    """Return the clause of Metalmeccanica Federmeccanica.
+
+    Returns:
+        The rule of the bundle.
+    """
+    rules = present(load_ccnl(_FEDERMECCANICA[0]).work_rules)
+    return present(present(rules.insured_absence).marriage_leave)

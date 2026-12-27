@@ -24,12 +24,12 @@ class TestLoadEdiliziaPmiConfapiAniem:
         assert ccnl.meta.ccnl_id == "edilizia-pmi-confapi-aniem"
         assert ccnl.meta.cnel_code == "F018"
 
-    def test_edilizia_pmi_confapi_aniem_has_7_levels(self) -> None:
-        """Seven levels: 1, 2, 3, 4, 5, 6, 7."""
+    def test_edilizia_pmi_confapi_aniem_has_8_levels(self) -> None:
+        """Seven levels, 1 to 7, and D1 for the custodians."""
         ccnl = load_ccnl("edilizia-pmi-confapi-aniem")
-        assert len(ccnl.levels) == 7
+        assert len(ccnl.levels) == 8
         codes = {lv.code for lv in ccnl.levels}
-        assert codes == {"1", "2", "3", "4", "5", "6", "7"}
+        assert codes == {"1", "2", "3", "4", "5", "6", "7", "D1"}
 
     def test_edilizia_pmi_confapi_aniem_level4_salary_2025(self) -> None:
         """Level 4 base salary at 01/04/2025 tranche: 1523.17 EUR."""
@@ -66,7 +66,9 @@ class TestLoadEdiliziaPmiConfapiAniem:
     def test_edilizia_pmi_confapi_aniem_level_ordering(self) -> None:
         """Level 1 has lowest order; level 7 has highest order."""
         ccnl = load_ccnl("edilizia-pmi-confapi-aniem")
-        by_order = sorted(ccnl.levels, key=lambda lv: lv.order)
+        by_order = sorted(
+            (lv for lv in ccnl.levels if lv.ladder is None), key=lambda lv: lv.order
+        )
         assert by_order[0].code == "1"
         assert by_order[-1].code == "7"
 
@@ -113,11 +115,11 @@ class TestLoadEdiliziaCooperativeAncpl:
         assert ccnl.meta.ccnl_id == "edilizia-cooperative-ancpl"
         assert ccnl.meta.cnel_code == "F016"
 
-    def test_edilizia_cooperative_ancpl_has_10_levels(self) -> None:
-        """Contract has 10 levels including Q variants."""
+    def test_edilizia_cooperative_ancpl_has_11_levels(self) -> None:
+        """Contract has 11 levels: the Q variants and D1 for the custodians."""
         ccnl = load_ccnl("edilizia-cooperative-ancpl")
         codes = {lv.code for lv in ccnl.levels}
-        assert codes == {"1", "2", "3", "4", "5", "6", "7", "7Q", "8", "8Q"}
+        assert codes == {"1", "2", "3", "4", "5", "6", "7", "7Q", "8", "8Q", "D1"}
 
     def test_edilizia_cooperative_ancpl_level4_salary_t1(self) -> None:
         """Level 4 paga base is 1485.49 EUR at T1 tranche (01/02/2025)."""
@@ -155,7 +157,9 @@ class TestLoadEdiliziaCooperativeAncpl:
     def test_edilizia_cooperative_ancpl_level_ordering(self) -> None:
         """Level 1 is lowest, 8Q is highest."""
         ccnl = load_ccnl("edilizia-cooperative-ancpl")
-        sorted_lvs = sorted(ccnl.levels, key=lambda lv: lv.order)
+        sorted_lvs = sorted(
+            (lv for lv in ccnl.levels if lv.ladder is None), key=lambda lv: lv.order
+        )
         assert sorted_lvs[0].code == "1"
         assert sorted_lvs[-1].code == "8Q"
 

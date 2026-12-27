@@ -14,7 +14,7 @@
     "IT-LO",
     "IT-MB"
   ],
-  "description": "Lombardia: the A.P.E. contribution the firm owes the Cassa Edile or Edilcassa (CCNL edilizia artigianato). The amounts of the local agreement (ITS, premio di produzione, EVR, mensa, trasporto) are stated by the employer as territorial SecondLevelElements coded 'its', 'premio_produzione', 'evr', 'mensa' and 'trasporto'; the RLST and the other funds of the place with a BilateralFundEvent.",
+  "description": "Lombardia: the A.P.E. contribution the firm owes the Cassa Edile or Edilcassa (CCNL edilizia artigianato and CCNL edilizia cooperative). The amounts of the local agreement (ITS, premio di produzione, EVR, mensa, trasporto) are stated by the employer as territorial SecondLevelElements coded 'its', 'premio_produzione', 'evr', 'mensa' and 'trasporto'; the RLST and the other funds of the place with a BilateralFundEvent.",
   "checked_on": "2026-12-26",
   "sources": [
     {

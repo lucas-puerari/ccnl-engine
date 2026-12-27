@@ -7,11 +7,17 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.weather.rules import hour_pay, month_hours
+from ccnl_engine.absence.insured.weather.rules import (
+    hour_pay,
+    month_hours,
+    stop_pay,
+)
 from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.compensation.hourly.models import HourlyPercentage
 from ccnl_engine.compensation.models import Allowance
+from ccnl_engine.events import WeatherStopDay, WeatherStopEvent
 
 
 @pytest.mark.parametrize(
@@ -78,3 +84,28 @@ def test_the_hour_holds_the_cash_and_the_tfr_less_of_it() -> None:
     day = date(2026, 3, 27)
     assert hour_pay(chain, (), Decimal(100), day) == Decimal("11.50")
     assert hour_pay(chain, (), Decimal(100), day, in_tfr=True) == Decimal("11.30")
+
+
+@pytest.mark.parametrize(
+    ("limit", "pending", "advanced"),
+    [(None, 0, 24), (None, 500, 24), (150, 140, 10), (150, 150, 0), (150, 170, 0)],
+)
+def test_the_hours_the_employer_advances(
+    limit: int | None, pending: int, advanced: int
+) -> None:
+    """All of them under a CCNL that sets no limit."""
+    base = load_ccnl("edilizia-ance").work_rules
+    assert base is not None
+    assert base.insured_absence is not None
+    found = base.insured_absence.weather_stop
+    assert found is not None
+    rules = found.model_copy(
+        update={"advanced_hours": None if limit is None else Decimal(limit)}
+    )
+    days = tuple(
+        WeatherStopDay(date(2026, 3, n), Decimal(8), Decimal(0)) for n in (3, 4, 5)
+    )
+    event = WeatherStopEvent(days, Decimal(pending))
+    pay = stop_pay(event, rules, Decimal(14), Decimal(10), Decimal("0.0584"))
+    assert pay.advanced_hours == advanced
+    assert pay.advance == (Decimal("9.416") * advanced).quantize(Decimal("0.01"))

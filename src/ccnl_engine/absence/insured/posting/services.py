@@ -78,7 +78,10 @@ def _never_in_tfr(amount: Decimal, ctx: _EventHandlerCtx) -> Decimal:
 
 
 def post_lines(
-    lines: tuple[tuple[str, Decimal, str, Decimal], ...], ctx: _EventHandlerCtx
+    lines: tuple[tuple[str, Decimal, str, Decimal], ...],
+    ctx: _EventHandlerCtx,
+    *,
+    hours_in_month: bool = False,
 ) -> EventEffect:
     """Return the items, intents and base deltas of ``lines``.
 
@@ -86,8 +89,9 @@ def post_lines(
     the deduction of the days, treated as ``kind`` says: like the employer
     pay (``absence_integration_item``) or like an unpaid absence
     (``absence_deduction``).  A worker paid by the hour is not paid the
-    absent hours, so their deduction is not posted.  A deduction does not
-    take off the TFR base the elements the CCNL keeps out of it.
+    absent hours, so their deduction is not posted, unless ``hours_in_month``
+    says that his ordinary hours hold them.  A deduction does not take off the
+    TFR base the elements the CCNL keeps out of it.
 
     Returns:
         The effect with its items, intents and deltas.
@@ -96,8 +100,9 @@ def post_lines(
     resolutions: dict[str, PolicyResolution] = {}
     deltas = [_ZERO, _ZERO, _ZERO]
     hourly = ctx.insured is not None and ctx.insured.paid_by_the_hour
+    unpaid = hourly and not hours_in_month
     for suffix, amount, kind, units in lines:
-        if amount == _ZERO or (hourly and amount < _ZERO):
+        if amount == _ZERO or (unpaid and amount < _ZERO):
             continue
         if kind not in resolutions:
             resolutions[kind] = _require_resolution(ctx.resolver, kind, ctx.context)

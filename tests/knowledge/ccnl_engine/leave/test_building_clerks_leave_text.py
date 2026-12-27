@@ -155,7 +155,7 @@ def test_what_is_left_at_the_end(
     ("ccnl_id", "change"),
     [
         pytest.param(_CNA, "-6.01", id="cna"),
-        pytest.param(_ANIEM, "82.50", id="aniem"),
+        pytest.param(_ANIEM, "-5.97", id="aniem"),
         pytest.param(_COOP, "-5.64", id="coop"),
     ],
 )
@@ -163,10 +163,10 @@ def test_what_is_left_at_the_end(
 @pytest.mark.census("edilizia-pmi-confapi-aniem")
 @pytest.mark.census("edilizia-cooperative-ancpl")
 def test_the_tfr_of_what_is_left(ccnl_id: str, change: str) -> None:
-    """Four of the five twelfths: over 13.5 for ANIEM, less the 0.50% for all.
+    """Four of the five twelfths, in no closed list of the TFR: the 0.50% alone.
 
     Artigianato 1,201.54 x 0.50% = 6.01, cooperative 1,127.49 x 0.50% = 5.64;
-    ANIEM 1,194.35 / 13.5 less 5.97 = 82.50.
+    ANIEM 1,194.35 x 0.50% = 5.97.
     """
     period = EmploymentPeriod(_HIRED, _END)
     none = _run(ccnl_id, 5, period=period, left=_balance(0, 0))

@@ -171,6 +171,7 @@ def handle_marriage_leave(
             ("intg", top_up, _INTEGRATION, units),
         ),
         ctx,
+        hours_in_month=rules is not None and rules.hours_in_month,
     )
     if top_up:
         # The month holds no pay of the leave: both parts are the base of the TFR.

@@ -14,6 +14,8 @@ from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.events import WeatherStopDay, WeatherStopEvent
 from tests.knowledge.ccnl_engine.compensation.building_payslips import building_payslip
 
+_THIRD = "edilizia-ance 3 operaio"
+
 
 def test_the_two_lines_and_the_decision_of_a_stop() -> None:
     """The short day has only the integration, its hours on the site or not."""
@@ -24,7 +26,7 @@ def test_the_two_lines_and_the_decision_of_a_stop() -> None:
         ),
         Decimal(20),
     )
-    result = building_payslip("edilizia-ance 3 operaio", hours=166, events=(event,))
+    result = building_payslip(_THIRD, hours=166, events=(event,))
     lines = {
         item.kind: item.amount
         for item in result.pay_items
@@ -48,3 +50,19 @@ def test_the_two_lines_and_the_decision_of_a_stop() -> None:
         "on_site_hours": Decimal(3),
         "employer_difference": Decimal("13.27"),
     }
+
+
+def test_a_month_of_stops_has_no_minimum() -> None:
+    """INPS pays a benefit in it: no question of the days of a base of 26."""
+    days = tuple(
+        WeatherStopDay(date(2026, 3, n), Decimal(8), Decimal(0)) for n in range(9, 14)
+    )
+    event = WeatherStopEvent(days, Decimal(0))
+    codes = [
+        {i.code for i in building_payslip(_THIRD, hours=40, events=events).issues}
+        for events in ((), (event,))
+    ]
+    assert ["inps_minimum_base_undetermined" in found for found in codes] == [
+        True,
+        False,
+    ]

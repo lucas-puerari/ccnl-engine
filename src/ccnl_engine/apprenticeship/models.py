@@ -8,6 +8,7 @@ via the ``"type"`` discriminator.
 """
 
 from collections.abc import Sequence
+from datetime import date
 from decimal import Decimal
 from typing import Annotated, Literal, Self
 
@@ -126,13 +127,11 @@ class ApprenticeshipPercentage(BaseModel):
     (``Apprentice.objective_one_area``): a CCNL with such a track pays its other
     tracks outside those areas. ``named_only`` marks a track paid only when
     ``Apprentice.track`` names it, kept in every sub-sector when it names none
-    (Tessile-moda artigianato art. 68 p. 6: "Per gli impiegati amministrativi di tutti
-    i settori la durata massima è a fissata in 3 anni"); the other tracks are chosen
-    without it. ``whole_elements`` lists the allowances the percentage does not reduce
-    whatever their ``apprenticeship_pct_relevant`` (Edilizia art. 92: the provincial
-    mensa and trasporto, outside the retribuzione the percentages apply to).
-    ``maximum_months`` records the contractual maximum, not a payroll
-    termination date. ``description`` states conditions for named tracks.
+    (Tessile-moda artigianato art. 68 p. 6). ``signed_before`` dates such a track of
+    the older contracts (Edilizia PMI art. 94 S). ``whole_elements`` lists the
+    allowances the percentage does not reduce whatever their
+    ``apprenticeship_pct_relevant`` (Edilizia art. 92: provincial mensa and trasporto).
+    ``maximum_months`` is the contractual maximum, not a payroll termination date.
     ``categories`` limits the track to those, if any. ``training_months`` and
     ``suspension_extension_over_days`` date the qualified pay as in
     :class:`ApprenticeshipUnderClassification` (Studi professionali arts. 28 and 30).
@@ -149,6 +148,7 @@ class ApprenticeshipPercentage(BaseModel):
     subsectors: tuple[str, ...] = ()
     objective_one: bool = False
     named_only: bool = False
+    signed_before: date | None = None
     whole_elements: tuple[str, ...] = ()
     maximum_months: int | None = Field(default=None, ge=1)
     training_months: int | None = Field(default=None, ge=1)

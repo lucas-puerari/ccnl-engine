@@ -48,6 +48,7 @@ pytestmark = pytest.mark.legal_scenario
 
 _CNA = "edilizia-artigianato-cna"
 _ANCPL = "edilizia-cooperative-ancpl"
+_ANIEM = "edilizia-pmi-confapi-aniem"
 _PREFIX = "2026-01-regular_evt0_"
 
 
@@ -123,8 +124,17 @@ def _accrual_decisions(result: PeriodResult) -> list[dict[str, Decimal | str]]:
     [
         (_CNA, "332.71", "30.58", "26.82", "275.31", "1455.99"),
         (_ANCPL, "325.32", "29.90", "25.11", "270.31", "1450.14"),
+        pytest.param(
+            _ANIEM,
+            "330.97",
+            "30.42",
+            "26.41",
+            "274.14",
+            "1454.60",
+            marks=pytest.mark.census("edilizia-pmi-confapi-aniem"),
+        ),
     ],
-    ids=["cna", "ancpl"],
+    ids=["cna", "ancpl", "aniem"],
 )
 def test_a_sick_month_accrues_the_gross_less_its_real_withholdings(
     ccnl: str, gross: str, contributions: str, irpef: str, accrual: str, net: str
@@ -144,6 +154,11 @@ def test_a_sick_month_accrues_the_gross_less_its_real_withholdings(
     325.32; base 955, employee contributions 87.76 at 9.19%:
     325.32 x 87.76 / 955 = 29.90; taxable 1,968.03 - 87.76 = 1,880.27,
     IRPEF 159.82: 295.42 x 159.82 / 1,880.27 = 25.11; accrual 270.31.
+
+    ANIEM (Allegato E, PDF p. 194): 160 hours at 1,934.38 / 173 = 1,789.02,
+    18.5% = 330.97; base 972, employee contributions 89.33: 330.97 x 89.33 /
+    972 = 30.42; taxable 1,984.62 - 89.33 = 1,895.29, IRPEF 166.55: 300.55 x
+    166.55 / 1,895.29 = 26.41; accrual 274.14.
     """
     result = _january(ccnl, _sick_month())
     items = _items(result)

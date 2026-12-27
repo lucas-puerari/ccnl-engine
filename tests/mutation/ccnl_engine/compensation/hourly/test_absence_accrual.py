@@ -157,10 +157,11 @@ def test_cna_injury_bands_and_no_deduction() -> None:
 
 
 def test_ancpl_injury_riposi_from_the_injury_day() -> None:
-    """Art. 67: 4.95% on the injury day and the 3 carenza days, 363.44."""
+    """Art. 67: 90.86 at 4.95% and the 3 carenza days, 272.58, at 2.97%."""
     items = _items(_march(_ANCPL, WorkInjuryEvent(_MONDAY, date(2026, 3, 20))))
 
-    assert items["riposi_annui_injury0"] == Decimal("17.99")
+    assert items["riposi_annui_injury0"] == Decimal("4.50")
+    assert items["riposi_annui_injury1"] == Decimal("8.10")
     assert items["cassa_edile_injury0"] == Decimal("67.24")
     assert items["cassa_edile_injury1"] == Decimal("40.34")
     assert items["cassa_edile_injury1_accrual"] == Decimal("31.07")
