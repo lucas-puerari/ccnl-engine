@@ -91,6 +91,10 @@ def test_fasiv_default_is_due_also_on_extra_months(extra: str) -> None:
         ),
     )
     assert sum(
-        (entry.amount for entry in result.ledger_entries if "allowance_fasiv_element" in entry.entry_id),
+        (
+            entry.amount
+            for entry in result.ledger_entries
+            if "allowance_fasiv_element" in entry.entry_id
+        ),
         Decimal(0),
     ) == Decimal("30.00")
