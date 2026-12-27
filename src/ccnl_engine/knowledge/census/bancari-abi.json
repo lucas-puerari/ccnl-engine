@@ -930,15 +930,15 @@
       "institute": "leave",
       "variant": "marriage",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 64 comma 6"
+        "document_id": "cnel-221747",
+        "section": "Art. 64 c. 6, signed PDF p. 168"
       },
       "discriminant": "marriage",
       "rule": "ccnl/bancari-abi:leave",
       "calculation": "leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay 15 calendar days marriage leave separately from annual leave. Add variant-specific test."
+      "remediation": "Signed art. 64 c. 6, PDF p. 168: \"In occasione del matrimonio viene concesso un congedo straordinario retribuito di 15 giorni consecutivi di calendario non computabili come ferie.\" A 9-23 March 2026 marriage leave covers 15 calendar days but 11 scheduled weekdays. No marriage-specific paid-leave rule or duration validation exists. Do not equate omission of an absence event with computation of paid marriage leave; an ordinary unpaid absence over those eleven days deducts EUR 99.03 * 11 = EUR 1,089.33 after daily rounding."
     },
     {
       "id": "leave_paternity_seven_days",

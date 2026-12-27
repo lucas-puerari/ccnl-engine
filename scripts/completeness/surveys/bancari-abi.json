@@ -686,10 +686,10 @@
     {
       "id": "leave",
       "variant": "marriage",
-      "clause": "Art. 64 comma 6",
+      "clause": "Art. 64 c. 6",
       "text": 0,
-      "page": 99,
-      "quote": "In occasione del matrimonio viene concesso un congedo straordinario retribuito\n              di 15 giorni consecutivi di calendario",
+      "page": 168,
+      "quote": "In occasione del matrimonio viene concesso un congedo straordinario retribuito di 15 giorni consecutivi di calendario non computabili come ferie.",
       "requirement_ids": [
         "leave_marriage"
       ]
