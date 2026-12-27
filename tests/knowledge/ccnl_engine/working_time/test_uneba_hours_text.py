@@ -34,7 +34,6 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import PeriodFacts
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.events import (
     AbsenceEvent,
@@ -55,6 +54,7 @@ from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_r
 from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
 
 if TYPE_CHECKING:
+    from ccnl_engine import PeriodFacts
     from ccnl_engine.events import WorkEvent
     from ccnl_engine.period.results import PeriodResult
 

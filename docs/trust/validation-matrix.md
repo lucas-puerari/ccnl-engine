@@ -83,6 +83,7 @@ output, or list what it still misses at each level in
 | `turismo-federalberghi-alberghi-minori` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | — | base_salary, gross, employee_contributions, employer_contributions, tax, net, tfr, employer_cost | — |
 | `turismo-federalberghi` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34 | tfr | employee_contributions, employer_contributions, tax, net | base_salary, gross, employer_cost |
 | `turismo-federalberghi` | 5 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | — | base_salary, gross, employee_contributions, employer_contributions, tfr, employer_cost | tax, net |
+| `uneba-uneba` | 4S | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | — |
 
 Totals matched against any independent output (provider packets, real or generated payslips, official worked examples), per CCNL:
 
@@ -120,6 +121,7 @@ Totals matched against any independent output (provider packets, real or generat
 - `studi-professionali-confprofessioni`: base_salary, gross, tfr
 - `terziario-confesercenti`: base_salary, gross, tfr
 - `turismo-federalberghi`: base_salary, tfr
+- `uneba-uneba`: base_salary, gross, tfr
 
 Employer cost has an independent comparison for every `production` CCNL.
 
@@ -162,8 +164,9 @@ Proof of each total of the `production` CCNLs: `independent` (a provider output 
 | `terziario-confesercenti` | independent | independent | explained | explained | explained | explained | independent | explained |
 | `turismo-federalberghi` | independent | explained | explained | explained | explained | explained | independent | explained |
 | `turismo-federalberghi-alberghi-minori` | explained | explained | explained | explained | explained | explained | explained | explained |
+| `uneba-uneba` | independent | independent | explained | explained | explained | explained | independent | explained |
 
-Totals with an independent match: 107 of 280; net 4 of 35; employer cost 1 of 35.
+Totals with an independent match: 110 of 288; net 4 of 36; employer cost 1 of 36.
 
 What the output of the provider does not prove, and the text that does:
 
@@ -319,5 +322,6 @@ What the output of the provider does not prove, and the text that does:
 | `terziario-confesercenti` | production | payslip generated on fictitious data, primary, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount above 15, tranche of November, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-26 | 2027-03-31 |
 | `turismo-federalberghi-alberghi-minori` | production | payslip generated on fictitious data, validation packet | — | — | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | — | explained variance | 2026-12-26 | 2027-04-30 |
 | `turismo-federalberghi` | production | payslip or official example, primary, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 6-15, minimo tranche of May, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-26 | 2027-04-30 |
+| `uneba-uneba` | production | payslip generated on fictitious data, validation packet | — | — | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | — | explained variance, match | 2026-12-27 | 2027-02-28 |
 
-41 CCNLs listed; 0 without any evidence.
+42 CCNLs listed; 0 without any evidence.

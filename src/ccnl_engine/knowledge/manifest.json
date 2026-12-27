@@ -2244,9 +2244,9 @@
       "valid_to": null,
       "ruleset_id": "ccnl/uneba-uneba",
       "ruleset_version": "2026.2",
-      "source_hash": "ffa4cca898d8b9e31e202aaec466bd2a123b8ecd5a37498481dd1dc49a7425cf",
+      "source_hash": "8ce5a76b19fe24fbd7d458295c1d1e6adb2936b688cd571d6bbc1d971e92c9cd",
       "source_type": "contracting_party",
-      "owner": "ccnl-engine maintainers",
+      "owner": "maintainer",
       "wheel_resource": "agreement/uneba-uneba.json.gz"
     },
     {
@@ -5038,7 +5038,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "b9aa12838572b9e55d13388a2fc022d05f5441a0d6e4c214770de6850a97efff",
+      "source_hash": "f52707e45c7178bbd872fb03b5dc687ff24d82c50d1830ccd20f461ec77f182b",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/uneba-uneba.json.gz",

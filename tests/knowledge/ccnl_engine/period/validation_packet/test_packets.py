@@ -86,8 +86,9 @@ _PILOTS = (
     "lavoro-domestico-convivente-orario-ridotto",
     "lavoro-domestico-non-convivente",
 )
-#: CCNLs without a pension fund of the sector: Terme, art. 76 II, dissolved.
-_NO_PENSION_FUND = frozenset({"aziende-termali-federterme"})
+#: CCNLs without a pension fund of the sector: Terme, art. 76 II, dissolved; UNEBA,
+#: art. 79, not chosen yet.
+_NO_PENSION_FUND = frozenset({"aziende-termali-federterme", "uneba-uneba"})
 _CATERING = "pubblici-esercizi-fipe-angem-ristorazione-collettiva"
 #: A second run of a scenario: PagheOpen on its own pay table and INPS row.
 _EXTRA = {

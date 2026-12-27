@@ -86,7 +86,7 @@
       "calculation": "annual_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The eight days of the earlier texts are nine in the text in force (art. 50, PDF p. 59): the row of the nine days computes them."
+      "remediation": "The eight days, 51.25 hours, are of the CCNL 2017-2019 (art. 50): the text in force (art. 50, PDF p. 59) gives nine, 57.66 hours, which the row of the nine days computes."
     },
     {
       "id": "annual_leave_rol_nine_days",
@@ -1977,7 +1977,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[added]"
       ],
-      "remediation": "Recheck art. 21 H (PDF p. 33). DECLARED READING: the 'maggiorazione complessiva' of 36% is out of the TFR, as that of the supplementary hours: 9.48 of quota on ten hours at level 4S."
+      "remediation": "Recheck art. 21 H (PDF p. 33). DECLARED READING: the 'maggiorazione complessiva' of 36% is out of the TFR, as that of the supplementary hours: 9.48 of quota on ten hours at level 4S. Not for a part time planned in shifts (PDF p. 33): the caller sends no such hours."
     },
     {
       "id": "part_time_elastic_shift",
@@ -1994,7 +1994,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_the_hours_of_a_part_time[moved]"
       ],
-      "remediation": "Recheck art. 21 H (PDF p. 33): 6% on the hours moved."
+      "remediation": "Recheck art. 21 H (PDF p. 33): 6% on the hours moved. Not for a part time planned in shifts (PDF p. 33): the caller sends no such hours."
     },
     {
       "id": "part_time_proportional",
@@ -2499,7 +2499,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_a_holiday_worked[no-rest]",
         "tests/knowledge/ccnl_engine/working_time/test_uneba_hours_text.py::test_a_holiday_worked[night-no-rest]"
       ],
-      "remediation": "Recheck art. 54 (PDF pp. 60-61). DECLARED READING: at night the hours have the 60% of art. 52 d and not the 50% of its letter c: 7.53 on eight hours at level 4S."
+      "remediation": "Recheck art. 54 (PDF pp. 60-61). DECLARED READING: at night the hours have the 60% of art. 52 d and not the 50% of its letter c: 7.53 on eight hours at level 4S. Where the hours are planned on the year, the holiday worked has the 15% and 25% of art. 53 (PDF p. 61): the caller states it as worked with a rest."
     },
     {
       "id": "sunday_holiday_night",
