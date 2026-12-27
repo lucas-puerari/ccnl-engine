@@ -188,7 +188,7 @@
       },
       {
         "kind": "info",
-        "text": "TFR closed list, signed base Art. 57 PDF p. 87: the monthly minimum, substitute result bonus, retained shift premium and meal allowance enter; reimbursements do not. Caller-stated IndividualElement must mark its TFR relevance according to the clause. EUR 1,744.73 TFR base and EUR 1,764.73 gross at level I in January 2026 with EUR 80 shift retention, EUR 20 meal pay and EUR 20 expense reimbursement. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4. Transformation: listed elements enter the TFR base; other sums do not.",
+        "text": "TFR closed list, signed base Art. 57 PDF p. 87: the monthly minimum, substitute result bonus, retained shift premium and meal allowance enter; reimbursements do not. Caller-stated IndividualElement must mark its TFR relevance according to the clause. EUR 1,744.73 TFR base = EUR 1,614.73 minimum + EUR 30 result substitute (Art. 24 cc. 5-6) + EUR 80 shift retention + EUR 20 meal pay; EUR 1,764.73 gross adds EUR 20 expense reimbursement. The EUR 30 is not an arithmetic error. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4. Transformation: listed elements enter the TFR base; other sums do not.",
         "capability": "tfr",
         "provenance": {
           "status": "verified",
@@ -204,7 +204,7 @@
             "section": "Art. 57 c. 2",
             "quote": "— indennità di mensa;"
           },
-          "transformation": "Caller labels its historical or company-specific individual elements with tfr_relevant true only when Art. 57 lists them; EUR 20 reimbursement leaves EUR 1,744.73 base unchanged.",
+          "transformation": "Caller labels its historical or company-specific individual elements with tfr_relevant true only when Art. 57 lists them; The EUR 30 level I result substitute is listed under Art. 57's Art. 24 replacement; EUR 20 reimbursement leaves EUR 1,744.73 base unchanged.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -1479,6 +1479,22 @@
         ],
         "findings": [
           "Interest of five points above the official discount rate arises when the employer pays more than ten days after its own due date; the payroll engine calculates wages due, not late payment compensation after a breach."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-tfr-example-arithmetic",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed Art. 57 p. 87 and Art. 24 c. 5–6 p. 52 at 2026-12-27T18:24:13+01:00; cross-check note 12 arithmetic.",
+        "checked": [
+          "coverage.notes.12"
+        ],
+        "sources": [],
+        "findings": [
+          "Art. 57 expressly includes 'indennità sostitutiva del premio di risultato di cui al comma 5 e al comma 6'. The reader's EUR 1,714.73 omits the level I EUR 30 substitute. EUR 1,614.73 + EUR 30 + EUR 80 + EUR 20 = EUR 1,744.73, plus EUR 20 reimbursement = EUR 1,764.73 gross. The €30 is stored by level I through Q, not a single printed level. The note now makes the arithmetic explicit. No pay change."
         ],
         "outcome": "confirmed"
       },
@@ -6610,7 +6626,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "7b25a911b6289f4862ec384367acfc25e75caff1b23224785425a8829a9b4147",
+    "source_hash": "c5a26f9cdd2f9bb953d82d29ded8bb62fb1e9c7b189a9940cf6b6f10ac9081a9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

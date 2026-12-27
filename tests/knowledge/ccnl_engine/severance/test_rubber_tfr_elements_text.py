@@ -1,6 +1,8 @@
 """Signed base Art. 57, PDF p. 87: the closed list for the TFR.
 
-The monthly minimum, Art. 24 substitute, shift ad personam and mensa enter.
+Art. 57 says 'indennità sostitutiva del premio di risultato di cui al
+comma 5 e al comma 6'. The monthly minimum, Art. 24 substitute,
+shift ad personam and mensa enter.
 Reimbursements do not. For level I January 2026: 1,614.73 + 30.00 =
 1,644.73; with EUR 80 shift retention and EUR 20 meal allowance the base
 becomes 1,744.73. A EUR 20 reimbursement leaves that base unchanged.
@@ -36,5 +38,7 @@ def test_shift_retention_and_meal_pay_enter_the_closed_tfr_base() -> None:
     result = run(elements=elements)
     (decision,) = (d for d in result.decisions if d.capability == "tfr")
 
+    listed = sum(map(Decimal, ("1614.73", "30", "80", "20")))
+    assert listed == Decimal("1744.73")
     assert Decimal(str(decision.inputs["base"])) == Decimal("1744.73")
     assert result.period_gross == Decimal("1764.73")
