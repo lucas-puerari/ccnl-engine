@@ -99,7 +99,7 @@ def test_ten_days_of_disciplinary_suspension_at_the_signed_ceiling() -> None:
     """
     suspension = AbsenceEvent(
         date(2026, 3, 2),
-        Decimal("74"),
+        Decimal(74),
         end_date=date(2026, 3, 13),
         working_days=10,
         suspends_accrual=False,
