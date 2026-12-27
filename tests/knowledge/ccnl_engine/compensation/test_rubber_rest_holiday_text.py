@@ -26,7 +26,11 @@ def test_epiphany_on_tuesday_compensatory_rest() -> None:
         weekly_rest_day=Weekday.TUESDAY,
     )
     assert sum(
-        (item.amount for item in result.pay_items if item.item_id.startswith("sunday_holiday_")),
+        (
+            item.amount
+            for item in result.pay_items
+            if item.item_id.startswith("sunday_holiday_")
+        ),
         Decimal(0),
     ) == Decimal("65.79")
 
@@ -40,4 +44,6 @@ def test_abolished_fourth_november_on_wednesday_rest() -> None:
         employment={"level_code": "I"},
         weekly_rest_day=Weekday.WEDNESDAY,
     )
-    assert not [item for item in result.pay_items if item.item_id.startswith("sunday_holiday_")]
+    assert not [
+        item for item in result.pay_items if item.item_id.startswith("sunday_holiday_")
+    ]
