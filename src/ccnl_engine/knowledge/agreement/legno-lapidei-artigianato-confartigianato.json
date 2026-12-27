@@ -149,11 +149,11 @@
       },
       {
         "kind": "info",
-        "text": "LAPIDEI APPRENTICES: nuovo art. 56 of the accordo of 13 March 2018 (CNEL, PDF p. 4-7): groups 1st (levels 1-3) and 2nd (4-5) of 5 years, 3rd (level 6) of 2 years 6 months, impiegati 3 years; the semester percentages equal the Legno ones (tracks gruppo_*_lapidei on the lapidei ladder). Apply to contracts signed from 13 March 2018."
+        "text": "LAPIDEI APPRENTICES: nuovo art. 56 of the accordo of 13 March 2018 (CNEL, PDF p. 4-7): groups 1st (levels 1-3) and 2nd (4-5) of 5 years, 3rd (level 6) of 2 years 6 months, impiegati 3 years; the semester percentages equal the Legno ones (tracks gruppo_*_lapidei on the lapidei ladder). Apply to contracts signed from 13 March 2018. These are maximum terms: art. 56(6) reduces the term by six months for a relevant post-compulsory title or vocational certificate and caps a PMI term at three years including pay. The caller states actual credited prior training, agreed completion and documented qualifying extensions as in coverage.notes.9; neither 30 nor 60 elapsed months automatically changes an apprentice into a qualified worker."
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP: Art. 55 sections 6 and 8 of the signed 2014 CCNL (PDF pp. 55–56) distinguish operai and impiegati in the wood sector. Impiegati use three-year tracks: group 1 pays 70%, 73%, 80% by year; group 2 pays 70%, 75%, 88% by year; group 3 pays 70%, 75%, 80%, 90%, 95%, 95% by semester. For overlapping destination levels set Apprentice.track to gruppo_1_legno_impiegati, gruppo_2_legno_impiegati or gruppo_3_legno_impiegati for clerical apprentices; use the existing gruppo_*_legno tracks for operai. The caller ends the apprentice contract at its agreed end; the last rate remains available for qualifying extensions. The six-month reduction for relevant post-compulsory qualifications and the PMI three-year maximum (including pay) change the caller's completion date, not the elapsed-month input. See coverage.notes.9."
+        "text": "APPRENTICESHIP: Art. 55 sections 6 and 8 of the signed 2014 CCNL (PDF pp. 55–56) distinguish operai and impiegati in the wood sector. Impiegati use three-year tracks: group 1 pays 70%, 73%, 80% by year; group 2 pays 70%, 75%, 88% by year; group 3 pays 70%, 75%, 80%, 90%, 95%, 95% by semester. For overlapping destination levels set Apprentice.track to gruppo_1_legno_impiegati, gruppo_2_legno_impiegati or gruppo_3_legno_impiegati for clerical apprentices; use the existing gruppo_*_legno tracks for operai. The caller ends the apprentice contract at its agreed end and changes the employment to Permanent only on actual qualification (2018 art. 56(7)-(8) and the continuation rule on p. 9); an elapsed 30 or 60 months alone is not qualification. DECLARED READING for a valid extension: keep the last printed band (wood E at 95% of EUR 1,552.82 = EUR 1,475.18), rather than treating expiry of the printed bands as automatic qualification (EUR 1,552.82; difference EUR 77.64). Document qualifying suspension of at least 60 calendar days (individual cumulative events longer than 15 days), pre-expiry notice and any crisis agreement; suspended time still advances pay progression. The six-month reduction for relevant post-compulsory qualifications and the PMI three-year maximum (including pay) change the caller's completion date, not the elapsed-month input. See coverage.notes.9."
       },
       {
         "kind": "info",
@@ -2164,6 +2164,24 @@
           "coverage.notes.18",
           "work_rules.travel_allowance",
           "work_rules.subsector_rules"
+        ]
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-apprentice-duration-settlement",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2014 art. 55 pp. 55-56 and complete 2018 art. 56 pp. 4-9; notes-and-rows 11-12 and values 1, checked 2026-12-27 17:41 CET. Reduced terms, prior service, extension and termination are distinct facts.",
+        "outcome": "corrected",
+        "sources": [],
+        "findings": [
+          "The 2018 three-year PMI maximum replaces the old four-month cut for longer terms and affects pay. The six-month relevant-qualification reduction changes the agreed end, not the elapsed-month band. A genuine suspension extension keeps the last printed percentage as a declared reading, versus immediate qualified pay: wood E EUR 1,475.18 versus EUR 1,552.82, difference EUR 77.64; the 2018 page does not itself assign 100% on expiry of a percentage table. Earlier same-duty apprenticeship is credited only when documented at hiring with a break of no more than twelve months. Stone pay tables are already modelled."
+        ],
+        "checked": [
+          "apprenticeship",
+          "coverage.notes.9",
+          "coverage.notes.11",
+          "coverage.notes.12"
         ]
       }
     ]
@@ -9302,7 +9320,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "e950234d95e44c5540227194970754542920ef3e17939d506922bab750671fd5",
+    "source_hash": "8585f2c383a41b47190dfb5c1ef5154ffe5cd858e2ea0200551b7d2b37c5f7dc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
