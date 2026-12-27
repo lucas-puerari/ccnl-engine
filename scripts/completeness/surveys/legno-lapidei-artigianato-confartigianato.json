@@ -1292,6 +1292,17 @@
       "requirement_ids": [
         "unpaid_leave_education_both_sectors"
       ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "family_rehabilitation_both_sectors",
+      "clause": "Arts. 62, 68 and 69 bis",
+      "text": 0,
+      "page": 64,
+      "quote": "L’aspettativa di cui al presente articolo non comporta alcun costo diretto, indiretto e differito per l’impresa e non sarà ritenuto utile ai fini di alcun trattamento contrattuale e di legge.",
+      "requirement_ids": [
+        "unpaid_leave_family_rehabilitation"
+      ]
     }
   ],
   "exclusions": [

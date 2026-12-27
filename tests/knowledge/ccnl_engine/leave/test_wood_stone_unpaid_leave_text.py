@@ -97,6 +97,40 @@ def test_educational_leave_excludes_wages_ferie_and_tfr(
     ) == 0
 
 
+@pytest.mark.parametrize(("sector", "level"), [("legno", "D"), ("lapidei", "5")])
+def test_family_rehabilitation_leave_has_no_deferred_cost(
+    sector: str, level: str
+) -> None:
+    """Art. 62 p. 64 and stone art. 68 p. 65 cover family care.
+
+    At wood D EUR 1,639.71 or stone 5 EUR 1,718.71 in March 2026,
+    the 22-day full absence has zero employer TFR cost and zero ferie days
+    instead of 160/12/8 = 1.6667, exactly as for own rehabilitation.
+    """
+    result = commercio_run(
+        AbsenceEvent(
+            date(2026, 3, 1),
+            Decimal(176),
+            end_date=date(2026, 3, 31),
+            working_days=22,
+            no_pay_due=True,
+            suspends_accrual=True,
+        ),
+        month=3,
+        employer=EmployerProfile(headcount=Headcount(20), subsector=sector),
+        ccnl_id=_ID,
+        level_code=level,
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2024, 1, 1)),
+    )
+    (ferie,) = [b for b in result.leave_balances if b.bucket is LeaveBucket.FERIE]
+    assert Decimal(ferie.accrued) == 0
+    assert sum(
+        (e.amount for e in result.ledger_entries if e.account == "tfr_accrual"),
+        Decimal(0),
+    ) == 0
+
+
 def test_stone_personal_family_leave_excludes_ferie_and_tfr() -> None:
     """Art. 67 and 69 bis p. 65: no wage or TFR on a full unpaid month.
 
