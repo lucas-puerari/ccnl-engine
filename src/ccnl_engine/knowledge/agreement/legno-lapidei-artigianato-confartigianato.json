@@ -181,7 +181,7 @@
       },
       {
         "kind": "info",
-        "text": "TERMINATION NOTICE: wood operai art. 91 (2024), wood impiegati art. 86 (2014), stone art. 99 (2024). Levels B, CS, C, D, E and stone 3 to 6 can hold both operai and impiegati: Employment.category selects the ladder. F is operai ONLY (2018 art. 24 p. 19); AS is quadro, A impiegato, stone 1 and 2 impiegati and stone 7 operai. A caller must not present F as an impiegato; a false category could select the wrong notice and INPS rates. The level's null category in the data does NOT establish that it admits both categories. Art. 91 lists AS among ex operai, but classification calls AS a quadro: DECLARED worker-favourable AS two-month art. 91 notice even as quadro, versus treating AS as art. 86 cat. A-B (over ten years 2.5 months, worth EUR 1,208.36 more at AS January 2026 EUR 2,230.81 x 13/24). For an operaio promoted to impiegato, art. 76 p. 66 first pays the former operaio's dismissal treatment and treats the new qualification as a new hiring; for notice, half of previous operaio service counts. The caller must state that effective notice seniority rather than all elapsed service: six operaio years plus four impiegato years = seven effective years, so wood D impiegato notice is 1.5 rather than 2 months; at EUR 1,639.71 monthly, excluding extras, the difference is EUR 819.86 for half a month. Arts. 86 p. 69 and 99 p. 74 allow the PARTY RECEIVING notice to terminate immediately or during notice without paying indemnity for the remainder; do not treat this as the giving party's waiver. The caller reconciles an early recipient release separately and does not report it as unserved notice by the giving party. A (impiegato by classification) uses art. 86.",
+        "text": "TERMINATION NOTICE: wood operai art. 91 (2024), wood impiegati art. 86 (2014), stone art. 99 (2024). Levels B, CS, C, D, E and stone 3 to 6 can hold both operai and impiegati: Employment.category selects the ladder. F is operai ONLY (2018 art. 24 p. 19); AS is quadro, A impiegato, stone 1 quadro, stone 2 impiegato and stone 7 operaio. A caller must not present F as an impiegato; a false category could select the wrong notice and INPS rates. The six single-category levels now state their category; null on the other nine does not establish a category. Art. 91 lists AS among ex operai, but classification calls AS a quadro: DECLARED worker-favourable AS two-month art. 91 notice even as quadro, versus treating AS as art. 86 cat. A-B (over ten years 2.5 months, worth EUR 1,208.36 more at AS January 2026 EUR 2,230.81 x 13/24). For an operaio promoted to impiegato, art. 76 p. 66 first pays the former operaio's dismissal treatment and treats the new qualification as a new hiring; for notice, half of previous operaio service counts. The caller must state that effective notice seniority rather than all elapsed service: six operaio years plus four impiegato years = seven effective years, so wood D impiegato notice is 1.5 rather than 2 months; at EUR 1,639.71 monthly, excluding extras, the difference is EUR 819.86 for half a month. Arts. 86 p. 69 and 99 p. 74 allow the PARTY RECEIVING notice to terminate immediately or during notice without paying indemnity for the remainder; do not treat this as the giving party's waiver. The caller reconciles an early recipient release separately and does not report it as unserved notice by the giving party. A (impiegato by classification) uses art. 86.",
         "capability": "termination_notice"
       },
       {
@@ -250,6 +250,10 @@
             "review_id": "2026-12-27-ai-wood-stone-84966-remaining"
           }
         }
+      },
+      {
+        "kind": "info",
+        "text": "GROUP CROSS-CHECK (2014 arts. 26 p. 30, 38 p. 36, 48 pp. 46–47, 55(8) p. 56, 65–66 p. 64, 76 p. 66; 2018 art. 24 pp. 14–19 and art. 56 pp. 4–9): notes 6, 8, 12–16 and 19 now distinguish the wood and stone scales, 2014 versus 2018 rule dates, single versus mixed-category levels, FSBA versus CIGO, 3-decimal steps and the F six-month language-certificate route. Temporary higher duties (art. 26) pay the higher category for their actual duration, not a permanent promotion. Wood art. 65 gives THREE PAID WORKING DAYS for documented grave illness or death within the stated family circle; stone art. 66 p. 64 gives three paid working days PER YEAR and requires registry certification for a cohabitant. Do not copy stone's annual wording into wood or infer unlimited wood leave: caller supplies the qualifying documented dates; no separate statutory leave event is inferred from this note. At wood D January 2026 EUR 1,639.71 monthly, three days on a /26 illustrative daily share preserve EUR 189.20 of salary (not EUR 0 unpaid leave); the clause does not specify /26. Apprentice art. 55(8) caps net apprentice pay at net qualified pay when reduced contributions would make it higher; the caller checks actual net, not just gross percentage. Art. 48(B) grants 15% for eligible second-day worked hours only under its distance and two-day conditions (see travel rule). Art. 76 requires paying the former operaio's termination treatment on promotion to impiegato and using half of prior operaio service for the new notice band. Premiums of arts. 27–30, 46, 53 and 80 have separate work rules and signed-word tests; absence of a clause from the old notes is not evidence that the premium was absent from the agreement."
       }
     ]
   },
@@ -2235,6 +2239,22 @@
         ],
         "checked": [
           "coverage.notes.15"
+        ]
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-group-cross-check",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Groups 1: cross-checked signed 2014 arts. 26, 38, 48, 55, 65–66, 76 and the entire 2018 classification/apprenticeship clauses against the rewritten notes and prior knowledge tests; all other cited premiums were settled in earlier commits.",
+        "outcome": "corrected",
+        "sources": [],
+        "findings": [
+          "Wood art. 65 additionally grants three paid working days on documented family death or grave illness; the stone art. 66 annual limit and cohabitant registry condition are not interchangeable. On a stated /26 daily example three wood D days preserve EUR 189.20 rather than unpaid leave; /26 is illustrative, not specified by the clause. Corrected the stale statement calling stone level 1 an impiegato: its signed profile is Quadro. The other group contradictions already have individual corrected notes, rules or declared alternatives; apprenticeship net ceiling must be reconciled with actual net pay."
+        ],
+        "checked": [
+          "coverage.notes.19",
+          "coverage.notes.24"
         ]
       }
     ]
@@ -9373,7 +9393,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "143d2a64911fb3f1ccc2d27f56bc1605db315d9430a8f6a2230ff41607f4464e",
+    "source_hash": "6a1cfcf692f484ea5169b086339bfa3e10aa659316b48395e3753dc7b6794f02",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
