@@ -2308,6 +2308,55 @@
           "C.17 limits the post-probation change to production machinery operators and assembly workers; it does not move all level-I workers. The correct 2026 minimum for an eligible worker after employer reclassification is H EUR 1,796.11 rather than I EUR 1,614.73, a conditional EUR 181.38/month. Other positions are governed by a separate C.18 effective December 2028. The engine already takes the worker's recorded level; this fixes the overbroad census sentence."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-future-holidays-open-list",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read complete signed Art. 15 par. A and B p. 41 and Art. 19 p. 45 at 2026-12-27T18:44:21+01:00; settle the closed-list sentence of 1-rules 24.",
+        "checked": [
+          "work_rules.sunday_holidays",
+          "census.sunday_holiday_holidays"
+        ],
+        "sources": [],
+        "findings": [
+          "Art. 15 par. A expressly includes 'le altre che eventualmente, in sostituzione o in aggiunta, venissero stabilite': its holiday list is not closed against future established holidays. A 4 November holiday cannot be inferred merely from this contract; caller must state that it was established and its date. If an established holiday overlaps Sunday or compensatory rest without moving it, the same Art. 15 additional 1/25 quota applies: at I EUR 1,614.73 minimum plus EUR 30 substitute is EUR 1,644.73; one extra quota EUR 65.79 instead of EUR 0 when a future holiday is actually established. This is clear text, not a declared exception. No new holiday was added by this reading."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-absence-schedule-choice",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed Arts. 20 cc. 1–10 pp. 46–47 and 64 p. 94 at 2026-12-27T18:44:21+01:00; settle 1-rules 20.",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [],
+        "findings": [
+          "Art. 20 expressly counts 'ore lavorative ... secondo l'intero orario contrattuale' of the individual worker. Eight hours per weekday is only the default 40-hour five-day schedule, not a universal deduction; the caller must supply the actual schedule. The unsupported universal-eight-hour alternative would deduct more for a shorter day: at D EUR 2,162.08 in a month with 184 scheduled hours, a missed eight-hour day deducts EUR 94.00 versus EUR 91.65 for a stated 7.8-hour day with the same monthly denominator (EUR 2.35 more pay). If all 23 days are 7.8 hours, the denominator is instead 179.4 hours and the daily quota remains EUR 94.00. Art. 64 unpaid leave retains seniority but not 13th/ferie; no alternate day count is prescribed. Retain the caller-specific schedule when stated, not a universal eight-hour claim."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-probation-half-month-choice",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read complete signed Art. 3 cc. 1–5 pp. 24–25 and Art. 20 pp. 46–47 at 2026-12-27T18:44:21+01:00; settle 1-rules 31.",
+        "checked": [
+          "work_rules.probation_exit"
+        ],
+        "sources": [],
+        "findings": [
+          "DECLARED READING: for an employer dismissal of a group 1/2 worker beyond the initial service-month exception, 'fino alla metà o alla fine del mese in corso' pays until the 15th or end of the month, not merely a fixed half-month quota regardless of the actual termination day. At F EUR 2,021.12 in January 2026, dismissal on 10 January pays EUR 1,010.56 through the 15th versus EUR 643.08 for seven worked weekdays (EUR 367.48 more). The competing fixed half-month reading coincides here in amount but can differ with calendar and schedule; no such uplift for resignations or group 3. Apprentices have their own probation duration, but the clause does not expressly decide applicability of this payment rule; no unsupported blanket exclusion is inferred."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -6723,7 +6772,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "4fb5a34461cc1f9566ab096665c6e305f84318cbae346e43b6be53d44982d423",
+    "source_hash": "099a19f20a58fbe8eb103134e6a7fd19e9b8b68f35210368f19ac209310600b9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9118,7 +9167,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-gomma-plastica-federazione-gomma-plastica-month-hours"
         },
-        "transformation": "An unworked hour is the hourly pay of art. 18 (the month over 173) times 173 over the working hours of the month, so the monthly pay over those hours: by_month_hours. Art. 20 c. 9 counts the hours of the whole schedule 'come se non ci fossero state assenze di alcun genere (malattia, ferie, festività, ecc.)', weekday holidays included; art. 20 c. 7 b) applies it to a period shorter than a month too. A day is 8 hours of the 40-hour week on five days (art. 8): July 2026 has 23, February 20. The renewals of 26 January 2023 and of 10 December 2025 do not amend art. 20. It replaces a daily divisor of 26 no clause stated. The hours of the month are its Mondays to Fridays at 8 hours a day: Art. 20 c. 10 (p. 47), \"la retribuzione normale mensile rimane ragguagliata all'orario di 40 ore settimanali\" An absence of less than a day deducts its hours over them; a stated full-time week takes the place of this one."
+        "transformation": "An unworked hour is the hourly pay of art. 18 (the month over 173) times 173 over the working hours of the month, so the monthly pay over those hours: by_month_hours. Art. 20 c. 9 counts the hours of the whole schedule 'come se non ci fossero state assenze di alcun genere (malattia, ferie, festività, ecc.)', weekday holidays included; art. 20 c. 7 b) applies it to a period shorter than a month too. For the default 40-hour five-day schedule a day is 8 hours (art. 8): July 2026 has 23 weekdays, February 20; use the actual worker's schedule where stated. The renewals of 26 January 2023 and of 10 December 2025 do not amend art. 20. It replaces a daily divisor of 26 no clause stated. The hours of the month are its Mondays to Fridays at 8 hours a day: Art. 20 c. 10 (p. 47), \"la retribuzione normale mensile rimane ragguagliata all'orario di 40 ore settimanali\" An absence of less than a day deducts its hours over them; a stated full-time week takes the place of this one."
       },
       "reasons": [
         {
@@ -9729,7 +9778,7 @@
           "section": "Art. 15 par. A c. 2",
           "quote": "In occasione della Pasqua, e comunque in coincidenza di una o più festività di cui alle lettere b) e c) del presente articolo tra di loro, o con la domenica, o con il giorno destinato al riposo compensativo, qualora non si proceda a spostamento, verrà corrisposto al lavoratore, in aggiunta alla retribuzione mensile, l'importo di 1/25 della retribuzione mensile, calcolata con riferimento agli elementi ed alle modalità di cui all'art. 19, comma 2."
         },
-        "transformation": "Pay one additional 1/25 of monthly pay when Easter or a listed holiday coincides with Sunday, another listed holiday, or a compensatory weekly rest day, unless the holiday is moved. The signed PDF p. 41 names the rest day expressly; the former on_rest_day=false dropped EUR 64.59 for a level I worker on a Tuesday 6 January 2026 rest. DECLARED READING: the caller states the employer's moved listed holiday as PeriodFacts.holidays_as_permit, which suppresses its extra daily quota while a compensatory rest day is granted outside this pay run. At level I in January 2026 that is EUR 65.79 instead of cash for Epiphany; without a move the quota remains paid. The former 4 November is not a holiday of this closed list and cannot be paid merely because it falls on a rest day.",
+        "transformation": "Pay one additional 1/25 of monthly pay when Easter or a listed holiday coincides with Sunday, another listed holiday, or a compensatory weekly rest day, unless the holiday is moved. The signed PDF p. 41 names the rest day expressly; the former on_rest_day=false dropped EUR 64.59 for a level I worker on a Tuesday 6 January 2026 rest. DECLARED READING: the caller states the employer's moved listed holiday as PeriodFacts.holidays_as_permit, which suppresses its extra daily quota while a compensatory rest day is granted outside this pay run. At level I in January 2026 that is EUR 65.79 instead of cash for Epiphany; without a move the quota remains paid. Art. 15 par. A also covers other holidays established in substitution or addition: 4 November cannot be inferred merely from these pages, but a caller-stated established holiday on a rest day qualifies for the same extra quota unless moved.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",

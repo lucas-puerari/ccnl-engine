@@ -1388,7 +1388,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_rubber_shifts_text.py::test_closed_festivity_list"
       ],
-      "remediation": "Recheck the signed clause and its current date before changing this rule."
+      "remediation": "Signed 2020 Art. 15 par. A p. 41: 'le altre che eventualmente, in sostituzione o in aggiunta, venissero stabilite' means the named holidays are not an exhaustive future list. For a separately established holiday the caller supplies the date; if it overlaps Sunday or compensatory rest without relocation the additional Art. 19 c. 2 /25 quota applies. At I EUR 1,614.73 + EUR 30 yields EUR 65.79 if established, rather than EUR 0 if not established; no unproved 4 November holiday is invented."
     },
     {
       "id": "sunday_holiday_work",
