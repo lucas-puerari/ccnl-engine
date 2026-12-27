@@ -1142,6 +1142,28 @@
           "Groups 1 and 2 move from 20 to 25 working days after ten years; group 3 only after eighteen. Five days at level I are EUR 373.35 on the January 2026 minimum."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-forgotten-fine-cohort",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T15:30:19+01:00 with signed base Art. 16 c. 1 and Norma transitoria, PDF pp. 42-43, and Art. 52, PDF p. 83.",
+        "checked": [
+          "work_rules.hire_cohorts.0.provenance.transformation",
+          "work_rules.fine_caps.0.hours"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Art. 52 c. 1 caps the fine at three hourly pays and suspension at three days, consistent with the existing rule. The Art. 16 legacy group 1/2 cohort keeps 27.5 days; its earlier note that other tiers were still open is stale after the new 121-month category tier."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -5178,7 +5200,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "3cfe93f0134f3ed3a165977fd2d91b7fcc849a87febea0391f15ff787d1f0585",
+    "source_hash": "e5ef7809d56e5c0fa44b94d36ce5e642e1febe2ee352055f9874305671e4f686",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7836,7 +7858,7 @@
             "section": "Art. 16, Norma transitoria",
             "quote": "I lavoratori di cui ai Gruppi 1) e 2) dell'art. 4, assunti precedentemente al 31.3.1996, al compimento del 18mo anno di anzianità, hanno diritto a 5 settimane e 2,5 giorni di ferie (pari a 27,5 giorni lavorativi)."
           },
-          "transformation": "Workers hired strictly before 31 March 1996 in groups 1 and 2 have completed 18 years by the start of the signed agreement. Match the hire date through 30 March 1996 inclusive and require the stated group role; replace the ordinary annual entitlement with 27.5 working days. The group must be stated by the caller because the level alone does not distinguish the groups. The other group and seniority tiers remain open.",
+          "transformation": "Workers hired strictly before 31 March 1996 in groups 1 and 2 have completed 18 years by the start of the signed agreement. Match the hire date through 30 March 1996 inclusive and require the stated group role; replace the ordinary annual entitlement with 27.5 working days. The group must be stated by the caller because the level alone does not distinguish the groups. Groups 1 and 2 instead reach 25 days after 10 years, group 3 after 18 years; the pre-1996 cohort retains 27.5 days at exit. Only the under-16 calendar-day exception remains open.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
