@@ -67,6 +67,7 @@ INPUT_KEYS: Final = frozenset({
     "month",
     "headcount",
     "subsector",
+    "agricultural_zone",
     "inail_rate",
     "contract_type",
     "category",
@@ -118,6 +119,7 @@ EVENT_TYPES: Final = frozenset({
     "TravelAllowanceEvent",
 })
 _REQUIRED_INPUTS: Final = ("ccnl_id", "level_code", "year", "month", "headcount")
+_ZONES: Final = ("ordinary", "disadvantaged", "mountain")
 _CONTRACT_TYPES: Final = ("permanent", "fixed_term")
 _RUN_KINDS: Final = ("regular", "thirteenth", "fourteenth")
 #: Fields of a pension fund enrolment a record states.
@@ -152,6 +154,8 @@ def _inputs_errors(inputs: object) -> Iterator[str]:
     yield from (f"missing input {k!r}" for k in _REQUIRED_INPUTS if k not in inputs)
     if inputs.get("contract_type") not in _CONTRACT_TYPES:
         yield f"'contract_type' must be one of {list(_CONTRACT_TYPES)}"
+    if inputs.get("agricultural_zone", "ordinary") not in _ZONES:
+        yield f"'agricultural_zone' must be one of {list(_ZONES)}"
     yield from _typed_inputs_errors(inputs)
 
 

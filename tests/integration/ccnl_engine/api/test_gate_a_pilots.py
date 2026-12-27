@@ -35,6 +35,7 @@ from ccnl_engine import (
 )
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import (
+    AgriculturalZone,
     ContributableHours,
     CurrentYearTaxFacts,
     EmploymentPeriod,
@@ -131,6 +132,7 @@ def _owed(ccnl_id: str, feature: str, limitation: str) -> Blocker:
     return ("open_limitation", feature, f"{ccnl_id}/{limitation}")
 
 
+_FARM = "operai-agricoli-florovivaisti"
 #: Blockers of each pilot that no fact of the base case clears.  A pilot that
 #: is not complete in the completeness report is ``reviewed``, not
 #: production, so operational mode does not pay it.
@@ -162,6 +164,7 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "edilizia-ance": frozenset(),
     "edilizia-ance-impiegati": frozenset(),
     "metalmeccanico-artigianato": frozenset(),
+    _FARM: frozenset(),
     "portieri-fabbricati-confedilizia": frozenset(),
 }
 #: Pilots whose renewal increment cannot be measured at the middle level:
@@ -195,6 +198,7 @@ _UNDER_MILAN_THRESHOLD: Final = frozenset({
     "pulizia-artigianato-confartigianato",
     "acconciatura-estetica-confartigianato",
     "metalmeccanico-artigianato",
+    _FARM,
     "multiservizi-cooperative-confapi",
     "scuole-materne-fism",
 })
@@ -277,7 +281,7 @@ def _base_case(
                 contract_type=Permanent(),
                 category=(
                     WorkerCategory.OPERAIO
-                    if ccnl_id in {_DRIVERS, _SITE}
+                    if ccnl_id in {_DRIVERS, _SITE, _FARM}
                     else WorkerCategory.IMPIEGATO
                 ),
                 employment_period=EmploymentPeriod(_HIRED, None),
@@ -306,6 +310,9 @@ def _base_case(
                 ),
                 contractual_funds=_FUNDS_PAID,
                 permit_carryover=False,
+                agricultural_zone=(
+                    AgriculturalZone.ORDINARY if ccnl_id == _FARM else None
+                ),
                 # A craft firm above fifteen employees: no CIGS of an indotto.
                 cigs_indotto=False if ccnl_id in _CRAFT else None,
             ),

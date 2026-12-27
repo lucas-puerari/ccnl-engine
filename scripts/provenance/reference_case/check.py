@@ -151,6 +151,7 @@ CASE_KEYS: Final = frozenset({
     "period_gross",
     "fixed_allowances",
     "hourly_percentages",
+    "tfr_accrual",
 })
 _SHA256: Final = re.compile(r"^[0-9a-f]{64}$")
 _AMOUNT: Final = re.compile(r"^\d+(\.\d+)?$")

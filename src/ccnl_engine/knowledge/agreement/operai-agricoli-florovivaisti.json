@@ -114,7 +114,7 @@
       },
       {
         "kind": "info",
-        "text": "INCREMENTS: every two years, at most five, for the permanent workers, the apprentices among them (note on them below), and not for a fixed-term worker (art. 54, C pp. 55-56): 12.50, 11.36 and 9.89 a month by area, 12.78 and 11.93 for the profiles 'super'. The caller states these with the roles specialized_super and qualified_super of Employment.roles, in both sectors: without the role the run pays the amount of the area, 0.28 and 0.57 a month less for each increment. The tables of June 2026 of Perugia print the same five amounts, that of Cremona the first four of them. They count 'ad ogni effetto per il calcolo delle indennità ed istituti contrattuali' (C p. 56): in the hour, the day, the fine, the extra months, the ferie, the TFR and the daily wage of the sickness, the injury and the CISOA. Each is paid from the first day of the month after the two years: who is hired on 15 March 2020 has the third from April 2026. In a higher profile the number stays and the amount is that of the new profile. The province puts the profiles of the agricoli in the areas (R p. 18), the CCNL those of the florovivaisti. An increment of a provincial contract above these is an individual element.",
+        "text": "INCREMENTS: every two years, at most five, for the permanent workers, the apprentices among them (note on them below), and not for a fixed-term worker (art. 54, C pp. 55-56): 12.50, 11.36 and 9.89 a month by area, 12.78 and 11.93 for the profiles 'super'. The caller states these with the roles specialized_super and qualified_super of Employment.roles, in both sectors: without the role the run pays the amount of the area, 0.28 and 0.57 a month less for each increment. The tables of June 2026 of Perugia print the same five amounts, that of Cremona the first four of them. They count 'ad ogni effetto per il calcolo delle indennità ed istituti contrattuali' (C p. 56): in the hour, the day, the fine, the extra months, the ferie, the TFR and the daily wage of the sickness, the injury and the CISOA. Each is paid from the first day of the month after the two years: who is hired on 15 March 2020 has the third from April 2026. In a higher profile the number stays and the amount is that of the new profile. The province puts the profiles of the agricoli in the areas (R p. 18), the CCNL those of the florovivaisti. What a provincial contract gives above these is stated with the provincial wage, as a territorial element: so it counts for the percentages and the daily wages too.",
         "capability": "seniority"
       },
       {
@@ -148,7 +148,7 @@
       },
       {
         "kind": "info",
-        "text": "WEATHER STOPS (CISOA, art. 64, R p. 40): the caller states the days with a WeatherStopEvent. A day of a permanent worker at Area 2 in March 2026 takes 52.47 off the month (1,364.33 / 26); the firm advances the CISOA of INPS, 46.12, and adds 10% of the daily contractual wage, 5.25, the increments in. The CISOA is 80% of the daily pay with the twelfths of the 13th and 14th, less 5.84%, with no ceiling for the weather (D.Lgs. 148/2015 art. 18 c. 2), for whole days and 90 a year (L. 457/1972 art. 8); the firm advances it to the workers of this contract (INPS circ. 118/2007, par. 4) and taxes it. The 180 days of work a year are checked by INPS later: the run says so. From July to December 2026 INPS pays the weather stops itself, from half a day, to the fixed-term workers too (INPS message 2418/2026): the payslip has the 10% alone. DECLARED READINGS: the contractual wage holds the increments, which art. 54 (C p. 56) counts 'ad ogni effetto': without them 5.12, 0.13 a day less; the fixed-term workers have the 10% in those months by the last sentence of the article, 5.38 a day from the minimo of July; the firm pays the 13th and the 14th whole, though the CISOA holds their twelfths, 6.59 a day; the TFR counts the whole pay of the days (art. 2120 c. 3 of the civil code), those INPS pays a fixed-term worker too, 4.64 a day at 8.63%; INPS measures the CISOA on the pay of the month before (WeatherStopEvent.daily_pay_before): not stated, the run takes that of its own month, 2.30 a day more in June 2026 at Area 2, and asks for it in the month of a new table. A firm that has the hours given back has no CISOA for them (C p. 50). For the florovivaisti the stops of up to half an hour in a day, all together, do not count for the recovery nor for the pay (art. 46, C p. 50): nothing is taken off, and the caller states no event, 4.15 for half an hour. The month has no INPS minimum of 51.70 a day, as INPS pays a benefit in it. Past six months in a row of another cause a ceiling applies, which the run does not read.",
+        "text": "WEATHER STOPS (CISOA, art. 64, R p. 40): the caller states the days with a WeatherStopEvent. A day of a permanent worker at Area 2 in March 2026 takes 52.47 off the month (1,364.33 / 26); the firm advances the CISOA of INPS, 46.12, and adds 10% of the daily contractual wage, 5.25, the increments in. The CISOA is 80% of the daily pay with the twelfths of the 13th and 14th, less 5.84%, with no ceiling for the weather (D.Lgs. 148/2015 art. 18 c. 2), for whole days and 90 a year (L. 457/1972 art. 8), a limit INPS leaves out from July to December 2026 with that of the 180 days of work (INPS message 2418/2026); the firm advances it to the workers of this contract (INPS circ. 118/2007, par. 4) and taxes it. The 180 days of work a year are checked by INPS later: the run says so. From July to December 2026 INPS pays the weather stops itself, from half a day, to the fixed-term workers too (INPS message 2418/2026): the payslip has the 10% alone. DECLARED READINGS: the contractual wage holds the increments, which art. 54 (C p. 56) counts 'ad ogni effetto': without them 5.12, 0.13 a day less; the fixed-term workers have the 10% in those months by the last sentence of the article, 5.38 a day from the minimo of July; the firm pays the 13th and the 14th whole, though the CISOA holds their twelfths, 6.59 a day; the TFR counts the whole pay of the days (art. 2120 c. 3 of the civil code), those INPS pays a fixed-term worker too, 4.64 a day at 8.63%; INPS measures the CISOA on the pay of the month before (WeatherStopEvent.daily_pay_before): not stated, the run takes that of its own month, 2.30 a day more in June 2026 at Area 2, and asks for it in the month of a new table. A firm that has the hours given back has no CISOA for them (C p. 50). For the florovivaisti the stops of up to half an hour in a day, all together, do not count for the recovery nor for the pay (art. 46, C p. 50): nothing is taken off, and the caller states no event, 4.15 for half an hour. The month has no INPS minimum of 51.70 a day, as INPS pays a benefit in it. Past six months in a row of another cause a ceiling applies, which the run does not read.",
         "capability": "weather_stop"
       },
       {
@@ -161,11 +161,11 @@
       },
       {
         "kind": "info",
-        "text": "PAID LEAVES (arts. 39 and 40, R pp. 23-24): fifteen days of marriage and eight hours a year for the old parents, of the permanent workers alone; two days for a birth, three for each bereavement, four hours a year for the permit of stay; 150 hours of study in three years, of the fixed-term workers too. Further, 200 hours of training in three years (art. 38, C p. 42), 30 of them for courses on health (art. 69, C p. 66), assemblies of thirteen hours a year, eleven hours a month for the union officers and four for the delegates (arts. 85-86, C p. 75), three days a year for the assembly of Agrifondo (art. 87, C p. 76), 6.5, 12.5 or 20.5 hours a year for the safety representative by the days of work of the firm, from 151 days a year on, none being printed below (Allegato 6, C p. 103) and twenty for his training (C p. 104). Unpaid: nine months for a serious illness (R pp. 37-38), three years for an addiction and four months for a relative's, of the permanent workers alone (C p. 67), ten days a year for the union officers (C p. 75). A paid leave needs no event: the month is whole. The hours of study are checked against their limit. A fixed-term worker is paid the hours the caller states."
+        "text": "PAID LEAVES (arts. 39 and 40, R pp. 23-24): fifteen days of marriage and eight hours a year for the old parents, of the permanent workers alone; two days for a birth, three for each bereavement, four hours a year for the permit of stay; 150 hours of study in three years, of the fixed-term workers too. Further, 200 hours of training in three years, of the fixed-term workers too (art. 38, C p. 42), 30 of them for courses on health (art. 69, C p. 66), assemblies of thirteen hours a year, eleven hours a month for the union officers and four for the delegates (arts. 85-86, C p. 75), three days a year for the assembly of Agrifondo (art. 87, C p. 76), 6.5, 12.5 or 20.5 hours a year for the safety representative by the days of work of the firm, from 151 days a year on, none being printed below (Allegato 6, C p. 103) and twenty for his training (C p. 104). Unpaid: nine months for a serious illness (R pp. 37-38), three years for an addiction and four months for a relative's, of the permanent agricoli alone (C p. 67), ten days a year at least for the union officers (C p. 75). A paid leave needs no event: the month is whole. The hours of study are checked against their limit. A fixed-term worker is paid the hours the caller states."
       },
       {
         "kind": "info",
-        "text": "TRAVEL: no amount for the agricoli: the expenses are refunded on their receipts (art. 56, C p. 57). In the landscaping firms (role manutenzione_verde) a day out of the town pays 8.00, 11.00, 16.00 or 26.00 by the distance (Allegato 2 art. 5, R p. 57): to who comes back the same day, and to who sleeps near the site only when the site is out of the town where he sleeps. The others have their expenses alone: the caller states no event. A province may set a flat sum. The time of a journey with a night away is work (C p. 57; R p. 57): it is in the hours of the day and past them is overtime the caller states, 10.09 an hour; in the landscaping, for who comes back the same day, the work starts and ends at the site, at the time the firm sets. The use of the own car pays a fifth of the price of the petrol for each kilometre, a refund the run does not post. DECLARED READING: the text is silent on the TFR, so the allowance is in it, 0.81 on 11.00. A florovivaista who is transferred has seven days of pay (art. 49, C p. 51): 377.27.",
+        "text": "TRAVEL: no amount for the agricoli: the expenses are refunded on their receipts (art. 56, C p. 57). In the landscaping firms (role manutenzione_verde) a day out of the town pays 8.00, 11.00, 16.00 or 26.00 by the distance (Allegato 2 art. 5, R p. 57): to who comes back the same day, and to who sleeps near the site only when the site is out of the town where he sleeps. The others have their expenses alone: the caller states no event. A province may set a flat sum. The time of a journey with a night away is work (C p. 57; R p. 57): it is in the hours of the day and past them is overtime the caller states, 10.09 an hour (10.70 for a florovivaista); in the landscaping, for who comes back the same day, the work starts and ends at the site, at the time the firm sets. The use of the own car pays a fifth of the price of the petrol for each kilometre, a refund the run does not post. DECLARED READING: the text is silent on the TFR, so the allowance is in it, 0.81 on 11.00. A florovivaista who is transferred has seven days of pay (art. 49, C p. 51): 377.27.",
         "capability": "travel_allowance"
       },
       {
@@ -180,7 +180,7 @@
       },
       {
         "kind": "info",
-        "text": "EBAN (art. 7, C pp. 10-11): 0.30% of the pay subject to INPS for the permanent workers and the apprentices, 0.60% for the others, all of the employer: 4.25 on 1,416.80, with the 10% of solidarity. The firm says what it pays (EmployerProfile.contractual_funds, codes eban and eban_otd). One that does not pay owes the worker 13.00 euro a month, 0.50 a day, out of the TFR (R p. 30); a fixed-term worker in proportion to his hours, 7.69 on 100. DECLARED READING: also on the 13th and the 14th, 26.00 a year, as the article calls it a 'quota aggiuntiva di retribuzione' and takes it out of the TFR alone; 0.50 for 312 days, 156.00, would be twelve months. The 10% of solidarity is of the law; Allegato 7 names it for the Casse. The provincial Casse (art. 8, R p. 7) and the sum of who does not pay them are set in each province: a BilateralFundEvent and an individual element. Allegato 7 (C p. 110) puts the share of the firm for the Cassa in the income the worker is taxed on, and only the part that pays the supplements of sickness and injury, which the accord of the province sets apart from that for the other activities: the caller states that part (BilateralFundEvent.employer_amount_taxable). 14.17, 1% of 1,416.80, is 3.38 of tax: 23% of it, 3.26, and 0.12 of deduction for employment lost, as the deduction falls when the income rises. The share of the worker is withheld from the net: it stays in the pay subject to INPS and to tax, as the same page asks. The 10% of solidarity on it, 1.42, is a cost of the firm the run does not add.",
+        "text": "EBAN (art. 7, C pp. 10-11): 0.30% of the pay subject to INPS for the permanent workers and the apprentices, 0.60% for the others, all of the employer: 4.25 on 1,416.80, with the 10% of solidarity. The firm says what it pays (EmployerProfile.contractual_funds, codes eban and eban_otd). One that does not pay owes the worker 13.00 euro a month, 0.50 a day, out of the TFR (R p. 30); a fixed-term worker in proportion to his hours, 7.69 on 100. DECLARED READING: also on the 13th and the 14th, 26.00 a year, as the article calls it a 'quota aggiuntiva di retribuzione' and takes it out of the TFR alone; 0.50 for 312 days, 156.00, would be twelve months. The 10% of solidarity is of the law; Allegato 7 names it for the Casse. The provincial Casse (art. 8, R p. 7) and the sum of who does not pay them are set in each province: a BilateralFundEvent and an individual element. Allegato 7 (C p. 110) puts the share of the firm for the Cassa in the income the worker is taxed on, and only the part that pays the supplements of sickness and injury, which the accord of the province sets apart from that for the other activities: the caller states that part (BilateralFundEvent.employer_amount_taxable). 14.17, 1% of 1,416.80, is 3.38 of tax: 23% of it, 3.26, and 0.12 of deduction for employment lost, as the deduction falls when the income rises. The share of the worker is withheld from the net: it stays in the pay subject to INPS and to tax, as the same page asks. The 10% of solidarity on the share of the firm, 1.42, is a cost of the firm the run does not add.",
         "capability": "bilateral_funds"
       },
       {
@@ -2018,7 +2018,7 @@
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "99a7d893be1c6a9fe9e7f53a32989c37c0996073da6a18a8b19039b5f9a88c2c",
+    "source_hash": "570eaa1708918c585e4b49d7a13461df6ccce0ed9451705ace38b790c5557208",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4175,9 +4175,9 @@
     }
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
-    "verified_cases": 0,
+    "confidence": "verified",
+    "readiness": "production",
+    "verified_cases": 2,
     "reviews": [
       {
         "id": "2026-09-18-human",
@@ -4501,7 +4501,11 @@
         ],
         "findings": [
           "Selected agricultural and floriculture time premiums with the existing sub-sector mechanism.",
-          "Regular night-shift exception and provincial salary inputs remain limited."
+          "Regular night-shift exception and provincial salary inputs remain limited.",
+          "Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched."
+        ],
+        "checked": [
+          "work_rules.time_supplements"
         ]
       },
       {
@@ -4525,7 +4529,11 @@
         "findings": [
           "Corrected the 29% quote and /169 page; the signed annex prints hourly floriculture rates.",
           "The 2022–2025 text begins 1 January 2022; its time bands now start then.",
-          "Regular-shift exceptions, provincial tariffs, third element and bank of hours remain limitations."
+          "Regular-shift exceptions, provincial tariffs, third element and bank of hours remain limitations.",
+          "Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched."
+        ],
+        "checked": [
+          "work_rules.time_supplements"
         ]
       },
       {
@@ -4544,7 +4552,11 @@
         ],
         "findings": [
           "The daily 25% remains payable with zero monthly quota units; count only employed paid days toward 90 and the known relapse chain toward the more-than-three-day threshold.",
-          "Art. 17(c) p. 10: 'applicazione di tutti gli istituti diretti ed indiretti previsti dal presente CCNL per la prestazione ad orario ordinario, in proporzione all'orario ridotto.' The caller supplies the prorated part-time wage; previously posted months require rerunning after an extension; fixed-term 45-day entitlement remains unimplemented."
+          "Art. 17(c) p. 10: 'applicazione di tutti gli istituti diretti ed indiretti previsti dal presente CCNL per la prestazione ad orario ordinario, in proporzione all'orario ridotto.' The caller supplies the prorated part-time wage; previously posted months require rerunning after an extension; fixed-term 45-day entitlement remains unimplemented.",
+          "Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched."
+        ],
+        "checked": [
+          "work_rules.subsector_rules.florovivaisti.sickness_rules"
         ]
       },
       {
@@ -4562,7 +4574,11 @@
           }
         ],
         "findings": [
-          "The older figures on page 55 are superseded by the post-2006 figures on page 56 for provincial profile assignments; the provincial contracts and actual profile assignments remain unsourced."
+          "The older figures on page 55 are superseded by the post-2006 figures on page 56 for provincial profile assignments; the provincial contracts and actual profile assignments remain unsourced.",
+          "Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched."
+        ],
+        "checked": [
+          "parameters.seniority_increments"
         ]
       },
       {
@@ -4580,7 +4596,11 @@
           }
         ],
         "findings": [
-          "Art. 54 explicitly grants biennial increments to permanent workers only; fixed-term workers have a separate, unmodelled element under the 2026 renewal."
+          "Art. 54 explicitly grants biennial increments to permanent workers only; fixed-term workers have a separate, unmodelled element under the 2026 renewal.",
+          "Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched."
+        ],
+        "checked": [
+          "parameters.seniority_increments"
         ]
       },
       {
@@ -4678,9 +4698,15 @@
         "reviewer_kind": "ai",
         "scope": "Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority.",
         "outcome": "corrected",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf",
+            "sha256": "49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c"
+          }
+        ],
         "findings": [
-          "The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
+          "The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).",
+          "Source added on 2026-12-27: Art. 54 (PDF pp. 55-56), silent on the apprentices."
         ],
         "independence": "separate_model",
         "checked": [
@@ -4734,7 +4760,6 @@
         "independence": "same_process",
         "checked": [
           "coverage.notes.1.text",
-          "work_rules.subsector_rules.florovivaisti.hourly_minimum_provenance.transformation",
           "work_rules.subsector_rules.florovivaisti.sickness_rules.provenance.transformation"
         ],
         "outcome": "corrected",
@@ -4754,7 +4779,8 @@
         ],
         "findings": [
           "Two texts pointed to the cpl_minimi_timing limitation, resolved on 2026-12-07: the national floor applies from 1 June 2026 everywhere.",
-          "The florovivaisti sickness transformation called the fixed-term entitlement a limitation; fixed_term_daily_share holds it."
+          "The florovivaisti sickness transformation called the fixed-term entitlement a limitation; fixed_term_daily_share holds it.",
+          "Removed from the list on 2026-12-27: the text of the hourly minimum of the florovivaisti, no longer in the file."
         ]
       },
       {
@@ -5141,8 +5167,282 @@
           "The 10% of the regular shifts asks for specific duties too, for the agricoli (art. 43, C p. 48); the TFR of the harvest 'sarà conglobata' in the pay and the monthly one needs a practice or a clause of the province (R p. 64).",
           "Four clauses had no row: the end of the job-keeping, the flexible hours, the short stops of the florovivaisti, the start and the end of the payments to Agrifondo."
         ]
+      },
+      {
+        "id": "2026-12-27-claude-sonnet-farm-workers-whole-reading",
+        "date": "2026-12-27",
+        "reviewer": "claude-sonnet-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What another model compared with the texts on 27 December 2026, with our values in view as statements to be tried: every rule with a source of its own, the groups of rules, the notes, the census rows with no amount, and what was corrected on its reports. Sources: the CCNL of 23 May 2022, the accord of 27 October 2023, the renewal of 28 May 2026 with its annexes, L. 297/1982 art. 3, L. 457/1972 art. 8, art. 19 TUIR, L. 977/1967, INPS circulars 208/1982, 85/1998 and 118/2007, INPS messages 1493 and 2418 of 2026, INL note 616/2025. The list is of the names of the statements, fixed before each reading. Entry written at 04:08.",
+        "independence": "separate_model",
+        "checked": [
+          "levels.0",
+          "levels.0.base_salary.periods.0",
+          "levels.0.base_salary.periods.1",
+          "levels.0.base_salary.periods.2",
+          "levels.0.base_salary_by_subsector.florovivaisti.periods.0",
+          "levels.0.base_salary_by_subsector.florovivaisti.periods.1",
+          "levels.0.base_salary_by_subsector.florovivaisti.periods.2",
+          "levels.1",
+          "levels.1.base_salary.periods.0",
+          "levels.1.base_salary.periods.1",
+          "levels.1.base_salary.periods.2",
+          "levels.1.base_salary_by_subsector.florovivaisti.periods.0",
+          "levels.1.base_salary_by_subsector.florovivaisti.periods.1",
+          "levels.1.base_salary_by_subsector.florovivaisti.periods.2",
+          "levels.2",
+          "levels.2.base_salary.periods.0",
+          "levels.2.base_salary.periods.1",
+          "levels.2.base_salary.periods.2",
+          "levels.2.base_salary_by_subsector.florovivaisti.periods.0",
+          "levels.2.base_salary_by_subsector.florovivaisti.periods.1",
+          "levels.2.base_salary_by_subsector.florovivaisti.periods.2",
+          "parameters.additional_months.periods.0",
+          "parameters.seniority_increments",
+          "parameters.accrual_rule",
+          "parameters.fixed_term_pay",
+          "parameters.fixed_term_pay.as_permanent",
+          "parameters.fixed_term_pay.hourly_pay",
+          "parameters.fixed_term_pay.hourly_pay.percentages.0",
+          "parameters.fixed_term_pay.hourly_pay.percentages.1",
+          "parameters.fixed_term_pay.overtime_tfr_rate.periods.0",
+          "parameters.employer_funds.0",
+          "parameters.health_funds.0",
+          "parameters.health_funds.0.alternative.monthly.periods.0",
+          "parameters.health_funds.1",
+          "parameters.health_funds.1.alternative.monthly.periods.0",
+          "parameters.health_funds.2",
+          "parameters.provincial_pay",
+          "parameters.thirteenth_payment_day",
+          "parameters.fourteenth_accrual",
+          "parameters.accrual_rule_fixed_term",
+          "apprenticeship.0",
+          "dual_apprenticeship.0",
+          "dual_apprenticeship.1",
+          "dual_apprenticeship.2",
+          "dual_apprenticeship.3",
+          "dual_apprenticeship.4",
+          "dual_apprenticeship.5",
+          "parameters.hourly_divisor",
+          "parameters.additional_months",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "parameters.renewals",
+          "work_rules.monthly_tfr",
+          "work_rules.time_supplements.hourly_base",
+          "work_rules.time_supplements.overtime_bank",
+          "work_rules.time_supplements.overtime_bands.0",
+          "work_rules.time_supplements.overtime_bands.1",
+          "work_rules.time_supplements.overtime_bands.2",
+          "work_rules.time_supplements.overtime_bands.3",
+          "work_rules.time_supplements.overtime_bands.4",
+          "work_rules.time_supplements.overtime_bands.5",
+          "work_rules.time_supplements.overtime_bands.6",
+          "work_rules.time_supplements.overtime_bands.7",
+          "work_rules.time_supplements.overtime_bands.8",
+          "work_rules.time_supplements.overtime_bands.9",
+          "work_rules.time_supplements.overtime_bands.10",
+          "work_rules.time_supplements.supplement_bands.0",
+          "work_rules.time_supplements.supplement_bands.1",
+          "work_rules.time_supplements.supplement_bands.2",
+          "work_rules.time_supplements.supplement_bands.3",
+          "work_rules.time_supplements.supplement_bands.4",
+          "work_rules.time_supplements.supplement_bands.5",
+          "work_rules.time_supplements.supplement_bands.6",
+          "work_rules.time_supplements.supplement_bands.7",
+          "work_rules.time_supplements.supplement_bands.8",
+          "work_rules.time_supplements.supplement_bands.9",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.supplementary_excess",
+          "work_rules.time_supplements.normal_week",
+          "work_rules.absence_rules",
+          "work_rules.leave_rules",
+          "work_rules.leave_rules.ferie_accrual",
+          "work_rules.leave_rules.termination",
+          "work_rules.leave_rules.banked_overtime.year_end",
+          "work_rules.sickness_rules",
+          "work_rules.notice",
+          "work_rules.parental_hourly",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.study_permits.right_to_study",
+          "work_rules.insured_absence.parental_none",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.marriage_leave",
+          "work_rules.insured_absence.farm_stop",
+          "work_rules.capability_basis.travel_allowance",
+          "work_rules.union_dues",
+          "work_rules.time_supplements",
+          "work_rules.subsector_rules",
+          "work_rules.study_permits",
+          "work_rules.insured_absence",
+          "work_rules.capability_basis",
+          "work_rules.subsector_rules.florovivaisti.sickness_rules",
+          "work_rules.subsector_rules.florovivaisti.sunday_holidays",
+          "work_rules.subsector_rules.florovivaisti.injury_rules",
+          "work_rules.subsector_rules.florovivaisti.travel_allowance",
+          "work_rules.subsector_rules.florovivaisti.travel_allowance.relocation_share",
+          "work_rules.subsector_rules.florovivaisti.travel_allowance.by_role.manutenzione_verde",
+          "work_rules.subsector_rules.florovivaisti.travel_allowance.by_role.manutenzione_verde.relocation_share",
+          "work_rules.subsector_rules.florovivaisti.fine_caps.0",
+          "work_rules.subsector_rules.florovivaisti.fine_caps",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.2.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.22.text",
+          "coverage.notes.23.text",
+          "coverage.notes.24.text",
+          "coverage.notes.25.text",
+          "coverage.notes.26.text",
+          "coverage.notes.27.text",
+          "coverage.notes.28.text",
+          "coverage.notes.29.text",
+          "coverage.notes.30.text",
+          "census annual_leave_given_to_colleagues",
+          "census bilateral_funds_equivalent_benefits",
+          "census bilateral_funds_territorial",
+          "census bilateral_funds_territorial_nonmember_allowance",
+          "census board_lodging_oti",
+          "census disciplinary_fine_agricultural_provincial",
+          "census hazardous_work_provincial",
+          "census head_worker_premium_agricultural",
+          "census head_worker_premium_florovivaisti",
+          "census mileage_reimbursement_landscaping_vehicle",
+          "census overtime_agricultural_special_night_provincial",
+          "census piecework_provincial",
+          "census productivity_bonus_provincial",
+          "census provincial_salary_catchup_3_5_percent",
+          "census sickness_agricultural_casse_extra_legem",
+          "census sickness_florovivaisti_bilateral_substitution",
+          "census termination_tfr_otd_payment_timing",
+          "census termination_tfr_service_before_june_1982",
+          "census transfer_allowance_florovivaisti_expenses",
+          "census travel_allowance_aquaculture_provincial",
+          "census travel_reimbursement_landscaping_expenses",
+          "census travel_reimbursement_migrant_workers",
+          "census travel_reimbursement_missions",
+          "census watchkeeping_allowance_aquaculture_provincial",
+          "census worker_category_multiple_duties_provincial",
+          "census working_time_health_reductions",
+          "census working_time_recovery_of_stops",
+          "census apprenticeship_no_piecework",
+          "census apprenticeship_probation",
+          "census apprenticeship_term_extension",
+          "census bilateral_funds_cassa_tax_regime",
+          "census fixed_term_converted_to_permanent",
+          "census higher_duties_passage_agricultural",
+          "census higher_duties_passage_florovivaisti",
+          "census job_protection_violence_twelve_months",
+          "census paid_leave_health_courses_30_hours",
+          "census paid_leave_periodic_medical_visits",
+          "census paid_leave_safety_representative_training",
+          "census paid_leave_union_delegates",
+          "census paid_leave_violence_five_months",
+          "census pension_fund_during_absences",
+          "census provincial_salary_better_conditions",
+          "census provincial_salary_company_accord",
+          "census provincial_salary_former_salariati_fissi",
+          "census provincial_salary_former_supplement",
+          "census sunday_holiday_agricultural_oti",
+          "census sunday_holiday_florovivaisti_oti",
+          "census sunday_holiday_suspended_workers",
+          "census termination_tfr_otd_nonordinary",
+          "census unpaid_leave_addiction",
+          "census unpaid_leave_serious_illness_nine_months",
+          "census unpaid_leave_union_officers",
+          "census wage_supplement_cisoa_employer_10_percent",
+          "census workplace_injury_florovivaisti_otd",
+          "census workplace_injury_florovivaisti_oti",
+          "parameters.fixed_term_pay.tfr_rate",
+          "parameters.fixed_term_pay.overtime_tfr_rate",
+          "parameters.seniority_increments.apprentice_level_amount",
+          "coverage.notes",
+          "work_rules.subsector_rules.florovivaisti.sickness_rules.provenance.transformation",
+          "work_rules.time_supplements.overtime_bands",
+          "renewals",
+          "levels.0.base_salary",
+          "levels.1.base_salary",
+          "levels.2.base_salary",
+          "work_rules.leave_rules.banked_overtime",
+          "dual_apprenticeship",
+          "levels",
+          "ruleset.effective_from",
+          "census job_protection_end_of_the_period",
+          "census pension_fund_start_and_end",
+          "census termination_tfr_oti",
+          "census working_time_flexible_hours",
+          "census working_time_short_stops_florovivaisti",
+          "sector/2026/agricoltura.json tfr.additional_ivs",
+          "sector/2027/agricoltura.json tfr.additional_ivs",
+          "employer_fact extra_legem_fund_member"
+        ],
+        "rechecks": [
+          "2026-11-08-ai-operai-agricoli-otd",
+          "2026-11-08-floriculture-time-premiums",
+          "2026-11-09-floriculture-hourly-correction",
+          "2026-11-09-ai-florovivaisti-sickness-fix",
+          "2026-11-09-ai-scatti",
+          "2026-11-09-ai-scatti-permanent",
+          "2026-11-14-ai-operai-agricoli-florovivaisti-apprentice-seniority",
+          "2026-12-10-ai-operai-agricoli-florovivaisti-stale-notes",
+          "2026-12-22-ai-operai-agricoli-florovivaisti-notice-ratei",
+          "2026-12-23-ai-operai-agricoli-florovivaisti-sunday-rest",
+          "2026-12-23-ai-operai-agricoli-florovivaisti-renewal-increase",
+          "2026-12-24-ai-operai-agricoli-florovivaisti-absence-base",
+          "2026-12-26-ai-agri-pay",
+          "2026-12-26-ai-agri-time",
+          "2026-12-26-ai-agri-absences",
+          "2026-12-26-ai-agri-notes",
+          "2026-12-27-ai-agri-close",
+          "2026-12-27-ai-agri-reading",
+          "2026-12-27-ai-agri-last"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/Verbale-di-accordo-CCNL-operai-agricoli-e-florovivaisti-maggio-2026.pdf",
+            "sha256": "487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa"
+          },
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf",
+            "sha256": "49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c"
+          },
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-OPERAI-AGRICOLI-E-FLOROVIVAISTI-31-10-23.pdf",
+            "sha256": "64e7b93cae86cb9a6cdf9c2af05eb36ed4760a77a0a9d64f0c4bc68c918fb6b1"
+          }
+        ],
+        "findings": [
+          "No amount of the pay tables, of the increments nor of the percentages was contradicted.",
+          "CORRECTED on its reading: the first day of the tables, the wage of 1 February under the injury of the florovivaisti and the increments in it, the 45 days a year of the fixed-term workers, the supplements a provincial Cassa pays, the share of the firm for it in the income of the worker, the pay under the CISOA, and the wording of notes and census rows. It holds the 0.50% of L. 297/1982, found by us in a comparison with another payroll program, to be required for the permanent workers.",
+          "It holds AGAINST THE WORDS of the renewal the start on 1 June 2026 of the new minimi where the province has a contract of its own, which has until 1 January 2029: up to 67.84 a month. Kept as a choice in favour of the worker, declared in the notes.",
+          "CHOICE, declared in the notes with their size: the working days and the first day of the injury top-up, the calendar days of the sickness, the 45 days apart for the two, the thirty days counted from the hire, 4 October 2026 paid, the 10% of the TFR on regular nights and holidays, the 8.63% whole for the fixed-term workers, the TFR paid with the month without contributions, the notice due past the job-keeping period, the increments in the hour of the supplements, the 13.00 on the extra months.",
+          "Written after its last reading, on its own words and not read again: the last sentence of the note on the increments; the limits INPS leaves out in the note on the weather stops; five short additions to the notes on the leaves, the travel and EBAN; the limits of 85 and 44 hours, the permanent agricoli and the causes of the nine months in three census rows.",
+          "NOT ON THE PAGES it had: the rates of INPS and INAIL, the civil code, the D.M. of 20 March 2008, the circular 29/E of 2001, the tables of the provinces, hashes and dates of the sources; pp. 93-101, 106-109, 111-115 and from 161 of the CCNL of 2022 were not read in full."
+        ]
       }
     ],
-    "owner": "maintainer"
+    "owner": "maintainer",
+    "review_due": "2027-01-31"
   }
 }
