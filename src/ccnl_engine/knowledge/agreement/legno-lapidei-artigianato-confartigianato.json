@@ -157,7 +157,32 @@
       },
       {
         "kind": "info",
-        "text": "CATEGORY (2018 art. 24 pp. 14–19; 2014 stone art. 24 bis pp. 26–29): wood AS and stone 1 are only quadri, wood A and stone 2 only impiegati, wood F and stone 7 only operai. Those six levels supply their own category, including when the caller omits it; an incompatible declared category is invalid. Wood B, CS, C, D, E and stone 3–6 may hold both categories; for these the caller must state operaio or impiegato for the right category-specific INPS and sickness treatment. Before this correction an omitted category on A/2 was provisionally treated as operaio: on EUR 1,718.71 at stone 5 the two artisan employer rates 26.93% vs 24.71% differ by EUR 38.16 (illustration only; stone 5 itself still needs an explicit category)."
+        "text": "CATEGORY (2018 art. 24 pp. 14–19; 2014 stone art. 24 bis pp. 26–29): wood AS and stone 1 are only quadri, wood A and stone 2 only impiegati, wood F and stone 7 only operai. Those six levels supply their own category, including when the caller omits it; an incompatible declared category is invalid. Wood B, CS, C, D, E and stone 3–6 may hold both categories; for these the caller must state operaio or impiegato for the right category-specific INPS and sickness treatment. Before this correction an omitted category on A/2 was provisionally treated as operaio: on EUR 1,718.71 at stone 5 the two artisan employer rates 26.93% vs 24.71% differ by EUR 38.16 (illustration only; stone 5 itself still needs an explicit category).",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-84966-legno-lapidei-2018",
+              "title": "Rinnovo CCNL Area Legno-Lapidei 2018",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+              "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+            },
+            "page": "14-19",
+            "section": "Art. 24 Classificazione del personale del settore Legno",
+            "quote": "Categoria A super - quadri; Categoria A - ex impiegati 1a categoria; Categoria F - gli operai comuni"
+          },
+          "transformation": "Read full wood art. 24 pp. 14-19 and stone art. 24 bis of the signed 2014 CCNL pp. 26-29. Fix the sole category of AS/A/F and 1/2/7; leave nine mixed levels unspecified. The rate comparison is a program illustration, not a clause of the 2018 classification.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T17:15:30Z",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T17:15:30Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-gpt-6-sol-single-category-levels"
+          }
+        }
       },
       {
         "kind": "info",
@@ -9393,7 +9418,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "6a1cfcf692f484ea5169b086339bfa3e10aa659316b48395e3753dc7b6794f02",
+    "source_hash": "4ff3d855e2e791d569e8341e44e7fe33cd3517ef3f72d6e52ae73f0189b37e46",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
