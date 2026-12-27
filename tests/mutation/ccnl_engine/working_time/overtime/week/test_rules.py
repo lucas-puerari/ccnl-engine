@@ -54,6 +54,14 @@ def test_the_events_count_by_date_then_in_their_order() -> None:
     assert _before(*events) == [Decimal(5), Decimal(0), Decimal(2), Decimal(0)]
 
 
+def test_night_and_day_supplementary_hours_share_the_week() -> None:
+    """Both kinds use the same weekly count and part-time limit."""
+    night = _event(_MONDAY, "4", kind=OvertimeKind.SUPPLEMENTARY_NIGHT)
+    day = _event(_SUNDAY, "5")
+    assert _before(night, day) == [Decimal(0), Decimal(4)]
+    assert _before(night, day, limit="8") == [None, None]
+
+
 def test_other_kinds_do_not_count() -> None:
     """An elastic hour of Monday is no supplementary hour."""
     elastic = _event(_MONDAY, "4", kind=OvertimeKind.ELASTIC_INCREASE)

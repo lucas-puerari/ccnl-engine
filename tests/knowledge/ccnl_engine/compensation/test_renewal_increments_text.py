@@ -70,7 +70,7 @@ informatica-pmi-unimatica 3 impiegato 3 2302.32 2163.86 138.46 6.92
 informatica-pmi-unimatica 4 impiegato 3 2185.72 2056.49 129.23 6.46
 informatica-pmi-unimatica 5 impiegato 3 2065.18 1945.18 120.00 6.00
 istituzioni-servizi-socio-assistenziali-anaste 5 impiegato 3 1637.06 1547.98 89.08 4.45
-istituzioni-servizi-socio-assistenziali-anaste 1 operaio 10 1328.60 1295.43 33.17 1.66
+istituzioni-servizi-socio-assistenziali-anaste 1 operaio 10 1328.60 1224.94 103.66 5.18
 lapidei-industria C operaio 3 1582.64 1502.64 80.00 4.00
 laterizi-industria-f021 C operaio 3 1484.23 1394.23 90.00 4.50
 legno-arredamento-federlegno AE4 - 9 1728.95 1633.95 95.00 4.75

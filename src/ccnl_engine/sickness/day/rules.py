@@ -39,7 +39,7 @@ from ccnl_engine.sickness.day.fixed_term.rules import (
 )
 from ccnl_engine.sickness.day.previous import used_before
 from ccnl_engine.sickness.day.recognition import denied_day, recognised_share
-from ccnl_engine.sickness.day.worker import rate_below_inps, worker_rate
+from ccnl_engine.sickness.day.worker import part_lost, rate_below_inps, worker_rate
 from ccnl_engine.sickness.history import unbroken_since
 from ccnl_engine.sickness.holiday.rules import gross_holiday_boundary
 from ccnl_engine.sickness.hospital.rules import paid_share
@@ -174,7 +174,7 @@ def _classify(
     kind = SickDayKind.INDEMNIFIED
     if not_yet:
         return _Day(kind, rate, rate, direct, daily_share, ccnl_rate=_ZERO)
-    follows = rules.ccnl.integration_follows_indemnity and day not in rules.holidays
+    follows = part_lost(rules.ccnl, hospital=hospital, holiday=day in rules.holidays)
     lost = band - rate if paid and follows else _ZERO
     worker = worker_rate(ccnl, rules.ccnl, rate + lost, paid, stay)
     own = rate_below_inps(ccnl, worker, rate + lost)

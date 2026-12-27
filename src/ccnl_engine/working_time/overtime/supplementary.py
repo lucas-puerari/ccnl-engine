@@ -158,7 +158,10 @@ def excess_rate(
         without the clause in force on its day; otherwise the excess,
         ``unknown`` when the earlier hours or the annual hours are missing.
     """
-    if rule is None or event.kind is not OvertimeKind.SUPPLEMENTARY:
+    if rule is None or event.kind not in {
+        OvertimeKind.SUPPLEMENTARY,
+        OvertimeKind.SUPPLEMENTARY_NIGHT,
+    }:
         return None
     period = rule.rate.period_at(event.event_date)
     if period is None or period.is_gap:

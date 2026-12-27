@@ -5,13 +5,27 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.sickness.event.models import YearBandPay
+
 if TYPE_CHECKING:
     from ccnl_engine.sickness.cumulation.rules import CcnlDay
     from ccnl_engine.sickness.integration.models import SicknessRules
 
-__all__ = ["rate_below_inps", "worker_rate"]
+__all__ = ["part_lost", "rate_below_inps", "worker_rate"]
 
 _ZERO = Decimal(0)
+
+
+def part_lost(sick: SicknessRules, *, hospital: bool, holiday: bool) -> bool:
+    """Return whether the CCNL leaves to the worker what INPS cuts in a stay.
+
+    Returns:
+        ``True`` for an integration that follows the indemnity, but on a
+        holiday and in a stay the clause pays in full (ANASTE art. 62 c. 7:
+        "il trattamento economico complessivo sarà pari al 100%").
+    """
+    whole = hospital and isinstance(sick.event_pay, YearBandPay)
+    return sick.integration_follows_indemnity and not holiday and not whole
 
 
 def worker_rate(

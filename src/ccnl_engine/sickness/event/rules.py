@@ -16,11 +16,12 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.sickness.base.normal.rules import normal_share
+from ccnl_engine.sickness.event.models import EventPay, YearBandPay
+from ccnl_engine.sickness.event.year.rules import band_rate
 
 if TYPE_CHECKING:
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
-    from ccnl_engine.sickness.event.models import EventPay
     from ccnl_engine.sickness.integration.models import SicknessRules
     from ccnl_engine.sickness.models import SicknessEpisode
 
@@ -39,7 +40,9 @@ def on_event_base(
         the normal pay in the monthly pay of ``chain``.
     """
     pay = None if rules is None else rules.event_pay
-    if rules is None or pay is None or chain is None or not pay.normal_pay:
+    if rules is None or chain is None or not isinstance(pay, EventPay):
+        return rules
+    if not pay.normal_pay:
         return rules
     lowered = pay.lowered(normal_share(chain))
     return rules.model_copy(update={"event_pay": lowered})
@@ -91,7 +94,7 @@ def _year_days(treatment: YearTreatment, day: date) -> int:
 
 
 def event_rate(treatment: YearTreatment, index: int, day: date) -> Decimal | None:
-    """Return the rate of ``day`` under a pay by the event of the year.
+    """Return the rate of ``day`` under a pay by the event, or day, of the year.
 
     An earlier case not known exempt or not takes the number that pays more.
 
@@ -102,6 +105,8 @@ def event_rate(treatment: YearTreatment, index: int, day: date) -> Decimal | Non
     pay = treatment.rules.event_pay
     if pay is None:
         return None
+    if isinstance(pay, YearBandPay):
+        return band_rate(treatment, pay, index, day)
     if _exempt(treatment.episode):
         return pay.exempt_rate if index <= pay.exempt_days else _ZERO
     if _year_days(treatment, day) > pay.year_days:
@@ -109,15 +114,17 @@ def event_rate(treatment: YearTreatment, index: int, day: date) -> Decimal | Non
     return pay.rate_of(_numbers(treatment)[0], index)
 
 
-def event_unsure(treatment: YearTreatment, pay: EventPay) -> bool:
+def event_unsure(treatment: YearTreatment, pay: EventPay | YearBandPay) -> bool:
     """Return whether an unstated exemption could change the pay of the event.
 
     Returns:
         ``True`` when the number of the event is not sure and the events it
-        may be differ, or when a case paid less than in full may be exempt.
+        may be differ, or when a case paid less than in full may be exempt;
+        ``False`` under a pay by the day of the year, where an illness with
+        no stated stay or therapy is an ordinary one.
     """
     exempt = _exempt(treatment.episode)
-    if exempt:
+    if exempt or isinstance(pay, YearBandPay):
         return False
     low, high = (pay.events[min(n, len(pay.events)) - 1] for n in _numbers(treatment))
     return low != high or (exempt is None and low != pay.events[0])

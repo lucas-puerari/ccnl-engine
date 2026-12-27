@@ -57,6 +57,7 @@ class WorkKind(StrEnum):
     SATURDAY = "saturday"
     SUNDAY = "sunday"
     SUPPLEMENTARE = "supplementare"
+    SUPPLEMENTARE_NOTTURNO = "supplementare_notturno"
     ELASTICA_COLLOCAZIONE = "elastica_collocazione"
     ELASTICA_COLLOCAZIONE_BREVE_PREAVVISO = "elastica_collocazione_breve_preavviso"
     ELASTICA_AUMENTO = "elastica_aumento"

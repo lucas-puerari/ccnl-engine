@@ -35,7 +35,7 @@ _PAY = MonthPay(
     ("name", "plain", "patron"),
     [
         ("ced-assoced", "0", "20"),
-        ("istituzioni-servizi-socio-assistenziali-anaste", "0", "20"),
+        ("istituzioni-servizi-socio-assistenziali-anaste", "520", "523.23"),
         ("studi-professionali-confprofessioni", "220", "232.90"),
     ],
 )
@@ -44,7 +44,8 @@ def test_maternity_march_patron_top_up(name: str, plain: str, patron: str) -> No
 
     No local date gives zero holiday top-up; an unstated date is never guessed.
     Studi tops the month up to 90% (art. 113): 2700 - 2480 = 220, 7.10 a day,
-    and the holiday the rest, 12.90.
+    and the holiday the rest, 12.90.  ANASTE to the whole (art. 46 c. 15): 520,
+    16.77 a day, and 3.23.
     """
     rules = load_ccnl(name).work_rules
     assert rules is not None

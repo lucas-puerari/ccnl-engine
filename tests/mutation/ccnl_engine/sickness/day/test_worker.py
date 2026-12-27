@@ -13,7 +13,8 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.sickness.cumulation.rules import CcnlDay
-from ccnl_engine.sickness.day.worker import rate_below_inps, worker_rate
+from ccnl_engine.sickness.day.worker import part_lost, rate_below_inps, worker_rate
+from ccnl_engine.sickness.event.models import YearBandPay
 from ccnl_engine.sickness.integration.models import SicknessRules
 
 _ZERO = Decimal(0)
@@ -89,3 +90,31 @@ def test_the_rate_below_the_indemnity(
 ) -> None:
     """Only a CCNL rate under the INPS one is kept apart."""
     assert rate_below_inps(day, worker, _INPS) == expected
+
+
+@pytest.mark.parametrize(
+    ("follows", "whole", "hospital", "holiday", "lost"),
+    [
+        (True, False, True, False, True),
+        (True, False, True, True, False),
+        (False, False, True, False, False),
+        (True, True, True, False, False),
+        (True, True, False, False, True),
+    ],
+    ids=["follows", "holiday", "topped-up", "stay-in-full", "no-stay"],
+)
+def test_who_bears_the_cut_of_inps_in_a_stay(
+    follows: bool, whole: bool, hospital: bool, holiday: bool, lost: bool
+) -> None:
+    """The worker, unless the clause pays the stay in full (ANASTE art. 62)."""
+    pay = YearBandPay(
+        first_days=20, first_rate=Decimal("0.90"), waiting_days=21, year_days=180
+    )
+    sick = SicknessRules(
+        carenza_integration_rate=_ONE,
+        full_pay_integration_rate=_ONE,
+        integration_follows_indemnity=follows,
+        event_pay=pay if whole else None,
+    )
+
+    assert part_lost(sick, hospital=hospital, holiday=holiday) is lost
