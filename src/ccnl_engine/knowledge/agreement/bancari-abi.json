@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "d0a2657de5689df742e0f5adb755da5bb12be90312e7a3aad25214ba4acdb8b3",
+    "source_hash": "41f5a247a13c1d41857b4ee4a75ccdc2b066d045f5bfd9386913ff7b81992f8c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4302,6 +4302,28 @@
           "EUR 258 yearly guarantee p. 65 is not computed. FOC costs 7.5 hours of leave p. 70; bridge is 25% lost pay p. 77; training hours keep normal wage p. 78. None is closed by this audit."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-standard-week",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "parameters.hourly_divisor",
+          "census.working_time_standard_37h"
+        ],
+        "scope": "Signed standard week and daily divisor checked at 2026-12-27T17:07:06+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Art. 108 c. 3, signed PDF p. 255: \"l’orario settimanale sarà distribuito su 37 ore.\" Five workdays give 7.4 hours; 13 monthly payments divided by 360 days produces the tested daily rate. Special 36-hour and guarding schedules remain open."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

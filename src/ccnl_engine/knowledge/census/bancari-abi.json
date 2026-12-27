@@ -3402,15 +3402,17 @@
       "institute": "working_time",
       "variant": "standard_37h",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 108"
+        "document_id": "cnel-221747",
+        "section": "Art. 108 c. 3, signed PDF p. 255"
       },
       "discriminant": "standard_37h",
-      "rule": "ccnl/bancari-abi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#parameters.hourly_divisor",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Set 37h ordinary week effective July 2024. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_a_standard_week_since_july_2024_uses_a_seven_point_four_hour_day"
+      ],
+      "remediation": null
     },
     {
       "id": "workplace_injury_inail_offset",

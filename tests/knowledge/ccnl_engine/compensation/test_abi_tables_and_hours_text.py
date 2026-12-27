@@ -160,3 +160,15 @@ def test_night_overtime_by_its_own_tier(kind: OvertimeKind, expected: str) -> No
     result = _run("3A1", PayrollRun.regular(2026, 3), event)
     amounts = [item.amount for item in result.pay_items if "_evt0" in item.item_id]
     assert sum(amounts, Decimal(0)) == Decimal(expected)
+
+
+def test_a_standard_week_since_july_2024_uses_a_seven_point_four_hour_day() -> None:
+    """Art. 108 c. 3, p. 255: 37 / 5 = 7.4 hours; 13 * 2742.34 / 360 = 99.03.
+
+    Art. 114 c. 15 pays weekday overtime at 125% of that ordinary hour.
+    One standard day's 7.4 hours beyond the week costs 123.79.
+    """
+    event = OvertimeEvent(date(2026, 3, 12), Decimal("7.4"), kind=OvertimeKind.WEEKDAY)
+    result = _run("3A1", PayrollRun.regular(2026, 3), event)
+    amounts = [item.amount for item in result.pay_items if "_evt0" in item.item_id]
+    assert sum(amounts, Decimal(0)) == Decimal("123.79")
