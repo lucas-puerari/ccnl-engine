@@ -148,7 +148,7 @@
       },
       {
         "kind": "info",
-        "text": "WEATHER STOPS (CISOA, art. 64, R p. 40): the caller states the days with a WeatherStopEvent. A day of a permanent worker at Area 2 in March 2026 takes 52.47 off the month (1,364.33 / 26); the firm advances the CISOA of INPS, 46.12, and adds 10% of the daily contractual wage, 5.12 (1,330.25 / 26). The CISOA is 80% of the daily pay with the twelfths of the 13th and 14th, less 5.84%, with no ceiling for the weather (D.Lgs. 148/2015 art. 18 c. 2), for whole days and 90 a year (L. 457/1972 art. 8); the firm advances it to the workers of this contract (INPS circ. 118/2007, par. 4) and taxes it. The 180 days of work a year are checked by INPS later: the run says so. From July to December 2026 INPS pays the weather stops itself, from half a day, to the fixed-term workers too (INPS message 2418/2026): the payslip has the 10% alone. DECLARED READINGS: the contractual wage is the element 1 of art. 50, without the increments, 0.13 a day; the fixed-term workers have the 10% in those months by the last sentence of the article, 5.38 a day from the minimo of July; the firm pays the 13th and the 14th whole, though the CISOA holds their twelfths, 6.59 a day; INPS reads the pay of the month before and the run that of its own month. Past six months in a row of another cause a ceiling applies, which the run does not read.",
+        "text": "WEATHER STOPS (CISOA, art. 64, R p. 40): the caller states the days with a WeatherStopEvent. A day of a permanent worker at Area 2 in March 2026 takes 52.47 off the month (1,364.33 / 26); the firm advances the CISOA of INPS, 46.12, and adds 10% of the daily contractual wage, 5.12 (1,330.25 / 26). The CISOA is 80% of the daily pay with the twelfths of the 13th and 14th, less 5.84%, with no ceiling for the weather (D.Lgs. 148/2015 art. 18 c. 2), for whole days and 90 a year (L. 457/1972 art. 8); the firm advances it to the workers of this contract (INPS circ. 118/2007, par. 4) and taxes it. The 180 days of work a year are checked by INPS later: the run says so. From July to December 2026 INPS pays the weather stops itself, from half a day, to the fixed-term workers too (INPS message 2418/2026): the payslip has the 10% alone. DECLARED READINGS: the contractual wage is the element 1 of art. 50, without the increments, 0.13 a day; the fixed-term workers have the 10% in those months by the last sentence of the article, 5.38 a day from the minimo of July; the firm pays the 13th and the 14th whole, though the CISOA holds their twelfths, 6.59 a day; the TFR counts the whole pay of the days (art. 2120 c. 3 of the civil code), those INPS pays a fixed-term worker too, 4.64 a day at 8.63%; INPS reads the pay of the month before and the run that of its own month. The month has no INPS minimum of 51.70 a day, as INPS pays a benefit in it. Past six months in a row of another cause a ceiling applies, which the run does not read.",
         "capability": "weather_stop"
       },
       {
@@ -2005,7 +2005,7 @@
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "8a60b32a62ac30a04d1fccd7d80e74cc094bfddb4a7aba70fc6520fabcef1061",
+    "source_hash": "3b2b8d4e4c7050cd6b04ea446a3769309909592977f5a5d3fab3ffa15efcc5e5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5024,7 +5024,7 @@
         "date": "2026-12-27",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The clauses left open: the TFR paid with the month, the fixed-term workers paid as permanent, the contributo contrattuale, the ferie under sixteen, the CISOA and its 10%. Written at 01:08.",
+        "scope": "The clauses left open: the TFR paid with the month, the fixed-term workers paid as permanent, the contributo contrattuale, the ferie under sixteen, the CISOA and its 10%. Written at 01:11.",
         "independence": "same_process",
         "checked": [
           "parameters.fixed_term_pay.as_permanent",

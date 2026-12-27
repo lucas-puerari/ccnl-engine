@@ -77,6 +77,10 @@ def _codes(result: PeriodResult) -> dict[str, bool]:
     return {i.code: i.blocks for i in result.issues if i.code.startswith("farm_stop")}
 
 
+def _blockers(result: PeriodResult) -> set[str]:
+    return {i.code for i in result.issues if i.blocks}
+
+
 def test_three_days_of_a_permanent_worker() -> None:
     """1,364.33 / 26 x 3 = 157.42; x 14/12 x 80% x 94.16% = 138.35; 10% = 15.35.
 
@@ -90,6 +94,7 @@ def test_three_days_of_a_permanent_worker() -> None:
     assert posted(run)["inps_employee"] == D("112.71")
     assert run.period_net - whole.period_net == D("7.14")
     assert _codes(run) == {"farm_stop_requirement": False}
+    assert _blockers(run) <= _blockers(whole)
 
 
 def test_the_element_of_the_province_is_in_the_contractual_wage() -> None:
@@ -109,6 +114,7 @@ def test_the_days_inps_pays_itself() -> None:
     run = agri_run(_stop(7, 20, 21, hours="4", before=None), month=7)
     assert _lines(run) == (D("55.08"), D(0), D("5.38"))
     assert not _codes(run)
+    assert _blockers(run) <= _blockers(agri_run(month=7))
 
 
 def test_a_fixed_term_worker_in_those_months() -> None:
@@ -116,6 +122,7 @@ def test_a_fixed_term_worker_in_those_months() -> None:
     run, plain = otd_run("100", _stop(7, 20, 21), month=7), otd_run("100", month=7)
     assert _lines(run) == (D(0), D(0), D("10.75"))
     assert posted(run)["tfr"] - posted(plain)["tfr"] == D("9.28")
+    assert _blockers(run) <= _blockers(plain)
 
 
 def test_another_cause_in_those_months() -> None:

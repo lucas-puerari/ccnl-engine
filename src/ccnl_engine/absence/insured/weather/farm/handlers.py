@@ -26,6 +26,7 @@ from ccnl_engine.absence.insured.weather.farm.rules import (
     paid_by_inps,
 )
 from ccnl_engine.absence.insured.weather.inputs import FEATURE
+from ccnl_engine.absence.payer.models import DayCover
 from ccnl_engine.calendar.holiday.loaders import load_national_holidays
 from ccnl_engine.decision.models import (
     CalculationDecision,
@@ -66,6 +67,18 @@ def _part_time(insured: InsuredTerms) -> Decimal:
         One when the hours are not stated.
     """
     return _ONE if insured.part_time is None else insured.part_time
+
+
+def _refuse_pending(event: WeatherStopEvent) -> None:
+    """Refuse the hours of a clause a farm does not have.
+
+    Raises:
+        InvalidInputError: When the event states ``pending_hours``.
+    """
+    if event.pending_hours:
+        name = "WeatherStopEvent.pending_hours"
+        msg = f"{name}: only for a building site, the CISOA is advanced whole"
+        raise InvalidInputError(msg, field=name, feature=FEATURE)
 
 
 def _days(event: WeatherStopEvent, insured: InsuredTerms, *, direct: bool) -> Decimal:
@@ -191,8 +204,10 @@ def farm_stop(
 
     Raises:
         InvalidInputError: When a fixed-term worker has no CISOA on the days,
-            or a day or their number is not one the law pays.
+            the event states hours of a building site, or a day or their
+            number is not one the law pays.
     """
+    _refuse_pending(event)
     rates = insured.rates.wage_guarantee
     direct = paid_by_inps(event, rates.farm)
     if not (direct or insured.permanent or insured.apprentice):
@@ -221,6 +236,7 @@ def farm_stop(
         ctx,
     )
     effect.tfr_delta = pay.contractual if monthly is None else _ZERO
+    effect.cover = DayCover.INSURER
     effect.decisions = [_decision(insured, rules, pay, direct=direct)]
     effect.issues = issues
     return effect

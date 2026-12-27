@@ -91,9 +91,15 @@ def _check(event: WeatherStopEvent, terms: WeatherTerms, workable: Decimal) -> N
     """Refuse the stops the clause or the month does not hold.
 
     Raises:
-        InvalidInputError: When a day is of a stop too short to be counted, or
-            the hours are more than those of the month.
+        InvalidInputError: When a day is of a stop too short to be counted,
+            the hours are more than those of the month, or the event states
+            what only the CISOA of a farm reads.
     """
+    if event.other_cause or event.days_in_year is not None:
+        farm = "other_cause" if event.other_cause else "days_in_year"
+        name = f"WeatherStopEvent.{farm}"
+        msg = f"{name}: only for the CISOA of a farm worker, not for a building site"
+        raise InvalidInputError(msg, field=name, feature=FEATURE)
     field = "WeatherStopEvent.days"
     short = [x.day for x in event.days if x.hours <= terms.rules.uncounted_hours]
     if short:
