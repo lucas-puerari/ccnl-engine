@@ -70,7 +70,7 @@
       "calculation": "src/ccnl_engine: annual_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 20 of 2010 (Allegato 16, p. 29): the rest hours a migrant joins to a closure are paid when he takes them, not month by month. The amount is the same, only the month moves: declared in the note on the Cassa Edile."
+      "remediation": "Art. 20 of 2010 (Allegato 16, p. 29): the rest hours a migrant joins to a closure, or takes in a row to go home, are paid when he takes them, not month by month. The amount is the same, only the month moves: declared in the note on the Cassa Edile."
     },
     {
       "id": "annual_leave_operai_cassa",
@@ -357,7 +357,7 @@
       "calculation": "src/ccnl_engine: base_salary",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Accord of 3 March 2022 (PDF p. 6): the operaio comune with 36 months certified by the Casse Edili, or the qualificato with 48, 12 of them with the same firm and a course passed, passes to the level above: the level the caller states. The clause sets no amount."
+      "remediation": "Accord of 3 March 2022 (PDF p. 6): the operaio comune with 36 months certified by the Casse Edili, or the qualificato with 48, 12 of them with the same firm and a course passed that the firm proposed, passes to the level above within 60 days of the certificate: the level the caller states. The clause sets no amount."
     },
     {
       "id": "bilateral_funds_ctp_territorial",
@@ -387,7 +387,7 @@
       "calculation": "src/ccnl_engine: bilateral_funds",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 29 bis (accord of 24 June 2008, p. 49) set 0.10% for a mutual fund for the heavy works; since 1 October 2018 it is part of the prepensionamenti contribution of 0.20% (accord of 18 July 2018, p. 15), the row of that fund."
+      "remediation": "Art. 29 bis (accord of 24 June 2008, p. 49) set a cost of 0.10% for the heavy works, for a fund a commission had to study; since 1 October 2018 it is part of the prepensionamenti contribution of 0.20% (accord of 18 July 2018, p. 15), the row of that fund."
     },
     {
       "id": "bilateral_funds_operai_cassa",
@@ -519,7 +519,7 @@
       "calculation": "src/ccnl_engine: board_lodging",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 25: lodging free, on a site far from any town, and meals on request at their cost: the price withheld is stated by the employer as a personal withholding. No pay of the CCNL."
+      "remediation": "Art. 25: lodging free, on a site far from any town or hard to reach, and meals at cost when twenty workers ask for them: the price withheld is stated by the employer as a personal withholding. No pay of the CCNL."
     },
     {
       "id": "board_lodging_territorial_meals",
@@ -982,7 +982,7 @@
       "calculation": "src/ccnl_engine: paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allegato 17 of 2010 (p. 30): the rest hours may be taken in the 24 months after. The 4.95% pays the operai each month and the hours of an impiegato keep their amount whenever taken: no item moves."
+      "remediation": "Allegato 17 of 2010 (p. 30): the rest hours may be taken in the 24 months after, if the needs of the firm or of the worker kept them from the year. The 4.95% pays the operai each month and the hours of an impiegato keep their amount whenever taken: no item moves."
     },
     {
       "id": "paid_leave_migrant_annual_rest_accumulation",
@@ -997,7 +997,7 @@
       "calculation": "src/ccnl_engine: paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 20 of 2010 (Allegato 16, p. 29): the rest hours a migrant joins to a closure are paid when he takes them, not month by month. The amount is the same, only the month moves: declared in the note on the Cassa Edile."
+      "remediation": "Art. 20 of 2010 (Allegato 16, p. 29): the rest hours a migrant joins to a closure, or takes in a row to go home, are paid when he takes them, not month by month. The amount is the same, only the month moves: declared in the note on the Cassa Edile."
     },
     {
       "id": "paid_safety_leave_rls",
@@ -1061,7 +1061,7 @@
       "calculation": "src/ccnl_engine: paid_study_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 28: the days of the exams and, at the university, the two working days before each; unpaid from the third sitting of the same exam in a year. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
+      "remediation": "Art. 28: the days of the exams and, the two working days before each exam at the university, before the session in the other schools; a university exam is unpaid from its third sitting in an academic year. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
     },
     {
       "id": "paid_union_leave_assembly",
@@ -1789,7 +1789,7 @@
       "calculation": "src/ccnl_engine: travel_allowance",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 61: the difference to the higher total of minimo, contingenza, ITS and territorial economic element of the place of the works, against those of origin with half the trasferta, is an 'indennità territoriale temporanea'. The bundle holds no ITS of any province for the cooperatives, the caller states it: the ITS stated at the higher amount pays the difference, with its percentages. No rate apart."
+      "remediation": "Art. 61: the difference to the higher total of minimo, contingenza, and ITS of the place of the works, against those of origin with the part of the trasferta under contribution (text of 2014, p. 4), is an 'indennità territoriale temporanea'. The bundle holds no ITS of any province for the cooperatives, the caller states it: the ITS stated at the higher amount pays the difference, with its percentages. No rate apart."
     },
     {
       "id": "union_dues_individual_delegation",

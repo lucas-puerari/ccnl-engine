@@ -1072,7 +1072,7 @@
       "calculation": "src/ccnl_engine: paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 106 B (PDF p. 181): eight hours a year of territorial assembly. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own. Arts. 106 and 107 give an operaio the elements of point 3 and the 18.5%: counted as worked hours they have the 4.95% too, a declared reading."
+      "remediation": "Art. 106 B (PDF p. 181): eight hours a year of territorial assembly, in the units of at least five employees outside art. 35 of L. 300/1970. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own. Arts. 106 and 107 give an operaio the elements of point 3 and the 18.5%: counted as worked hours they have the 4.95% too, a declared reading."
     },
     {
       "id": "paid_leave_union_3_of_10_hours",
@@ -1102,7 +1102,7 @@
       "calculation": "src/ccnl_engine: paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 106 A: ten hours a year of assembly. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own. Arts. 106 and 107 give an operaio the elements of point 3 and the 18.5%: counted as worked hours they have the 4.95% too, a declared reading."
+      "remediation": "Art. 106 A: ten hours a year of assembly, in the units of art. 35 of L. 300/1970. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own. Arts. 106 and 107 give an operaio the elements of point 3 and the 18.5%: counted as worked hours they have the 4.95% too, a declared reading."
     },
     {
       "id": "paid_leave_union_officer_8h_month",
@@ -1117,7 +1117,7 @@
       "calculation": "src/ccnl_engine: paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 107 B (PDF p. 182): up to eight hours a month for the union bodies. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own. Arts. 106 and 107 give an operaio the elements of point 3 and the 18.5%: counted as worked hours they have the 4.95% too, a declared reading."
+      "remediation": "Art. 107 B (PDF p. 182): up to eight hours a month for the union bodies, on a written request, and they may be added up over a quarter. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own. Arts. 106 and 107 give an operaio the elements of point 3 and the 18.5%: counted as worked hours they have the 4.95% too, a declared reading."
     },
     {
       "id": "paid_training_apprentice_80h_and_over26_40h",
@@ -1132,7 +1132,7 @@
       "calculation": "src/ccnl_engine: paid_training",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 94 M (PDF p. 167): 80 hours a year of training, half from 26 years of age. In the hours of work they are paid as they are; the firm that holds them at other hours states these with the hours of the month. The text sets no pay apart."
+      "remediation": "Art. 94 M (PDF p. 167): 80 hours a year of training on average, half for who was hired at 26 years of age or more. In the hours of work they are paid as they are; the firm that holds them at other hours states these with the hours of the month. The text sets no pay apart."
     },
     {
       "id": "paid_training_entry_site_16_hours",
@@ -1246,7 +1246,7 @@
       "calculation": "src/ccnl_engine: part_time",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 96 bis (PDF p. 172): the part-time contracts over the 3% (one operaio is always allowed, within 30% of those full time) 'si considerano a tempo pieno': the caller, who alone knows the quota, states a full-time contract. No rule of pay of its own."
+      "remediation": "Art. 96 bis (PDF p. 172): the part-time contracts of the operai over the 3% (one operaio is always allowed, within 30% of those full time) 'si considerano a tempo pieno': the caller, who alone knows the quota, states a full-time contract. No rule of pay of its own."
     },
     {
       "id": "pension_fund_contribution_contractual_operai_hourly_18_5pct",
@@ -1645,7 +1645,7 @@
       "calculation": "src/ccnl_engine: sickness",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allegato F: when the Edilcassa refunds the firm the sick pay it paid (450 hours registered in the half year before). A settlement of the firm with the Edilcassa: the payslip does not change."
+      "remediation": "Allegato F: when the Edilcassa refunds the firm the sick pay it paid (450 hours registered in the half year before, in proportion under them). A settlement of the firm with the Edilcassa: the payslip does not change."
     },
     {
       "id": "sickness_impiegati",
@@ -2093,7 +2093,7 @@
       "calculation": "src/ccnl_engine: worker_category",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 93 (PDF p. 160): level 2 after 36 months certified by the Casse, level 3 after 48, in both cases 12 of them with the same employer and a course passed: the level the caller states. No amount of its own."
+      "remediation": "Art. 93 (PDF p. 160): level 2 after 36 months certified by the Casse, level 3 after 48, in both cases 12 of them with the same employer and a course passed that the firm proposed, within 60 days of the certificate: the level the caller states. No amount of its own."
     },
     {
       "id": "worker_category_impiegati_first_job_level_1",
