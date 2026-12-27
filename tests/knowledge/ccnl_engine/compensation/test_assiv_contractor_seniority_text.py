@@ -7,7 +7,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import EmploymentPeriod, SeniorityFact, SenioritySource, WorkerCategory
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    SeniorityFact,
+    SenioritySource,
+    WorkerCategory,
+)
 from tests.knowledge.ccnl_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
@@ -20,17 +25,22 @@ def test_old_contractors_steps_survive_the_new_hire() -> None:
     EUR 1,468.88. The new employer's actual hire date remains in the period.
     """
     new_hire = EmploymentPeriod(date(2026, 1, 1))
-    fields = dict(
+    inherited = commercio_run(
+        seniority=SeniorityFact.since(
+            date(2004, 1, 1), SenioritySource.EMPLOYER_RECORDS
+        ),
         month=4,
         ccnl_id="vigilanza-privata-assiv",
         level_code="4",
         category=WorkerCategory.OPERAIO,
         employment_period=new_hire,
     )
-    inherited = commercio_run(
-        seniority=SeniorityFact.since(date(2004, 1, 1), SenioritySource.EMPLOYER_RECORDS),
-        **fields,
+    new_worker = commercio_run(
+        month=4,
+        ccnl_id="vigilanza-privata-assiv",
+        level_code="4",
+        category=WorkerCategory.OPERAIO,
+        employment_period=new_hire,
     )
-    new_worker = commercio_run(**fields)
     assert inherited.period_gross == Decimal("1595.66")
     assert new_worker.period_gross == Decimal("1468.88")
