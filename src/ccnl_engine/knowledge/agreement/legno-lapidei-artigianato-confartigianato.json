@@ -1774,7 +1774,7 @@
           }
         ],
         "findings": [
-          "Caller must attest a reinsertion contract; 12 months two levels below and 12 months one level below final classification. Excludes wood F and stone 7. Wood E has only one lower rank, so clamp at F is declared worker-favourable, EUR 88.68 less than full E in March 2024. The distinct 70-day sickness guarantee is not implemented.",
+          "Caller must attest a reinsertion contract; 12 months two levels below and 12 months one level below final classification. Excludes wood F and stone 7. Wood E has only one lower rank: clamping the first year at F is a DECLARED choice against paying the full E minimum (EUR 88.68 more than F in March 2024). F is below, not above E; the text does not define a second lower level. The same article limits cumulative sickness job preservation AND contractual sick pay to 70 days at equal-category rates, not the ordinary 365 days; caller must enforce both separately because the ordinary absence run cannot detect reinsertion. One additional full month at D January 2026 would be EUR 1,639.71 before insurer offsets.",
           "Checked: work_rules.subsector_rules.legno.entry_pay.alternative; work_rules.subsector_rules.lapidei.entry_pay.alternative."
         ],
         "outcome": "flagged"
@@ -9302,7 +9302,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "aff611596a8da7a466c4ef4f45e95f3e353c38355a79ea65119736fa80043512",
+    "source_hash": "e950234d95e44c5540227194970754542920ef3e17939d506922bab750671fd5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
