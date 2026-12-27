@@ -1102,6 +1102,25 @@
           "Annual position must be stated by the caller as cumulative flexible programme hours; annual cap 104 is not an engine limit for this event."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-piecework",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 46 2014 signed CCNL PDF p. 45 checked 2026-12-27T13:22:54+01:00",
+        "checked": [
+          "wood-only 5% of tabellare piecework floor; stone numeric levels have no wood floor"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -7514,7 +7533,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "bc6697eb38a7aa397227c3fca6c737e8ab592bd434991eaba8071e9b4ca78017",
+    "source_hash": "6e7616d927aa1b82b3b28bd68adf1f8241767571507e4a418ef73f0cc2a5a653",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9597,6 +9616,107 @@
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-legno-lapidei-artigianato-confartigianato-work-injury-pay"
           }
+        }
+      }
+    },
+    "piecework": {
+      "minimum_by_level": {
+        "F": {
+          "periods": [
+            {
+              "valid_from": "2014-03-25",
+              "valid_until": null,
+              "value": "0.05"
+            }
+          ]
+        },
+        "E": {
+          "periods": [
+            {
+              "valid_from": "2014-03-25",
+              "valid_until": null,
+              "value": "0.05"
+            }
+          ]
+        },
+        "D": {
+          "periods": [
+            {
+              "valid_from": "2014-03-25",
+              "valid_until": null,
+              "value": "0.05"
+            }
+          ]
+        },
+        "C": {
+          "periods": [
+            {
+              "valid_from": "2014-03-25",
+              "valid_until": null,
+              "value": "0.05"
+            }
+          ]
+        },
+        "CS": {
+          "periods": [
+            {
+              "valid_from": "2014-03-25",
+              "valid_until": null,
+              "value": "0.05"
+            }
+          ]
+        },
+        "B": {
+          "periods": [
+            {
+              "valid_from": "2014-03-25",
+              "valid_until": null,
+              "value": "0.05"
+            }
+          ]
+        },
+        "A": {
+          "periods": [
+            {
+              "valid_from": "2014-03-25",
+              "valid_until": null,
+              "value": "0.05"
+            }
+          ]
+        },
+        "AS": {
+          "periods": [
+            {
+              "valid_from": "2014-03-25",
+              "valid_until": null,
+              "value": "0.05"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-83-legno-lapidei-2014",
+            "title": "CCNL Legno, arredamento, mobili ed escavazione e lavorazione lapidei, aziende artigiane, testo firmato 25 marzo 2014 (CNEL 83)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          "page": "45",
+          "section": "Art. 46, Lavoro a cottimo per il Settore Legno, Arredamento, Mobili",
+          "quote": "Le tariffe di cottimo devono essere fissate dall'impresa in modo di garantire all'operaio di normale capacità ed operosità il conseguimento di un utile di cottimo non inferiore al 5% del minimo di paga tabellare."
+        },
+        "transformation": "Only wood levels (letter codes) have a 5% minimum of the tabellare per hour for the hours actually on piecework; numeric stone levels have no floor from this wood-only article. The piecework event supplies hours and profit; pay the difference if profit is below the floor.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T13:22:54+01:00",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T13:22:54+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-wood-stone-piecework"
         }
       }
     }

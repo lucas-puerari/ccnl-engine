@@ -807,11 +807,13 @@
         "section": "Art. 46"
       },
       "discriminant": "wood_minimum_five_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add piecework floor 5% above contractual minimum."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_piecework_text.py::test_wood_piecework_floor_not_stone"
+      ],
+      "remediation": "Art. 46 PDF p. 45: Le tariffe di cottimo devono essere fissate dall'impresa in modo di garantire all'operaio di normale capacità ed operosità il conseguimento di un utile di cottimo non inferiore al 5% del minimo di paga tabellare. Only letter levels participate; numeric stone levels are excluded."
     },
     {
       "id": "seniority_apprentice_from_2025",
