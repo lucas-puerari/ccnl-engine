@@ -43,9 +43,15 @@
       "discriminant": "termination_and_cohort",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 16 c. 9; Norma transitoria variant termination_and_cohort and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_leave_maternity_text.py::test_ferie_month_credit_and_termination_basis",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_legacy_entitlement_accrues_in_january[legacy-group]",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_legacy_entitlement_accrues_in_january[hired-on-cutoff]",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_legacy_entitlement_accrues_in_january[other-group]",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_legacy_group_receives_unused_ferie_on_exit"
+      ],
+      "remediation": "Art. 16 c. 9 and Norma transitoria (signed base PDF pp. 42-43): the pre-31 March 1996 group 1/2 cohort earns 27.5 working days annually, including pro-rata cash at exit; a hire on 31 March does not. The caller must state the group role, as the level alone does not distinguish it. Other category/seniority tiers remain open in annual_leave_category_seniority."
     },
     {
       "id": "base_salary_damage_deduction_limit",

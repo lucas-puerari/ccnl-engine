@@ -13,7 +13,7 @@ import pytest
 
 from ccnl_engine import Employment
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
-from ccnl_engine.inputs import NoPensionFund, Permanent
+from ccnl_engine.inputs import NoPensionFund, Permanent, TerminationCause
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
 from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
@@ -53,3 +53,33 @@ def test_legacy_entitlement_accrues_in_january(
         if balance.bucket is LeaveBucket.FERIE
     )
     assert Decimal(ferie.accrued_twelfths) == Decimal(days)
+
+
+def test_legacy_group_receives_unused_ferie_on_exit() -> None:
+    """Art. 16 c. 9 and Norma transitoria, pp. 42-43.
+
+    At C the January 2026 minimum is EUR 2,189.60, plus five scatti
+    of EUR 16.53 and the EUR 43 substitute result bonus (Arts. 23-24,
+    base PDF pp. 50-52, Annex 1). One twelfth of 27.5 days
+    at eight hours per day is (2189.60 + 5*16.53 + 43) / (173/8)
+    * (27.5/12) = EUR 245.35. See Art. 18, PDF p. 45, for /173.
+    """
+    hired = date(1996, 3, 30)
+    employment = Employment(
+        ccnl_id="gomma-plastica-federazione-gomma-plastica",
+        level_code="C",
+        seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+        employment_period=EmploymentPeriod(
+            hired, date(2026, 1, 31), ended_by=TerminationCause.RESIGNATION
+        ),
+        roles=frozenset({"gruppi_1_2"}),
+        tfr_fund=no_tfr_fund(2026),
+        tfr_treasury_fund=False,
+        contract_type=Permanent(),
+        pension_fund=NoPensionFund(),
+    )
+    result = regular_period(employment=employment)
+    (ferie,) = (
+        item for item in result.pay_items if item.item_id.startswith("leave_ferie_")
+    )
+    assert ferie.amount == Decimal("245.35")
