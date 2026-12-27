@@ -21,9 +21,7 @@ pytestmark = pytest.mark.census("vigilanza-privata-assiv")
         ("rischio_strada", "RISCHIO_STRADA", "3.12", "31.20"),
     ],
 )
-def test_ten_days_of_risk(
-    role: str, code: str, daily: str, total: str
-) -> None:
+def test_ten_days_of_risk(role: str, code: str, daily: str, total: str) -> None:
     """Ten worked days pay ten times the signed daily risk amount, not monthly."""
     result = commercio_run(
         month=4,

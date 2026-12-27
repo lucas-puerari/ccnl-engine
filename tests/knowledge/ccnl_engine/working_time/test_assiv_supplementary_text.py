@@ -72,7 +72,9 @@ def test_two_hours_after_the_yearly_120() -> None:
             employment_period=EmploymentPeriod(date(2025, 1, 1), None),
             events=(
                 OvertimeEvent(
-                    date(2026, 4, 8), Decimal(2), kind=OvertimeKind.SUPPLEMENTARY,
+                    date(2026, 4, 8),
+                    Decimal(2),
+                    kind=OvertimeKind.SUPPLEMENTARY,
                     yearly_overtime_hours_before=Decimal(120),
                 ),
             ),
