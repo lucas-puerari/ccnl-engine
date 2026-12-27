@@ -1,14 +1,34 @@
 """Pay daily presence allowances from counted, qualifying days."""
 
+from __future__ import annotations
+
 from dataclasses import replace
-from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.compensation.models import Allowance
 from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.pay_item.rounding.policies import money
+
+if TYPE_CHECKING:
+    from datetime import date
+
+    from ccnl_engine.compensation.models import CCNLParameters
+    from ccnl_engine.employment.period.inputs import EmploymentPeriod
+
+
+def rates_of(
+    parameters: CCNLParameters, period: EmploymentPeriod | None
+) -> tuple[DailyPresenceAllowance, ...]:
+    """Return the daily rates of the CCNL open to a worker by the hire date.
+
+    Returns:
+        Those without a cohort of hires, and those of the cohort of ``period``.
+    """
+    hired_on = None if period is None else period.started_on
+    return tuple(r for r in parameters.daily_presence_allowances if r.open_to(hired_on))
 
 
 def add_daily_presence(

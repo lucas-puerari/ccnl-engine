@@ -11,6 +11,7 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.seniority.freeze.models import SeniorityFreeze
 from ccnl_engine.seniority.freeze.rules import (
     freezes_at,
+    freezes_of_hire,
     frozen_training,
     months_without_freeze,
 )
@@ -176,3 +177,30 @@ def test_the_first_day_of_the_level_adds_to_the_freezes() -> None:
     assert first == _ABI
     assert (own.valid_from, own.valid_until) == (date.min, date(2013, 1, 1))
     assert freezes_at(rules, "Y") == (_ABI,)
+
+
+_UNEBA = SeniorityFreeze(
+    valid_from=date(2020, 6, 1),
+    valid_until=date(2023, 1, 1),
+    hired_until=date(2020, 2, 14),
+)
+
+
+@pytest.mark.parametrize(
+    ("hired_on", "months", "expected"),
+    [
+        (date(2020, 2, 14), 1, (_ABI, _UNEBA)),
+        (date(2020, 2, 15), 200, (_ABI,)),
+        (None, 72, (_ABI, _UNEBA)),
+        (None, 71, (_ABI,)),
+        (None, 70, (_ABI,)),
+    ],
+    ids=["last-day", "day-after", "served-since", "a-month-less", "later-service"],
+)
+def test_a_freeze_of_the_staff_hired_by_a_day(
+    hired_on: date | None, months: int, expected: tuple[SeniorityFreeze, ...]
+) -> None:
+    """UNEBA art. 48; without a hire date the service of March 2026 decides."""
+    found = freezes_of_hire((_ABI, _UNEBA), months, date(2026, 3, 1), hired_on)
+
+    assert found == expected

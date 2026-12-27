@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.presence.rules import rates_of
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 
 if TYPE_CHECKING:
@@ -24,7 +25,7 @@ def presence_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
         return ()
     active = tuple(
         rule
-        for rule in ctx.contract.ccnl.parameters.daily_presence_allowances
+        for rule in rates_of(ctx.contract.ccnl.parameters, request.employment_period)
         if rule.applies(request.roles)
         and rule.rate.applies_on(ctx.contract.tctx.competence)
     )

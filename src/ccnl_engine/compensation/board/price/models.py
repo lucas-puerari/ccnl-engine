@@ -27,6 +27,8 @@ class BoardPrices(BaseModel):
         breakfast: Price of a breakfast; ``None`` when the CCNL sets none.
         overnight: Price of an overnight stay; ``None`` when the CCNL sets
             none.
+        lodging_month: Price of a month of lodging (UNEBA art. 49);
+            ``None`` when the CCNL sets none.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -34,3 +36,4 @@ class BoardPrices(BaseModel):
     meal: TimeSeries
     breakfast: TimeSeries | None = None
     overnight: TimeSeries | None = None
+    lodging_month: TimeSeries | None = None

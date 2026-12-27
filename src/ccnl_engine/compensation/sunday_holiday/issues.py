@@ -23,6 +23,7 @@ import datetime as dt
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.sunday_holiday.banked.rules import banked_day_issue
 from ccnl_engine.compensation.sunday_holiday.coincidence import (
     PATRON,
     patron_day,
@@ -271,15 +272,16 @@ def sunday_holiday_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...
 
     Returns:
         The patron option and day, the section, the weekdays worked, the
-        shifts, the reason of an absence, the former festivities, each
-        ``None`` where absent.
+        shifts, the reason of an absence, the former festivities, the
+        banked rest days, each ``None`` where absent.
     """
-    suspension = former = None
+    suspension = former = banked = None
     if not no_quota(ctx):
         clause = clause_of(ctx)
         events = ctx.request.events
         suspension = suspension_issue(clause, sundays(ctx), events, CAPABILITY)
         former = former_day_issue(ctx, clause, CAPABILITY)
+        banked = banked_day_issue(ctx, clause, CAPABILITY)
     return (
         patron_option_issue(ctx),
         _patron_day_issue(ctx),
@@ -288,4 +290,5 @@ def sunday_holiday_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...
         _shift_issue(ctx),
         suspension,
         former,
+        banked,
     )

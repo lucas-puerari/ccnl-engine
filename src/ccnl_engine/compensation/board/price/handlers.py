@@ -45,7 +45,7 @@ def _ccnl_price(ccnl: CCNL | None, kind: str, day: date) -> Decimal:
     value = None if period is None else period.value
     if value is None:
         msg = (
-            f"BoardTakenEvent: the CCNL sets no price of a {kind} on "
+            f"BoardTakenEvent: the CCNL sets no price of a {kind.replace('_', ' ')} on "
             f"{day.isoformat()}: state BoardTakenEvent.{kind}_price"
         )
         raise InvalidInputError(

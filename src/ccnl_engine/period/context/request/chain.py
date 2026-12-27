@@ -24,6 +24,7 @@ from ccnl_engine.seniority.age.rules import age_rule, months_from_age
 from ccnl_engine.seniority.credit import credited_increment_months
 from ccnl_engine.seniority.freeze.rules import (
     freezes_at,
+    freezes_of_hire,
     months_in_cohort,
     months_without_freeze,
 )
@@ -118,7 +119,12 @@ def _category_chain(
                 None if period is None else period.started_on,
                 contract.tctx.pay,
             ),
-            freezes_at(increments, request.level_code),
+            freezes_of_hire(
+                freezes_at(increments, request.level_code),
+                months,
+                contract.tctx.pay,
+                None if period is None else period.started_on,
+            ),
             request.seniority.as_of,
             contract.tctx.pay,
         )

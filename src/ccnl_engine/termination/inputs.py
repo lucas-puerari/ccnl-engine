@@ -49,8 +49,10 @@ class TerminationTFREvent:
         official_rate: Yearly rate that replaced the tasso ufficiale di
             sconto (D.Lgs. 213/1998 art. 2 c. 1), for the interest a CCNL
             owes on a TFR paid past its term for causes not of the worker
-            (Commercio art. 255); the CCNL adds its points.  ``None`` posts
-            no interest, with a notice.  Must be in [0, 1].
+            (Commercio art. 255); the CCNL adds its points.  The legal rate
+            (art. 1284 c.c.) for a CCNL that owes the legal interest (UNEBA
+            art. 76).  ``None`` posts no interest, with a notice.  Must be
+            in [0, 1].
 
     Raises:
         InvalidInputError: When a value is out of range, or ``amount`` is
