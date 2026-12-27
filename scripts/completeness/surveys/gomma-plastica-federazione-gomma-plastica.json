@@ -1121,6 +1121,17 @@
       "requirement_ids": [
         "workplace_injury_all"
       ]
+    },
+    {
+      "id": "seniority",
+      "variant": "level_change_keeps_matured",
+      "clause": "Art. 23 cc. 4-6",
+      "text": 3,
+      "page": 51,
+      "quote": "In caso di passaggio di livello, il lavoratore manterrà l’importo degli scatti di anzianità maturati nel livello di provenienza. Tale importo sarà diviso per il valore dello scatto di anzianità corrispondente al nuovo livello. Il quoziente indicherà il numero intero e la frazione di scatti di anzianità già maturati dal lavoratore e, per differenza con il totale degli scatti previsti dal presente articolo, il numero intero e la frazione di scatti di anzianità da maturare. La frazione di biennio in corso al momento del passaggio di livello sarà utile agli effetti della maturazione del successivo scatto di anzianità.",
+      "requirement_ids": [
+        "seniority_level_change_keeps_matured"
+      ]
     }
   ],
   "exclusions": [

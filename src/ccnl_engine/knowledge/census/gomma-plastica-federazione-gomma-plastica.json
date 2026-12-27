@@ -1663,6 +1663,23 @@
         "tests/knowledge/ccnl_engine/absence/test_injury_net_pay_text.py::test_gomma"
       ],
       "remediation": "Recheck art. 38 cc. 4-5 and art. 39 c. 9 at the next renewal"
+    },
+    {
+      "id": "seniority_level_change_keeps_matured",
+      "institute": "seniority",
+      "variant": "level_change_keeps_matured",
+      "source": {
+        "document_id": "cnel-b371-138012",
+        "section": "Art. 23 cc. 4-6, PDF p. 51"
+      },
+      "discriminant": "matured increments kept as euro amount and fractional share on level change",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.seniority_increments.on_promotion",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_promotion_scatti_text.py::test_matured_i_scatti_stay_fixed_at_promotion_to_h[hired0-42.87]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_promotion_scatti_text.py::test_matured_i_scatti_stay_fixed_at_promotion_to_h[hired1-53.20]"
+      ]
     }
   ]
 }

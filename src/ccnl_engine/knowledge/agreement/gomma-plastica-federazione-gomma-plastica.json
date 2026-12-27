@@ -1730,6 +1730,28 @@
           "Signed image shows 16%, rather than OCR 1 %, up to 30% of annual part-time hours; beyond 30% the rate is 50%."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-promotion-scatti",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 23 cc. 4-6 signed base PDF p. 51, level change keeps the matured euro amount.",
+        "checked": [
+          "parameters.seniority_increments.on_promotion",
+          "census.seniority_level_change_keeps_matured"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Old increments remain at their euro amounts and count, including fractions, towards five at the new level; the running biennium continues."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -1934,6 +1956,37 @@
             }
           }
         ]
+      },
+      "on_promotion": {
+        "at_next_increment": false,
+        "kept_fixed": true,
+        "up_to_maximum": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b371-138012",
+              "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+              "kind": "cnel",
+              "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+              "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+            },
+            "page": "51",
+            "section": "Art. 23 cc. 4-6",
+            "quote": "In caso di passaggio di livello, il lavoratore manterrà l’importo degli scatti di anzianità maturati nel livello di provenienza. Tale importo sarà diviso per il valore dello scatto di anzianità corrispondente al nuovo livello. Il quoziente indicherà il numero intero e la frazione di scatti di anzianità già maturati dal lavoratore e, per differenza con il totale degli scatti previsti dal presente articolo, il numero intero e la frazione di scatti di anzianità da maturare. La frazione di biennio in corso al momento del passaggio di livello sarà utile agli effetti della maturazione del successivo scatto di anzianità."
+          },
+          "transformation": "Keep the euro amount accrued at the former level after a promotion; divide that amount by the new level increment to determine the number of increments remaining up to five. Later increments use the new level amount and preserve the already running biennium. Three old I increments EUR 30.99 plus one H increment EUR 11.88 give EUR 42.87.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T16:52:50+01:00",
+            "effective_from": "2020-09-16",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T16:52:50+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-rubber-promotion-scatti"
+          }
+        }
       }
     },
     "accrual_rule": {
@@ -5766,7 +5819,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "7f21fc21a1664aea51c8930fab4f61a90dd2ff884f37ea9a0c3ef6b2cfa49eed",
+    "source_hash": "2cffbd6744ce1636c21ccfb7f832435e235b31a0eeb385492064458ffb8050ed",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
