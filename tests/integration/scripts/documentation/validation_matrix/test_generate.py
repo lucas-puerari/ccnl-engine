@@ -215,9 +215,16 @@ def test_the_summary_lists_each_provider_comparison() -> None:
 
 
 def test_the_summary_names_the_production_ccnls_without_an_employer_cost() -> None:
-    """None today; a CCNL with no packet of a provider, if promoted."""
+    """The care homes, on a pay entered by us; none when it leaves the tier."""
     rows = matrix()
     every = "Employer cost has an independent comparison for every `production` CCNL."
+    typed = "istituzioni-servizi-socio-assistenziali-anaste"
+    assert (
+        f"Employer cost has no independent comparison for `{typed}` "
+        "among the `production` CCNLs."
+    ) in summary(rows).splitlines()
+
+    rows[typed].readiness = "reviewed"
     assert every in summary(rows).splitlines()
 
     rows["multiservizi-anip"].readiness = "production"

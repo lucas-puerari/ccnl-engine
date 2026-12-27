@@ -54,6 +54,7 @@ output, or list what it still misses at each level in
 | `industria-turistica-federturismo` | C3 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | — |
 | `industria-turistica-federturismo` | C3 | ordinary month, 2026-03, synthetic inputs, `imprese_viaggi_turismo` | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, tfr | employee_contributions, employer_contributions, tax, net, employer_cost | — |
 | `informatica-pmi-unimatica` | 3 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, employee_contributions, tfr | employer_contributions, tax, net, employer_cost | — |
+| `istituzioni-servizi-socio-assistenziali-anaste` | 4 | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | tfr | employee_contributions, employer_contributions, tax, net | base_salary, gross, employer_cost |
 | `lavoro-domestico-convivente-orario-ridotto` | BS | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, employee_contributions, employer_contributions, tax, net | tfr, employer_cost | — |
 | `lavoro-domestico-convivente` | CS | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, employee_contributions, employer_contributions, tax, net | tfr, employer_cost | — |
 | `lavoro-domestico-non-convivente` | BS | ordinary month, 2026-03, synthetic inputs | PagheOpen 02.80.34, tables of 2026-10-15 | base_salary, gross, employee_contributions, employer_contributions, tax, net, tfr, employer_cost | — | — |
@@ -106,6 +107,7 @@ Totals matched against any independent output (provider packets, real or generat
 - `impiegati-tecnici-agricoli`: tfr
 - `industria-turistica-federturismo`: base_salary, gross, tfr
 - `informatica-pmi-unimatica`: base_salary, gross, employee_contributions, tfr
+- `istituzioni-servizi-socio-assistenziali-anaste`: tfr
 - `lavoro-domestico-convivente-orario-ridotto`: base_salary, gross, employee_contributions, employer_contributions, tax, net
 - `lavoro-domestico-convivente`: base_salary, gross, employee_contributions, employer_contributions, tax, net
 - `lavoro-domestico-non-convivente`: base_salary, gross, employee_contributions, employer_contributions, tax, net, tfr, employer_cost
@@ -126,7 +128,7 @@ Totals matched against any independent output (provider packets, real or generat
 - `turismo-federalberghi`: base_salary, tfr
 - `uneba-uneba`: base_salary, gross, tfr
 
-Employer cost has an independent comparison for every `production` CCNL.
+Employer cost has no independent comparison for `istituzioni-servizi-socio-assistenziali-anaste` among the `production` CCNLs.
 
 Proof of each total of the `production` CCNLs: `independent` (a provider output matched it), `explained` (a provider packet explained the difference), `hand oracle`, `source-linked`, or a dash for none.
 
@@ -149,6 +151,7 @@ Proof of each total of the `production` CCNLs: `independent` (a provider output 
 | `impiegati-tecnici-agricoli` | explained | explained | explained | explained | explained | explained | independent | explained |
 | `industria-turistica-federturismo` | independent | independent | explained | explained | explained | explained | independent | explained |
 | `informatica-pmi-unimatica` | independent | independent | independent | explained | explained | explained | independent | explained |
+| `istituzioni-servizi-socio-assistenziali-anaste` | source-linked | source-linked | explained | explained | explained | explained | independent | — |
 | `lavoro-domestico-convivente` | independent | independent | independent | independent | independent | independent | explained | explained |
 | `lavoro-domestico-convivente-orario-ridotto` | independent | independent | independent | independent | independent | independent | explained | explained |
 | `lavoro-domestico-non-convivente` | independent | independent | independent | independent | independent | independent | independent | independent |
@@ -170,7 +173,7 @@ Proof of each total of the `production` CCNLs: `independent` (a provider output 
 | `turismo-federalberghi-alberghi-minori` | explained | explained | explained | explained | explained | explained | explained | explained |
 | `uneba-uneba` | independent | independent | explained | explained | explained | explained | independent | explained |
 
-Totals with an independent match: 111 of 296; net 4 of 37; employer cost 1 of 37.
+Totals with an independent match: 112 of 304; net 4 of 38; employer cost 1 of 38.
 
 What the output of the provider does not prove, and the text that does:
 
@@ -312,6 +315,7 @@ What the output of the provider does not prove, and the text that does:
 | `impiegati-tecnici-agricoli` | production | payslip generated on fictitious data, validation packet | — | — | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | — | explained variance, match | 2026-12-27 | 2027-02-28 |
 | `industria-turistica-federturismo` | production | payslip or official example, real payslip, validation packet | ordinary month | permanent, full time, permanent, hours not stated | — | headcount 50 | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | — | explained variance, match | 2026-12-26 | 2027-04-30 |
 | `informatica-pmi-unimatica` | production | payslip generated on fictitious data, validation packet | — | — | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | — | explained variance, match | 2026-12-26 | 2027-05-01 |
+| `istituzioni-servizi-socio-assistenziali-anaste` | production | payslip generated on fictitious data, primary, validation packet | ordinary month | permanent, full time | — | — | base_salary (source-linked), employee_contributions (provider output), employer_contributions (provider output), gross (source-linked), net (provider output), tax (provider output), tfr (provider output) | — | — | explained variance, match | 2026-12-27 | 2027-02-28 |
 | `lavoro-domestico-convivente-orario-ridotto` | production | payslip generated on fictitious data, primary, validation packet | ordinary month | permanent, full time | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-26 | 2027-01-31 |
 | `lavoro-domestico-convivente` | production | payslip generated on fictitious data, primary, validation packet | ordinary month | permanent, full time | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-26 | 2027-01-31 |
 | `lavoro-domestico-non-convivente` | production | payslip generated on fictitious data, primary, validation packet | ordinary month | permanent, full time | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | match | 2026-12-26 | 2027-01-31 |
@@ -335,4 +339,4 @@ What the output of the provider does not prove, and the text that does:
 | `turismo-federalberghi` | production | payslip or official example, primary, validation packet | conguaglio, extra month, ordinary month, termination | permanent, full time | — | headcount 6-15, minimo tranche of May, trattamento integrativo and somma esente bands | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | fixed_allowances (source-linked) | — | explained variance, match | 2026-12-26 | 2027-04-30 |
 | `uneba-uneba` | production | payslip generated on fictitious data, validation packet | — | — | — | — | base_salary (provider output), employee_contributions (provider output), employer_contributions (provider output), employer_cost (provider output), gross (provider output), net (provider output), tax (provider output), tfr (provider output) | — | — | explained variance, match | 2026-12-27 | 2027-02-28 |
 
-43 CCNLs listed; 0 without any evidence.
+44 CCNLs listed; 0 without any evidence.

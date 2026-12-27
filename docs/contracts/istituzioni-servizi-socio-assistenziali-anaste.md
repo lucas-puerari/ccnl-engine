@@ -9,7 +9,7 @@
 | **Last renewal** | 2026-10-09 |
 | **Workers (est.)** | ~120k |
 | **Ruleset version** | `2026.2` |
-| **Readiness** | 🧪 Exploratory |
+| **Readiness** | 🏁 Production |
 
 [← Contracts index](index.md)
 
@@ -46,8 +46,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
 | **Rule provenance** | 85 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
-| **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
+| **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
+| **Readiness** | 🏁 Production | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
 ## Freshness
 
@@ -370,6 +370,8 @@ Each simplification below is a model limitation of the registry. An open limitat
     PERSONAL PAY: the excess kept at a promotion is not absorbable (art. 36, PDF p. 43); hours or a period of higher duties are paid at the higher level (arts. 34 and 35, p. 42) and the pay of origin is kept in a temporary unfitness (art. 37, p. 43): the caller states the level or the element.
     
     LOST LICENCE (art. 94, PDF p. 78): a driver whose licence is taken away keeps the job without pay, an AbsenceEvent of the caller; when he is moved to other duties, the pay is that of those duties.
+    
+    Evidence of the pay: no payslip, payroll program or official table outside the signed texts confirms the minimi of this CCNL. A second model read the table on the signed text on its own (review 2026-12-27-gpt-anaste-whole-reading). PagheOpen, an independent payroll program without a table of this CCNL, computed INPS, tax, net and TFR on a pay entered by us, so those four totals are compared and the base salary, the gross and the employer cost are not.
     
 
 ## Raw data

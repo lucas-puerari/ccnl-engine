@@ -142,6 +142,10 @@ and dates, which was checked row by row. Two rows are not: level II (1701.07 aga
 Such a packet proves the amounts and the rules of INPS, tax and TFR, not the clauses
 proper to the CCNL: its `limits` list where the two texts part.
 
+`istituzioni-servizi-socio-assistenziali-anaste` has only the first kind, at level 4:
+the program has no table of this CCNL, so the pay was typed and the base salary, the
+gross and the employer cost stay `pending`, a gap the readiness baseline declares.
+
 The three ordinary months of domestic work run on the pay table and the INPS
 rows of the program: no amount was typed. The INPS band was, and the hours of
 the two cases of 30 hours a week, so those packets confirm the amounts an
