@@ -89,15 +89,22 @@ def test_employer_ending_resignation_notice_pays_the_remainder() -> None:
     """
     worker = Leaver("bancari-abi", "3A1", date(2024, 1, 1), WorkerCategory.IMPIEGATO)
     result = terminate(
-        worker, date(2026, 3, 1), TerminationCause.RESIGNATION,
-        ended=date(2026, 3, 19), early_end=True,
+        worker,
+        date(2026, 3, 1),
+        TerminationCause.RESIGNATION,
+        ended=date(2026, 3, 19),
+        early_end=True,
     )
     assert [
-        item.amount for item in result.pay_items
-        if item.kind == "notice_indemnity_item"
+        item.amount for item in result.pay_items if item.kind == "notice_indemnity_item"
     ] == [Decimal("1245.85")]
     worked = terminate(
-        worker, date(2026, 3, 1), TerminationCause.RESIGNATION,
-        ended=date(2026, 3, 19), early_end=False,
+        worker,
+        date(2026, 3, 1),
+        TerminationCause.RESIGNATION,
+        ended=date(2026, 3, 19),
+        early_end=False,
     )
-    assert not [item for item in worked.pay_items if item.kind == "notice_indemnity_item"]
+    assert not [
+        item for item in worked.pay_items if item.kind == "notice_indemnity_item"
+    ]
