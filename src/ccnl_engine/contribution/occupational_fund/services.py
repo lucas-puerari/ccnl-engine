@@ -1,5 +1,7 @@
 """Compute an occupational fund on actual pay, not the INPS minimum."""
 
+from __future__ import annotations
+
 import calendar
 from dataclasses import replace
 from datetime import date

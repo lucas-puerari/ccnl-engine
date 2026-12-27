@@ -73,6 +73,7 @@ def test_every_rate_adds_up(monkeypatch: pytest.MonkeyPatch) -> None:
         event_figurative_pay=Decimal(30),
         contract_type=_CONTRACT,
         category=_CATEGORY,
+        occupational_fund=None,
     )
     _, employee = services.run_contributions(cast("_AmountsInput", inp))
     assert employee == Decimal("0.1549")
@@ -128,6 +129,7 @@ def test_the_ceiling_nets_the_ordinary_breakdown(
         event_figurative_pay=Decimal(0),
         contract_type=_CONTRACT,
         category=_CATEGORY,
+        occupational_fund=None,
     )
     breakdown, _ = services.run_contributions(cast("_AmountsInput", inp))
     assert seen == [(inp, _BREAKDOWN, Decimal(1006))]
