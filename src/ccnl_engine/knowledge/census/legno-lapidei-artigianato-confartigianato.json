@@ -460,11 +460,13 @@
         "section": "Art. 80"
       },
       "discriminant": "wood",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.legno.hardship",
       "calculation": "hazardous_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 10% for hours actually worked in hazardous jobs."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_hazardous_text.py::test_wood_pays_only_stated_hazardous_hours",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_hazardous_text.py::test_stone_does_not_inherit_wood_hazardous_pay"
+      ]
     },
     {
       "id": "health_fund_sanarti_employer",

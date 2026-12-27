@@ -73,6 +73,7 @@ def own_parameters(
         "accrual_rule": rules.accrual_rule,
         "holiday_bonus": rules.holiday_bonus,
         "home_work": rules.home_work,
+        "hardship": rules.hardship,
     }
     return {
         **{k: v for k, v in own.items() if v is not None},

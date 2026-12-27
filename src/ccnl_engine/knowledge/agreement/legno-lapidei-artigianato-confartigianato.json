@@ -1140,6 +1140,27 @@
         ],
         "findings": [],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-hazardous",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 art. 80 PDF p. 67 checked 2026-12-27T13:48:44.032923+01:00",
+        "checked": [
+          "10% on tabular wages for actual hazardous work hours, wood only"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "Declared TFR exclusion, as the clause does not name a TFR base."
+        ],
+        "outcome": "flagged"
       }
     ]
   },
@@ -7608,7 +7629,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "d466b25a6a861b9ef99c590b5fa5cca34acc221c8f4eb9d3e555a1bb9b995e8d",
+    "source_hash": "eba5271c6e3e440d577523f021f9e350c46736b8f7e09350e6abf7a1cf5e153a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10648,6 +10669,41 @@
               "verified_at": "2026-12-27T13:42:25.859751+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-home-work"
+            }
+          }
+        },
+        "hardship": {
+          "items": [
+            {
+              "code": "lavori_nocivi_pericolosi",
+              "description": "Art. 80, hours actually worked in hazardous jobs",
+              "rate": "0.10",
+              "tfr_relevant": false
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-83-legno-lapidei-2014",
+                "title": "CCNL Legno, arredamento, mobili ed escavazione e lavorazione lapidei, aziende artigiane, testo firmato 25 marzo 2014 (CNEL 83)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+              },
+              "page": "67",
+              "section": "Art. 80, Settore Legno, Lavori nocivi e pericolosi",
+              "quote": "Ai lavoratori comandati a svolgere tali lavori e limitatamente alle ore di effettiva prestazione nei lavori medesimi, verrà corrisposta una indennità speciale del 10% sulla retribuzione tabellare con facoltà alle aziende di assorbire fino a concorrenza quanto eventualmente già concesso allo stesso titolo."
+            },
+            "transformation": "For a caller-stated block of actual hazardous hours pay 10% of the tabular monthly salary divided by 174. DECLARED READING: the run does not absorb an existing allowance unless an actual same-title payment is separately known; absent that payment the worker receives the full 10%. DECLARED READING: absent explicit TFR wording, exclude this occasional allowance from the TFR; on 8 hours at wood level D the difference is about EUR 0.56 of TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T12:48:44.032788+00:00",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T12:48:44.032788+00:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-wood-stone-hazardous"
             }
           }
         }

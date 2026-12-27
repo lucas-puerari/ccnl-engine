@@ -19,6 +19,7 @@ from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
 from ccnl_engine.compensation.allowance.models import Allowance
 from ccnl_engine.compensation.entry.models import EntryPay
+from ccnl_engine.compensation.hardship.models import HardshipAllowances
 from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
 from ccnl_engine.compensation.home_work.models import HomeWorkRules
 from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
@@ -128,6 +129,7 @@ class SubsectorRules(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     home_work: HomeWorkRules | None = None
+    hardship: HardshipAllowances | None = None
     sickness_rules: SicknessRules | None = None
     sickness_rules_by_category: dict[WorkerCategory, SicknessRules] = Field(
         default_factory=dict

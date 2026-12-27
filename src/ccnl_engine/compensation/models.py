@@ -17,6 +17,7 @@ from ccnl_engine.compensation.cohort.models import ClassTable, CohortSalary
 from ccnl_engine.compensation.entry.models import LevelPassage, TransitionHireBand
 from ccnl_engine.compensation.equalisation.models import EqualisationElement
 from ccnl_engine.compensation.fixed_term.models import FixedTermPay
+from ccnl_engine.compensation.hardship.models import HardshipAllowances
 from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
 from ccnl_engine.compensation.home_work.models import HomeWorkRules
 from ccnl_engine.compensation.hourly.models import HourlyPay
@@ -145,6 +146,7 @@ class CCNLParameters(BaseModel):
     solidarity_fund: SolidarityFund | None = None
     solidarity_funds: tuple[SolidarityFund, ...] = ()
     hourly_pay: HourlyPay | None = None
+    hardship: HardshipAllowances | None = None
     service_percentage: ServicePercentage | None = None
     home_work: HomeWorkRules | None = None
     fixed_term_pay: FixedTermPay | None = None
