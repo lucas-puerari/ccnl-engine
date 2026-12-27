@@ -120,6 +120,40 @@ def test_group_one_two_get_five_weeks_after_ten_years(
     assert Decimal(ferie.accrued_twelfths) == Decimal(expected)
 
 
+def test_new_hire_receives_ferie_and_both_permit_pools_on_exit() -> None:
+    """Arts. 9 and 16, pp. 34-35, 42: one January month at level I.
+
+    Monthly pay is EUR 1,614.73 plus EUR 30 substitute result bonus.
+    Unused ferie: (1644.73 / 21.625) * 20 / 12 = EUR 126.76;
+    abolished holidays: (1644.73 / 173) * 32 / 12 = EUR 25.35;
+    ordinary ROL: (1644.73 / 173) * 52 / 12 = EUR 41.20.
+    """
+    hired = date(2026, 1, 1)
+    employment = Employment(
+        ccnl_id="gomma-plastica-federazione-gomma-plastica",
+        level_code="I",
+        seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+        employment_period=EmploymentPeriod(
+            hired, date(2026, 1, 31), ended_by=TerminationCause.RESIGNATION
+        ),
+        tfr_fund=no_tfr_fund(2026),
+        tfr_treasury_fund=False,
+        contract_type=Permanent(),
+        pension_fund=NoPensionFund(),
+    )
+    result = regular_period(employment=employment)
+    leave = {
+        item.item_id.split("_")[1]: item.amount
+        for item in result.pay_items
+        if item.item_id.startswith("leave_")
+    }
+    assert leave == {
+        "ferie": Decimal("126.76"),
+        "rol": Decimal("41.20"),
+        "ex": Decimal("25.35"),
+    }
+
+
 def test_legacy_group_receives_unused_ferie_on_exit() -> None:
     """Art. 16 c. 9 and Norma transitoria, pp. 42-43.
 
