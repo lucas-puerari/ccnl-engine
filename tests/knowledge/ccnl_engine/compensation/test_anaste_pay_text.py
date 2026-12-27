@@ -39,7 +39,7 @@ from tests.knowledge.ccnl_engine.anaste_cases import CCNL, anaste_run
 from tests.knowledge.ccnl_engine.employment.builders import amounts
 from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("istituzioni-servizi-socio-assistenziali-anaste")
 
 #: Level, minimo before August 2025, of August 2025, October 2026, January
 #: 2027 and January 2028, one increment.

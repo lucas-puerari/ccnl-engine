@@ -46,7 +46,7 @@ from ccnl_engine.events import (
     StudyPermitEvent,
     StudyPermitKind,
 )
-from tests.knowledge.ccnl_engine.anaste_cases import CCNL, PART_TIME, anaste_run
+from tests.knowledge.ccnl_engine.anaste_cases import PART_TIME, anaste_run
 from tests.knowledge.ccnl_engine.employment.builders import amounts
 from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
 
@@ -54,7 +54,7 @@ if TYPE_CHECKING:
     from ccnl_engine.events import WorkEvent
     from ccnl_engine.period.results import PeriodResult
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("istituzioni-servizi-socio-assistenziali-anaste")
 
 _FIRST, _LAST = date(2026, 3, 1), date(2026, 3, 31)
 _WEEK = tuple(date(2026, 3, day) for day in range(2, 7))

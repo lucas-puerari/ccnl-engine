@@ -351,7 +351,7 @@ _COMPLETE_CCNLS = [
 
 
 def test_the_complete_ccnls() -> None:
-    """127 CCNLs have a survey; the census of thirty-four files is closed."""
+    """127 CCNLs have a survey; the census of thirty-five files is closed."""
     built = report.build_report()
 
     assert [row.ccnl_id for row in built.complete] == [
@@ -369,6 +369,7 @@ def test_the_complete_ccnls() -> None:
         "edilizia-pmi-confapi-aniem",
         "industria-turistica-federturismo",
         "informatica-pmi-unimatica",
+        "istituzioni-servizi-socio-assistenziali-anaste",
         "lavoro-domestico-convivente",
         "lavoro-domestico-convivente-orario-ridotto",
         "lavoro-domestico-non-convivente",
@@ -461,7 +462,6 @@ def test_the_complete_ccnls() -> None:
         "impiegati-tecnici-agricoli",
         "industria-turistica-federturismo",
         "informatica-pmi-unimatica",
-        "istituzioni-servizi-socio-assistenziali-anaste",
         "istruzione-ricerca-aran",
         "lapidei-industria",
         "laterizi-industria-f021",
@@ -528,7 +528,7 @@ def test_the_page_names_every_ccnl_and_the_totals() -> None:
     built = report.build_report()
     page = report.render(built)
 
-    assert f"**Complete: 34/{len(built.rows)} CCNLs**" in page
+    assert f"**Complete: 35/{len(built.rows)} CCNLs**" in page
     assert "complete except declared residuals: 2." in page
     assert "| [anas](../contracts/anas.md) | `trasporti-logistica` |" in page
 
@@ -562,7 +562,7 @@ def test_check_and_strict_modes(
     assert report.main(["--check"]) == 0
     assert report.main(["--check", "--strict"]) == 1
     assert (
-        "Complete: 34/137 CCNLs; complete except declared residuals: 2; open: 101."
+        "Complete: 35/137 CCNLs; complete except declared residuals: 2; open: 100."
         in capsys.readouterr().out
     )
 

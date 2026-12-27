@@ -38,7 +38,7 @@ from tests.knowledge.ccnl_engine.termination.builders import (
     tfr_quota,
 )
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("istituzioni-servizi-socio-assistenziali-anaste")
 
 _END, _DAY = date(2026, 3, 31), date(2026, 3, 10)
 _WORKER = Leaver(CCNL, "4", HIRED)

@@ -23,11 +23,11 @@ import pytest
 
 from ccnl_engine import EmployerProfile, Headcount, PayrollRun, PeriodResult
 from ccnl_engine.events import BoardTakenEvent, DisciplinaryFineEvent, OvertimeEvent
-from tests.knowledge.ccnl_engine.anaste_cases import CCNL, PART_TIME, anaste_run
+from tests.knowledge.ccnl_engine.anaste_cases import PART_TIME, anaste_run
 from tests.knowledge.ccnl_engine.employment.builders import amounts
 from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("istituzioni-servizi-socio-assistenziali-anaste")
 
 _DAY, _FUND = date(2026, 3, 10), "sanita_anaste"
 _MARCH, _LAST = PayrollRun.regular(2026, 3), PayrollRun.thirteenth(2026, 12)

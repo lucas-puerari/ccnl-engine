@@ -54,7 +54,7 @@ from tests.knowledge.ccnl_engine.anaste_cases import CCNL, HIRED, anaste_run
 from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
 from tests.knowledge.ccnl_engine.employment.builders import amounts
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("istituzioni-servizi-socio-assistenziali-anaste")
 
 
 @pytest.mark.parametrize(

@@ -41,7 +41,7 @@ from ccnl_engine.events import (
     ShiftWorkEvent,
 )
 from ccnl_engine.inputs import LeaveBalance, Weekday
-from tests.knowledge.ccnl_engine.anaste_cases import CCNL, PART_TIME, anaste_run
+from tests.knowledge.ccnl_engine.anaste_cases import PART_TIME, anaste_run
 from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
 from tests.knowledge.ccnl_engine.employment.builders import amounts
 
@@ -49,7 +49,7 @@ if TYPE_CHECKING:
     from ccnl_engine.events import WorkEvent
     from ccnl_engine.period.results import PeriodResult
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("istituzioni-servizi-socio-assistenziali-anaste")
 
 _DAY, _SUNDAY = date(2026, 3, 10), date(2026, 3, 8)
 _EIGHT, _TEN = Decimal(8), Decimal(10)

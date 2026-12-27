@@ -6,7 +6,7 @@
 | **Sector** | servizi socio-assistenziali |
 | **Family** | `socio-sanitario` |
 | **Tax sector** | `terziario` |
-| **Last renewal** | 2025-07-23 |
+| **Last renewal** | 2026-10-09 |
 | **Workers (est.)** | ~120k |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
@@ -15,9 +15,13 @@
 
 ??? note "Signatories"
     - ANASTE
-    - FISASCAT-CISL
-    - UILTuCS-UIL
-    - UGL Terziario
+    - CIU-Unionquadri
+    - SNALV Confsal
+    - Confsal
+    - CSE
+    - CSE Sanità
+    - CSE Fulscam
+    - CONFELP
 
 ## Coverage
 
@@ -41,7 +45,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 69 verified / 9 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 85 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -49,8 +53,8 @@ Derived from the capability registry. The scenario features and the ones outside
 
 | | |
 |---|---|
-| **Last renewal** | 2025-07-23 |
-| **Last review** | 2026-12-24 |
+| **Last renewal** | 2026-10-09 |
+| **Last review** | 2026-12-27 |
 | **Latest salary tranche** | 2028-01-01 |
 
 ## Review history
@@ -77,6 +81,11 @@ conseguire, secondo le seguenti progressioni: |
 | 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.<br>The later agreement of 16 September 2026 is also in the window: its tranches are measured on the minimo before the first of the two. |
 | 2026-12-23 | claude-opus-5-6 (ai) | Arts. 65 cc. 3-4, 66 and 67, PDF pp. 62, on the page images: the pay of a work injury. | corrected | Art. 65 c. 3 brings the pay of a work injury to 100% and art. 66 has the employer advance the INAIL indemnity: neither was in the file, and a work injury was paid the measures of the law alone. The CCNL of 2023-2025 has the same words. |
 | 2026-12-24 | claude-opus-5-6 (ai) | The working week and the hourly divisor, PDF pages 44 and 63, on the page images. | corrected | The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours. |
+| 2026-12-27 | claude-opus-5-6 (ai) | Pay on the page images and the text layer: arts. 22, 27, 29, 68 to 75 and 88 of the text of 9 October 2026 (PDF pp. 24-25, 35-40, 63-66, 72), arts. 22, 68 to 75 of the coordinated text of 2023-2025 (PDF pp. 18-20, 54-57) and the two scanned pages of the Verbale integrativo of 16 December 2025 (sha256 c5985389bb8c2643f4122ddc8749273713e93d7bac946d06ce6794452981b4ba). | corrected | The minimo of level 1 before August 2025 was set equal to the one after: it is 1,224.94, as the Verbale integrativo of 16 December 2025 prints; the increment of level 1 was therefore measured as zero, 70.49 a month.<br>The professional allowance of the nurses was missing at level 8, whose jobs name the infermiere who coordinates a complex unit: 155.00 a month.<br>The same allowance was in the hour of the supplements: art. 68 does not list it, 0.95 an hour at level 6.<br>The quadri had the 32-month apprenticeship of levels 6 to 10: art. 22 lists none for them.<br>The increments count the service after the age of 18 only.<br>The renewal of 16 September 2026 was not among the renewals. The signatories were those of another contract. |
+| 2026-12-27 | claude-opus-5-6 (ai) | Hours and holidays: arts. 38 to 44, 55, 56, 77 and 78 of the text of 9 October 2026 (PDF pp. 44-48, 55-56, 66-67), with the same articles of the coordinated text of 2023-2025. | corrected | A holiday worked without a further rest paid the 15% alone: art. 55 c. 4 pays the hours again, 76.20 for eight hours at level 4.<br>The premiums were dated 1 January 2026; the CCNL 2023-2025 has the same.<br>The supplementary hours (15%), the elastic increase (8%), the night of a Sunday (25%), the bank of hours, the 26 hours of ROL and the twelfths of the ferie were missing.<br>Easter Monday was missing among the holidays: it falls on a weekly rest day of who rests on Monday, and a rest is owed. |
+| 2026-12-27 | claude-opus-5-6 (ai) | Sickness: arts. 62, 63, 66 and 67 of the text of 9 October 2026 (PDF pp. 60-62), against arts. 62 to 64 of the coordinated text of 2023-2025. | corrected | The file paid every sick day whole: the first 20 of the calendar year are at 90%, 60.08 for ten of them at level 4 before October.<br>The waiting days are paid up to 21 a calendar year; past them nothing.<br>The comporto was of 180 days in 36 months: it is of 270 since 2026, the hospital stays and the serious illnesses left out. |
+| 2026-12-27 | claude-opus-5-6 (ai) | Arts. 11 to 13, 79, 91, 103 and 104 of the text of 9 October 2026 (PDF pp. 13-15, 67-68, 73-74, 82-83) and art. 104 of the coordinated text of 2023-2025 (PDF p. 73). | corrected | The health fund was missing: 10.00 of the employer and 2.00 of the worker a month, or 16.00 of pay on thirteen payments without the enrolment.<br>The dues of art. 13 have no national rate: the union states it. The pension fund of art. 103 is to be named by 15 November 2026 and has no contribution. |
+| 2026-12-27 | claude-opus-5-6 (ai) | Leaves and end of the employment: arts. 22, 45 to 54 bis, 57, 59, 98 and 99 of the text of 9 October 2026 (PDF pp. 25, 49-55, 57-58, 79-81). | corrected | The maternity leave had no top-up to the whole pay for five months: 270.76 for a month of 31 days at level 4.<br>The article of the parents is art. 46 of the text of 2026.<br>Overtime, work on holidays and the indemnity of the ferie were not marked out of the TFR.<br>The leave for gender violence, the hours of study and the notice at the end of an apprenticeship were missing. |
 
 ## Salary table
 
@@ -84,18 +93,18 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
-| `Q` | Quadro (dirigente di struttura o coordinatore senior) | € 2,252.88 | 2028-01-01 |
-| `10` | Livello 10 — Responsabile di area/servizio | € 2,085.75 | 2028-01-01 |
-| `9` | Livello 9 — Coordinatore/Professionista senior | € 2,002.57 | 2028-01-01 |
-| `8` | Livello 8 — Operatore specializzato senior | € 1,871.54 | 2028-01-01 |
-| `7` | Livello 7 — Operatore specializzato | € 1,853.92 | 2028-01-01 |
-| `6` | Livello 6 — Operatore qualificato senior | € 1,794.11 | 2028-01-01 |
-| `5` | Livello 5 — Operatore qualificato | € 1,731.38 | 2028-01-01 |
-| `4` | Livello 4 — Operatore | € 1,652.10 | 2028-01-01 |
-| `3S` | Livello 3 Super — Operatore ausiliario specializzato | € 1,612.90 | 2028-01-01 |
-| `3` | Livello 3 — Operatore ausiliario | € 1,573.68 | 2028-01-01 |
-| `2` | Livello 2 — Addetto generico | € 1,470.22 | 2028-01-01 |
-| `1` | Livello 1 — Addetto base (introdotto nel rinnovo 2025) | € 1,370.06 | 2028-01-01 |
+| `Q` | Quadro: functions of particular importance given on a continuous basis (art. 29) | € 2,252.88 | 2028-01-01 |
+| `10` | Livello 10: direttore di struttura | € 2,085.75 | 2028-01-01 |
+| `9` | Livello 9: responsabile di area; psicologo with five years in the role and a coordination | € 2,002.57 | 2028-01-01 |
+| `8` | Livello 8: professions of level 6 that coordinate a complex unit; psicologo | € 1,871.54 | 2028-01-01 |
+| `7` | Livello 7: professions of level 6 that coordinate a simple unit; impiegato amministrativo coordinating an office | € 1,853.92 | 2028-01-01 |
+| `6` | Livello 6: assistente sociale, infermiere, educatore professionale, terapista, logopedista, psicomotricista, impiegato di concetto | € 1,794.11 | 2028-01-01 |
+| `5` | Livello 5: operatore socio-sanitario with a coordination, assistente infermiere | € 1,731.38 | 2028-01-01 |
+| `4` | Livello 4: operatore socio-sanitario, assistente domiciliare with a coordination, impiegato d'ordine, operaio specializzato, cuoco, autista D/C/CQC | € 1,652.10 | 2028-01-01 |
+| `3S` | Livello 3 Super: assistente domiciliare e dei servizi tutelari, operatore tecnico dell'assistenza, operatore socio-assistenziale | € 1,612.90 | 2028-01-01 |
+| `3` | Livello 3: ausiliario socio-sanitario, operaio qualificato, centralinista, autista generico, bagnino, aiuto cuoco | € 1,573.68 | 2028-01-01 |
+| `2` | Livello 2: addetto alla sorveglianza, alla lavanderia, al guardaroba, alla cucina, fattorino, telefonista, operaio generico, portiere | € 1,470.22 | 2028-01-01 |
+| `1` | Livello 1: addetto alle pulizie | € 1,370.06 | 2028-01-01 |
 
 ## Seniority increments
 
@@ -124,7 +133,7 @@ Destination levels: `5`, `4`, `3S`, `3`, `2`, `1`
 percentage: 1.00
 
 **professionalizzante_32** (type: `percentage`)  
-Destination levels: `Q`, `10`, `9`, `8`, `7`, `6`  
+Destination levels: `10`, `9`, `8`, `7`, `6`  
 percentage: 1.00
 
 ## Known simplifications
@@ -303,31 +312,60 @@ Each simplification below is a model limitation of the registry. An open limitat
 
 | Document | Kind | Date | URL |
 |---|---|---|---|
-| https://snalv.it/docs/anaste25/pdf6.pdf | altro | 2025-07-23 | [↗](https://snalv.it/docs/anaste25/pdf6.pdf) |
 | CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026 | associazione | 2026-10-09 | [↗](https://www.anaste.com/download/?wpdmdl=11171) |
+| CCNL ANASTE 2023-2025, testo coordinato del 3 novembre 2025 (SNALV Confsal) | associazione | 2025-11-03 | [↗](https://snalv.it/docs/anaste25/pdf6.pdf) |
+| Verbale integrativo del CCNL ANASTE 2023-2025, 16 dicembre 2025 | associazione | 2025-12-16 | not available |
 
 ??? note "Coverage notes"
-    UNA TANTUM 2025 (Art. 71 of the CCNL 2023-2025, consolidated text of 3 November 2025, pp. 55-56): EUR 300, 200 or 100 by hire year to the workers in service on 23 July 2025, reduced for part-time, paid in three instalments with the pay of September, October and November 2025, outside every institute and the TFR. Paid in 2025: no tax year the engine computes.
+    TEXTS AND DATES: the CCNL 2026-2028 was signed on 9 October 2026 and runs from 1 January 2026 (art. 2 c. 1, PDF p. 6); its new minimi start on 1 October 2026, 1 October 2027 and 1 October 2028 (art. 70, p. 64). The CCNL 2023-2025, renewed on 23 July 2025, holds the minimi to 30 September 2026. DECLARED READING: every other clause of the new text runs from 1 January 2026, its own date, so a payslip of January to September 2026 already issued under the old text may differ: sick pay of the first twenty days 90% and not 100%, the first three days half and not a quarter (6.01 a day at level 4, in both directions).
     
-    CONGLOBATED (Art. 69): minimo contrattuale conglobato includes base wage, contingenza and EDR. No separate contingenza or EDR column.
+    UNA TANTUM 2025 (art. 71 of the CCNL 2023-2025, consolidated text of 3 November 2025, pp. 55-56): EUR 300, 200 or 100 by hire year to the workers in service on 23 July 2025, reduced for part-time, paid in three instalments with the pay of September, October and November 2025, outside every institute and the TFR. Paid in 2025: no tax year the engine computes. Art. 71 is suppressed in the text 2026-2028: no una tantum for 2026.
     
-    HOURLY DIVISOR (Art. 72): 164 h/month for 38h/week. Verified: 1696.37/10.34=164.06 (lvl 6), 1893.48/11.55=163.94 (lvl 9), 2130.15/12.99=163.98 (lvl Q).
+    CONGLOBATED (art. 69, PDF p. 64): the minimo holds the base wage, the contingenza and the EDR. No separate column.
     
-    ADDITIONAL MONTHS (Art. 74): tredicesima only (paid December). Art. 75 states the quattordicesima equivalent is already embedded in the monthly conglobated minimum.
+    DIVISORS: the hour over 164 and the day over 26 (art. 68 c. 3, PDF p. 63). The hour and the day count the minimo, the increments and the individual elements that are not absorbable; the indennità professionale of the nurses is out of them, paid for twelve months and named by none of the lists.
     
-    SENIORITY (Art. 73): scatti triennali, max 10 scatti. Per-level amounts confirmed from Art. 73 table.
+    ADDITIONAL MONTHS (art. 74, PDF p. 66): the thirteenth only, with December. Art. 75 states that the fourteenth is already in the monthly minimo.
     
-    LEVEL Q ALLOWANCE (Art. 70): indennita di funzione 77.47 EUR/month paid 13 months/year.
+    SENIORITY (art. 73, PDF p. 65): an increment every three years, ten at most, from the month after the triennium. The text of 2023 counts it from the age of 18: the caller states SeniorityFact.birth_date for who was hired younger, else the hire date counts.
     
-    LEVEL 1 PRE-2025: level 1 introduced ex-novo in 2025 renewal. Pre-2025 salary set equal to 2025-08-01 value (1295.43 EUR) — no historical data available.
+    LEVEL Q (art. 70, PDF p. 64): indennità di funzione 77.47 a month for thirteen months. No clause makes a quadro an apprentice: the engine refuses it.
     
-    APPRENTICESHIP (Art. 22 c. 12-15, p. 19): levels 1-5 apprentice 12 months at 90% for months 1-6 and 95% after; levels 6-10 32 months at 90% for months 1-28 and 95% after; the full pay of the qualification from the end (c. 13). The first clause of c. 12 says 'fino a 32 mesi' for levels 1-5 too, against the 12 months of c. 15: c. 15 sets the duration. Level Q, in neither list, keeps the 32-month track.
+    LEVEL 1 BEFORE 1 AUGUST 2025: the table of the signed text has no old row; the supplementary agreement gives 1,295.43 with an increase of 70.49, so 1,224.94 is derived. It moves only the increase the 5% tax of the renewals is on.
     
-    APPRENTICE SENIORITY (Apprendistato c. 12, p. 19 of the CCNL ANASTE, https://snalv.it/docs/anaste25/pdf6.pdf, sha256 0104ada3fe1307dce987c275b55e962e6db6230c0bc94d4182e406bb395c8c98): 'Il periodo di apprendistato è considerato utile ai fini della maturazione degli scatti di anzianità previsti dall’art. 73 del CCNL.' Reading: the scatti matured during the apprenticeship are those of art. 73 at the amounts of the level (seniority_increments.apprentice_level_amount).
+    APPRENTICESHIP (art. 22 cc. 12-15, PDF pp. 24-25): levels 1 to 5 twelve months at 90% for months 1 to 6 and 95% after; levels 6 to 10 thirty-two months at 90% for months 1 to 28 and 95% after; the full pay of the qualification from the end. The first clause of c. 12 says 'fino a 32 mesi' for levels 1 to 5 too, against the 12 months of c. 15: c. 15 sets the duration. DECLARED READING: the increments matured in the apprenticeship are paid whole, not at 90%: 2.79 a month at level 4.
     
-    Art. 70 c. 2 (p. 55): the indennità professionale of the infermieri, 155 EUR a month on 12 payments, is a fixed allowance of levels 6 and 7 with the role 'infermiere'. The allowance is offset up to its full amount against paid Employment.individual_elements above the minimum. The TFR counts it: art. 99 does not exclude it.
+    NURSES (art. 70, PDF p. 64): 155.00 a month for twelve months to who has the role 'infermiere', levels 6, 7 and 8: the caller states the role. It is offset against the paid individual elements above the minimo.
     
-    Art. 45 c. 23 (PDF p. 43): the holidays of the compulsory leave are topped up to 100% of the daily pay, a stated weekday patron day included; the 13th of the compulsory leave is paid 'limitatamente all'aliquota corrispondente al 20%' (extra_month_share 0.20, the months only the leave makes accrue counted at that share). A holiday falling on a Sunday is paid by its own amount of art. 55 c. 5, not by this top-up. 4 October is not among the holidays of art. 55 c. 1, but c. 23 names the festività without that list: from 2026 the top-up covers it as a holiday by law (L. 151/2025, decision of 2026-11-17).
+    HOLIDAYS (art. 55, PDF pp. 55-56): the list is closed and 4 October is not in it. DECLARED READING: 4 October 2026, a Sunday, pays no quota (61.62 at level 4 from October); 1 November and any listed holiday on a Sunday pay one. A holiday on the weekly rest day of another weekday gives a day of rest (cc. 6-7), banked here: who does not give it owes a daily quota, 61.62, that the caller states. The caller states the local patron day.
+    
+    HOURS (arts. 41, 44, 55, 77 and 78, PDF pp. 46-67): work on a holiday with the compensatory rest has the premium alone, without it the hours too. DECLARED READING: overtime put in the bank pays the premium of art. 77 at once, 2.38 an hour at level 4, not that of art. 78. Supplementary hours have 15% by day; at night, on Sundays and on holidays art. 44 gives them the premiums of art. 78 alone: the caller states them on Sundays and holidays as HolidayWorkEvent, while a supplementary hour on a weekday night, stated as supplementary, has 15% and not 20% or 25%, 0.48 or 0.95 an hour less at level 4. The hours only moved by an elastic clause have no premium; those added have 8%.
+    
+    PERMITS AND FERIE (arts. 40, 41 and 56, PDF pp. 45-46 and 56): 26 working days on a week of six and 26 hours of ROL. DECLARED READING: fifteen days of a month are a whole month for the ROL as for the ferie (20.64 at level 4); the ROL not taken is paid with June of the year after also without a request to bank it, at most 254.00 at level 4.
+    
+    SICKNESS (arts. 60-64, PDF pp. 59-62): the caller states a stay in hospital (hospital_stays), the days out of the comporto (excluded_comporto_days), a serious illness, the earlier episodes of the year and of the 36 months, and the convalescence after a stay. DECLARED READINGS: the days the INPS indemnity is denied for its own waiting rules stay due (162.22 for three days at level 4); the cut of the indemnity in hospital is made up (18.02 a day); the probation is not excluded.
+    
+    PARENTS (art. 46, PDF pp. 49-51): the maternity is topped up to the whole pay for five months, the 13th of the leave paid 'limitatamente all'aliquota corrispondente al 20%', the holidays of the leave to the day over 26. DECLARED READING: the thirteenth part of the INPS indemnity is not set against the top-up, 104.14 a month at level 4, for the employer pays only the 20% of the 13th beside it. 4 October is topped up here as a holiday by law: c. 23 names the festività without the list of art. 55 (L. 151/2025, decision of 2026-11-17). No top-up of the parental leave.
+    
+    LEAVES THE CALLER STATES: the month's pay runs on through marriage (15 days, art. 48), bereavement (3, art. 49), elections (3, art. 50), family illness (3, art. 51), blood, assemblies (15 hours), union officers (24 or 50 hours), prenatal visits and ECM (40 hours): no event. The days without pay (a sick child, eight days of the union officers, the leaves of arts. 51 and 54, the seven of the contractor of art. 81 c. 2 c) are AbsenceEvent with no_pay_due, and suspends_accrual where the clause stops the seniority. DECLARED READING: the 190 hours of study stay whole in a part time (904.88 a year at level 4 on nineteen hours).
+    
+    GENDER VIOLENCE (art. 54 bis, PDF p. 55): 120 days in three years at 100% of the fixed pay. DECLARED READING: INPS pays the 90 of art. 24 D.Lgs. 80/2015 and the employer the thirty after them, 1,802.42 at level 4.
+    
+    MILITARY RECALL (art. 45, PDF p. 49): the clause keeps the job by the law in force. DECLARED READING: the indemnity of L. 653/1940, advanced by the employer, 1,692.27 a month at level 4.
+    
+    HEALTH FUND (art. 104, PDF p. 83): 10.00 of the employer and 2.00 of the worker a month for twelve months, quadri excluded; who is not enrolled has 16.00 for thirteen months, in the retribuzione di fatto. The engine pays the element when the caller does not name the fund 'sanita_anaste' in EmployerProfile.contractual_funds. DECLARED READING: the amounts are whole in a part time (8.00 a month of the element on nineteen hours).
+    
+    UNION DUES (art. 13, PDF p. 14): the text leaves the amount to the union: the caller states Employment.union_dues_amount.
+    
+    PENSION FUND (art. 103, PDF p. 82): the parties name the fund by 15 November 2026 and set no contribution: the caller names the fund and the shares the worker chose.
+    
+    TFR (art. 99, PDF pp. 80-81): out of the base the indemnity in place of ferie, the overtime and the work on holidays. DECLARED READING: the premiums of the ordinary hours at night and on Sundays are in it when regular (0.85 of TFR for eight Sunday hours at level 4). C. 5 gives the legal interest from the end of the employment on a late payment: it needs the day of payment and is not computed.
+    
+    NOTICE (art. 98, PDF pp. 79-80): calendar days, the same for both sides, the indemnity with the ratei of the 13th. DECLARED READINGS: the day of receipt is the first of the notice (56.41 at level 4); who resigns from a fixed term owes it to the term, at most 2,199.96 at level 4.
+    
+    OF THE LOCAL AGREEMENTS, no national amount: standby (art. 80, PDF p. 68), home care (art. 37 bis, p. 44), residential stays (art. 83), own vehicle (art. 95), second-level elements. The caller states them. Travel (art. 82, p. 69) and a transfer (art. 84) are refunds of documented costs; the quadro moved without the notice of 60 or 80 days (art. 33, p. 41) has those of art. 82.
+    
+    PERSONAL PAY: the excess kept at a promotion is not absorbable (art. 36, PDF p. 43); hours or a period of higher duties are paid at the higher level (arts. 34 and 35, p. 42) and the pay of origin is kept in a temporary unfitness (art. 37, p. 43): the caller states the level or the element.
     
 
 ## Raw data

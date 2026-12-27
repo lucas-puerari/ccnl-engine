@@ -27,9 +27,9 @@ import pytest
 from ccnl_engine import PayrollEngine
 from ccnl_engine.inputs import InpsBaseYtd, OpeningBalances, WorkerCategory
 from ccnl_engine.sickness.models import SicknessEpisode
-from tests.knowledge.ccnl_engine.anaste_cases import CCNL, anaste_run
+from tests.knowledge.ccnl_engine.anaste_cases import anaste_run
 
-pytestmark = pytest.mark.census(CCNL)
+pytestmark = pytest.mark.census("istituzioni-servizi-socio-assistenziali-anaste")
 
 _KEYS = ("absence", "carenza_pay", "inps_indemnity", "employer_integration")
 _MONDAY = date(2026, 3, 2)
