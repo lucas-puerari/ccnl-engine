@@ -21,14 +21,19 @@ def test_two_half_days_of_parental_leave() -> None:
     deduct EUR 67.93. INPS pays its statutory indemnity separately.
     """
     leave = HourlyParentalLeaveEvent(
-        (LeaveHours(date(2026, 4, 7), Decimal(4)),
-         LeaveHours(date(2026, 4, 8), Decimal(4))),
+        (
+            LeaveHours(date(2026, 4, 7), Decimal(4)),
+            LeaveHours(date(2026, 4, 8), Decimal(4)),
+        ),
         date(2024, 6, 1),
         ParentalLeaveTaken(0, 0, 0),
         Decimal(8),
     )
     result = commercio_run(
-        leave, month=4, ccnl_id="vigilanza-privata-assiv", level_code="4",
+        leave,
+        month=4,
+        ccnl_id="vigilanza-privata-assiv",
+        level_code="4",
         category=WorkerCategory.OPERAIO,
         employment_period=EmploymentPeriod(date(2026, 1, 1)),
     )

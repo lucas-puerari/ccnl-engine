@@ -56,8 +56,9 @@ def test_the_2026_tranches_at_each_level(level: str, april: str, december: str) 
     against IV 140; for example III: 1,591.31 + 50*168/140 = 1,651.31.
     """
     category = WorkerCategory.QUADRO if level == "Q" else WorkerCategory.OPERAIO
-    assert _run(month=4, level_code=level, category=category).period_gross == Decimal(april)
-    assert _run(month=12, level_code=level, category=category).period_gross == Decimal(december)
+    for month, due in ((4, april), (12, december)):
+        result = _run(month=month, level_code=level, category=category)
+        assert result.period_gross == Decimal(due)
 
 
 def test_a_half_time_guard_gets_half_the_minimum() -> None:
