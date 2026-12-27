@@ -339,6 +339,10 @@
       {
         "kind": "info",
         "text": "2013 art. 141, signed PDF p. 97, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"In ogni caso di cessazione del rapporto di lavoro subordinato, il prestatore di lavoro ha diritto al trattamento di fine rapporto.\" Transformation: death is a cessation too; do not suppress accrued TFR merely because the worker died. The signed clause does not state a recipient or a separate death indemnity; do not invent one. Post-1990 TFR remains absent until its entire wage base and the EUR 0.21 discrepancy are resolved. 2013 art. 137, PDF p. 96: \"In caso di richiamo alle armi o di istituzione di un servizio civile obbligatorio tornano in essere le normative già previste nei precedenti CCNL per il servizio militare obbligatorio.\" Transformation: no amount or accrual can be verified without the earlier signed CCNL; military recall remains unverified, not incorrectly treated as paid or unpaid absence."
+      },
+      {
+        "kind": "info",
+        "text": "2013 art. 85 dichiarazione a verbale, signed PDF p. 61, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"Qualora nel corso delle ferie venga a cadere una festività nazionale e infrasettimanale di cui al successivo art. 88, spetterà al lavoratore in aggiunta alla normale retribuzione una quota giornaliera di tale retribuzione.\" Transformation: a listed public holiday within annual leave pays another day of normal wage on top of the month, not just preservation of the month. At level 4 April 2026 this is EUR 1,468.88 / 26 = EUR 56.50 per qualifying holiday. The existing rest-day holiday rule does not test the distinct holiday-during-ferie condition; leave the row absent until an event can express this case and a test passes."
       }
     ]
   },
@@ -2015,6 +2019,28 @@
         "findings": [
           "Death does not remove accrued TFR under art. 141; no recipient or separate amount is stipulated in the supplied text. The post-1990 annual base is not yet fully verified.",
           "Military recall refers to earlier agreements not supplied. No payroll amount or accrual is claimed; the row remains unverified."
+        ],
+        "outcome": "needs_follow_up"
+      },
+      {
+        "id": "2026-12-27-assiv-vacation-holiday-audit",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 85 declaration signed PDF p. 61, distinct public holiday during annual leave, reviewed 2026-12-27T18:47:35.246860+01:00",
+        "checked": [
+          "coverage.notes.43",
+          "census.sunday_holiday_holiday_during_vacation"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "A listed holiday during annual leave owes an additional daily quota on top of monthly pay, EUR 56.50 for level 4 in April 2026. A weekly-rest overlap is not proof of this separate condition; the row remains absent."
         ],
         "outcome": "needs_follow_up"
       }
@@ -4358,7 +4384,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "18fa045daadf3bd5b543702edb11c9754551aca04d02e9441c631998439c50bc",
+    "source_hash": "06d2f8e5e1f4265efc72efdb8fabbcd84d04dcde983b9c5be4ff03699e73f240",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

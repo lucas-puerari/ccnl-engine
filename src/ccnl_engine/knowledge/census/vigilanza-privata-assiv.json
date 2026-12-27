@@ -1293,7 +1293,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add extra daily quota for national holiday falling during annual leave.",
+      "remediation": "2013 art. 85, signed PDF p. 61: \"Qualora nel corso delle ferie venga a cadere una festività nazionale e infrasettimanale di cui al successivo art. 88, spetterà al lavoratore in aggiunta alla normale retribuzione una quota giornaliera di tale retribuzione.\" Pay EUR 56.50 extra at level 4 April 2026 (1,468.88 / 26); implement an independently testable holiday-during-ferie case, distinct from holiday on a rest day.",
       "origin": "text",
       "links": {
         "limitations": [],
