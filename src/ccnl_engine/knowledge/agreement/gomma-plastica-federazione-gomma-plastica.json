@@ -1323,6 +1323,27 @@
           "Interest of five points above the official discount rate arises when the employer pays more than ten days after its own due date; the payroll engine calculates wages due, not late payment compensation after a breach."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-shift-average",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T15:41:29+01:00 with signed base Art. 14, PDF p. 40, Art. 19 p. 45 and Art. 57 p. 87.",
+        "checked": [
+          "work_rules.regular_shift_premiums"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "The premiums of regular shifts averaged over the preceding twelve months enter holidays, ferie, 13th, sickness, injury, and additional rest. EUR 100 stated monthly average enters a full 13th and a whole month of sickness at level I."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -5359,7 +5380,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "853d01aebb1d8f19df7c001cdd7c831ed9a1ca71a85c2c33ee5b2e110123b9f0",
+    "source_hash": "f6ff3a09dbd0082d068c4c708e8846a358e7f3662a896ce49d840ddaa37ae798",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9085,6 +9106,32 @@
         "settling": {
           "share": "0.90"
         }
+      }
+    },
+    "regular_shift_premiums": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "cnel-b371-138012",
+          "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+          "kind": "cnel",
+          "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+          "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+        },
+        "page": "40, 45, 87",
+        "section": "Art. 14, Computo delle maggiorazioni per il lavoro a turni; Art. 19 c. 2; Art. 57",
+        "quote": "Per i lavoratori che prestano normalmente la loro opera a turni avvicendati, le maggiorazioni di cui al 4° comma, punto 7) dell'art. 12 ed all'art. 13 saranno computate nella retribuzione agli effetti delle festività, delle ferie, della tredicesima mensilità, del trattamento di malattia o di infortunio e dei riposi aggiuntivi di cui all'art.9, sulla base della maggiorazione media realizzata negli ultimi dodici mesi. Restano salvi altri eventuali periodi di riferimento aziendalmente concordati."
+      },
+      "transformation": "The caller states the average monthly premium paid for regular shifts over the preceding twelve months (or a company-agreed alternative period) in PeriodFacts.shift_premium_average. The run carries it into the 13th, leave, holidays, sickness, injury and additional rest. For EUR 100 monthly average at level I: EUR 100 in a complete 13th and a whole month sick. Art. 57 p. 87 includes shift premiums in TFR. DECLARED READING: the same pay is carried to other insured leave and residual leave where the text does not explicitly name them, EUR 100 in a whole month of maternity at level I.",
+      "extraction": {
+        "method": "ai",
+        "model": "gpt-6-sol",
+        "extraction_timestamp": "2026-12-27T15:41:29+01:00",
+        "effective_from": "2020-09-16",
+        "verified_by": "gpt-6-sol",
+        "verified_at": "2026-12-27T15:41:29+01:00",
+        "verification_status": "verified",
+        "review_id": "2026-12-27-ai-rubber-shift-average"
       }
     }
   }

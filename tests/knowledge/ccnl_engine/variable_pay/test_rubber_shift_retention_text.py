@@ -20,8 +20,12 @@ from tests.knowledge.ccnl_engine.federmeccanica_cases import run as _run
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
 run = partial(
-    _run, 9, ccnl="gomma-plastica-federazione-gomma-plastica", level="I",
-    hired=date(2026, 1, 1), company_premium=True,
+    _run,
+    9,
+    ccnl="gomma-plastica-federazione-gomma-plastica",
+    level="I",
+    hired=date(2026, 1, 1),
+    company_premium=True,
 )
 
 

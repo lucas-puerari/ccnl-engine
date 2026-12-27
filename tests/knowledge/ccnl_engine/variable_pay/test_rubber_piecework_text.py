@@ -21,8 +21,12 @@ from tests.knowledge.ccnl_engine.federmeccanica_cases import run as _run
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
 run = partial(
-    _run, 9, ccnl="gomma-plastica-federazione-gomma-plastica", level="I",
-    hired=date(2026, 1, 1), company_premium=True,
+    _run,
+    9,
+    ccnl="gomma-plastica-federazione-gomma-plastica",
+    level="I",
+    hired=date(2026, 1, 1),
+    company_premium=True,
 )
 _DAY = date(2026, 9, 30)
 
@@ -41,9 +45,7 @@ def test_a_short_month_scales_the_addition() -> None:
     assert paid(result, "_piecework_minimum") == Decimal("29.99")
 
 
-@pytest.mark.parametrize(
-    ("average", "least"), [("1.00", "36.00"), ("0.50", "29.99")]
-)
+@pytest.mark.parametrize(("average", "least"), [("1.00", "36.00"), ("0.50", "29.99")])
 def test_the_90_percent_of_the_quarter_before(average: str, least: str) -> None:
     """Art. 22 c. 17: 40 hours x 90% x 1.00 = 36; never under 29.99."""
     event = PieceworkEvent(
@@ -62,7 +64,14 @@ def test_eighty_percent_of_the_lost_profit_is_retained() -> None:
 
         expected = Decimal(60) if thirteenth else Decimal(80)
         assert held.period_gross - plain.period_gross == expected
-        assert sum(
-            (i.amount for i in held.pay_items if "ad_personam_cottimo" in i.item_id),
-            Decimal(0),
-        ) == expected
+        assert (
+            sum(
+                (
+                    i.amount
+                    for i in held.pay_items
+                    if "ad_personam_cottimo" in i.item_id
+                ),
+                Decimal(0),
+            )
+            == expected
+        )

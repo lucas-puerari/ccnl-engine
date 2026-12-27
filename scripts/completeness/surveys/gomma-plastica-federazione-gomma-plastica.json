@@ -741,8 +741,8 @@
       "id": "shift_work",
       "variant": "average_for_leave",
       "clause": "Art. 14 c. 1",
-      "text": 0,
-      "page": 26,
+      "text": 3,
+      "page": 40,
       "quote": "sulla base della maggiorazione media realizzata negli ultimi dodici mesi.",
       "requirement_ids": [
         "shift_work_average_for_leave"
