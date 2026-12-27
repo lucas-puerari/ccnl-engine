@@ -70,8 +70,8 @@
       "id": "base_salary",
       "variant": "damage_deduction_limit",
       "clause": "Art. 29 c. 2",
-      "text": 0,
-      "page": 41,
+      "text": 3,
+      "page": 59,
       "quote": "riduzioni superiori al 10% del suo importo.",
       "requirement_ids": [
         "base_salary_damage_deduction_limit"
@@ -323,8 +323,8 @@
       "id": "late_pay_interest",
       "variant": "employer_delay",
       "clause": "Art. 20 c. 2",
-      "text": 0,
-      "page": 30,
+      "text": 3,
+      "page": 46,
       "quote": "ritardi di oltre 10 giorni il pagamento",
       "requirement_ids": [
         "late_pay_interest_employer_delay"
@@ -642,8 +642,8 @@
       "id": "piecework",
       "variant": "adjustment_90_percent",
       "clause": "Art. 22 c. 17",
-      "text": 0,
-      "page": 32,
+      "text": 3,
+      "page": 49,
       "quote": "non sia inferiore al 90% di quello medio realizzato nel trimestre precedente",
       "requirement_ids": [
         "piecework_adjustment_90_percent"
@@ -653,9 +653,9 @@
       "id": "piecework",
       "variant": "minimum_8_percent",
       "clause": "Art. 22 c. 2",
-      "text": 0,
-      "page": 31,
-      "quote": "un utile di cottimo non inferiore all’8% del minimo contrattuale",
+      "text": 3,
+      "page": 47,
+      "quote": "un utile di cottimo non inferiore al 8% del minimo contrattuale del proprio livello, con l’aggiunta dell’importo di € 0,52 mensili.",
       "requirement_ids": [
         "piecework_minimum_8_percent"
       ]
@@ -664,9 +664,9 @@
       "id": "piecework",
       "variant": "pre_2000_cohort",
       "clause": "Art. 22 Norma transitoria",
-      "text": 0,
-      "page": 34,
-      "quote": "ai soli lavoratori in forza alla data del 30.4.2000.",
+      "text": 3,
+      "page": 50,
+      "quote": "ai soli lavoratori in forza alla data del 30 aprile 2000",
       "requirement_ids": [
         "piecework_pre_2000_cohort"
       ]
@@ -675,8 +675,8 @@
       "id": "piecework",
       "variant": "retained_80_percent",
       "clause": "Art. 22 c. 22",
-      "text": 0,
-      "page": 33,
+      "text": 3,
+      "page": 49,
       "quote": "sarà riconosciuto, \"ad personam\", un importo pari all'80%",
       "requirement_ids": [
         "piecework_retained_80_percent"
@@ -697,8 +697,8 @@
       "id": "seniority",
       "variant": "qualification_transfer",
       "clause": "Art. 7 c. 3",
-      "text": 0,
-      "page": 18,
+      "text": 3,
+      "page": 29,
       "quote": "al 50% nei casi di passaggio dalla qualifica operaia alla qualifica speciale o alla qualifica impiegatizia.",
       "requirement_ids": [
         "seniority_qualification_transfer"
