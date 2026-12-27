@@ -327,6 +327,10 @@
       {
         "kind": "info",
         "text": "2013 Art. 120 - Rinnovi, PDF p. 82, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"Nel caso di sospensione o di mancato rinnovo del decreto di nomina a guardia particolare giurata e/o della licenza di porto d’ armi, il datore di lavoro potrà sospendere dal servizio e dalla retribuzione il lavoratore.\" \"Trascorso un periodo di 180 giorni di calendario senza che il lavoratore sia ritornato in possesso dei documenti di cui sopra, il datore di lavoro potrà risolvere il rapporto di lavoro per tale motivo senza preavviso o indennità sostitutiva.\" Transformation: only when the employer elects suspension on the GPG licence loss, an unpaid absence removes the monthly wage (EUR 1,468.88 for April 2026 level 4); after 180 calendar days the employer may end without notice, subject to different local terms. The present rule has no 180-day validation or special end cause, so the census row remains open. The text does not state whether deferred wages accrue during suspension: no unverified deduction is inferred."
+      },
+      {
+        "kind": "info",
+        "text": "2013 Art. 116(c) GPG, PDF p. 79, and separately Servizi Fiduciari Art. 11, PDF p. 112, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"30% dal primo aprile 2006 per le ore prestate in giorni feriali\" (GPG); \"STRAORDINARIO FERIALE        DIURNO                 fino 48a ora settimanale 25% - dalla 49a ora 30%\" (SF only). Transformation: two weekday GPG hours use 130% of the EUR 1,468.88/173 hourly minimum, EUR 22.08, never SF 125% (EUR 21.23). The SF section begins at PDF p. 102; it is not applicable to HV17 GPG."
       }
     ]
   },
@@ -1829,7 +1833,29 @@
         "findings": [
           "Optional unpaid suspension for a full April at level 4 deducts EUR 1,468.88. The 180-calendar-day dismissal without notice cannot yet be calculated from this absence alone; left open."
         ],
-        "outcome": "needs_follow_up"
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-assiv-section-boundary",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 GPG art. 116 p. 79 against SF art. 11 p. 112, no cross-section overtime rates.",
+        "checked": [
+          "coverage.notes.40",
+          "census.overtime_weekday"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Two GPG weekday hours at level 4 April 2026 pay EUR 22.08 at 30%, rather than EUR 21.23 at the SF 25% tier."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -4171,7 +4197,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "77ccad7ffa6b107ea1579753e7691641567f16a3175aee24dd3dad8efa84a1ce",
+    "source_hash": "1ff76d817facaf9069e1224cf7670b503a284c351e097025122b3addb6d2adcc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

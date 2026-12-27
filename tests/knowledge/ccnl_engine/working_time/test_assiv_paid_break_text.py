@@ -25,9 +25,7 @@ def test_a_shift_break_is_paid_without_reducing_the_month() -> None:
     }
     paid = commercio_run(**fields)  # type: ignore[arg-type]
     unpaid = commercio_run(
-        AbsenceEvent(
-            date(2026, 4, 7), Decimal("0.1666666667"), no_pay_due=True
-        ),
+        AbsenceEvent(date(2026, 4, 7), Decimal("0.1666666667"), no_pay_due=True),
         **fields,  # type: ignore[arg-type]
     )
     assert paid.period_gross == Decimal("1468.88")

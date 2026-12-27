@@ -884,7 +884,8 @@
       "calculation": "hourly overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/variable_pay/travel/test_assiv.py::test_overtime_takes_the_band_of_art_116[weekday-OT_DIURNO-1.30]"
+        "tests/mutation/ccnl_engine/variable_pay/travel/test_assiv.py::test_overtime_takes_the_band_of_art_116[weekday-OT_DIURNO-1.30]",
+        "tests/knowledge/ccnl_engine/working_time/test_assiv_section_boundary_text.py::test_a_gpg_hour_does_not_inherit_the_sf_overtime_rate"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes",
       "origin": "text",
