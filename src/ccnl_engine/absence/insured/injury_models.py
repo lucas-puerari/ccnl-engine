@@ -223,9 +223,7 @@ class InjuryRules(BaseModel):
         self._check_extra_months()
         self._check_advance()
         self._check_average()
-        if self.fixed_term is not None and not self.integration_bands:
-            msg = "the injury of a fixed-term worker is topped up by a band"
-            raise ValueError(msg)
+        self._check_fixed_term()
         for bands in (
             self.integration_bands,
             self.apprentice_bands,
@@ -236,6 +234,11 @@ class InjuryRules(BaseModel):
                 msg = f"injury integration bands must be in order; got {order}"
                 raise ValueError(msg)
         return self
+
+    def _check_fixed_term(self) -> None:
+        if self.fixed_term is not None and not self.integration_bands:
+            msg = "the injury of a fixed-term worker is topped up by a band"
+            raise ValueError(msg)
 
     def _check_average(self) -> None:
         if self.average_pay and (self.integration_rate is None or self.net_basis):
