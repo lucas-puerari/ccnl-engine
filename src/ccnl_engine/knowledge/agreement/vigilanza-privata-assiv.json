@@ -283,6 +283,10 @@
       {
         "kind": "info",
         "text": "PATERNITY LEAVE (signed 2023 renewal PDF pp. 40-41, Art. ... - Congedo di paternità obbligatorio, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e): \"Il padre lavoratore dipendente si astiene dal lavoro per un periodo di 10 giorni lavorativi (non frazionabili a ore e fruibili anche in via non continuativa), nell'arco temporale che va dai 2 mesi precedenti la data presunta del parto fino ai 5 mesi successivi alla nascita. Il congedo è fruibile, entro lo stesso arco temporale, anche in caso di morte perinatale del figlio. In caso di parto plurimo, la durata del congedo è aumentata a 20 giorni lavorativi.\" Transformation: ten working days of INPS-funded mandatory leave, twenty for multiple births. One worker states the dates, not the engine. At level 4 April 2026 ten working days deduct EUR 564.95 from ordinary pay and the INPS indemnity is EUR 571.23, on the statutory 14/12 base."
+      },
+      {
+        "kind": "warning",
+        "text": "2013 art. 137, PDF p. 96, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"In caso di richiamo alle armi o di istituzione di un servizio civile obbligatorio tornano in essere le normative già previste nei precedenti CCNL per il servizio militare obbligatorio.\" Transformation: the agreement refers the amount and accrual rules to earlier agreements not among the supplied signed texts; no safe payroll amount can be computed without those texts. Do not treat recall as ordinary paid leave or as unpaid leave by inference."
       }
     ]
   },
@@ -1361,6 +1365,28 @@
           "Coordinating EUR 3, central room EUR 4.50, airport screening EUR 2 per qualifying work day; none enters TFR. Head escort EUR 0.50 per hour remains open."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-171019-gpt-assiv-recall",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 137 p. 96, military recall; earlier referenced agreements not supplied.",
+        "checked": [
+          "coverage.notes.29",
+          "census.military_recall_previous_agreement"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Recall pay cannot be verified from these four texts; adding a fabricated rate would be unsafe."
+        ],
+        "outcome": "inconclusive"
       }
     ]
   },
@@ -3517,7 +3543,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "73f61d022692c415f9177d6306fc2f29619da5b016ffb02e1ef635bd6c2382fa",
+    "source_hash": "361783c9318d1692c7c3441e50f832f18cdf2e1ec433bf3c5871465a750302b8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

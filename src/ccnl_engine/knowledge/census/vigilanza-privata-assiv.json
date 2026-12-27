@@ -2030,6 +2030,26 @@
         "limitations": [],
         "rules": []
       }
+    },
+    {
+      "id": "military_recall_previous_agreement",
+      "institute": "military_recall",
+      "variant": "previous_agreement",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 137 - Richiamo alle armi - Servizio civile, PDF p. 96"
+      },
+      "discriminant": "previous_agreement",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.29",
+      "calculation": "",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "2013 art. 137, PDF p. 96: \"In caso di richiamo alle armi o di istituzione di un servizio civile obbligatorio tornano in essere le normative già previste nei precedenti CCNL per il servizio militare obbligatorio.\" Earlier agreements referenced in this clause are not among the four signed texts supplied. Obtain them before deriving pay, job preservation or accrual; no rate is stated here.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
     }
   ]
 }

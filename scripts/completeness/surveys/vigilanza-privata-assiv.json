@@ -1095,6 +1095,17 @@
       "requirement_ids": [
         "termination_just_cause_dismissal_no_notice"
       ]
+    },
+    {
+      "id": "military_recall",
+      "variant": "previous_agreement",
+      "clause": "Art. 137",
+      "text": 4,
+      "page": 96,
+      "quote": "In caso di richiamo alle armi o di istituzione di un servizio civile obbligatorio tornano in essere le normative già previste nei precedenti CCNL per il servizio militare obbligatorio.",
+      "requirement_ids": [
+        "military_recall_previous_agreement"
+      ]
     }
   ],
   "exclusions": [
