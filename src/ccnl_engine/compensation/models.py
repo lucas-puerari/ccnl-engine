@@ -212,10 +212,8 @@ class CCNLParameters(BaseModel):
 class Level(BaseModel):
     """A single classification level (*livello di inquadramento*).
 
-    The ``base_salary`` series records the contractual minimum, not the
-    worker's complete ordinary remuneration. An individual element may
-    supplement it without changing the level minimum, and so may the floor of a
-    role. Such pay is in the calculated pay chain, not in this table.
+    ``base_salary`` is the contractual minimum, not complete pay; individual
+    elements and role floors belong in the calculated pay chain.
 
     Attributes:
         code, order, description: Code (``"D3"``), rank (1 = lowest), name.
@@ -227,11 +225,10 @@ class Level(BaseModel):
             pay elements when they differ from the contract-wide policy.
         valid_until: First date the level no longer exists, exclusive; for example,
             a level absent from the July 2026 table may end on 2026-07-01.
-        reparametrised_on: Day the level takes a lower parametro, the worker
-            keeping the difference as an assegno ad personam, so its minimum
-            may fall on that day only (Igiene ambientale, classification of
-            1 February 2026: Q from 230 to 220); ``None`` for never.
+        reparametrised_on: Date of a lower parametro with the difference kept
+            as assegno ad personam (Igiene ambientale Q, February 2026).
         base_salary_by_subsector, subsectors: Sub-sector pay and eligibility.
+        default_subsector: Level material if unstated; otherwise absent.
         absent_subsectors: Sub-sectors whose table does not print the level,
             a run of theirs rejected (Tessile-moda artigianato verbale of 22
             July 2024: no 6s for chimica, ceramica and occhialeria).
@@ -268,6 +265,7 @@ class Level(BaseModel):
     base_salary_by_cohort: tuple[CohortSalary, ...] = ()
     class_tables: tuple[ClassTable, ...] = ()
     subsectors: tuple[str, ...] = ()
+    default_subsector: str | None = None
     absent_subsectors: tuple[str, ...] = ()
     fixed_allowances: tuple[Allowance, ...] = Field(default=())
     category: WorkerCategory | None = None

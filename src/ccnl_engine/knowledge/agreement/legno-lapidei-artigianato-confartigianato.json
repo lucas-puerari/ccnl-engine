@@ -3915,7 +3915,8 @@
       "subsectors": [
         "legno",
         "legno_pmi"
-      ]
+      ],
+      "default_subsector": "legno"
     },
     {
       "code": "E",
@@ -4257,7 +4258,8 @@
       "subsectors": [
         "legno",
         "legno_pmi"
-      ]
+      ],
+      "default_subsector": "legno"
     },
     {
       "code": "D",
@@ -4599,7 +4601,8 @@
       "subsectors": [
         "legno",
         "legno_pmi"
-      ]
+      ],
+      "default_subsector": "legno"
     },
     {
       "code": "C",
@@ -4941,7 +4944,8 @@
       "subsectors": [
         "legno",
         "legno_pmi"
-      ]
+      ],
+      "default_subsector": "legno"
     },
     {
       "code": "CS",
@@ -5283,7 +5287,8 @@
       "subsectors": [
         "legno",
         "legno_pmi"
-      ]
+      ],
+      "default_subsector": "legno"
     },
     {
       "code": "B",
@@ -5625,7 +5630,8 @@
       "subsectors": [
         "legno",
         "legno_pmi"
-      ]
+      ],
+      "default_subsector": "legno"
     },
     {
       "code": "A",
@@ -5967,7 +5973,8 @@
       "subsectors": [
         "legno",
         "legno_pmi"
-      ]
+      ],
+      "default_subsector": "legno"
     },
     {
       "code": "AS",
@@ -6309,7 +6316,8 @@
       "subsectors": [
         "legno",
         "legno_pmi"
-      ]
+      ],
+      "default_subsector": "legno"
     },
     {
       "code": "7",
@@ -6652,7 +6660,8 @@
       "subsectors": [
         "lapidei",
         "lapidei_pmi"
-      ]
+      ],
+      "default_subsector": "lapidei"
     },
     {
       "code": "6",
@@ -6995,7 +7004,8 @@
       "subsectors": [
         "lapidei",
         "lapidei_pmi"
-      ]
+      ],
+      "default_subsector": "lapidei"
     },
     {
       "code": "5",
@@ -7338,7 +7348,8 @@
       "subsectors": [
         "lapidei",
         "lapidei_pmi"
-      ]
+      ],
+      "default_subsector": "lapidei"
     },
     {
       "code": "4",
@@ -7681,7 +7692,8 @@
       "subsectors": [
         "lapidei",
         "lapidei_pmi"
-      ]
+      ],
+      "default_subsector": "lapidei"
     },
     {
       "code": "3",
@@ -8024,7 +8036,8 @@
       "subsectors": [
         "lapidei",
         "lapidei_pmi"
-      ]
+      ],
+      "default_subsector": "lapidei"
     },
     {
       "code": "2",
@@ -8367,7 +8380,8 @@
       "subsectors": [
         "lapidei",
         "lapidei_pmi"
-      ]
+      ],
+      "default_subsector": "lapidei"
     },
     {
       "code": "1",
@@ -8710,7 +8724,8 @@
       "subsectors": [
         "lapidei",
         "lapidei_pmi"
-      ]
+      ],
+      "default_subsector": "lapidei"
     }
   ],
   "apprenticeship": [
@@ -9480,7 +9495,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "b6ac3c5fcf7a46fcc54a7a0ebb55bc6f76d4ba2e1fdc1f231a761ec3eec05ba1",
+    "source_hash": "8358664536cf4ca45fd7180c4e291bff6bc6e932ba3c2b98dccaee747b0c399b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
