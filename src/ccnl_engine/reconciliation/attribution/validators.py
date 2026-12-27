@@ -120,6 +120,7 @@ KIND_CAPABILITIES: dict[str, frozenset[str]] = {
         "disability_permits",
         "nursing_rests",
         "extraordinary_leave",
+        "weather_stop",
         "workplace_injury",
     }),
     "fringe_benefit_item": frozenset({"fringe_benefit"}),

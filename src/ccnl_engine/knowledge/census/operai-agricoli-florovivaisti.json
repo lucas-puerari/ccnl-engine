@@ -1946,11 +1946,16 @@
         "section": "Art. 64 (renewal of 28 May 2026, p. 40)"
       },
       "discriminant": "cisoa_employer_10_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.insured_absence.farm_stop",
       "calculation": "src/ccnl_engine: wage_supplement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 64 (renewal of 28 May 2026, p. 40): OPEN. 10% of the daily contractual wage on the days of CISOA, 5.25 at Area 2 in March 2026. The run computes neither the CISOA nor the supplement: a WeatherStopEvent leaves it incomplete (weather_stop_not_modelled). Model the integration of L. 457/1972 and add the 10%."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_cisoa_text.py::test_three_days_of_a_permanent_worker",
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_cisoa_text.py::test_the_element_of_the_province_is_in_the_contractual_wage",
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_cisoa_text.py::test_the_days_inps_pays_itself",
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_cisoa_text.py::test_a_fixed_term_worker_in_those_months"
+      ],
+      "remediation": "Recheck Art. 64 (renewal of 28 May 2026, p. 40) when the text changes."
     },
     {
       "id": "watchkeeping_allowance_aquaculture_provincial",

@@ -251,9 +251,9 @@
     "effective_from": "1965-10-28",
     "effective_until": null,
     "published_at": "2026-10-20",
-    "source": "D.Lgs. 151/2001 artt. 22-23 (maternity), 27-bis and 29 (paternity), D.Lgs. 80/2015 art. 24 (gender-violence leave), 34 (parental leave), 43-44 and L. 104/1992 art. 33 (disability permits), 42 c. 5 (extraordinary leave); D.P.R. 1124/1965 artt. 68, 73, 116-117 (work injury), Normattiva, texts in force read on 2026-10-20 and 2026-10-30; L. 653/1940 art. 1 (recall to arms); L. 106/2025 art. 2 (medical permits); INPS msg. 2951/2023 (marriage leave); D.Lgs. 148/2015 art. 3 and INPS circ. 4/2026 (wage guarantee).",
+    "source": "D.Lgs. 151/2001 artt. 22-23 (maternity), 27-bis and 29 (paternity), D.Lgs. 80/2015 art. 24 (gender-violence leave), 34 (parental leave), 43-44 and L. 104/1992 art. 33 (disability permits), 42 c. 5 (extraordinary leave); D.P.R. 1124/1965 artt. 68, 73, 116-117 (work injury), Normattiva, texts in force read on 2026-10-20 and 2026-10-30; L. 653/1940 art. 1 (recall to arms); L. 106/2025 art. 2 (medical permits); INPS msg. 2951/2023 (marriage leave); D.Lgs. 148/2015 art. 3 and INPS circ. 4/2026 (wage guarantee), L. 457/1972 art. 8 and INPS msg. 2418/2026 (CISOA).",
     "verification_status": "verified",
-    "source_hash": "01434819b0c0084c58eddcf75d4b9a893bc61a812aecfb89daed812d693f747c",
+    "source_hash": "2c99f53178db1ce71b886341e52ab7ed86280794190d64cac13e3984d0d7f655",
     "source_type": "official_primary",
     "verified_by": "claude-opus-5-5",
     "verified_at": "2026-10-20"
@@ -341,6 +341,36 @@
       ]
     },
     "worker_share": "0.0584",
+    "farm": {
+      "days_a_year": 90,
+      "direct_from": "2026-07-01",
+      "direct_until": "2027-01-01",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "inps-msg-2418-2026",
+            "title": "INPS, messaggio 20 luglio 2026 n. 2418, CIGO e CISOA per l'emergenza climatica",
+            "kind": "inps_circolare",
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/07/Circolare_15325/Allegati/16882_Messaggio-numero-2418-del-20-07-2026.pdf",
+            "sha256": "024b1ef0568391784480b5bd6389b4c2deaf656a4aee8bce5f5c36b29193a30d"
+          },
+          "section": "par. 2",
+          "quote": "nel periodo compreso tra il 1° luglio 2026 e il 31 dicembre 2026, il trattamento di cui all'articolo 8 della legge 8 agosto 1972, n. 457 (CISOA), per intemperie stagionali, è riconosciuto agli operai agricoli a tempo indeterminato (OTI) e agli operai agricoli a tempo determinato (OTD), anche in caso di riduzione dell'attività lavorativa pari alla metà dell'orario giornaliero contrattualmente previsto e a prescindere dal requisito delle giornate lavorative. [...] Inoltre, le predette integrazioni al reddito non sono conteggiate ai fini del raggiungimento della durata massima di 90 giornate nell'anno [...] il trattamento è concesso dalla Struttura territorialmente competente dell’INPS ed è erogato direttamente dall'Istituto."
+        },
+        "transformation": "The CISOA of L. 457/1972 art. 8 (Normattiva, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1972-08-08;457~art8!vig=): the days not worked, 'per la durata massima di novanta giorni nell'anno', to a permanent worker of over 180 days a year at the same firm. The same rate and share as the ordinary guarantee: 'CISOA = (80% * RG) * (1 – 5,84%)' (INPS, allegato, https://servizi2.inps.it/Servizi/CircMessStd/maestro.ashx?idAllegato=2742&flagOriginale=1, sha256 4151f709e219b98b6e88bed0e8fdfba91871eebf161d1f4b17a79f260ff6f636), the monthly pay over 26, with the ratei of the thirteenth and fourteenth (INPS sheet of the CISOA, https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.cassa-integrazione-speciale-operai-agricoli-cisoa.html, sha256 547b7355fc2bd0c6b52c9337b6fd6f6e5eb1724a457d121c584ffd93337aebb8). No ceiling for the weather (D.Lgs. 148/2015 art. 18 c. 2) nor in the first six months in a row of another cause.",
+        "note": "Art. 8 still prints two thirds: D.Lgs. 148/2015 art. 18 keeps it 'per quanto compatibili' and INPS pays 80%. INPS reads the pay of the month before the stop; the run reads that of its own month.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T00:02:31Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T00:02:31Z",
+          "verification_status": "verified",
+          "effective_from": "2026-01-01"
+        }
+      }
+    },
     "provenance": {
       "status": "derived",
       "location": {

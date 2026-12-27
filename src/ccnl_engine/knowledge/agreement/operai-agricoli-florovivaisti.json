@@ -148,7 +148,8 @@
       },
       {
         "kind": "info",
-        "text": "WEATHER STOPS: art. 64 (R p. 40) adds 10% of the daily contractual wage to the CISOA of a permanent worker, 5.25 a day at Area 2 in March 2026. The run does not compute it nor the CISOA: with a WeatherStopEvent it is incomplete and says so."
+        "text": "WEATHER STOPS (CISOA, art. 64, R p. 40): the caller states the days with a WeatherStopEvent. A day of a permanent worker at Area 2 in March 2026 takes 52.47 off the month (1,364.33 / 26); the firm advances the CISOA of INPS, 46.12, and adds 10% of the daily contractual wage, 5.12 (1,330.25 / 26). The CISOA is 80% of the daily pay with the twelfths of the 13th and 14th, less 5.84%, with no ceiling for the weather (D.Lgs. 148/2015 art. 18 c. 2), for whole days and 90 a year (L. 457/1972 art. 8); the firm advances it to the workers of this contract (INPS circ. 118/2007, par. 4) and taxes it. The 180 days of work a year are checked by INPS later: the run says so. From July to December 2026 INPS pays the weather stops itself, from half a day, to the fixed-term workers too (INPS message 2418/2026): the payslip has the 10% alone. DECLARED READINGS: the contractual wage is the element 1 of art. 50, without the increments, 0.13 a day; the fixed-term workers have the 10% in those months by the last sentence of the article, 5.38 a day from the minimo of July; the firm pays the 13th and the 14th whole, though the CISOA holds their twelfths, 6.59 a day; INPS reads the pay of the month before and the run that of its own month. Past six months in a row of another cause a ceiling applies, which the run does not read.",
+        "capability": "weather_stop"
       },
       {
         "kind": "info",
@@ -2004,7 +2005,7 @@
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "a43fc7c65681ea213c488c25630030e853a9f73986e417b26633fc04b0dfe85e",
+    "source_hash": "d096ca3316ab1d75558c70d9e28d5cb11b36dcc17e24c5198be461df141e6326",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4040,6 +4041,37 @@
             "review_id": "2026-12-26-ai-agri-absences"
           }
         }
+      },
+      "farm_stop": {
+        "top_up": "0.10",
+        "divisor": "26",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "verbale-ccnl-operai-agricoli-2026-05-28-flai",
+              "title": "Verbale di accordo di rinnovo del CCNL operai agricoli e florovivaisti, 28 maggio 2026 (FLAI CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/Verbale-di-accordo-CCNL-operai-agricoli-e-florovivaisti-maggio-2026.pdf",
+              "published_on": "2026-05-28",
+              "sha256": "487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa"
+            },
+            "page": "40",
+            "section": "Art. 64 - Cassa integrazione salari",
+            "quote": "Agli operai che beneficeranno del trattamento della Cassa integrazione, il datore di lavoro è tenuto a corrispondere una integrazione alla indennità di legge, nella misura del 10 per cento del salario giornaliero contrattuale relativo al profilo professionale di appartenenza. Tale integrazione è dovuta anche negli altri casi di integrazione salariale CISOA previsti da leggi speciali."
+          },
+          "transformation": "10% of a 26th (art. 50, p. 29) of the contractual wage of the profile: the minimo and the element of the province, without the increments, which are of the worker: 5.12 a day at Area 2 in March 2026. The firm advances the CISOA to the permanent workers of this CCNL (INPS circ. 118/2007, par. 4). The last sentence gives the 10% to the fixed-term workers too for the weather stops INPS pays them from July to December 2026 (D.L. 107/2026 art. 6 c. 2).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T00:02:31Z",
+            "effective_from": "2022-06-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T00:02:31Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-agri-close"
+          }
+        }
       }
     },
     "capability_basis": {
@@ -4992,13 +5024,14 @@
         "date": "2026-12-27",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The clauses left open: the TFR paid with the month, the fixed-term workers paid as permanent, the contributo contrattuale and the ferie under sixteen. Written at 00:56.",
+        "scope": "The clauses left open: the TFR paid with the month, the fixed-term workers paid as permanent, the contributo contrattuale, the ferie under sixteen, the CISOA and its 10%. Written at 01:05.",
         "independence": "same_process",
         "checked": [
           "parameters.fixed_term_pay.as_permanent",
           "parameters.accrual_rule_fixed_term",
           "parameters.health_funds.2",
-          "work_rules.monthly_tfr"
+          "work_rules.monthly_tfr",
+          "work_rules.insured_absence.farm_stop"
         ],
         "outcome": "corrected",
         "sources": [
@@ -5015,7 +5048,8 @@
           "The TFR of a seasonal fixed term may be paid with the month (art. 58, R p. 35; Allegato 14, R p. 64): 67.93 less 15.62 of separate tax on 100 hours at Area 2; before the run refused it.",
           "Who is paid as permanent has the 13th and the 14th by the days over 312 (arts. 21 and 22, R pp. 14 and 16): 85.27 each for 9-31 March 2026 at Area 2, 110.85 by the month before.",
           "The contributo contrattuale of art. 88 (C p. 76) is withheld at the shares of the province the employer states; before the run withheld nothing.",
-          "The thirty days of art. 23 of L. 977/1967 are days of the calendar: 26 working days hold them."
+          "The thirty days of art. 23 of L. 977/1967 are days of the calendar: 26 working days hold them.",
+          "A day of CISOA in March 2026 at Area 2 takes 52.47 off, pays 46.12 of INPS advanced and 5.12 of the firm (art. 64, R p. 40); before the run was incomplete."
         ]
       }
     ],

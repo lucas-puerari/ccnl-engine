@@ -22,6 +22,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.handlers import _INTEGRATION, _span
 from ccnl_engine.absence.insured.posting.services import post_lines
+from ccnl_engine.absence.insured.weather.farm.handlers import farm_stop
 from ccnl_engine.absence.insured.weather.inputs import FEATURE
 from ccnl_engine.absence.insured.weather.rules import month_hours, stop_pay
 from ccnl_engine.decision.models import (
@@ -135,7 +136,7 @@ def _decision(
 
 
 def _handle_weather_stop(event: WeatherStopEvent, ctx: _EventHandlerCtx) -> EventEffect:
-    """Pay the stops of the month of the run.
+    """Pay the stops of the month of the run, those of a farm apart.
 
     Returns:
         The two lines, the TFR of the hours, the decision and the issues;
@@ -143,6 +144,9 @@ def _handle_weather_stop(event: WeatherStopEvent, ctx: _EventHandlerCtx) -> Even
     """
     insured = ctx.insured
     _span(event, insured, FEATURE)
+    rules = None if insured is None else insured.rules
+    if insured is not None and rules is not None and rules.farm_stop is not None:
+        return farm_stop(event, insured, rules.farm_stop, ctx)
     terms = None if insured is None else insured.weather
     if insured is None or insured.employed is None or terms is None:
         return _nothing(

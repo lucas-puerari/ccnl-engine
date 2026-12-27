@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -96,3 +97,26 @@ def test_a_run_holds_one_event() -> None:
     assert weather_stop_errors((event, WeatherStopEvent((_NEXT,)))) == (
         "2 WeatherStopEvent in one run: state its days in one event",
     )
+
+
+@pytest.mark.parametrize(
+    ("facts", "reason"),
+    [
+        ({"days_in_year": -1}, r"WeatherStopEvent\.days_in_year"),
+        ({"days_in_year": "3"}, r"WeatherStopEvent\.days_in_year"),
+        ({"other_cause": 1}, r"WeatherStopEvent\.other_cause"),
+    ],
+    ids=["below-zero", "text", "number"],
+)
+def test_rejects_the_facts_of_a_farm(facts: dict[str, Any], reason: str) -> None:
+    """A whole number from zero and a bool; the days may be not stated."""
+    with pytest.raises(InvalidInputError, match=reason) as error:
+        WeatherStopEvent((_DAY,), **facts)
+    assert error.value.feature == "weather_stop"
+
+
+def test_the_facts_of_a_farm_not_stated() -> None:
+    """The days of the year are unknown and the cause is the weather."""
+    event = WeatherStopEvent((_DAY,))
+    assert (event.days_in_year, event.other_cause) == (None, False)
+    assert WeatherStopEvent((_DAY,), days_in_year=0).days_in_year == 0

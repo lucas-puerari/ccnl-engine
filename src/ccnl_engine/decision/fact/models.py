@@ -144,6 +144,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "permit_base_pay": "DisabilityPermitEvent.permit_base_pay",
     "military_pay": "MilitaryRecallEvent.military_pay",
     "on_site": "WeatherStopDay.on_site",
+    "days_in_year": "WeatherStopEvent.days_in_year",
     "parental_base_pay": "ParentalLeaveEvent.parental_base_pay",
     "topped_up_days_before": "ParentalLeaveEvent.topped_up_days_before",
     "protection_ended_on": "ParentalLeaveEvent.protection_ended_on",
