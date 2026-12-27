@@ -1215,6 +1215,17 @@
       "requirement_ids": [
         "resignation_just_cause_notice"
       ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "rehabilitation_both_sectors",
+      "clause": "Arts. 62, 69 bis",
+      "text": 0,
+      "page": 64,
+      "quote": "L'aspettativa di cui al presente articolo non comporta alcun costo diretto, indiretto e differito per l'impresa e non sarà ritenuto utile ai fini di alcun trattamento contrattuale e di legge.",
+      "requirement_ids": [
+        "unpaid_leave_rehabilitation"
+      ]
     }
   ],
   "exclusions": [

@@ -1799,6 +1799,24 @@
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_just_cause_text.py::test_just_cause_resignation_receives_notice_indemnity"
       ],
       "remediation": null
+    },
+    {
+      "id": "unpaid_leave_rehabilitation",
+      "institute": "unpaid_leave",
+      "variant": "rehabilitation_both_sectors",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 62 PDF p. 64; Art. 69 bis PDF p. 65"
+      },
+      "discriminant": "rehabilitation_both_sectors",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_rehabilitation_leave_does_not_accrue_ferie[legno-D]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_rehabilitation_leave_does_not_accrue_ferie[lapidei-5]"
+      ],
+      "remediation": null
     }
   ]
 }

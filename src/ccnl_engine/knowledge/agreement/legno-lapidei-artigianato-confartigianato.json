@@ -1379,6 +1379,29 @@
           "The signed text does not define just cause; the engine uses the caller statement and correctly pays the notice indemnity on resignation for just cause."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-unpaid-leave",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 arts. 41, 62 and 69 bis pp. 37, 64-65 checked 2026-12-27T14:30:49.439785+01:00",
+        "checked": [
+          "work_rules.subsector_rules.lapidei.leave_rules.ferie_accrual and termination",
+          "work_rules.leave_rules.ferie_accrual",
+          "2014 arts. 41 p. 37, 62 p. 64, 69 bis p. 65"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "Stone sector override had lost shared art. 41 ferie accrual and termination settlement; a full month of certified unpaid rehabilitation leave does not accrue ferie in either sector."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -7847,7 +7870,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "c846338e6cc53c284f2f7676f351519c1a31d9130370abee8bdd4b3a655c9ca1",
+    "source_hash": "099250d9bb68059c17eaf21ff5055903ea244ce9e070b595a6e37d3a222f1356",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10127,6 +10150,63 @@
                 "verified_by": "gpt-6-sol",
                 "verified_at": "2026-12-27T13:30:05+01:00",
                 "verification_status": "verified"
+              }
+            }
+          },
+          "ferie_accrual": {
+            "month_credit": "more_than_half",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+                  "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                  "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                },
+                "page": "37",
+                "section": "Art. 41 Ferie",
+                "quote": "AI lavoratore che all'epoca delle ferie non ha maturato il diritto all'intero periodo di ferie per non avere ancora un'anzianità di servizio di almeno dodici mesi consecutivi presso l'impresa, spetterà un dodicesimo di ferie per ogni mese di servizio prestato. In caso di licenziamento o di dimissioni al lavoratore spetterà il pagamento delle ferie in proporzione dei dodicesimi maturati."
+              },
+              "transformation": "Accrue one-twelfth of 160 hours per month of service, with a part month strictly greater than 15 days credited as a whole month. On termination pay the unspent accrued ferie. At EUR 1,639.71 monthly tabular wage, one month gives 13.3333 hours, 1.6667 eight-hour days. Art. 41 applies to stone as well: its sector-specific leave rules must carry this accrual and settlement, not silently lose them when the sector is selected.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-27T14:04:46.090897+01:00",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-27T14:04:46.090897+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-wood-stone-leave-end"
+              }
+            }
+          },
+          "termination": {
+            "ferie_divisor": "21.75",
+            "permits_hourly": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+                  "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                  "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                },
+                "page": "35-37",
+                "section": "Art. 41, Ferie; Art. 37, Permessi retribuiti legno; Art. 42, Determinazione della retribuzione oraria",
+                "quote": "In caso di licenziamento o di dimissioni al lavoratore spetterà il pagamento delle ferie in proporzione dei dodicesimi maturati."
+              },
+              "transformation": "Pay each unused accrued ferie day as eight hours of the factual monthly pay divided by 174: Art. 41 makes a ferie day eight hours and Art. 42 fixes the hourly divisor. The equivalent daily divisor is 174 / 8 = 21.75, not an unsourced 26, so one unused day at wood D tabular salary EUR 1,639.71 pays EUR 75.39. Pay each permit hour at monthly pay divided by 174. DECLARED READING: on termination pay unused ROL immediately rather than withholding it until the following January under Art. 37; at wood D January accrued 16/12 hours plus one carried hour pays EUR 21.99. Art. 36 establishes the same twelfths for dismissed and resigning workers for the 32 ex-festivity hours. Art. 41 applies to stone as well: its sector-specific leave rules must carry this accrual and settlement, not silently lose them when the sector is selected.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-27T14:04:46.090897+01:00",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-27T14:04:46.090897+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-wood-stone-leave-end"
               }
             }
           }

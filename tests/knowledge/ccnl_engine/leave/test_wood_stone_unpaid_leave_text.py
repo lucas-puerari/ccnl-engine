@@ -1,0 +1,56 @@
+"""2014 art. 62 PDF p. 64 and stone art. 69 bis PDF p. 65.
+
+A full month on unpaid rehabilitation leave earns no contractual accrual:
+wood D and stone 5 earn zero of their 160/12 = 13.3333 monthly ferie
+hours (1.6667 days at eight hours), rather than one twelfth.
+The caller states the certified leave and its dates; ordinary service earns
+one-twelfth. Art. 69 bis also excludes TFR on the stone leave.
+"""
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.events import AbsenceEvent
+from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
+from ccnl_engine.leave.types import LeaveBucket
+from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+
+pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
+_ID = "legno-lapidei-artigianato-confartigianato"
+
+
+@pytest.mark.parametrize(("sector", "level"), [("legno", "D"), ("lapidei", "5")])
+def test_rehabilitation_leave_does_not_accrue_ferie(sector: str, level: str) -> None:
+    """The caller's unpaid leave suspends the month's ferie twelfth."""
+    absence = AbsenceEvent(
+        date(2026, 3, 1),
+        Decimal(176),
+        end_date=date(2026, 3, 31),
+        working_days=22,
+        no_pay_due=True,
+        suspends_accrual=True,
+    )
+    result = commercio_run(
+        absence,
+        month=3,
+        employer=EmployerProfile(headcount=Headcount(20), subsector=sector),
+        ccnl_id=_ID,
+        level_code=level,
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2024, 1, 1)),
+    )
+    (ferie,) = [b for b in result.leave_balances if b.bucket is LeaveBucket.FERIE]
+    assert Decimal(ferie.accrued) == 0
+    ordinary = commercio_run(
+        month=3,
+        employer=EmployerProfile(headcount=Headcount(20), subsector=sector),
+        ccnl_id=_ID,
+        level_code=level,
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2024, 1, 1)),
+    )
+    (earned,) = [b for b in ordinary.leave_balances if b.bucket is LeaveBucket.FERIE]
+    assert Decimal(earned.accrued).quantize(Decimal("0.0001")) == Decimal("1.6667")
