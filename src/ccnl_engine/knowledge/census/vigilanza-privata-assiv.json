@@ -626,9 +626,9 @@
       "discriminant": "gpg_death",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Record and compute insured death benefit EUR 51,650 where employer-administered insurance is in scope.",
+      "remediation": "Art. 128, 2013 PDF pp. 85-86: 'Il datore di lavoro ha l’obbligo di stipulare, a favore del personale appartenente al ruolo tecnico-operativo, una assicurazione cumulativa contro gli eventi di morte o di invalidità permanente assoluta causati da infortuni sul lavoro' and '€ 51.650,00 per il caso di morte;'. The employer must purchase a policy; death capital is paid by the insurer to the beneficiary on claim, not a periodic employee wage or payroll indemnity. The article specifies no policy premium to book in a payroll run.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -646,9 +646,9 @@
       "discriminant": "gpg_disability_over_50",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Record EUR 103,300 full disability insurance indemnity at 51% or greater permanent incapacity.",
+      "remediation": "Art. 128, 2013 PDF pp. 85-86: '€ 103.300,00 per il caso di invalidità permanente convenendo le parti che non si farà luogo ad indennizzo per invalidità permanente quando questa sia di grado non superiore al 50% della totale. In caso di invalidità permanente pari o superiore al 51% della totale, l’indennizzo verrà liquidato al 100%.' This is insured capital paid on claim outside a monthly payroll run, not an employer-paid period wage; there is no contractual insurance premium rate to compute.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1826,7 +1826,9 @@
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.41",
       "calculation": "Retain ordinary pay for authorised committee meeting hours; caller tracks the 70-hour annual cap.",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[union-committee]"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[union-committee]"
+      ],
       "remediation": "Recheck the signed 2023 renewal and the committee scenario when eligibility changes.",
       "origin": "text",
       "links": {
