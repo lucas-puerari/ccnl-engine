@@ -1053,6 +1053,29 @@
           "Art. 16 Norma transitoria, PDF pp. 42-43: 'assunti precedentemente al 31.3.1996, al compimento del 18mo anno di anzianità' and 'pari a 27,5 giorni lavorativi'. For a hire on 30 March 1996 or earlier, all 18 years have elapsed by 2020; a hire on 31 March does not qualify. Group 1 or 2 must be supplied as an employment role. This does not close the open row for the other seniority tiers or termination."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-holiday-rest-day",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T15:01:51+01:00 with signed base Art. 15 par. A cc. 1-2, PDF p. 41.",
+        "checked": [
+          "work_rules.sunday_holidays.on_rest_day",
+          "work_rules.sunday_holidays.divisor",
+          "work_rules.sunday_holidays.holidays"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Art. 15 par. A c. 2, PDF p. 41, expressly includes 'con il giorno destinato al riposo compensativo, qualora non si proceda a spostamento'; Tuesday 6 January 2026 at level I pays (1614.73 + 30)/25 = EUR 65.79. The moved-holiday branch remains open; 4 November is outside the closed holiday list."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -5064,7 +5087,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "53161a43a6c15543594deb052d886f0efbec9fc26af57055fe2f946385d8f11f",
+    "source_hash": "8517bee701d3959d46046374a36e8c6b492835d305fd705ee949065fb36a7763",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7840,7 +7863,7 @@
         "patron"
       ],
       "divisor": 25,
-      "on_rest_day": false,
+      "on_rest_day": true,
       "on_saturday": false,
       "on_coincident_holiday": true,
       "exclude_compensatory_rest_day": false,
@@ -7849,17 +7872,17 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-gomma-plastica-2021-04-12",
-            "title": "CCNL 12 aprile 2021",
-            "kind": "associazione",
-            "url": "https://www.studiobergonzini.it/uploads/3004241047572021-04-12-ccnlpdf.pdf",
-            "sha256": "31758caf2480d3645bf46c30b70c28c921d0eb13e36d52ca49d9d858f960adb8"
+            "document_id": "cnel-b371-138012",
+            "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+            "kind": "cnel",
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
           },
-          "page": "27",
-          "section": "art. 15, par. A, comma 2",
-          "quote": "2. In occasione della Pasqua, e comunque in coincidenza di una o più festività di cui alle lett. b) e c) del presente articolo tra di loro, o con la domenica, o con il giorno destinato al riposo compensativo, qualora non si proceda a spostamento, verrà corrisposto al lavoratore, in aggiunta alla retribuzione mensile, l'importo di 1/25 della retribuzione mensile, calcolata con riferimento agli elementi ed alle modalità di cui all'art. 19, comma 2."
+          "page": "41",
+          "section": "Art. 15 par. A c. 2",
+          "quote": "In occasione della Pasqua, e comunque in coincidenza di una o più festività di cui alle lettere b) e c) del presente articolo tra di loro, o con la domenica, o con il giorno destinato al riposo compensativo, qualora non si proceda a spostamento, verrà corrisposto al lavoratore, in aggiunta alla retribuzione mensile, l'importo di 1/25 della retribuzione mensile, calcolata con riferimento agli elementi ed alle modalità di cui all'art. 19, comma 2."
         },
-        "transformation": "Il comma 2 paga la Pasqua e le festività delle lettere b) e c) coincidenti con la domenica, con quota di 1/25 della retribuzione mensile, qualora non si proceda a spostamento; paga anche la coincidenza tra festività. Le lettere b) e c) (PDF pp. 26–27) individuano 25 aprile, 1° maggio, Capodanno, Epifania, lunedì di Pasqua, 2 giugno, Assunzione, Ognissanti, Immacolata Concezione, Natale, Santo Stefano e Patrono. Il 4 novembre non figura tra queste; il riposo compensativo non equivale a qualsiasi giorno di riposo settimanale. Per le festività soppresse il CCNL prevede riposi sostitutivi, non una quota aggiuntiva per la prima domenica di novembre né una quota retributiva in altro mese: art. 9, comma 1, PDF p. 21 (sha256 31758caf2480d3645bf46c30b70c28c921d0eb13e36d52ca49d9d858f960adb8): «1. I lavoratori hanno diritto di godere annualmente di 4 giornate di riposo in sostituzione delle festività soppresse dalla legge 5.3.1977, n. 54 e successive modifiche e del trattamento per le stesse previsto dall'Accordo interconfederale 26.1.1977.»",
+        "transformation": "Pay one additional 1/25 of monthly pay when Easter or a listed holiday coincides with Sunday, another listed holiday, or a compensatory weekly rest day, unless the holiday is moved. The signed PDF p. 41 names the rest day expressly; the former on_rest_day=false dropped EUR 64.59 for a level I worker on a Tuesday 6 January 2026 rest. The signed text does not say how the employer's holiday move is declared to this engine, so the moved-holiday variant remains open. The former 4 November is not a holiday of this closed list and cannot be paid merely because it falls on a rest day.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",

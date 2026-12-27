@@ -1222,15 +1222,15 @@
       "institute": "sunday_holiday",
       "variant": "coincidence",
       "source": {
-        "document_id": "ccnl-gomma-plastica-2021-04-12",
-        "section": "Art. 15 c. 2"
+        "document_id": "cnel-b371-138012",
+        "section": "Art. 15 par. A c. 2, PDF p. 41"
       },
       "discriminant": "coincidence",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sunday_holidays",
       "calculation": "src/ccnl_engine: sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "remediation": "Signed base Art. 15 par. A c. 2, PDF p. 41: 'qualora non si proceda a spostamento'. The Tuesday compensatory rest day now pays 1/25 and has a text-specific test. Still implement the caller-declared employer holiday move: a moved holiday must be banked rather than also paid 1/25; do not close this row until that branch has a passing scenario."
     },
     {
       "id": "sunday_holiday_holidays",

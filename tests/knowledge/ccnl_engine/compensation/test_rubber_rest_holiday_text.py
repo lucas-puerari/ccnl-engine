@@ -1,0 +1,43 @@
+"""Signed base Art. 15 par. A c. 2, PDF p. 41.
+
+When Epiphany falls on the Tuesday rest day, absent an employer-declared
+move, level I gets one extra daily quota including the EUR 30 result
+substitute: (EUR 1,614.73 + EUR 30) / 25 = EUR 65.79.
+The abolished 4 November is not a holiday of the closed list.
+"""
+
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.inputs import Weekday
+from tests.knowledge.ccnl_engine.turismo_cases import run
+
+pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
+
+
+def test_epiphany_on_tuesday_compensatory_rest() -> None:
+    """The rest day, not only Sunday, triggers the additional quota."""
+    result = run(
+        "regular",
+        1,
+        ccnl="gomma-plastica-federazione-gomma-plastica",
+        employment={"level_code": "I"},
+        weekly_rest_day=Weekday.TUESDAY,
+    )
+    assert sum(
+        (item.amount for item in result.pay_items if item.item_id.startswith("sunday_holiday_")),
+        Decimal(0),
+    ) == Decimal("65.79")
+
+
+def test_abolished_fourth_november_on_wednesday_rest() -> None:
+    """The old national celebration does not produce a CCNL quota."""
+    result = run(
+        "regular",
+        11,
+        ccnl="gomma-plastica-federazione-gomma-plastica",
+        employment={"level_code": "I"},
+        weekly_rest_day=Weekday.WEDNESDAY,
+    )
+    assert not [item for item in result.pay_items if item.item_id.startswith("sunday_holiday_")]

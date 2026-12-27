@@ -862,9 +862,9 @@
       "id": "sunday_holiday",
       "variant": "coincidence",
       "clause": "Art. 15 c. 2",
-      "text": 0,
-      "page": 27,
-      "quote": "verrà corrisposto al lavoratore, in aggiunta alla retribuzione mensile, l'importo di 1/25",
+      "text": 3,
+      "page": 41,
+      "quote": "o con il giorno destinato al riposo compensativo, qualora non si proceda a spostamento, verrà corrisposto al lavoratore, in aggiunta alla retribuzione mensile, l'importo di 1/25",
       "requirement_ids": [
         "sunday_holiday_coincidence"
       ]
