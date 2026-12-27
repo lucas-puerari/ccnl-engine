@@ -2284,13 +2284,13 @@
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
         "independence": "same_process",
-        "scope": "Read full signed 2020 Art. 10 cc. 1–14 and clarification, pp. 35–36, Art. 19 pp. 45–46, and 2025 renewal Art. 10 p. 30 at 2026-12-27T18:35:41+01:00. This entry addresses the date of elastic premiums, not the still-unsettled hourly base or employee-request input.",
+        "scope": "Read full signed 2020 Art. 10 cc. 1–14 and clarification, pp. 35–36, Art. 19 pp. 45–46, and 2025 renewal Art. 10 p. 30 at 2026-12-27T18:35:41+01:00. Re-extracted part-time base inclusion with gpt-6-sol at 2026-12-27T19:20:31+01:00 against distinct Art. 12 c. 8 base; employee-request and short-notice day facts remain caller limitations.",
         "checked": [
           "work_rules.time_supplements.overtime_bands"
         ],
         "sources": [],
         "findings": [
-          "Art. 10 c. 5 already grants 10% on relocated and increased hours until the 2025 revision raises increased hours to 16% from 2026; c. 6 already grants 20% for short notice. Pre-2026 zero is contrary to clear text: on four eligible level-I hours at the minimum EUR 1,614.73 / 173, the 10% premium alone is EUR 3.73 rather than zero, and short notice is EUR 7.47. The art. 19 c. 2 result-substitute base and employee-request exception remain pending implementation."
+          "Art. 10 c. 5 already grants 10% on relocated and increased hours until the 2025 revision raises increased hours to 16% from 2026; c. 6 already grants 20% for short notice. Pre-2026 zero is contrary to clear text: on four eligible level-I hours at the minimum EUR 1,614.73 / 173, the 10% premium alone is EUR 3.73 rather than zero, and short notice is EUR 7.47. The Art. 19 c. 2 base now includes the result substitute in all five part-time bands, unlike Art. 12 c. 8 ordinary overtime. At level I the extra EUR 30 raises four-hour premiums by EUR 0.07 at 10%, EUR 0.11 at 16%, EUR 0.14 at 20%, and EUR 0.34 at 50% after rounding each four-hour premium (EUR 18.67 to EUR 19.01); employee-request exception and notice-day inputs remain pending."
         ],
         "outcome": "corrected"
       },
@@ -6901,7 +6901,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "c482bfee556df5b7aa21b8588add4fbd754fdb8e46a7cfee6db34e66e7c513c1",
+    "source_hash": "ef2fc7a21a5ccaae7dc40b1db28d7b7491474a2596601a188f9a2f83f3f0fd7d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7451,6 +7451,9 @@
         {
           "code": "GP_ELASTIC_RELOC",
           "description": "Part-time elastic hours elastica_collocazione",
+          "base_excluded": [
+            "GP_CASH"
+          ],
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -7494,6 +7497,9 @@
         {
           "code": "GP_ELASTIC_RELOC_SHORT",
           "description": "Part-time elastic hours elastica_collocazione_breve_preavviso",
+          "base_excluded": [
+            "GP_CASH"
+          ],
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -7537,6 +7543,9 @@
         {
           "code": "GP_ELASTIC_INCREASE",
           "description": "Part-time elastic hours elastica_aumento",
+          "base_excluded": [
+            "GP_CASH"
+          ],
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -7585,6 +7594,9 @@
         {
           "code": "GP_ELASTIC_INCREASE_SHORT",
           "description": "Part-time elastic hours elastica_aumento_breve_preavviso",
+          "base_excluded": [
+            "GP_CASH"
+          ],
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -7628,6 +7640,9 @@
         {
           "code": "OT_SUPPLEMENTARE",
           "description": "Part-time supplementary hours through 30% of agreed annual part-time hours",
+          "base_excluded": [
+            "GP_CASH"
+          ],
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -7684,7 +7699,7 @@
           "section": "Art. 12 c. 8, artt. 18-19",
           "quote": "Art. 12 c. 8: Le percentuali suddette vanno applicate sulle quote orarie degli elementi retributivi di cui al 1° comma dell'art. 19, calcolate con il coefficiente di cui all'art. 18. Art. 19 c. 1: Paga mensile o stipendio (minimo contrattuale, scatti di anzianità, eventuale importo retributivo individuale ex art. 17 del CCNL 2.7.92, indennità di funzione per la qualifica dei quadri, eventuali aumenti di merito ed eventuali altre eccedenze sul minimo contrattuale). Art. 12 c. 11: Tale indennità, salvo diversa disposizione aziendale, non è computabile agli effetti di alcun istituto contrattuale, ivi compreso il TFR."
         },
-        "transformation": "Art. 12 c. 8 applies premiums to the closed Art. 19 c. 1 monthly pay list, not the cash-handling allowance of Art. 27 a. Exclude GP_CASH; Art. 19 c. 1 includes minimum, seniority, individual excess and expressly the Q function allowance (EUR 50 / 173 * 8 * 28% = EUR 0.65 on eight Q night-shift hours). Art. 12 c. 11 excludes the EUR 5.16 flexible Saturday amount from deferred pay and TFR only 'salvo diversa disposizione aziendale'; a caller with such a company provision must supply that rule, not treat the default exclusion as absolute.",
+        "transformation": "Art. 12 c. 8 applies ordinary overtime premiums to the closed Art. 19 c. 1 monthly pay list, not the cash-handling allowance of Art. 27 a. Five part-time bands override hourly_base_excluded with only GP_CASH: Art. 10 cc. 5 and 11 explicitly use Art. 19 c. 2, which includes GP_PDR_SOSTITUTIVO. Art. 19 c. 1 includes minimum, seniority, individual excess and expressly the Q function allowance (EUR 50 / 173 * 8 * 28% = EUR 0.65 on eight Q night-shift hours). Art. 12 c. 11 excludes the EUR 5.16 flexible Saturday amount from deferred pay and TFR only 'salvo diversa disposizione aziendale'; a caller with such a company provision must supply that rule, not treat the default exclusion as absolute.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
