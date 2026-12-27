@@ -28,12 +28,29 @@ def test_hourly_divisor_from_article_18() -> None:
 
 
 @pytest.mark.parametrize(
-    ("on", "minimum"),
-    [(date(2026, 1, 1), "2021.12"), (date(2027, 4, 1), "2081.12")],
+    ("on", "minima"),
+    [
+        (
+            date(2026, 1, 1),
+            (
+                "1614.73 1796.11 1883.45 2021.12 2074.83 "
+                "2162.08 2189.60 2218.74 2351.85 2497.83"
+            ),
+        ),
+        (
+            date(2027, 4, 1),
+            (
+                "1662.66 1849.43 1939.36 2081.12 2136.43 "
+                "2226.26 2254.60 2284.61 2421.67 2571.98"
+            ),
+        ),
+    ],
     ids=["2026", "2027"],
 )
-def test_signed_level_f_minimum(on: date, minimum: str) -> None:
-    """The signed minimum table, PDF p. 1, fixes both F monthly amounts."""
-    assert load_ccnl("gomma-plastica-federazione-gomma-plastica").level_by_code(
-        "F"
-    ).base_salary.value_at(on) == Decimal(minimum)
+def test_signed_level_minima(on: date, minima: str) -> None:
+    """All ten level amounts are transcribed from the signed table, PDF p. 1."""
+    codes = ["I", "H", "G", "F", "E", "D", "C", "B", "A", "Q"]
+    expected = dict(zip(codes, map(Decimal, minima.split()), strict=True))
+    ccnl = load_ccnl("gomma-plastica-federazione-gomma-plastica")
+    actual = {code: ccnl.level_by_code(code).base_salary.value_at(on) for code in codes}
+    assert actual == expected

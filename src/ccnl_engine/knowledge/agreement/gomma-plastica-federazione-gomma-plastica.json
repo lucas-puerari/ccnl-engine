@@ -543,17 +543,17 @@
       },
       {
         "id": "2026-12-27-ai-rubber-minimum-hour",
-        "date": "2026-12-27T13:26:38+0100",
+        "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
         "independence": "same_process",
-        "scope": "Signed base Art. 18 PDF p. 45 and signed minimum table PDF p. 1; reviewed census applicability of classification, scheduling and paid absence clauses.",
+        "scope": "Checked 2026-12-27 at 13:26:38 +0100: signed base Art. 18 PDF p. 45 and signed minimum table PDF p. 1; reviewed census applicability of classification, scheduling and paid absence clauses.",
         "checked": [
           "parameters.hourly_divisor.periods[0].value",
           "levels.F.base_salary 2026-01-01 and 2027-04-01",
           "census: worker_category_apprentice, base_salary_production_i_to_h, working_hours_shift_17_18_21, paid_leave_donated_hours, paid_leave_fund_assembly, paid_leave_safety_representatives_2023, paid_leave_school_exams, paid_leave_university_exam, paid_leave_study_150_hours, paid_leave_union_representatives, paid_leave_union_assembly, paid_leave_union_officers"
         ],
-        "outcome": "verified",
+        "outcome": "confirmed",
         "sources": [
           {
             "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
@@ -3626,7 +3626,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "7c472c6e777a65d14f3ac22e8046dc29dca1a2b8b19e8a1d0b6e60929e46581e",
+    "source_hash": "7bad7b39ac6043ff4794831b9c535961ca9e73bfc7f8ffb2871ff5f3828fcb28",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

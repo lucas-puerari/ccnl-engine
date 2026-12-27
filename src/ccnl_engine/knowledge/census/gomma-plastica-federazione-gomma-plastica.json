@@ -124,8 +124,8 @@
       "calculation": "src/ccnl_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_rubber_minima_text.py::test_signed_level_f_minimum[2026]",
-        "tests/knowledge/ccnl_engine/compensation/test_rubber_minima_text.py::test_signed_level_f_minimum[2027]"
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_minima_text.py::test_signed_level_minima[2026]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_minima_text.py::test_signed_level_minima[2027]"
       ],
       "remediation": "Signed minimum table PDF p. 1: \"F          2.021,12            2.081,12\". Monthly F minimum effective January 2026 and April 2027, respectively. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf sha256 8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d."
     },
