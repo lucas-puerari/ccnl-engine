@@ -1256,7 +1256,7 @@
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
         "independence": "same_process",
-        "scope": "2014 art. 80 PDF p. 67 checked 2026-12-27T13:48:44.032923+01:00",
+        "scope": "2014 art. 80 PDF p. 67, including the final hot-room paragraph, reread 2026-12-27T17:33:30+01:00",
         "checked": [
           "work_rules.subsector_rules",
           "levels.base_salary",
@@ -1270,7 +1270,7 @@
         ],
         "findings": [
           "Declared TFR exclusion, as the clause does not name a TFR base.",
-          "Checked: 10% on tabular wages for actual hazardous work hours, wood only."
+          "Art. 80 extends the 10% special indemnity to wood operai compelled to work in the stated hot rooms, not merely the listed hazardous jobs. Caller attests actual hours and threshold; the first temperature unit is unreadable in the scan. Use the existing hardship condition: eight D hours add EUR 7.54, formerly omitted if no condition stated. An existing same-title payment may be absorbed. The occasional-pay TFR exclusion is a declared choice (EUR 0.56 per eight hours)."
         ],
         "outcome": "flagged"
       },
@@ -9302,7 +9302,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "928dfd6cf97c88ae6dbdb85eebbf41516bc7f81d208b0b08cb56d4c0a5a6f472",
+    "source_hash": "aff611596a8da7a466c4ef4f45e95f3e353c38355a79ea65119736fa80043512",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13340,7 +13340,7 @@
           "items": [
             {
               "code": "lavori_nocivi_pericolosi",
-              "description": "Art. 80, hours actually worked in hazardous jobs",
+              "description": "Art. 80, actual hazardous or eligible hot-room hours (wood operai for hot rooms)",
               "rate": "0.10",
               "tfr_relevant": false
             }
@@ -13357,9 +13357,9 @@
               },
               "page": "67",
               "section": "Art. 80, Settore Legno, Lavori nocivi e pericolosi",
-              "quote": "Ai lavoratori comandati a svolgere tali lavori e limitatamente alle ore di effettiva prestazione nei lavori medesimi, verrà corrisposta una indennità speciale del 10% sulla retribuzione tabellare con facoltà alle aziende di assorbire fino a concorrenza quanto eventualmente già concesso allo stesso titolo."
+              "quote": "Ai lavoratori comandati a svolgere tali lavori e limitatamente alle ore di effettiva prestazione nei lavori medesimi, verrà corrisposta una indennità speciale del 10% sulla retribuzione tabellare con facoltà alle aziende di assorbire fino a concorrenza quanto eventualmente già concesso allo stesso titolo. Agli operai costretti a lavorare in locali a temperatura superiore ai 40 [OCR illeggibile] e nei tre mesi estivi a temperature superiori ai 50 gradi, sarà corrisposta l'indennità speciale di cui al comma precedente."
             },
-            "transformation": "For a caller-stated block of actual hazardous hours pay 10% of the tabular monthly salary divided by 174. DECLARED READING: the run does not absorb an existing allowance unless an actual same-title payment is separately known; absent that payment the worker receives the full 10%. DECLARED READING: absent explicit TFR wording, exclude this occasional allowance from the TFR; on 8 hours at wood level D the difference is about EUR 0.56 of TFR.",
+            "transformation": "For a caller-stated block of actual hazardous hours pay 10% of the tabular monthly salary divided by 174. This same condition code also represents actual hours of a wood operaio compelled to work in a hot room under the final paragraph of art. 80 (first temperature unit is partially illegible in the supplied scan); caller must attest the applicable temperature and summer condition, not infer them from the job title. Eight wood D hours add EUR 7.54 at January 2026 minimum EUR 1,639.71. DECLARED READING: the run does not absorb an existing allowance unless an actual same-title payment is separately known; absent that payment the worker receives the full 10%. DECLARED READING: absent explicit TFR wording, exclude this occasional allowance from the TFR; on 8 hours at wood level D the difference is about EUR 0.56 of TFR.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",

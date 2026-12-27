@@ -54,6 +54,27 @@ def test_wood_pays_only_stated_hazardous_hours() -> None:
     )
 
 
+def test_wood_operaio_hot_room_gets_same_ten_percent() -> None:
+    """Art. 80 p. 67 grants the hot-room operaio the same ten percent.
+
+    'Agli operai costretti a lavorare in locali a temperatura superiore ai 40
+    ... sarà ... l'indennità speciale di cui al comma precedente.'
+    That paragraph fixes 10% of tabellare on actual hours.
+    Caller certifies the hot-room condition and passes the existing code:
+    eight hours x EUR 1,639.71 / 174 x 0.10 = EUR 7.54.
+    """
+    result = _run(
+        "legno",
+        "D",
+        HardshipWorkEvent(_DAY, Decimal(8), ("lavori_nocivi_pericolosi",)),
+    )
+    assert [
+        item.amount
+        for item in result.pay_items
+        if "lavori_nocivi_pericolosi" in item.item_id
+    ] == [Decimal("7.54")]
+
+
 def test_stone_does_not_inherit_wood_hazardous_pay() -> None:
     """A stone run rejects the unrecognised wood-only hazardous condition."""
     with pytest.raises(InvalidInputError, match="no hardship percentage"):
