@@ -16,14 +16,14 @@ import pytest
 from ccnl_engine.events import SicknessEpisode
 from ccnl_engine.run.models import PayrollRun
 from tests.knowledge.ccnl_engine.federmeccanica_cases import OPERAIO
-from tests.knowledge.ccnl_engine.variable_pay.test_unimatica_shift_premiums_text import (
-    _run as _shift_run,
+from tests.knowledge.ccnl_engine.variable_pay import (
+    test_unimatica_shift_premiums_text as text,
 )
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
 run = partial(
-    _shift_run,
+    text._run,
     ccnl="gomma-plastica-federazione-gomma-plastica",
     level="I",
     category=OPERAIO,
