@@ -956,10 +956,10 @@
     {
       "id": "union_dues",
       "variant": "delegated_employee",
-      "clause": "Art. 22",
-      "text": 4,
-      "page": 28,
-      "quote": "tabellare conglobata per 14 mensilità.",
+      "clause": "Art. ... - Contributi Associativi Sindacali",
+      "text": 6,
+      "page": 6,
+      "quote": "L'Azienda provvederà alla trattenuta del contributo associativo sindacale in favore delle Organizzazioni Sindacali. Tale contributo non sarà inferiore all’1% della paga base e contingenza in atto al primo gennaio di ciascun anno e per le mensilità contrattuali di riferimento e sarà trattenuto ai dipendenti che ne faranno richiesta mediante consegna di una lettera di delega debitamente sottoscritta dal lavoratore.",
       "requirement_ids": [
         "union_dues_delegated_employee"
       ]
@@ -1095,17 +1095,6 @@
       "requirement_ids": [
         "termination_just_cause_dismissal_no_notice"
       ]
-    },
-    {
-      "id": "union_dues",
-      "variant": "delegated_employee",
-      "text": 4,
-      "page": 28,
-      "clause": "Art. 22",
-      "requirement_ids": [
-        "union_dues_delegated_employee"
-      ],
-      "quote": "Gli Istituti provvederanno alla trattenuta del contributo sindacale ai dipendenti che ne facciano richiesta, mediante consegna di una delega debitamente sottoscritta dal lavoratore nella misura stabilita dalle OO.SS. Nazionali dei lavoratori stipulanti il presente Contratto dell’ 1% sulla paga tabellare conglobata per 14 mensilità."
     }
   ],
   "exclusions": [

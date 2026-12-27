@@ -1,7 +1,7 @@
-"""2013 art. 22, PDF p. 28: "1% sulla paga tabellare conglobata per 14 mensilità".
+"""Signed 2023 replacement p. 6: "all’1% della paga base e contingenza in atto al primo gennaio".
 
-Level 4 April 2026 pays 1468.88: one per cent rounds to EUR 14.69.
-The dues are withheld from net, including on both extra months.
+Level 4 January 2026 pays 1418.88: one per cent rounds to EUR 14.19,
+even after the April increase to EUR 1468.88. Fourteen contractual payments.
 """
 
 from __future__ import annotations
@@ -52,14 +52,14 @@ def _dues(result: PeriodResult) -> Decimal:
 
 @pytest.mark.parametrize("extra", [None, "thirteenth", "fourteenth"])
 def test_delegated_dues_on_fourteen_payments(extra: str | None) -> None:
-    """The signed delegation withholds EUR 14.69 from each monthly payment."""
+    """The January wage sets EUR 14.19 on each of fourteen payments."""
     run = getattr(PayrollRun, extra)(year=2026, payment_month=6 if extra == "fourteenth" else 4) if extra else None
     plain = _run(None, run)
     delegated = _run(date(2026, 1, 1), run)
     assert _dues(plain) == Decimal(0)
-    assert _dues(delegated) == Decimal("14.69")
+    assert _dues(delegated) == Decimal("14.19")
     assert delegated.period_gross == plain.period_gross
-    assert delegated.period_net == plain.period_net - Decimal("14.69")
+    assert delegated.period_net == plain.period_net - Decimal("14.19")
 
 
 def test_a_future_delegation_has_no_dues() -> None:

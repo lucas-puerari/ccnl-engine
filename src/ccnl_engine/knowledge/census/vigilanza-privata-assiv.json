@@ -1744,12 +1744,12 @@
       "institute": "union_dues",
       "variant": "delegated_employee",
       "source": {
-        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "Art. 22"
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "section": "2023 Art. ... - Contributi Associativi Sindacali"
       },
       "discriminant": "delegated_employee",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.union_dues",
-      "calculation": "one per cent of bundled table pay on fourteen payments when delegated",
+      "calculation": "one per cent of January bundled table pay on fourteen payments when delegated",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/personal_withholding/test_assiv_union_dues_text.py::test_delegated_dues_on_fourteen_payments[None]",
