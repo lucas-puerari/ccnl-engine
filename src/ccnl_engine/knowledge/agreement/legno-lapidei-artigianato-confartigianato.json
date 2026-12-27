@@ -1975,6 +1975,22 @@
           "Wood night-holiday overtime is 60%, hence 1.664 rather than 1.56 credited hours with the 4% additional permit. Weekly wood 41-44 hours are at 25%, but the untiered weekday bank uses the worker-favourable 28% default: EUR 2.35 more per eight hours at D. Stone first two sixth-day hours are at 28%, but the untiered Saturday bank uses the worker-favourable 50% default: EUR 2.14 more per hour at level 5 (EUR 1,628.71 / 174). Wood art. 34 pays premiums immediately rather than converting them; the banked flag uses art. 33 instead."
         ],
         "sources": []
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-ordinary-saturday-settlement",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Signed 2014 arts. 27 and 27 bis, pp. 30-31: ordinary Saturday in a six-day week; art. 29 bis p. 32 distinguishes sixth-day overtime.",
+        "outcome": "corrected",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.subsector_rules"
+        ],
+        "findings": [
+          "Only the wood article awards 8% on up to four ordinary Saturday hours. The stone article has no such line; remove EUR 3.95 per four stone 5 hours at January 2026 salary EUR 1,718.71 / 174. Stone sixth-day overtime at 28%/50% remains distinct."
+        ],
+        "sources": []
       }
     ]
   },
@@ -9083,7 +9099,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "f1a690a5ce11b210b7328ca242591959d8ae4c0efb5255a67ca0cc8b87c8f02f",
+    "source_hash": "21567501b9276dadbe098c7100c46d8142fee47e7524fd634013945990c6c6b4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10054,8 +10070,11 @@
         },
         {
           "code": "U_SATURDAY_SIXTH_DAY_7",
-          "description": "Sabato ordinario in settimana distribuita su sei giorni, massimo quattro ore",
+          "description": "Sabato ordinario in settimana distribuita su sei giorni, massimo quattro ore (solo legno)",
           "work": "saturday_sixth_day",
+          "subsectors": [
+            "legno"
+          ],
           "rate": {
             "periods": [
               {
@@ -12390,8 +12409,11 @@
             },
             {
               "code": "U_SATURDAY_SIXTH_DAY_7",
-              "description": "Sabato ordinario in settimana distribuita su sei giorni, massimo quattro ore",
+              "description": "Sabato ordinario in settimana distribuita su sei giorni, massimo quattro ore (solo legno)",
               "work": "saturday_sixth_day",
+              "subsectors": [
+                "legno"
+              ],
               "rate": {
                 "periods": [
                   {

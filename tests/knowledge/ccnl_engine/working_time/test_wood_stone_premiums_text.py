@@ -14,6 +14,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
@@ -144,6 +145,27 @@ def test_stone_festive_work_with_compensatory_rest() -> None:
         kind=HolidayWorkKind.HOLIDAY_COMPENSATORY_REST,
     )
     assert _difference("5", event) == Decimal("9.48")
+
+
+def test_ordinary_saturday_is_only_wood() -> None:
+    """Signed 2014 arts. 27/27 bis pp. 30-31: wood alone gets 8%.
+
+    Four ordinary hours: wood D 1639.71 / 174 * 4 * .08 = EUR 3.02.
+    Stone 5 loses the former EUR 3.95 premium; no stone band is derived.
+    """
+    event = HolidayWorkEvent(
+        date(2026, 1, 17), hours=Decimal(4), kind=HolidayWorkKind.SATURDAY_SIXTH_DAY
+    )
+    assert _difference("D", event) == Decimal("3.02")
+    with pytest.raises(MissingRuleError):
+        _difference("5", event)
+    stone = HolidayWorkEvent(
+        date(2026, 1, 17),
+        hours=Decimal(4),
+        kind=HolidayWorkKind.SATURDAY_SIXTH_DAY,
+        supplement_amount=Decimal(0),
+    )
+    assert _difference("5", stone) == Decimal(0)
 
 
 def test_stone_sixth_day_overtime() -> None:
