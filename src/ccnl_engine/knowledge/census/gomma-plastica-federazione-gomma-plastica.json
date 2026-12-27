@@ -314,9 +314,11 @@
       "discriminant": "group_1",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 27 a variant group_1 and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_end_cash_text.py::test_cash_handling_is_eight_percent_of_level_minimum"
+      ],
+      "remediation": "Signed base Art. 27 a, PDF p. 58; checked against the clause and test."
     },
     {
       "id": "disciplinary_deduction_fine_suspension",
@@ -1012,9 +1014,11 @@
       "discriminant": "flexible_saturday",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 12 c. 11 variant flexible_saturday and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_saturday_text.py::test_flexible_saturday_daily_allowance"
+      ],
+      "remediation": "Signed base Art. 12 c. 11, PDF p. 39; checked against the clause and test."
     },
     {
       "id": "shift_work_minor_paid_break",
@@ -1258,9 +1262,11 @@
       "discriminant": "other_bands",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.notice",
       "calculation": "src/ccnl_engine: termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect specific tests of all bands in this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_end_cash_text.py::test_notice_other_bands_are_calendar_weeks_and_months"
+      ],
+      "remediation": "Signed base Art. 56 cc. 6-7, PDF p. 86; checked against the clause and test."
     },
     {
       "id": "termination_tfr_denominator_and_legacy",
@@ -1335,9 +1341,11 @@
       "discriminant": "hire/termination date and confirmed probation",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.additional_months",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 1/12 per service month, >15-day fraction rounds to full month and confirmed probation counts; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_end_cash_text.py::test_thirteenth_after_sixteen_days_not_fifteen"
+      ],
+      "remediation": "Signed base Art. 25 cc. 3-4, PDF p. 58; checked against the clause and test."
     },
     {
       "id": "transfer_allowance_family_single",

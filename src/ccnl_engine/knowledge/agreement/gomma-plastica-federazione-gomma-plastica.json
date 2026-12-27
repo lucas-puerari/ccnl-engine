@@ -706,6 +706,31 @@
           "Premium paid even on banked hours. New 2025 elastic increase premium 16%; old adjacent 40% is struck through. Declared worker-favourable liquidation for banked hours not taken by deadline."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-end-cash-saturday",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T13:54:19+01:00 against signed base Arts. 12, 25, 27 and 56, PDF pp. 39, 57-58, 86.",
+        "checked": [
+          "levels[Q,A,B,C,D,E,F].fixed_allowances[GP_CASH]",
+          "parameters.accrual_rule",
+          "work_rules.notice.bands[GH]",
+          "work_rules.time_supplements.supplement_bands[GP_SABATO_FLESSIBILE]",
+          "work_rules.time_supplements.hourly_base_excluded"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Cash handler role pays 8% of level minimum; G/H resignation minimum is three calendar weeks; flexible Saturday EUR 5.16 outside the TFR; thirteenth accrues after strictly more than 15 days."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -919,28 +944,27 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "cnel-1386-gomma-plastica-2014",
-            "title": "CCNL gomma, cavi elettrici e plastica, testo definitivo 8 gennaio 2014 (CNEL accordo 1386, scansione)",
-            "kind": "associazione",
-            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1386",
-            "sha256": "443bb2ce38326db5fcef0e00fbf21a227ce9e687774c34405c94915cebd16ef0"
+            "document_id": "cnel-b371-138012",
+            "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+            "kind": "cnel",
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
           },
-          "page": "79",
-          "section": "Art. 25 c. 3 (tredicesima mensilità)",
-          "quote": "il lavoratore non in prova, ha diritto a tanti dodicesimi dell'ammontare della tredicesima mensilità quanti sono i mesi di servizio prestati presso l'azienda, computando come mese intero la frazione di mese superiore a 15 giorni."
+          "page": "58",
+          "section": "Art. 25 cc. 3-4",
+          "quote": "Nel caso di inizio o di cessazione del rapporto di lavoro durante il corso dell’anno, il lavoratore non in prova, ha diritto a tanti dodicesimi dell’ammontare della tredicesima mensilità quanti sono i mesi di servizio prestati presso l’azienda, computando come mese intero la frazione di mese superiore a 15 giorni. Il periodo di prova seguito da conferma è considerato utile per il calcolo dei dodicesimi di cui sopra."
         },
-        "transformation": "A fraction of a month of more than 15 days counts as a whole month.",
+        "transformation": "At termination a fraction of a month strictly exceeding fifteen days counts as a full twelfth; exactly fifteen days does not. Confirmed probation contributes, unconfirmed probation does not.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-29T00:00:00Z",
-          "effective_from": "2014-01-08",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-29T00:00:00Z",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T13:54:19+01:00",
+          "effective_from": "2020-09-16",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T13:54:19+01:00",
           "verification_status": "verified",
-          "review_id": "2026-11-29-ai-gomma-plastica-ratei"
-        },
-        "note": "Text read by OCR. The renewals of 2020, 2023 and 2025 (FILCTEM) do not amend the article."
+          "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
+        }
       }
     },
     "employer_funds": [
@@ -2059,7 +2083,56 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "GP_CASH",
+          "description": "Group 1 worker normally handling cash with financial liability",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "gruppo_1_maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.08",
+          "percentage_include_individual": false,
+          "percentage_include_seniority": false,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "in_global_pay": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "58",
+              "section": "Art. 27 a",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro contante per riscossioni e pagamenti, con responsabilità finanziaria degli errori, ha diritto ad una particolare indennità mensile ragguagliata all’8% del minimo contrattuale della categoria di appartenenza."
+            },
+            "transformation": "An eligible group 1 worker declares the role gruppo_1_maneggio_denaro. The allowance is 8% of the level minimum, not of individual excess, each ordinary month. The Art. 19 c. 2 and Art. 57 closed lists omit it, so it is excluded from extra months, hourly bases, notice and TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T13:54:19+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T13:54:19+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -2311,7 +2384,56 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "GP_CASH",
+          "description": "Group 1 worker normally handling cash with financial liability",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "gruppo_1_maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.08",
+          "percentage_include_individual": false,
+          "percentage_include_seniority": false,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "in_global_pay": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "58",
+              "section": "Art. 27 a",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro contante per riscossioni e pagamenti, con responsabilità finanziaria degli errori, ha diritto ad una particolare indennità mensile ragguagliata all’8% del minimo contrattuale della categoria di appartenenza."
+            },
+            "transformation": "An eligible group 1 worker declares the role gruppo_1_maneggio_denaro. The allowance is 8% of the level minimum, not of individual excess, each ordinary month. The Art. 19 c. 2 and Art. 57 closed lists omit it, so it is excluded from extra months, hourly bases, notice and TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T13:54:19+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T13:54:19+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -2563,7 +2685,56 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "GP_CASH",
+          "description": "Group 1 worker normally handling cash with financial liability",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "gruppo_1_maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.08",
+          "percentage_include_individual": false,
+          "percentage_include_seniority": false,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "in_global_pay": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "58",
+              "section": "Art. 27 a",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro contante per riscossioni e pagamenti, con responsabilità finanziaria degli errori, ha diritto ad una particolare indennità mensile ragguagliata all’8% del minimo contrattuale della categoria di appartenenza."
+            },
+            "transformation": "An eligible group 1 worker declares the role gruppo_1_maneggio_denaro. The allowance is 8% of the level minimum, not of individual excess, each ordinary month. The Art. 19 c. 2 and Art. 57 closed lists omit it, so it is excluded from extra months, hourly bases, notice and TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T13:54:19+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T13:54:19+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -2815,7 +2986,56 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "GP_CASH",
+          "description": "Group 1 worker normally handling cash with financial liability",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "gruppo_1_maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.08",
+          "percentage_include_individual": false,
+          "percentage_include_seniority": false,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "in_global_pay": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "58",
+              "section": "Art. 27 a",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro contante per riscossioni e pagamenti, con responsabilità finanziaria degli errori, ha diritto ad una particolare indennità mensile ragguagliata all’8% del minimo contrattuale della categoria di appartenenza."
+            },
+            "transformation": "An eligible group 1 worker declares the role gruppo_1_maneggio_denaro. The allowance is 8% of the level minimum, not of individual excess, each ordinary month. The Art. 19 c. 2 and Art. 57 closed lists omit it, so it is excluded from extra months, hourly bases, notice and TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T13:54:19+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T13:54:19+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -3067,7 +3287,56 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "GP_CASH",
+          "description": "Group 1 worker normally handling cash with financial liability",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "gruppo_1_maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.08",
+          "percentage_include_individual": false,
+          "percentage_include_seniority": false,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "in_global_pay": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "58",
+              "section": "Art. 27 a",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro contante per riscossioni e pagamenti, con responsabilità finanziaria degli errori, ha diritto ad una particolare indennità mensile ragguagliata all’8% del minimo contrattuale della categoria di appartenenza."
+            },
+            "transformation": "An eligible group 1 worker declares the role gruppo_1_maneggio_denaro. The allowance is 8% of the level minimum, not of individual excess, each ordinary month. The Art. 19 c. 2 and Art. 57 closed lists omit it, so it is excluded from extra months, hourly bases, notice and TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T13:54:19+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T13:54:19+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -3319,7 +3588,56 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "GP_CASH",
+          "description": "Group 1 worker normally handling cash with financial liability",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "gruppo_1_maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.08",
+          "percentage_include_individual": false,
+          "percentage_include_seniority": false,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "in_global_pay": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "58",
+              "section": "Art. 27 a",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro contante per riscossioni e pagamenti, con responsabilità finanziaria degli errori, ha diritto ad una particolare indennità mensile ragguagliata all’8% del minimo contrattuale della categoria di appartenenza."
+            },
+            "transformation": "An eligible group 1 worker declares the role gruppo_1_maneggio_denaro. The allowance is 8% of the level minimum, not of individual excess, each ordinary month. The Art. 19 c. 2 and Art. 57 closed lists omit it, so it is excluded from extra months, hourly bases, notice and TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T13:54:19+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T13:54:19+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
+            }
+          }
+        }
+      ],
       "category": "quadro",
       "provenance": {
         "status": "derived",
@@ -3617,6 +3935,54 @@
             "indennita_analoga_aziendale"
           ],
           "tfr_relevant": true
+        },
+        {
+          "code": "GP_CASH",
+          "description": "Group 1 worker normally handling cash with financial liability",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "gruppo_1_maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.08",
+          "percentage_include_individual": false,
+          "percentage_include_seniority": false,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "in_global_pay": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "58",
+              "section": "Art. 27 a",
+              "quote": "Il lavoratore, la cui normale mansione consista nel maneggio di denaro contante per riscossioni e pagamenti, con responsabilità finanziaria degli errori, ha diritto ad una particolare indennità mensile ragguagliata all’8% del minimo contrattuale della categoria di appartenenza."
+            },
+            "transformation": "An eligible group 1 worker declares the role gruppo_1_maneggio_denaro. The allowance is 8% of the level minimum, not of individual excess, each ordinary month. The Art. 19 c. 2 and Art. 57 closed lists omit it, so it is excluded from extra months, hourly bases, notice and TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T13:54:19+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T13:54:19+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
+            }
+          }
         }
       ],
       "category": "quadro",
@@ -3788,7 +4154,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "9064ccf8d648792f799a666350617b297b63614d9e6b4f093fb52a44629f1bc5",
+    "source_hash": "66895f02ae8f1e0fce45bbbc4eecbe038f960a43c9c8ea5ec5367f53c8b1d9d6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4522,7 +4888,7 @@
           "section": "Art. 12 c. 8, artt. 18-19",
           "quote": "Le percentuali suddette vanno applicate sulle quote orarie degli elementi computivi di cui al 1° comma dell'art. 19, calcolate con il coefficiente di cui all'art. 18."
         },
-        "transformation": "Monthly elements of art. 19 c. 1 over the divisor 173 of art. 18.",
+        "transformation": "Art. 12 c. 8 applies premiums to the closed Art. 19 c. 1 monthly pay list, not the cash-handling allowance of Art. 27 a. Exclude GP_CASH; Art. 19 c. 1 includes minimum, seniority and individual excess. The fixed Saturday supplement is separately out of the deferred pay and TFR.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -5531,6 +5897,50 @@
             }
           },
           "role": "turni_18_settimanali"
+        },
+        {
+          "code": "GP_SABATO_FLESSIBILE",
+          "description": "Flexible workweek Saturday worked, EUR 5.16 each",
+          "work": "saturday_sixth_day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "5.16"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "role": "orario_flessibile",
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "39",
+              "section": "Art. 12 c. 11",
+              "quote": "Per ogni sabato effettivamente lavorato nell’ambito della disciplina di orario flessibile di cui all’art.8, 7° comma, verrà corrisposta un’indennità di € 5,16, assorbibile sino a concorrenza di quanto aziendalmente concesso o concordato allo stesso titolo. Tale indennità, salvo diversa disposizione aziendale, non è computabile agli effetti di alcun istituto contrattuale, ivi compreso il TFR."
+            },
+            "transformation": "Pay EUR 5.16 for each Saturday worked with the orario_flessibile role under Art. 8 c. 7; exclude it from TFR and deferred pay; any existing same-title company allowance absorbs it up to that amount.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T13:54:19+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T13:54:19+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
+            }
+          }
         }
       ],
       "overtime_bank_share": "1",
@@ -5559,7 +5969,10 @@
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-rubber-elastic-bank"
         }
-      }
+      },
+      "hourly_base_excluded": [
+        "GP_CASH"
+      ]
     },
     "absence_rules": {
       "daily_divisor_method": "by_month_hours",
@@ -6245,7 +6658,7 @@
           "causes": [
             "resignation"
           ],
-          "days": 22
+          "days": 21
         },
         {
           "levels": [
@@ -6309,30 +6722,29 @@
       "starts": "first_or_sixteenth",
       "provenance": {
         "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b371-138012",
+            "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+            "kind": "cnel",
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          "page": "86",
+          "section": "Art. 56 cc. 1-7",
+          "quote": "In caso di licenziamento, i termini di preavviso, con decorrenza dalla metà o dalla fine di ciascun mese, sono i seguenti: [...] fino a 5 anni compiuti 2 mesi 1 mese e 1/2 1 mese 3 settimane 2 settimane [...] oltre 10 anni 4 mesi 3 mesi 2 mesi 1 mese e 1/2 1 mese. 7 In caso di dimissioni, i termini di cui sopra sono ridotti alla metà, con un minimo di due mesi per il livello Q e A, di 1,5 mesi per i livelli B, C e D, di un mese per i livelli E e F, di tre settimane per i livelli G e H e di due settimane per il livello I."
+        },
+        "transformation": "Periods start on the 16th or 1st, not from the day of dismissal. Resignation is half the dismissal term but never shorter than the stated level minimum: G/H all three bands are 21 calendar days (three weeks), not 22 or 15.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-13T15:00:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-13T15:30:00Z",
+          "extraction_timestamp": "2026-12-27T13:54:19+01:00",
+          "effective_from": "2020-09-16",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T13:54:19+01:00",
           "verification_status": "verified",
-          "review_id": "2026-12-13-ai-gomma-plastica-federazione-gomma-plastica-notice",
-          "effective_from": "2025-01-01"
-        },
-        "location": {
-          "source_document": {
-            "document_id": "cnel-b371-138012-stesura-2020",
-            "title": "CCNL gomma, cavi elettrici e materie plastiche (industria), stesura del 12 aprile 2021, CNEL B371 deposito 138012",
-            "kind": "cnel",
-            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
-            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4",
-            "published_on": "2021-04-12"
-          },
-          "page": "86",
-          "section": "Art. 56 (preavviso), stesura of 12 April 2021",
-          "quote": "In caso di licenziamento, i termini di preavviso, con decorrenza dalla metà o dalla fine di ciascun mese, sono i seguenti: [...] fino a 5 anni compiuti 2 mesi 1 mese e 1/2 1 mese 3 settimane 2 settimane [...] oltre 5 anni e fino a 10 anni compiuti 3 mesi 2 mesi 1 mese e 1/2 1 mese 3 settimane [...] oltre 10 anni 4 mesi 3 mesi 2 mesi 1 mese e 1/2 1 mese. In caso di dimissioni, i termini di cui sopra sono ridotti alla metà, con un minimo di due mesi per il livello Q e A, di 1,5 mesi per i livelli B, C e D, di un mese per i livelli E e F, di tre settimane per i livelli G e H e di due settimane per il livello I."
-        },
-        "transformation": "Art. 56 c. 6 for a dismissal by level group (Q-A, B-C-D, E-F, G-H, I) and service up to 5, 10 years and beyond, from the middle or end of the month (the next 1st or 16th, as for the same words elsewhere). A resignation takes half, with the minimum of the first band for each group: half of 1 month and a half for G-H beyond ten years is 22.5 days, rounded down to 22 (above the 21-day minimum; worker-favourable reading). Weeks are 7 calendar days. The renewals of 2023 and of 10 December 2025 (1 January 2026 to 31 December 2028) do not replace art. 56. The indemnity enters the TFR only when the employer releases the worker, on the elements of art. 57: not expressible, left unset."
+          "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
+        }
       }
     },
     "insured_absence": {
