@@ -15,7 +15,13 @@ import pytest
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.una_tantum.rules import una_tantum_events
-from ccnl_engine.inputs import Apprentice, EmploymentPeriod, Permanent, PriorYearTaxFacts, WeeklyHours
+from ccnl_engine.inputs import (
+    Apprentice,
+    EmploymentPeriod,
+    Permanent,
+    PriorYearTaxFacts,
+    WeeklyHours,
+)
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.run.types import PeriodId
 
