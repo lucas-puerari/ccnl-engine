@@ -32,6 +32,6 @@ def test_renewal_keeps_the_minimum_before_the_first_tranche(
     (renewal,) = ccnl.parameters.renewals
     minimum = renewal.stated_minimum_before(level, sector)
     assert minimum == Decimal(before)
-    assert Decimal(first) - minimum == Decimal("55")
+    assert Decimal(first) - minimum == Decimal(55)
     assert len(renewal.minimum_before) == 15
     assert len(renewal.minimum_before_by_subsector["pmi"]) == 15

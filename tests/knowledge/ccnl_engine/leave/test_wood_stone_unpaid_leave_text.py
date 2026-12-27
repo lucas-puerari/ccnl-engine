@@ -84,7 +84,10 @@ def test_stone_personal_family_leave_excludes_ferie_and_tfr() -> None:
     )
     (ferie,) = [b for b in result.leave_balances if b.bucket is LeaveBucket.FERIE]
     assert Decimal(ferie.accrued) == 0
-    assert sum(
-        (e.amount for e in result.ledger_entries if e.account == "tfr_accrual"),
-        Decimal(0),
-    ) == 0
+    assert (
+        sum(
+            (e.amount for e in result.ledger_entries if e.account == "tfr_accrual"),
+            Decimal(0),
+        )
+        == 0
+    )
