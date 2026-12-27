@@ -17,6 +17,7 @@ from ccnl_engine.compensation.category_months.rules import (
     with_category_months,
 )
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.period.context.request.material import employer_with_level_material
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
@@ -39,7 +40,10 @@ def year_ccnl(ccnl: CCNL, plan: CompetenceYearPlan) -> CCNL:
         the ratei of a fixed term by the clause the CCNL has for it.
     """
     ccnl = with_fixed_term_accrual(ccnl, plan.employment.contract_type)
-    return _category_months(subsector_months(ccnl, plan.employer.subsector), plan)
+    employer, _ = employer_with_level_material(
+        plan.employer, plan.employment.level_code, ccnl
+    )
+    return _category_months(subsector_months(ccnl, employer.subsector), plan)
 
 
 def _category(ccnl: CCNL, employment: Employment) -> WorkerCategory | None:

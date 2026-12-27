@@ -8,8 +8,26 @@ from typing import TYPE_CHECKING
 from ccnl_engine.catalog.services import resolve_ccnl
 
 if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.employer.inputs import EmployerProfile
     from ccnl_engine.period.ports import KnowledgeRepository
     from ccnl_engine.period.requests import PeriodCalculationRequest
+
+
+def employer_with_level_material(
+    employer: EmployerProfile, level_code: str, ccnl: CCNL
+) -> tuple[EmployerProfile, bool]:
+    """Infer an unstated material from the contract's classification.
+
+    Returns:
+        The employer and whether its material was inferred.
+    """
+    if employer.subsector is not None:
+        return employer, False
+    level = next((lv for lv in ccnl.levels if lv.code == level_code), None)
+    if level is None or level.default_subsector is None:
+        return employer, False
+    return replace(employer, subsector=level.default_subsector), True
 
 
 def with_level_material(
@@ -22,9 +40,7 @@ def with_level_material(
     """
     if request.employer.subsector is not None:
         return request, False
-    ccnl = resolve_ccnl(repo, request.ccnl_id)
-    level = next((lv for lv in ccnl.levels if lv.code == request.level_code), None)
-    if level is None or level.default_subsector is None:
-        return request, False
-    employer = replace(request.employer, subsector=level.default_subsector)
-    return replace(request, employer=employer), True
+    employer, defaulted = employer_with_level_material(
+        request.employer, request.level_code, resolve_ccnl(repo, request.ccnl_id)
+    )
+    return replace(request, employer=employer) if defaulted else request, defaulted
