@@ -103,10 +103,12 @@ def test_the_tfr() -> None:
 
 
 @pytest.mark.parametrize(
-    ("share", "paid"), [("1", "97.86"), ("0.27", "26.42")], ids=["whole", "2-per-cent"]
+    ("share", "paid"),
+    [("1", "97.86"), ("0.2896", "28.34")],
+    ids=["whole", "2-per-cent"],
 )
 def test_the_tfr_to_agrifondo(share: str, paid: str) -> None:
-    """The quota of the month in the fund: 97.86 whole, or 27% of it."""
+    """The quota of the month in the fund: 97.86 whole, or 2% of 1,416.80."""
     enrolled = PensionFundEnrolment(
         "AGRIFONDO",
         D("0.01"),

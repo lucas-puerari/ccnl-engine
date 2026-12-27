@@ -185,7 +185,7 @@
       },
       {
         "kind": "info",
-        "text": "AGRIFONDO (art. 60, R p. 36): 1% of the employer and 1% of the worker on the pay of the TFR, in the months of sickness, injury and maternity too (Allegato 15, C p. 152): 14.32 each in September 2026. The TFR goes to it whole, or at least half, for who was first employed after 28 April 1993; Allegato 15 has the whole for every fixed-term worker, and the renewal gives the half as a choice; the others give 2% of the pay, which is a tfr_share of 0.27. 2% of the pay is 0.27 of the TFR before the 0.50% of the law, 26.42 on 1,416.80 after it. The employer owes no 1% to who is in another fund, nor to who does not pay his own. The payment is due from the month after the form of enrolment and stops from the second month after a request to move to another fund (C pp. 152-153): the caller states the enrolment in those months alone. In a suspension or a leave without pay that of the employer stops, as there is no pay to measure it on; the worker may go on with his own, outside the payslip.",
+        "text": "AGRIFONDO (art. 60, R p. 36): 1% of the employer and 1% of the worker on the pay of the TFR, in the months of sickness, injury and maternity too (Allegato 15, C p. 152): 14.32 each in September 2026. The TFR goes to it whole, or at least half, for who was first employed after 28 April 1993; Allegato 15 has the whole for every fixed-term worker, and the renewal gives the half as a choice; the others give 'una quota di TFR pari al 2 per cento della retribuzione utile': 28.34 on 1,416.80, a tfr_share of 0.2896 (2% over the 6.907% left by the 0.50% of the law). The employer owes no 1% to who is in another fund, nor to who does not pay his own. The payment is due from the month after the form of enrolment and stops from the second month after a request to move to another fund (C pp. 152-153): the caller states the enrolment in those months alone. In a suspension or a leave without pay that of the employer stops, as there is no pay to measure it on; the worker may go on with his own, outside the payslip.",
         "capability": "pension_fund_contribution"
       },
       {
@@ -1108,13 +1108,10 @@
               "transformation": "Printed to three decimals (1042,434); rounded half-up to the cent: 1042.43. Art. 50 (p. 30): these minimi, which include both tranches of the renewal (+5.1%), apply from 1 June 2026 in the provinces without a contratto provinciale (CPL); where a CPL is in force they apply from its renewal, by 1 January 2029 at the latest. In a province with a contract of its own the provincial wage the caller states holds instead; the engine has the new floor from 1 June 2026 in every province (declared choice of the maintainer, note MINIMI).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-27T02:37:53Z",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-10-18T13:57:59Z",
                 "effective_from": "2026-06-01",
-                "verification_status": "verified",
-                "verified_at": "2026-12-27T02:37:53Z",
-                "verified_by": "claude-opus-5-6",
-                "review_id": "2026-12-27-ai-agri-last"
+                "verification_status": "unverified"
               }
             }
           }
@@ -1221,16 +1218,13 @@
                   "section": "Art. 50, Retribuzione, and note 12",
                   "quote": "Agli effetti del computo dei vari istituti economici contrattuali, la paga giornaliera si ottiene dividendo quella mensile per 26. Quella oraria si ottiene dividendo la paga mensile per 169."
                 },
-                "transformation": "The monthly pay of a floriculture OTI is the hourly minimum times 169, the inverse of art. 50 (note 12: 'il salario per gli operai florovivaisti è riferito alla paga oraria'): 7.9876 of Tabella n. 2 of the verbale of 28 May 2026 x 169 = 1349.90, rounded to the cent. From 1 June 2026 in the provinces without a contratto provinciale; elsewhere from the day its renewal sets, by 1 January 2029 at the latest (art. 50, PDF p. 30). In a province with a contract of its own the provincial wage the caller states holds instead; the engine has the new floor from 1 June 2026 in every province (declared choice of the maintainer, note MINIMI).",
+                "transformation": "The monthly pay of a floriculture OTI is the hourly minimum times 169, the inverse of art. 50 (note 12: 'il salario per gli operai florovivaisti è riferito alla paga oraria'): 7.9876 of Tabella n. 2 of the verbale of 28 May 2026 x 169 = 1349.90, rounded to the cent. From 1 June 2026 in the provinces without a contratto provinciale; elsewhere from the day its renewal sets, by 1 January 2029 at the latest (art. 50 of the renewal of 28 May 2026, PDF p. 30). In a province with a contract of its own the provincial wage the caller states holds instead; the engine has the new floor from 1 June 2026 in every province (declared choice of the maintainer, note MINIMI).",
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-27T02:37:53Z",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-16T00:00:00Z",
                   "effective_from": "2026-06-01",
-                  "verification_status": "verified",
-                  "verified_at": "2026-12-27T02:37:53Z",
-                  "verified_by": "claude-opus-5-6",
-                  "review_id": "2026-12-27-ai-agri-last"
+                  "verification_status": "unverified"
                 }
               }
             }
@@ -1330,13 +1324,10 @@
               "transformation": "Printed to three decimals (1398,093); rounded half-up to the cent: 1398.09. Art. 50 (p. 30): these minimi, which include both tranches of the renewal (+5.1%), apply from 1 June 2026 in the provinces without a contratto provinciale (CPL); where a CPL is in force they apply from its renewal, by 1 January 2029 at the latest. In a province with a contract of its own the provincial wage the caller states holds instead; the engine has the new floor from 1 June 2026 in every province (declared choice of the maintainer, note MINIMI).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-27T02:37:53Z",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-10-18T13:57:59Z",
                 "effective_from": "2026-06-01",
-                "verification_status": "verified",
-                "verified_at": "2026-12-27T02:37:53Z",
-                "verified_by": "claude-opus-5-6",
-                "review_id": "2026-12-27-ai-agri-last"
+                "verification_status": "unverified"
               }
             }
           }
@@ -1443,16 +1434,13 @@
                   "section": "Art. 50, Retribuzione, and note 12",
                   "quote": "Agli effetti del computo dei vari istituti economici contrattuali, la paga giornaliera si ottiene dividendo quella mensile per 26. Quella oraria si ottiene dividendo la paga mensile per 169."
                 },
-                "transformation": "The monthly pay of a floriculture OTI is the hourly minimum times 169, the inverse of art. 50 (note 12: 'il salario per gli operai florovivaisti è riferito alla paga oraria'): 8.50259 of Tabella n. 2 of the verbale of 28 May 2026 x 169 = 1436.94, rounded to the cent. From 1 June 2026 in the provinces without a contratto provinciale; elsewhere from the day its renewal sets, by 1 January 2029 at the latest (art. 50, PDF p. 30). In a province with a contract of its own the provincial wage the caller states holds instead; the engine has the new floor from 1 June 2026 in every province (declared choice of the maintainer, note MINIMI).",
+                "transformation": "The monthly pay of a floriculture OTI is the hourly minimum times 169, the inverse of art. 50 (note 12: 'il salario per gli operai florovivaisti è riferito alla paga oraria'): 8.50259 of Tabella n. 2 of the verbale of 28 May 2026 x 169 = 1436.94, rounded to the cent. From 1 June 2026 in the provinces without a contratto provinciale; elsewhere from the day its renewal sets, by 1 January 2029 at the latest (art. 50 of the renewal of 28 May 2026, PDF p. 30). In a province with a contract of its own the provincial wage the caller states holds instead; the engine has the new floor from 1 June 2026 in every province (declared choice of the maintainer, note MINIMI).",
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-27T02:37:53Z",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-16T00:00:00Z",
                   "effective_from": "2026-06-01",
-                  "verification_status": "verified",
-                  "verified_at": "2026-12-27T02:37:53Z",
-                  "verified_by": "claude-opus-5-6",
-                  "review_id": "2026-12-27-ai-agri-last"
+                  "verification_status": "unverified"
                 }
               }
             }
@@ -1552,13 +1540,10 @@
               "transformation": "Printed to three decimals (1532,999); rounded half-up to the cent: 1533.00. Art. 50 (p. 30): these minimi, which include both tranches of the renewal (+5.1%), apply from 1 June 2026 in the provinces without a contratto provinciale (CPL); where a CPL is in force they apply from its renewal, by 1 January 2029 at the latest. In a province with a contract of its own the provincial wage the caller states holds instead; the engine has the new floor from 1 June 2026 in every province (declared choice of the maintainer, note MINIMI).",
               "extraction": {
                 "method": "ai",
-                "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-27T02:37:53Z",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-10-18T13:57:59Z",
                 "effective_from": "2026-06-01",
-                "verification_status": "verified",
-                "verified_at": "2026-12-27T02:37:53Z",
-                "verified_by": "claude-opus-5-6",
-                "review_id": "2026-12-27-ai-agri-last"
+                "verification_status": "unverified"
               }
             }
           }
@@ -1665,16 +1650,13 @@
                   "section": "Art. 50, Retribuzione, and note 12",
                   "quote": "Agli effetti del computo dei vari istituti economici contrattuali, la paga giornaliera si ottiene dividendo quella mensile per 26. Quella oraria si ottiene dividendo la paga mensile per 169."
                 },
-                "transformation": "The monthly pay of a floriculture OTI is the hourly minimum times 169, the inverse of art. 50 (note 12: 'il salario per gli operai florovivaisti è riferito alla paga oraria'): 9.28033 of Tabella n. 2 of the verbale of 28 May 2026 x 169 = 1568.38, rounded to the cent. From 1 June 2026 in the provinces without a contratto provinciale; elsewhere from the day its renewal sets, by 1 January 2029 at the latest (art. 50, PDF p. 30). In a province with a contract of its own the provincial wage the caller states holds instead; the engine has the new floor from 1 June 2026 in every province (declared choice of the maintainer, note MINIMI).",
+                "transformation": "The monthly pay of a floriculture OTI is the hourly minimum times 169, the inverse of art. 50 (note 12: 'il salario per gli operai florovivaisti è riferito alla paga oraria'): 9.28033 of Tabella n. 2 of the verbale of 28 May 2026 x 169 = 1568.38, rounded to the cent. From 1 June 2026 in the provinces without a contratto provinciale; elsewhere from the day its renewal sets, by 1 January 2029 at the latest (art. 50 of the renewal of 28 May 2026, PDF p. 30). In a province with a contract of its own the provincial wage the caller states holds instead; the engine has the new floor from 1 June 2026 in every province (declared choice of the maintainer, note MINIMI).",
                 "extraction": {
                   "method": "ai",
-                  "model": "claude-opus-5-6",
-                  "extraction_timestamp": "2026-12-27T02:37:53Z",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-16T00:00:00Z",
                   "effective_from": "2026-06-01",
-                  "verification_status": "verified",
-                  "verified_at": "2026-12-27T02:37:53Z",
-                  "verified_by": "claude-opus-5-6",
-                  "review_id": "2026-12-27-ai-agri-last"
+                  "verification_status": "unverified"
                 }
               }
             }
@@ -2036,7 +2018,7 @@
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "198dc21c43bae3197db3171fe605e8026e60b61073d5ff2f99baaa7ab03b780f",
+    "source_hash": "99a7d893be1c6a9fe9e7f53a32989c37c0996073da6a18a8b19039b5f9a88c2c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5126,7 +5108,7 @@
         "date": "2026-12-27",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The last corrections: the 0.50% off the TFR, the increments in the daily wage of the injury and the CISOA, the Casse extra legem, the words of the fines and the monthly TFR, the notes and the census. Written at 03:37.",
+        "scope": "The last corrections: the 0.50% off the TFR, the increments in the daily wage of the injury and the CISOA, the Casse extra legem, the words of the fines and the monthly TFR, the notes and the census. Written at 03:51.",
         "independence": "same_process",
         "checked": [
           "work_rules.subsector_rules.florovivaisti.injury_rules",

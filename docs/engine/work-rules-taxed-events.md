@@ -194,4 +194,4 @@ Operai agricoli a tempo determinato, art. 58: 10% of the salario on the hours of
 stated `non_occasional` has the 10%; the ordinary hours of a night or a holiday
 stated `regular`, and the night of a shift unless stated occasional, are among the
 hours worked and add the difference, 1.37%. The 0.50% of L. 297/1982 art. 3, taken
-off the TFR of a permanent worker, is not taken off these rates of the contract.
+off the TFR of a permanent worker, is not taken off these rates, above the quota of the law.
