@@ -230,6 +230,26 @@
       {
         "kind": "info",
         "text": "TERMINATION NOTICE, special cases not read: 'le ferie non possono essere concesse durante il periodo di preavviso di licenziamento' (p. 61), which the caller keeps to; past the comporto the employer may dismiss 'senza obbligo di preavviso' (p. 84): the run pays the notice there too, since art. 2110 c. 2 c.c. lets the employer withdraw 'a norma dell'art. 2118', the article of the notice (worker-favourable reading); 180 days without the decree of guard or the licence end the employment 'senza preavviso o indennità sostitutiva' (p. 82): the employer then requests no NoticeIndemnityEvent."
+      },
+      {
+        "kind": "info",
+        "text": "PAID BEREAVEMENT LEAVE (2023 renewal PDF p. 25, Permessi per decessi e gravi infermità, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e): \"hanno diritto a tre giorni complessivi di permesso retribuito all'anno\" Transformation: Three working days per year; no unpaid absence. The caller verifies the qualifying event and sends no unpaid AbsenceEvent; ordinary fixed pay and accrual continue."
+      },
+      {
+        "kind": "info",
+        "text": "PAID BLOOD LEAVE (2023 renewal PDF p. 26, Permessi per donatori di sangue, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e): \"hanno diritto ad un riposo di 24 (ventiquattro) ore decorrente dal momento in cui si sono assentati dal lavoro ed alla corresponsione della retribuzione\" Transformation: Twenty-four hours of paid rest from the start of the absence; no unpaid absence. The caller verifies the qualifying event and sends no unpaid AbsenceEvent; ordinary fixed pay and accrual continue."
+      },
+      {
+        "kind": "info",
+        "text": "PAID MARROW LEAVE (2023 renewal PDF p. 26, Permessi per donatori di midollo osseo, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e): \"hanno diritto alla retribuzione per le giornate di degenza ospedaliera occorrenti al prelievo del sangue midollare nonché per le successive giornate di convalescenza necessarie ai fini del completo ripristino dello stato fisico del donatore\" Transformation: Pay preliminary assessments, hospital days and certified recovery without an unpaid absence. The caller verifies the qualifying event and sends no unpaid AbsenceEvent; ordinary fixed pay and accrual continue."
+      },
+      {
+        "kind": "info",
+        "text": "PAID ELECTION LEAVE (2023 renewal PDF p. 27, Permessi per elezioni, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e): \"I giorni di assenza dal lavoro compresi nel periodo di cui al comma precedente sono considerati, a tutti gli effetti, giorni di attività lavorativa.\" Transformation: Treat election duty as days worked; ordinary pay and accrual continue. The caller verifies the qualifying event and sends no unpaid AbsenceEvent; ordinary fixed pay and accrual continue."
+      },
+      {
+        "kind": "info",
+        "text": "PAID MARRIAGE LEAVE (2023 renewal PDF p. 23, Congedo per matrimonio, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e): \"Il personale, che non sia in periodo di prova, ha diritto ad un congedo straordinario retribuito di quindici giorni di calendario per contrarre matrimonio o unione civile.\" Transformation: Pay fifteen calendar days for an employee outside probation; no unpaid absence. The caller verifies the qualifying event and sends no unpaid AbsenceEvent; ordinary fixed pay and accrual continue."
       }
     ]
   },
@@ -965,6 +985,36 @@
         ],
         "findings": [
           "Art. 98 explicitly suspends all accrual and pay; two-year eligibility is caller-checked."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-163605-gpt-assiv-paid-civic",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Paid family, blood and marrow donor, election and marriage time in the 2023 replacement, pp. 23 and 25-27.",
+        "checked": [
+          "coverage.notes.16",
+          "coverage.notes.17",
+          "coverage.notes.18",
+          "coverage.notes.19",
+          "coverage.notes.20",
+          "census.bereavement_leave_three_days",
+          "census.blood_donation_leave_day",
+          "census.marrow_donation_leave_recovery",
+          "census.election_leave_days_worked",
+          "census.marriage_leave_fifteen_days"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "Full ordinary pay remains when a qualifying paid leave is authorised; an unpaid absence would wrongly subtract EUR 56.50 for one day at level 4 in April 2026. Eligibility, including no marriage leave during probation, must be checked by the caller."
         ],
         "outcome": "confirmed"
       }
@@ -2998,7 +3048,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "cfe99cd51fcbaa216ba64cf45299fc515594356803fb83e5c839be8ebe0217e4",
+    "source_hash": "eaf096dc71892e97c7f44be794e95ca71cbe9ddf16485bd06b5300b6e168f1d3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -209,11 +209,13 @@
         "section": "2023 Permessi decesso"
       },
       "discriminant": "three_days",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.16",
+      "calculation": "Full monthly wage on a paid day; no unpaid AbsenceEvent after caller verifies eligibility.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_family_civic_text.py::test_a_paid_day_keeps_the_month_whole[bereavement]"
+      ],
+      "remediation": "Recheck the signed clause and paid-day scenario if entitlement changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -273,11 +275,13 @@
         "section": "2023 Permessi sangue"
       },
       "discriminant": "day",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.17",
+      "calculation": "Full monthly wage on a paid day; no unpaid AbsenceEvent after caller verifies eligibility.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_family_civic_text.py::test_a_paid_day_keeps_the_month_whole[blood]"
+      ],
+      "remediation": "Recheck the signed clause and paid-day scenario if entitlement changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -435,11 +439,13 @@
         "section": "2023 Permessi elezioni"
       },
       "discriminant": "days_worked",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.19",
+      "calculation": "Full monthly wage on a paid day; no unpaid AbsenceEvent after caller verifies eligibility.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_family_civic_text.py::test_a_paid_day_keeps_the_month_whole[election]"
+      ],
+      "remediation": "Recheck the signed clause and paid-day scenario if entitlement changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -637,11 +643,13 @@
         "section": "2023 Congedo matrimonio"
       },
       "discriminant": "fifteen_days",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.20",
+      "calculation": "Full monthly wage on a paid day; no unpaid AbsenceEvent after caller verifies eligibility.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_family_civic_text.py::test_a_paid_day_keeps_the_month_whole[marriage]"
+      ],
+      "remediation": "Recheck the signed clause and paid-day scenario if entitlement changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -657,11 +665,13 @@
         "section": "2023 Permessi midollo"
       },
       "discriminant": "recovery",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CCNL rule and collect variant-specific payroll test.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.18",
+      "calculation": "Full monthly wage on a paid day; no unpaid AbsenceEvent after caller verifies eligibility.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_family_civic_text.py::test_a_paid_day_keeps_the_month_whole[marrow]"
+      ],
+      "remediation": "Recheck the signed clause and paid-day scenario if entitlement changes.",
       "origin": "text",
       "links": {
         "limitations": [],
