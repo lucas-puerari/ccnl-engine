@@ -261,7 +261,7 @@
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
         "independence": "same_process",
-        "scope": "Read signed Art. 27 a PDF p. 58, Art. 19 cc. 1-3 p. 45 and the entire Art. 57 p. 87 at 2026-12-27T19:40:59+01:00; settle 1-rules 3.",
+        "scope": "Read signed Art. 27 a PDF p. 58, Art. 19 cc. 1-3 p. 45 and the entire Art. 57 p. 87 at 2026-12-27T19:40:59+01:00; settle 1-rules 3 and identical 3-groups 24.",
         "checked": [
           "census.cash_handling_group_1",
           "levels[*].fixed_allowances[GP_CASH]"
@@ -6919,7 +6919,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "c9b6d2323169bbde57682bb3cdf93f660ee278b997d6fe569a8ab4f9317a1870",
+    "source_hash": "a798bf8a2820db47dab549d1654d907e2e7d48e1ffe34bc92cdfeec8138b8a68",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
