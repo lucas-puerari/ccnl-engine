@@ -1797,7 +1797,7 @@
           }
         ],
         "findings": [
-          "Delegated share is 1% of January base and contingency. Caller states the amount; 2026 wood D EUR 16.40 per monthly payslip. Extra-month withholding is not specified."
+          "Art. 12 of the 2022 renewal p. 6 says '1% di paga basa e contingenza in vigore al 1° Gennaio di ogni anno'. The caller states the delegated amount. DECLARED READING: the January 2026 wood D EUR 1,639.71 tabellare includes the contingency: 1% rounds to EUR 16.40 monthly. The signed pages do not establish that merger; if EUR 1 of contingency is separately excluded, the base is EUR 1,640.71 and the deduction is EUR 16.41 (+EUR 0.01). Withhold on twelve ordinary payslips (EUR 196.80), rather than thirteen (EUR 213.20, +EUR 16.40); the clause calls the contribution monthly but does not decide the extra month."
         ],
         "outcome": "confirmed"
       },
@@ -9219,7 +9219,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "70d036fdd9399c092514ffba0e64b216311fbc812168ee7c8b772b7454ae0604",
+    "source_hash": "faade18ec167dd92ea1bab6097583fe6d8cb2eac7afde7c3a9147b3216449267",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14292,7 +14292,7 @@
           "section": "Art. 12 - Delega sindacale",
           "quote": "La delega dovrà specificare le generalità del lavoratore, l’indicazione dell’organizzazione sindacale cui l’azienda dovrà versare il contributo nonché la misura dello stesso che è commisurato all’1% di paga basa e contingenza in vigore al 1° Gennaio di ogni anno."
         },
-        "transformation": "The caller supplies the amount stated on the signed delegation (Employment.union_dues_amount), from the delegation start date. The text fixes 1% of the January base and contingency, but the file has no pre-2024 January salary table for all years: never invent a value. At wood D in January 2026, 1% of EUR 1,639.71 is EUR 16.40. DECLARED READING: withhold on twelve monthly payslips only, not extra months; one more payment would withhold EUR 16.40 extra.",
+        "transformation": "The caller supplies the amount stated on the signed delegation (Employment.union_dues_amount), from the delegation start date. The text fixes 1% of the January base and contingency, but the file has no pre-2024 January salary table for all years: never invent a value. DECLARED READING: with no separately identified contingenza, caller states the signed delegation at 1% of the January tabellare of EUR 1,639.71 for wood D = EUR 16.40 per ordinary monthly payslip, twelve = EUR 196.80. Art. 12 p. 6 explicitly says 'paga basa e contingenza': if EUR 1 of contingenza is excluded from that tabellare, include it and state EUR 16.41 (+EUR 0.01 per month); the signed pages do not establish whether the table merges it. The clause calls the contribution monthly, not whether the 13th is deducted: alternative thirteen payments = EUR 213.20 (+EUR 16.40).",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
