@@ -10,8 +10,13 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine import EmployerProfile, Headcount
 from ccnl_engine.inputs import Apprentice, WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import march_run
+from tests.knowledge.ccnl_engine.employment.builders import (
+    amounts,
+    commercio_run,
+    march_run,
+)
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 _ID = "legno-lapidei-artigianato-confartigianato"
@@ -64,6 +69,34 @@ def test_qualified_or_pmi_completion_changes_pay_not_elapsed_semester() -> None:
         (i.amount for i in completed.pay_items if i.item_id.startswith("base_salary")),
         Decimal(0),
     ) == Decimal("1639.71")  # +163.97 on artisan comparison base; PMI table differs
+
+
+def test_pmi_apprenticeship_ends_at_36_months_for_both_materials() -> None:
+    """Art. 56(6), 2018 p. 5: caller records completion at month 36.
+
+    At month 36 the craft group-2 track receives 90% of the PMI minimum; after the
+    three-year maximum it receives the whole PMI minimum, not craft pay.
+    """
+    for level, sector, track, minimum, apprentice_pay in (
+        ("D", "legno_pmi", "gruppo_2_legno", "1650.71", "1485.64"),
+        ("5", "lapidei_pmi", "gruppo_2_lapidei", "1729.71", "1556.74"),
+    ):
+        employer = EmployerProfile(headcount=Headcount(20), subsector=sector)
+        before = commercio_run(
+            employer=employer,
+            ccnl_id=_ID,
+            level_code=level,
+            category=WorkerCategory.OPERAIO,
+            contract_type=Apprentice(36, track=track),
+        )
+        after = commercio_run(
+            employer=employer,
+            ccnl_id=_ID,
+            level_code=level,
+            category=WorkerCategory.OPERAIO,
+        )
+        assert amounts(before, "base_salary") == [Decimal(apprentice_pay)]
+        assert amounts(after, "base_salary") == [Decimal(minimum)]
 
 
 def test_stone_operai_semesters() -> None:

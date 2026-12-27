@@ -140,7 +140,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP: three groups for each sector, with tracks of their own for operai and impiegati (art. 55 of the signed 2014 CCNL pp. 55–56; art. 56 of the 2018 renewal pp. 4–7, NOT a base 2022 CCNL rule). Both sectors' administrative impiegati have three-year tracks under 2018 art. 56(6). Level F has no track. Under 2018 art. 56(5), document at hiring prior apprenticeship in the same duties with a gap of at most 12 months; caller includes that service in Apprentice.months_elapsed, starting at the interrupted semester. Art. 56(6): a relevant post-compulsory title or vocational certificate cuts six months from the agreed end; in a small/medium industrial firm the maximum is three years including pay. These are end dates, NOT six months of extra credited service: keep actual elapsed months in Apprentice.months_elapsed and switch to Permanent at the earlier agreed completion; do not extend the last percentage beyond completion. Caller selects the pmi subsector for the applicable PMI table. At wood E in March 2026, the final group-3 semester pays EUR 1475.18 (95% of EUR 1552.82); after a qualified six-month early completion it pays EUR 1552.82, +EUR 77.64. A PMI group-2 wood D worker completing at 36 rather than 60 months similarly moves from 90% to 100% of the applicable PMI tabellare (EUR 163.97 difference on the artisan D EUR 1639.71 comparison base); use the PMI table for actual pay. The 2018 art. 56(8) net-pay ceiling against a similarly classified non-apprentice after contribution relief must be reconciled with actual net pay, which these gross tracks cannot determine."
+        "text": "APPRENTICESHIP: three groups for each sector, with tracks of their own for operai and impiegati (art. 55 of the signed 2014 CCNL pp. 55–56; art. 56 of the 2018 renewal pp. 4–7, NOT a base 2022 CCNL rule). Both sectors' administrative impiegati have three-year tracks under 2018 art. 56(6). Level F has no track. Under 2018 art. 56(5), document at hiring prior apprenticeship in the same duties with a gap of at most 12 months; caller includes that service in Apprentice.months_elapsed, starting at the interrupted semester. Art. 56(6): a relevant post-compulsory title or vocational certificate cuts six months from the agreed end; in a small/medium industrial firm the maximum is three years including pay. These are end dates, NOT six months of extra credited service: keep actual elapsed months in Apprentice.months_elapsed and switch to Permanent at the earlier agreed completion; do not extend the last percentage beyond completion. Caller selects legno_pmi or lapidei_pmi for the applicable PMI table. At wood E in March 2026, the final group-3 semester pays EUR 1475.18 (95% of EUR 1552.82); after a qualified six-month early completion it pays EUR 1552.82, +EUR 77.64. A PMI group-2 wood D worker completing at 36 rather than 60 months similarly moves from 90% to 100% of the applicable PMI tabellare (EUR 163.97 difference on the artisan D EUR 1639.71 comparison base); use the PMI table for actual pay. The 2018 art. 56(8) net-pay ceiling against a similarly classified non-apprentice after contribution relief must be reconciled with actual net pay, which these gross tracks cannot determine."
       },
       {
         "kind": "info",
@@ -3804,7 +3804,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Prima tranche, row F, tabellare dal 2024-03-01",
                   "quote": "F 1339,76 48,94 1388,70"
                 },
-                "transformation": "Use the printed PMI tabellare 1388,70 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1388,70 from 2024-03-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -3835,7 +3835,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Seconda tranche, row F, tabellare dal 2025-01-01",
                   "quote": "F 1388,70 44,49 1433,19"
                 },
-                "transformation": "Use the printed PMI tabellare 1433,19 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1433,19 from 2025-01-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -3866,7 +3866,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Terza tranche, row F, tabellare dal 2026-01-01",
                   "quote": "F 1433,19 35,59 1468,78"
                 },
-                "transformation": "Use the printed PMI tabellare 1468,78 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1468,78 from 2026-01-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -3897,7 +3897,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Quarta tranche, row F, tabellare dal 2026-10-01",
                   "quote": "F 1468,78 32,03 1500,81"
                 },
-                "transformation": "Use the printed PMI tabellare 1500,81 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1500,81 from 2026-10-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -4147,7 +4147,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Prima tranche, row E, tabellare dal 2024-03-01",
                   "quote": "E 1425,91 52,09 1478"
                 },
-                "transformation": "Use the printed PMI tabellare 1478 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1478 from 2024-03-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -4178,7 +4178,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Seconda tranche, row E, tabellare dal 2025-01-01",
                   "quote": "È 1478 47,35 1525,35"
                 },
-                "transformation": "Use the printed PMI tabellare 1525,35 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1525,35 from 2025-01-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -4209,7 +4209,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Terza tranche, row E, tabellare dal 2026-01-01",
                   "quote": "E 1525,35 37,88 1563,23"
                 },
-                "transformation": "Use the printed PMI tabellare 1563,23 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1563,23 from 2026-01-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -4240,7 +4240,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Quarta tranche, row E, tabellare dal 2026-10-01",
                   "quote": "E 1563,23 34,09 1597,32"
                 },
-                "transformation": "Use the printed PMI tabellare 1597,32 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1597,32 from 2026-10-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -4490,7 +4490,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Prima tranche, row D, tabellare dal 2024-03-01",
                   "quote": "D 1505,71 55 1560,71"
                 },
-                "transformation": "Use the printed PMI tabellare 1560,71 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1560,71 from 2024-03-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -4521,7 +4521,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Seconda tranche, row D, tabellare dal 2025-01-01",
                   "quote": "D 1560,71 50 1610,71"
                 },
-                "transformation": "Use the printed PMI tabellare 1610,71 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1610,71 from 2025-01-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -4552,7 +4552,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Terza tranche, row D, tabellare dal 2026-01-01",
                   "quote": "D 1610,71 40 1650,71"
                 },
-                "transformation": "Use the printed PMI tabellare 1650,71 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1650,71 from 2026-01-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -4583,7 +4583,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Quarta tranche, row D, tabellare dal 2026-10-01",
                   "quote": "D 1650,71 36 1686,71"
                 },
-                "transformation": "Use the printed PMI tabellare 1686,71 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1686,71 from 2026-10-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -4833,7 +4833,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Prima tranche, row C, tabellare dal 2024-03-01",
                   "quote": "C 1592,85 58,18 1651,03"
                 },
-                "transformation": "Use the printed PMI tabellare 1651,03 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1651,03 from 2024-03-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -4864,7 +4864,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Seconda tranche, row C, tabellare dal 2025-01-01",
                   "quote": "Cc 1651,03 52,89 1703,92"
                 },
-                "transformation": "Use the printed PMI tabellare 1703,92 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1703,92 from 2025-01-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -4895,7 +4895,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Terza tranche, row C, tabellare dal 2026-01-01",
                   "quote": "Cc 1703,92 42,31 1746,23"
                 },
-                "transformation": "Use the printed PMI tabellare 1746,23 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1746,23 from 2026-01-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -4926,7 +4926,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Quarta tranche, row C, tabellare dal 2026-10-01",
                   "quote": "G 1746,23 38,08 1784,31"
                 },
-                "transformation": "Use the printed PMI tabellare 1784,31 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1784,31 from 2026-10-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -5176,7 +5176,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Prima tranche, row CS, tabellare dal 2024-03-01",
                   "quote": "C Super 1669,48 60,98 1730,46"
                 },
-                "transformation": "Use the printed PMI tabellare 1730,46 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1730,46 from 2024-03-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -5207,7 +5207,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Seconda tranche, row CS, tabellare dal 2025-01-01",
                   "quote": "€ Super 1730,46 55,44 1785,90"
                 },
-                "transformation": "Use the printed PMI tabellare 1785,90 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1785,90 from 2025-01-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -5238,7 +5238,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Terza tranche, row CS, tabellare dal 2026-01-01",
                   "quote": "€ Super 1785,90 44,35 1830,25"
                 },
-                "transformation": "Use the printed PMI tabellare 1830,25 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1830,25 from 2026-01-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -5269,7 +5269,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Quarta tranche, row CS, tabellare dal 2026-10-01",
                   "quote": "C Super 1830,25 39,92 1870,17"
                 },
-                "transformation": "Use the printed PMI tabellare 1870,17 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1870,17 from 2026-10-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -5519,7 +5519,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Prima tranche, row B, tabellare dal 2024-03-01",
                   "quote": "B 1745,34 63,75 1809,09"
                 },
-                "transformation": "Use the printed PMI tabellare 1809,09 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1809,09 from 2024-03-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -5550,7 +5550,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Seconda tranche, row B, tabellare dal 2025-01-01",
                   "quote": "B 1809,09 57,96 1867,05"
                 },
-                "transformation": "Use the printed PMI tabellare 1867,05 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1867,05 from 2025-01-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -5581,7 +5581,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Terza tranche, row B, tabellare dal 2026-01-01",
                   "quote": "B 1867,05 46,37 1913,42"
                 },
-                "transformation": "Use the printed PMI tabellare 1913,42 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1913,42 from 2026-01-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -5612,7 +5612,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Quarta tranche, row B, tabellare dal 2026-10-01",
                   "quote": "B 1913,42 41,73 1955,15"
                 },
-                "transformation": "Use the printed PMI tabellare 1955,15 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1955,15 from 2026-10-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -5862,7 +5862,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Prima tranche, row A, tabellare dal 2024-03-01",
                   "quote": "A 1909,40 69,75 1979,15"
                 },
-                "transformation": "Use the printed PMI tabellare 1979,15 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1979,15 from 2024-03-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -5893,7 +5893,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Seconda tranche, row A, tabellare dal 2025-01-01",
                   "quote": "A 1979,15 63,41 2042,56"
                 },
-                "transformation": "Use the printed PMI tabellare 2042,56 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 2042,56 from 2025-01-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -5924,7 +5924,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Terza tranche, row A, tabellare dal 2026-01-01",
                   "quote": "A 2042,56 50,72 2093,28"
                 },
-                "transformation": "Use the printed PMI tabellare 2093,28 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 2093,28 from 2026-01-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -5955,7 +5955,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Quarta tranche, row A, tabellare dal 2026-10-01",
                   "quote": "A 2093,28 45,65 2138,93"
                 },
-                "transformation": "Use the printed PMI tabellare 2138,93 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 2138,93 from 2026-10-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -6205,7 +6205,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Prima tranche, row AS, tabellare dal 2024-03-01",
                   "quote": "AS 2048,50 74,83 2123,33"
                 },
-                "transformation": "Use the printed PMI tabellare 2123,33 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 2123,33 from 2024-03-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -6236,7 +6236,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Seconda tranche, row AS, tabellare dal 2025-01-01",
                   "quote": "AS 2123,33 68,02 2191,35"
                 },
-                "transformation": "Use the printed PMI tabellare 2191,35 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 2191,35 from 2025-01-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -6267,7 +6267,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Terza tranche, row AS, tabellare dal 2026-01-01",
                   "quote": "AS 2191,35 54,42 2245,77"
                 },
-                "transformation": "Use the printed PMI tabellare 2245,77 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 2245,77 from 2026-01-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -6298,7 +6298,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Quarta tranche, row AS, tabellare dal 2026-10-01",
                   "quote": "AS 2245,77 48,98 2294,75"
                 },
-                "transformation": "Use the printed PMI tabellare 2294,75 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 2294,75 from 2026-10-01 until the next tranche; employer selects subsector legno_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -6549,7 +6549,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Prima tranche, row 7, tabellare dal 2024-03-01",
                   "quote": "7 1405,51 48,78 1454,29"
                 },
-                "transformation": "Use the printed PMI tabellare 1454,29 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1454,29 from 2024-03-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -6580,7 +6580,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Seconda tranche, row 7, tabellare dal 2025-01-01",
                   "quote": "7 1454,29 44,35 1498,64"
                 },
-                "transformation": "Use the printed PMI tabellare 1498,64 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1498,64 from 2025-01-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -6611,7 +6611,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Terza tranche, row 7, tabellare dal 2026-01-01",
                   "quote": "7 1498,64 35,48 1534,12"
                 },
-                "transformation": "Use the printed PMI tabellare 1534,12 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1534,12 from 2026-01-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -6642,7 +6642,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Quarta tranche, row 7, tabellare dal 2026-10-01",
                   "quote": "1534,12\n\n40,80\n\n1574,92"
                 },
-                "transformation": "Use the printed PMI tabellare 1574,92 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. The row 7 continuation is broken across PDF pages 11 and 12; the final total also appears in the p. 10 regime table.",
+                "transformation": "Use the printed PMI tabellare 1574,92 from 2026-10-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. The row 7 continuation is broken across PDF pages 11 and 12; the final total also appears in the p. 10 regime table.",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -6893,7 +6893,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Prima tranche, row 6, tabellare dal 2024-03-01",
                   "quote": "6 1511,80 52,47 1564,27"
                 },
-                "transformation": "Use the printed PMI tabellare 1564,27 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1564,27 from 2024-03-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -6924,7 +6924,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Seconda tranche, row 6, tabellare dal 2025-01-01",
                   "quote": "6 1564,27 47,70 1611,97"
                 },
-                "transformation": "Use the printed PMI tabellare 1611,97 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1611,97 from 2025-01-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -6955,7 +6955,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Terza tranche, row 6, tabellare dal 2026-01-01",
                   "quote": "6 1611,97 38,16 1650,13"
                 },
-                "transformation": "Use the printed PMI tabellare 1650,13 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1650,13 from 2026-01-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -6986,7 +6986,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Quarta tranche, row 6, tabellare dal 2026-10-01",
                   "quote": "6 1650,13 43,88 1694,01"
                 },
-                "transformation": "Use the printed PMI tabellare 1694,01 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1694,01 from 2026-10-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -7237,7 +7237,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Prima tranche, row 5, tabellare dal 2024-03-01",
                   "quote": "5 1584,71 55 1639,71"
                 },
-                "transformation": "Use the printed PMI tabellare 1639,71 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1639,71 from 2024-03-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -7268,7 +7268,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Seconda tranche, row 5, tabellare dal 2025-01-01",
                   "quote": "5 1639,71 50 1689,71"
                 },
-                "transformation": "Use the printed PMI tabellare 1689,71 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1689,71 from 2025-01-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -7299,7 +7299,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Terza tranche, row 5, tabellare dal 2026-01-01",
                   "quote": "5 1689,71 40 1729,71"
                 },
-                "transformation": "Use the printed PMI tabellare 1729,71 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1729,71 from 2026-01-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -7330,7 +7330,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Quarta tranche, row 5, tabellare dal 2026-10-01",
                   "quote": "5 1729,71 46 1775,71"
                 },
-                "transformation": "Use the printed PMI tabellare 1775,71 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1775,71 from 2026-10-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -7581,7 +7581,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Prima tranche, row 4, tabellare dal 2024-03-01",
                   "quote": "4 1646,70 57,15 1703,85"
                 },
-                "transformation": "Use the printed PMI tabellare 1703,85 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1703,85 from 2024-03-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -7612,7 +7612,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Seconda tranche, row 4, tabellare dal 2025-01-01",
                   "quote": "4 1703,85 51,96 1755,81"
                 },
-                "transformation": "Use the printed PMI tabellare 1755,81 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1755,81 from 2025-01-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -7643,7 +7643,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Terza tranche, row 4, tabellare dal 2026-01-01",
                   "quote": "4 1755,81 41,56 1797,37"
                 },
-                "transformation": "Use the printed PMI tabellare 1797,37 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1797,37 from 2026-01-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -7674,7 +7674,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Quarta tranche, row 4, tabellare dal 2026-10-01",
                   "quote": "4 1797,37 47,80 1845,17"
                 },
-                "transformation": "Use the printed PMI tabellare 1845,17 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1845,17 from 2026-10-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -7925,7 +7925,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Prima tranche, row 3, tabellare dal 2024-03-01",
                   "quote": "3 1755,94 60,94 1816,88"
                 },
-                "transformation": "Use the printed PMI tabellare 1816,88 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1816,88 from 2024-03-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -7956,7 +7956,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Seconda tranche, row 3, tabellare dal 2025-01-01",
                   "quote": "3 1816,88 55,40 1872,28"
                 },
-                "transformation": "Use the printed PMI tabellare 1872,28 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1872,28 from 2025-01-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -7987,7 +7987,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Terza tranche, row 3, tabellare dal 2026-01-01",
                   "quote": "3 1872,28 44,32 1916,60"
                 },
-                "transformation": "Use the printed PMI tabellare 1916,60 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1916,60 from 2026-01-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -8018,7 +8018,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Quarta tranche, row 3, tabellare dal 2026-10-01",
                   "quote": "3 1916,60 50,97 1967,57"
                 },
-                "transformation": "Use the printed PMI tabellare 1967,57 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 1967,57 from 2026-10-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -8269,7 +8269,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Prima tranche, row 2, tabellare dal 2024-03-01",
                   "quote": "2 2016,41 69,98 2086,39"
                 },
-                "transformation": "Use the printed PMI tabellare 2086,39 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 2086,39 from 2024-03-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -8300,7 +8300,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Seconda tranche, row 2, tabellare dal 2025-01-01",
                   "quote": "2 2086,39 63,62 2150,01"
                 },
-                "transformation": "Use the printed PMI tabellare 2150,01 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 2150,01 from 2025-01-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -8331,7 +8331,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Terza tranche, row 2, tabellare dal 2026-01-01",
                   "quote": "2 2150,01 50,90 2200,91"
                 },
-                "transformation": "Use the printed PMI tabellare 2200,91 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 2200,91 from 2026-01-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -8362,7 +8362,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Quarta tranche, row 2, tabellare dal 2026-10-01",
                   "quote": "2 2200,91 58,53 2259,44"
                 },
-                "transformation": "Use the printed PMI tabellare 2259,44 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 2259,44 from 2026-10-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -8613,7 +8613,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Prima tranche, row 1, tabellare dal 2024-03-01",
                   "quote": "1 2150,70 74,64 2225,34"
                 },
-                "transformation": "Use the printed PMI tabellare 2225,34 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 2225,34 from 2024-03-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -8644,7 +8644,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Seconda tranche, row 1, tabellare dal 2025-01-01",
                   "quote": "1 2225,34 67,86 2293,20"
                 },
-                "transformation": "Use the printed PMI tabellare 2293,20 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 2293,20 from 2025-01-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -8675,7 +8675,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Terza tranche, row 1, tabellare dal 2026-01-01",
                   "quote": "1 2293,20 54,29 2347,49"
                 },
-                "transformation": "Use the printed PMI tabellare 2347,49 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 2347,49 from 2026-01-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -8706,7 +8706,7 @@
                   "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Quarta tranche, row 1, tabellare dal 2026-10-01",
                   "quote": "1 2347,49 62,43 2409,92"
                 },
-                "transformation": "Use the printed PMI tabellare 2409,92 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "transformation": "Use the printed PMI tabellare 2409,92 from 2026-10-01 until the next tranche; employer selects subsector lapidei_pmi. The artisan salary remains the default. ",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -9495,7 +9495,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "8358664536cf4ca45fd7180c4e291bff6bc6e932ba3c2b98dccaee747b0c399b",
+    "source_hash": "18bd84a2271a3d50fa43411cfda1049bf8b4409b1b854c9a051e804233dcbe23",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
