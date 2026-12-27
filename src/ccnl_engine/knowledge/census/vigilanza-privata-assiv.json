@@ -1909,6 +1909,26 @@
         "limitations": [],
         "rules": []
       }
+    },
+    {
+      "id": "one_off_gpg_2023_2025",
+      "institute": "one_off",
+      "variant": "gpg_2023_2025",
+      "source": {
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "section": "UNA TANTUM GPG; one-off 2 December 2024, clauses 2-6"
+      },
+      "discriminant": "GPG employed 30 May 2023; instalments September 2023, 2024 and 2025",
+      "rule": "",
+      "calculation": "Level 4 EUR 135 in September 2023 and 2024, EUR 130 in September 2025, subject to signed eligibility and contractor-transfer settlement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement signed 2 December 2024 conditions, part time scaling and contractor-transfer settlement; do not infer payment from table alone",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
     }
   ]
 }

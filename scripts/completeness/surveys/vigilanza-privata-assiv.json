@@ -42,6 +42,12 @@
       "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e",
       "version": "Signed renewal of 30 May 2023, replacement shared clauses, CNEL deposit 229029, 43 PDF pages",
       "signed_on": "2023-05-30"
+    },
+    {
+      "url": "https://www.cnel.it/Archivio-Contratti",
+      "sha256": "07e58eb1af9394264d6736ee1da2e2e50f8ce7425743a77eec6bb8b6e57f6c83",
+      "version": "Signed one-off, 2 December 2024, CNEL deposit 219336, GPG section",
+      "signed_on": "2024-12-02"
     }
   ],
   "institutes": [
@@ -1055,6 +1061,17 @@
       "quote": "sospensione della retribuzione e dal servizio da uno a sei giorni.",
       "requirement_ids": [
         "disciplinary_suspension_six_days"
+      ]
+    },
+    {
+      "id": "one_off",
+      "variant": "gpg_2023_2025",
+      "clause": "2023 UNA TANTUM GPG; 2 December 2024 clauses 2-6",
+      "text": 7,
+      "page": 1,
+      "quote": "La prima e seconda tranche di euro 135 (peri lavoratori inquadrati al 4\nlivello da riparametrarsi per gli altri livelli d'inguadramento e per i\n\nlavoratori part time)",
+      "requirement_ids": [
+        "one_off_gpg_2023_2025"
       ]
     }
   ],
