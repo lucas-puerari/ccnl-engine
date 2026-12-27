@@ -36,6 +36,9 @@ def test_office_leave_has_no_pay_or_ferie_but_keeps_service() -> None:
     )
     (ferie,) = [b for b in result.leave_balances if b.bucket is LeaveBucket.FERIE]
     assert ferie.accrued == Decimal(0)
+    assert result.closing_state is not None
+    (thirteenth,) = result.closing_state.accrual.extra_month_windows
+    assert thirteenth.matured == Decimal(0)
     assert not any(i.code == "leave_in_seniority" for i in result.issues)
     (absence,) = (d for d in result.decisions if d.capability == "absence")
     assert absence.amount == -Decimal("1644.73")

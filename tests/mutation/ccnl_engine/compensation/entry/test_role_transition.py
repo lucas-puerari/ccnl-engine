@@ -72,6 +72,14 @@ def test_immediate_i_passage_does_not_need_a_level_start() -> None:
     )
 
 
+def test_a_role_for_another_stated_level_does_not_change_its_rule() -> None:
+    """The selected H worker does not activate the I-to-H passage."""
+    worker = _worker(frozenset({"produzione_aiuto_esecutivo"}), None)
+    selected = with_role_transitions(_CCNL, worker, date(2028, 12, 1))
+    assert selected.level_by_code("I").transition_to is None
+    assert selected.level_by_code("H").transition_to is None
+
+
 def test_missing_start_and_conflicting_jobs_cannot_be_priced() -> None:
     """No provisional minimum when the job or tenure cannot be selected."""
     worker = _worker(frozenset({"carrellista_logistica"}), None)
