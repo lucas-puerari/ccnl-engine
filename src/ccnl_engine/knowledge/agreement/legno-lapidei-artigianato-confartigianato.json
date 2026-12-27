@@ -128,7 +128,7 @@
       },
       {
         "kind": "info",
-        "text": "SENIORITY: increments every two years, five at most. The amounts that rose on 1 January 2025 are those of the increments that mature from that date. Level F has none: \"in quanto la stessa è transitoria\" (2014 text, art. 45, PDF p. 42)."
+        "text": "SENIORITY: increments every two years, five at most. The amounts that rose on 1 January 2025 are those of the increments that mature from that date. Level F has none: \"in quanto la stessa è transitoria\" (2014 text, art. 45, PDF p. 42). WOOD art. 45 pp. 42–43 counts only service after the eighteenth birthday and keeps the euro value of already matured steps on promotion: the caller must state months of eligible service (not all employment months) and the old steps in SeniorityFact.earned. STONE art. 45 bis pp. 44–45 instead reprices matured steps at the new level on promotion; the shared priced_at_maturation series does not yet do this, so promoted stone pay must be reconciled against the new-level step amount. The 2024 renewal pp. 4–5 adds EUR 5 only to the LAST step of a worker already at the maximum on 31 December 2024: state the five documented old steps as SeniorityFact.earned(count=5, monthly=Decimal('46.480')) for wood D or monthly=Decimal('38.75') for stone 5, plus a non-absorbable IndividualElement('scatto_maxed_2024', Decimal(5)) for this cohort alone. This is not a EUR 5 increase to each step: EUR 46.48 to EUR 51.48 wood D / EUR 38.75 to EUR 43.75 stone 5, +EUR 5 monthly and +EUR 65 over thirteen payments. Do not assign this cohort amount without documentation of the five steps as of the cutoff."
       },
       {
         "kind": "info",
@@ -258,38 +258,6 @@
     "readiness": "exploratory",
     "verified_cases": 0,
     "reviews": [
-      {
-        "id": "2026-12-27-ai-wood-stone-probation-thirteenth",
-        "date": "2026-12-27",
-        "reviewer": "gpt-6-sol",
-        "reviewer_kind": "ai",
-        "scope": "2014 arts. 47 and 47 bis, PDF p. 45, read in full; probation exit versus confirmed probation and pro-rata Christmas pay.",
-        "outcome": "confirmed",
-        "sources": [],
-        "findings": [
-          "The signed words 'non in prova' deny a strict entitlement on exit in probation; the other program agreements pay it anyway. Declared worker-favourable program reading retained: wood D EUR 136.64 and stone 5 EUR 143.23 for one full month, versus zero on the strict reading. Confirmed probation counts under both clauses."
-        ],
-        "checked": [
-          "coverage.notes.5",
-          "parameters.additional_months"
-        ]
-      },
-      {
-        "id": "2026-12-27-ai-wood-stone-discontinuous-threshold",
-        "date": "2026-12-27",
-        "reviewer": "gpt-6-sol",
-        "reviewer_kind": "ai",
-        "scope": "2014 art. 38 pp. 36–37, including the clarification about loss of discontinuous character and the unprinted 60-hour conversion.",
-        "outcome": "confirmed",
-        "sources": [],
-        "findings": [
-          "Normal 50 hours, or 60 only for a qualifying resident guard; hours over that limit earn 28% on global hourly pay. The signed conversion 217.5/174 is for 50 hours only; a 60/40 scaling is declared, not quoted. EUR 12.06 for one excess D hour, EUR 409.93 difference between proportional 60 and 50 hour monthly minimum."
-        ],
-        "checked": [
-          "coverage.notes.4",
-          "work_rules.subsector_rules"
-        ]
-      },
       {
         "id": "2026-10-18-ai-accrual-rule",
         "date": "2026-10-18",
@@ -2042,6 +2010,54 @@
           "Wood says 'lavoro straordinario festivo notturno 60%'; previously night-holiday overtime without a caller multiplier was blocked, while a caller using the holiday overtime 50% would get EUR 14.14. One D hour in January 2026 now earns EUR 15.08 (EUR 1,639.71 / 174). Stone has no combined night-festivo band and still requires a caller multiplier; 1.50 gives EUR 14.82 at level 5."
         ],
         "sources": []
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-seniority-age-promotion-max",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2014 arts. 45 and 45 bis pp. 42–45 and signed 2024 renewal pp. 4–5; eligibility after age eighteen, different promotion repricing, and five-step cutoff cohort. Stone promotion remains uncorrected in the shared rule.",
+        "outcome": "confirmed",
+        "sources": [],
+        "findings": [
+          "Wood keeps the monetary amount of old steps, stone reprices old steps at the promoted level. A wood hire before age 18 must state eligible months separately. The already-maxed cohort receives EUR 5 on the last step only: old wood D EUR 46.48 to EUR 51.48, old stone 5 EUR 38.75 to EUR 43.75; +EUR 65 over thirteen pays. The shared rule still needs a stone promotion fix."
+        ],
+        "checked": [
+          "coverage.notes.6",
+          "parameters.seniority_increments"
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-probation-thirteenth",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2014 arts. 47 and 47 bis, PDF p. 45, read in full; probation exit versus confirmed probation and pro-rata Christmas pay.",
+        "outcome": "confirmed",
+        "sources": [],
+        "findings": [
+          "The signed words 'non in prova' deny a strict entitlement on exit in probation; the other program agreements pay it anyway. Declared worker-favourable program reading retained: wood D EUR 136.64 and stone 5 EUR 143.23 for one full month, versus zero on the strict reading. Confirmed probation counts under both clauses."
+        ],
+        "checked": [
+          "coverage.notes.5",
+          "parameters.additional_months"
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-discontinuous-threshold",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2014 art. 38 pp. 36–37, including the clarification about loss of discontinuous character and the unprinted 60-hour conversion.",
+        "outcome": "confirmed",
+        "sources": [],
+        "findings": [
+          "Normal 50 hours, or 60 only for a qualifying resident guard; hours over that limit earn 28% on global hourly pay. The signed conversion 217.5/174 is for 50 hours only; a 60/40 scaling is declared, not quoted. EUR 12.06 for one excess D hour, EUR 409.93 difference between proportional 60 and 50 hour monthly minimum."
+        ],
+        "checked": [
+          "coverage.notes.4",
+          "work_rules.subsector_rules"
+        ]
       }
     ]
   },
@@ -9150,7 +9166,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "4118ab4f1cd51d33d054719fddb282cac3b3d96dd2f999e6ee9eee648d413bfd",
+    "source_hash": "1ac225d73f3ad78110f114e0177a30af8c920760dabe8a0aa7f2c8c73abd2114",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
