@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "eb01a449f27acf246300090aba310e1c2b5c6111d9a73d73acc72d6a377b3ee0",
+    "source_hash": "592318121b32277026b353f16e339cf7e5ec750da8577b60dad8f56c1afcd584",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2787,6 +2787,16 @@
         {
           "service_months_min": 121,
           "annual_days": "25"
+        },
+        {
+          "service_months_min": 12,
+          "annual_days": "22",
+          "role": "abi_3a4"
+        },
+        {
+          "service_months_min": 12,
+          "annual_days": "26",
+          "role": "quadro"
         }
       ],
       "provenance": {
@@ -2801,18 +2811,18 @@
             "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
           },
           "page": "153",
-          "section": "Art. 60 c. 2",
-          "quote": "con oltre 10 anni di anzianità giorni 25 lavorativi; da oltre 5 e sino a 10 anni di anzianità giorni 22 lavorativi"
+          "section": "Art. 60 cc. 2-3",
+          "quote": "il periodo annuale di ferie è fissato in 26 giorni."
         },
         "extraction": {
           "method": "manual",
-          "extraction_timestamp": "2026-12-27T17:20:25+01:00",
+          "extraction_timestamp": "2026-12-27T17:26:27+01:00",
           "verification_status": "verified",
           "verified_by": "gpt-6-sol",
-          "verified_at": "2026-12-27T17:20:25+01:00",
-          "review_id": "2026-12-27-gpt-6-sol-leave-tenure"
+          "verified_at": "2026-12-27T17:26:27+01:00",
+          "review_id": "2026-12-27-gpt-6-sol-leave-categories"
         },
-        "transformation": "Apply 22 days after more than 60 completed service months and 25 after more than 120; at exactly 60 or 120 the previous tier applies. The 3A4 first-year and quadri exceptions are still open."
+        "transformation": "Apply a distinct 22-day tier for 3A4 and a 26-day tier for quadri after twelve months of service, only where the corresponding role is stated. DECLARED READING: the text changes entitlement at the next calendar year rather than twelve completed months; for a December hire the unsupported January to November window costs 2 days (EUR 198.06 at the illustrative 3A1 daily rate) for 3A4, or six days for a quadro (EUR 594.17 at the illustrative 3A1 daily rate). First-year quadro accrual (2 days a month, max 20) remains open."
       },
       "ferie_accrual": {
         "month_credit": "whole_month",
@@ -4562,6 +4572,29 @@
         ],
         "findings": [
           "Five open census rows now point to their signed clauses. None was claimed implemented; sickness, maternity, paternity and employer long-term-care funding still need payroll tests."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-leave-categories",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules",
+          "census.annual_leave_areas",
+          "census.annual_leave_quadri"
+        ],
+        "scope": "Compared area 3A4 and quadri leave bands with signed art. 60 cc. 2-3 at 2026-12-27T17:26:27+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Explicit-role leave tiers now distinguish 3A4 and quadri after twelve completed months. Neither census row is closed: first-year and next-calendar-year boundaries cannot be expressed with this tier mechanism."
         ],
         "outcome": "flagged"
       }

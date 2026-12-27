@@ -24,6 +24,16 @@ def test_leave_tiers_start_only_after_five_and_ten_years() -> None:
     assert days == [Decimal(20), Decimal(22), Decimal(22), Decimal(25)]
 
 
+def test_area_four_and_quadri_have_their_own_leave_band() -> None:
+    """Art. 60 cc. 2-3, p. 153: after two years 3A4 gets 22, QD gets 26 days."""
+    work = load_ccnl("bancari-abi").work_rules
+    assert work is not None and work.leave_rules is not None
+    leave = work.leave_rules
+    assert leave.annual_days(24, date(2026, 3, 31), frozenset({"abi_3a4"})) == 22
+    assert leave.annual_days(24, date(2026, 3, 31), frozenset({"quadro"})) == 26
+    assert leave.annual_days(24, date(2026, 3, 31)) == 20
+
+
 def test_a_full_march_of_ferie_left_at_termination() -> None:
     """3A1: 20/12 days * (13 * 2742.34 / 360) = EUR 165.05."""
     result = commercio_run(

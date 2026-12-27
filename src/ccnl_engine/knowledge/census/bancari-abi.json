@@ -15,7 +15,7 @@
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Signed art. 60 c. 2, PDF p. 153: \"22 giorni per le lavoratrici/lavoratori inquadrati nella 39 area professionale, 4° livello retributivo\". Strict service boundaries corrected and tested; 3A4 first-year exception still missing."
+      "remediation": "Signed art. 60 cc. 2-3, PDF p. 153: \"dall’anno successivo a quello in cui è avvenuta l’assunzione\"; the 3A4 22 days and quadro 26 days are now role-gated after twelve service months, but the calendar-year switch and first-year quadro 2 days per month (maximum 20) remain unsupported. Require correct role input and boundary tests."
     },
     {
       "id": "annual_leave_employer_recall_expenses",
@@ -88,9 +88,9 @@
       "discriminant": "quadri",
       "rule": "ccnl/bancari-abi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Art. 60 c. 3, signed PDF p. 153: \"il periodo annuale di ferie è fissato in 26 giorni.\". Add QD1-QD4 26 days and first-year accrual; bundle only has area tiers. Collect test."
+      "remediation": "Signed art. 60 cc. 2-3, PDF p. 153: \"dall’anno successivo a quello in cui è avvenuta l’assunzione\"; the 3A4 22 days and quadro 26 days are now role-gated after twelve service months, but the calendar-year switch and first-year quadro 2 days per month (maximum 20) remain unsupported. Require correct role input and boundary tests."
     },
     {
       "id": "annual_leave_sickness_absence",
