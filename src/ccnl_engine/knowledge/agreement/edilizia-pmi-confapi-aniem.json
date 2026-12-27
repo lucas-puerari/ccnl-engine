@@ -74,7 +74,7 @@
       {
         "kind": "info",
         "capability": "base_salary",
-        "text": "APPRENTICESHIP (Art. 94 F to I, PDF pp. 163-165), contracts signed from 1 April 2024. Operai: group 1 60 months to levels 4 and 5 and group 2 51 months to level 3, on the pay of level 3; group 4 36 months and group 3 48 months to level 2, on level 2 (both reach it: Apprentice.track names the group 3; without it the shorter runs). Impiegati: levels 2 and 3 as group 3, levels 4 and 5 as group 2, levels 6 and 7 as group 1. Specialist: 54, 45 and 42 months at 78, 80 and 86% by year, then 91 and 96%, named by the caller. The rates are on the minimo, the contingenza, the ITS, the EVR and the 4.95% (Art. 94 G; the EVR though Art. 39 keeps it out of the other institutes); mensa, trasporto and the allowances by role whole. The semesters of the same training with another firm are stated in Apprentice.prior_periods. A contract signed before 1 April 2024 keeps the earlier pay (letter S, PDF p. 169): the signed accord of 12 November 2014, Art. 94 (PDF pp. 26-30), 75, 85, 87 and 95% by semester to level 2 and 80, 83, 85, 87, 90 and 95% to levels 3 to 7, on the pay of the level of destination, at most 24 and 36 months: the last ends in March 2027 but for the suspensions. The caller names it (track contratto_ante_aprile_2024_livello_2 or contratto_ante_aprile_2024): the engine does not know the date of the signature, and without the name the run pays the tracks of 2024, 174.09 a month less at level 3 and 384.91 at level 5 in the 31st month. First and third level (Art. 94, PDF p. 161): left to further accords, no track. Before this reading an operaio bound for level 3 had the pay of level 2: at 74% 106.77 a month less in 2026."
+        "text": "APPRENTICESHIP (Art. 94 F to I, PDF pp. 163-165), contracts signed from 1 April 2024. Operai: group 1 60 months to levels 4 and 5 and group 2 51 months to level 3, on the pay of level 3; group 4 36 months and group 3 48 months to level 2, on level 2 (both reach it: Apprentice.track names the group 3; without it the shorter runs). Impiegati: levels 2 and 3 as group 3, levels 4 and 5 as group 2, levels 6 and 7 as group 1. Specialist: 54, 45 and 42 months at 78, 80 and 86% by year, then 91 and 96%, named by the caller. The rates are on the minimo, the contingenza, the ITS, the EVR and the 4.95% (Art. 94 G; the EVR though Art. 39 keeps it out of the other institutes); mensa, trasporto and the allowances by role whole. The semesters of the same training with another firm are stated in Apprentice.prior_periods. A contract signed before 1 April 2024 keeps the earlier pay (letter S, PDF p. 169): the signed accord of 12 November 2014, Art. 94 (PDF pp. 26-30), 75, 85, 87 and 95% by semester to level 2 and 80, 83, 85, 87, 90 and 95% to levels 3 to 7, on the pay of the level of destination, at most 24 and 36 months: the last ends in March 2027 but for the suspensions. The caller names it (track contratto_ante_aprile_2024_livello_2 or contratto_ante_aprile_2024): a run whose employment started before 1 April 2024 asks for it (signed_before); with no start stated it pays the tracks of 2024, 174.09 a month less at level 3 and 384.91 at level 5 in the 31st month. The earlier rules also give those contracts a probation of 35 working days, a resignation with 10, 20 and 30 working days in the first, second and later years, and 30 working days at the end of the training: the run does not hold them, and uses the notice of 2025. First and third level (Art. 94, PDF p. 161): left to further accords, no track. Before this reading an operaio bound for level 3 had the pay of level 2: at 74% 106.77 a month less in 2026."
       },
       {
         "kind": "source",
@@ -980,10 +980,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-27T05:09:08Z",
+              "extraction_timestamp": "2026-12-27T05:23:32Z",
               "effective_from": "2025-04-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-27T05:09:08Z",
+              "verified_at": "2026-12-27T05:23:32Z",
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
             }
@@ -1075,10 +1075,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2025-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
@@ -1332,10 +1332,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-27T05:09:08Z",
+            "extraction_timestamp": "2026-12-27T05:23:32Z",
             "effective_from": "2025-04-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-27T05:09:08Z",
+            "verified_at": "2026-12-27T05:23:32Z",
             "verification_status": "verified",
             "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
           }
@@ -1359,10 +1359,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-27T05:09:08Z",
+            "extraction_timestamp": "2026-12-27T05:23:32Z",
             "effective_from": "2025-04-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-27T05:09:08Z",
+            "verified_at": "2026-12-27T05:23:32Z",
             "verification_status": "verified",
             "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
           }
@@ -2070,10 +2070,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2024-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
@@ -2170,10 +2170,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2024-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
@@ -2255,10 +2255,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2024-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
@@ -2352,10 +2352,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2024-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
@@ -2448,10 +2448,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2024-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
@@ -2549,10 +2549,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2024-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
@@ -2655,10 +2655,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2024-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
@@ -2757,10 +2757,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2024-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
@@ -2854,10 +2854,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2024-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
@@ -2945,10 +2945,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2024-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
@@ -3016,15 +3016,16 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2014-11-12",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
       },
       "named_only": true,
+      "signed_before": "2024-04-01",
       "description": "Contratti di apprendistato professionalizzante stipulati prima del 1 aprile 2024: percentuali della retribuzione del livello di destinazione (Art. 94 del rinnovo 12 novembre 2014)."
     },
     {
@@ -3103,15 +3104,16 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2014-11-12",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
       },
       "named_only": true,
+      "signed_before": "2024-04-01",
       "description": "Contratti di apprendistato professionalizzante stipulati prima del 1 aprile 2024: percentuali della retribuzione del livello di destinazione (Art. 94 del rinnovo 12 novembre 2014)."
     }
   ],
@@ -5720,10 +5722,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-27T05:09:08Z",
+                "extraction_timestamp": "2026-12-27T05:23:32Z",
                 "effective_from": "2025-04-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-27T05:09:08Z",
+                "verified_at": "2026-12-27T05:23:32Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
               }
@@ -5752,10 +5754,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-27T05:09:08Z",
+                "extraction_timestamp": "2026-12-27T05:23:32Z",
                 "effective_from": "2025-04-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-27T05:09:08Z",
+                "verified_at": "2026-12-27T05:23:32Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
               }
@@ -5850,10 +5852,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2025-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
@@ -5882,10 +5884,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-27T05:09:08Z",
+                "extraction_timestamp": "2026-12-27T05:23:32Z",
                 "effective_from": "2025-04-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-27T05:09:08Z",
+                "verified_at": "2026-12-27T05:23:32Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
               }
@@ -5902,7 +5904,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
     "verification_status": "verified",
-    "source_hash": "0fed3d4a6c66ab4778a46e49771b739db62e418c552981bd14d915de7d7a831a",
+    "source_hash": "81ee5a77626dc3f13d357f5501461b50a69c06008299b740b0939dacd0d671da",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -7935,10 +7937,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-27T05:09:08Z",
+              "extraction_timestamp": "2026-12-27T05:23:32Z",
               "effective_from": "2025-04-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-27T05:09:08Z",
+              "verified_at": "2026-12-27T05:23:32Z",
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
             }
@@ -7967,10 +7969,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2025-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
@@ -8915,10 +8917,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2025-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
@@ -8942,14 +8944,14 @@
           "section": "Arts. 33 and 72 Trattamento di fine rapporto",
           "quote": "la retribuzione da prendere in considerazione agli effetti del trattamento di fine rapporto è costituita esclusivamente dai seguenti elementi: [...] la retribuzione valevole agli effetti del trattamento di fine rapporto è computata secondo il criterio indicato nel 2° comma del citato art. 2120 cod. civ.:"
         },
-        "transformation": "Both lists are closed and name neither the overtime nor the premiums of Arts. 19 and 54.",
+        "transformation": "Both lists are closed and name neither the overtime nor the premiums of Arts. 19 and 54, nor the leave not taken. Art. 33 says esclusivamente; the print of 2025 lost the words in Art. 72 (impiegati), which the CCNL of 1 July 2008 (CNEL 1099) has: Dal 1 luglio 1983 la retribuzione [...] è costituita esclusivamente dai seguenti elementi.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2025-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
@@ -9053,10 +9055,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2025-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
@@ -9083,10 +9085,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2025-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
@@ -9116,10 +9118,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-27T05:09:08Z",
+            "extraction_timestamp": "2026-12-27T05:23:32Z",
             "effective_from": "2025-04-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-27T05:09:08Z",
+            "verified_at": "2026-12-27T05:23:32Z",
             "verification_status": "verified",
             "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
           }
@@ -9148,10 +9150,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2025-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
@@ -9178,10 +9180,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2025-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
@@ -9219,10 +9221,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-27T05:09:08Z",
+            "extraction_timestamp": "2026-12-27T05:23:32Z",
             "effective_from": "2025-04-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-27T05:09:08Z",
+            "verified_at": "2026-12-27T05:23:32Z",
             "verification_status": "verified",
             "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
           }
@@ -9260,10 +9262,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-27T05:09:08Z",
+            "extraction_timestamp": "2026-12-27T05:23:32Z",
             "effective_from": "2025-04-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-27T05:09:08Z",
+            "verified_at": "2026-12-27T05:23:32Z",
             "verification_status": "verified",
             "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
           }

@@ -109,9 +109,12 @@
         "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_a_contract_of_the_pmi_signed_before_april_2024[3 operaio-contratto_ante_aprile_2024-0-1557.83]",
         "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_a_contract_of_the_pmi_signed_before_april_2024[3 operaio-contratto_ante_aprile_2024-30-1847.99]",
         "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_a_contract_of_the_pmi_signed_before_april_2024[3 operaio-contratto_ante_aprile_2024-36-1944.71]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_a_contract_of_the_pmi_signed_before_april_2024[5 impiegato-contratto_ante_aprile_2024-30-2058.81]"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_a_contract_of_the_pmi_signed_before_april_2024[5 impiegato-contratto_ante_aprile_2024-30-2058.81]",
+        "tests/mutation/ccnl_engine/apprenticeship/cohort/test_validators.py::test_an_older_contract_names_its_track[2-contratto_ante_aprile_2024_livello_2]",
+        "tests/mutation/ccnl_engine/apprenticeship/cohort/test_validators.py::test_an_older_contract_names_its_track[3-contratto_ante_aprile_2024]",
+        "tests/mutation/ccnl_engine/apprenticeship/cohort/test_validators.py::test_an_older_contract_names_its_track[7-contratto_ante_aprile_2024]"
       ],
-      "remediation": "Recheck Art. 94 S (PDF p. 169) and Art. 94 of the accord of 12 November 2014 (PDF pp. 26-30). The caller names the track."
+      "remediation": "Recheck Art. 94 S (PDF p. 169) and Art. 94 of the accord of 12 November 2014 (PDF pp. 26-30). The caller names the track; a hire before 1 April 2024 without it is refused. Probation and notice of those contracts are declared in the coverage note, not computed."
     },
     {
       "id": "base_salary_apprentice_prior_employer_semester",

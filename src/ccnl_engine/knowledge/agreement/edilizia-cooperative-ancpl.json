@@ -1670,10 +1670,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-27T05:09:08Z",
+              "extraction_timestamp": "2026-12-27T05:23:32Z",
               "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-27T05:09:08Z",
+              "verified_at": "2026-12-27T05:23:32Z",
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
             }
@@ -1759,10 +1759,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2025-02-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
         }
@@ -2021,10 +2021,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-27T05:09:08Z",
+            "extraction_timestamp": "2026-12-27T05:23:32Z",
             "effective_from": "2025-02-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-27T05:09:08Z",
+            "verified_at": "2026-12-27T05:23:32Z",
             "verification_status": "verified",
             "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
           }
@@ -2047,10 +2047,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-27T05:09:08Z",
+            "extraction_timestamp": "2026-12-27T05:23:32Z",
             "effective_from": "2025-02-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-27T05:09:08Z",
+            "verified_at": "2026-12-27T05:23:32Z",
             "verification_status": "verified",
             "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
           }
@@ -2903,10 +2903,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2019-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
         }
@@ -2993,10 +2993,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2019-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
         }
@@ -6021,10 +6021,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-27T05:09:08Z",
+                "extraction_timestamp": "2026-12-27T05:23:32Z",
                 "effective_from": "2025-02-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-27T05:09:08Z",
+                "verified_at": "2026-12-27T05:23:32Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
               }
@@ -6052,10 +6052,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-27T05:09:08Z",
+                "extraction_timestamp": "2026-12-27T05:23:32Z",
                 "effective_from": "2026-03-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-27T05:09:08Z",
+                "verified_at": "2026-12-27T05:23:32Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
               }
@@ -6083,10 +6083,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-6",
-                "extraction_timestamp": "2026-12-27T05:09:08Z",
+                "extraction_timestamp": "2026-12-27T05:23:32Z",
                 "effective_from": "2027-03-01",
                 "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-27T05:09:08Z",
+                "verified_at": "2026-12-27T05:23:32Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
               }
@@ -6198,10 +6198,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2025-02-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
         }
@@ -6215,7 +6215,7 @@
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/212523",
     "verification_status": "unverified",
-    "source_hash": "308801bfb727f78da16121cb2a07fc0562c8dceb406e79d7af4399d79b052572",
+    "source_hash": "b643a72dd71ef97e2b51b764fe919bf07d19833b6a351f40f0b4ed4105b7259d",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -7333,10 +7333,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-27T05:09:08Z",
+              "extraction_timestamp": "2026-12-27T05:23:32Z",
               "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-27T05:09:08Z",
+              "verified_at": "2026-12-27T05:23:32Z",
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
             }
@@ -7378,10 +7378,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-27T05:09:08Z",
+              "extraction_timestamp": "2026-12-27T05:23:32Z",
               "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-27T05:09:08Z",
+              "verified_at": "2026-12-27T05:23:32Z",
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
             }
@@ -8535,10 +8535,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2022-03-03",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
         }
@@ -8995,10 +8995,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-27T05:09:08Z",
+              "extraction_timestamp": "2026-12-27T05:23:32Z",
               "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-27T05:09:08Z",
+              "verified_at": "2026-12-27T05:23:32Z",
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
             }
@@ -9026,10 +9026,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2025-02-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
         }
@@ -9074,10 +9074,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2025-02-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
         }
@@ -9104,10 +9104,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2025-02-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
         }
@@ -9211,10 +9211,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2025-02-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
         }
@@ -9241,10 +9241,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2022-10-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
         }
@@ -9273,10 +9273,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-27T05:09:08Z",
+            "extraction_timestamp": "2026-12-27T05:23:32Z",
             "effective_from": "2025-02-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-27T05:09:08Z",
+            "verified_at": "2026-12-27T05:23:32Z",
             "verification_status": "verified",
             "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
           }
@@ -9305,10 +9305,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2022-03-03",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
         }
@@ -9334,10 +9334,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2025-02-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
         }
@@ -9378,10 +9378,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-27T05:09:08Z",
+            "extraction_timestamp": "2026-12-27T05:23:32Z",
             "effective_from": "2025-02-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-27T05:09:08Z",
+            "verified_at": "2026-12-27T05:23:32Z",
             "verification_status": "verified",
             "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
           }
@@ -9410,10 +9410,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2019-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
         }
@@ -9504,10 +9504,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2019-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
         }
@@ -9533,10 +9533,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2019-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
         }
@@ -9627,10 +9627,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2019-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
         }
@@ -9718,10 +9718,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "extraction_timestamp": "2026-12-27T05:23:32Z",
           "effective_from": "2019-04-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-27T05:09:08Z",
+          "verified_at": "2026-12-27T05:23:32Z",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-rights"
         }
