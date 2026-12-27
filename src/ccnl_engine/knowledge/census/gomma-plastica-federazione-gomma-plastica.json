@@ -354,7 +354,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_rubber_result_substitute_text.py::test_annex_one_all_ten_monthly_amounts"
       ],
-      "remediation": ""
+      "remediation": "Art. 24 cc. 5-6, base PDF p. 52: at most 100 employees with no prior result/production negotiation receive the Annex 1 substitute; the separate three-year no-result-bargaining condition of c. 6 first applies from 1 January 2022 (Chiarimento p. 57). The Annex p. 99 states ten distinct monthly amounts, I EUR 30 through Q EUR 51: the reader's I-only printout was not the whole model. H EUR 33 rather than I EUR 30, conditional EUR 3 more monthly. DECLARED worker-favourable default when no company-bargaining facts are given pays the substitute; alternative with a stated result premium cannot also pay it. Pending: distinguish c. 5 and c. 6 eligibility for employers above 100 in 2020-2021 (potential H EUR 33 instead of EUR 0), and exclude the substitute from apprentice pay per R25 Art. 2 c. 7 p. 19; do not assume those cohorts are resolved."
     },
     {
       "id": "bonus_pdr_substitute_levels",

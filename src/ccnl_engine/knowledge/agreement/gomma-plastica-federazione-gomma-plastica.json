@@ -1032,8 +1032,9 @@
         "independence": "same_process",
         "scope": "Compared at 2026-12-27T14:09:38+01:00 with signed base Art. 24 p. 52, All. 1 p. 99, Arts. 19 and 57 pp. 45 and 87, and 2025 renewal Art. 24 p. 32.",
         "checked": [
-          "levels.fixed_allowances[GP_PDR_SOSTITUTIVO]",
-          "work_rules.time_supplements.hourly_base_excluded"
+          "levels[*].fixed_allowances[GP_PDR_SOSTITUTIVO]",
+          "work_rules.time_supplements.hourly_base_excluded",
+          "census.bonus_pdr_substitute"
         ],
         "sources": [
           {
@@ -1046,7 +1047,7 @@
           }
         ],
         "findings": [
-          "National monthly substitute amounts from EUR 30 at I to EUR 51 at Q apply in the absence of a company result premium; expressly included in Art. 19 c. 2 and Art. 57 but not Art. 19 c. 1."
+          "Annex 1 p. 99 has ten distinct per-level amounts, not a single I value: H EUR 33 versus I EUR 30, conditional EUR 3 monthly difference; data already stores all ten. Art. 24 c. 5 applies to firms of at most 100 without past bargaining; c. 6 three-year condition starts only 1 January 2022 under the p. 57 clarification. The pre-2022 employer-size/eligibility split and R25 p. 19 apprentice-only minimum remain pending. The existing unknown-company-facts default paying the substitute is declared worker-favourable, not signed eligibility; a stated company result premium displaces it. Art. 19 c. 2 and Art. 57 include the substitute but Art. 19 c. 1 does not."
         ],
         "outcome": "corrected"
       },
@@ -6900,7 +6901,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "85da6231d7b2d44035e8a145a4f10b1000750c906b89d1bfd407c065324bf671",
+    "source_hash": "c482bfee556df5b7aa21b8588add4fbd754fdb8e46a7cfee6db34e66e7c513c1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
