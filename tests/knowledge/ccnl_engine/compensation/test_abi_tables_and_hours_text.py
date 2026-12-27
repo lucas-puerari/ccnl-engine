@@ -11,11 +11,11 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
-from ccnl_engine.events import WorkEvent
+from ccnl_engine import Employment, PayrollRun, PeriodFacts, PeriodInput, PeriodResult
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -28,6 +28,9 @@ from ccnl_engine.working_time.inputs import OvertimeEvent, OvertimeKind
 from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
 from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
 from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE
+
+if TYPE_CHECKING:
+    from ccnl_engine.events import WorkEvent
 
 pytestmark = pytest.mark.census("bancari-abi")
 
@@ -44,7 +47,7 @@ _TABLE = {
 }
 
 
-def _run(level: str, run: PayrollRun, *events: WorkEvent):
+def _run(level: str, run: PayrollRun, *events: WorkEvent) -> PeriodResult:
     """Calculate an ABI period without other wage elements.
 
     Returns:

@@ -14,9 +14,9 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine import PayrollRun
 from ccnl_engine.events import AbsenceEvent
 from tests.knowledge.ccnl_engine.compensation.test_abi_tables_and_hours_text import _run
-from ccnl_engine import PayrollRun
 
 pytestmark = pytest.mark.census("bancari-abi")
 
@@ -26,10 +26,18 @@ pytestmark = pytest.mark.census("bancari-abi")
     [("1", None, "13.38"), ("7.4", 1, "99.03")],
     ids=["one-hour", "one-day"],
 )
-def test_an_unpaid_absence_uses_the_common_hour(hours: str, days: int | None, expected: str) -> None:
+def test_an_unpaid_absence_uses_the_common_hour(
+    hours: str, days: int | None, expected: str
+) -> None:
     """The signed common-rate formula, not an unsourced 26-day divisor."""
     day = date(2026, 3, 12)
-    absence = AbsenceEvent(day, Decimal(hours), end_date=day, working_days=days,
-                           suspends_accrual=False, no_pay_due=False)
+    absence = AbsenceEvent(
+        day,
+        Decimal(hours),
+        end_date=day,
+        working_days=days,
+        suspends_accrual=False,
+        no_pay_due=False,
+    )
     result = _run("3A1", PayrollRun.regular(2026, 3), absence)
     assert result.unpaid_absence_deduction == Decimal(expected)
