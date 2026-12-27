@@ -1116,6 +1116,17 @@
       "requirement_ids": [
         "disciplinary_fine_lapidei_three_hours"
       ]
+    },
+    {
+      "id": "military_recall",
+      "variant": "suspended_job",
+      "clause": "Art. 74",
+      "text": 0,
+      "page": 66,
+      "quote": "In caso di chiamata alle armi il rapporto di lavoro rimane sospeso per tutto il periodo ed il lavoratore ha diritto alla conservazione del posto. AI lavoratore, ripresentatosi nei termini di 30 giorni, sarà conservato il posto di lavoro. Per il richiamo alle armi si fa riferimento alle leggi vigenti.",
+      "requirement_ids": [
+        "military_recall_suspended_job"
+      ]
     }
   ],
   "exclusions": [

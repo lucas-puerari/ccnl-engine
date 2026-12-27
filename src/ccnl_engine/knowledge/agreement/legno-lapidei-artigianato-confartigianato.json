@@ -1270,6 +1270,27 @@
           "Wood D January cap EUR 28.27; stone 5 EUR 29.63; fine is withheld from net pay."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-military-recall",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 74 PDF p. 66 checked 2026-12-27T14:13:51.478390+01:00",
+        "checked": [
+          "Recall suspends work and preserves post; text refers indemnity to the law and sets a 30-day return limit."
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "Declared reading on the employer advance for unspecified payer categories; test statutory five-day indemnity EUR 341.61 at wood D."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -7738,7 +7759,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "25b0d89c8b9e66ef3d07815b20bebdeb21dd078ae22f0f8dfc73148e135ff199",
+    "source_hash": "13d0716e1c3df3941c8be3a452f374e6f1e03b1d7ff1b2f996363e414eb1c89e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11895,6 +11916,34 @@
             "verified_at": "2026-12-23T18:08:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-legno-lapidei-artigianato-confartigianato-work-injury-pay"
+          }
+        }
+      },
+      "military_recall": {
+        "inps_pays_directly": [],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-83-legno-lapidei-2014",
+              "title": "CCNL Legno, arredamento, mobili ed escavazione e lavorazione lapidei, aziende artigiane, testo firmato 25 marzo 2014 (CNEL 83)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+              "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+            },
+            "page": "66",
+            "section": "Art. 74 - Richiamo alle Armi",
+            "quote": "In caso di chiamata alle armi il rapporto di lavoro rimane sospeso per tutto il periodo ed il lavoratore ha diritto alla conservazione del posto. AI lavoratore, ripresentatosi nei termini di 30 giorni, sarà conservato il posto di lavoro. Per il richiamo alle armi si fa riferimento alle leggi vigenti."
+          },
+          "transformation": "The recall suspends work and preserves the post; apply the existing statutory recall indemnity. DECLARED READING: advance INPS to the operaio, with no CCNL-specific extra top-up; the employer advances also for impiegati because the CCNL gives no payer split, favouring the worker. The event deducts the days, keeps the TFR base and stops leave and extra-month accrual per the existing recall rules. Five days for wood D at the January 2026 minimum: EUR 341.61 indemnity including the thirteenth month (art. 47).",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T14:13:51.478390+01:00",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T14:13:51.478390+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-wood-stone-military-recall"
           }
         }
       }
