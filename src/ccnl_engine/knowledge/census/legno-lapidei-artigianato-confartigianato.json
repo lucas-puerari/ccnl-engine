@@ -1324,11 +1324,14 @@
         "section": "Nuovo articolo, congedi donne vittime di violenza"
       },
       "discriminant": "additional_two_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.insured_absence.gender_violence",
       "calculation": "violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add 2 extra months at 30% table pay excluding indirect/deferred pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_violence_text.py::test_two_additional_months_pay_thirty_percent_of_the_table[10]",
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_violence_text.py::test_two_additional_months_pay_thirty_percent_of_the_table[11]"
+      ],
+      "remediation": null
     },
     {
       "id": "worker_category_stone_entry_seven",

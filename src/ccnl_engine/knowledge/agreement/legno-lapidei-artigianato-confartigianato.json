@@ -844,6 +844,27 @@
           "Restored the seven three-decimal values. Historical and already-maxed cohort computation is not verified; both wood scatto census rows remain open."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-violence-leave",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2024 renewal new violence-leave article, PDF p. 3; checked 2026-12-27 12:27 CET",
+        "checked": [
+          "two additional months at 30% of contractual minimum and no indirect or deferred accrual"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+            "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+          }
+        ],
+        "findings": [
+          "The 2024 renewal replaces the unpaid two months in the 2022 amendment with two months of employer indemnity at 30% of table pay. Wood D October 2026 full month EUR 502.41."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -6484,7 +6505,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "c152e61a6a2fdab48f760ae1c19148247ab8f4b41ed130a4b295453895a3948a",
+    "source_hash": "846d331e8ac69e5ba3913806b58099d271ccfbb362dfe97045870d50d45d6ee1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8068,6 +8089,38 @@
       }
     },
     "insured_absence": {
+      "gender_violence": {
+        "employer_months": 2,
+        "employer_rate": "0.30",
+        "of_minimum": true,
+        "no_accrual": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+              "title": "Rinnovo CCNL Area Legno-Lapidei 5 marzo 2024",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+              "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+            },
+            "page": "3",
+            "section": "Art. Nuovo - Congedi per le donne lavoratrici vittime di violenza",
+            "quote": "Il contratto stabilisce come condizione di miglior favore ulteriori 2 mesi di aspettativa. Durante questi 2 mesi la lavoratrice ha diritto ad una indennità erogata dall'azienda, pari al 30% della retribuzione tabellare. L'indennità di cui al periodo precedente non ha effetti sugli istituti indiretti e differiti."
+          },
+          "transformation": "After the three months of statutory leave, pay 30% of the contractual monthly minimum for both additional calendar months, without accrual of indirect or deferred entitlements. At wood D in October 2026 this is 0.30 x 1674.71 = EUR 502.41 per full month. The preceding 2022 text made these months unpaid; the 2024 renewal supersedes it.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T12:27:53+01:00",
+            "effective_from": "2024-03-05",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T12:27:53+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-wood-stone-violence-leave"
+          }
+        }
+      },
       "maternity": {
         "integration_rate": "1",
         "integration_months": 5,
