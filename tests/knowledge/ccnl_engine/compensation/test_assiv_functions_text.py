@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun, PeriodFacts
+from ccnl_engine import PayrollRun, PeriodFacts, PeriodResult
 from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
 from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
@@ -53,25 +53,21 @@ def test_a_function_not_worked_pays_nothing() -> None:
 
 def test_a_daily_function_is_excluded_from_extra_months_and_tfr() -> None:
     """Art. 31 p. 40: EUR 3 times ten is direct pay only, not TFR or 13th."""
-    worker = dict(
-        ccnl_id="vigilanza-privata-assiv",
-        level_code="4",
-        category=WorkerCategory.OPERAIO,
-        employment_period=EmploymentPeriod(date(2026, 1, 1)),
-    )
-    with_role = commercio_run(
-        month=4,
-        roles=frozenset({"coordinamento"}),
-        facts=PeriodFacts(presence_days=10),
-        **worker,
-    )
-    without = commercio_run(month=4, roles=frozenset(), **worker)
+
+    def pay(roles: frozenset[str], month: int = 4, extra: bool = False) -> PeriodResult:
+        return commercio_run(
+            month=month,
+            run=PayrollRun.thirteenth(2026, 12) if extra else None,
+            ccnl_id="vigilanza-privata-assiv",
+            level_code="4",
+            category=WorkerCategory.OPERAIO,
+            employment_period=EmploymentPeriod(date(2026, 1, 1)),
+            roles=roles,
+            facts=PeriodFacts(presence_days=10),
+        )
+
+    with_role = pay(frozenset({"coordinamento"}))
+    without = pay(frozenset())
     assert tfr_quota(with_role) == tfr_quota(without)
-    extra = commercio_run(
-        month=12,
-        run=PayrollRun.thirteenth(2026, 12),
-        roles=frozenset({"coordinamento"}),
-        facts=PeriodFacts(presence_days=10),
-        **worker,
-    )
+    extra = pay(frozenset({"coordinamento"}), month=12, extra=True)
     assert amounts(extra, "allowance_COORDINAMENTO") == []
