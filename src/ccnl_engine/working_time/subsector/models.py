@@ -29,6 +29,7 @@ from ccnl_engine.leave.flexibility.models import FlexibilityPermits
 from ccnl_engine.leave.models import LeaveRules
 from ccnl_engine.personal_withholding.fine.models import FineCap
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.seniority.definitions import PromotionRepricing
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.termination.notice.models import NoticeRules
 from ccnl_engine.variable_pay.commission.models import (
@@ -129,6 +130,9 @@ class SubsectorRules(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
+    # Stone art. 45 bis reprices old steps on promotion; wood art. 45 keeps them.
+    seniority_priced_at_maturation: bool | None = None
+    seniority_on_promotion: PromotionRepricing | None = None
     home_work: HomeWorkRules | None = None
     hardship: HardshipAllowances | None = None
     sickness_rules: SicknessRules | None = None

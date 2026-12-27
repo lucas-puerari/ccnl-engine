@@ -128,7 +128,7 @@
       },
       {
         "kind": "info",
-        "text": "SENIORITY: increments every two years, five at most. The amounts that rose on 1 January 2025 are those of the increments that mature from that date. Level F has none: \"in quanto la stessa è transitoria\" (2014 text, art. 45, PDF p. 42). WOOD art. 45 pp. 42–43 counts only service after the eighteenth birthday and keeps the euro value of already matured steps on promotion: the caller must state months of eligible service (not all employment months) and the old steps in SeniorityFact.earned. STONE art. 45 bis pp. 44–45 instead reprices matured steps at the new level on promotion; the shared priced_at_maturation series does not yet do this, so promoted stone pay must be reconciled against the new-level step amount. The 2024 renewal pp. 4–5 adds EUR 5 only to the LAST step of a worker already at the maximum on 31 December 2024: state the five documented old steps as SeniorityFact.earned(count=5, monthly=Decimal('46.480')) for wood D or monthly=Decimal('38.75') for stone 5, plus a non-absorbable IndividualElement('scatto_maxed_2024', Decimal(5)) for this cohort alone. This is not a EUR 5 increase to each step: EUR 46.48 to EUR 51.48 wood D / EUR 38.75 to EUR 43.75 stone 5, +EUR 5 monthly and +EUR 65 over thirteen payments. Do not assign this cohort amount without documentation of the five steps as of the cutoff."
+        "text": "SENIORITY: increments every two years, five at most. The amounts that rose on 1 January 2025 are those of the increments that mature from that date. Level F has none: \"in quanto la stessa è transitoria\" (2014 text, art. 45, PDF p. 42). WOOD art. 45 pp. 42–43 counts only service after the eighteenth birthday and keeps the euro value of already matured steps on promotion: the caller must state months of eligible service (not all employment months) and the old steps in SeniorityFact.earned. STONE art. 45 bis pp. 44–45 instead reprices matured steps at the new level on promotion; lapidei subsector_rules sets priced_at_maturation=false so old steps take the current new-level amount at promotion (for ordinary post-1995 steps). The 2024 renewal pp. 4–5 adds EUR 5 only to the LAST step of a worker already at the maximum on 31 December 2024: state the five documented old steps as SeniorityFact.earned(count=5, monthly=Decimal('46.480')) for wood D or monthly=Decimal('38.75') for stone 5, plus a non-absorbable IndividualElement('scatto_maxed_2024', Decimal(5)) for this cohort alone. This is not a EUR 5 increase to each step: EUR 46.48 to EUR 51.48 wood D / EUR 38.75 to EUR 43.75 stone 5, +EUR 5 monthly and +EUR 65 over thirteen payments. Do not assign this cohort amount without documentation of the five steps as of the cutoff."
       },
       {
         "kind": "info",
@@ -2017,11 +2017,11 @@
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "2014 arts. 45 and 45 bis pp. 42–45 and signed 2024 renewal pp. 4–5; eligibility after age eighteen, different promotion repricing, and five-step cutoff cohort. Stone promotion remains uncorrected in the shared rule.",
+        "scope": "2014 arts. 45 and 45 bis pp. 42–45 and signed 2024 renewal pp. 4–5; eligibility after age eighteen, different promotion repricing, and five-step cutoff cohort. Stone promotion is priced on the new level by the lapidei override.",
         "outcome": "confirmed",
         "sources": [],
         "findings": [
-          "Wood keeps the monetary amount of old steps, stone reprices old steps at the promoted level. A wood hire before age 18 must state eligible months separately. The already-maxed cohort receives EUR 5 on the last step only: old wood D EUR 46.48 to EUR 51.48, old stone 5 EUR 38.75 to EUR 43.75; +EUR 65 over thirteen pays. The shared rule still needs a stone promotion fix."
+          "Wood keeps the monetary amount of old steps, stone reprices old steps at the promoted level. A wood hire before age 18 must state eligible months separately. The already-maxed cohort receives EUR 5 on the last step only: old wood D EUR 46.48 to EUR 51.48, old stone 5 EUR 38.75 to EUR 43.75; +EUR 65 over thirteen pays. The lapidei override reprices ordinary matured stone steps at the new level; individually frozen 1995 amounts must still be stated by the caller."
         ],
         "checked": [
           "coverage.notes.6",
@@ -2599,7 +2599,35 @@
           "review_id": "2026-12-27-ai-wood-stone-step-cohorts"
         }
       },
-      "priced_at_maturation": true
+      "priced_at_maturation": true,
+      "on_promotion": {
+        "at_next_increment": false,
+        "kept_fixed": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "legno-lapidei-artigianato-confartigianato-ccnl-testo",
+              "title": "CCNL Area Legno-Lapidei 25 marzo 2014",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2014/10/CCNL-Legno-Lapidei-Artigiani-25.03.14.pdf",
+              "sha256": "6e40ca166cb3acb734bc103bf1692e60c4ca97344138d20dba07d66d59b3de30"
+            },
+            "page": "43",
+            "section": "Art. 45",
+            "quote": "In caso di passaggio di categoria il lavoratore manterrà l'importo degli aumenti periodici già maturati."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T17:04:32+01:00",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T17:04:32+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-wood-stone-seniority-age-promotion-max"
+          }
+        }
+      }
     },
     "accrual_rule": {
       "min_days": 15,
@@ -9219,7 +9247,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "ee66be66ef357289ddadc170dd1b014c150cb8059c990991767eb8aaa698b3d9",
+    "source_hash": "c7811e9e914c4cfe148c1289f53d3445dee3c1c224cbb8c3714178a746a7a430",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11103,6 +11131,34 @@
     },
     "subsector_rules": {
       "lapidei": {
+        "seniority_priced_at_maturation": false,
+        "seniority_on_promotion": {
+          "at_next_increment": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "legno-lapidei-artigianato-confartigianato-ccnl-testo",
+                "title": "CCNL Area Legno-Lapidei 25 marzo 2014",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2014/10/CCNL-Legno-Lapidei-Artigiani-25.03.14.pdf",
+                "sha256": "6e40ca166cb3acb734bc103bf1692e60c4ca97344138d20dba07d66d59b3de30"
+              },
+              "page": "44",
+              "section": "Art. 45 bis",
+              "quote": "In caso di passaggio del lavoratore a categoria superiore il valore degli scatti maturati sarà rivalutato secondo la cifra indicata in tabella e corrispondente al nuovo livello."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T17:04:32+01:00",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T17:04:32+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-wood-stone-seniority-age-promotion-max"
+            }
+          }
+        },
         "sickness_rules": {
           "carenza_integration_rate": "1",
           "full_pay_integration_rate": "1",
