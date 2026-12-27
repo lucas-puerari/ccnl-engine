@@ -15,9 +15,9 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import Annotated
+from typing import Annotated, Self
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.employment.category.models import WorkerCategory
@@ -105,6 +105,10 @@ class MarriageLeaveRules(BaseModel):
             al trattamento economico di cui al punto 3) dell'art. 24 per 104
             ore"), in proportion for a part-timer; ``None`` for a CCNL that
             keeps the monthly pay.
+        hours_in_month: Whether the hours of the leave of a worker paid by the
+            hour are among his ordinary hours (Edilizia cooperative Art. 68:
+            "equiparate alle ore di lavoro normale contrattuale"): the allowance
+            takes the place of a part of their pay.
         provenance: The clause.
     """
 
@@ -112,4 +116,12 @@ class MarriageLeaveRules(BaseModel):
 
     net_basis: bool
     paid_hours: Decimal | None = Field(default=None, gt=0)
+    hours_in_month: bool = False
     provenance: RuleProvenance
+
+    @model_validator(mode="after")
+    def _check_hours(self) -> Self:
+        if self.hours_in_month and self.paid_hours is not None:
+            msg = "a marriage leave has paid_hours or its hours_in_month, not both"
+            raise ValueError(msg)
+        return self

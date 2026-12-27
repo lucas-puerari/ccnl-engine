@@ -797,11 +797,13 @@
         "section": "Art. 28"
       },
       "discriminant": "Marriage of operative past probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "marriage_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 104 hours art.24(3) over 15 calendar days; test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.insured_absence.marriage_leave",
+      "calculation": "src/ccnl_engine: marriage_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_marriage_leave_of_the_pmi"
+      ],
+      "remediation": "Recheck Art. 28 (PDF p. 63)."
     },
     {
       "id": "maternity_full_pay",
@@ -1540,11 +1542,11 @@
         "section": "Allegato F"
       },
       "discriminant": "edilcassa_refund_450h",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "sickness",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:sickness",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement employer Edilcassa refund as distinct employer cash flow, prorate below 450 hours if engine models employer cost."
+      "remediation": "Allegato F: when the Edilcassa refunds the firm the sick pay it paid (450 hours registered in the quarter before). A settlement of the firm with the Edilcassa: the payslip does not change."
     },
     {
       "id": "sickness_impiegati",
@@ -1555,13 +1557,27 @@
         "section": "Art. 66"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "sickness",
-      "state": "unverified",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.sickness_rules_by_category.impiegato",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[23-183-1-pmi]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[24-183-1-pmi]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[24-184-0.5-pmi]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[24-274-0.5-pmi]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[72-184-0.75-pmi]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[72-275-0.5-pmi]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[72-365-0.5-pmi]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_the_place_is_kept_for_one_illness[23-183-pmi]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_the_place_is_kept_for_one_illness[24-274-pmi]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_the_place_is_kept_for_one_illness[72-365-pmi]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_the_three_months_of_several_illnesses[23-183-pmi]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_the_three_months_of_several_illnesses[24-274-pmi]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_the_three_months_of_several_illnesses[72-365-pmi]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_sick_pay_elements_text.py::test_the_mensa_and_the_trasporto_are_out_of_it[confapi-quadro]",
         "tests/knowledge/ccnl_engine/sickness/test_building_sick_pay_elements_text.py::test_the_mensa_and_the_trasporto_are_out_of_it[confapi]"
       ],
-      "remediation": "Verify 2-year and 6-year seniority thresholds and three pay bands; collect test."
+      "remediation": "Recheck Art. 66 (PDF pp. 96-97)."
     },
     {
       "id": "sickness_missed_control_deduction",
@@ -1573,12 +1589,13 @@
       },
       "discriminant": "missed_control_deduction",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.sickness_rules.owed",
-      "calculation": "src/ccnl_engine/sickness/owed/rules.py",
+      "calculation": "src/ccnl_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_a_missed_check_takes_the_pay_away[confapi]"
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_a_missed_check_takes_the_pay_away[confapi]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_a_missed_medical_check[pmi]"
       ],
-      "remediation": "Impiegati and quadri. OPEN for the operai: the loss of art. 99 is not computed on their hourly coefficients, and a missed check stops their run."
+      "remediation": "Recheck Art. 99."
     },
     {
       "id": "sickness_operai_apprentice",
@@ -1589,11 +1606,20 @@
         "section": "Art. 26"
       },
       "discriminant": "Sick operative or apprentice past probation",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules",
-      "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify day bands and base on subsequent pages against bundle and collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.sickness_rules_by_category.operaio",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_an_illness_in_the_probation_is_not_paid[pmi_ends]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_an_illness_in_the_probation_is_not_paid[pmi_on]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_an_illness_in_the_probation_is_not_paid[pmi_over]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_illness[pmi]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_illness[pmi_absent]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_illness[pmi_half]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_indennita_territoriale_is_in_the_base[pmi]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_percentages_of_an_illness[pmi]"
+      ],
+      "remediation": "Recheck Art. 26 (PDF pp. 60-61)."
     },
     {
       "id": "sickness_severe_pathology_naspi_cap_2026_2027",
@@ -1604,11 +1630,11 @@
         "section": "Allegato B2025, extraordinary benefits"
       },
       "discriminant": "severe_pathology_naspi_cap_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "sickness",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:sickness",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model up to six months severe-illness leave fund benefit at INPS annual NASpI cap, 2026-27."
+      "remediation": "Allegato B2025 (PDF pp. 235-240): a benefit the national fund pays on request in 2026 and 2027; not pay of the firm."
     },
     {
       "id": "sunday_holiday_festivities_operai",
@@ -1915,11 +1941,17 @@
         "section": "Art. 8"
       },
       "discriminant": "Weather stop over two hours while retained at site",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "work_stoppage",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Integrate CIG to full wage for onsite hours when stop exceeds two hours; test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.insured_absence.weather_stop",
+      "calculation": "src/ccnl_engine: work_stoppage",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_a_month_of_rain_is_not_under_the_minimum[0-pmi]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_a_month_of_rain_is_not_under_the_minimum[40-pmi]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_four_hours_of_rain_on_the_site[edilizia-pmi-confapi-aniem 3 operaio-0-36.56-16.62]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_four_hours_of_rain_on_the_site[edilizia-pmi-confapi-aniem 3 operaio-148-18.28-16.62]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_four_hours_of_rain_on_the_site[edilizia-pmi-confapi-aniem 3 operaio-150-None-16.62]"
+      ],
+      "remediation": "Recheck Arts. 8 and 9 (PDF p. 33)."
     },
     {
       "id": "worker_category_certified_training_promotion",
@@ -2046,11 +2078,13 @@
         "section": "Allegato E"
       },
       "discriminant": "edilcassa_reduced_7_4pct",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Validate 7.4%/4.6% gross injury accrual and corresponding 5.7%/3.6% net. Add a collected pytest node exercising this exact CCNL and clause."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_percentages_of_an_injury[pmi]"
+      ],
+      "remediation": "Recheck Allegato E (PDF pp. 193-194)."
     },
     {
       "id": "workplace_injury_impiegati",
@@ -2079,11 +2113,17 @@
         "section": "Art. 27"
       },
       "discriminant": "Operative INAIL-covered injury or occupational illness",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules",
-      "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 0.2538 first 90 days and 0.0574 later, divisor seven and reduced part time; test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_past_the_ninetieth_day[pmi_disease]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_past_the_ninetieth_day[pmi_injury]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_injury_of_the_pmi[after_an_absence]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_injury_of_the_pmi[half_time]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_injury_of_the_pmi[whole]"
+      ],
+      "remediation": "Recheck Art. 27 (PDF pp. 62-63)."
     },
     {
       "id": "workplace_injury_survivor_child_study_2026_2027",
@@ -2094,11 +2134,11 @@
         "section": "Allegato B2025, extraordinary benefits"
       },
       "discriminant": "survivor_child_study_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "workplace_injury",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:workplace_injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model SANEDIL 1000-euro monthly school support for children of workers killed at work, 2026-27."
+      "remediation": "Allegato B2025 (PDF pp. 235-240): a benefit the national fund pays the children of a worker who died; not pay of the firm."
     }
   ]
 }

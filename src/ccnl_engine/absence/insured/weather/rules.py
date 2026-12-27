@@ -135,8 +135,10 @@ def stop_pay(
         between ``hour`` and ``integration``, both gross, for the hours on
         the site of the days past the threshold.
     """
-    room = max(rules.advanced_hours - event.pending_hours, _ZERO)
-    advanced = min(event.hours, room)
+    advanced = event.hours
+    if rules.advanced_hours is not None:
+        room = max(rules.advanced_hours - event.pending_hours, _ZERO)
+        advanced = min(advanced, room)
     long = [x for x in event.days if x.hours > rules.whole_pay_over]
     site = sum((x.on_site for x in long if x.on_site is not None), _ZERO)
     return StopPay(

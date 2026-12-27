@@ -123,6 +123,21 @@
         "kind": "info",
         "capability": "base_salary",
         "text": "ALLOWANCES BY ROLE (Employment.roles): caposquadra 10% of the elements of Art. 24 point 3, never less than the operaio qualificato with his 10% (Art. 77, PDF p. 124), 14% for more track-laying groups (p. 113, role caposquadra_armamento_piu_gruppi), both in the 4.95% and in the 18.5% and outside the overtime premium; cassa 8% (Art. 50), direttivo 25% (Art. 48), galleria 25.82 (Art. 52 b), graduates kept in the 2nd category 5% and diplomati kept in the 3rd 8% of the minimo (Art. 77, pp. 123-124)."
+      },
+      {
+        "kind": "info",
+        "capability": "sickness",
+        "text": "SICKNESS OF THE OPERAI (Art. 26, PDF pp. 60-61): past the probation and within the months the job is kept (270 days running, nine months in 20; 365 days, twelve months in 24 above three years and a half), one sixth of the weekly hours for six days a week, without the holidays, on minimo, contingenza and ITS: 0.5495 on days 1-3 of an illness of more than 6 days, 1.0495 of more than 12, 0.3795 on the INPS days 4-20, 0.1565 on days 21-180, 0.5495 on days 181-365 without INPS. In the probation the pay and the 18.5% stop ('all’operaio e all’apprendista non in prova'); the 4.95% on the waiting days of an illness of at most 6 days stays, as the clause gives it 'all’operaio'. Unjustified hours of the month before take 1/173 each off the pay of the firm, 1/208 on the 48-hour week. A missed check (Art. 99) takes ten days, then half."
+      },
+      {
+        "kind": "info",
+        "capability": "injury",
+        "text": "INJURY OF THE OPERAI (Art. 27, PDF pp. 62-63): past the probation the coefficient 0.2538 from the day after the injury and 0.0574 from the 91st day, on a seventh of the weekly hours for every day INAIL pays, beside the 60% of the law on the first three; an occupational disease is paid nine months, also in all in twelve. In the probation the percentages alone, if the worker is then confirmed."
+      },
+      {
+        "kind": "info",
+        "capability": "marriage_leave",
+        "text": "MARRIAGE LEAVE OF THE OPERAI (Art. 28, PDF p. 63): 104 hours of the elements of Art. 24 point 3, the INPS allowance in them, outside the 4.95% and the 18.5%: the article names no percentage. OTHER PAID LEAVES of the operai (assemblies, study, safety delegates, bereavement): their hours are counted in PeriodFacts.ordinary_hours_worked. WEATHER STOPS (Arts. 8 and 9, PDF p. 33): computed from WeatherStopEvent, the integration advanced up to 150 hours not authorised yet; one INPS refuses is recovered and the caller states it."
       }
     ]
   },
@@ -4441,7 +4456,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
     "verification_status": "verified",
-    "source_hash": "156e0c180f1811749afffc2bf7dbe3218b5c659a850a6fd2b2603dbb00a7991d",
+    "source_hash": "17ff36f18cf00c92fc1788b09e33f3e7fe5d6d13c0f8ce201b95f3cae5f9d3a1",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -5873,7 +5888,8 @@
               "day_until": 366,
               "coefficient": "0.5495"
             }
-          ]
+          ],
+          "absence_reduction": true
         },
         "day_bands": [
           {
@@ -5923,7 +5939,12 @@
             "seniority_months_from": 42,
             "comporto_days": 365
           }
-        ]
+        ],
+        "after_probation": true,
+        "owed": {
+          "missed_check_days": 10,
+          "missed_check_share": "0.5"
+        }
       },
       "impiegato": {
         "carenza_integration_rate": "1",
@@ -6242,32 +6263,97 @@
               "day_from": 91,
               "coefficient": "0.0574"
             }
-          ]
+          ],
+          "absence_reduction": true,
+          "disease_days": 274
         },
         "provenance": {
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "ccnl-aniem-armonizzato-15042025",
-              "title": "CCNL Edilizia CONFAPI ANIEM harmonised text 15 April 2025",
+              "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+              "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
               "kind": "associazione",
               "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+              "published_on": "2025-04-15",
               "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
             },
-            "page": "62-63",
-            "section": "Art. 27 Trattamento in caso di infortunio sul lavoro o malattia professionale",
-            "quote": "Durante l’assenza dal lavoro per infortunio o malattia professionale, l’impresa, entro i limiti della conservazione del posto di cui al presente articolo, è tenuta anche per gli infortuni sul lavoro e le malattie professionali in corso, a erogare mensilmente all’operaio non in prova un trattamento economico giornaliero pari all’importo che risulta moltiplicando le quote orarie sottoindicate della retribuzione costituita dal minimo di paga base, dall’indennità territoriale di settore e dall’ex indennità di contingenza, per il numero delle ore corrispondente alla divisione per sette dell’orario contrattuale settimanale in vigore nella circoscrizione durante l’assenza per infortunio o malattia professionale. [...] a) dal 1° giorno successivo al giorno dell’infortunio o alla data di inizio della malattia professionale e fino al 90° giorno di assenza: 0,2538; b) dal 91° giorno in poi: 0,0574. [...] Il trattamento economico giornaliero come sopra determinato è corrisposto dall’impresa all’operaio per tutte le giornate indennizzate dall’INAIL, comprese le domeniche."
+            "page": "62, 63",
+            "section": "Art. 27 Trattamento in caso di infortunio sul lavoro o di malattia professionale",
+            "quote": "In caso di malattia professionale, l’operaio non in prova ha diritto alla conservazione del posto per un periodo di nove mesi consecutivi, senza interruzione dell’anzianità. Nel caso di più malattie o ricaduta nella stessa malattia l’operaio ha diritto alla conservazione del posto per un periodo massimo complessivo di nove mesi nell’arco di dodici mesi consecutivi. [...] a erogare mensilmente all’operaio non in prova un trattamento economico giornaliero pari all’importo che risulta moltiplicando le quote orarie sottoindicate della retribuzione costituita dal minimo di paga base, dall’indennità territoriale di settore e dall’ex indennità di contingenza, per il numero delle ore corrispondente alla divisione per sette dell’orario contrattuale settimanale in vigore nella circoscrizione durante l’assenza per infortunio o malattia professionale. [...] a) dal 1° giorno successivo al giorno dell’infortunio o alla data di inizio della malattia professionale e fino al 90° giorno di assenza: 0,2538; b) dal 91° giorno in poi: 0,0574. [...] nel mese di calendario precedente l’inizio dell’infortunio o della malattia professionale, il trattamento dovuto dall’impresa all’operaio a norma della presente regolamentazione è ridotto di 1/173 per ogni ora di assenza ingiustificata."
           },
-          "transformation": "Each calendar day of the inability, Sundays and holidays included, from day 1 after the injury (the injury day is 0) to day 90 at 0.2538 and from day 91 at 0.0574 of the hourly base (minimo and contingenza over the hourly divisor) times the weekly hours over seven: the contracted weekly hours of a part-time worker, else 40. Paid to the operai paid by the hour, beside the statutory waiting period and the INAIL indemnity, which INAIL pays to the worker. The indennità territoriale di settore is provincial: the base takes the element 'its' the employer states. The impiegati and the quadri have their own treatment (injury_rules_by_category).",
+          "transformation": "An occupational disease is paid within the nine months the job is kept (274 days); the coefficients are on every day INAIL pays.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T20:00:00Z",
-            "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T20:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T04:47:47Z",
+            "effective_from": "2025-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T04:47:47Z",
             "verification_status": "verified",
-            "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-injury"
+            "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-absences"
+          }
+        },
+        "after_probation": "everyone"
+      },
+      "marriage_leave": {
+        "net_basis": false,
+        "paid_hours": "104",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+              "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+              "published_on": "2025-04-15",
+              "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+            },
+            "page": "63, 64",
+            "section": "Art. 28 Congedo matrimoniale",
+            "quote": "All’operaio non in prova, in occasione del matrimonio, viene concesso un periodo di congedo della durata di 15 giorni consecutivi di calendario con diritto al trattamento economico di cui al punto 3 dell’art. 24 per 104 ore. [...] L’impresa deve anticipare la somma corrispondente alle giornate di congedo, a seguito della richiesta di godimento inoltrata dall’operaio all’impresa con un congruo preavviso ed ha diritto di recuperare quanto l’Istituto medesimo è tenuto a riconoscere all’operaio per lo stesso titolo."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T04:47:47Z",
+            "effective_from": "2025-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T04:47:47Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-absences"
+          }
+        }
+      },
+      "weather_stop": {
+        "uncounted_hours": "0.5",
+        "whole_pay_over": "2",
+        "advanced_hours": "150",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+              "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+              "published_on": "2025-04-15",
+              "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+            },
+            "page": "33",
+            "section": "Art. 8 Soste di lavoro; Art. 9 Sospensioni e riduzioni di lavoro",
+            "quote": "In caso di soste di breve durata a causa di forza maggiore, nel conteggio della retribuzione non si tiene conto delle soste medesime quando queste nel loro complesso non superino i 30 minuti nella giornata. [...] Qualora la sosta o le soste nel loro complesso superino le due ore nella giornata, per il periodo di permanenza in cantiere, comprese le prime due ore, l’impresa è tenuta a corrispondere all’operaio la differenza tra il trattamento di integrazione salariale e la retribuzione, che avrebbe percepito se avesse lavorato. [...] Nel caso di sospensioni o riduzioni, anche continuative, di orario determinate da cause meteorologiche, le imprese erogheranno acconti di importo corrispondente alle integrazioni salariali dovute a norma di legge, contestualmente alla retribuzione del mese, sino ad un massimo, per il singolo operaio, di 150 ore di integrazione non ancora autorizzate dall’INPS."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T04:47:47Z",
+            "effective_from": "2025-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T04:47:47Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-absences"
           }
         }
       }
@@ -8039,6 +8125,32 @@
           "The 10% and 14% of the caposquadra, cassa, direttivo, galleria, graduates and diplomati were missing.",
           "The national contributions were missing.",
           "Holidays of the 48-hour week are 9.5 hours."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-absences",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Absences of the operai: illness, injury, occupational disease, probation, marriage leave, weather stops, against the text of 15 April 2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.marriage_leave",
+          "work_rules.insured_absence.weather_stop",
+          "work_rules.sickness_rules_by_category.operaio"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
+        "findings": [
+          "An illness in the probation was paid.",
+          "An occupational disease was paid past the nine months of Art. 27.",
+          "The marriage leave and the weather stops had no rule."
         ]
       }
     ],

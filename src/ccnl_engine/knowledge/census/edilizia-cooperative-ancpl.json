@@ -745,11 +745,11 @@
         "section": "Art. 102"
       },
       "discriminant": "impiegati",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "marriage_leave",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:marriage_leave",
+      "calculation": "src/ccnl_engine: marriage_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 102 impiegati with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 102: fifteen days with the elements 1 to 9 of Art. 80 \"nella stessa misura che avrebbe percepito\": the month is whole and INPS pays nothing to an impiegato, so no item moves."
     },
     {
       "id": "marriage_leave_operai",
@@ -760,11 +760,13 @@
         "section": "Art. 68"
       },
       "discriminant": "operai",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "marriage_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 68 operai with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.insured_absence.marriage_leave",
+      "calculation": "src/ccnl_engine: marriage_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_marriage_leave_of_the_cooperatives"
+      ],
+      "remediation": "Recheck Art. 68."
     },
     {
       "id": "night_work_night_guard",
@@ -844,11 +846,11 @@
         "section": "Art. 90"
       },
       "discriminant": "impiegati_callback",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: overtime",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement Art. 90 impiegati_callback with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 90: two or three hours more for a call-back. To read in the block of the rare clauses."
     },
     {
       "id": "overtime_impiegati_general",
@@ -1234,12 +1236,13 @@
       },
       "discriminant": "control_absence",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.sickness_rules.owed",
-      "calculation": "src/ccnl_engine/sickness/owed/rules.py",
+      "calculation": "src/ccnl_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_a_missed_check_takes_the_pay_away[coop]"
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_a_missed_check_takes_the_pay_away[coop]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_a_missed_medical_check[coop]"
       ],
-      "remediation": "Impiegati and quadri. OPEN for the operai: the loss of art. 24 is not computed on their hourly coefficients, and a missed check stops their run."
+      "remediation": "Recheck Art. 24."
     },
     {
       "id": "sickness_impiegati",
@@ -1251,12 +1254,26 @@
       },
       "discriminant": "impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.sickness_rules_by_category.impiegato",
-      "calculation": "sickness",
-      "state": "unverified",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_absence_accrual.py::test_ancpl_impiegato_sickness_is_paid_in_full"
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[23-183-1-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[24-183-1-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[24-184-0.5-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[24-274-0.5-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[72-184-0.75-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[72-275-0.5-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[72-365-0.5-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_the_place_is_kept_for_one_illness[23-183-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_the_place_is_kept_for_one_illness[24-274-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_the_place_is_kept_for_one_illness[72-365-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_the_three_months_of_several_illnesses[23-183-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_the_three_months_of_several_illnesses[24-274-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_the_three_months_of_several_illnesses[72-365-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_sick_pay_elements_text.py::test_the_mensa_and_the_trasporto_are_out_of_it[coop-q]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_sick_pay_elements_text.py::test_the_mensa_and_the_trasporto_are_out_of_it[coop]"
       ],
-      "remediation": "The quote specifies 100%/75%/50%, whereas bundle full_pay_integration_rate is 1 and its bands describe different durations: reconcile amounts and test each band."
+      "remediation": "Recheck Art. 99. The pay of the three months more of several illnesses is a declared reading (coverage note)."
     },
     {
       "id": "sickness_operai_coefficients",
@@ -1267,13 +1284,20 @@
         "section": "Art. 66"
       },
       "discriminant": "operai_coefficients",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.sickness_rules_by_category.operaio.hourly_employer_integration",
-      "calculation": "sickness",
-      "state": "unverified",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.sickness_rules_by_category.operaio",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_absence_accrual.py::test_ancpl_operaio_sickness_is_the_hourly_integration_of_art_66"
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_an_illness_in_the_probation_is_not_paid[coop_ends]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_an_illness_in_the_probation_is_not_paid[coop_on]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_an_illness_in_the_probation_is_not_paid[coop_over]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_illness[coop]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_illness[coop_absent]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_illness[coop_half]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_indennita_territoriale_is_in_the_base[coop]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_percentages_of_an_illness[coop]"
       ],
-      "remediation": "Bundle has work_rules.sickness_rules_by_category.operaio.hourly_employer_integration, but no collected ANCPL test covers the exact quoted clause and all its conditions; add a clause-specific calculation test and verify current text."
+      "remediation": "Recheck Art. 66 with the coefficients of the accord of 24 June 2008 (p. 17)."
     },
     {
       "id": "sickness_operai_part_time",
@@ -1284,11 +1308,13 @@
         "section": "Art. 66"
       },
       "discriminant": "operai_part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.sickness_rules_by_category.operaio.hourly_employer_integration",
-      "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The hourly sick-pay rule exists, but no ANCPL part-time proration scenario verifies the quoted proportional treatment."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.sickness_rules_by_category.operaio",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_illness[coop_half]"
+      ],
+      "remediation": "Recheck Art. 66: the hours of a part time over six."
     },
     {
       "id": "sickness_probation_impiegati",
@@ -1316,11 +1342,11 @@
         "section": "Art. 84"
       },
       "discriminant": "impiegati_sunday_coincidence",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "sunday_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement Art. 84 impiegati_sunday_coincidence with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 84: one twenty-fifth of the month."
     },
     {
       "id": "sunday_holiday_operai_holidays",
@@ -1784,11 +1810,11 @@
         "section": "Prestazioni aggiuntive apprendisti (2008)"
       },
       "discriminant": "apprentice_weather",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "work_stoppage",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:work_stoppage",
+      "calculation": "src/ccnl_engine: work_stoppage",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Prestazioni aggiuntive apprendisti (2008) apprentice_weather with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Accord of 24 June 2008, p. 50: the Cassa Edile pays the apprentices 80% of the hours stopped by the weather, up to 150, out of 0.30% of their pay from 1 January 2009. Since 2015 the apprentices have the CIGO of the building industry (D.Lgs. 148/2015 arts. 2 and 10), which the run pays; the clause has no case left."
     },
     {
       "id": "work_stoppage_weather_over_two_hours",
@@ -1799,11 +1825,16 @@
         "section": "Art. 49"
       },
       "discriminant": "weather_over_two_hours",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "work_stoppage",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 49 weather_over_two_hours with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.insured_absence.weather_stop",
+      "calculation": "src/ccnl_engine: work_stoppage",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_a_month_of_rain_is_not_under_the_minimum[0-coop]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_a_month_of_rain_is_not_under_the_minimum[40-coop]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_four_hours_of_rain_on_the_site[edilizia-cooperative-ancpl 3 operaio-0-36.56-17.49]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_four_hours_of_rain_on_the_site[edilizia-cooperative-ancpl 3 operaio-150-36.56-17.49]"
+      ],
+      "remediation": "Recheck Arts. 49 and 50."
     },
     {
       "id": "workplace_injury_impiegati",
@@ -1832,13 +1863,18 @@
         "section": "Art. 67"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.insured_absence.injury.hourly_integration",
-      "calculation": "workplace_injury",
-      "state": "unverified",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/absence/insured/test_injury_hourly.py::test_a_month_of_injury_pays_the_coefficients[ancpl]"
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_past_the_ninetieth_day[coop_disease]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_past_the_ninetieth_day[coop_injury]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_cooperative_advances_the_indemnity_of_inail",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_injury_of_the_cooperatives[half_time]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_injury_of_the_cooperatives[whole]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_percentages_of_an_injury[coop]"
       ],
-      "remediation": "Only selected injury coefficients/days are tested; cover the entire article including the cited 0.2538, other bands and accrual."
+      "remediation": "Recheck Art. 67. The whole pay of the first three days is a declared reading (coverage note on the injury)."
     }
   ]
 }

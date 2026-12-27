@@ -171,6 +171,31 @@
         "kind": "info",
         "capability": "base_salary",
         "text": "ALLOWANCES BY ROLE (Employment.roles): cassa 8% of minimo and contingenza (Art. 86) and galleria 25.82 (Art. 88 b), outside the overtime hour. PERSONALE DIRETTIVO (Art. 82): the indennità 'potrà essere riconosciuta', from 10% to 35% of minimo and contingenza, by a company or territorial accord: the employer states the sum agreed as a company or territorial SecondLevelElement of code 'indennita_direttivo', which stays out of the overtime and Saturday hour and in the 13th and the premio annuo. The indennità di funzione of a quadro (170.00, Art. 15 of the renewal of 2010) is in the overtime and Saturday hour: Art. 90 names n. 7 of Art. 80. No clause gives a caposquadra or a graduate a supplement (Art. 14)."
+      },
+      {
+        "kind": "info",
+        "capability": "sickness",
+        "text": "SICK PAY OF THE IMPIEGATI (Art. 99, text of 2004): one illness, six months in full up to two years of service; nine, the last three at 50%, up to six; twelve above, three at 75% and three at 50%, on the elements 1 to 9 of Art. 80 (mensa and trasporto out). Several illnesses keep the job 9, 12 and 15 months in 15, 18 and 24. DECLARED READING: the text does not say what the three months more are paid; a new illness opens its own treatment, so they are paid in full (at level 5 6,813.60 for the three months; the crafts and PMI texts give the first in full and two at 50%, 4,542.40). No sick pay in the probation (Art. 78)."
+      },
+      {
+        "kind": "info",
+        "capability": "sickness",
+        "text": "SICKNESS OF THE OPERAI (Art. 66, text of 2004 with the coefficients and the days of the accord of 24 June 2008, p. 17): past the probation and within the months the job is kept (9 in 20 months, 12 in 24 above three years and a half), one sixth of the weekly hours for six days a week, without the holidays, on minimo, contingenza and ITS: 0.5495 on days 1-3 of an illness of more than 6 days, 1.0495 of more than 12, 0.3795 on the INPS days 4-20, 0.1565 on days 21-180, 0.5495 on days 181-365 without INPS. In the probation the pay and the 18.5% stop ('all'operaio non in prova'; before this reading the engine paid them: at level 3 124.82 for the days 1 to 3 of an illness of ten days, 172.41 for the days 4 to 10 and 134.47 to the Cassa Edile); the 4.95% on the waiting days of an illness of at most 6 days stays, as the clause gives it 'all'operaio'. Unjustified hours of the month before take 1/173 each off the pay of the firm. A missed check (Art. 24) takes ten days, then half."
+      },
+      {
+        "kind": "info",
+        "capability": "injury",
+        "text": "INJURY OF THE OPERAI (Art. 67, text of 2004). The day of the injury is paid by law; the days 1 to 3 have the whole pay of Art. 64 point 3: 'una prestazione collaterale della Cassa Edile [...] tale da garantire la retribuzione di cui al punto 3)', which the cooperative advances with the part of INAIL and gets back from the Cassa. DECLARED READING on who pays: the run has the whole of it as pay of the cooperative; the other reading, the coefficient 0.2538 alone from the day after the injury as in the other building CCNLs, gives 19.88 less for each of the three days at level 3, 59.65 at most for an injury. From the 4th day the coefficient 0.2538 and from the 91st 0.0574 on a seventh of the weekly hours for every day INAIL pays; INAIL's own part is advanced. No coefficient in the probation, the percentages only."
+      },
+      {
+        "kind": "info",
+        "capability": "marriage_leave",
+        "text": "MARRIAGE LEAVE OF THE OPERAI (Art. 68): fifteen days in the calendar, whose hours of normal work the caller counts in PeriodFacts.ordinary_hours_worked: the clause gives them the pay of Art. 64 point 3 with the 4.95% and the 18.5% ('sono equiparate alle ore di lavoro normale contrattuale'). The EDR of those hours stays paid (4.78 for 80 hours), more than the clause: a declared simplification. PAID LEAVES in general (assemblies, study, exams, safety delegates, union office): their hours are counted in the hours of the month in the same way."
+      },
+      {
+        "kind": "info",
+        "capability": "weather_stop",
+        "text": "WEATHER STOPS (Arts. 49 and 50): computed from WeatherStopEvent. Up to 30 minutes in the day are not counted; past two hours the cooperative pays the hours on the site up to the whole pay, the first two included; the integration is advanced for all the hours asked, as Art. 50 sets no limit (the other building CCNLs stop at 150 hours). An integration INPS refuses is recovered: the caller states it."
       }
     ]
   },
@@ -936,6 +961,37 @@
           "The 4 November of the operai is paid by the hour, outside the percentages.",
           "Injury days 1 to 3 take 2.97%, not 4.95%.",
           "The national contributions and Cooperlavoro were missing."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-edilizia-cooperative-ancpl-absences",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Absences of the operai: illness, injury, probation, marriage leave, weather stops, against the text of 24 May 2004 and the renewal of 24 June 2008.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.marriage_leave",
+          "work_rules.insured_absence.weather_stop",
+          "work_rules.sickness_rules_by_category.operaio"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
+            "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/985",
+            "sha256": "414a0454a2b188665f3db108f496433ee8e133f3a66b606aca9f344355b3d485"
+          }
+        ],
+        "findings": [
+          "An illness in the probation was paid.",
+          "The days 1 to 3 of an injury had the 60% of the law alone; Art. 67 guarantees the whole pay.",
+          "The indennità territoriale was out of the sick and injury base.",
+          "The marriage leave and the weather stops had no rule."
         ]
       }
     ]
@@ -5357,7 +5413,7 @@
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/212523",
     "verification_status": "unverified",
-    "source_hash": "c5103f1464bcdb907579c45a8269914ea2c84b498f198b62e472276a9740f351",
+    "source_hash": "d6b38602cb393dff5df1ee8d45baadd6894bd01063f6f4cd1f2c8a5d1cec58a7",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -6723,7 +6779,14 @@
             "full_pay_days": 183,
             "comporto_days": 274,
             "single_comporto_days": 183,
-            "window_months": 15
+            "window_months": 15,
+            "extra_steps": [
+              {
+                "day_from": 184,
+                "day_until": 275,
+                "integration_rate": "1"
+              }
+            ]
           },
           {
             "seniority_months_from": 24,
@@ -6736,6 +6799,13 @@
                 "day_from": 184,
                 "day_until": 275,
                 "integration_rate": "0.5"
+              }
+            ],
+            "extra_steps": [
+              {
+                "day_from": 275,
+                "day_until": 366,
+                "integration_rate": "1"
               }
             ]
           },
@@ -6755,6 +6825,13 @@
                 "day_from": 275,
                 "day_until": 366,
                 "integration_rate": "0.5"
+              }
+            ],
+            "extra_steps": [
+              {
+                "day_from": 366,
+                "day_until": 457,
+                "integration_rate": "1"
               }
             ]
           }
@@ -6817,7 +6894,8 @@
         "carenza_min_days": 6,
         "hourly_employer_integration": {
           "base_allowances": [
-            "CONTINGENZA"
+            "CONTINGENZA",
+            "its"
           ],
           "weekly_days": 6,
           "standard_weekly_hours": "40",
@@ -6850,7 +6928,8 @@
               "day_until": 366,
               "coefficient": "0.5495"
             }
-          ]
+          ],
+          "absence_reduction": true
         },
         "day_bands": [
           {
@@ -6891,6 +6970,11 @@
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-sickness-accrual"
           }
+        },
+        "after_probation": true,
+        "owed": {
+          "missed_check_days": 10,
+          "missed_check_share": "0.5"
         }
       },
       "impiegato": {
@@ -6906,7 +6990,14 @@
               "full_pay_days": 183,
               "comporto_days": 274,
               "single_comporto_days": 183,
-              "window_months": 15
+              "window_months": 15,
+              "extra_steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 275,
+                  "integration_rate": "1"
+                }
+              ]
             },
             {
               "seniority_months_from": 24,
@@ -6919,6 +7010,13 @@
                   "day_from": 184,
                   "day_until": 275,
                   "integration_rate": "0.5"
+                }
+              ],
+              "extra_steps": [
+                {
+                  "day_from": 275,
+                  "day_until": 366,
+                  "integration_rate": "1"
                 }
               ]
             },
@@ -6938,6 +7036,13 @@
                   "day_from": 275,
                   "day_until": 366,
                   "integration_rate": "0.5"
+                }
+              ],
+              "extra_steps": [
+                {
+                  "day_from": 366,
+                  "day_until": 457,
+                  "integration_rate": "1"
                 }
               ]
             }
@@ -6993,7 +7098,14 @@
               "full_pay_days": 183,
               "comporto_days": 274,
               "single_comporto_days": 183,
-              "window_months": 15
+              "window_months": 15,
+              "extra_steps": [
+                {
+                  "day_from": 184,
+                  "day_until": 275,
+                  "integration_rate": "1"
+                }
+              ]
             },
             {
               "seniority_months_from": 24,
@@ -7006,6 +7118,13 @@
                   "day_from": 184,
                   "day_until": 275,
                   "integration_rate": "0.5"
+                }
+              ],
+              "extra_steps": [
+                {
+                  "day_from": 275,
+                  "day_until": 366,
+                  "integration_rate": "1"
                 }
               ]
             },
@@ -7025,6 +7144,13 @@
                   "day_from": 275,
                   "day_until": 366,
                   "integration_rate": "0.5"
+                }
+              ],
+              "extra_steps": [
+                {
+                  "day_from": 366,
+                  "day_until": 457,
+                  "integration_rate": "1"
                 }
               ]
             }
@@ -7105,7 +7231,8 @@
       "injury": {
         "hourly_integration": {
           "base_allowances": [
-            "CONTINGENZA"
+            "CONTINGENZA",
+            "its"
           ],
           "standard_weekly_hours": "40",
           "week_days": 7,
@@ -7119,34 +7246,99 @@
               "day_from": 91,
               "coefficient": "0.0574"
             }
-          ]
+          ],
+          "absence_reduction": true
         },
         "advanced": true,
         "provenance": {
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "edilizia-cooperative-ancpl-ccnl-testo",
-              "title": "Contratto Collettivo Nazionale di Lavoro per i lavoratori delle cooperative di produzione e lavoro dell'edilizia e attività affini",
+              "document_id": "cnel-f016-ccnl-2004-05-24",
+              "title": "CCNL cooperative di produzione e lavoro dell'edilizia, testo integrale 24 maggio 2004 (archivio CNEL)",
               "kind": "associazione",
-              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
-              "published_on": "2000-02-09",
-              "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
+              "published_on": "2004-05-24",
+              "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
             },
-            "page": "76-77",
-            "section": "Art. 67 Trattamento in caso di infortunio sul lavoro o di malattia professionale",
-            "quote": "La cooperativa anticipa il trattamento economico sia per la parte a carico INAIL sia per la parte a carico delle Casse edili, con il diritto di recupero presso gli istituti medesimi. Durante l'assenza dal lavoro per infortunio o malattia professionale, l'impresa entro i limiti della conservazione del posto di cui al presente articolo, è tenuta a erogare all'operaio non in prova un trattamento economico giornaliero pari all'importo che risulta moltiplicando le quote orarie sottoindicate della retribuzione costituita dal minimo di paga base, dall'indennità territoriale di settore e dall'indennità di contingenza, per il numero di ore corrispondente alla divisione per 7 dell'orario contrattuale settimanale in vigore nella circoscrizione durante l'assenza per infortunio o malattia professionale. [...] A decorrere dall'1.10.00, i suddetti coefficienti diventeranno i seguenti: a) dal 4° al 90° giorno di assenza: 0,2538 b) dal 91° giorno in poi: 0,0574. Il trattamento economico giornaliero come sopra determinato è corrisposto dall'impresa all'operaio per tutte le giornate indennizzate da INAIL comprese le domeniche."
+            "section": "Art. 67 Trattamento in caso di infortunio sul lavoro",
+            "quote": "l'impresa entro i limiti della conservazione del posto di cui al presente articolo, è tenuta a erogare all'operaio non in prova un trattamento economico giornaliero pari all'importo che risulta moltiplicando le quote orarie sottoindicate della retribuzione costituita dal minimo di paga base, dall'indennità territoriale di settore e dall'indennità di contingenza, per il numero di ore corrispondente alla divisione per sette dell'orario contrattuale settimanale in vigore nella circoscrizione [...] a) dal 1° giorno successivo al giorno dell'infortunio o alla data di inizio della malattia professionale e fino al 90° giorno di assenza: 0,2538; b) dal 91° giorno in poi: 0,0574. [...] La cooperativa anticipa il trattamento economico sia per la parte a carico dell'INAIL sia per la parte a carico delle Casse Edili, con il diritto di recupero presso gli istituti medesimi. [...] Il trattamento economico per il periodo di carenza INAIL, a decorrere dal 1° ottobre 2004, è assicurato da una prestazione collaterale della Cassa Edile, per il periodo di carenza suddetto integrativo di quanto dovuto per legge dal datore di lavoro, tale da garantire la retribuzione di cui al punto 3) dell'art. 64 del CCNL. [...] In caso di assenza ingiustificata dell'operaio - soggetta ai provvedimenti disciplinari di cui all'art. 31 - nel mese di calendario precedente l'inizio della malattia, dell'infortunio o della malattia professionale, il trattamento dovuto dall'impresa all'operaio a norma della presente regolamentazione è ridotto di 1/173 per ogni ora di assenza ingiustificata."
           },
-          "transformation": "Each calendar day of the inability, Sundays and holidays included, from day 4 after the injury (the injury day is 0) to day 90 at 0.2538 and from day 91 at 0.0574 of the hourly base (minimo and contingenza over the hourly divisor) times the weekly hours over seven: the contracted weekly hours of a part-time worker, else 40. Paid to the operai paid by the hour, beside the statutory waiting period and the INAIL indemnity, which the cooperative advances. The indennità territoriale di settore is provincial and the bundle holds no table of it for this CCNL: the base takes the minimo and the contingenza. The impiegati and the quadri have their own treatment (injury_rules_by_category).",
+          "transformation": "Days 1 to 3 after the injury day: the whole pay of Art. 64 point 3 (no EDR), which the clause guarantees with the 60% of the law, the coefficient 0.2538 and the benefit of the Cassa Edile the cooperative advances; the coefficients alone from the 4th day.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T20:00:00Z",
-            "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T20:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T04:47:47Z",
+            "effective_from": "2025-02-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T04:47:47Z",
             "verification_status": "verified",
-            "review_id": "2026-12-07-ai-edilizia-cooperative-ancpl-injury"
+            "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-absences"
+          }
+        },
+        "carenza_rate": "1",
+        "excluded": [
+          "EDR"
+        ],
+        "after_probation": "everyone"
+      },
+      "marriage_leave": {
+        "net_basis": false,
+        "hours_in_month": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-f016-ccnl-2004-05-24",
+              "title": "CCNL cooperative di produzione e lavoro dell'edilizia, testo integrale 24 maggio 2004 (archivio CNEL)",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
+              "published_on": "2004-05-24",
+              "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
+            },
+            "section": "Art. 68 Congedo matrimoniale",
+            "quote": "all'operaio non in prova, in occasione del matrimonio, viene concesso un periodo di congedo della durata di quindici giorni consecutivi di calendario [...] Per il periodo di congedo l'operaio ha diritto al trattamento economico di cui al punto 3) dell'art. 64, nella stessa misura che avrebbe percepito svolgendo la normale attività di lavoro. Sulle ore di congedo matrimoniale retribuite, nei modi di cui al comma precedente andrà computata anche la percentuale del 18,5% di cui all'art. 58, 1° comma (accantonamento presso la Cassa Edile per ferie e gratifica natalizia) e del 4,95% di cui all'art. 46 bis (riposi annui). Resta inteso che nei territori in cui per effetto della contrattazione collettiva di secondo livello sono previste diverse modalità di riconoscimento di tutti o di alcuni degli istituti sopra richiamati (gratifica natalizia, ferie, riposi annui), ferme restando le predette modalità, le ore retribuite a titolo di congedo matrimoniale sono equiparate alle ore di lavoro normale contrattuale. [...] L'impresa deve anticipare all'operaio la somma corrispondente alle giornate di congedo spettanti, subordinatamente all'espletamento da parte dell'interessato degli adempimenti richiesti dall'Istituto Nazionale della Previdenza Sociale, ed ha diritto di recuperare dall'Istituto medesimo la parte che questo ha per legge a proprio carico."
+          },
+          "transformation": "The hours of the leave are hours of normal work: the caller counts them in ordinary_hours_worked, so that they are paid with the 4.95% and the 18.5%; the INPS allowance takes the place of an equal part of the pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T04:47:47Z",
+            "effective_from": "2025-02-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T04:47:47Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-absences"
+          }
+        }
+      },
+      "weather_stop": {
+        "uncounted_hours": "0.5",
+        "whole_pay_over": "2",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-f016-ccnl-2004-05-24",
+              "title": "CCNL cooperative di produzione e lavoro dell'edilizia, testo integrale 24 maggio 2004 (archivio CNEL)",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
+              "published_on": "2004-05-24",
+              "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
+            },
+            "section": "Art. 49 Soste di lavoro; Art. 50 Sospensione e riduzione di lavoro",
+            "quote": "In caso di soste di breve durata a causa di forza maggiore, nel conteggio della retribuzione non si tiene conto delle soste medesime quando queste nel loro complesso non superino i 30 minuti nella giornata. [...] Qualora la sosta o le soste nel loro complesso superino le due ore nella giornata per il periodo di permanenza in cantiere, comprese le prime due ore, l'impresa è tenuta a corrispondere all'operaio la differenza tra il trattamento lordo di integrazione salariale e la retribuzione che avrebbe percepito se avesse lavorato. [...] Nel caso di sospensione o riduzione di orario, ad esclusione della ipotesi di sospensione per fine lavoro, le imprese erogheranno acconti di importo corrispondente alle integrazioni salariali dovute a norma di legge contestualmente alla retribuzione del mese."
+          },
+          "transformation": "Art. 50 sets no limit of hours to the advance.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T04:47:47Z",
+            "effective_from": "2025-02-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T04:47:47Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-absences"
           }
         }
       }
