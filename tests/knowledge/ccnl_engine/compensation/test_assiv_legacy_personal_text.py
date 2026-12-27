@@ -41,6 +41,9 @@ def test_a_declared_legacy_element_enters_normal_and_extra_pay(
     for run in (PayrollRun.regular(2026, 4), PayrollRun.thirteenth(2026, 12)):
         plain = commercio_run(run=run, month=run.month, **fields)  # type: ignore[arg-type]
         paid = commercio_run(
-            run=run, month=run.month, individual_elements=(element,), **fields  # type: ignore[arg-type]
+            run=run,
+            month=run.month,
+            individual_elements=(element,),
+            **fields,  # type: ignore[arg-type]
         )
         assert paid.period_gross - plain.period_gross == Decimal(amount)

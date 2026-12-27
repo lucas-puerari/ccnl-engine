@@ -59,7 +59,8 @@ def _maternity_month() -> PeriodResult:
 def test_a_month_of_compulsory_maternity_with_inps_above_net_pay() -> None:
     """The INPS indemnity is advanced with the two holiday top-ups."""
     amounts = {
-        item.item_id.rsplit("_", 1)[-1]: item.amount for item in _maternity_month().pay_items
+        item.item_id.rsplit("_", 1)[-1]: item.amount
+        for item in _maternity_month().pay_items
     }
     assert amounts["inps"] == Decimal("1370.95")
     # 6 and 25 April: each listed holiday reaches 1,468.88 / 26 =

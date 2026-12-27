@@ -24,8 +24,10 @@ def test_union_data_noncompliance_replaces_the_overtime_premium() -> None:
     """The caller states the established failure through multiplier=1.50."""
     result = commercio_run(
         OvertimeEvent(
-            date(2026, 4, 8), Decimal(2),
-            multiplier=Decimal("1.50"), kind=OvertimeKind.WEEKDAY,
+            date(2026, 4, 8),
+            Decimal(2),
+            multiplier=Decimal("1.50"),
+            kind=OvertimeKind.WEEKDAY,
         ),
         ccnl_id="vigilanza-privata-assiv",
         level_code="4",

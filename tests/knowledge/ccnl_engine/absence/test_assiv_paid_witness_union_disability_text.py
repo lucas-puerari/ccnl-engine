@@ -26,7 +26,9 @@ pytestmark = pytest.mark.census("vigilanza-privata-assiv")
         pytest.param("court-witness", "8", 1, "56.50", id="court-witness"),
         pytest.param("union-assembly", "2", None, "16.98", id="union-assembly"),
         pytest.param("union-committee", "2", None, "16.98", id="union-committee"),
-        pytest.param("safety-representative", "2", None, "16.98", id="safety-representative"),
+        pytest.param(
+            "safety-representative", "2", None, "16.98", id="safety-representative"
+        ),
         pytest.param("prenatal-visit", "2", None, "16.98", id="prenatal-visit"),
         pytest.param("disabled-relative", "24", 3, "169.49", id="disabled-relative"),
         pytest.param(
