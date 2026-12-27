@@ -174,6 +174,14 @@
         "kind": "info",
         "text": "TERMINATION NOTICE: wood operai art. 91 (2024), wood impiegati art. 86 (2014), stone art. 99 (2024). Levels B, CS, C, D, E, F and stone 3 to 6 hold operai and impiegati: Employment.category selects the ladder. Art. 91 lists AS and A among the ex operai; AS takes its 2 months whatever the category, A (impiegato by the classification) art. 86.",
         "capability": "termination_notice"
+      },
+      {
+        "kind": "source",
+        "text": "2018 renewal Art. 56(5) PDF p. 5: \"Il periodo di apprendistato professionalizzante iniziato presso altri datori di lavoro deve essere computato per intero nella nuova azienda, sempre che riguardi le stesse mansioni e l'interruzione tra i due periodi non sia superiore ai 12 mesi.\" Apprentice.months_elapsed includes documented service at another employer in the same duties with a gap of at most twelve months; the caller attests eligibility. Wood D with 12 credited months pays 75% of EUR 1,639.71 = EUR 1,229.78, EUR 81.98 more than 70%. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6."
+      },
+      {
+        "kind": "source",
+        "text": "2018 renewal Art. 56(7) PDF p. 6: \"| periodi di sospensione sono ritenuti utili ai fini della determinazione della progressione retributiva dell’apprendista.\" Calendar months advance Apprentice.months_elapsed even across a sixty-day suspension. Wood D at twelve months pays EUR 1,229.78, EUR 81.98 more than at eleven. The separate extension of the contract end is not closed by this progression scenario. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6."
       }
     ]
   },
@@ -1661,6 +1669,28 @@
           "Delegated share is 1% of January base and contingency. Caller states the amount; 2026 wood D EUR 16.40 per monthly payslip. Extra-month withholding is not specified."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-prior-apprenticeship",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2018 renewal Art. 56(5),(7) PDF pp. 5-6, checked 2026-12-27T15:35:22+01:00",
+        "checked": [
+          "apprenticeship: credited months and calendar pay progression"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          }
+        ],
+        "findings": [
+          "Apprentice.months_elapsed includes documented service at another employer in the same duties with a gap of at most twelve months; the caller attests eligibility. Wood D with 12 credited months pays 75% of EUR 1,639.71 = EUR 1,229.78, EUR 81.98 more than 70%.",
+          "Calendar months advance Apprentice.months_elapsed even across a sixty-day suspension. Wood D at twelve months pays EUR 1,229.78, EUR 81.98 more than at eleven. The separate extension of the contract end is not closed by this progression scenario."
+        ],
+        "outcome": "flagged"
       }
     ]
   },
@@ -8661,7 +8691,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "151a1df7715e9546e994821f3a32d5442fd2bff400a85d25ee12a3414a18ad33",
+    "source_hash": "e7cd767776930f3529f4a15fbc8b0cb853e0c62975c19c4bcc66ac9adc248fd3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

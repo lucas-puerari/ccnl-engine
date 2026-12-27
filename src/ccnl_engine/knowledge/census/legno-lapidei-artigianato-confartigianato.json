@@ -2176,6 +2176,40 @@
         "tests/knowledge/ccnl_engine/personal_withholding/test_wood_stone_union_dues_text.py::test_unknown_delegation_amount_blocks_withholding"
       ],
       "remediation": "2022 renewal Art. 12 PDF p. 6: \"La delega dovrà specificare le generalità del lavoratore, l’indicazione dell’organizzazione sindacale cui l’azienda dovrà versare il contributo nonché la misura dello stesso che è commisurato all’1% di paga basa e contingenza in vigore al 1° Gennaio di ogni anno.\" The caller supplies EUR 16.40 for wood D in January 2026 (1% of EUR 1,639.71). Withhold only when a delegation exists; ask for an unstated amount."
+    },
+    {
+      "id": "prior_service_2018",
+      "institute": "prior_service",
+      "variant": "2018",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "Art. 56(5) PDF p. 5"
+      },
+      "discriminant": "2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_prior_service_text.py::test_documented_prior_service_starts_in_credited_semester"
+      ],
+      "remediation": "2018 renewal Art. 56(5) PDF p. 5: \"Il periodo di apprendistato professionalizzante iniziato presso altri datori di lavoro deve essere computato per intero nella nuova azienda, sempre che riguardi le stesse mansioni e l'interruzione tra i due periodi non sia superiore ai 12 mesi.\" Apprentice.months_elapsed includes documented service at another employer in the same duties with a gap of at most twelve months; the caller attests eligibility. Wood D with 12 credited months pays 75% of EUR 1,639.71 = EUR 1,229.78, EUR 81.98 more than 70%."
+    },
+    {
+      "id": "suspension_progression_2018",
+      "institute": "suspension_progression",
+      "variant": "2018",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "Art. 56(7) PDF p. 6"
+      },
+      "discriminant": "2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_prior_service_text.py::test_suspension_months_remain_useful_for_pay_progression"
+      ],
+      "remediation": "2018 renewal Art. 56(7) PDF p. 6: \"| periodi di sospensione sono ritenuti utili ai fini della determinazione della progressione retributiva dell’apprendista.\" Calendar months advance Apprentice.months_elapsed even across a sixty-day suspension. Wood D at twelve months pays EUR 1,229.78, EUR 81.98 more than at eleven. The separate extension of the contract end is not closed by this progression scenario."
     }
   ]
 }

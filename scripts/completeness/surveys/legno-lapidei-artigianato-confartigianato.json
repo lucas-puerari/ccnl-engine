@@ -1469,6 +1469,28 @@
       "requirement_ids": [
         "union_dues_delegated_2022"
       ]
+    },
+    {
+      "id": "prior_service",
+      "variant": "2018",
+      "clause": "Art. 56(5)",
+      "text": 3,
+      "page": 5,
+      "quote": "Il periodo di apprendistato professionalizzante iniziato presso altri datori di lavoro deve essere computato per intero nella nuova azienda, sempre che riguardi le stesse mansioni e l'interruzione tra i due periodi non sia superiore ai 12 mesi.",
+      "requirement_ids": [
+        "prior_service_2018"
+      ]
+    },
+    {
+      "id": "suspension_progression",
+      "variant": "2018",
+      "clause": "Art. 56(7)",
+      "text": 3,
+      "page": 6,
+      "quote": "| periodi di sospensione sono ritenuti utili ai fini della determinazione della progressione retributiva dell’apprendista.",
+      "requirement_ids": [
+        "suspension_progression_2018"
+      ]
     }
   ],
   "exclusions": [
