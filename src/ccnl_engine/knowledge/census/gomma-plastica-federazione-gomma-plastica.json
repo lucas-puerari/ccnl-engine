@@ -172,9 +172,11 @@
       "discriminant": "probation_termination",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 3 cc. 3-4 for base_salary_probation_termination with variant-specific calculation and collected pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_rubber_probation_cause_text.py::test_first_group_probation_dismissal_pays_until_half_month"
+      ],
+      "remediation": ""
     },
     {
       "id": "base_salary_production_i_to_h",
@@ -269,9 +271,9 @@
       "discriminant": "legacy_cohorts",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "bonus_pdr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 24 Nota a verbale variant legacy_cohorts and collect specific test."
+      "remediation": "Art. 24 Nota a verbale, signed base PDF p. 57: \"ai lavoratori in forza alla data del 15 aprile 2000 continueranno ad essere corrisposti “ad personam”\". These are legacy company-agreement amounts consolidated into an individual allowance, not a nationally specified amount. The employer supplies the individual element; the national contract sets no figure the payroll run can infer independently."
     },
     {
       "id": "bonus_pdr_substitute",
@@ -284,9 +286,11 @@
       "discriminant": "substitute",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 24 cc. 5-6 variant substitute and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_result_substitute_text.py::test_annex_one_all_ten_monthly_amounts"
+      ],
+      "remediation": ""
     },
     {
       "id": "bonus_pdr_substitute_levels",
@@ -299,9 +303,11 @@
       "discriminant": "substitute_levels",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Allegato 1 variant substitute_levels and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_result_substitute_text.py::test_annex_one_all_ten_monthly_amounts"
+      ],
+      "remediation": ""
     },
     {
       "id": "cash_handling_group_1",
@@ -378,9 +384,11 @@
       "discriminant": "company_scheme",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "healthcare_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 2023 renewal employer EUR 14 monthly, optional employee EUR 7 or company scheme; collect variant test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_health_fund_text.py::test_unnamed_industry_fund_and_named_company_scheme_pay_once"
+      ],
+      "remediation": ""
     },
     {
       "id": "healthcare_contribution_employer_2024_14",
@@ -393,9 +401,11 @@
       "discriminant": "employer_2024_14",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "healthcare_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 2023 renewal employer EUR 14 monthly, optional employee EUR 7 or company scheme; collect variant test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_health_fund_text.py::test_unnamed_industry_fund_and_named_company_scheme_pay_once"
+      ],
+      "remediation": ""
     },
     {
       "id": "healthcare_contribution_optional_employee_7",
@@ -408,9 +418,11 @@
       "discriminant": "optional_employee_7",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "healthcare_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 2023 renewal employer EUR 14 monthly, optional employee EUR 7 or company scheme; collect variant test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_health_fund_text.py::test_company_scheme_and_optional_upgraded_plan"
+      ],
+      "remediation": ""
     },
     {
       "id": "late_pay_interest_employer_delay",
@@ -1078,9 +1090,11 @@
       "discriminant": "comporto_bands",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sickness_rules.cumulation",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_extension_text.py::test_disability_and_certified_lifesaving_therapy"
+      ],
+      "remediation": ""
     },
     {
       "id": "sickness_fixed_term_comporto",
@@ -1123,9 +1137,11 @@
       "discriminant": "operai",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sickness_rules",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_extension_text.py::test_group_three_uncovered_only_half_pay"
+      ],
+      "remediation": ""
     },
     {
       "id": "sickness_rolling_36_months",
@@ -1155,9 +1171,11 @@
       "discriminant": "serious_lifesaving",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 39 c. 8 variant serious_lifesaving and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_extension_text.py::test_disability_and_certified_lifesaving_therapy"
+      ],
+      "remediation": ""
     },
     {
       "id": "sickness_thirteenth_integration",
@@ -1249,9 +1267,11 @@
       "discriminant": "no_notice_for_cause",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 54 c. 1 with proper eligibility and collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_rubber_probation_cause_text.py::test_just_cause_dismissal_owes_no_notice"
+      ],
+      "remediation": ""
     },
     {
       "id": "termination_notice_other_bands",

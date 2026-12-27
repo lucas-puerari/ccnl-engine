@@ -756,6 +756,105 @@
           "Six months of job protection, eight with certified disability; INPS-linked 75% of net pay for first two months across episodes, read as 61 days in the worker's favour; the observation window is a declared reading."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-sick-disability-therapy",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T14:05:59+01:00 to signed 2025 renewal Art. 39 c. 8 p. 33 and base Art. 39 c. 9 pp. 65-66.",
+        "checked": [
+          "work_rules.sickness_rules.cumulation.disability",
+          "work_rules.sickness_rules.cumulation.therapy_cap_share",
+          "work_rules.sickness_rules.cumulation.reduced_uncovered_only",
+          "work_rules.sickness_rules_by_category.impiegato.cumulation.disability",
+          "work_rules.sickness_rules_by_category.quadro.cumulation.disability"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Disability increases ordinary comporto from six/nine/twelve to eight/twelve/sixteen months, with certified lifesaving therapy left out up to the ordinary comporto. Group 3 half pay only after INPS ceases. The additional months use a worker-favourable half-pay reading."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-pdr-substitute",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T14:09:38+01:00 with signed base Art. 24 p. 52, All. 1 p. 99, Arts. 19 and 57 pp. 45 and 87, and 2025 renewal Art. 24 p. 32.",
+        "checked": [
+          "levels[I,H,G,F,E,D,C,B,A,Q].fixed_allowances[GP_PDR_SOSTITUTIVO]",
+          "work_rules.time_supplements.hourly_base_excluded"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "National monthly substitute amounts from EUR 30 at I to EUR 51 at Q apply in the absence of a company result premium; expressly included in Art. 19 c. 2 and Art. 57 but not Art. 19 c. 1."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-health",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T14:12:34+01:00 to signed 2023 renewal Title IV paragraphs A-C, pp. 6-7; no 2025 health amendment found.",
+        "checked": [
+          "parameters.health_funds[fasg_p]",
+          "parameters.health_funds[fasg_p_company]",
+          "parameters.health_funds[fasg_p_plus]"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+            "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+          }
+        ],
+        "findings": [
+          "From January 2024 eligible workers are registered, EUR 14 employer contribution for either industry or existing company scheme, and EUR 7 withheld only for the optional upgraded plan."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-probation-exit",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T14:15:32+01:00 with signed base Art. 3 cc. 2-4, pp. 24-25; 2025 renewal Art. 3 p. 23 has only a new c. 6.",
+        "checked": [
+          "work_rules.probation_exit"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Only groups 1 and 2 have extra pay to the half or end of the month after the first or second probation month on dismissal; no mutual notice during probation."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -1117,6 +1216,151 @@
           "quote": "D 2.162,08 2.226,26 2.290,44 2.306,49"
         }
       }
+    ],
+    "health_funds": [
+      {
+        "code": "fasg_p",
+        "description": "Industry supplementary health scheme, mandatory employer EUR 14 from January 2024",
+        "minimum_fixed_term_months": 12,
+        "apprentices_permanent": true,
+        "excludes_probation": true,
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "14.00"
+              }
+            ]
+          }
+        },
+        "default_paid": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "gomma-renewal-2023",
+              "title": "Signed rubber and plastics renewal, 2023",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+              "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+            },
+            "page": "6-7",
+            "section": "Title IV, paragraphs A and C cc. 1, 6",
+            "quote": "A decorrere dal 1° gennaio 2024 i lavoratori sotto specificati sono iscritti [...] i lavoratori operai, qualifiche speciali, impiegati e quadri, non in prova, con rapporto di lavoro a tempo indeterminato [...] i lavoratori non in prova con contratto di apprendistato e con contratto a tempo determinato di durata non inferiore a 12 mesi [...] A decorrere dal 1° gennaio 2024 + il contributo-di € 14 mensili [...] sarà a carico dell'azienda"
+          },
+          "transformation": "Employer owes EUR 14 monthly for every eligible worker, including apprentices and fixed-term contracts of at least 12 months; excludes probation. Deleted old optional enrolment wording is replaced by automatic registration from 1 January 2024. Pay the industry scheme by default if the employer does not state its funds (EUR 14 monthly); an employer with an alternative company scheme names that instead. No extra-month contribution is printed.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T14:12:34+01:00",
+            "effective_from": "2024-01-01",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T14:12:34+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-rubber-health"
+          }
+        }
+      },
+      {
+        "code": "fasg_p_company",
+        "description": "Employer EUR 14 for an existing company health scheme instead of the industry scheme",
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "14.00"
+              }
+            ]
+          }
+        },
+        "minimum_fixed_term_months": 12,
+        "apprentices_permanent": true,
+        "excludes_probation": true,
+        "on_statement": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "gomma-renewal-2023",
+              "title": "Signed rubber and plastics renewal, 2023",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+              "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+            },
+            "page": "6-7",
+            "section": "Title IV, paragraph C c. 8",
+            "quote": "Il contributo mensile previsto al precedente comma 6 sarà corrisposto anche ai dipendenti di aziende nelle quali operino, alla data del 1° gennaio 2023, forme di assistenza sanitaria integrativa a livello aziendale. [...] il contributo è da destinarsi esclusivamente a forme di assistenza sanitaria integrativa aziendale."
+          },
+          "transformation": "The EUR 14 employer contribution goes to the existing company health scheme, not to the employee in cash. Employer must name fasg_p_company, rather than fasg_p, in contractual_funds if its company scheme applies; when no scheme is stated, pay the national scheme by default. Company scheme allocation follows the company agreement and is not inferred.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T14:12:34+01:00",
+            "effective_from": "2024-01-01",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T14:12:34+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-rubber-health"
+          }
+        }
+      },
+      {
+        "code": "fasg_p_plus",
+        "description": "Optional EUR 7 employee contribution for a more complete health plan",
+        "employee": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "7.00"
+              }
+            ]
+          }
+        },
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          }
+        },
+        "opt_in_from": "2024-01-01",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "gomma-renewal-2023",
+              "title": "Signed rubber and plastics renewal, 2023",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+              "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+            },
+            "page": "6-7",
+            "section": "Title IV, paragraph C c. 7",
+            "quote": "i lavoratori iscritti potranno integrare il piano sanitario del FASG&P mediante contribuzione a proprio carico pari a € 7 mensili, con trattenuta mensile sul cedolino"
+          },
+          "transformation": "Withhold EUR 7 per regular month only when the worker states the optional upgraded plan in fund_opt_ins; no employer top-up for this option. Without a stated worker option withhold EUR 0. The regular EUR 14 employer contribution is a different fund entry and remains due.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T14:12:34+01:00",
+            "effective_from": "2024-01-01",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T14:12:34+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-rubber-health"
+          }
+        }
+      }
     ]
   },
   "levels": [
@@ -1352,7 +1596,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "GP_PDR_SOSTITUTIVO",
+          "description": "Monthly substitute for the company result bonus when no company result premium applies",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "30.00"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "tfr_relevant": true,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "in_global_pay": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "52, 99",
+              "section": "Art. 24 cc. 5-6; Allegato 1, monthly substitute allowance",
+              "quote": "L'indennità sostitutiva del premio di risultato di cui all'allegato 1 del presente contratto sarà altresì erogata in tutte le realtà aziendali che, nei tre anni precedenti, non abbiano realizzato o applicato la contrattazione del premio di risultato. [...] I 30,00"
+            },
+            "transformation": "Pay EUR 30.00 monthly at level I when no company result premium applies in the last three years; Art. 24 c. 5 also covers firms of at most 100 workers without earlier production/result bargaining. 2025 renewal Art. 24 c. 6, PDF p. 32 retains this default and makes the transition to a company premium a company bargaining matter. DECLARED READING: if employer has not said whether a company premium applies, pay this substitute in the worker's favour (EUR 30.00 each month). Art. 19 c. 2 and Art. 57 p. 87 include it in extra pay and TFR, but Art. 19 c. 1 leaves it out of the hourly premium base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T14:09:38+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T14:09:38+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-pdr-substitute"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1604,7 +1893,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "GP_PDR_SOSTITUTIVO",
+          "description": "Monthly substitute for the company result bonus when no company result premium applies",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "33.00"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "tfr_relevant": true,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "in_global_pay": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "52, 99",
+              "section": "Art. 24 cc. 5-6; Allegato 1, monthly substitute allowance",
+              "quote": "L'indennità sostitutiva del premio di risultato di cui all'allegato 1 del presente contratto sarà altresì erogata in tutte le realtà aziendali che, nei tre anni precedenti, non abbiano realizzato o applicato la contrattazione del premio di risultato. [...] H 33,00"
+            },
+            "transformation": "Pay EUR 33.00 monthly at level H when no company result premium applies in the last three years; Art. 24 c. 5 also covers firms of at most 100 workers without earlier production/result bargaining. 2025 renewal Art. 24 c. 6, PDF p. 32 retains this default and makes the transition to a company premium a company bargaining matter. DECLARED READING: if employer has not said whether a company premium applies, pay this substitute in the worker's favour (EUR 33.00 each month). Art. 19 c. 2 and Art. 57 p. 87 include it in extra pay and TFR, but Art. 19 c. 1 leaves it out of the hourly premium base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T14:09:38+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T14:09:38+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-pdr-substitute"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1856,7 +2190,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "GP_PDR_SOSTITUTIVO",
+          "description": "Monthly substitute for the company result bonus when no company result premium applies",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "35.00"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "tfr_relevant": true,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "in_global_pay": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "52, 99",
+              "section": "Art. 24 cc. 5-6; Allegato 1, monthly substitute allowance",
+              "quote": "L'indennità sostitutiva del premio di risultato di cui all'allegato 1 del presente contratto sarà altresì erogata in tutte le realtà aziendali che, nei tre anni precedenti, non abbiano realizzato o applicato la contrattazione del premio di risultato. [...] G 35,00"
+            },
+            "transformation": "Pay EUR 35.00 monthly at level G when no company result premium applies in the last three years; Art. 24 c. 5 also covers firms of at most 100 workers without earlier production/result bargaining. 2025 renewal Art. 24 c. 6, PDF p. 32 retains this default and makes the transition to a company premium a company bargaining matter. DECLARED READING: if employer has not said whether a company premium applies, pay this substitute in the worker's favour (EUR 35.00 each month). Art. 19 c. 2 and Art. 57 p. 87 include it in extra pay and TFR, but Art. 19 c. 1 leaves it out of the hourly premium base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T14:09:38+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T14:09:38+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-pdr-substitute"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -2154,6 +2533,50 @@
               "verified_at": "2026-12-27T13:54:19+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
+            }
+          }
+        },
+        {
+          "code": "GP_PDR_SOSTITUTIVO",
+          "description": "Monthly substitute for the company result bonus when no company result premium applies",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "37.00"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "tfr_relevant": true,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "in_global_pay": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "52, 99",
+              "section": "Art. 24 cc. 5-6; Allegato 1, monthly substitute allowance",
+              "quote": "L'indennità sostitutiva del premio di risultato di cui all'allegato 1 del presente contratto sarà altresì erogata in tutte le realtà aziendali che, nei tre anni precedenti, non abbiano realizzato o applicato la contrattazione del premio di risultato. [...] F 37,00"
+            },
+            "transformation": "Pay EUR 37.00 monthly at level F when no company result premium applies in the last three years; Art. 24 c. 5 also covers firms of at most 100 workers without earlier production/result bargaining. 2025 renewal Art. 24 c. 6, PDF p. 32 retains this default and makes the transition to a company premium a company bargaining matter. DECLARED READING: if employer has not said whether a company premium applies, pay this substitute in the worker's favour (EUR 37.00 each month). Art. 19 c. 2 and Art. 57 p. 87 include it in extra pay and TFR, but Art. 19 c. 1 leaves it out of the hourly premium base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T14:09:38+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T14:09:38+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
           }
         }
@@ -2457,6 +2880,50 @@
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
             }
           }
+        },
+        {
+          "code": "GP_PDR_SOSTITUTIVO",
+          "description": "Monthly substitute for the company result bonus when no company result premium applies",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "39.00"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "tfr_relevant": true,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "in_global_pay": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "52, 99",
+              "section": "Art. 24 cc. 5-6; Allegato 1, monthly substitute allowance",
+              "quote": "L'indennità sostitutiva del premio di risultato di cui all'allegato 1 del presente contratto sarà altresì erogata in tutte le realtà aziendali che, nei tre anni precedenti, non abbiano realizzato o applicato la contrattazione del premio di risultato. [...] E 39,00"
+            },
+            "transformation": "Pay EUR 39.00 monthly at level E when no company result premium applies in the last three years; Art. 24 c. 5 also covers firms of at most 100 workers without earlier production/result bargaining. 2025 renewal Art. 24 c. 6, PDF p. 32 retains this default and makes the transition to a company premium a company bargaining matter. DECLARED READING: if employer has not said whether a company premium applies, pay this substitute in the worker's favour (EUR 39.00 each month). Art. 19 c. 2 and Art. 57 p. 87 include it in extra pay and TFR, but Art. 19 c. 1 leaves it out of the hourly premium base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T14:09:38+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T14:09:38+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-pdr-substitute"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2756,6 +3223,50 @@
               "verified_at": "2026-12-27T13:54:19+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
+            }
+          }
+        },
+        {
+          "code": "GP_PDR_SOSTITUTIVO",
+          "description": "Monthly substitute for the company result bonus when no company result premium applies",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "42.00"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "tfr_relevant": true,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "in_global_pay": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "52, 99",
+              "section": "Art. 24 cc. 5-6; Allegato 1, monthly substitute allowance",
+              "quote": "L'indennità sostitutiva del premio di risultato di cui all'allegato 1 del presente contratto sarà altresì erogata in tutte le realtà aziendali che, nei tre anni precedenti, non abbiano realizzato o applicato la contrattazione del premio di risultato. [...] D 42,00"
+            },
+            "transformation": "Pay EUR 42.00 monthly at level D when no company result premium applies in the last three years; Art. 24 c. 5 also covers firms of at most 100 workers without earlier production/result bargaining. 2025 renewal Art. 24 c. 6, PDF p. 32 retains this default and makes the transition to a company premium a company bargaining matter. DECLARED READING: if employer has not said whether a company premium applies, pay this substitute in the worker's favour (EUR 42.00 each month). Art. 19 c. 2 and Art. 57 p. 87 include it in extra pay and TFR, but Art. 19 c. 1 leaves it out of the hourly premium base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T14:09:38+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T14:09:38+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
           }
         }
@@ -3059,6 +3570,50 @@
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
             }
           }
+        },
+        {
+          "code": "GP_PDR_SOSTITUTIVO",
+          "description": "Monthly substitute for the company result bonus when no company result premium applies",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "43.00"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "tfr_relevant": true,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "in_global_pay": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "52, 99",
+              "section": "Art. 24 cc. 5-6; Allegato 1, monthly substitute allowance",
+              "quote": "L'indennità sostitutiva del premio di risultato di cui all'allegato 1 del presente contratto sarà altresì erogata in tutte le realtà aziendali che, nei tre anni precedenti, non abbiano realizzato o applicato la contrattazione del premio di risultato. [...] C 43,00"
+            },
+            "transformation": "Pay EUR 43.00 monthly at level C when no company result premium applies in the last three years; Art. 24 c. 5 also covers firms of at most 100 workers without earlier production/result bargaining. 2025 renewal Art. 24 c. 6, PDF p. 32 retains this default and makes the transition to a company premium a company bargaining matter. DECLARED READING: if employer has not said whether a company premium applies, pay this substitute in the worker's favour (EUR 43.00 each month). Art. 19 c. 2 and Art. 57 p. 87 include it in extra pay and TFR, but Art. 19 c. 1 leaves it out of the hourly premium base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T14:09:38+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T14:09:38+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-pdr-substitute"
+            }
+          }
         }
       ],
       "provenance": {
@@ -3360,6 +3915,50 @@
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
             }
           }
+        },
+        {
+          "code": "GP_PDR_SOSTITUTIVO",
+          "description": "Monthly substitute for the company result bonus when no company result premium applies",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "44.00"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "tfr_relevant": true,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "in_global_pay": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "52, 99",
+              "section": "Art. 24 cc. 5-6; Allegato 1, monthly substitute allowance",
+              "quote": "L'indennità sostitutiva del premio di risultato di cui all'allegato 1 del presente contratto sarà altresì erogata in tutte le realtà aziendali che, nei tre anni precedenti, non abbiano realizzato o applicato la contrattazione del premio di risultato. [...] B 44,00"
+            },
+            "transformation": "Pay EUR 44.00 monthly at level B when no company result premium applies in the last three years; Art. 24 c. 5 also covers firms of at most 100 workers without earlier production/result bargaining. 2025 renewal Art. 24 c. 6, PDF p. 32 retains this default and makes the transition to a company premium a company bargaining matter. DECLARED READING: if employer has not said whether a company premium applies, pay this substitute in the worker's favour (EUR 44.00 each month). Art. 19 c. 2 and Art. 57 p. 87 include it in extra pay and TFR, but Art. 19 c. 1 leaves it out of the hourly premium base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T14:09:38+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T14:09:38+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-pdr-substitute"
+            }
+          }
         }
       ],
       "provenance": {
@@ -3659,6 +4258,50 @@
               "verified_at": "2026-12-27T13:54:19+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
+            }
+          }
+        },
+        {
+          "code": "GP_PDR_SOSTITUTIVO",
+          "description": "Monthly substitute for the company result bonus when no company result premium applies",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "47.00"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "tfr_relevant": true,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "in_global_pay": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "52, 99",
+              "section": "Art. 24 cc. 5-6; Allegato 1, monthly substitute allowance",
+              "quote": "L'indennità sostitutiva del premio di risultato di cui all'allegato 1 del presente contratto sarà altresì erogata in tutte le realtà aziendali che, nei tre anni precedenti, non abbiano realizzato o applicato la contrattazione del premio di risultato. [...] A 47,00"
+            },
+            "transformation": "Pay EUR 47.00 monthly at level A when no company result premium applies in the last three years; Art. 24 c. 5 also covers firms of at most 100 workers without earlier production/result bargaining. 2025 renewal Art. 24 c. 6, PDF p. 32 retains this default and makes the transition to a company premium a company bargaining matter. DECLARED READING: if employer has not said whether a company premium applies, pay this substitute in the worker's favour (EUR 47.00 each month). Art. 19 c. 2 and Art. 57 p. 87 include it in extra pay and TFR, but Art. 19 c. 1 leaves it out of the hourly premium base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T14:09:38+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T14:09:38+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
           }
         }
@@ -4008,6 +4651,50 @@
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
             }
           }
+        },
+        {
+          "code": "GP_PDR_SOSTITUTIVO",
+          "description": "Monthly substitute for the company result bonus when no company result premium applies",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "51.00"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "tfr_relevant": true,
+          "replaced_by": "second_level_premium",
+          "paid_when_unstated": true,
+          "in_global_pay": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "52, 99",
+              "section": "Art. 24 cc. 5-6; Allegato 1, monthly substitute allowance",
+              "quote": "L'indennità sostitutiva del premio di risultato di cui all'allegato 1 del presente contratto sarà altresì erogata in tutte le realtà aziendali che, nei tre anni precedenti, non abbiano realizzato o applicato la contrattazione del premio di risultato. [...] Q 51,00"
+            },
+            "transformation": "Pay EUR 51.00 monthly at level Q when no company result premium applies in the last three years; Art. 24 c. 5 also covers firms of at most 100 workers without earlier production/result bargaining. 2025 renewal Art. 24 c. 6, PDF p. 32 retains this default and makes the transition to a company premium a company bargaining matter. DECLARED READING: if employer has not said whether a company premium applies, pay this substitute in the worker's favour (EUR 51.00 each month). Art. 19 c. 2 and Art. 57 p. 87 include it in extra pay and TFR, but Art. 19 c. 1 leaves it out of the hourly premium base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T14:09:38+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T14:09:38+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-pdr-substitute"
+            }
+          }
         }
       ],
       "category": "quadro",
@@ -4179,7 +4866,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "63c03b49a1e06526009db5821922f54a45dd0bfda5c7ad2c05edfffe29d7f80a",
+    "source_hash": "6599ea7ecc7b5e891b39be7927bd04b58a83dd74a5ced1383dde1f9faa96ed0d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5996,7 +6683,8 @@
         }
       },
       "hourly_base_excluded": [
-        "GP_CASH"
+        "GP_CASH",
+        "GP_PDR_SOSTITUTIVO"
       ]
     },
     "absence_rules": {
@@ -6104,7 +6792,7 @@
           "section": "Art. 39 cc. 8-10 e chiarimento a verbale n. 2 (Gruppo 3, operai)",
           "quote": "anticipazione, alle normali scadenze dei periodi di paga, delle indennità a carico dei competenti istituti [...] corresponsione di un’integrazione della predetta indennità sino a raggiungere complessivamente l’importo netto dell’intera retribuzione [...] nei primi 3, 4 o 5 mesi, rispettivamente nella ipotesi di cui ai punti a), b) e c) del comma 8 [...] qualora la corresponsione delle indennità a carico degli istituti di cui sopra venisse a cessare esclusivamente per il superamento dei limiti temporali previsti dalle rispettive regolamentazioni, corresponsione della metà della retribuzione di cui sopra [...] Il trattamento economico di cui al precedente comma ricomincia ex novo in caso di malattia intervenuta dopo un periodo di 4 mesi senza alcuna assenza per malattia. [...] I periodi di conservazione del posto di cui al 8° comma, nel caso di più assenze, si intendono riferiti ad un arco temporale di 36 mesi."
         },
-        "transformation": "Operai (Gruppo 3): the employer tops the INPS indemnity up to the net pay for 3, 4 or 5 months (91, 122, 152 days) by seniority up to 3, 6 or over 6 years; then only INPS until it stops at the 180th day; then half the pay until the comporto of 6, 9 or 12 months (183, 274, 365 days) over 36 months. The count starts anew after 4 months (122 days) without sickness. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is.",
+        "transformation": "Operai (Gruppo 3): the employer tops the INPS indemnity up to the net pay for 3, 4 or 5 months (91, 122, 152 days) by seniority up to 3, 6 or over 6 years; then only INPS until it stops at the 180th day; then half the pay until the comporto of 6, 9 or 12 months (183, 274, 365 days) over 36 months. The count starts anew after 4 months (122 days) without sickness. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is. Signed 2025 renewal Art. 39 c. 8 (PDF p. 33) extends certified-disability comporto from 6/9/12 to 8/12/16 months, or 61/91/122 more days (at 30.5 days/month), and excludes certified lifesaving therapy days up to 100% of the ordinary comporto. DECLARED READING: the half-pay reduced treatment is retained in the additional months; at level I in January 2026, 50% of 1,614.73 / 26 is EUR 31.05 per day before insurer/net adjustments. The 36/72-month thresholds are worker-favourable approximations of strict \"over 3/6 years\" at the boundary. The half-pay on a group 3 day beyond the INPS coverage is owed only where the insurer stopped because its time limit was reached; an insured day of this stage receives INPS alone.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -6158,8 +6846,29 @@
               }
             ]
           }
-        ]
-      }
+        ],
+        "therapy_cap_share": "1",
+        "disability": {
+          "valid_from": "2026-01-01",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "extra_days": 61
+            },
+            {
+              "seniority_months_from": 36,
+              "extra_days": 91
+            },
+            {
+              "seniority_months_from": 72,
+              "extra_days": 122
+            }
+          ],
+          "rate": "0.5"
+        },
+        "reduced_uncovered_only": true
+      },
+      "excluded_treatment_days": true
     },
     "sunday_holidays": {
       "holidays": [
@@ -6245,7 +6954,7 @@
             "section": "Art. 39 c. 9 (Gruppi 1 e 2)",
             "quote": "Appartenenti ai Gruppi 1) e 2) di cui all’art. 4: – corresponsione della retribuzione calcolata come sopra secondo le seguenti misure: a) intera nei primi 3, 4 o 5 mesi, rispettivamente nell’ipotesi di cui ai punti a), b) e c) del comma 8; b) due terzi nei successivi 3, 5 e 7 mesi, sempreché non risultino superati i limiti temporali delle prestazioni economiche di malattia dell’istituto assicuratore; c) metà quando non risulti applicabile, sempre nei limiti di conservazione del posto sopra indicati, quanto previsto dai precedenti punti a) e b)."
           },
-          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. The proviso on the INPS time limits is not modelled: the industry impiegati have no INPS sickness indemnity. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is.",
+          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. The proviso on the INPS time limits is not modelled: the industry impiegati have no INPS sickness indemnity. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is. Signed 2025 renewal Art. 39 c. 8 (PDF p. 33) extends certified-disability comporto from 6/9/12 to 8/12/16 months, or 61/91/122 more days (at 30.5 days/month), and excludes certified lifesaving therapy days up to 100% of the ordinary comporto. DECLARED READING: the half-pay reduced treatment is retained in the additional months; at level I in January 2026, 50% of 1,614.73 / 26 is EUR 31.05 per day before insurer/net adjustments. The 36/72-month thresholds are worker-favourable approximations of strict \"over 3/6 years\" at the boundary.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -6299,8 +7008,28 @@
                 }
               ]
             }
-          ]
-        }
+          ],
+          "therapy_cap_share": "1",
+          "disability": {
+            "valid_from": "2026-01-01",
+            "bands": [
+              {
+                "seniority_months_from": 0,
+                "extra_days": 61
+              },
+              {
+                "seniority_months_from": 36,
+                "extra_days": 91
+              },
+              {
+                "seniority_months_from": 72,
+                "extra_days": 122
+              }
+            ],
+            "rate": "0.5"
+          }
+        },
+        "excluded_treatment_days": true
       },
       "quadro": {
         "carenza_integration_rate": "1",
@@ -6320,7 +7049,7 @@
             "section": "Art. 39 c. 9 (Gruppi 1 e 2)",
             "quote": "Appartenenti ai Gruppi 1) e 2) di cui all’art. 4: – corresponsione della retribuzione calcolata come sopra secondo le seguenti misure: a) intera nei primi 3, 4 o 5 mesi, rispettivamente nell’ipotesi di cui ai punti a), b) e c) del comma 8; b) due terzi nei successivi 3, 5 e 7 mesi, sempreché non risultino superati i limiti temporali delle prestazioni economiche di malattia dell’istituto assicuratore; c) metà quando non risulti applicabile, sempre nei limiti di conservazione del posto sopra indicati, quanto previsto dai precedenti punti a) e b)."
           },
-          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. The proviso on the INPS time limits is not modelled: the industry impiegati have no INPS sickness indemnity. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is.",
+          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. The proviso on the INPS time limits is not modelled: the industry impiegati have no INPS sickness indemnity. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is. Signed 2025 renewal Art. 39 c. 8 (PDF p. 33) extends certified-disability comporto from 6/9/12 to 8/12/16 months, or 61/91/122 more days (at 30.5 days/month), and excludes certified lifesaving therapy days up to 100% of the ordinary comporto. DECLARED READING: the half-pay reduced treatment is retained in the additional months; at level I in January 2026, 50% of 1,614.73 / 26 is EUR 31.05 per day before insurer/net adjustments. The 36/72-month thresholds are worker-favourable approximations of strict \"over 3/6 years\" at the boundary.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -6374,8 +7103,28 @@
                 }
               ]
             }
-          ]
-        }
+          ],
+          "therapy_cap_share": "1",
+          "disability": {
+            "valid_from": "2026-01-01",
+            "bands": [
+              {
+                "seniority_months_from": 0,
+                "extra_days": 61
+              },
+              {
+                "seniority_months_from": 36,
+                "extra_days": 91
+              },
+              {
+                "seniority_months_from": 72,
+                "extra_days": 122
+              }
+            ],
+            "rate": "0.5"
+          }
+        },
+        "excluded_treatment_days": true
       }
     },
     "travel_allowance": {
@@ -6942,6 +7691,49 @@
           "verified_at": "2026-12-27T14:03:39+01:00",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-rubber-apprentice-sickness"
+        }
+      }
+    },
+    "probation_exit": {
+      "longest_months": 6,
+      "dismissal_only": true,
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "roles": [
+        "gruppo_2"
+      ],
+      "apprentices": false,
+      "first_months": 1,
+      "first_months_by_level": {
+        "Q": 2,
+        "A": 2
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b371-138012",
+            "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+            "kind": "cnel",
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          "page": "24-25",
+          "section": "Art. 3 cc. 2-4 - probation end pay",
+          "quote": "ai lavoratori di cui ai Gruppi 1) e 2) dell’art. 4, l'azienda è tenuta a retribuire il solo periodo di servizio prestato, qualora la risoluzione sia avvenuta per dimissioni [...] o qualora essa sia avvenuta per licenziamento durante i primi 2 mesi nel caso dei lavoratori di livello A e Q o durante il primo mese nel caso dei lavoratori di cui al Gruppo 1) appartenenti ad altre categorie e dei lavoratori di cui al Gruppo 2); [...] in tutti gli altri casi di licenziamento l'azienda è tenuta a corrispondere la retribuzione fino alla metà o alla fine del mese in corso [...] Per i lavoratori di cui al Gruppo 3) dell'art. 4 la retribuzione sarà comunque corrisposta per i soli giorni di effettiva prestazione."
+        },
+        "transformation": "A dismissal during probation of a group 1 or 2 worker after one service month (two for A/Q) pays through the 15th for termination by the 15th, otherwise through month end; a resignation or group 3 probation exit pays only days worked. The employer states the worker category or the group 2 role. No notice is due in probation. At level F in January 2026, the signed EUR 2,021.12 minimum is paid EUR 1,010.56 through 15 January, rather than EUR 643.08 through 10 January, a EUR 367.48 difference using the Art. 20 hours-of-month divisor (22 working days). Apprentices have their own probation period (2025 Art. 2 p. 18); no inferred group 1/2 bonus.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T14:15:32+01:00",
+          "effective_from": "2020-09-16",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T14:15:32+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-rubber-probation-exit"
         }
       }
     }

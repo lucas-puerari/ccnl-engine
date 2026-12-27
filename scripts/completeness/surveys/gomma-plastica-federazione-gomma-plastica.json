@@ -147,9 +147,9 @@
       "id": "base_salary",
       "variant": "probation_termination",
       "clause": "Art. 3 cc. 3-4",
-      "text": 0,
-      "page": 15,
-      "quote": "in tutti gli altri casi di licenziamento l'azienda è tenuta a corrispondere la retribuzione fino alla metà o alla fine",
+      "text": 3,
+      "page": 24,
+      "quote": "in tutti gli altri casi di licenziamento l'azienda è tenuta a corrispondere",
       "requirement_ids": [
         "base_salary_probation_termination"
       ]
@@ -213,9 +213,9 @@
       "id": "bonus_pdr",
       "variant": "legacy_cohorts",
       "clause": "Art. 24 Nota a verbale",
-      "text": 0,
-      "page": 39,
-      "quote": "ai lavoratori in forza alla data del 15.4.2000 continueranno ad essere corrisposti",
+      "text": 3,
+      "page": 57,
+      "quote": "ai lavoratori in forza alla data del 15 aprile 2000 continueranno ad essere",
       "requirement_ids": [
         "bonus_pdr_legacy_cohorts"
       ]
@@ -224,9 +224,9 @@
       "id": "bonus_pdr",
       "variant": "substitute",
       "clause": "Art. 24 cc. 5-6",
-      "text": 0,
-      "page": 35,
-      "quote": "sarà erogata l'indennità sostitutiva del premio di risultato prevista all'allegato 1",
+      "text": 3,
+      "page": 52,
+      "quote": "sarà erogata l'indennità sostitutiva del premio di risultato prevista all'allegato 1 del presente contratto.",
       "requirement_ids": [
         "bonus_pdr_substitute"
       ]
@@ -235,9 +235,9 @@
       "id": "bonus_pdr",
       "variant": "substitute_levels",
       "clause": "Allegato 1",
-      "text": 0,
-      "page": 64,
-      "quote": "Importi dell'Indennità sostitutiva del Premio di risultato mensile",
+      "text": 3,
+      "page": 99,
+      "quote": "IMPORTI DELL'INDENNITÀ — SOSTITUTIVA — DEL PREMIO DI",
       "requirement_ids": [
         "bonus_pdr_substitute_levels"
       ]
@@ -785,9 +785,9 @@
       "id": "sickness",
       "variant": "comporto_bands",
       "clause": "Art. 39 c. 8",
-      "text": 0,
-      "page": 45,
-      "quote": "mesi 6 per gli aventi anzianità di servizio fino a 3 anni;",
+      "text": 4,
+      "page": 33,
+      "quote": "mesi 6 (mesi 8 in caso di disabilità) per gli aventi anzianità di servizio fino a 3 anni;",
       "requirement_ids": [
         "sickness_comporto_bands"
       ]
@@ -818,9 +818,9 @@
       "id": "sickness",
       "variant": "operai",
       "clause": "Art. 39 c. 9",
-      "text": 0,
-      "page": 45,
-      "quote": "Appartenenti al Gruppo 3) di cui all'art. 4:",
+      "text": 3,
+      "page": 65,
+      "quote": "qualora la corresponsione delle indennità a carico degli istituti di cui sopra venisse a cessare esclusivamente per il superamento dei limiti temporali",
       "requirement_ids": [
         "sickness_operai"
       ]
@@ -840,9 +840,9 @@
       "id": "sickness",
       "variant": "serious_lifesaving",
       "clause": "Art. 39 c. 8",
-      "text": 1,
-      "page": 18,
-      "quote": "e di gravi patologie che richiedano il",
+      "text": 4,
+      "page": 33,
+      "quote": "non saranno tenuti in considerazione i giorni di assenza per malattia.per terapie salvavita",
       "requirement_ids": [
         "sickness_serious_lifesaving"
       ]
@@ -908,7 +908,7 @@
       "clause": "Art. 54 c. 1",
       "text": 3,
       "page": 84,
-      "quote": "con la perdita dell'indennità di preavviso",
+      "quote": "Il licenziamento con immediata rescissione del rapporto di lavoro può essere inflitto, con la perdita dell'indennità di preavviso",
       "requirement_ids": [
         "termination_notice_no_notice_for_cause"
       ]
