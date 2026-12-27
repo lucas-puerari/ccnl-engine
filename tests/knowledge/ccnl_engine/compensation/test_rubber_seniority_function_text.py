@@ -18,7 +18,9 @@ pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
 def test_five_biennia_and_signed_level_amounts() -> None:
     """Art. 23, PDF pp. 50-51: I 10.33, H 11.88, Q 20.14."""
-    rule = load_ccnl("gomma-plastica-federazione-gomma-plastica").parameters.seniority_increments
+    rule = load_ccnl(
+        "gomma-plastica-federazione-gomma-plastica"
+    ).parameters.seniority_increments
     assert rule is not None
     assert rule.cadence_months == 24
     assert rule.maximum_count == 5
@@ -33,5 +35,12 @@ def test_quadro_monthly_function_allowance() -> None:
     quadro = next(level for level in ccnl.levels if level.code == "Q")
     allowance = next(item for item in quadro.fixed_allowances if item.code == "IND_FUN")
     assert allowance.monthly.value_at(date(2026, 1, 1)) == Decimal("50.00")
-    assert quadro.base_salary.value_at(date(2026, 1, 1)) + Decimal("50.00") == Decimal("2547.83")
-    assert all(not level.fixed_allowances for level in ccnl.levels if level.code != "Q")
+    assert quadro.base_salary.value_at(date(2026, 1, 1)) + Decimal("50.00") == Decimal(
+        "2547.83"
+    )
+    assert all(
+        item.code != "IND_FUN"
+        for level in ccnl.levels
+        if level.code != "Q"
+        for item in level.fixed_allowances
+    )

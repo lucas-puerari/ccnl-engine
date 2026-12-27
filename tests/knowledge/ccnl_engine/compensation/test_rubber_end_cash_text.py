@@ -20,7 +20,9 @@ pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 def test_cash_handling_is_eight_percent_of_level_minimum() -> None:
     """Art. 27 a, PDF p. 58: only an eligible group 1 cash handler."""
     ccnl = load_ccnl("gomma-plastica-federazione-gomma-plastica")
-    allowance = next(a for a in ccnl.level_by_code("Q").fixed_allowances if a.code == "GP_CASH")
+    allowance = next(
+        a for a in ccnl.level_by_code("Q").fixed_allowances if a.code == "GP_CASH"
+    )
     assert allowance.role == "gruppo_1_maneggio_denaro"
     assert allowance.percentage_rate == Decimal("0.08")
     assert allowance.percentage_include_individual is False
@@ -32,6 +34,7 @@ def test_thirteenth_after_sixteen_days_not_fifteen() -> None:
     """Art. 25 cc. 3-4, PDF p. 58: more than 15 days counts a month."""
     ccnl = load_ccnl("gomma-plastica-federazione-gomma-plastica")
     rule = ccnl.parameters.accrual_rule
+    assert rule is not None
     assert rule.min_days == 15
     assert rule.comparison == "more_than"
     assert Decimal("1614.73") / 12 > Decimal("134.56")
@@ -40,7 +43,8 @@ def test_thirteenth_after_sixteen_days_not_fifteen() -> None:
 def test_notice_other_bands_are_calendar_weeks_and_months() -> None:
     """Art. 56 cc. 6-7, PDF p. 86: G/H resignation minimum three weeks."""
     ccnl = load_ccnl("gomma-plastica-federazione-gomma-plastica")
-    assert ccnl.work_rules is not None and ccnl.work_rules.notice is not None
+    assert ccnl.work_rules is not None
+    assert ccnl.work_rules.notice is not None
     bands = ccnl.work_rules.notice.bands
     gh = [b for b in bands if "G" in b.levels and "resignation" in b.causes]
     assert [(b.days, b.months) for b in gh] == [(21, 0), (21, 0), (21, 0)]
