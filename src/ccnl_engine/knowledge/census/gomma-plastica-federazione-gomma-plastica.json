@@ -1058,9 +1058,13 @@
       "discriminant": "qualification_transfer",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 7 c. 3 for seniority_qualification_transfer with variant-specific calculation and collected pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_rubber_qualification_text.py::test_former_operaio_months_count_half_for_ferie[0-25]",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_qualification_text.py::test_former_operaio_months_count_half_for_ferie[118-25]",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_qualification_text.py::test_former_operaio_months_count_half_for_ferie[120-20]"
+      ],
+      "remediation": "Signed base Art. 7 cc. 2-3 PDF p. 29: prior operaio months count at 50% toward ferie; scatti keep the full tenure. Caller states operaio_months."
     },
     {
       "id": "shift_work_average_for_leave",

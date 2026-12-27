@@ -1454,6 +1454,28 @@
           "Article 19(2) takes monthly minimum, seniority and individual merit and result substitute into the holiday quota; 1664.73/25 = EUR 66.59 and 1655.06/25 = EUR 66.20 at I. Shift average for ferie is still an open separate variant."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-qualification",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T16:04:19+01:00 with signed base Art. 7 cc. 2-3 PDF p. 29 and Art. 16 p. 42.",
+        "checked": [
+          "work_rules.leave_rules.ferie_accrual",
+          "census.seniority_qualification_transfer"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Half of prior operaio service counts for leave on qualification change; whole service counts for scatti. With 120 earlier months out of 180, the 121-month tier is not reached."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -5490,7 +5512,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "c0799f5fa62459e753fddfe133bbfb9023691faec19d908640e111b049ba0715",
+    "source_hash": "0f57b8c9cdbde5e85cdff90a6a6a21b34656233917bd5234a122992a1a0cfebb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7835,22 +7857,23 @@
               "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
               "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
             },
-            "page": "42",
-            "section": "Art. 16 c. 9",
-            "quote": "Il lavoratore ha diritto alla liquidazione dei dodicesimi di ferie corrispondenti alla frazione di anno feriale incompiuto"
+            "page": "29, 42",
+            "section": "Art. 7 cc. 2-3; Art. 16 c. 1",
+            "quote": "Agli effetti delle ferie, trattamento di malattia e di infortunio e del preavviso, la suddetta anzianità di servizio è considerata utile: per intero nel caso di passaggio dalla qualifica speciale alla qualifica impiegatizia; al 50% nei casi di passaggio dalla qualifica operaia alla qualifica speciale o alla qualifica impiegatizia."
           },
-          "transformation": "Accrue one twelfth for each full month and for each partial month longer than 15 calendar days; not on day 15.",
+          "transformation": "Accrue one twelfth for each full month and for each partial month longer than 15 calendar days; not on day 15. On transfer from operaio to special or employee qualification, half of caller-stated operaio_months counts toward leave entitlement tiers; all of it still counts for scatti. For 180 months total and 120 prior as operaio, effective 120 months gives 20 rather than 25 days, approximately EUR 373.35 for five days at level I.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-12-27T14:23:42+01:00",
+            "extraction_timestamp": "2026-12-27T16:04:19+01:00",
             "effective_from": "2020-09-16",
             "verified_by": "gpt-6-sol",
-            "verified_at": "2026-12-27T14:23:42+01:00",
+            "verified_at": "2026-12-27T16:04:19+01:00",
             "verification_status": "verified",
-            "review_id": "2026-12-27-ai-rubber-leave-maternity"
+            "review_id": "2026-12-27-ai-rubber-qualification"
           }
-        }
+        },
+        "operaio_service_share": "0.5"
       },
       "termination": {
         "ferie_divisor": "21.625",
