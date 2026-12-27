@@ -113,6 +113,25 @@ def test_an_element_outside_the_tfr_stays_out_of_the_overtime_tfr() -> None:
     assert _overtime_tfr((company,)) == _overtime_tfr(())
 
 
+def test_a_rule_on_the_minimo_alone_leaves_the_integrativo_out() -> None:
+    """Without the second level in the rule the hours count the minimo only."""
+    ccnl = with_fixed_term_pay(load_ccnl(_CCNL_ID), WorkerCategory.OPERAIO, FixedTerm())
+    rule = ccnl.parameters.fixed_term_pay
+    assert rule is not None
+    alone = rule.model_copy(update={"overtime_tfr_second_level": False})
+    ccnl = ccnl.model_copy(
+        update={
+            "parameters": ccnl.parameters.model_copy(update={"fixed_term_pay": alone})
+        }
+    )
+    element = _element(SecondLevelAgreement.COMPANY)
+    ccnl = with_second_level_elements(ccnl, "5", (element,), _DAY)
+    events = (OvertimeEvent(_DAY, Decimal(10), non_occasional=True),)
+    paid = overtime_tfr(ccnl, ccnl.level_by_code("5"), events, _DAY)
+
+    assert paid == _overtime_tfr(())
+
+
 def test_the_operai_agricoli_overtime_tfr_takes_the_provincial_wage() -> None:
     """Art. 58: 10% of the salario contrattuale, 10 hours x 1.00 x 10% = 1.00 more."""
     ccnl = with_fixed_term_pay(
