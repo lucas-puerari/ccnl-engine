@@ -210,6 +210,37 @@
             "review_id": "2026-12-27-ai-rubber-tfr-components"
           }
         }
+      },
+      {
+        "kind": "info",
+        "text": "HISTORIC TFR (Art. 57 Nota a verbale, signed base PDF p. 88): EUR 28.41 for a worker in force and not in probation on 31 March 1977, and EUR 64.56 for one in force and not in probation on 14 July 1980. Amounts already paid must not be paid again. Caller supplies historic entitlement and payment status; no unconditional grant to current workers.",
+        "capability": "tfr",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b371-138012",
+              "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+              "kind": "cnel",
+              "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+              "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+            },
+            "page": "88",
+            "section": "Art. 57 Nota a verbale",
+            "quote": "Al momento della risoluzione del rapporto di lavoro saranno conteggiate in aggiunta al TFR, se dovute ed al netto di ogni ritenuta e senza distinzione per livello, le seguenti somme; € 28,41 già eventualmente corrisposte, in applicazione dell’Accordo 31.3.1977, ai lavoratori in forza e non in prova alla medesima data; € 64,56 già eventualmente corrisposte, in applicazione dell’Accordo 14.7.1980, ai lavoratori in forza e non in prova alla medesima data."
+          },
+          "transformation": "The signed page image reads EUR 28.41 and EUR 64.56, respectively (OCR omits a comma in the first). Only workers employed and out of probation on each historical agreement date may claim them. The clause says if due, net of any already paid; caller supplies historic balance and payment status. Never add both amounts to every leaver or twice to a caller-supplied TFR balance.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T16:54:08+01:00",
+            "effective_from": "2020-09-16",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T16:54:08+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-rubber-historic-tfr-figures"
+          }
+        }
       }
     ]
   },
@@ -1750,6 +1781,28 @@
         ],
         "findings": [
           "Old increments remain at their euro amounts and count, including fractions, towards five at the new level; the running biennium continues."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-historic-tfr-figures",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 57 Nota a verbale, signed base PDF p. 88, historical sums read from page image.",
+        "checked": [
+          "coverage.notes.13",
+          "census.termination_tfr_legacy_cohorts"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "OCR EUR 2841 is EUR 28.41 on image; EUR 64.56 is clear. Only in-force, out-of-probation workers on the respective historical date; already paid amounts are excluded."
         ],
         "outcome": "confirmed"
       }
@@ -5819,7 +5872,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "2cffbd6744ce1636c21ccfb7f832435e235b31a0eeb385492064458ffb8050ed",
+    "source_hash": "b6653d3c37cc762f16c916f8c9086de9e495024c15b4d6ad681c4637b43f68aa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -1486,7 +1486,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/severance/test_rubber_tfr_denominator_text.py::test_earlier_service_is_in_the_fund_stated_by_the_caller"
       ],
-      "remediation": "Signed base Art. 57 Nota a verbale, PDF p. 88: 'L'indennità di anzianità maturata secondo la previgente disciplina viene accantonata e rivalutata secondo le disposizioni della legge 297/82.' HR states the historical fund including any eligible amounts already paid to the historic cohorts, as TfrFundBalance; no OCR-uncertain sum is inferred. The EUR 60,000 opening balance yields EUR 217.81 revaluation for January 2026. A separate entitlement to an older cohort's possibly already paid lump sum cannot be inferred from this scan and is caller-stated."
+      "remediation": "Signed base Art. 57 Nota a verbale, PDF p. 88: \"Al momento della risoluzione del rapporto di lavoro saranno conteggiate in aggiunta al TFR, se dovute ed al netto di ogni ritenuta e senza distinzione per livello, le seguenti somme; € 28,41 già eventualmente corrisposte, in applicazione dell’Accordo 31.3.1977, ai lavoratori in forza e non in prova alla medesima data; € 64,56 già eventualmente corrisposte, in applicazione dell’Accordo 14.7.1980, ai lavoratori in forza e non in prova alla medesima data.\". The signed page image gives EUR 28.41 and EUR 64.56, not an unreadable figure. Only payable if still due for a worker in force and out of probation on each historical date, net of prior payments. Caller states the opening historic balance and payments; never double count amounts already included in that balance. Existing historical-balance test remains the scenario, not a test of automatic eligibility."
     },
     {
       "id": "thirteenth_month_all",
