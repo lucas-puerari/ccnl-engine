@@ -96,7 +96,7 @@
       },
       {
         "kind": "info",
-        "text": "INPS CONTRIBUTION BASE: operai agricoli use their separate regime, not the impiegati base. For impiegati the 2026 statutory daily minimum is EUR 67.84 (contribution/2026/agricoltura.json): 26 days give EUR 1763.84, greater than the national level 6 EUR 1217.23. The engine charges employee INPS EUR 155.94 and employer INPS EUR 452.11 on that minimum in a whole month, not on EUR 1217.23. ENPAIA previdenza, injury premium and ENPAIA TFR-fund contributions are NOT contained in those INPS rates or the shared contribution file and are not posted as contributions; see the report for the missing amounts."
+        "text": "INPS CONTRIBUTION BASE: operai agricoli use their separate regime, not the impiegati base. For impiegati the 2026 statutory daily minimum is EUR 67.84 (contribution/2026/agricoltura.json): 26 days give EUR 1763.84, greater than the national level 6 EUR 1217.23. The engine charges employee INPS EUR 155.94 and employer INPS EUR 452.11 on that minimum in a whole month, not on EUR 1217.23. ENPAIA contributions are separate from INPS. Declared reading: ENPAIA uses actual EUR 1217.23 at level 6, not the INPS minimum of EUR 1763.84; the manual does not state whether the INPS daily minimum holds for ENPAIA."
       },
       {
         "kind": "simplification",
@@ -168,6 +168,10 @@
       {
         "kind": "info",
         "text": "Art. 56 has no numeric maximum for cumulative war credit. The conventional_seniority_max_months value 1200 (100 years) is a technical ceiling, not a contractual limit: additional service beyond it does not change the highest notice band (EUR 0.00 difference), but the caller checks unusually large credits manually."
+      },
+      {
+        "kind": "info",
+        "text": "ENPAIA Manuale contributi, October 2025, section 11 Aliquote, printed p. 8 (PDF p. 10), https://www.enpaia.it/wp-content/uploads/2025/11/Manuale-Contributi-per-aziende-iscritti-consulenti-ottobre-2025.pdf, sha256 6954efa5ae4bab40aa77f43071555eb84e0adfb295534aa66beedf60c37390ea: \"Impiegati e quadri 6% 4% 1% 11%\"; \"FP 2,5% 1,5%\"; \"INF. 0,5% 0,5%\"; \"Alla contribuzione complessiva va aggiunto il contributo addizionale del 4% sui contributi, a totale carico del datore di lavoro\"; section 12: \"dal giorno del compimento del 65mo anno d’età si interrompe l’accantonamento del fondo di previdenza\". Declared reading: actual EUR 1217.23 level 6 pay, not INPS EUR 1763.84 minimum; suspended figurative income has no ENPAIA base. A birthday month splits the actual paid calendar span; without a supplied birth date the rate remains the under-65 rate. The ENPAIA TFR fund contribution replaces the TFR accrual in employer cost; the accrual remains informational. Section 25 excludes sending the TFR to a pension fund."
       }
     ]
   },
@@ -890,6 +894,27 @@
           "Cash handling on an ongoing basis pays 45 EUR monthly in twelve whole instalments, outside remuneration. Absence exceeding a month is an exception not represented by this fixed allowance."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-agri-staff-enpaia",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "ENPAIA contribution rates and age limit in section 11, printed p. 8 and section 12, printed p. 9 of the October 2025 manual.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.enpaia.it/wp-content/uploads/2025/11/Manuale-Contributi-per-aziende-iscritti-consulenti-ottobre-2025.pdf",
+            "sha256": "6954efa5ae4bab40aa77f43071555eb84e0adfb295534aa66beedf60c37390ea"
+          }
+        ],
+        "findings": [
+          "Compared fund rates: TFR 6% employer; FP 2.5% employer and 1.5% worker before 65; injury 0.5% each at all ages; employer surcharge 4% on the contributions; FP stops on the birthday."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.occupational_fund"
+        ]
       }
     ]
   },
@@ -1623,6 +1648,42 @@
           "extraction_timestamp": "2026-12-27T10:50:48+01:00",
           "effective_from": "2024-07-01",
           "verification_status": "unverified"
+        }
+      }
+    },
+    "occupational_fund": {
+      "pension_employer": "0.025",
+      "pension_employee": "0.015",
+      "injury_employer": "0.005",
+      "injury_employee": "0.005",
+      "tfr_employer": "0.06",
+      "surcharge": "0.04",
+      "pension_until_age": 65,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "enpaia-manuale-contributi-2025-10",
+            "title": "Fondazione ENPAIA, Manuale contributi per aziende, iscritti e consulenti, ottobre 2025",
+            "kind": "altro",
+            "url": "https://www.enpaia.it/wp-content/uploads/2025/11/Manuale-Contributi-per-aziende-iscritti-consulenti-ottobre-2025.pdf",
+            "published_on": "2025-11-01",
+            "sha256": "6954efa5ae4bab40aa77f43071555eb84e0adfb295534aa66beedf60c37390ea"
+          },
+          "page": "10",
+          "section": "11. Aliquote (printed p. 8); 12. Denunce mensili (printed p. 9)",
+          "quote": "Impiegati e quadri 6% 4% 1% 11%"
+        },
+        "transformation": "The five ENPAIA shares on actual contributable pay, not the INPS daily minimum: pension 2.5% firm and 1.5% worker until the 65th birthday, injury 0.5% each, TFR 6% firm, surcharge 4% of all shares on the firm. Section 12: \"dal giorno del compimento del 65mo anno d’età si interrompe l’accantonamento del fondo di previdenza\". Declared reading: the birthday month apportions actual pay by calendar days; ENPAIA does not state whether the INPS minimum applies to its contributions.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T00:00:00Z",
+          "effective_from": "2025-10-01",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-gpt-agri-staff-enpaia"
         }
       }
     }
@@ -2651,7 +2712,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "9374d1379fc5ed3b60b5eae41e06571d45b684398047992fc12b6dc937ba07f8",
+    "source_hash": "0fb770276195e4c64b57295ecf50b7d46dd132a22f2d6791179b4ae809879826",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

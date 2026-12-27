@@ -1010,6 +1010,92 @@
         "tests/knowledge/ccnl_engine/absence/test_agri_staff_injury_text.py::test_enpaia_bands"
       ],
       "remediation": "Art. 39 B: ENPAIA 80% days 4-90 and 100% thereafter; employer bears days 1-3 and remaining 20%, advances insurer share. See declared reading in coverage.notes for tax, recovery and ratei."
+    },
+    {
+      "id": "enpaia_pension_before_65",
+      "institute": "contributions",
+      "variant": "before_65",
+      "source": {
+        "document_id": "enpaia-manuale-contributi-2025-10",
+        "section": "11. Aliquote, printed p. 8"
+      },
+      "discriminant": "before_65",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "calculation": "occupational_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month"
+      ],
+      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
+    },
+    {
+      "id": "enpaia_pension_from_65",
+      "institute": "contributions",
+      "variant": "from_65",
+      "source": {
+        "document_id": "enpaia-manuale-contributi-2025-10",
+        "section": "11. Aliquote, printed p. 8"
+      },
+      "discriminant": "from_65",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "calculation": "occupational_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_age_limit"
+      ],
+      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
+    },
+    {
+      "id": "enpaia_injury_all_ages",
+      "institute": "contributions",
+      "variant": "all_ages",
+      "source": {
+        "document_id": "enpaia-manuale-contributi-2025-10",
+        "section": "11. Aliquote, printed p. 8"
+      },
+      "discriminant": "all_ages",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "calculation": "occupational_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month"
+      ],
+      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
+    },
+    {
+      "id": "enpaia_tfr_fund_replaces_cost",
+      "institute": "contributions",
+      "variant": "fund_replaces_cost",
+      "source": {
+        "document_id": "enpaia-manuale-contributi-2025-10",
+        "section": "11. Aliquote, printed p. 8"
+      },
+      "discriminant": "fund_replaces_cost",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "calculation": "occupational_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month",
+        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_tfr_cannot_go_to_a_pension_fund"
+      ],
+      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
+    },
+    {
+      "id": "enpaia_surcharge_on_contributions",
+      "institute": "contributions",
+      "variant": "on_contributions",
+      "source": {
+        "document_id": "enpaia-manuale-contributi-2025-10",
+        "section": "11. Aliquote, printed p. 8"
+      },
+      "discriminant": "on_contributions",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.occupational_fund",
+      "calculation": "occupational_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/contribution/test_agri_staff_enpaia_text.py::test_enpaia_month"
+      ],
+      "remediation": "ENPAIA section 11, printed p. 8: rate on actual contributable pay, not the INPS daily minimum."
     }
   ]
 }

@@ -6,6 +6,12 @@
       "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076",
       "version": "CCNL quadri e impiegati agricoli 18 giugno 2024",
       "signed_on": "2024-06-18"
+    },
+    {
+      "url": "https://www.enpaia.it/wp-content/uploads/2025/11/Manuale-Contributi-per-aziende-iscritti-consulenti-ottobre-2025.pdf",
+      "sha256": "6954efa5ae4bab40aa77f43071555eb84e0adfb295534aa66beedf60c37390ea",
+      "version": "ENPAIA Manuale contributi, October 2025",
+      "signed_on": "2025-10-01"
     }
   ],
   "institutes": [
@@ -678,6 +684,61 @@
       "quote": "optare per il percepimento delle sole maggiorazioni previste, maturando correlativamente il diritto a riposi compensativi",
       "requirement_ids": [
         "overtime_bank_premium"
+      ]
+    },
+    {
+      "id": "contributions",
+      "variant": "enpaia_pension_before_65",
+      "clause": "11. Aliquote",
+      "text": 1,
+      "page": 8,
+      "quote": "FP 2,5% 1,5%",
+      "requirement_ids": [
+        "enpaia_pension_before_65"
+      ]
+    },
+    {
+      "id": "contributions",
+      "variant": "enpaia_pension_from_65",
+      "clause": "12. Denunce mensili",
+      "text": 1,
+      "page": 9,
+      "quote": "dal giorno del compimento del 65mo anno d’età si interrompe l’accantonamento del fondo di previdenza",
+      "requirement_ids": [
+        "enpaia_pension_from_65"
+      ]
+    },
+    {
+      "id": "contributions",
+      "variant": "enpaia_injury_all_ages",
+      "clause": "11. Aliquote",
+      "text": 1,
+      "page": 8,
+      "quote": "INF. 0,5% 0,5%",
+      "requirement_ids": [
+        "enpaia_injury_all_ages"
+      ]
+    },
+    {
+      "id": "contributions",
+      "variant": "enpaia_tfr_fund_replaces_cost",
+      "clause": "11. Aliquote",
+      "text": 1,
+      "page": 8,
+      "quote": "TFR 6%",
+      "requirement_ids": [
+        "enpaia_tfr_fund_replaces_cost"
+      ]
+    },
+    {
+      "id": "contributions",
+      "variant": "enpaia_surcharge_on_contributions",
+      "clause": "11. Aliquote",
+      "text": 1,
+      "page": 8,
+      "quote": "Alla contribuzione complessiva va aggiunto il contributo addizionale del 4% sui contributi, a totale carico del datore di lavoro",
+      "requirement_ids": [
+        "enpaia_surcharge_on_contributions"
       ]
     }
   ],
