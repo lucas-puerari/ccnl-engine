@@ -1,6 +1,6 @@
 """2014 art. 62 PDF p. 64 and stone art. 69 bis PDF p. 65.
 
-A full month on unpaid rehabilitation leave earns no contractual accrual:
+A full month on unpaid rehabilitation leave earns no contractual accrual or TFR:
 wood D and stone 5 earn zero of their 160/12 = 13.3333 monthly ferie
 hours (1.6667 days at eight hours), rather than one twelfth.
 The caller states the certified leave and its dates; ordinary service earns
@@ -45,6 +45,12 @@ def test_rehabilitation_leave_does_not_accrue_ferie(sector: str, level: str) -> 
     )
     (ferie,) = [b for b in result.leave_balances if b.bucket is LeaveBucket.FERIE]
     assert Decimal(ferie.accrued) == 0
+    # Art. 62 p. 64: no direct, indirect or deferred employer cost.
+    # Art. 69 bis p. 65: the same exclusion for stone.
+    assert sum(
+        (e.amount for e in result.ledger_entries if e.account == "tfr_accrual"),
+        Decimal(0),
+    ) == 0
     ordinary = commercio_run(
         month=3,
         employer=EmployerProfile(headcount=Headcount(20), subsector=sector),
