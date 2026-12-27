@@ -181,7 +181,7 @@
       },
       {
         "kind": "info",
-        "text": "TERMINATION NOTICE: wood operai art. 91 (2024), wood impiegati art. 86 (2014), stone art. 99 (2024). Levels B, CS, C, D, E, F and stone 3 to 6 hold operai and impiegati: Employment.category selects the ladder. Art. 91 lists AS and A among the ex operai; AS takes its 2 months whatever the category, A (impiegato by the classification) art. 86.",
+        "text": "TERMINATION NOTICE: wood operai art. 91 (2024), wood impiegati art. 86 (2014), stone art. 99 (2024). Levels B, CS, C, D, E, F and stone 3 to 6 hold operai and impiegati: Employment.category selects the ladder. Art. 91 lists AS among ex operai, but classification calls AS a quadro: DECLARED worker-favourable AS two-month art. 91 notice even as quadro, versus treating AS as art. 86 cat. A-B (over ten years 2.5 months, worth EUR 1,208.36 more at AS January 2026 EUR 2,230.81 x 13/24). For an operaio promoted to impiegato, art. 76 p. 66 first pays the former operaio's dismissal treatment and treats the new qualification as a new hiring; for notice, half of previous operaio service counts. The caller must state that effective notice seniority rather than all elapsed service: six operaio years plus four impiegato years = seven effective years, so wood D impiegato notice is 1.5 rather than 2 months; at EUR 1,639.71 monthly, excluding extras, the difference is EUR 819.86 for half a month. Arts. 86 p. 69 and 99 p. 74 allow the PARTY RECEIVING notice to terminate immediately or during notice without paying indemnity for the remainder; do not treat this as the giving party's waiver. The caller reconciles an early recipient release separately and does not report it as unserved notice by the giving party. A (impiegato by classification) uses art. 86.",
         "capability": "termination_notice"
       },
       {
@@ -885,10 +885,11 @@
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
         "independence": "same_process",
-        "scope": "2014 art. 86 p. 69 and 2024 arts. 91 p. 5 and 99 p. 6; checked 2026-12-27 12:18:05 CET",
+        "scope": "2014 arts. 76 p. 66, 81 p. 68, 86 p. 69, 99 p. 74 and 2024 arts. 91 p. 5 and 99 p. 6; reread 2026-12-27T18:01:03+01:00",
         "checked": [
           "work_rules.notice",
-          "levels.base_salary"
+          "levels.base_salary",
+          "coverage.notes.19"
         ],
         "sources": [
           {
@@ -901,8 +902,7 @@
           }
         ],
         "findings": [
-          "Three notice cases have passed against the signed articles; other level bands and indemnity bases are not checked.",
-          "Checked: wood D office one month from next half-month; wood D manual one month from next day; stone level 7 fifteen working days converted to 21 calendar days."
+          "The recipient of notice may end the relationship at once without compensation for unserved notice; this is not the giving party's unilateral waiver. A promoted wood operaio counts half the former operaio service for the impiegato notice band. AS as quadro under the ex-operaio two-month band is declared against 2.5 months under the art. 86 A-B table at over ten years (EUR 1,208.36 on January 2026 AS). Wood D office starts at the half-month; stone 7 has fifteen working days."
         ],
         "outcome": "flagged"
       },
@@ -9344,7 +9344,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "4cb12bf93256b88e3db017df24f60127db6fa5a358b4170444733ea35121af12",
+    "source_hash": "66c2fe4cf14e9c066cf3e807c454ef850d09cb98ff882980c60dc126e2f5a1e0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
