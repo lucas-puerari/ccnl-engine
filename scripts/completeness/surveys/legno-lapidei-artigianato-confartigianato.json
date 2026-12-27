@@ -1436,6 +1436,28 @@
       "requirement_ids": [
         "y2018_union_renewal_fee"
       ]
+    },
+    {
+      "id": "entry_pay",
+      "variant": "legno_reinsertion_2018",
+      "clause": "New reinsertion article",
+      "text": 6,
+      "page": 20,
+      "quote": "Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto.",
+      "requirement_ids": [
+        "entry_pay_legno_reinsertion_2018"
+      ]
+    },
+    {
+      "id": "entry_pay",
+      "variant": "lapidei_reinsertion_2018",
+      "clause": "New reinsertion article",
+      "text": 6,
+      "page": 20,
+      "quote": "Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto.",
+      "requirement_ids": [
+        "entry_pay_lapidei_reinsertion_2018"
+      ]
     }
   ],
   "exclusions": [

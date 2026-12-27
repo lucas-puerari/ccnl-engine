@@ -1618,6 +1618,28 @@
           "Only hires under art. 22 of law 56/87 qualify, wood D and stone 5. Permanent.entry_pay must be explicitly stated by the caller; a regular permanent hire keeps full pay."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-reinsertion",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Reinsertion entry pay on 2018 renewal PDF p. 20, checked 2026-12-27T15:22:50+01:00",
+        "checked": [
+          "work_rules.subsector_rules.legno.entry_pay.alternative",
+          "work_rules.subsector_rules.lapidei.entry_pay.alternative"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          }
+        ],
+        "findings": [
+          "Caller must attest a reinsertion contract; 12 months two levels below and 12 months one level below final classification. Excludes wood F and stone 7. Wood E has only one lower rank, so clamp at F is declared worker-favourable, EUR 88.68 less than full E in March 2024. The distinct 70-day sickness guarantee is not implemented."
+        ],
+        "outcome": "flagged"
       }
     ]
   },
@@ -8618,7 +8640,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "91c5987191782e9d20ff7c87751ac19d0e6bada99750feb1e4b509d2c7e49695",
+    "source_hash": "eb0e4b40ade1f42c78dab0c93f6fd99c255ca3246215061f0d4fa1bc736fe27a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12437,6 +12459,58 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-traineeship"
             }
+          },
+          "clause": "art22_trainee",
+          "alternative": {
+            "clause": "reinsertion",
+            "periods": [
+              {
+                "months_from": 0,
+                "months_until": 12,
+                "levels_below": 2
+              },
+              {
+                "months_from": 12,
+                "months_until": 24,
+                "levels_below": 1
+              }
+            ],
+            "excluded_levels": [
+              "7",
+              "F",
+              "E",
+              "D",
+              "C",
+              "CS",
+              "B",
+              "A",
+              "AS"
+            ],
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-84966-legno-lapidei-2018",
+                  "title": "Rinnovo CCNL Area Legno-Lapidei 2018",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+                  "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+                },
+                "page": "20",
+                "section": "Nuovo Articolo - Contratto a tempo indeterminato per il reinserimento al lavoro a finalità formativa",
+                "quote": "Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto."
+              },
+              "transformation": "Only caller-attested eligible permanent reinsertion contracts take this alternative: Permanent(entry_pay=True, entry_pay_clause=\"reinsertion\"). For months 0-11 use the minimum two ranks below the final level on the sector ladder; months 12-23 use one rank below; then the final level. The final wood F and stone 7 are excluded by the clause. All other pay elements and the ordinary overtime, night and holiday premiums remain payable. A level with fewer than two lower ranks is clamped at the sector minimum; worker-favourable explicit reading at wood E for the first 12 months (EUR 1,378.91 vs full E EUR 1,467.59 in March 2024, EUR 88.68 difference), rather than fabricating a lower category.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-27T15:22:50+01:00",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-27T15:22:50+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-wood-stone-reinsertion"
+              }
+            }
           }
         }
       },
@@ -12627,6 +12701,57 @@
               "verified_at": "2026-12-27T15:12:54+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-traineeship"
+            }
+          },
+          "clause": "art22_trainee",
+          "alternative": {
+            "clause": "reinsertion",
+            "periods": [
+              {
+                "months_from": 0,
+                "months_until": 12,
+                "levels_below": 2
+              },
+              {
+                "months_from": 12,
+                "months_until": 24,
+                "levels_below": 1
+              }
+            ],
+            "excluded_levels": [
+              "F",
+              "7",
+              "6",
+              "5",
+              "4",
+              "3",
+              "2",
+              "1"
+            ],
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-84966-legno-lapidei-2018",
+                  "title": "Rinnovo CCNL Area Legno-Lapidei 2018",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+                  "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+                },
+                "page": "20",
+                "section": "Nuovo Articolo - Contratto a tempo indeterminato per il reinserimento al lavoro a finalità formativa",
+                "quote": "Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto."
+              },
+              "transformation": "Only caller-attested eligible permanent reinsertion contracts take this alternative: Permanent(entry_pay=True, entry_pay_clause=\"reinsertion\"). For months 0-11 use the minimum two ranks below the final level on the sector ladder; months 12-23 use one rank below; then the final level. The final wood F and stone 7 are excluded by the clause. All other pay elements and the ordinary overtime, night and holiday premiums remain payable. A level with fewer than two lower ranks is clamped at the sector minimum; worker-favourable explicit reading at wood E for the first 12 months (EUR 1,378.91 vs full E EUR 1,467.59 in March 2024, EUR 88.68 difference), rather than fabricating a lower category.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-27T15:22:50+01:00",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-27T15:22:50+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-wood-stone-reinsertion"
+              }
             }
           }
         }

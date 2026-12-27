@@ -2124,6 +2124,40 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Art. 13, 2018 PDF p. 25: \"le aziende effettueranno una ritenuta di Euro 25 sulla retribuzione del mese di giugno 2018\". A historical one-time June 2018 fee, subject to union membership and individual opt-out, is no longer due in the current payroll period; it must not be deducted from later pay."
+    },
+    {
+      "id": "entry_pay_legno_reinsertion_2018",
+      "institute": "entry_pay",
+      "variant": "legno_reinsertion_2018",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "New reinsertion article PDF p. 20"
+      },
+      "discriminant": "legno_reinsertion_2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.legno.entry_pay.alternative",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_reinsertion_text.py::test_reinsertion_sector_ladder[legno]"
+      ],
+      "remediation": "2018 renewal PDF p. 20: \"Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto.\" Caller attests the reinsertion contract; only the legno ladder is used."
+    },
+    {
+      "id": "entry_pay_lapidei_reinsertion_2018",
+      "institute": "entry_pay",
+      "variant": "lapidei_reinsertion_2018",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "New reinsertion article PDF p. 20"
+      },
+      "discriminant": "lapidei_reinsertion_2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.entry_pay.alternative",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_reinsertion_text.py::test_reinsertion_sector_ladder[lapidei]"
+      ],
+      "remediation": "2018 renewal PDF p. 20: \"Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto.\" Caller attests the reinsertion contract; only the lapidei ladder is used."
     }
   ]
 }
