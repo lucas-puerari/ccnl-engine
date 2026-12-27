@@ -143,6 +143,36 @@
       "remediation": "Recheck Allegato n. 11 (CCNL of 23 May 2022, p. 141) when the text changes."
     },
     {
+      "id": "apprenticeship_no_piecework",
+      "institute": "apprenticeship",
+      "variant": "no_piecework",
+      "source": {
+        "document_id": "agricoli-ccnl-2022-flai",
+        "section": "Allegato n. 10 (CCNL of 23 May 2022, p. 123)"
+      },
+      "discriminant": "no_piecework",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Allegato n. 10 (CCNL of 23 May 2022, p. 123): A prohibition: no piecework element is stated for an apprentice."
+    },
+    {
+      "id": "apprenticeship_probation",
+      "institute": "apprenticeship",
+      "variant": "probation",
+      "source": {
+        "document_id": "agricoli-ccnl-2022-flai",
+        "section": "Allegato n. 10 (CCNL of 23 May 2022, p. 123)"
+      },
+      "discriminant": "probation",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Allegato n. 10 (CCNL of 23 May 2022, p. 123): The days are those of the area of destination, 26, 20 or 14: who ends in them has no notice, as in the row of the probation, and the caller states it."
+    },
+    {
       "id": "apprenticeship_professional_pay",
       "institute": "apprenticeship",
       "variant": "professional_pay",
@@ -162,6 +192,21 @@
         "tests/mutation/ccnl_engine/compensation/test_operai_agricoli_window.py::test_the_apprentice_keeps_the_area[Area3-6-991.85]"
       ],
       "remediation": "Recheck Allegato n. 10 (CCNL of 23 May 2022, p. 125) when the text changes."
+    },
+    {
+      "id": "apprenticeship_term_extension",
+      "institute": "apprenticeship",
+      "variant": "term_extension",
+      "source": {
+        "document_id": "agricoli-ccnl-2022-flai",
+        "section": "Allegato n. 10 (CCNL of 23 May 2022, p. 122)"
+      },
+      "discriminant": "term_extension",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Allegato n. 10 (CCNL of 23 May 2022, p. 122): An absence of more than thirty days moves the end of the apprenticeship by as much: the caller states the new end, and the months of the periods of the track."
     },
     {
       "id": "base_salary_agricultural_oti",
@@ -233,6 +278,21 @@
         "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_the_firm_advances_the_indemnity_of_inps"
       ],
       "remediation": "Recheck Art. 65 (renewal of 28 May 2026, p. 41) when the text changes."
+    },
+    {
+      "id": "bilateral_funds_cassa_tax_regime",
+      "institute": "bilateral_funds",
+      "variant": "cassa_tax_regime",
+      "source": {
+        "document_id": "agricoli-ccnl-2022-flai",
+        "section": "Allegato n. 7 (CCNL of 23 May 2022, p. 110)"
+      },
+      "discriminant": "cassa_tax_regime",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Allegato n. 7 (CCNL of 23 May 2022, p. 110): The amount is of the contratto provinciale, which this file does not hold: the contribution to the Cassa extra legem is set there. The text puts it in the income the worker is taxed on; a BilateralFundEvent does not add the share of the firm, 3.26 of tax on 1% of 1,416.80."
     },
     {
       "id": "bilateral_funds_eban_otd",
@@ -346,7 +406,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 50 (renewal of 28 May 2026, p. 29): The amount is of the contratto provinciale, which this file does not hold: the value of the lodging not granted is set where the province has the duty; the caller states it as an individual element."
+      "remediation": "Art. 50 (renewal of 28 May 2026, p. 29): The amount is of the contratto provinciale, which this file does not hold: the value of the lodging not granted is set where the province has the duty; the caller states it as an individual element, which enters the 13th, the 14th and the TFR as the article asks."
     },
     {
       "id": "daily_divisor_oti",
@@ -437,6 +497,23 @@
         "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_the_hours_of_a_part_time[moved]"
       ],
       "remediation": "Recheck Art. 17 (renewal of 28 May 2026, p. 11) when the text changes."
+    },
+    {
+      "id": "fixed_term_converted_to_permanent",
+      "institute": "fixed_term",
+      "variant": "converted_to_permanent",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 50 (renewal of 28 May 2026, p. 29)"
+      },
+      "discriminant": "converted_to_permanent",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.fixed_term_pay",
+      "calculation": "src/ccnl_engine: fixed_term",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/fixed_term/test_rules.py::test_an_oti_keeps_the_monthly_pay"
+      ],
+      "remediation": "Recheck Art. 50 (renewal of 28 May 2026, p. 29) when the text changes."
     },
     {
       "id": "fixed_term_paid_as_permanent",
@@ -559,6 +636,36 @@
       "remediation": "Art. 31 (renewal of 28 May 2026, p. 21): The amount is of the contratto provinciale, which this file does not hold: the national text gives the Capo a supplement with no measure; the caller states it as an individual element."
     },
     {
+      "id": "higher_duties_passage_agricultural",
+      "institute": "higher_duties",
+      "variant": "passage_agricultural",
+      "source": {
+        "document_id": "agricoli-ccnl-2022-flai",
+        "section": "Art. 32 (CCNL of 23 May 2022, p. 37)"
+      },
+      "discriminant": "passage_agricultural",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 32 (CCNL of 23 May 2022, p. 37): The profile is acquired after 20 working days in a row, or two periods of 40 in all in a year, the days in the place of an absent worker not counted. No amount moves on that day: the higher pay is due from the first (higher_duties_temporary); from then the caller states the new level."
+    },
+    {
+      "id": "higher_duties_passage_florovivaisti",
+      "institute": "higher_duties",
+      "variant": "passage_florovivaisti",
+      "source": {
+        "document_id": "agricoli-ccnl-2022-flai",
+        "section": "Art. 33 (CCNL of 23 May 2022, p. 38)"
+      },
+      "discriminant": "passage_florovivaisti",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 33 (CCNL of 23 May 2022, p. 38): The profile is acquired after 25 days within the first area or from the second to it, 15 days in the other cases, in more periods of a year too. No amount moves on that day: the higher pay is due from the first (higher_duties_temporary); from then the caller states the new level."
+    },
+    {
       "id": "higher_duties_temporary",
       "institute": "higher_duties",
       "variant": "temporary",
@@ -593,6 +700,21 @@
         "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_a_holiday_worked"
       ],
       "remediation": "Recheck Artt. 43 e 44 (CCNL of 23 May 2022, p. 48) when the text changes."
+    },
+    {
+      "id": "job_protection_violence_twelve_months",
+      "institute": "job_protection",
+      "variant": "violence_twelve_months",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 70 (renewal of 28 May 2026, p. 45)"
+      },
+      "discriminant": "violence_twelve_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 70 (renewal of 28 May 2026, p. 45): The place of a permanent worker is kept for twelve months: a right on the employment, with no amount."
     },
     {
       "id": "mileage_reimbursement_landscaping_vehicle",
@@ -952,6 +1074,23 @@
       "remediation": "Recheck Art. 39 (renewal of 28 May 2026, p. 23) when the text changes. The month is paid whole: the caller states no absence."
     },
     {
+      "id": "paid_leave_health_courses_30_hours",
+      "institute": "paid_leave",
+      "variant": "health_courses_30_hours",
+      "source": {
+        "document_id": "agricoli-ccnl-2022-flai",
+        "section": "Art. 69 (CCNL of 23 May 2022, p. 66)"
+      },
+      "discriminant": "health_courses_30_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[training]"
+      ],
+      "remediation": "Recheck Art. 69 (CCNL of 23 May 2022, p. 66) when the text changes. The month is paid whole: the caller states no absence."
+    },
+    {
       "id": "paid_leave_immigration",
       "institute": "paid_leave",
       "variant": "immigration",
@@ -986,6 +1125,21 @@
       "remediation": "Recheck Art. 39 (renewal of 28 May 2026, p. 23) when the text changes."
     },
     {
+      "id": "paid_leave_periodic_medical_visits",
+      "institute": "paid_leave",
+      "variant": "periodic_medical_visits",
+      "source": {
+        "document_id": "agricoli-ccnl-2022-flai",
+        "section": "Art. 69 (CCNL of 23 May 2022, p. 66)"
+      },
+      "discriminant": "periodic_medical_visits",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 69 (CCNL of 23 May 2022, p. 66): The amount is of the contratto provinciale, which this file does not hold: the provinces set the visits of who does noxious work. The month is whole, and the hours of a fixed-term worker are among those the caller states."
+    },
+    {
       "id": "paid_leave_safety_representative",
       "institute": "paid_leave",
       "variant": "safety_representative",
@@ -1001,6 +1155,23 @@
         "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[safety-representative]"
       ],
       "remediation": "Recheck Allegato n. 6, punto 3 (CCNL of 23 May 2022, p. 103) when the text changes. The month is paid whole: the caller states no absence."
+    },
+    {
+      "id": "paid_leave_safety_representative_training",
+      "institute": "paid_leave",
+      "variant": "safety_representative_training",
+      "source": {
+        "document_id": "agricoli-ccnl-2022-flai",
+        "section": "Allegato n. 6, punto 5 (CCNL of 23 May 2022, p. 104)"
+      },
+      "discriminant": "safety_representative_training",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[training]"
+      ],
+      "remediation": "Recheck Allegato n. 6, punto 5 (CCNL of 23 May 2022, p. 104) when the text changes. The month is paid whole: the caller states no absence."
     },
     {
       "id": "paid_leave_training_200_hours",
@@ -1020,6 +1191,23 @@
       "remediation": "Recheck Art. 38 (CCNL of 23 May 2022, p. 42) when the text changes. The month is paid whole: the caller states no absence."
     },
     {
+      "id": "paid_leave_union_delegates",
+      "institute": "paid_leave",
+      "variant": "union_delegates",
+      "source": {
+        "document_id": "agricoli-ccnl-2022-flai",
+        "section": "Art. 86 (CCNL of 23 May 2022, p. 75)"
+      },
+      "discriminant": "union_delegates",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.absence_rules",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[union-delegate]"
+      ],
+      "remediation": "Recheck Art. 86 (CCNL of 23 May 2022, p. 75) when the text changes. The month is paid whole: the caller states no absence."
+    },
+    {
       "id": "paid_leave_union_permits",
       "institute": "paid_leave",
       "variant": "union_permits",
@@ -1036,6 +1224,23 @@
         "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_paid_leave_keeps_the_month_whole[union-officer]"
       ],
       "remediation": "Recheck Art. 86 (CCNL of 23 May 2022, p. 75) when the text changes. The month is paid whole: the caller states no absence."
+    },
+    {
+      "id": "paid_leave_violence_five_months",
+      "institute": "paid_leave",
+      "variant": "violence_five_months",
+      "source": {
+        "document_id": "agricoli-ccnl-2022-flai",
+        "section": "Art. 70 (CCNL of 23 May 2022, p. 66)"
+      },
+      "discriminant": "violence_five_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#work_rules.insured_absence",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_day_of_the_leave_of_a_victim_of_violence"
+      ],
+      "remediation": "Recheck Art. 70 (CCNL of 23 May 2022, p. 66) when the text changes."
     },
     {
       "id": "paid_leave_violence_victims",
@@ -1070,6 +1275,26 @@
         "tests/knowledge/ccnl_engine/compensation/test_agricultural_month_text.py::test_a_part_time"
       ],
       "remediation": "Recheck Art. 17 (renewal of 28 May 2026, p. 10) when the text changes."
+    },
+    {
+      "id": "pension_fund_during_absences",
+      "institute": "pension_fund",
+      "variant": "during_absences",
+      "source": {
+        "document_id": "agricoli-ccnl-2022-flai",
+        "section": "Allegato n. 15 (CCNL of 23 May 2022, p. 152)"
+      },
+      "discriminant": "during_absences",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_rights_text.py::test_agrifondo_in_an_absence[injury]",
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_rights_text.py::test_agrifondo_in_an_absence[maternity]",
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_rights_text.py::test_agrifondo_in_an_absence[sickness]",
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_rights_text.py::test_agrifondo_in_an_absence[unpaid]"
+      ],
+      "remediation": "Recheck Allegato n. 15 (CCNL of 23 May 2022, p. 152) when the text changes."
     },
     {
       "id": "pension_fund_employee",
@@ -1170,6 +1395,21 @@
       "remediation": "Art. 2 (renewal of 28 May 2026, p. 4): The amount is of the contratto provinciale, which this file does not hold: the provinces 'potranno' set sums tied to the results; the caller states it as an individual element."
     },
     {
+      "id": "provincial_salary_better_conditions",
+      "institute": "provincial_salary",
+      "variant": "better_conditions",
+      "source": {
+        "document_id": "agricoli-ccnl-2022-flai",
+        "section": "Art. 92 (CCNL of 23 May 2022, p. 77)"
+      },
+      "discriminant": "better_conditions",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 92 (CCNL of 23 May 2022, p. 77): The amount is of the contratto provinciale, which this file does not hold: the better conditions of the provinces stay, in the wage and the elements the caller states."
+    },
+    {
       "id": "provincial_salary_catchup_3_5_percent",
       "institute": "provincial_salary",
       "variant": "catchup_3_5_percent",
@@ -1183,6 +1423,51 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Accordo 27 ottobre 2023, punto 5 (accord of 27 October 2023, p. 4): The amount is of the contratto provinciale, which this file does not hold: the 3.5% enters the wages of the provinces with their renewals, so it is in the provincial wage the caller states."
+    },
+    {
+      "id": "provincial_salary_company_accord",
+      "institute": "provincial_salary",
+      "variant": "company_accord",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Contrattazione aziendale (renewal of 28 May 2026, p. 5)"
+      },
+      "discriminant": "company_accord",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Contrattazione aziendale (renewal of 28 May 2026, p. 5): A firm with sites in more provinces may apply the terms of a company accord: they take the place of the provincial wage the caller states."
+    },
+    {
+      "id": "provincial_salary_former_salariati_fissi",
+      "institute": "provincial_salary",
+      "variant": "former_salariati_fissi",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 21 (renewal of 28 May 2026, p. 13)"
+      },
+      "discriminant": "former_salariati_fissi",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 21 (renewal of 28 May 2026, p. 13): Who was in service on 1 September 1972 as a salariato fisso keeps the treatment of the province: the caller states it as an individual element."
+    },
+    {
+      "id": "provincial_salary_former_supplement",
+      "institute": "provincial_salary",
+      "variant": "former_supplement",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Art. 50 (renewal of 28 May 2026, p. 29)"
+      },
+      "discriminant": "former_supplement",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 50 (renewal of 28 May 2026, p. 29): The former provincial supplement is a part of the salario contrattuale: it is in the provincial wage the caller states."
     },
     {
       "id": "provincial_salary_landscaping_headquarters",
@@ -1328,7 +1613,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 63 (CCNL of 23 May 2022, p. 62): The supplement up to 80% is 'corrisposta dalla Cassa integrazione extra legem', which pays the worker itself: no amount of the firm."
+      "remediation": "Art. 63 (CCNL of 23 May 2022, p. 62): The supplement up to 80%, and up to the whole wage from the fifteenth day of an injury of a permanent worker, is 'corrisposta dalla Cassa integrazione extra legem', which pays the worker itself: no amount of the firm."
     },
     {
       "id": "sickness_agricultural_job_protection",
@@ -1377,7 +1662,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 62 (renewal of 28 May 2026, p. 39): Where the province has the Casse pay the supplements of art. 62, they are not of the firm: 'a cura degli enti bilaterali territoriali'. The caller leaves out the daily wage that asks for them (SicknessEpisode.contractual_daily_wage_by_year)."
+      "remediation": "Art. 62 (renewal of 28 May 2026, p. 39): Where the province has the Casse pay the supplements of art. 62, they are not of the firm: 'a cura degli enti bilaterali territoriali'. The caller leaves out the daily wage that asks for the 25% of an illness (SicknessEpisode.contractual_daily_wage_by_year); the top-up of an injury is of the firm in the run."
     },
     {
       "id": "sickness_florovivaisti_otd",
@@ -1448,6 +1733,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[15-august-2027]",
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[4-november-2027]",
         "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[4-november]",
         "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[4-october-2026]"
       ],
@@ -1483,10 +1769,29 @@
       "calculation": "src/ccnl_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[florovivaisti-4-november-2027]",
+        "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[florovivaisti-ognissanti-and-4-november]",
         "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_agricoli.py::test_the_holidays_on_a_sunday[florovivaisti]",
         "tests/knowledge/ccnl_engine/working_time/test_agricultural_hours_text.py::test_ten_hours_of_overtime[florovivaisti-holiday-142.13]"
       ],
       "remediation": "Recheck Art. 42 (renewal of 28 May 2026, p. 27) when the text changes."
+    },
+    {
+      "id": "sunday_holiday_suspended_workers",
+      "institute": "sunday_holiday",
+      "variant": "suspended_workers",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Artt. 41 e 42 (renewal of 28 May 2026, p. 25)"
+      },
+      "discriminant": "suspended_workers",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_rights_text.py::test_a_holiday_of_a_suspended_worker"
+      ],
+      "remediation": "Recheck Artt. 41 e 42 (renewal of 28 May 2026, p. 25) when the text changes."
     },
     {
       "id": "supplemental_work_over_25_percent",
@@ -1587,7 +1892,8 @@
       "calculation": "src/ccnl_engine: termination_tfr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_tfr[ten-per-cent]"
+        "tests/knowledge/ccnl_engine/compensation/test_agricultural_fixed_term_text.py::test_the_tfr[ten-per-cent]",
+        "tests/mutation/ccnl_engine/compensation/fixed_term/tfr/test_rules.py::test_the_tfr_of_a_month_with_regular_nights"
       ],
       "remediation": "Recheck Art. 58 (renewal of 28 May 2026, p. 35) when the text changes."
     },
@@ -1938,6 +2244,51 @@
       "remediation": "Recheck Art. 89 (CCNL of 23 May 2022, p. 76) when the text changes."
     },
     {
+      "id": "unpaid_leave_addiction",
+      "institute": "unpaid_leave",
+      "variant": "addiction",
+      "source": {
+        "document_id": "agricoli-ccnl-2022-flai",
+        "section": "Art. 72 (CCNL of 23 May 2022, p. 67)"
+      },
+      "discriminant": "addiction",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 72 (CCNL of 23 May 2022, p. 67): Three years at most for the worker and four months for who helps a relative, without pay and without seniority: the caller states an AbsenceEvent with suspends_accrual True."
+    },
+    {
+      "id": "unpaid_leave_serious_illness_nine_months",
+      "institute": "unpaid_leave",
+      "variant": "serious_illness_nine_months",
+      "source": {
+        "document_id": "agricoli-rinnovo-2026",
+        "section": "Artt. 61 e 62 (renewal of 28 May 2026, p. 37)"
+      },
+      "discriminant": "serious_illness_nine_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Artt. 61 e 62 (renewal of 28 May 2026, p. 37): Nine months without pay after the time the place is kept: the caller states them as an AbsenceEvent, with suspends_accrual for the twelfths."
+    },
+    {
+      "id": "unpaid_leave_union_officers",
+      "institute": "unpaid_leave",
+      "variant": "union_officers",
+      "source": {
+        "document_id": "agricoli-ccnl-2022-flai",
+        "section": "Art. 86 (CCNL of 23 May 2022, p. 75)"
+      },
+      "discriminant": "union_officers",
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
+      "calculation": "No amount passes through the payslip",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 86 (CCNL of 23 May 2022, p. 75): Ten days a year at least for negotiations and congresses, without pay: the caller states them as an AbsenceEvent."
+    },
+    {
       "id": "wage_supplement_cisoa_employer_10_percent",
       "institute": "wage_supplement",
       "variant": "cisoa_employer_10_percent",
@@ -1953,7 +2304,8 @@
         "tests/knowledge/ccnl_engine/absence/test_agricultural_cisoa_text.py::test_three_days_of_a_permanent_worker",
         "tests/knowledge/ccnl_engine/absence/test_agricultural_cisoa_text.py::test_the_element_of_the_province_is_in_the_contractual_wage",
         "tests/knowledge/ccnl_engine/absence/test_agricultural_cisoa_text.py::test_the_days_inps_pays_itself",
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_cisoa_text.py::test_a_fixed_term_worker_in_those_months"
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_cisoa_text.py::test_a_fixed_term_worker_in_those_months",
+        "tests/mutation/ccnl_engine/absence/insured/weather/farm/test_pay_before.py::test_the_month_after_a_rise_is_measured_on_the_one_before"
       ],
       "remediation": "Recheck Art. 64 (renewal of 28 May 2026, p. 40) when the text changes."
     },
@@ -2070,7 +2422,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 69 (CCNL of 23 May 2022, p. 65): Two hours and twenty minutes of paid break, and a shorter day at the same pay for the agricoli: the month is whole and no item moves. The hours of a fixed-term worker are those the caller states, the break in them."
+      "remediation": "Art. 69 (CCNL of 23 May 2022, p. 65): Two hours and twenty minutes of paid break for the florovivaisti, and a day shorter by as much 'a parità di retribuzione' for the agricoli, which the province sets: the month is whole and no item moves. For a fixed-term worker the caller states the hours of the whole day, the break or the hours not worked in them: 18.37 a day at Area 2 in March 2026, 23.96 with the terzo elemento."
     },
     {
       "id": "working_time_recovery_of_stops",
@@ -2085,7 +2437,7 @@
       "calculation": "No amount passes through the payslip",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Artt. 45 e 46 (CCNL of 23 May 2022, p. 51): The hours lost for the weather are given back within fifteen days with no pay: the month is whole and the caller states no overtime. The hours a fixed-term worker is held at disposal are among his hours of work."
+      "remediation": "Artt. 45 e 46 (CCNL of 23 May 2022, p. 51): The hours lost for the weather are given back within fifteen days, two a day at most, with no pay: for the agricoli only where the province says so (art. 45, C p. 50), for the florovivaisti past half an hour of stop (art. 46). The month is whole and the caller states no overtime, and no WeatherStopEvent for them: in the firm that has them given back art. 45 leaves the CISOA out. The hours a fixed-term worker is held at disposal are among his hours of work."
     },
     {
       "id": "workplace_injury_agricultural_job_protection",
@@ -2122,7 +2474,11 @@
         "tests/mutation/ccnl_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[a-day-before]",
         "tests/mutation/ccnl_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[just-hired]",
         "tests/mutation/ccnl_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[long-ago]",
-        "tests/mutation/ccnl_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[same-day]"
+        "tests/mutation/ccnl_engine/absence/insured/term/test_rules.py::test_the_45_days_start_on_day_31_of_the_employment[same-day]",
+        "tests/mutation/ccnl_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[0-86.95-codes1]",
+        "tests/mutation/ccnl_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[30-66.35-codes2]",
+        "tests/mutation/ccnl_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[45-None-codes3]",
+        "tests/mutation/ccnl_engine/absence/insured/term/test_policies.py::test_the_45_days_of_the_year_on_the_payslip[None-86.95-codes0]"
       ],
       "remediation": "Recheck Art. 62 (renewal of 28 May 2026, p. 38) when the text changes."
     },
@@ -2139,7 +2495,8 @@
       "calculation": "src/ccnl_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_month_of_injury[florovivaisti-97.01-204.81]"
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_absences_text.py::test_a_month_of_injury[florovivaisti-97.01-176.08]",
+        "tests/mutation/ccnl_engine/absence/insured/reference/test_rules.py::test_the_top_up_of_the_month"
       ],
       "remediation": "Recheck Art. 62 (renewal of 28 May 2026, p. 38) when the text changes."
     }

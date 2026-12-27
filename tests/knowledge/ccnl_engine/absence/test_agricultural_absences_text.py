@@ -58,8 +58,9 @@ def test_a_month_of_injury(sector: str, waiting: str, top_up: str) -> None:
     """2 to 31 March: 60% by law on three days, 1,364.33 / 26 x 3 x 60% = 94.45.
 
     Florovivaisti 1,401.29 / 26 x 3 x 60% = 97.01 and, on 22 days of pay and 26 of
-    INAIL from 6 March, 1,401.29 / 26 x 22 = 1,185.71 less 60% of the average pay,
-    1,401.29 / 169 x 39 / 6 x 14 / 12 x 26 x 60% = 980.90: 204.81.
+    INAIL from 6 March, the contractual wage of 1 February, 1,367.21 / 26 = 52.59, x
+    22 = 1,156.98 less 60% of the average pay, 1,401.29 / 169 x 39 / 6 x 14 / 12 x
+    26 x 60% = 980.90: 176.08.
     """
     found = posted(agri_run(WorkInjuryEvent(_DAY, date(2026, 3, 31)), sector=sector))
 
@@ -70,8 +71,8 @@ def test_a_month_of_injury(sector: str, waiting: str, top_up: str) -> None:
 def test_the_injury_of_a_fixed_term_florovivaista() -> None:
     """The same difference, the terzo elemento in the pay INAIL counts.
 
-    1,367.21 / 26 x 22 = 1,156.87 less 1,367.21 / 169 x 39 / 6 x 1.3044 x 26 x 60%
-    = 1,070.03: 86.84.  An agricolo has the three days of the law alone.
+    52.59 x 22 = 1,156.98 less 1,367.21 / 169 x 39 / 6 x 1.3044 x 26 x 60% =
+    1,070.03: 86.95.  An agricolo has the three days of the law alone.
     """
     injury = WorkInjuryEvent(_DAY, date(2026, 3, 31))
 

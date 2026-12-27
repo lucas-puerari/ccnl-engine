@@ -1,6 +1,6 @@
-"""The contractual pay of 1 February and the month of a new table, Area 2.
+"""The contractual pay of 1 February and the month of a new table.
 
-Florovivaisti: 8.09101 an hour in February 2026, 8.50259 from 1 June, x 169.
+Round amounts of a level that rises on 1 June 2026.
 """
 
 from __future__ import annotations

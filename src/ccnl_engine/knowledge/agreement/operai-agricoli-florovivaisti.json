@@ -72,7 +72,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "SCOPE AND TEXTS: the operai of the farms, the florovivaisti, the landscaping and the aquaculture firms. R is the signed renewal of 28 May 2026, valid 2026-2029; C is the CCNL of 23 May 2022 printed by the unions, for the articles the renewal leaves; A the accord of 27 October 2023. Pages are those of the PDF files. EmployerProfile.subsector is agricoli or florovivaisti, whose tables, supplements, sickness and injury differ. The figures below are Area 2 hired in January 2020, March 2026: 1,330.25 and three increments of 11.36."
+        "text": "SCOPE AND TEXTS: the operai of the farms, the florovivaisti, the landscaping and the aquaculture firms. R is the signed renewal of 28 May 2026, valid 2026-2029; C is the CCNL of 23 May 2022 printed by the unions, for the articles the renewal leaves; A the accord of 27 October 2023. Pages are those of the PDF files. The tables start on 1 January 2024, when the minimi of the CCNL of 2022 take effect in every province (A p. 4); where the province had no contract art. 50 had them from 1 June 2022 (C p. 53). EmployerProfile.subsector is agricoli or florovivaisti, whose tables, supplements, sickness and injury differ. The figures below are Area 2 hired in January 2020, March 2026: 1,330.25 and three increments of 11.36."
       },
       {
         "kind": "info",
@@ -91,16 +91,16 @@
       },
       {
         "kind": "info",
-        "text": "FLOROVIVAISTI: Allegato 1 prints their minimi by the hour (R p. 52: 9.28033, 8.50259 and 7.9876 from June 2026). The month is the hour x 169 (art. 50, R p. 29): 1,367.21 in March 2026 at Area 2, 1,436.94 from June. The areas of Allegato 2, landscaping, are the same (R pp. 55-56) and its wage is that of the province of the seat (R pp. 56-57).",
+        "text": "FLOROVIVAISTI: Allegato 1 prints their minimi by the hour (R p. 52: 9.28033, 8.50259 and 7.9876 from June 2026). The month is the hour x 169 (art. 50, R p. 29): 1,367.21 in March 2026 at Area 2, 1,436.94 from June. The areas of Allegato 2, landscaping, are the same (R pp. 55-56) and its wage is that of the province where the worker is hired; the firm that works in several provinces has that of its seat, or of another seat a company accord names (R pp. 56-57).",
         "capability": "base_salary"
       },
       {
         "kind": "info",
-        "text": "DIVISORS: 26 for a day, 169 for an hour (art. 50, R p. 29). The hour of a supplement holds the salario contrattuale with the provincial wage and the increments, which art. 54 (C p. 56) splits by the hour. DECLARED READING on the increments: arts. 43 and 44 name the retribution of art. 50, which does not list them; with five of them an hour of overtime is 0.42 more. The individual elements of the worker enter the hour but not the percentage."
+        "text": "DIVISORS: 26 for a day, 169 for an hour (art. 50, R p. 29). The hour of a supplement holds the salario contrattuale with the provincial wage and the increments, which art. 54 (C p. 56) splits by the hour. DECLARED READING on the increments: arts. 43 and 44 name the retribution of art. 50, which does not list them; with five of them an hour of overtime is 0.42 more. For the agricoli art. 43 (C p. 48) adds the 'eventuali generi in natura': the run does not know the goods a province or a custom gives, and the caller states the rate of the hour (OvertimeEvent.hourly_rate): 100.00 a month of goods are 0.15 on an hour at 25%. The individual elements of the worker enter the hour but not the percentage."
       },
       {
         "kind": "info",
-        "text": "OPERAI A TEMPO DETERMINATO: the hours worked x the wage / 169, and the terzo elemento of 30.44% on them (art. 50, R p. 29: holidays 5.45%, ferie, 13th and 14th 8.33% each). 5.45% is 17 days of 312, as many as the listed holidays with the four abolished ones: no holiday, no ferie and no extra month is paid apart. 100 hours: 787.13 + 239.60. It is paid on the overtime hours too, 'nella misura in atto per le ore ordinarie' (C pp. 48-50). The hours worked on a holiday are among the hours the caller states, and the event adds the supplement alone. "
+        "text": "OPERAI A TEMPO DETERMINATO: the hours worked x the wage / 169, and the terzo elemento of 30.44% on them (art. 50, R p. 29: holidays 5.45%, ferie, 13th and 14th 8.33% each). 5.45% is 17 days of 312, the thirteen holidays of the CCNL of 2022 and the four abolished ones; the renewal lists 4 October too, eighteen in all, and leaves the percentage: no holiday, no ferie and no extra month is paid apart. 100 hours: 787.13 + 239.60. It is paid on the overtime hours too, 'nella misura in atto per le ore ordinarie' (C pp. 48-50). The hours worked on a holiday are among the hours the caller states, and the event adds the supplement alone. Who becomes permanent has the pay of the permanent workers from that moment and no terzo elemento (R p. 29)."
       },
       {
         "kind": "info",
@@ -114,22 +114,22 @@
       },
       {
         "kind": "info",
-        "text": "INCREMENTS: every two years, at most five, for the permanent workers alone (art. 54, C pp. 55-56): 12.50, 11.36 and 9.89 a month by area, 12.78 and 11.93 for the profiles 'super' (roles specialized_super and qualified_super). The contratto provinciale puts the profiles in the areas and may raise the amounts: the excess is an individual element.",
+        "text": "INCREMENTS: every two years, at most five, for the permanent workers alone (art. 54, C pp. 55-56): 12.50, 11.36 and 9.89 a month by area, 12.78 and 11.93 for the profiles 'super' (roles specialized_super and qualified_super). Each is paid from the first day of the month after the two years: who is hired on 15 March 2020 has the third from April 2026. In a higher profile the number stays and the amount is that of the new profile. The province puts the profiles of the agricoli in the areas (R p. 18), the CCNL those of the florovivaisti. An increment of a provincial contract above these is an individual element.",
         "capability": "seniority"
       },
       {
         "kind": "info",
-        "text": "THIRTEENTH: by 23 December (art. 55, C p. 56), a twelfth of the pay of December for each month, more than fifteen days counting as one (art. 52, C pp. 54-55). FOURTEENTH: on 30 April, at the pay of that day (art. 53, C p. 55). DECLARED READING: it is earned from May to April, the twelve months before its payment, as the text does not say; who is hired on 1 February 2026 has three twelfths in April, 332.56, and who leaves on 30 June two. A contract that counts the calendar year pays the same twelfths, at another time.",
+        "text": "THIRTEENTH: by 23 December (art. 55, C p. 56), a twelfth of the pay of December for each month, more than fifteen days counting as one (art. 52, C pp. 54-55). FOURTEENTH: on 30 April, at the pay of that day (art. 53, C p. 55). Twelfths of the TFR count fifteen days as one (art. 58, C p. 57), but the run takes the pay of each month, not twelfths. The value of a lodging not granted, set by the province, is an individual element: it enters both extra months and the TFR, as art. 50 asks (R p. 29). DECLARED READING: it is earned from May to April, the twelve months before its payment, as the text does not say; who is hired on 1 February 2026 has three twelfths in April, 332.56, and who leaves on 30 June two. A contract that counts the calendar year pays the same twelfths, at another time.",
         "capability": "additional_months"
       },
       {
         "kind": "info",
-        "text": "HOLIDAYS of the permanent workers (art. 41, R pp. 25-26, agricoli; art. 42, R pp. 27-28, florovivaisti). San Giuseppe, Ascensione, Corpus Domini and SS. Pietro e Paolo are worked and pay one day more, a 26th: 52.47 in March and May 2026, 110.17 in June. The parties may agree a day of rest instead (PeriodFacts.holidays_as_permit). On a Sunday a holiday pays a 26th: every listed one for the florovivaisti; for the agricoli the national ones, and all of them from 1 January 2027. DECLARED READING: for the agricoli Sunday 4 October 2026 is paid, 55.08 at Area 2: the bracket of art. 41 names four national holidays without it, but the note of the same article calls it a national holiday from 2026. The patron saint on a Sunday moves to a weekday for the florovivaisti.",
+        "text": "HOLIDAYS of the permanent workers (art. 41, R pp. 25-26, agricoli; art. 42, R pp. 27-28, florovivaisti). San Giuseppe, Ascensione, Corpus Domini and SS. Pietro e Paolo are worked and pay one day more, a 26th: 52.47 in March and May 2026, 110.17 in June. The parties may agree a day of rest instead (PeriodFacts.holidays_as_permit). 4 November is kept on the first Sunday of November, whatever the day it falls on (R pp. 25 and 28): 55.08 on 1 November 2026. DECLARED READING: a florovivaista has two quotas that day, as Ognissanti falls on it too, 110.53 at Area 2 without increments. A suspended worker has the national holidays, and the midweek ones of the first two weeks (R pp. 25 and 27): the caller leaves those days out of the absence. On a Sunday a holiday pays a 26th: every listed one for the florovivaisti; for the agricoli the national ones, and all of them from 1 January 2027. DECLARED READING: for the agricoli Sunday 4 October 2026 is paid, 55.08 at Area 2: the bracket of art. 41 names four national holidays without it, but the note of the same article calls it a national holiday from 2026. The patron saint on a Sunday moves to a weekday for the florovivaisti.",
         "capability": "sunday_holiday"
       },
       {
         "kind": "info",
-        "text": "SUPPLEMENTS on the hour (art. 43, C pp. 47-48, agricoli; art. 44, C pp. 49-50, florovivaisti): overtime 25% and 29%, a holiday 35% and 40%, a night 40% and 48%, overtime on a holiday 40% and 50%, a night of a holiday 45% and 55%. In regular shifts 10%. An hour the worker puts in the banca delle ore (OvertimeEvent.banked) pays its premium with the month, 20.18 on ten hours; the hours not rested are paid at the ordinary hour, 80.73 (C pp. 48-50). DECLARED READING: with the pay of December, as the term is of the provinces. The special tariffs of the provinces (nights, agriturismo, aquaculture) replace the percentages: the caller states the amount of the event.",
+        "text": "SUPPLEMENTS on the hour (art. 43, C pp. 47-48, agricoli; art. 44, C pp. 49-50, florovivaisti): overtime 25% and 29%, a holiday 35% and 40%, a night 40% and 48%, overtime on a holiday 40% and 50%, a night of a holiday 45% and 55%. In regular shifts 10%. An hour the worker puts in the banca delle ore (OvertimeEvent.banked) pays its premium with the month, 20.18 on ten hours; the hours not rested are paid at the ordinary hour, 80.73 (C pp. 48-50). DECLARED READING: with the pay of December, as the term is of the provinces. The special tariffs a province may set for nights and holidays of the agricoli (C p. 48) replace the percentages: the caller states the amount of the event.",
         "capability": "overtime"
       },
       {
@@ -139,33 +139,33 @@
       },
       {
         "kind": "info",
-        "text": "SICKNESS: the place is kept 180 days, and INPS alone pays the agricoli (art. 61, R p. 37); the provincial Casse top it up (art. 63, C pp. 62-63). The florovivaisti have from the firm 25% of the daily contractual wage of 1 February, for 90 days a year and from the first day when the illness lasts more than three; a fixed-term worker from day 31 of the employment and for 45 days a year (art. 62, R p. 38). The caller states that wage. DECLARED READING: every calendar day of the illness counts, 184.06 for 2-15 March at 52.59 a day; by working days it would be 157.77.",
+        "text": "SICKNESS: the place is kept 180 days, and INPS alone pays the agricoli (art. 61, R p. 37); the provincial Casse top it up (art. 63, C pp. 62-63). The florovivaisti have from the firm 25% of the daily contractual wage of 1 February, for 90 days a year and from the first day when the illness lasts more than three; a fixed-term worker from day 31 of the employment and for 45 days a year (art. 62, R p. 38). The caller states that wage. DECLARED READINGS: every calendar day of the illness counts, 184.06 for 2-15 March at 52.59 a day; by working days it would be 157.77. The clause asks a fixed-term worker for thirty days of work in a row and then counts from the hire: the run takes day 31 of the employment and says so when the share starts before five weeks of six days, at most five days or 65.75. The 45 days are of the illnesses, and as many of the injuries ('rispettivamente'): one limit for both would take off at most 45 days of one of them.",
         "capability": "sickness"
       },
       {
         "kind": "info",
-        "text": "INJURY: the place is kept until recovery and at most fifteen months (arts. 61 and 62, R pp. 37-38). The three days before INAIL are paid 60% by law. The florovivaisti have from the firm the difference up to the whole daily wage from the fourth day, for 180 days: 204.81 for 2-31 March at Area 2. DECLARED READING: the wage is that of the month and not that of 1 February, at most 2.68 a day more at Area 2 from June to December 2026; the run says so. A fixed-term florovivaista has it from day 31 of the employment for 45 days a year, 86.84 for the same month. DECLARED READINGS: the 45 days are held on each injury, as the run does not know an earlier one of the year; the terzo elemento is in the average pay INAIL counts and not in the daily wage of the contract, which art. 50 (R p. 30) keeps apart from it: with it in both the top-up would be 352.15 higher."
+        "text": "INJURY: the place is kept until recovery and at most fifteen months (arts. 61 and 62, R pp. 37-38). The three days before INAIL are paid 60% by law. The florovivaisti have from the firm the difference up to the whole contractual daily wage of 1 February of the year, from the fourth day and for 180 days (C p. 61; the copy of R p. 38 does not show the number): 176.08 for 2-31 March 2026 at Area 2, 114.29 for 2-30 June, when the wage of the month is higher. The run takes the minimo and the provincial element of 1 February; WorkInjuryEvent.contractual_wage_by_year replaces them. A fixed-term florovivaista has it from day 31 of the employment and for 45 days of each year, 86.95 for the same month; the caller states the days of the earlier injuries of the year (top_up_days_in_year). DECLARED READINGS: the wage 'relativo al profilo professionale' is without the increments, though art. 54 counts them 'ad ogni effetto': with them March would be 204.90; the wage is paid for the working days, as INAIL pays its own for every day: for every day it would be 386.44; the terzo elemento is in the average pay INAIL counts and not in the daily wage of the contract, which art. 50 (R p. 30) keeps apart from it: with it in both the top-up would be 352.18 higher."
       },
       {
         "kind": "info",
-        "text": "WEATHER STOPS (CISOA, art. 64, R p. 40): the caller states the days with a WeatherStopEvent. A day of a permanent worker at Area 2 in March 2026 takes 52.47 off the month (1,364.33 / 26); the firm advances the CISOA of INPS, 46.12, and adds 10% of the daily contractual wage, 5.12 (1,330.25 / 26). The CISOA is 80% of the daily pay with the twelfths of the 13th and 14th, less 5.84%, with no ceiling for the weather (D.Lgs. 148/2015 art. 18 c. 2), for whole days and 90 a year (L. 457/1972 art. 8); the firm advances it to the workers of this contract (INPS circ. 118/2007, par. 4) and taxes it. The 180 days of work a year are checked by INPS later: the run says so. From July to December 2026 INPS pays the weather stops itself, from half a day, to the fixed-term workers too (INPS message 2418/2026): the payslip has the 10% alone. DECLARED READINGS: the contractual wage is the element 1 of art. 50, without the increments, 0.13 a day; the fixed-term workers have the 10% in those months by the last sentence of the article, 5.38 a day from the minimo of July; the firm pays the 13th and the 14th whole, though the CISOA holds their twelfths, 6.59 a day; the TFR counts the whole pay of the days (art. 2120 c. 3 of the civil code), those INPS pays a fixed-term worker too, 4.64 a day at 8.63%; INPS reads the pay of the month before and the run that of its own month. The month has no INPS minimum of 51.70 a day, as INPS pays a benefit in it. Past six months in a row of another cause a ceiling applies, which the run does not read.",
+        "text": "WEATHER STOPS (CISOA, art. 64, R p. 40): the caller states the days with a WeatherStopEvent. A day of a permanent worker at Area 2 in March 2026 takes 52.47 off the month (1,364.33 / 26); the firm advances the CISOA of INPS, 46.12, and adds 10% of the daily contractual wage, 5.12 (1,330.25 / 26). The CISOA is 80% of the daily pay with the twelfths of the 13th and 14th, less 5.84%, with no ceiling for the weather (D.Lgs. 148/2015 art. 18 c. 2), for whole days and 90 a year (L. 457/1972 art. 8); the firm advances it to the workers of this contract (INPS circ. 118/2007, par. 4) and taxes it. The 180 days of work a year are checked by INPS later: the run says so. From July to December 2026 INPS pays the weather stops itself, from half a day, to the fixed-term workers too (INPS message 2418/2026): the payslip has the 10% alone. DECLARED READINGS: the contractual wage is the element 1 of art. 50, without the increments, 0.13 a day; the fixed-term workers have the 10% in those months by the last sentence of the article, 5.38 a day from the minimo of July; the firm pays the 13th and the 14th whole, though the CISOA holds their twelfths, 6.59 a day; the TFR counts the whole pay of the days (art. 2120 c. 3 of the civil code), those INPS pays a fixed-term worker too, 4.64 a day at 8.63%; INPS measures the CISOA on the pay of the month before (WeatherStopEvent.daily_pay_before): not stated, the run takes that of its own month, 2.30 a day more in June 2026 at Area 2, and asks for it in the month of a new table. A firm that has the hours given back has no CISOA for them (C p. 50). The month has no INPS minimum of 51.70 a day, as INPS pays a benefit in it. Past six months in a row of another cause a ceiling applies, which the run does not read.",
         "capability": "weather_stop"
       },
       {
         "kind": "info",
-        "text": "FERIE: 26 days a year for the permanent workers, a twelfth for each month of who is hired or leaves, more than fifteen days counting as one (art. 36, R p. 22). The days left at the end are paid a 26th of the month each (art. 50, R p. 29): 110.85 for one month of service at Area 2, 1,330.25 / 12. The days are 26 whatever the week the caller states. For who is under sixteen art. 36 sends to art. 23 of L. 977/1967, in force since 23 October 1999: 'non può essere inferiore a giorni 30', 20 past sixteen (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1967-10-17;977~art23!vig=). DECLARED READING: the law says days and not working days, so they are of the calendar, and the 26 of a week of six are 30.33: nothing more is due. As working days they would be four more, 96.79 a year for an apprentice at 45% of 1,398.09."
+        "text": "FERIE: 26 days a year for the permanent workers, a twelfth for each month of who is hired or leaves, more than fifteen days counting as one (art. 36, R p. 22). The days left at the end are paid a 26th of the month each (art. 50, R p. 29): 110.85 for one month of service at Area 2, 1,330.25 / 12. The days are 26 whatever the week; a part-timer has them in proportion to his hours, each a 26th of his month (art. 17, R p. 10). For who is under sixteen art. 36 sends to art. 23 of L. 977/1967, in force since 23 October 1999: 'non può essere inferiore a giorni 30', 20 past sixteen (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1967-10-17;977~art23!vig=). DECLARED READING: the law says days and not working days, so they are of the calendar, and the 26 of a week of six are 30.33: nothing more is due. As working days they would be four more, 96.79 a year for an apprentice at 45% of 1,398.09."
       },
       {
         "kind": "info",
-        "text": "INDEMNITIES ADVANCED: art. 65 (R p. 41) has the firm advance to the permanent workers those of INPS and INAIL, from the day each body lets it set them off in its returns. The run posts the INPS one of a sickness, 236.14 for 2-15 March. DECLARED READING: INAIL has no such set-off that we know, so its indemnity, 980.90 for the injury above on a florovivaista, is paid by INAIL and is not on the payslip."
+        "text": "INDEMNITIES ADVANCED: art. 65 (R p. 41) has the firm advance to the permanent workers the family allowance, the sickness, the injury, the wage guarantee, the days of a gift of blood and the paternity leave, from the day each body lets it set them off in its returns. The run posts the INPS one of a sickness, 236.14 for 2-15 March. DECLARED READING: INAIL has no such set-off that we know, so its indemnity, 980.90 for the injury above on a florovivaista, is paid by INAIL and is not on the payslip."
       },
       {
         "kind": "info",
-        "text": "PAID LEAVES (arts. 39 and 40, R pp. 23-24): fifteen days of marriage, two for a birth, three for each bereavement, eight hours a year for the old parents and 150 hours of study in three years; four hours a year for the permit of stay. Further, 200 hours of training in three years (art. 38, C p. 42), assemblies of thirteen hours a year and union permits (arts. 85-87, C pp. 75-76). A paid leave needs no event: the month is whole. The hours of study are checked against their limit. A fixed-term worker is paid the hours the caller states."
+        "text": "PAID LEAVES (arts. 39 and 40, R pp. 23-24): fifteen days of marriage and eight hours a year for the old parents, of the permanent workers alone; two days for a birth, three for each bereavement, four hours a year for the permit of stay; 150 hours of study in three years, of the fixed-term workers too. Further, 200 hours of training in three years (art. 38, C p. 42), 30 of them for courses on health (art. 69, C p. 66), assemblies of thirteen hours a year, eleven hours a month for the union officers and four for the delegates (arts. 85-86, C p. 75), three days a year for the assembly of Agrifondo (art. 87, C p. 76), 6.5, 12.5 or 20.5 hours a year for the safety representative by the days of work of the firm (Allegato 6, C p. 103) and twenty for his training (C p. 104). Unpaid: nine months for a serious illness (R pp. 37-38), three years for an addiction (C p. 67), ten days a year for the union officers (C p. 75). A paid leave needs no event: the month is whole. The hours of study are checked against their limit. A fixed-term worker is paid the hours the caller states."
       },
       {
         "kind": "info",
-        "text": "TRAVEL: no amount for the agricoli: the expenses are refunded on their receipts (art. 56, C p. 57). In the landscaping firms (role manutenzione_verde) a day out of the town pays 8.00, 11.00, 16.00 or 26.00 by the distance (Allegato 2 art. 5, R p. 57), and the use of the own car a fifth of the price of the petrol for each kilometre, a refund the run does not post. DECLARED READING: the text is silent on the TFR, so the allowance is in it, 0.81 on 11.00. A florovivaista who is transferred has seven days of pay (art. 49, C p. 51): 377.27.",
+        "text": "TRAVEL: no amount for the agricoli: the expenses are refunded on their receipts (art. 56, C p. 57). In the landscaping firms (role manutenzione_verde) a day out of the town pays 8.00, 11.00, 16.00 or 26.00 by the distance (Allegato 2 art. 5, R p. 57): to who comes back the same day, and to who sleeps near the site only when the site is out of the town where he sleeps. The others have their expenses alone: the caller states no event. A province may set a flat sum, and the use of the own car a fifth of the price of the petrol for each kilometre, a refund the run does not post. DECLARED READING: the text is silent on the TFR, so the allowance is in it, 0.81 on 11.00. A florovivaista who is transferred has seven days of pay (art. 49, C p. 51): 377.27.",
         "capability": "travel_allowance"
       },
       {
@@ -180,27 +180,27 @@
       },
       {
         "kind": "info",
-        "text": "EBAN (art. 7, C pp. 10-11): 0.30% of the pay subject to INPS for the permanent workers and the apprentices, 0.60% for the others, all of the employer: 4.25 on 1,416.80, with the 10% of solidarity. The firm says what it pays (EmployerProfile.contractual_funds, codes eban and eban_otd). One that does not pay owes the worker 13.00 euro a month, 0.50 a day, out of the TFR (R p. 30). DECLARED READING: also on the 13th and the 14th, 26.00 a year. The provincial Casse (art. 8, R p. 7) and the contribution of who does not pay them are set in each province: a BilateralFundEvent and an individual element.",
+        "text": "EBAN (art. 7, C pp. 10-11): 0.30% of the pay subject to INPS for the permanent workers and the apprentices, 0.60% for the others, all of the employer: 4.25 on 1,416.80, with the 10% of solidarity. The firm says what it pays (EmployerProfile.contractual_funds, codes eban and eban_otd). One that does not pay owes the worker 13.00 euro a month, 0.50 a day, out of the TFR (R p. 30); a fixed-term worker in proportion to his hours, 7.69 on 100. DECLARED READING: also on the 13th and the 14th, 26.00 a year, as the article calls it a 'quota aggiuntiva di retribuzione' and takes it out of the TFR alone; 0.50 for 312 days, 156.00, would be twelve months. The 10% of solidarity is of the law; Allegato 7 names it for the Casse. The provincial Casse (art. 8, R p. 7) and the sum of who does not pay them are set in each province: a BilateralFundEvent and an individual element. Allegato 7 (C p. 110) puts the share of the firm for the Cassa in the income the worker is taxed on: the run does not, and on 1% of 1,416.80 it is 3.26 of tax.",
         "capability": "bilateral_funds"
       },
       {
         "kind": "info",
-        "text": "AGRIFONDO (art. 60, R p. 36): 1% of the employer and 1% of the worker on the pay of the TFR. The TFR goes to it whole, or at least half, for who was first employed after 28 April 1993; the others give 2% of the pay, which is a tfr_share of 0.27.",
+        "text": "AGRIFONDO (art. 60, R p. 36): 1% of the employer and 1% of the worker on the pay of the TFR, in the months of sickness, injury and maternity too (Allegato 15, C p. 152): 14.32 each in September 2026. The TFR goes to it whole, or at least half, for who was first employed after 28 April 1993; Allegato 15 has the whole for every fixed-term worker, and the renewal gives the half as a choice; the others give 2% of the pay, which is a tfr_share of 0.27. The employer owes no 1% to who is in another fund.",
         "capability": "pension_fund_contribution"
       },
       {
         "kind": "info",
-        "text": "TFR (art. 58, R p. 35): art. 2120 of the civil code for the permanent workers, the regular overtime in it. A fixed-term worker has 8.63% of the salario contrattuale, 67.93 on 787.13, and 10% on the hours of overtime that is not occasional (OvertimeEvent.non_occasional). It is paid at the end of the last employment of the year, by 31 December (Allegato 14, R p. 64).",
+        "text": "TFR (art. 58, R p. 35): art. 2120 of the civil code for the permanent workers, the regular overtime in it. A fixed-term worker has 8.63% of the salario contrattuale, 67.93 on 787.13, and 10% on the hours of work 'non ordinario' that is not occasional (C p. 58): the overtime (OvertimeEvent.non_occasional), and the regular nights and holidays (regular), whose hours have the 8.63% with the others: 40 regular hours of the night add 4.31. DECLARED READING: a night of a shift is one of them unless stated occasional. It is paid at the end of the last employment of the year, by 31 December (Allegato 14, R p. 64); to the workers of the harvest it may be in the pay of the hours, where the province says so (same page).",
         "capability": "termination_tfr"
       },
       {
         "kind": "info",
-        "text": "TFR WITH THE MONTH: 'può essere corrisposto congiuntamente alla retribuzione mensile' to a fixed-term worker of a seasonal activity (art. 58, R p. 35; Allegato 14 and its authentic interpretation, R p. 64). The firm says so with a TfrAdvanceEvent without an amount: 67.93 paid in March, 15.62 withheld as an advance (art. 19 c. 4 TUIR: the average rate, 23%, no deduction; Agenzia delle Entrate circ. 29/E of 2001, par. 1.1.5), and off the TFR accrued. The end of the employment gives the deductions back: 46.87 after three months. From 2027 the tax rules are of another law, not in the engine: the quota is paid without its tax and the run blocks. No contributions: INPS message 1493 of 5 May 2026 (par. 2.2), on the harvest workers a provincial contract pays so, takes it as TFR paid in place of the accrual, with nothing due to the Fondo di Tesoreria. DECLARED READING: INL note 616 of 3 April 2025 holds that a TFR moved into every month by rule is pay with contributions; on 67.93 the worker's 8.84% would be 6.01. It holds so of a clause of a collective agreement too and does not name the farms; the INPS message, a year later, names them.",
+        "text": "TFR WITH THE MONTH: 'può essere corrisposto congiuntamente alla retribuzione mensile' to a fixed-term worker of a seasonal activity (art. 58, R p. 35; Allegato 14 and its authentic interpretation, R p. 64). The firm says so with a TfrAdvanceEvent without an amount: 67.93 paid in March, 15.62 withheld as an advance (art. 19 c. 4 TUIR: the average rate, 23%, no deduction; Agenzia delle Entrate circ. 29/E of 2001, par. 1.1.5), and off the TFR accrued. The tax of the end has deductions, 15.49 (art. 19 c. 1-ter) and 67.77 (D.M. 20 March 2008) for three months, which are more than the 23% of 203.79: the 46.87 withheld go back whole. The months before 28 May 2026 can be paid so too: Allegato 14 is an accord of 31 July 1992 and the clause of the renewal is its 'interpretazione autentica'; read as a new rule, 'Dal: 28 maggio 2026', it would hold from that day. From 2027 the tax rules are of another law, not in the engine: the quota is paid without its tax and the run blocks. DECLARED READING: no contributions. INPS message 1493 of 5 May 2026 (par. 2.2) speaks of the Fondo di Tesoreria alone: for the harvest workers of a provincial contract that pays the TFR with the wage, the accrual is met by the payment and nothing is due to that Fondo; it does not name the contributions. INL note 616 of 3 April 2025 says the contrary for the private firms at large: a TFR moved into every month by rule is pay, with contributions; it does not name the farms. On 67.93 the worker's 8.84% would be 6.01.",
         "capability": "termination_tfr"
       },
       {
         "kind": "info",
-        "text": "END: a probation of 26, 20 and 14 working days by area, two for a fixed-term worker of more than thirty days, ends without notice (art. 15, C p. 20). Then two months of notice of the firm and one of the worker (art. 77, C pp. 69-70): 3,131.25 at Area 2 for an act on 31 March 2026. A fine of a florovivaista is of two hours or half a day at most (art. 79, R p. 47): the run holds the half day, 26.95, and does not know the lighter cases of the two hours, 16.58."
+        "text": "END: a probation of 26, 20 and 14 working days by area, two for a fixed-term worker of more than thirty days, ends without notice (art. 15, C p. 20). Then two months of notice of the firm and one of the worker (art. 77, C pp. 69-70): 3,131.25 at Area 2 for an act on 31 March 2026: two months of 1,364.33 with the twelfths of the extra months, 3,183.44, less the first day of the 61, which is worked and paid. It is due to the heirs too when the worker dies (C p. 70). A fine of a florovivaista is of two hours or half a day at most (art. 79, R p. 47): the run holds the half day, 26.95, and does not know the lighter cases of the two hours, 16.58."
       },
       {
         "kind": "info",
@@ -2018,7 +2018,7 @@
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "af05b1255f4e024edac588d4727c9142c53139297b79c3711397903c8f0a4f5c",
+    "source_hash": "fceb6681cb01c76c3b93daf5967653ca7098f8bf2e304e8a116289e7d05ad560",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5063,6 +5063,43 @@
           "The contributo contrattuale of art. 88 (C p. 76) is withheld at the shares of the province the employer states; before the run withheld nothing.",
           "The thirty days of art. 23 of L. 977/1967 are days of the calendar: 26 working days hold them.",
           "A day of CISOA in March 2026 at Area 2 takes 52.47 off, pays 46.12 of INPS advanced and 5.12 of the firm (art. 64, R p. 40); before the run was incomplete."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-agri-reading",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The rows a second reader did not find supported: the first day of the tables, the injury of the florovivaisti, the TFR of the fixed-term workers, the CISOA, the notes and the census. Written at 02:33.",
+        "independence": "same_process",
+        "checked": [
+          "levels",
+          "work_rules.subsector_rules.florovivaisti.injury_rules",
+          "parameters.fixed_term_pay.overtime_tfr_rate",
+          "work_rules.monthly_tfr",
+          "coverage.notes"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/Verbale-di-accordo-CCNL-operai-agricoli-e-florovivaisti-maggio-2026.pdf",
+            "sha256": "487f3412d7fdb68c80b4d7e5cff223888c34ce51fc109b6a9ebdecda689dd6fa"
+          },
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf",
+            "sha256": "49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c"
+          },
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-OPERAI-AGRICOLI-E-FLOROVIVAISTI-31-10-23.pdf",
+            "sha256": "64e7b93cae86cb9a6cdf9c2af05eb36ed4760a77a0a9d64f0c4bc68c918fb6b1"
+          }
+        ],
+        "findings": [
+          "The injury of a florovivaista is topped up to the contractual wage of 1 February (art. 62, C p. 61) and not to that of the month: 176.08 for 2-31 March 2026 at Area 2, 204.81 before.",
+          "The 45 days of a fixed-term florovivaista are of the year and not of each injury (C p. 61): the days of the earlier injuries are stated.",
+          "The 10% of the TFR is of all the hours 'di lavoro non ordinario' that are not occasional (art. 58, C p. 58): 40 regular hours of the night add 4.31.",
+          "The tables started on 1 January 2023, a day no text gives; the minimi of 2022 take effect on 1 January 2024 (A p. 4).",
+          "INPS measures the CISOA on the pay of the month before: it can be stated, and the run asks for it in the month of a new table."
         ]
       }
     ],

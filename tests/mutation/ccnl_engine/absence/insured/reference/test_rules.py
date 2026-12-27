@@ -1,7 +1,7 @@
 """The injury of a florovivaista on the contractual wage of 1 February.
 
-Area 2: 8.09101 x 169 = 1,367.38 a month, 52.59 a day; from 1 June 2026
-8.50259 x 169 = 1,436.94.  The month is 1,401.46 with three increments.
+Area 2: 8.09 x 169 = 1,367.21 a month, 52.59 a day; from 1 June 2026
+8.50259 x 169 = 1,436.94.  With three increments the month is 1,401.29.
 """
 
 from __future__ import annotations
