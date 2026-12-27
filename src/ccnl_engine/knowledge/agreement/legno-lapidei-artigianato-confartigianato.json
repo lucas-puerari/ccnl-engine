@@ -164,7 +164,7 @@
       },
       {
         "kind": "source",
-        "text": "APPRENTICE SICKNESS (art. 54 § 13, p. 58): the apprentice takes the sickness pay of the category up to the 180th day of the illness; the text is silent after it, so the engine applies the 34% / 45% of the category. The comporto of the apprentice (9 months, or 9 over 12 months in the legno and over 18 in the lapidei) is not modelled: the rules of the category hold. After the 180th day the apprentice takes the sickness pay of the category (maintainer decision of 2026-12-05)."
+        "text": "APPRENTICE SICKNESS (2014 art. 55 section 13, PDF p. 58): the apprentice receives the sickness pay of the qualified category through day 180 only; the job is preserved for nine consecutive months or nine in 12 months in wood and nine in 18 months in stone. The 2022 serious oncology renewal is treated separately."
       },
       {
         "kind": "source",
@@ -1159,6 +1159,27 @@
         ],
         "findings": [
           "Declared TFR exclusion, as the clause does not name a TFR base."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-apprentice-sickness",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 art. 55 section 13 PDF p. 58 checked 2026-12-27T13:51:52.584760+01:00",
+        "checked": [
+          "Wood apprentice nine months in twelve, stone nine months in eighteen, qualified category sickness pay through day 180"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "Declared conversion of nine calendar months to 270 comporto days."
         ],
         "outcome": "flagged"
       }
@@ -7629,7 +7650,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "eba5271c6e3e440d577523f021f9e350c46736b8f7e09350e6abf7a1cf5e153a",
+    "source_hash": "708d3dc4a498285075b39b2db2e04e58bc8b2b6e7d755b548aa26e153bbf1ecb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10638,6 +10659,116 @@
               "verification_status": "verified"
             }
           }
+        },
+        "apprentice_sickness_rules_by_category": {
+          "operaio": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "1",
+            "day_bands": [
+              {
+                "day_from": 4,
+                "day_until": 181,
+                "integration_rate": "1"
+              },
+              {
+                "day_from": 181,
+                "day_until": null,
+                "integration_rate": "0"
+              }
+            ],
+            "serious_day_bands": [],
+            "comporto_windows": [
+              {
+                "seniority_months_from": 0,
+                "window_months": 18,
+                "comporto_days": 270
+              }
+            ],
+            "max_duration_days": 270,
+            "net_basis": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-83-legno-lapidei-2014",
+                  "title": "CCNL Legno, arredamento, mobili ed escavazione e lavorazione lapidei, aziende artigiane, testo firmato 25 marzo 2014 (CNEL 83)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                  "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                },
+                "page": "58",
+                "section": "Art. 55, comma 13, lapidei, trattamento malattia ed infortunio degli apprendisti",
+                "quote": "In caso di malattia e/o infortunio non sul lavoro l'apprendista non in prova avrà diritto alla conservazione del posto per un periodo massimo di 9 mesi consecutivi, oppure, nel caso di più malattie o di ricadute della stessa malattia, per un periodo di 9 mesi nell'arco di 18 mesi consecutivi. [...] Agli apprendisti trova applicazione il trattamento economico di malattia previsto per i lavoratori non apprendisti inquadrati nelle categorie di rierimentà fino al 180° \"5 vento morboso."
+              },
+              "transformation": "Apprentice operaio in lapidei: retain the sickness pay of the qualified operaio through day 180, no employer top-up from day 181 (statutory INPS remains); preserve the job for 270 days of continuous sickness or 270 days over 18 months. The waiting-day threshold remains that of the qualified category. The apprentice in probation receives no contractual employer sickness pay. DECLARED READING: nine months is expressed as 270 days; one day beyond costs EUR 0 in employer pay after day 180.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-27T12:51:52.584744+00:00",
+                "effective_from": "2022-05-03",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-27T12:51:52.584744+00:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-wood-stone-apprentice-sickness"
+              }
+            },
+            "carenza_min_days": 6,
+            "after_probation": "apprentices"
+          },
+          "impiegato": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "1",
+            "day_bands": [
+              {
+                "day_from": 1,
+                "day_until": 181,
+                "integration_rate": "1",
+                "gross_basis": true
+              },
+              {
+                "day_from": 181,
+                "day_until": null,
+                "integration_rate": "0"
+              }
+            ],
+            "serious_day_bands": [],
+            "comporto_windows": [
+              {
+                "seniority_months_from": 0,
+                "window_months": 18,
+                "comporto_days": 270
+              }
+            ],
+            "max_duration_days": 270,
+            "net_basis": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-83-legno-lapidei-2014",
+                  "title": "CCNL Legno, arredamento, mobili ed escavazione e lavorazione lapidei, aziende artigiane, testo firmato 25 marzo 2014 (CNEL 83)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                  "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                },
+                "page": "58",
+                "section": "Art. 55, comma 13, lapidei, trattamento malattia ed infortunio degli apprendisti",
+                "quote": "In caso di malattia e/o infortunio non sul lavoro l'apprendista non in prova avrà diritto alla conservazione del posto per un periodo massimo di 9 mesi consecutivi, oppure, nel caso di più malattie o di ricadute della stessa malattia, per un periodo di 9 mesi nell'arco di 18 mesi consecutivi. [...] Agli apprendisti trova applicazione il trattamento economico di malattia previsto per i lavoratori non apprendisti inquadrati nelle categorie di rierimentà fino al 180° \"5 vento morboso."
+              },
+              "transformation": "Apprentice impiegato in lapidei: retain the sickness pay of the qualified impiegato through day 180, no employer top-up from day 181 (statutory INPS remains); preserve the job for 270 days of continuous sickness or 270 days over 18 months. The waiting-day threshold remains that of the qualified category. The apprentice in probation receives no contractual employer sickness pay. DECLARED READING: nine months is expressed as 270 days; one day beyond costs EUR 0 in employer pay after day 180.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-27T12:51:52.584757+00:00",
+                "effective_from": "2022-05-03",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-12-27T12:51:52.584757+00:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-wood-stone-apprentice-sickness"
+              }
+            },
+            "after_probation": "apprentices"
+          }
         }
       },
       "legno": {
@@ -11266,6 +11397,116 @@
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-wood-stone-piecework"
         }
+      }
+    },
+    "apprentice_sickness_rules_by_category": {
+      "operaio": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "day_bands": [
+          {
+            "day_from": 4,
+            "day_until": 181,
+            "integration_rate": "1"
+          },
+          {
+            "day_from": 181,
+            "day_until": null,
+            "integration_rate": "0"
+          }
+        ],
+        "serious_day_bands": [],
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 12,
+            "comporto_days": 270
+          }
+        ],
+        "max_duration_days": 270,
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-83-legno-lapidei-2014",
+              "title": "CCNL Legno, arredamento, mobili ed escavazione e lavorazione lapidei, aziende artigiane, testo firmato 25 marzo 2014 (CNEL 83)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+              "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+            },
+            "page": "58",
+            "section": "Art. 55, comma 13, legno, trattamento malattia ed infortunio degli apprendisti",
+            "quote": "L'apprendista non in prova avrà diritto alla conservazione del posto per un periodo massimo di 9 mesi consecutivi, oppure nel caso di ricaduta per un periodo di 9 mesi nell'arco dei 12 mesi consecutivi. [...] Agli apprendisti trova applicazione il trattamento economico di malattia previsto per i lavoratori non apprendisti inquadrati nelle categorie di riferimento, fino al 180° giorno di evento morboso."
+          },
+          "transformation": "Apprentice operaio in legno: retain the sickness pay of the qualified operaio through day 180, no employer top-up from day 181 (statutory INPS remains); preserve the job for 270 days of continuous sickness or 270 days over 12 months. The waiting-day threshold remains that of the qualified category. The apprentice in probation receives no contractual employer sickness pay. DECLARED READING: nine months is expressed as 270 days; one day beyond costs EUR 0 in employer pay after day 180.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T12:51:52.584425+00:00",
+            "effective_from": "2022-05-03",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-27T12:51:52.584425+00:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-wood-stone-apprentice-sickness"
+          }
+        },
+        "carenza_min_days": 7,
+        "after_probation": "apprentices"
+      },
+      "impiegato": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "day_bands": [
+          {
+            "day_from": 1,
+            "day_until": 181,
+            "integration_rate": "1",
+            "gross_basis": true
+          },
+          {
+            "day_from": 181,
+            "day_until": null,
+            "integration_rate": "0"
+          }
+        ],
+        "serious_day_bands": [],
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 12,
+            "comporto_days": 270
+          }
+        ],
+        "max_duration_days": 270,
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-83-legno-lapidei-2014",
+              "title": "CCNL Legno, arredamento, mobili ed escavazione e lavorazione lapidei, aziende artigiane, testo firmato 25 marzo 2014 (CNEL 83)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+              "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+            },
+            "page": "58",
+            "section": "Art. 55, comma 13, legno, trattamento malattia ed infortunio degli apprendisti",
+            "quote": "L'apprendista non in prova avrà diritto alla conservazione del posto per un periodo massimo di 9 mesi consecutivi, oppure nel caso di ricaduta per un periodo di 9 mesi nell'arco dei 12 mesi consecutivi. [...] Agli apprendisti trova applicazione il trattamento economico di malattia previsto per i lavoratori non apprendisti inquadrati nelle categorie di riferimento, fino al 180° giorno di evento morboso."
+          },
+          "transformation": "Apprentice impiegato in legno: retain the sickness pay of the qualified impiegato through day 180, no employer top-up from day 181 (statutory INPS remains); preserve the job for 270 days of continuous sickness or 270 days over 12 months. The waiting-day threshold remains that of the qualified category. The apprentice in probation receives no contractual employer sickness pay. DECLARED READING: nine months is expressed as 270 days; one day beyond costs EUR 0 in employer pay after day 180.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T12:51:52.584726+00:00",
+            "effective_from": "2022-05-03",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-27T12:51:52.584726+00:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-wood-stone-apprentice-sickness"
+          }
+        },
+        "after_probation": "apprentices"
       }
     }
   }

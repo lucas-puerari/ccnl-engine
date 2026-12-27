@@ -940,11 +940,13 @@
         "section": "Art. 55, comma 13"
       },
       "discriminant": "apprentice_stone",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.sickness_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.apprentice_sickness_rules_by_category",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Cap stone apprentice sickness at 180 days; nine-month comporto in 18."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_apprentice_text.py::test_apprentice_pay_ends_at_180_and_job_lasts_nine_months[operaio-lapidei-18]",
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_apprentice_text.py::test_apprentice_pay_ends_at_180_and_job_lasts_nine_months[impiegato-lapidei-18]"
+      ]
     },
     {
       "id": "sickness_apprentice_wood",
@@ -955,11 +957,13 @@
         "section": "Art. 55, comma 13"
       },
       "discriminant": "apprentice_wood",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.apprentice_sickness_rules_by_category",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Cap apprentice sickness integration at 180 days; wood comporto nine months in 12."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_apprentice_text.py::test_apprentice_pay_ends_at_180_and_job_lasts_nine_months[operaio-legno-12]",
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_apprentice_text.py::test_apprentice_pay_ends_at_180_and_job_lasts_nine_months[impiegato-legno-12]"
+      ]
     },
     {
       "id": "sickness_serious_illness",

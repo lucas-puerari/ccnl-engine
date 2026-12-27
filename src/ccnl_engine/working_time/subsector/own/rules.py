@@ -104,6 +104,9 @@ def own_work_rules(
     own = {
         "sickness_rules": rules.sickness_rules,
         "sickness_rules_by_category": rules.sickness_rules_by_category or None,
+        "apprentice_sickness_rules_by_category": (
+            rules.apprentice_sickness_rules_by_category or None
+        ),
         "injury_rules_by_category": rules.injury_rules_by_category or None,
         "sunday_holidays": rules.sunday_holidays,
         "travel_allowance": rules.travel_allowance,

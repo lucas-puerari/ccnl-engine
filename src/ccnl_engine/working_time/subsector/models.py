@@ -134,6 +134,9 @@ class SubsectorRules(BaseModel):
     sickness_rules_by_category: dict[WorkerCategory, SicknessRules] = Field(
         default_factory=dict
     )
+    apprentice_sickness_rules_by_category: dict[WorkerCategory, SicknessRules] = Field(
+        default_factory=dict
+    )
     injury_rules_by_category: dict[WorkerCategory, InjuryRules] = Field(
         default_factory=dict
     )
