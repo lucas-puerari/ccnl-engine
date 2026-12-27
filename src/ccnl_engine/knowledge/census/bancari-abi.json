@@ -148,9 +148,19 @@
       "discriminant": "all_levels",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle levels[*].base_salary: only three of nine levels have specifically collected text-oriented cases; remaining levels lack coverage."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_the_nine_signed_minima[QD4]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_the_nine_signed_minima[QD3]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_the_nine_signed_minima[QD2]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_the_nine_signed_minima[QD1]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_the_nine_signed_minima[3A4]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_the_nine_signed_minima[3A3]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_the_nine_signed_minima[3A2]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_the_nine_signed_minima[3A1]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_the_nine_signed_minima[1e2A]"
+      ],
+      "remediation": ""
     },
     {
       "id": "base_salary_apprentice",
@@ -241,9 +251,11 @@
       "discriminant": "hourly_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#parameters.hourly_divisor.periods",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle 204.92 approximates (360*7.4)/13; verify rounding and collect a test of the actual hourly divisor with pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_night_overtime_by_its_own_tier[night-55]"
+      ],
+      "remediation": ""
     },
     {
       "id": "base_salary_insourced",
@@ -1233,9 +1245,11 @@
       "discriminant": "night_55",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rate matches Art. 114 (55% night, 65% night on rest/holiday); collect an exact exercised night-band test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_night_overtime_by_its_own_tier[night-55]"
+      ],
+      "remediation": ""
     },
     {
       "id": "overtime_night_holiday_65",
@@ -1248,9 +1262,11 @@
       "discriminant": "night_holiday_65",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rate matches Art. 114 (55% night, 65% night on rest/holiday); collect an exact exercised night-band test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_night_overtime_by_its_own_tier[holiday-night-65]"
+      ],
+      "remediation": ""
     },
     {
       "id": "overtime_on_call_intervention",
@@ -2912,9 +2928,11 @@
       "discriminant": "all",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#parameters.additional_months",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle parameters.additional_months: 13 months but detailed accrual clauses have no collected proof."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_a_full_year_has_a_thirteenth_at_christmas"
+      ],
+      "remediation": ""
     },
     {
       "id": "thirteenth_month_probation",

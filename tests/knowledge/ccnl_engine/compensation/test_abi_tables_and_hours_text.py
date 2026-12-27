@@ -1,0 +1,104 @@
+"""ABI renewal table p. 43 and coordinated text arts. 51, 114, pp. 129, 271.
+
+The signed renewal prints nine monthly amounts from March 2026 for thirteen
+months. Article 114 pays night overtime at 55%, and night work on a rest day
+or holiday at 65%, using 1/360 of annual pay divided by 7.4 hours: monthly
+pay / (360 * 7.4 / 13), rounded divisor 204.92. Four night hours for 3A1:
+2,742.34 / 204.92 * 4 * 1.55 = 82.97; holiday night: * 1.65 = 88.32.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+    WorkerCategory,
+)
+from ccnl_engine.working_time.inputs import OvertimeEvent, OvertimeKind
+from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
+from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
+from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE
+
+pytestmark = pytest.mark.census("bancari-abi")
+
+_TABLE = {
+    "QD4": "5160.06",
+    "QD3": "4396.88",
+    "QD2": "3965.48",
+    "QD1": "3743.21",
+    "3A4": "3341.90",
+    "3A3": "3059.49",
+    "3A2": "2890.41",
+    "3A1": "2742.34",
+    "1e2A": "2479.45",
+}
+
+
+def _run(level: str, run: PayrollRun, *events: OvertimeEvent):
+    """Calculate an ABI period without other wage elements.
+
+    Returns:
+        The calculated payroll period.
+    """
+    hired = date(2025, 1, 1)
+    return ENGINE.calculate_period(
+        PeriodInput(
+            run=run,
+            payment_date=date(run.year, run.month, 20),
+            employment=Employment(
+                ccnl_id="bancari-abi",
+                level_code=level,
+                category=(
+                    WorkerCategory.QUADRO
+                    if level.startswith("QD")
+                    else WorkerCategory.IMPIEGATO
+                ),
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(hired),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                roles=frozenset(),
+                pension_fund=NoPensionFund(),
+                tfr_fund=no_tfr_fund(run.year),
+                tfr_treasury_fund=False,
+            ),
+            employer=EMPLOYER,
+            facts=PeriodFacts(events=events),
+            opening_state=fresh_tax_year(run.year),
+        )
+    )
+
+
+@pytest.mark.parametrize("level", _TABLE)
+def test_the_nine_signed_minima(level: str) -> None:
+    """Renewal p. 43, March 2026: all nine stipendio amounts."""
+    assert _run(level, PayrollRun.regular(2026, 3)).period_gross == Decimal(
+        _TABLE[level]
+    )
+
+
+def test_a_full_year_has_a_thirteenth_at_christmas() -> None:
+    """Art. 51: 3A1 receives one month on the extra run, within 20 December."""
+    result = _run("3A1", PayrollRun.thirteenth(2026, 12))
+    assert result.period_gross == Decimal("2742.34")
+
+
+@pytest.mark.parametrize(
+    ("kind", "expected"),
+    [(OvertimeKind.NIGHT, "82.97"), (OvertimeKind.NIGHT_HOLIDAY, "88.32")],
+    ids=["night-55", "holiday-night-65"],
+)
+def test_night_overtime_by_its_own_tier(kind: OvertimeKind, expected: str) -> None:
+    """Art. 114: 3A1, four hours, monthly 2742.34 over divisor 204.92."""
+    event = OvertimeEvent(date(2026, 3, 12), Decimal(4), kind=kind)
+    result = _run("3A1", PayrollRun.regular(2026, 3), event)
+    amounts = [item.amount for item in result.pay_items if "_evt0" in item.item_id]
+    assert sum(amounts, Decimal(0)) == Decimal(expected)
