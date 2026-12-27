@@ -124,7 +124,7 @@
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS: thirteen payments, the gratifica natalizia of arts. 47 (wood) and 47 bis (stone), PDF p. 45. No fourteenth in the texts."
+        "text": "ADDITIONAL MONTHS: thirteen payments, the gratifica natalizia of arts. 47 (wood) and 47 bis (stone), PDF p. 45. No fourteenth in the texts. DECLARED PROGRAM READING for an exit during probation: both arts. 47 and 47 bis say 'il lavoratore non in prova' for a pro-rata thirteenth; art. 47 bis also restricts its Christmas payment to non-probation workers. A strict reading pays zero on probation exit; the program follows its other agreements and keeps accruing and paying the pro-rata amount, favouring the worker. On one fully accrued month at January 2026 minimum: wood D EUR 1,639.71/12 = EUR 136.64 instead of EUR 0; stone 5 EUR 1,718.71/12 = EUR 143.23 instead of EUR 0. Probation followed by confirmation expressly counts towards the twelfths in both sectors."
       },
       {
         "kind": "info",
@@ -258,6 +258,22 @@
     "readiness": "exploratory",
     "verified_cases": 0,
     "reviews": [
+      {
+        "id": "2026-12-27-ai-wood-stone-probation-thirteenth",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2014 arts. 47 and 47 bis, PDF p. 45, read in full; probation exit versus confirmed probation and pro-rata Christmas pay.",
+        "outcome": "confirmed",
+        "sources": [],
+        "findings": [
+          "The signed words 'non in prova' deny a strict entitlement on exit in probation; the other program agreements pay it anyway. Declared worker-favourable program reading retained: wood D EUR 136.64 and stone 5 EUR 143.23 for one full month, versus zero on the strict reading. Confirmed probation counts under both clauses."
+        ],
+        "checked": [
+          "coverage.notes.5",
+          "parameters.additional_months"
+        ]
+      },
       {
         "id": "2026-12-27-ai-wood-stone-discontinuous-threshold",
         "date": "2026-12-27",
@@ -9134,7 +9150,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "f2b381c67135d4eb82d8c09fb32cd326ec28462a53c2d148cf492ff01e71f88d",
+    "source_hash": "4118ab4f1cd51d33d054719fddb282cac3b3d96dd2f999e6ee9eee648d413bfd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
