@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
+from ccnl_engine.employment.fixed_term.continuity.rules import short_service_notice
 from ccnl_engine.sickness.day.rules import SickDayKind
 from ccnl_engine.sickness.fund.rules import fund_issues
 from ccnl_engine.sickness.pay.reference import episode_wages
@@ -23,7 +24,8 @@ def daily_share_issues(
     """Flag missing facts needed for an employer daily supplement.
 
     Returns:
-        Provisional issues, or an empty tuple when the inputs are complete.
+        Provisional issues; with the inputs complete, the notice of a fixed-term
+        worker whose days of work are assumed, if any.
     """
     rules = terms.rules
     if rules is None or rules.ccnl.annual_daily_share is None:
@@ -59,7 +61,23 @@ def daily_share_issues(
                 IssueCause.RULE,
             ),
         )
-    return ()
+    return _continuity(pay, terms)
+
+
+def _continuity(pay: EpisodePay, terms: SicknessTerms) -> tuple[CalculationIssue, ...]:
+    """Return the notice of a fixed-term worker paid the share early.
+
+    Returns:
+        :func:`~ccnl_engine.employment.fixed_term.continuity.rules.
+        short_service_notice` of the first day with the share; nothing without one.
+    """
+    rules = terms.rules
+    clause = None if rules is None else rules.ccnl.fixed_term_daily_share
+    hired = None if rules is None else rules.worker.hired_on
+    first = next((s.first for s in pay.segments if s.daily_share), None)
+    if clause is None or hired is None or first is None or not terms.fixed_term:
+        return ()
+    return short_service_notice(hired, first, clause.from_day, "sickness")
 
 
 def share_recognition_issues(

@@ -52,14 +52,15 @@ _DAY = date(2026, 3, 2)
 
 @pytest.mark.parametrize(
     ("sector", "waiting", "top_up"),
-    [("agricoli", "94.45", "0"), (FLOWERS, "97.01", "204.81")],
+    [("agricoli", "94.45", "0"), (FLOWERS, "97.01", "204.90")],
 )
 def test_a_month_of_injury(sector: str, waiting: str, top_up: str) -> None:
     """2 to 31 March: 60% by law on three days, 1,364.33 / 26 x 3 x 60% = 94.45.
 
     Florovivaisti 1,401.29 / 26 x 3 x 60% = 97.01 and, on 22 days of pay and 26 of
-    INAIL from 6 March, 1,401.29 / 26 x 22 = 1,185.71 less 60% of the average pay,
-    1,401.29 / 169 x 39 / 6 x 14 / 12 x 26 x 60% = 980.90: 204.81.
+    INAIL from 6 March, the contractual wage of 1 February, 1,401.29 / 26 = 53.90, x
+    22 = 1,185.80 less 60% of the average pay, 1,401.29 / 169 x 39 / 6 x 14 / 12 x
+    26 x 60% = 980.90: 204.90.
     """
     found = posted(agri_run(WorkInjuryEvent(_DAY, date(2026, 3, 31)), sector=sector))
 
@@ -68,29 +69,29 @@ def test_a_month_of_injury(sector: str, waiting: str, top_up: str) -> None:
 
 
 def test_the_injury_of_a_fixed_term_florovivaista() -> None:
-    """The same difference, the terzo elemento in the pay INAIL counts.
+    """The same difference without increments, the terzo elemento in the INAIL pay.
 
-    1,367.21 / 26 x 22 = 1,156.87 less 1,367.21 / 169 x 39 / 6 x 1.3044 x 26 x 60%
-    = 1,070.03: 86.84.  An agricolo has the three days of the law alone.
+    52.59 x 22 = 1,156.98 less 1,367.21 / 169 x 39 / 6 x 1.3044 x 26 x 60% =
+    1,070.03: 86.95.  An agricolo has the three days of the law alone.
     """
     injury = WorkInjuryEvent(_DAY, date(2026, 3, 31))
 
-    assert posted(otd_run("20", injury, sector=FLOWERS))["evt0_intg"] == D("86.84")
+    assert posted(otd_run("20", injury, sector=FLOWERS))["evt0_intg"] == D("86.95")
     assert "evt0_intg" not in posted(otd_run("20", injury))
 
 
 def test_the_sickness_of_a_florovivaista() -> None:
-    """2 to 15 March: 52.59 x 25% x 14 days = 184.06."""
+    """2 to 15 March: 53.90 with the increments x 25%, 40.43 on 3 days, 148.23 on 11."""
     ill = SicknessEpisode(
         "a",
         _DAY,
         date(2026, 3, 15),
         inps_recognized=True,
-        contractual_daily_wage_by_year={2026: D("52.59")},
+        contractual_daily_wage_by_year={2026: D("53.90")},
     )
     found = posted(agri_run(ill, sector=FLOWERS))
 
-    assert found["evt0_intg"] + found["evt0_crnz"] == D("184.06")
+    assert found["evt0_intg"] + found["evt0_crnz"] == D("188.66")
 
 
 def test_the_sickness_of_an_agricolo_is_topped_up_by_the_cassa() -> None:

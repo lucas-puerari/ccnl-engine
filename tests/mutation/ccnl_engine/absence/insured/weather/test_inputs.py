@@ -105,8 +105,10 @@ def test_a_run_holds_one_event() -> None:
         ({"days_in_year": -1}, r"WeatherStopEvent\.days_in_year"),
         ({"days_in_year": "3"}, r"WeatherStopEvent\.days_in_year"),
         ({"other_cause": 1}, r"WeatherStopEvent\.other_cause"),
+        ({"daily_pay_before": 50}, r"WeatherStopEvent\.daily_pay_before"),
+        ({"daily_pay_before": Decimal(0)}, r"WeatherStopEvent\.daily_pay_before"),
     ],
-    ids=["below-zero", "text", "number"],
+    ids=["below-zero", "text", "number", "no-decimal", "no-pay"],
 )
 def test_rejects_the_facts_of_a_farm(facts: dict[str, Any], reason: str) -> None:
     """A whole number from zero and a bool; the days may be not stated."""
@@ -119,4 +121,5 @@ def test_the_facts_of_a_farm_not_stated() -> None:
     """The days of the year are unknown and the cause is the weather."""
     event = WeatherStopEvent((_DAY,))
     assert (event.days_in_year, event.other_cause) == (None, False)
+    assert event.daily_pay_before is None
     assert WeatherStopEvent((_DAY,), days_in_year=0).days_in_year == 0

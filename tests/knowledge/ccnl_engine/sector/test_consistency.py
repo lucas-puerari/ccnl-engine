@@ -103,7 +103,9 @@ def test_tfr_deductions_follow_the_sector(year: str) -> None:
         tfr = data["tfr"]
         assert tfr["accrual_divisor"] == "13.5", sector
         deducted = sector in _TFR_DEDUCTED
-        assert ("additional_ivs" in tfr) is deducted, sector
+        assert ("additional_ivs" in tfr) is (deducted or sector == "agricoltura"), (
+            sector
+        )
         assert ("compensation" in tfr) is deducted, sector
 
 

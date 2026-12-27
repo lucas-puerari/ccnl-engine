@@ -95,8 +95,13 @@ def _check(event: WeatherStopEvent, terms: WeatherTerms, workable: Decimal) -> N
             the hours are more than those of the month, or the event states
             what only the CISOA of a farm reads.
     """
-    if event.other_cause or event.days_in_year is not None:
-        farm = "other_cause" if event.other_cause else "days_in_year"
+    stated = {
+        "other_cause": event.other_cause,
+        "days_in_year": event.days_in_year is not None,
+        "daily_pay_before": event.daily_pay_before is not None,
+    }
+    farm = next((name for name, given in stated.items() if given), None)
+    if farm is not None:
         name = f"WeatherStopEvent.{farm}"
         msg = f"{name}: only for the CISOA of a farm worker, not for a building site"
         raise InvalidInputError(msg, field=name, feature=FEATURE)

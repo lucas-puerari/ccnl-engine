@@ -8,6 +8,10 @@ agricoli a tempo indeterminato, le integrazioni di cui agli articoli 62 e
 63, in assenza di adesione a casse extra legem saranno corrisposte a
 decorrere dal 1° gennaio 2014".  A member employer pays nothing: the cassa
 pays the worker outside the payroll.
+
+Operai florovivaisti art. 62: the employer owes 25% of the daily wage, unless the
+contratto provinciale has it paid "a cura degli enti bilaterali territoriali -
+Casse extra legem" for its members.  Without the fact the employer pays it.
 """
 
 from __future__ import annotations
@@ -42,10 +46,15 @@ def fund_rules(
     Returns:
         ``rules`` unchanged when no cassa can pay their integration or the
         employer is not a member; else the rules without the integration
-        (no carenza or integration rate, the INPS share alone), and whether
-        that is for want of the membership.
+        (no carenza or integration rate and no daily share, the INPS share
+        alone), and whether that is for want of the membership.
     """
-    if rules is None or not rules.extra_legem_fund or member is False:
+    if rules is None or member is False:
+        return rules, False
+    if member and rules.annual_daily_share is not None:
+        none = {"annual_daily_share": None, "fixed_term_daily_share": None}
+        return rules.model_copy(update=none), False
+    if not rules.extra_legem_fund:
         return rules, False
     paid_by_fund = rules.model_copy(
         update={

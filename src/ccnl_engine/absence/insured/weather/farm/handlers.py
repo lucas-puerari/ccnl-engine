@@ -46,10 +46,12 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.weather.inputs import WeatherStopEvent
     from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
 
-__all__ = ["DAYS_UNKNOWN", "REQUIREMENT", "farm_stop"]
+__all__ = ["DAYS_UNKNOWN", "PAY_BEFORE_UNKNOWN", "REQUIREMENT", "farm_stop"]
 
 #: The days of CISOA of the year are not stated and could pass the limit.
 DAYS_UNKNOWN = "farm_stop_days_unknown"
+#: The pay of the month before is not stated and the wages have moved since.
+PAY_BEFORE_UNKNOWN = "farm_stop_pay_before_unknown"
 #: INPS checks later that the worker reaches the days of work of the year.
 REQUIREMENT = "farm_stop_requirement"
 
@@ -170,6 +172,21 @@ def _requirement(event: WeatherStopEvent) -> CalculationIssue:
     )
 
 
+def _moved() -> CalculationIssue:
+    return CalculationIssue(
+        code=PAY_BEFORE_UNKNOWN,
+        message=(
+            "INPS measures the CISOA on the pay of the month before, when the minimo "
+            "was another: the pay of this month is used; set "
+            "WeatherStopEvent.daily_pay_before"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        capability=FEATURE,
+        cause=IssueCause.FACT,
+        fact="daily_pay_before",
+    )
+
+
 def _decision(
     insured: InsuredTerms, rules: FarmStopRules, pay: FarmPay, *, direct: bool
 ) -> CalculationDecision:
@@ -224,9 +241,12 @@ def farm_stop(
     chain = insured.hourly_chain
     wage = _ZERO if chain is None else contractual_wage(chain) * _part_time(insured)
     monthly = None if insured.paid_by_the_hour else insured.pay
-    pay = farm_pay(days, monthly, wage, rules, rates)
+    before = event.daily_pay_before
+    pay = farm_pay(days, monthly, wage, rules, rates, before)
     if direct:
         pay = replace(pay, advance=_ZERO)
+    elif before is None and insured.minimum_moved:
+        issues.append(_moved())
     effect = post_lines(
         (
             ("days", -pay.deduction, "absence_integration_item", pay.days),

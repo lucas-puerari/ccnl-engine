@@ -15,7 +15,7 @@ from datetime import timedelta
 from typing import TYPE_CHECKING, cast
 
 from ccnl_engine.absence.hour.rules import share_on
-from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
+from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from ccnl_engine.absence.month.room.models import StretchQuota
 from ccnl_engine.absence.month.room.quota.rules import day_quota
 from ccnl_engine.absence.month.room.rules import PAID_SUSPENSIONS, quota_days

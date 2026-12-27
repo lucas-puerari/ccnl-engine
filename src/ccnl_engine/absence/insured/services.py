@@ -13,6 +13,7 @@ from ccnl_engine.absence.insured.clause.rules import (
 )
 from ccnl_engine.absence.insured.public.rules import public_payer
 from ccnl_engine.absence.insured.qualified.services import qualified_pay
+from ccnl_engine.absence.insured.reference.services import february_pay, minimum_moved
 from ccnl_engine.absence.insured.rules import MonthPay
 from ccnl_engine.absence.insured.term.rules import hourly_percentages
 from ccnl_engine.absence.insured.weather.services import weather_terms
@@ -108,6 +109,8 @@ class InsuredTerms:
         shift_average: Monthly average shift premium in the injury and maternity.
         public: A public administration, which pays the leaves itself.
         percentages: Sum of the CCNL percentages on the hours, if any.
+        february_pay: Contractual pay of 1 February, if known (:mod:`.reference`).
+        minimum_moved: Whether the month before had another minimo.
         qualified: Pay an apprentice's injury is measured on (:mod:`.qualified`).
     """
 
@@ -146,6 +149,8 @@ class InsuredTerms:
     public: PublicPayer | None = None
     qualified: MonthPay | None = None
     percentages: Decimal | None = None
+    february_pay: Decimal | None = None
+    minimum_moved: bool = False
 
     @property
     def inps_advanced(self) -> bool:
@@ -281,4 +286,6 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         weather=weather_terms(ctx),
         qualified=qualified_pay(ctx, pay),
         percentages=hourly_percentages(ccnl, competence),
+        february_pay=february_pay(ctx),
+        minimum_moved=minimum_moved(ctx),
     )

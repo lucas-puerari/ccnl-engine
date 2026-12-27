@@ -1,4 +1,4 @@
-"""The TFR of a run beside the share of its pay: the three quotas add up."""
+"""The TFR of a run beside the share of its pay: the four quotas add up."""
 
 from __future__ import annotations
 
@@ -34,9 +34,14 @@ def test_the_quotas_add_up(monkeypatch: pytest.MonkeyPatch) -> None:
     def quota(amount: int) -> object:
         return lambda ctx: Decimal(amount) if ctx is run else None
 
+    def nights(*read: object) -> Decimal:
+        assert read == ("ccnl", "4", ("e",), day)
+        return Decimal(1000)
+
     monkeypatch.setattr(rules, "overtime_tfr", overtime)
+    monkeypatch.setattr(rules, "non_ordinary_tfr", nights)
     monkeypatch.setattr(rules, "supplementary_tfr", quota(10))
     monkeypatch.setattr(rules, "home_work_tfr", quota(100))
 
-    assert rules.extra_tfr_quota(run) == Decimal(111)
+    assert rules.extra_tfr_quota(run) == Decimal(1111)
     assert seen == ["ccnl", "4", ("e",), day]

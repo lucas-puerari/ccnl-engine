@@ -96,6 +96,7 @@
       "fixed_term_additional_rate": "assumed",
       "irpef_brackets": "assumed",
       "tfr": "assumed",
+      "tfr.additional_ivs": "assumed",
       "trattamento_integrativo": "assumed",
       "ulteriore_detrazione": "assumed"
     },

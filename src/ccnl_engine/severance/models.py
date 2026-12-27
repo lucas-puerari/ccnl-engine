@@ -66,10 +66,9 @@ class TfrRules(BaseModel):
 
     ``additional_ivs`` is ``None`` where the bundle does not apply the
     deduction and the quota accrues whole: public administration (not
-    insured with the FPLD), domestic work (named by c. 15, but paid by
+    insured with the FPLD) and domestic work (named by c. 15, but paid by
     flat hourly contributions with no percentage IVS base to charge the
-    0.50% on) and agricoltura (the composition of its employer rate is
-    not sourced).  ``compensation`` is ``None`` where the bundle applies
+    0.50% on).  ``compensation`` is ``None`` where the bundle applies
     no compensation for the TFR conferred: public administration and
     domestic work (outside the Fondo di garanzia) and agricoltura (its
     rates by contract are not modelled).

@@ -100,8 +100,8 @@ _CHAIN = MonthlyPayChain(
 
 
 def test_the_contractual_wage() -> None:
-    """The minimo and the province: neither the increments nor what is personal."""
-    assert contractual_wage(_CHAIN) == 1560
+    """The minimo, the increments and the province: not what the firm pays."""
+    assert contractual_wage(_CHAIN) == 1586
 
 
 def _month(months: str) -> MonthPay:
@@ -114,6 +114,14 @@ def test_the_amounts_of_two_days() -> None:
     pay = farm_pay(D(2), _month("2"), D(1560), _RULES, _GUARANTEE)
     assert (pay.days, pay.deduction, pay.contractual) == (D(2), D(123), D(120))
     assert (pay.advance, pay.top_up) == (D("108.10"), D(12))
+
+
+def test_the_advance_on_the_pay_of_the_month_before() -> None:
+    """50 x 2 x 14/12 x 80% x 94.16% = 87.88; the rest is of this month."""
+    pay = farm_pay(D(2), _month("2"), D(1560), _RULES, _GUARANTEE, D(50))
+    assert (pay.deduction, pay.advance, pay.top_up) == (D(123), D("87.88"), D(12))
+    hourly = farm_pay(D(2), None, D(1560), _RULES, _GUARANTEE, D(50))
+    assert (hourly.deduction, hourly.advance) == (D(0), D(0))
 
 
 def test_the_days_are_at_most_the_divisor() -> None:

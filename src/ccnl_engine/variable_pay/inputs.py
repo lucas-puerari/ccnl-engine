@@ -169,6 +169,10 @@ class BilateralFundEvent:
             (a fund of the CCNL or of the provincial table, ``"sanedil"``,
             ``"quota_nazionale"``, ``"ape"``) is then left to the event;
             ``None`` when not stated.
+        employer_amount_taxable: Whether the employer portion is income of the
+            worker for IRPEF, as that of a provincial Cassa extra legem is
+            (operai agricoli, Allegato 7: "concorre a formare il reddito del
+            lavoratore").
     """
 
     event_date: date
@@ -176,6 +180,7 @@ class BilateralFundEvent:
     employer_amount: Decimal
     in_cassa_edile_share: bool = True
     fund: str | None = None
+    employer_amount_taxable: bool = False
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "bilateral_fund"
@@ -187,10 +192,8 @@ class BilateralFundEvent:
                 feature=feature,
                 minimum=_ZERO,
             )
-        require_bool(
-            self.in_cassa_edile_share,
-            "BilateralFundEvent.in_cassa_edile_share",
-            feature=feature,
-        )
+        for name in ("in_cassa_edile_share", "employer_amount_taxable"):
+            path = f"BilateralFundEvent.{name}"
+            require_bool(getattr(self, name), path, feature=feature)
         if self.fund is not None:
             require_code(self.fund, "BilateralFundEvent.fund", feature=feature)

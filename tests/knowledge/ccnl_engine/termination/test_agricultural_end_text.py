@@ -19,12 +19,14 @@ Area 2 hired in January 2020, March 2026: 1,364.33 and 52.47 for San Giuseppe.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
 
+from ccnl_engine.events import BilateralFundEvent
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     FundRate,
@@ -95,16 +97,18 @@ def _tfr(result: PeriodResult) -> Decimal:
 
 
 def test_the_tfr() -> None:
-    """(1,364.33 + 52.47) / 13.5 = 104.95; 8.63% of 787.13 for a fixed-term worker."""
-    assert _tfr(agri_run()) == D("104.95")
+    """1,416.80 / 13.5 less 0.50% = 104.95 - 7.09; 8.63% of 787.13 whole at a term."""
+    assert _tfr(agri_run()) == D("97.86")
     assert _tfr(otd_run("100")) == D("67.93")
 
 
 @pytest.mark.parametrize(
-    ("share", "paid"), [("1", "104.95"), ("0.27", "28.34")], ids=["whole", "2-per-cent"]
+    ("share", "paid"),
+    [("1", "97.86"), ("0.2896", "28.34")],
+    ids=["whole", "2-per-cent"],
 )
 def test_the_tfr_to_agrifondo(share: str, paid: str) -> None:
-    """The quota of the month in the fund: whole, or 2% of 1,416.80 = 28.34."""
+    """The quota of the month in the fund: 97.86 whole, or 2% of 1,416.80."""
     enrolled = PensionFundEnrolment(
         "AGRIFONDO",
         D("0.01"),
@@ -122,20 +126,23 @@ def test_the_tfr_to_agrifondo(share: str, paid: str) -> None:
 
 
 @pytest.mark.parametrize(
-    ("funds", "paid"),
+    ("funds", "paid", "tfr"),
     [
-        (frozenset({"eban"}), ["4.25", "0.43"]),
-        (frozenset(), ["13.00"]),
+        (frozenset({"eban"}), ["4.25", "0.43"], "97.86"),
+        (frozenset(), ["13.00"], "97.80"),
     ],
     ids=["paid", "not-paid"],
 )
-def test_eban(funds: frozenset[str], paid: list[str]) -> None:
-    """0.30% of 1,416.80 and 10% of solidarity, or 13.00 euro; the TFR the same."""
+def test_eban(funds: frozenset[str], paid: list[str], tfr: str) -> None:
+    """0.30% of 1,416.80 and 10% of solidarity, or 13.00 euro, out of the TFR.
+
+    The 13.00 are INPS base, and 0.06 more of the 0.50% comes off.
+    """
     result = agri_run(firm={"contractual_funds": funds})
     found = [str(a) for a in amounts(result, "eban")]
 
     assert found == paid
-    assert _tfr(result) == D("104.95")
+    assert _tfr(result) == D(tfr)
 
 
 @pytest.mark.parametrize(
@@ -196,3 +203,17 @@ def test_the_tools_lost(ended: date | None, withheld: str) -> None:
     )
 
     assert amounts(result, "personal_withholding") == [D(withheld)]
+
+
+def test_the_share_of_the_firm_for_the_cassa_is_income() -> None:
+    """Allegato 7 (C p. 110): "concorre a formare il reddito del lavoratore".
+
+    1% of 1,416.80, 14.17, is no money of the worker: 23% of it is 3.26, and the
+    deductions of a higher income are 0.12 less.
+    """
+    share = BilateralFundEvent(_LAST, D(0), D("14.17"), fund="cassa_extra_legem")
+    plain = agri_run(share)
+    taxed = agri_run(replace(share, employer_amount_taxable=True))
+
+    assert taxed.period_gross == plain.period_gross
+    assert posted(taxed)["irpef"] - posted(plain)["irpef"] == D("3.38")

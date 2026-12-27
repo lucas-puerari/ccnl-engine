@@ -35,7 +35,8 @@ def _handle_bilateral_fund(
         BILATERAL_FUND_EMPLOYEE and BILATERAL_FUND_EMPLOYER accounts, and
         the ``cassa_edile_share`` of both in the INPS base and the employee
         portion out of it in full (L. 153/1969 art. 12 c. 6 on the sums
-        paid to a Cassa Edile), unless the event is out of the share.
+        paid to a Cassa Edile), unless the event is out of the share; the
+        employer portion in the IRPEF base when the event says so.
     """
     emp_id = f"{ctx.evt_id}_emp"
     er_id = f"{ctx.evt_id}_er"
@@ -59,11 +60,13 @@ def _handle_bilateral_fund(
         quantity=Decimal(1),
         amount=event.employer_amount,
     )
+    income = event.employer_amount if event.employer_amount_taxable else Decimal(0)
     share = ctx.cassa_edile_share if event.in_cassa_edile_share else Decimal(0)
     inps = cassa_edile_inps_delta(event.employer_amount, event.employee_amount, share)
     return EventEffect(
         items=[emp_item, er_item],
         inps_delta=money(inps),
+        irpef_delta=income,
         intents=[
             PostingIntent(
                 entry_id=f"bilat_emp_{ctx.evt_id}",

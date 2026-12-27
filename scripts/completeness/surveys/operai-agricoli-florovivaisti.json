@@ -106,6 +106,28 @@
     },
     {
       "id": "apprenticeship",
+      "variant": "no_piecework",
+      "clause": "Allegato n. 10",
+      "text": 3,
+      "page": 123,
+      "quote": "vietato retribuire l’apprendista secondo tariffe di cottimo",
+      "requirement_ids": [
+        "apprenticeship_no_piecework"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "probation",
+      "clause": "Allegato n. 10",
+      "text": 3,
+      "page": 123,
+      "quote": "un periodo di prova pari a quello previsto dalla contrattazione collettiva",
+      "requirement_ids": [
+        "apprenticeship_probation"
+      ]
+    },
+    {
+      "id": "apprenticeship",
       "variant": "professional_pay",
       "clause": "Allegato n. 10",
       "text": 3,
@@ -113,6 +135,17 @@
       "quote": "a quello previsto per il livello professionale minimo dell’Area di destinazione",
       "requirement_ids": [
         "apprenticeship_professional_pay"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "term_extension",
+      "clause": "Allegato n. 10",
+      "text": 3,
+      "page": 122,
+      "quote": "comportano la proroga del termine del contratto",
+      "requirement_ids": [
+        "apprenticeship_term_extension"
       ]
     },
     {
@@ -157,6 +190,17 @@
       "quote": "Le aziende agricole anticipano agli operai a tempo indeterminato le indennità di legge",
       "requirement_ids": [
         "benefit_advances_oti"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "cassa_tax_regime",
+      "clause": "Allegato n. 7",
+      "text": 3,
+      "page": 110,
+      "quote": "concorre a formare il reddito del",
+      "requirement_ids": [
+        "bilateral_funds_cassa_tax_regime"
       ]
     },
     {
@@ -293,6 +337,17 @@
     },
     {
       "id": "fixed_term",
+      "variant": "converted_to_permanent",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 29,
+      "quote": "non è più dovuto ai predetti operai il terzo elemento",
+      "requirement_ids": [
+        "fixed_term_converted_to_permanent"
+      ]
+    },
+    {
+      "id": "fixed_term",
       "variant": "paid_as_permanent",
       "clause": "Artt. 21 e 22",
       "text": 0,
@@ -370,6 +425,28 @@
     },
     {
       "id": "higher_duties",
+      "variant": "passage_agricultural",
+      "clause": "Art. 32",
+      "text": 3,
+      "page": 37,
+      "quote": "continuativamente a detta nuova attività per un periodo di 20 giorni lavorativi",
+      "requirement_ids": [
+        "higher_duties_passage_agricultural"
+      ]
+    },
+    {
+      "id": "higher_duties",
+      "variant": "passage_florovivaisti",
+      "clause": "Art. 33",
+      "text": 3,
+      "page": 38,
+      "quote": "15 giorni se il passaggio avviene",
+      "requirement_ids": [
+        "higher_duties_passage_florovivaisti"
+      ]
+    },
+    {
+      "id": "higher_duties",
       "variant": "temporary",
       "clause": "Artt. 32 e 33",
       "text": 3,
@@ -388,6 +465,28 @@
       "quote": "lavoro festivo 35 %",
       "requirement_ids": [
         "holiday_work_ordinary_hours"
+      ]
+    },
+    {
+      "id": "job_protection",
+      "variant": "end_of_the_period",
+      "clause": "Artt. 61 e 62",
+      "text": 0,
+      "page": 37,
+      "quote": "è reciproco il diritto di risolvere il rapporto di lavoro",
+      "requirement_ids": [
+        "job_protection_end_of_the_period"
+      ]
+    },
+    {
+      "id": "job_protection",
+      "variant": "violence_twelve_months",
+      "clause": "Art. 70",
+      "text": 0,
+      "page": 45,
+      "quote": "è garantita la conservazione del posto per dodici mesi",
+      "requirement_ids": [
+        "job_protection_violence_twelve_months"
       ]
     },
     {
@@ -612,6 +711,17 @@
     },
     {
       "id": "paid_leave",
+      "variant": "health_courses_30_hours",
+      "clause": "Art. 69",
+      "text": 3,
+      "page": 66,
+      "quote": "30 ore di permesso retribuito, da detrarre dalle 200 ore",
+      "requirement_ids": [
+        "paid_leave_health_courses_30_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
       "variant": "immigration",
       "clause": "Art. 39",
       "text": 0,
@@ -634,6 +744,17 @@
     },
     {
       "id": "paid_leave",
+      "variant": "periodic_medical_visits",
+      "clause": "Art. 69",
+      "text": 3,
+      "page": 66,
+      "quote": "con regolare corresponsione al lavoratore del salario",
+      "requirement_ids": [
+        "paid_leave_periodic_medical_visits"
+      ]
+    },
+    {
+      "id": "paid_leave",
       "variant": "safety_representative",
       "clause": "Allegato n. 6, punto 3",
       "text": 3,
@@ -641,6 +762,17 @@
       "quote": "6 ore e 30 minuti per le aziende con occupazione annua da 151 a 1.350 gg.",
       "requirement_ids": [
         "paid_leave_safety_representative"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "safety_representative_training",
+      "clause": "Allegato n. 6, punto 5",
+      "text": 3,
+      "page": 104,
+      "quote": "un programma base di 20 ore",
+      "requirement_ids": [
+        "paid_leave_safety_representative_training"
       ]
     },
     {
@@ -656,6 +788,17 @@
     },
     {
       "id": "paid_leave",
+      "variant": "union_delegates",
+      "clause": "Art. 86",
+      "text": 3,
+      "page": 75,
+      "quote": "tali permessi sono di quattro ore mensili",
+      "requirement_ids": [
+        "paid_leave_union_delegates"
+      ]
+    },
+    {
+      "id": "paid_leave",
       "variant": "union_permits",
       "clause": "Art. 86",
       "text": 3,
@@ -663,6 +806,17 @@
       "quote": "undici ore mensili per i lavoratori membri di organismi direttivi sindacali",
       "requirement_ids": [
         "paid_leave_union_permits"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "violence_five_months",
+      "clause": "Art. 70",
+      "text": 3,
+      "page": 66,
+      "quote": "massimo di cinque mesi può essere usufruito dalla lavoratrice",
+      "requirement_ids": [
+        "paid_leave_violence_five_months"
       ]
     },
     {
@@ -689,6 +843,17 @@
     },
     {
       "id": "pension_fund",
+      "variant": "during_absences",
+      "clause": "Allegato n. 15",
+      "text": 3,
+      "page": 152,
+      "quote": "infortunio, astensione obbligatoria per maternità",
+      "requirement_ids": [
+        "pension_fund_during_absences"
+      ]
+    },
+    {
+      "id": "pension_fund",
       "variant": "employee",
       "clause": "Art. 60",
       "text": 0,
@@ -707,6 +872,17 @@
       "quote": "1 per cento a carico del datore di lavoro",
       "requirement_ids": [
         "pension_fund_employer"
+      ]
+    },
+    {
+      "id": "pension_fund",
+      "variant": "start_and_end",
+      "clause": "Allegato n. 15",
+      "text": 3,
+      "page": 152,
+      "quote": "la contribuzione a carico dei datori di lavoro è",
+      "requirement_ids": [
+        "pension_fund_start_and_end"
       ]
     },
     {
@@ -755,6 +931,17 @@
     },
     {
       "id": "provincial_salary",
+      "variant": "better_conditions",
+      "clause": "Art. 92",
+      "text": 3,
+      "page": 77,
+      "quote": "non modificano le condizioni di miglior",
+      "requirement_ids": [
+        "provincial_salary_better_conditions"
+      ]
+    },
+    {
+      "id": "provincial_salary",
       "variant": "catchup_3_5_percent",
       "clause": "Accordo 27 ottobre 2023, punto 5",
       "text": 1,
@@ -762,6 +949,39 @@
       "quote": "la corrispondente quota retributiva (3,5 per cento) sarà applicata con il rinnovo dei contratti",
       "requirement_ids": [
         "provincial_salary_catchup_3_5_percent"
+      ]
+    },
+    {
+      "id": "provincial_salary",
+      "variant": "company_accord",
+      "clause": "Contrattazione aziendale",
+      "text": 0,
+      "page": 5,
+      "quote": "di applicare le disposizioni individuate con specifico accordo sindacale aziendale",
+      "requirement_ids": [
+        "provincial_salary_company_accord"
+      ]
+    },
+    {
+      "id": "provincial_salary",
+      "variant": "former_salariati_fissi",
+      "clause": "Art. 21",
+      "text": 0,
+      "page": 13,
+      "quote": "mantengono per tutta la",
+      "requirement_ids": [
+        "provincial_salary_former_salariati_fissi"
+      ]
+    },
+    {
+      "id": "provincial_salary",
+      "variant": "former_supplement",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 29,
+      "quote": "è congelato in cifra",
+      "requirement_ids": [
+        "provincial_salary_former_supplement"
       ]
     },
     {
@@ -949,6 +1169,17 @@
       "quote": "se lavorano è dovuta, oltre alla retribuzione",
       "requirement_ids": [
         "sunday_holiday_florovivaisti_oti"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "suspended_workers",
+      "clause": "Artt. 41 e 42",
+      "text": 0,
+      "page": 25,
+      "quote": "anche se detti lavoratori siano sospesi",
+      "requirement_ids": [
+        "sunday_holiday_suspended_workers"
       ]
     },
     {
@@ -1238,6 +1469,39 @@
       ]
     },
     {
+      "id": "unpaid_leave",
+      "variant": "addiction",
+      "clause": "Art. 72",
+      "text": 3,
+      "page": 67,
+      "quote": "non decorrerà retribuzione",
+      "requirement_ids": [
+        "unpaid_leave_addiction"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "serious_illness_nine_months",
+      "clause": "Artt. 61 e 62",
+      "text": 0,
+      "page": 37,
+      "quote": "un'aspettativa non retribuita di durata non superiore a nove mesi",
+      "requirement_ids": [
+        "unpaid_leave_serious_illness_nine_months"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "union_officers",
+      "clause": "Art. 86",
+      "text": 3,
+      "page": 75,
+      "quote": "hanno diritto a permessi non retribuiti",
+      "requirement_ids": [
+        "unpaid_leave_union_officers"
+      ]
+    },
+    {
       "id": "wage_supplement",
       "variant": "cisoa_employer_10_percent",
       "clause": "Art. 64",
@@ -1316,6 +1580,17 @@
     },
     {
       "id": "working_time",
+      "variant": "flexible_hours",
+      "clause": "Art. 34",
+      "text": 3,
+      "page": 39,
+      "quote": "consentita nel limite di 85 ore annue, con un massimo di orario settimanale di 44 ore",
+      "requirement_ids": [
+        "working_time_flexible_hours"
+      ]
+    },
+    {
+      "id": "working_time",
       "variant": "health_reductions",
       "clause": "Art. 69",
       "text": 3,
@@ -1334,6 +1609,17 @@
       "quote": "remunerazione alcuna, sempre che non si superino per detti recuperi le ore due giornaliere",
       "requirement_ids": [
         "working_time_recovery_of_stops"
+      ]
+    },
+    {
+      "id": "working_time",
+      "variant": "short_stops_florovivaisti",
+      "clause": "Art. 46",
+      "text": 3,
+      "page": 50,
+      "quote": "solo nel caso che superino mezz’ora di lavoro complessi",
+      "requirement_ids": [
+        "working_time_short_stops_florovivaisti"
       ]
     },
     {
@@ -1524,14 +1810,6 @@
       "reason": "Lista diagnostica per requisiti di assenza, non formula paga aggiuntiva."
     },
     {
-      "institute": "addiction_leave",
-      "clause": "Art. 72",
-      "text": 3,
-      "page": 67,
-      "quote": "non decorrerà retribuzione, né si avrà decorrenza di anzianità di servizio",
-      "reason": "Aspettativa espressamente non retribuita."
-    },
-    {
       "institute": "training_funds",
       "clause": "Art. 10",
       "text": 3,
@@ -1546,14 +1824,6 @@
       "page": 54,
       "quote": "Nei salari contrattuali e nei minimi di area, previsti dall’art. 50 è contenuta",
       "reason": "La contingenza è già nei minimi di area."
-    },
-    {
-      "institute": "old_fixed_wage_workers",
-      "clause": "Art. 21",
-      "text": 3,
-      "page": 25,
-      "quote": "ex salariati fissi",
-      "reason": "Trattamento provinciale degli assunti prima del settembre 1972: nessun rapporto ancora in corso nel 2026."
     },
     {
       "institute": "military_service",

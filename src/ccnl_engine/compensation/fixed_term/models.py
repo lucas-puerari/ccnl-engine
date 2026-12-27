@@ -36,6 +36,9 @@ class FixedTermPay(BaseModel):
             calcolato sul salario contrattuale'); ``None`` keeps the divisor.
         overtime_tfr_rate: TFR on the ordinary pay of the non-occasional
             overtime hours (OTD: 'elevata al 10 per cento').
+        tfr_on_nights_and_holidays: Whether that rate is also of the ordinary
+            hours of the night and of a holiday that are not occasional (OTD:
+            'per le ore di lavoro non ordinario, svolto a titolo non occasionale').
         seasonal_only: The rule covers only the seasonal fixed terms
             (``FixedTerm.naspi_exclusion`` seasonal): Ortofrutticoli art. 72,
             the 'personale assunto con contratto a tempo determinato
@@ -66,6 +69,7 @@ class FixedTermPay(BaseModel):
     additional_months: TimeSeries
     tfr_rate: TimeSeries | None = None
     overtime_tfr_rate: TimeSeries | None = None
+    tfr_on_nights_and_holidays: bool = False
     seasonal_only: bool = False
     percentages_on_overtime: bool = True
     overtime_tfr_second_level: bool = False

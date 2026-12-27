@@ -24,8 +24,8 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from ccnl_engine.absence.insured.injury_models import InjuryIntegrationBand
-from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
 from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
 from ccnl_engine.absence.insured.models import InjuryRules
 from ccnl_engine.absence.insured.qualified.rules import injury_month

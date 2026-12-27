@@ -11,10 +11,10 @@ import pytest
 from ccnl_engine.absence.inputs import AbsenceEvent, SickLeaveEvent
 from ccnl_engine.absence.insured.extraordinary.inputs import ExtraordinaryLeaveEvent
 from ccnl_engine.absence.insured.hours.inputs import LeaveHours
+from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from ccnl_engine.absence.insured.inputs import (
     MaternityLeaveEvent,
     PaternityLeaveEvent,
-    WorkInjuryEvent,
 )
 from ccnl_engine.absence.insured.parental.hourly.inputs import (
     HourlyParentalLeaveEvent,

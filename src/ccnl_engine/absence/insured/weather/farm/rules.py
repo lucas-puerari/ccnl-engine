@@ -96,12 +96,17 @@ def days_possible_before(first: date, hired: date | None) -> int:
 
 
 def contractual_wage(chain: MonthlyPayChain) -> Decimal:
-    """Return the monthly wage of the profile, without what is of the worker.
+    """Return the contractual monthly wage of a farm worker.
+
+    Operai agricoli, art. 54: the increments are part of the pay and are counted
+    "ad ogni effetto per il calcolo delle indennità".
 
     Returns:
-        The minimo and the elements of the contratto provinciale of ``chain``.
+        The minimo, the increments and the elements of the contratto provinciale
+        of ``chain``, without the elements of the firm.
     """
-    return chain.base + sum((v for a, v in chain.allowances if a.territorial), _ZERO)
+    local = sum((v for a, v in chain.allowances if a.territorial), _ZERO)
+    return chain.base + chain.seniority + local
 
 
 def farm_pay(
@@ -110,6 +115,7 @@ def farm_pay(
     wage: Decimal,
     rules: FarmStopRules,
     rates: WageGuaranteeRates,
+    before: Decimal | None = None,
 ) -> FarmPay:
     """Return the amounts of ``days`` of CISOA.
 
@@ -117,9 +123,11 @@ def farm_pay(
         days: Days not worked.
         pay: The monthly pay the days take off and the CISOA is measured on;
             ``None`` for the days INPS pays itself to a worker paid by the hour.
-        wage: Monthly contractual wage of the profile.
+        wage: Monthly contractual wage of the worker.
         rules: The clause of the CCNL.
         rates: The wage guarantee.
+        before: Daily pay of the month before, which the CISOA is measured on;
+            ``None`` takes that of ``pay``.
 
     Returns:
         The deduction, the advance and the top-up, each rounded once.
@@ -127,7 +135,8 @@ def farm_pay(
     counted = min(days, rules.divisor)
     lost = _ZERO if pay is None else pay.monthly * counted / rules.divisor
     months = _ZERO if pay is None else Decimal(pay.extra_months) / _MONTHS
-    advance = lost * (_ONE + months) * rates.rate * (_ONE - rates.worker_share)
+    average = lost if before is None or pay is None else before * counted
+    advance = average * (_ONE + months) * rates.rate * (_ONE - rates.worker_share)
     contractual = wage * counted / rules.divisor
     return FarmPay(
         days=counted,

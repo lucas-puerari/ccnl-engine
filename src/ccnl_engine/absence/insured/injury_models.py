@@ -143,6 +143,7 @@ class InjuryRules(BaseModel):
         not_fixed_term: Whether a fixed-term worker has the pay of the law alone
             (Telecomunicazioni art. 37: "contratto a tempo indeterminato").
         fixed_term: The days a fixed-term worker has the first band for.
+        february_wage: Whether the bands are of the contractual wage of 1 February.
         holiday: Target of a covered holiday during the injury, if any.
         hourly_integration: The daily treatment of an operaio paid by the
             hour, by coefficients of the hourly base, beside the top-up.
@@ -195,6 +196,7 @@ class InjuryRules(BaseModel):
     advanced_to_recovery: bool = False
     not_fixed_term: bool = False
     fixed_term: FixedTermInjury | None = None
+    february_wage: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -236,8 +238,9 @@ class InjuryRules(BaseModel):
         return self
 
     def _check_fixed_term(self) -> None:
-        if self.fixed_term is not None and not self.integration_bands:
-            msg = "the injury of a fixed-term worker is topped up by a band"
+        bands = self.integration_bands
+        if self.fixed_term is not None and (not bands or bands[-1].rate):
+            msg = "a fixed-term worker is topped up by bands that end at 0"
             raise ValueError(msg)
 
     def _check_average(self) -> None:

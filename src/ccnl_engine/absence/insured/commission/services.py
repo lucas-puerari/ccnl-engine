@@ -128,7 +128,13 @@ def _injury_days(event: WorkInjuryEvent, terms: InsuredTerms) -> Iterator[date]:
         The days after the waiting period without a top-up of the CCNL.
     """
     clause = None if terms.rules is None else terms.rules.injury
-    rules = None if clause is None else worker_rules(clause, terms, event.injury_on)
+    rules = (
+        None
+        if clause is None
+        else worker_rules(
+            clause, terms, event.injury_on, event.top_up_days_in_year or 0
+        )
+    )
     waiting = event.injury_on + timedelta(days=terms.rates.injury.carenza_days)
     owed = rules is not None and bool(
         rules.integration_bands or rules.integration_rate is not None

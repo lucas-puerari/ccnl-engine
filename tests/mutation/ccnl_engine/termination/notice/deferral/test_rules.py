@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 
-from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
+from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.leave.inputs import LeaveTakenEvent

@@ -302,10 +302,13 @@ the employer cost counts it once: the INPS contributions include it and the
 TFR accrued is net of it. The deduction is charged on the IVS base of the
 run, events outside the TFR base included, and never exceeds the quota.
 The bundle applies the deduction in industria, terziario, artigianato,
-credito and edilizia. It does not apply it, and the quota accrues whole, in
-public administration (not insured with the FPLD), in domestic work (named
-by c. 15, but paid by flat hourly contributions with no percentage IVS base)
-and in agricoltura (the composition of its employer rate is not sourced).
+credito, edilizia and agricoltura (INPS circ. 208/1982, B: the rise "trova
+applicazione anche nei confronti dei lavoratori agricoli dipendenti"). It does
+not apply it, and the quota accrues whole, in public administration (not
+insured with the FPLD) and in domestic work (named by c. 15, but paid by flat
+hourly contributions with no percentage IVS base). A TFR rate a contract
+fixes above the quota of the law (8.63% of the fixed-term operai agricoli)
+stays whole too; one that rounds it (7.40%, ortofrutticoli) does not.
 For apprentices the 0.50% is not due (INPS circ. 70/2007, note 5): the
 quota accrues whole.
 

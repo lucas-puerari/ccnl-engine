@@ -11,6 +11,7 @@ from ccnl_engine.absence.insured.probation.rules import (
     law_alone,
     probation_rules,
 )
+from ccnl_engine.absence.insured.reference.rules import paid_by_fund
 from ccnl_engine.absence.insured.term.rules import fixed_term_rules
 from ccnl_engine.absence.insured.waiting.rules import on_injury_base
 from ccnl_engine.calendar.holiday.loaders import load_national_holidays
@@ -34,21 +35,24 @@ CATEGORY_UNKNOWN = "injury_category_unknown"
 
 
 def worker_rules(
-    clause: InjuryRules, terms: InsuredTerms, injury_on: date
+    clause: InjuryRules, terms: InsuredTerms, injury_on: date, used: int = 0
 ) -> InjuryRules:
     """Return the injury rules of the worker of ``terms``.
+
+    ``used`` counts the days of the year a fixed-term worker was topped up for.
 
     Returns:
         :meth:`InjuryRules.for_worker` of the apprenticeship and of the
         seniority on the injury day, ``None`` when not known, less what the
-        CCNL keeps from a fixed-term worker or one in the probation.
+        CCNL keeps from a fixed-term worker or one in the probation, or a cassa
+        extra legem pays.
     """
     seniority = terms.seniority
     months = None if seniority is None else seniority.months_at(injury_on)
     rules = clause.for_worker(apprentice=terms.apprentice, seniority_months=months)
-    if fixed_term_left_out(rules, terms):
+    if fixed_term_left_out(rules, terms) or paid_by_fund(rules, terms):
         return law_alone(rules)
-    rules = fixed_term_rules(rules, terms, injury_on)
+    rules = fixed_term_rules(rules, terms, injury_on, used)
     return on_injury_base(probation_rules(rules, terms, injury_on), terms.pay)
 
 

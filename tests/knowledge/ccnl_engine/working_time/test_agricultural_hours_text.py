@@ -111,12 +111,13 @@ def test_a_night_of_ordinary_hours(sector: str, paid: str) -> None:
 
 
 @pytest.mark.parametrize(
-    ("sector", "tfr"), [("agricoli", "128.90"), (FLOWERS, "132.23")]
+    ("sector", "tfr"), [("agricoli", "120.20"), (FLOWERS, "123.30")]
 )
 def test_the_regular_overtime_in_the_tfr(sector: str, tfr: str) -> None:
     """Art. 58: art. 2120 of the civil code, the overtime that is not occasional in.
 
-    (1,564.33 x 27 / 26 + 115.70) / 13.5 and (1,601.29 x 27 / 26 + 122.23) / 13.5.
+    (1,564.33 x 27 / 26 + 115.70) / 13.5 = 128.90 and (1,601.29 x 27 / 26 + 122.23) /
+    13.5 = 132.23, less 0.50% of the INPS base, 1,740 and 1,785.
     """
     work = OvertimeEvent(_DAY, D(10), non_occasional=True)
 

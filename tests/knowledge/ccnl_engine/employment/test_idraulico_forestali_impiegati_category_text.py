@@ -37,9 +37,9 @@ def test_the_levels_hold_impiegati_and_the_quadri_of_the_sixth() -> None:
 @pytest.mark.parametrize(
     ("level", "premium", "cost"),
     [
-        ("I1", "16.74", "1988.20"),
-        ("I6", "25.45", "2893.33"),
-        ("I6Q", "25.45", "3030.36"),
+        ("I1", "16.74", "1979.38"),
+        ("I6", "25.45", "2882.45"),
+        ("I6Q", "25.45", "3018.96"),
     ],
 )
 def test_the_category_is_not_asked(level: str, premium: str, cost: str) -> None:

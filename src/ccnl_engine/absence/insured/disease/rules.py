@@ -17,8 +17,8 @@ from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 if TYPE_CHECKING:
     from datetime import date
 
+    from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
     from ccnl_engine.absence.insured.injury_models import InjuryRules
-    from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
 
 __all__ = ["DISEASE_UNSTATED", "disease_notice", "paid_span"]
 

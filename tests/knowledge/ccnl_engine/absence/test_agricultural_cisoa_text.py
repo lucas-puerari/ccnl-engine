@@ -12,8 +12,8 @@ R is the renewal of 28 May 2026 (PDF pages).
 - INPS msg. 2418/2026: from 1 July to 31 December 2026 INPS pays the weather stops
   itself, to the fixed-term workers too, from half a day and out of the 90 days.
 
-Area 2 hired in January 2020, March 2026: 1,330.25 + 34.08 of increments, so a 26th
-is 52.47 and that of the minimo alone 51.16.
+Area 2 hired in January 2020, March 2026: 1,330.25 + 34.08 of increments, a 26th is
+52.47; a fixed-term worker has no increments, 51.16.
 """
 
 from __future__ import annotations
@@ -82,37 +82,38 @@ def _blockers(result: PeriodResult) -> set[str]:
 
 
 def test_three_days_of_a_permanent_worker() -> None:
-    """1,364.33 / 26 x 3 = 157.42; x 14/12 x 80% x 94.16% = 138.35; 10% = 15.35.
+    """1,364.33 / 26 x 3 = 157.42; x 14/12 x 80% x 94.16% = 138.35; 10% = 15.74.
 
-    The TFR stays that of the whole month, and the CISOA is out of the INPS base:
-    1,416.80 - 157.42 + 15.35 = 1,274.73, whose 8.84% is 112.69 (112.71 on the
-    whole euro).  The month is worth 7.14 net more than one worked.
+    The TFR counts the whole month, 104.95, and the CISOA is out of the INPS base:
+    1,416.80 - 157.42 + 15.74 = 1,275.12, whose 8.84% is 112.72 (112.71 on the whole
+    euro) and whose 0.50%, off the TFR, is 6.38 for the 7.09 of a month worked.
+    The month is worth 7.47 net more than one worked.
     """
     whole, run = agri_run(), agri_run(_stop(3, 10, 11, 12))
-    assert _lines(run) == (D("157.42"), D("138.35"), D("15.35"))
-    assert posted(run)["tfr"] == posted(whole)["tfr"] == D("104.95")
+    assert _lines(run) == (D("157.42"), D("138.35"), D("15.74"))
+    assert (posted(run)["tfr"], posted(whole)["tfr"]) == (D("98.57"), D("97.86"))
     assert posted(run)["inps_employee"] == D("112.71")
-    assert run.period_net - whole.period_net == D("7.14")
+    assert run.period_net - whole.period_net == D("7.47")
     assert _codes(run) == {"farm_stop_requirement": False}
     assert _blockers(run) <= _blockers(whole)
 
 
 def test_the_element_of_the_province_is_in_the_contractual_wage() -> None:
-    """(1,330.25 + 200) / 26 x 3 x 10% = 17.66: the increments stay out."""
+    """(1,330.25 + 200) / 26 x 3 x 10% = 17.66, and 0.39 of the increments."""
     run = agri_run(_stop(3, 10, 11, 12), element=provincial("200"))
-    assert _lines(run)[2] == D("17.66")
+    assert _lines(run)[2] == D("18.05")
 
 
 def test_a_part_timer() -> None:
     """24 hours of 39: a day is of four hours and the amounts are 24/39."""
     run = agri_run(_stop(3, 10, 11, 12, hours="4"), **PART_TIME)
-    assert _lines(run) == (D("96.88"), D("85.14"), D("9.45"))
+    assert _lines(run) == (D("96.88"), D("85.14"), D("9.69"))
 
 
 def test_the_days_inps_pays_itself() -> None:
-    """July 2026, 1,398.09: half a day each on two days, 10% of 53.77 = 5.38."""
+    """July 2026, 1,432.17: half a day each on two days, 10% of 55.08 = 5.51."""
     run = agri_run(_stop(7, 20, 21, hours="4", before=None), month=7)
-    assert _lines(run) == (D("55.08"), D(0), D("5.38"))
+    assert _lines(run) == (D("55.08"), D(0), D("5.51"))
     assert not _codes(run)
     assert _blockers(run) <= _blockers(agri_run(month=7))
 
@@ -128,7 +129,7 @@ def test_a_fixed_term_worker_in_those_months() -> None:
 def test_another_cause_in_those_months() -> None:
     """Lack of work in July: the employer advances it, 1,432.17 / 26 = 55.08."""
     run = agri_run(_stop(7, 20, other=True), month=7)
-    assert _lines(run) == (D("55.08"), D("48.41"), D("5.38"))
+    assert _lines(run) == (D("55.08"), D("48.41"), D("5.51"))
     issue = next(i for i in run.issues if i.code == "farm_stop_requirement")
     assert "six months" in issue.message
 

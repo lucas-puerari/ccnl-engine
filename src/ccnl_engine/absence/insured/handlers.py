@@ -21,6 +21,7 @@ from ccnl_engine.absence.insured.base.rules import leave_base, withheld_share
 from ccnl_engine.absence.insured.count.rules import counted_from, first_day_notice
 from ccnl_engine.absence.insured.disease.rules import disease_notice, paid_span
 from ccnl_engine.absence.insured.holiday.rules import injury_holidays, leave_holidays
+from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from ccnl_engine.absence.insured.injury_hourly import with_hourly_injury
 from ccnl_engine.absence.insured.injury_integration import (
     injury_issues,
@@ -29,7 +30,6 @@ from ccnl_engine.absence.insured.injury_integration import (
 from ccnl_engine.absence.insured.inputs import (
     MaternityLeaveEvent,
     PaternityLeaveEvent,
-    WorkInjuryEvent,
 )
 from ccnl_engine.absence.insured.issue.rules import no_quota, not_modelled
 from ccnl_engine.absence.insured.maternity.rules import top_up_of_category
@@ -46,7 +46,9 @@ from ccnl_engine.absence.insured.probation.rules import (
 )
 from ccnl_engine.absence.insured.qualified.rules import injury_month
 from ccnl_engine.absence.insured.ratei.handlers import with_injury_ratei
+from ccnl_engine.absence.insured.reference.rules import on_february_wage
 from ccnl_engine.absence.insured.rules import InsuredPay, maternity_pay
+from ccnl_engine.absence.insured.term.policies import term_issues
 from ccnl_engine.absence.insured.term.rules import with_percentages
 from ccnl_engine.absence.payer.rules import day_cover
 from ccnl_engine.compensation.hourly.absence.handlers import post_absence
@@ -235,7 +237,11 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     if terms is None or terms.pay is None:
         return no_quota(INJURY)
     clause = None if terms.rules is None else terms.rules.injury
-    rules = None if clause is None else worker_rules(clause, terms, event.injury_on)
+    used = event.top_up_days_in_year or 0
+    on = event.injury_on
+    rules = None if clause is None else worker_rules(clause, terms, on, used)
+    asked_days = term_issues(rules, terms, event, span[1])
+    rules, asked_wage = on_february_wage(rules, terms, event, span[1].year)
     holidays, asked = injury_holidays(
         rules,
         span,
@@ -268,6 +274,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     effect.issues.extend(injury_issues(rules, terms, span, event.injury_on))
     effect.issues.extend((*asked, *probation_issues(rules, terms, event.injury_on)))
     effect.issues.extend((*left_open, *insurer_issues(clause, rules, pay.indemnity)))
+    effect.issues.extend((*asked_days, *asked_wage))
     with_injury_ratei(effect, event, span, terms, rules, pay, ctx, advanced=advanced)
     days = span_days(span[0], span[1], event.injury_on, 0)
     kept = tuple(item for item in days if item[0] <= paid[1])

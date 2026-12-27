@@ -1,7 +1,7 @@
 """The days of CISOA on the payslip of a farm worker of Area 2.
 
-March 2026: 1,364.33 a month with the increments, 52.47 a day; 1,330.25 without
-them, 5.12 a day of top-up.  July: 1,432.17 and 1,398.09.
+March 2026: 1,364.33 a month with the increments, 52.47 a day and 5.25 of
+top-up.  July: 1,432.17, 55.08 a day.
 """
 
 from __future__ import annotations
@@ -49,7 +49,7 @@ def _issues(result: PeriodResult) -> dict[str, CalculationIssue]:
 
 
 def test_a_day_the_employer_advances() -> None:
-    """52.47 off, 46.12 of INPS and 5.12 of the employer: 51.24 in all."""
+    """52.47 off, 46.12 of INPS and 5.25 of the employer: 51.37 in all."""
     result = agri_run(_stop(3, 10, used=0))
     items = {
         i.kind: (i.amount, i.quantity) for i in result.pay_items if "evt0" in i.item_id
@@ -57,20 +57,20 @@ def test_a_day_the_employer_advances() -> None:
     assert items == {
         "absence_deduction": (D("52.47"), D(1)),
         "maternity_item": (D("46.12"), D(1)),
-        "absence_integration_item": (D("5.12"), D(1)),
+        "absence_integration_item": (D("5.25"), D(1)),
     }
     decision = _decision(result)
     assert decision.status is CalculationStatus.FINAL
     assert decision.reason_code == "ccnl_treatment_applied"
     assert decision.rule.endswith("work_rules.insured_absence.farm_stop")
     assert decision.source is not None
-    assert decision.amount == D("51.24")
+    assert decision.amount == D("51.37")
     assert decision.inputs == {
         "days": D(1),
         "deduction": D("52.47"),
         "advance": D("46.12"),
-        "contractual_wage": D("51.16"),
-        "top_up": D("5.12"),
+        "contractual_wage": D("52.47"),
+        "top_up": D("5.25"),
     }
     (issue,) = _issues(result).values()
     assert (issue.code, issue.blocks) == (REQUIREMENT, False)
@@ -79,18 +79,18 @@ def test_a_day_the_employer_advances() -> None:
 
 
 def test_a_day_inps_pays() -> None:
-    """July 2026: 55.08 off and 5.38, no advance and nothing to say."""
+    """July 2026: 55.08 off and 5.51, no advance and nothing to say."""
     result = agri_run(_stop(7, 20, used=None), month=7)
     decision = _decision(result)
     assert decision.reason_code == "paid_by_inps"
-    assert (decision.amount, decision.inputs["advance"]) == (D("5.38"), D(0))
+    assert (decision.amount, decision.inputs["advance"]) == (D("5.51"), D(0))
     assert posted(result)["evt0_days"] == D("55.08")
     assert _issues(result) == {}
 
 
 def test_the_ninetieth_day_is_paid_and_the_next_is_not() -> None:
     """L. 457/1972 art. 8: 'per la durata massima di novanta giorni nell'anno'."""
-    assert _decision(agri_run(_stop(3, 10, used=89))).amount == D("51.24")
+    assert _decision(agri_run(_stop(3, 10, used=89))).amount == D("51.37")
     with pytest.raises(InvalidInputError, match="90 days a year and 90 are") as error:
         agri_run(_stop(3, 10, used=90))
     assert (error.value.field, error.value.feature) == (_FIELD, "weather_stop")
@@ -126,13 +126,14 @@ def test_half_a_day_of_a_part_timer() -> None:
     """24 hours of 39: two hours are half of its day, half of 24/39 of a 26th."""
     result = agri_run(_stop(7, 20, "2", used=None), month=7, **PART_TIME)
     assert _decision(result).inputs["days"] == D("0.5")
-    assert posted(result)["evt0_top_up"] == D("1.65")
+    assert posted(result)["evt0_top_up"] == D("1.69")
 
 
 def test_the_tfr_of_who_is_paid_by_the_hour() -> None:
-    """53.77 a day more in its base; the month of the others is whole."""
+    """53.77 a day more; the base of the others is whole, the 0.50% on the INPS base."""
     event = _stop(7, 20, used=None)
-    assert posted(agri_run(event, month=7))["tfr"] == posted(agri_run(month=7))["tfr"]
+    month = [posted(agri_run(*e, month=7))["tfr"] for e in ((), (event,))]
+    assert month == [D("98.93"), D("99.17")]
     more = posted(otd_run("100", event, month=7))["tfr"]
     assert more - posted(otd_run("100", month=7))["tfr"] == D("4.64")
 

@@ -1,4 +1,4 @@
-"""Absences an insurer pays: a maternity leave and a work injury.
+"""Absences an insurer pays: a maternity and a paternity leave.
 
 Pass the same event to every regular run whose month it touches: each run
 pays the days of its month within the employment.
@@ -25,18 +25,17 @@ __all__ = [
     "MaternityLeaveEvent",
     "MaternityVariablePay",
     "PaternityLeaveEvent",
-    "WorkInjuryEvent",
+    "clip",
 ]
 
 _MATERNITY = "maternity_leave"
-_INJURY = "workplace_injury"
 _PATERNITY = "paternity_leave"
 _ZERO = Decimal(0)
 #: Twenty statutory days of a multiple birth and the days a CCNL adds.
 _MAX_PATERNITY_DAYS = 25
 
 
-def _clip(
+def clip(
     first: date, last: date, period: tuple[date, date]
 ) -> tuple[date, date] | None:
     """Return the days of ``first``-``last`` within ``period``, if any.
@@ -144,7 +143,7 @@ class MaternityLeaveEvent:
         Returns:
             The first and last day in common, ``None`` when none.
         """
-        return _clip(self.started_on, self.ended_on, (first, last))
+        return clip(self.started_on, self.ended_on, (first, last))
 
 
 @dataclass(frozen=True, slots=True)
@@ -236,64 +235,3 @@ class PaternityLeaveEvent:
             Those days, in order.
         """
         return tuple(day for day in self.days if first <= day <= last)
-
-
-@dataclass(frozen=True, slots=True)
-class WorkInjuryEvent:
-    """A temporary absolute inability after a work injury.
-
-    Attributes:
-        injury_on: Day of the injury, paid in full by the employer.
-        ended_on: Last day of the inability.
-        inail_extra_months_pay: Daily pay of the 13th and the further extra
-            months in the INAIL base; ``None`` for a twelfth of it each.
-        inail_ferie_pay: Daily pay of the ferie in it (a notice if withheld).
-        unjustified_absence_hours_before: Hours of unjustified absence in the
-            calendar month before, for a CCNL that cuts its pay for them.
-        disease_days_before: For an occupational disease (its first
-            day is ``injury_on``), the days of the earlier ones in the same
-            twelve months, 0 for none; ``None`` for an injury.
-
-    Raises:
-        InvalidInputError: When a field is not of its type or the inability
-            ends before the injury.
-    """
-
-    injury_on: date
-    ended_on: date
-    inail_extra_months_pay: Decimal | None = None
-    inail_ferie_pay: Decimal | None = None
-    unjustified_absence_hours_before: Decimal | None = None
-    disease_days_before: int | None = None
-
-    def __post_init__(self) -> None:  # noqa: D105
-        for name in (
-            "inail_extra_months_pay",
-            "inail_ferie_pay",
-            "unjustified_absence_hours_before",
-        ):
-            path, value = f"WorkInjuryEvent.{name}", getattr(self, name)
-            require_decimal(value, path, feature=_INJURY, minimum=_ZERO, optional=True)
-        path, value = "WorkInjuryEvent.disease_days_before", self.disease_days_before
-        require_int(value, path, feature=_INJURY, minimum=0, optional=True)
-        for name in ("injury_on", "ended_on"):
-            path = f"WorkInjuryEvent.{name}"
-            require_date(getattr(self, name), path, feature=_INJURY)
-        if self.ended_on < self.injury_on:
-            field = "WorkInjuryEvent.ended_on"
-            msg = f"{field} must not precede injury_on"
-            raise InvalidInputError(msg, field=field, feature=_INJURY)
-
-    @property
-    def event_date(self) -> date:
-        """Day of the injury."""
-        return self.injury_on
-
-    def within(self, first: date, last: date) -> tuple[date, date] | None:
-        """Return the days of the inability within ``first``-``last``.
-
-        Returns:
-            The first and last day in common, the injury day included,
-            ``None`` when none.
-        """
-        return _clip(self.injury_on, self.ended_on, (first, last))
