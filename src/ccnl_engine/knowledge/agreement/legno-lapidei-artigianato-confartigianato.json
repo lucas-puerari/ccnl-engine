@@ -120,6 +120,10 @@
       },
       {
         "kind": "info",
+        "text": "DISCONTINUOUS WOOD WORK (2014 art. 38, PDF pp. 36–37): normal maximum 10 hours/day, 50/week; only a resident guard housed in or immediately near the plant in employer-provided accommodation may work 12/day, 60/week. Hours above the applicable 50 or 60 weekly limit are overtime with 28% on actual global hourly pay. The caller must attest both the discontinuous nature of the work and, for the 60-hour limit, qualifying accommodation; supply hours beyond that limit as overtime at 28%, not as normal hours. If the combined duties in fact remove the discontinuity, classify as an ordinary operaio. The signed conversion prints only 50 hours: wood D January 2026 EUR 1,639.71 x 217.5/174 = EUR 2,049.64 monthly; one excess hour at EUR 1,639.71/174 x 1.28 = EUR 12.06. Scaling a 60-hour month by 60/40 is a declared, unprinted reading: EUR 2,459.57 rather than EUR 2,049.64 (+EUR 409.93), not an automatic award to a nonresident worker."
+      },
+      {
+        "kind": "info",
         "text": "ADDITIONAL MONTHS: thirteen payments, the gratifica natalizia of arts. 47 (wood) and 47 bis (stone), PDF p. 45. No fourteenth in the texts."
       },
       {
@@ -254,6 +258,22 @@
     "readiness": "exploratory",
     "verified_cases": 0,
     "reviews": [
+      {
+        "id": "2026-12-27-ai-wood-stone-discontinuous-threshold",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2014 art. 38 pp. 36–37, including the clarification about loss of discontinuous character and the unprinted 60-hour conversion.",
+        "outcome": "confirmed",
+        "sources": [],
+        "findings": [
+          "Normal 50 hours, or 60 only for a qualifying resident guard; hours over that limit earn 28% on global hourly pay. The signed conversion 217.5/174 is for 50 hours only; a 60/40 scaling is declared, not quoted. EUR 12.06 for one excess D hour, EUR 409.93 difference between proportional 60 and 50 hour monthly minimum."
+        ],
+        "checked": [
+          "coverage.notes.4",
+          "work_rules.subsector_rules"
+        ]
+      },
       {
         "id": "2026-10-18-ai-accrual-rule",
         "date": "2026-10-18",
@@ -9114,7 +9134,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "41bddf817958d0094a63c43417d40fed45ed9d09ced055edd36f8c0e47e075f0",
+    "source_hash": "f2b381c67135d4eb82d8c09fb32cd326ec28462a53c2d148cf492ff01e71f88d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
