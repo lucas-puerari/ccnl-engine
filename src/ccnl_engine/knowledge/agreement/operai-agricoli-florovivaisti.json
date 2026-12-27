@@ -4501,7 +4501,11 @@
         ],
         "findings": [
           "Selected agricultural and floriculture time premiums with the existing sub-sector mechanism.",
-          "Regular night-shift exception and provincial salary inputs remain limited."
+          "Regular night-shift exception and provincial salary inputs remain limited.",
+          "Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched."
+        ],
+        "checked": [
+          "work_rules.time_supplements"
         ]
       },
       {
@@ -4525,7 +4529,11 @@
         "findings": [
           "Corrected the 29% quote and /169 page; the signed annex prints hourly floriculture rates.",
           "The 2022–2025 text begins 1 January 2022; its time bands now start then.",
-          "Regular-shift exceptions, provincial tariffs, third element and bank of hours remain limitations."
+          "Regular-shift exceptions, provincial tariffs, third element and bank of hours remain limitations.",
+          "Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched."
+        ],
+        "checked": [
+          "work_rules.time_supplements"
         ]
       },
       {
@@ -4544,7 +4552,11 @@
         ],
         "findings": [
           "The daily 25% remains payable with zero monthly quota units; count only employed paid days toward 90 and the known relapse chain toward the more-than-three-day threshold.",
-          "Art. 17(c) p. 10: 'applicazione di tutti gli istituti diretti ed indiretti previsti dal presente CCNL per la prestazione ad orario ordinario, in proporzione all'orario ridotto.' The caller supplies the prorated part-time wage; previously posted months require rerunning after an extension; fixed-term 45-day entitlement remains unimplemented."
+          "Art. 17(c) p. 10: 'applicazione di tutti gli istituti diretti ed indiretti previsti dal presente CCNL per la prestazione ad orario ordinario, in proporzione all'orario ridotto.' The caller supplies the prorated part-time wage; previously posted months require rerunning after an extension; fixed-term 45-day entitlement remains unimplemented.",
+          "Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched."
+        ],
+        "checked": [
+          "work_rules.subsector_rules.florovivaisti.sickness_rules"
         ]
       },
       {
@@ -4562,7 +4574,11 @@
           }
         ],
         "findings": [
-          "The older figures on page 55 are superseded by the post-2006 figures on page 56 for provincial profile assignments; the provincial contracts and actual profile assignments remain unsourced."
+          "The older figures on page 55 are superseded by the post-2006 figures on page 56 for provincial profile assignments; the provincial contracts and actual profile assignments remain unsourced.",
+          "Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched."
+        ],
+        "checked": [
+          "parameters.seniority_increments"
         ]
       },
       {
@@ -4580,7 +4596,11 @@
           }
         ],
         "findings": [
-          "Art. 54 explicitly grants biennial increments to permanent workers only; fixed-term workers have a separate, unmodelled element under the 2026 renewal."
+          "Art. 54 explicitly grants biennial increments to permanent workers only; fixed-term workers have a separate, unmodelled element under the 2026 renewal.",
+          "Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched."
+        ],
+        "checked": [
+          "parameters.seniority_increments"
         ]
       },
       {
@@ -4678,9 +4698,15 @@
         "reviewer_kind": "ai",
         "scope": "Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority.",
         "outcome": "corrected",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/11/CCNL-Operai-Agricoli-e-Florovivaisti-2022-2025.pdf",
+            "sha256": "49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c"
+          }
+        ],
         "findings": [
-          "The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
+          "The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).",
+          "Source added on 2026-12-27: Art. 54 (PDF pp. 55-56), silent on the apprentices."
         ],
         "independence": "separate_model",
         "checked": [
@@ -4734,7 +4760,6 @@
         "independence": "same_process",
         "checked": [
           "coverage.notes.1.text",
-          "work_rules.subsector_rules.florovivaisti.hourly_minimum_provenance.transformation",
           "work_rules.subsector_rules.florovivaisti.sickness_rules.provenance.transformation"
         ],
         "outcome": "corrected",
@@ -4754,7 +4779,8 @@
         ],
         "findings": [
           "Two texts pointed to the cpl_minimi_timing limitation, resolved on 2026-12-07: the national floor applies from 1 June 2026 everywhere.",
-          "The florovivaisti sickness transformation called the fixed-term entitlement a limitation; fixed_term_daily_share holds it."
+          "The florovivaisti sickness transformation called the fixed-term entitlement a limitation; fixed_term_daily_share holds it.",
+          "Removed from the list on 2026-12-27: the text of the hourly minimum of the florovivaisti, no longer in the file."
         ]
       },
       {
@@ -5408,7 +5434,7 @@
         ],
         "findings": [
           "No amount of the pay tables, of the increments nor of the percentages was contradicted.",
-          "CORRECTED on its reading: the first day of the tables, the wage of 1 February under the injury of the florovivaisti and the increments in it, the 45 days a year of the fixed-term workers, the supplements a provincial Cassa pays, the share of the firm for it in the income of the worker, the pay under the CISOA, twenty notes and more than thirty census rows. It holds the 0.50% of L. 297/1982, found by us in a comparison with another payroll program, to be required for the permanent workers.",
+          "CORRECTED on its reading: the first day of the tables, the wage of 1 February under the injury of the florovivaisti and the increments in it, the 45 days a year of the fixed-term workers, the supplements a provincial Cassa pays, the share of the firm for it in the income of the worker, the pay under the CISOA, and the wording of notes and census rows. It holds the 0.50% of L. 297/1982, found by us in a comparison with another payroll program, to be required for the permanent workers.",
           "It holds AGAINST THE WORDS of the renewal the start on 1 June 2026 of the new minimi where the province has a contract of its own, which has until 1 January 2029: up to 67.84 a month. Kept as a choice in favour of the worker, declared in the notes.",
           "CHOICE, declared in the notes with their size: the working days and the first day of the injury top-up, the calendar days of the sickness, the 45 days apart for the two, the thirty days counted from the hire, 4 October 2026 paid, the 10% of the TFR on regular nights and holidays, the 8.63% whole for the fixed-term workers, the TFR paid with the month without contributions, the notice due past the job-keeping period, the increments in the hour of the supplements, the 13.00 on the extra months.",
           "Written after its last reading, on its own words and not read again: the last sentence of the note on the increments; the limits INPS leaves out in the note on the weather stops; five short additions to the notes on the leaves, the travel and EBAN; the limits of 85 and 44 hours, the permanent agricoli and the causes of the nine months in three census rows.",
