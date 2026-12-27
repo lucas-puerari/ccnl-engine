@@ -1154,6 +1154,28 @@
       "requirement_ids": [
         "classification_level_i_removed_2028"
       ]
+    },
+    {
+      "id": "training",
+      "variant": "permanent_not_in_probation_12_hours_2026_2028",
+      "clause": "Art. 45 c. 2",
+      "text": 4,
+      "page": 35,
+      "quote": "non in prova, assunti a tempo indeterminato, un monte ore pro-capite pari a 12 ore di formazione",
+      "requirement_ids": [
+        "training_permanent_not_in_probation_12_hours_2026_2028"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "safety_day_rlssa_extra_permit_2026_2028",
+      "clause": "Titolo V A - Giornata nazionale della sicurezza",
+      "text": 4,
+      "page": 13,
+      "quote": "alla RLSSA in servizio negli orari coincidenti con la stessa, viene riconosciuto un apposito permesso",
+      "requirement_ids": [
+        "safety_day_rlssa_extra_permit_2026_2028"
+      ]
     }
   ],
   "exclusions": [

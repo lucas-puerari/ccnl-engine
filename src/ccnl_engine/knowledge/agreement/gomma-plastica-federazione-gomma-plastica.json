@@ -56,11 +56,11 @@
     "notes": [
       {
         "kind": "info",
-        "text": "SALARY MODEL: conglobated (TEM — Trattamento Economico Minimo). All base_salary values incorporate paga base, contingenza, and EDR in a single figure. Evidence: the F/level coefficient ratio is stable to 4 decimal places across all 4 tranches (2023-2026), which is only possible in a fully parametric (conglobated) system. fixed_allowances is empty for all levels except Q."
+        "text": "SALARY MODEL: signed base Art. 17 (PDF p. 44) defines treatment; the signed 2023 renewal Art. 17 (PDF p. 15) and signed 2025 minima table (PDF p. 1) state the monthly minimum for each level and date directly. Fixed allowances, including the Art. 24 result substitute and quadro function allowance, are additional pay elements and not inferred from ratios."
       },
       {
         "kind": "info",
-        "text": "CONGLOBATED CHECK: coefficient ratios computed as level_value / F_value for all tranches. Q/F=1.2359, A/F=1.1636, B/F=1.0978, C/F=1.0834, D/F=1.0697, E/F=1.0266, G/F=0.9319, H/F=0.8887, I/F=0.7989 — identical across 01.01.2023, 01.01.2024, 01.04.2025, 01.01.2026. This confirms conglobated model."
+        "text": "MINIMUM CHECK: the signed 2023 renewal Art. 17, PDF p. 15, lists all 2023-2025 amounts by level; the signed 2025 minima table, PDF p. 1, prints the 2026-2028 figures by level and date. The engine stores those printed values, not coefficients inferred from another source."
       },
       {
         "kind": "source",
@@ -68,11 +68,11 @@
       },
       {
         "kind": "info",
-        "text": "TRANCHE DATES 01.01.2023, 01.01.2024, 01.04.2025, 01.01.2026 from lexplain.it and kitech.it. Future tranches 01.04.2027, 01.04.2028, 01.12.2028 from the rinnovo 10.12.2025 (ipotesi accordo PDF uniolex.com, confirmed by fiscoetasse.com, paserio.it, edotto.com): F +60, +60, +15. Other levels derived parametrically via the stable coefficients documented in CONGLOBATED CHECK — math verified ±0.01 EUR across all 3 tranches and all 10 levels."
+        "text": "TRANCHE DATES: signed 2023 renewal Art. 17 PDF p. 15 sets 1 January 2023, 1 January 2024 and 1 April 2025; signed 2025 renewal Art. 17 PDF p. 31 and its signed minimum table PDF p. 1 set 1 January 2026, 1 April 2027, 1 April 2028 and 1 December 2028, including level F increments of EUR 60, 60, 60 and 15. All ten levels use their printed monthly minima rather than a derived coefficient."
       },
       {
         "kind": "simplification",
-        "text": "Q LEVEL INDENNITA' DI FUNZIONE (p. 40 of the 2021 stesura): 'Ai lavoratori con qualifica di quadro è riconosciuto con decorrenza 1.9.2008 un nuovo elemento retributivo denominato \"Indennità di funzione\", pari a euro 50,00 lordi': the 50 EUR are in force from 2008, through the first modelled tranche of 2023; the renewal of 26 January 2023 does not amend it.",
+        "text": "QUADRO FUNCTION ALLOWANCE: signed base Art. 28 c. 5, PDF p. 59: \"Ai lavoratori con qualifica di quadro è riconosciuto con decorrenza 1° settembre 2008 un nuovo elemento retributivo denominato Indennità di funzione, pari a euro 50,00 lordi\". The 2023 and 2025 renewals do not amend it.",
         "capability": "base_salary",
         "monetary_impact": "unknown",
         "limitation": {
@@ -90,7 +90,7 @@
       },
       {
         "kind": "info",
-        "text": "SENIORITY amounts unchanged across 01.01.2023, 01.01.2024, 01.04.2025, 01.01.2026: the January 2023 rinnovo and December 2025 rinnovo both addressed only TEM (minimi tabellari) and left Art.23 (scatti di anzianità) untouched. Amounts at kitech.it/lavoro-economia.it apply from at least 01.01.2023 onward. Source: rinnovo 10.12.2025 full text (filctemcgil.it); rinnovo Jan 2023 summary (terzomillennio.uil.it); no source reports scatti change in either rinnovo."
+        "text": "SENIORITY: signed base Art. 23, PDF p. 51, lists fixed biennial euro steps by level and retains the matured euro amount across promotion. The signed 2023 renewal pp. 1-19 and signed 2025 renewal pp. 1-45 leave Art. 23 unchanged (Omissis). No outside wage-table site is used to establish a step."
       },
       {
         "kind": "info",
@@ -1393,7 +1393,7 @@
         "independence": "same_process",
         "scope": "Compared at 2026-12-27T15:38:45+01:00 with signed base Art. 26, PDF p. 58, and Art. 57 p. 87.",
         "checked": [
-          "coverage.notes[-1]"
+          "coverage.notes.10"
         ],
         "sources": [
           {
@@ -1846,7 +1846,8 @@
           }
         ],
         "findings": [
-          "From January 2027 an eligible H logistics forklift operator moves to G after twelve completed months at H; an unstated role has no automatic passage."
+          "From January 2027 an eligible H logistics forklift operator moves to G after twelve completed months at H; an unstated role has no automatic passage.",
+          "DECLARED READING: the express January 2027 forklift date prevails over the general June 2028 cutoff for new positions at employers with 30 or fewer workers; EUR 87.34 monthly minimum difference at H."
         ],
         "outcome": "confirmed"
       },
@@ -1869,6 +1870,80 @@
         ],
         "findings": [
           "The signed renewal specifies five positions from December 2028, not all level I workers; the struck-through January 2021 passage is superseded."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-minor-paid-break",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Minor rotating shift paid break and absorbed daytime premium, signed base Art. 12 c. 10 PDF p. 39.",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands.GP_TURNO_DIURNO_MINORE",
+          "census.shift_work_minor_paid_break"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "An eight-hour rotating day shift includes half an hour of paid rest for a minor; its 4% daytime premium is absorbed, and the monthly salary still covers the full shift. Night shifts do not absorb the day-only premium."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-second-reading-notes",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Second pass of 2023 pp. 1-19 and 2025 pp. 1-45; salary, function allowance, seniority and tranche source notes.",
+        "checked": [
+          "coverage.notes.0",
+          "coverage.notes.1",
+          "coverage.notes.3",
+          "coverage.notes.4",
+          "coverage.notes.5",
+          "coverage.notes.10"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "Old coverage notes cited outside wage sites and wrongly said only Q has a fixed allowance; replaced with signed Art. 17, Art. 23, Art. 28 and minimum-table citations. The old Q page reference was 40; the signed base clause is PDF p. 59."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-audit-new-clauses",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Second page-by-page audit of 2023 pp. 1-19 and 2025 pp. 1-45, two previously uncensused time-at-work clauses.",
+        "checked": [
+          "census.training_permanent_not_in_probation_12_hours_2026_2028",
+          "census.safety_day_rlssa_extra_permit_2026_2028"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "12 employer-scheduled on-the-job training hours exclude probationary and fixed-term employees; no added wages. The safety-day permit is extra to regular RLSSA permissions but has no fixed hours or separate cash amount."
         ],
         "outcome": "confirmed"
       }
@@ -3216,7 +3291,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-forklift-passage"
             },
-            "transformation": "The worker explicitly states the logistics forklift role and the first day at H. From January 2027, after 12 complete months at H, the run uses the G minimum. At January 2027 G EUR 1,883.45 instead of H EUR 1,796.11, EUR 87.34 more monthly. The role itself cannot be inferred from the contract."
+            "transformation": "The worker explicitly states the logistics forklift role and the first day at H. From January 2027, after 12 complete months at H, the run uses the G minimum. At January 2027 G EUR 1,883.45 instead of H EUR 1,796.11, EUR 87.34 more monthly. The role itself cannot be inferred from the contract. DECLARED READING: the expressly dated forklift passage from January 2027 also governs employers with 30 or fewer workers, rather than the preceding general June 2028 deferral for new positions. For a qualifying H worker in January 2027 this preserves EUR 87.34 in monthly minimum (EUR 89.34 including the result substitute)."
           }
         }
       ]
@@ -6129,7 +6204,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "dd2c8f5df5a7658319681d1e5bf8c7dec50f9cf534b0f1e586d9805c661fd8fc",
+    "source_hash": "3985b0f96b026c740739c5182fe171d78c3b451f7f9c7f4c3d699b86220ccc9c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7175,6 +7250,48 @@
               "verification_status": "verified",
               "review_id": "2026-12-04-ai-gomma-plastica-time-supplements"
             }
+          }
+        },
+        {
+          "code": "GP_TURNO_DIURNO_MINORE",
+          "description": "Minor rotating day shift: paid half-hour break within the scheduled eight paid hours, 4% day premium absorbed",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "role": "minorenne_turnista",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "39",
+              "section": "Art. 12 c. 10 - Turni dei minori",
+              "quote": "Ai minori che lavorano in squadre avvicendate, la mezz'ora di riposo prevista dalle vigenti disposizioni di legge dovrà essere retribuita, ma in tal caso resta assorbita la maggiorazione prevista per i turni diurni dal 4° comma, punto 7), del presente articolo."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T17:12:15+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T17:12:15+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-minor-paid-break"
+            },
+            "transformation": "For a minor in rotating shifts, a scheduled eight-hour shift includes a paid half-hour break: the full monthly minimum still pays all eight scheduled hours and no AbsenceEvent is posted for the break. The ordinary 4% day-shift premium is absorbed by that paid break; the minor role band replaces the ordinary day band with a zero rate. At level I in January 2026 the full minimum remains EUR 1,614.73 and an eight-hour day premium of EUR 2.99 is not due. Night-shift premiums remain unaffected. The caller must state the under-age rotating-shift role and the eight scheduled paid hours."
           }
         },
         {

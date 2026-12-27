@@ -1160,11 +1160,15 @@
         "section": "Art. 12 c. 10"
       },
       "discriminant": "minor on rotating shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements.supplement_bands.GP_TURNO_DIURNO_MINORE",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay minors 30-minute break while absorbing 4% day-shift supplement; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_minor_break_text.py::test_minor_break_is_paid_but_day_premium_absorbed[minor-paid-break]",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_minor_break_text.py::test_minor_break_is_paid_but_day_premium_absorbed[adult-day-premium]",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_minor_break_text.py::test_minor_break_is_paid_but_day_premium_absorbed[minor-night-unaffected]"
+      ],
+      "remediation": "Signed base Art. 12 c. 10, PDF p. 39: \"Ai minori che lavorano in squadre avvicendate, la mezz'ora di riposo prevista dalle vigenti disposizioni di legge dovrà essere retribuita, ma in tal caso resta assorbita la maggiorazione prevista per i turni diurni dal 4° comma, punto 7), del presente articolo.\" A scheduled eight-hour shift includes a paid half-hour break; the monthly minimum continues to pay all eight scheduled hours and the minor has no 4% day premium. At level I January 2026 minimum EUR 1,614.73 remains paid, while adult eight-hour day premium is EUR 2.99 and a minor night shift retains its EUR 31.29 premium. Caller states the minor role and paid scheduled hours; no absence is posted for the break."
     },
     {
       "id": "shift_work_retained_80_percent",
@@ -1700,9 +1704,10 @@
         "tests/knowledge/ccnl_engine/compensation/test_rubber_forklift_text.py::test_forklift_passage_needs_role_date_and_twelve_months[twelve-months]",
         "tests/knowledge/ccnl_engine/compensation/test_rubber_forklift_text.py::test_forklift_passage_needs_role_date_and_twelve_months[different-job]",
         "tests/knowledge/ccnl_engine/compensation/test_rubber_forklift_text.py::test_forklift_passage_needs_role_date_and_twelve_months[eleven-months]",
-        "tests/knowledge/ccnl_engine/compensation/test_rubber_forklift_text.py::test_eligible_forklift_without_level_start_cannot_be_underpaid"
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_forklift_text.py::test_eligible_forklift_without_level_start_cannot_be_underpaid",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_forklift_text.py::test_small_employer_forklift_follows_express_january_2027_cutoff"
       ],
-      "remediation": "Signed 2025 renewal Art. 4 par. C, PDF p. 26: \"A partire dal 1° gennaio 2027, i lavoratori e le lavoratrici inquadrati/e al liv H dell’area commerciale - logistica, con posizione professionale di carrellista, saranno inquadrati/e al livello G con posizione di “carrellista movimentatore merci” dopo dodici mesi di permanenza nel livello H.\" The caller explicitly supplies the forklift logistics role and start at H; otherwise no passage is inferred. January 2027 G EUR 1,883.45 instead of H EUR 1,796.11; EUR 87.34 difference in minimum, EUR 89.34 including the result substitute."
+      "remediation": "Signed 2025 renewal Art. 4 par. C, PDF p. 26: \"A partire dal 1° gennaio 2027, i lavoratori e le lavoratrici inquadrati/e al liv H dell’area commerciale - logistica, con posizione professionale di carrellista, saranno inquadrati/e al livello G con posizione di “carrellista movimentatore merci” dopo dodici mesi di permanenza nel livello H.\" The caller explicitly supplies the forklift logistics role and start at H; otherwise no passage is inferred. January 2027 G EUR 1,883.45 instead of H EUR 1,796.11; EUR 87.34 difference in minimum, EUR 89.34 including the result substitute. DECLARED READING: the specific January 2027 forklift date also applies at employers with 30 or fewer employees, despite the general deferral of new positions to June 2028; EUR 87.34 monthly minimum difference in January 2027."
     },
     {
       "id": "classification_level_i_removed_2028",
@@ -1726,6 +1731,36 @@
         "tests/knowledge/ccnl_engine/compensation/test_rubber_level_i_2028_text.py::test_only_five_named_i_positions_advance_in_december[other-job]"
       ],
       "remediation": "Signed 2025 renewal, Art. 4 par. C, PDF p. 26: \"A far data dal 1° dicembre 2028 sarà eliminato il livello I nelle aree di produzione e delle funzioni integrate trasversali. Pertanto, le posizioni di “addetti/e a lavori di preparazione”, “aiuto esecutivo” per l’area produzione e le posizioni di “addetto/a a lavori non rientranti nel ciclo produttivo”, “addetto/a al prelievo e consegna di documenti” e “addetto/a all’archivio” saranno inquadrati nel livello H.\" The five caller-stated roles are promoted immediately from December 2028: EUR 1,916.08 instead of EUR 1,722.57, EUR 193.51 monthly minimum difference. A complete December 2028 payroll remains blocked by missing 2028 statutory tax tables; classification pricing is tested separately."
+    },
+    {
+      "id": "training_permanent_not_in_probation_12_hours_2026_2028",
+      "institute": "training",
+      "variant": "permanent_not_in_probation_12_hours_2026_2028",
+      "source": {
+        "document_id": "filctem-rinnovo-2025",
+        "section": "Art. 45 c. 2"
+      },
+      "discriminant": "permanent worker out of probation, employer schedules training in 2026-2028",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#coverage.notes",
+      "calculation": "training",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Signed 2025 renewal, Art. 45 c. 2, PDF p. 35: \"per il periodo di vigenza contrattuale, le aziende riconosceranno a beneficio dei lavoratori e delle lavoratrici, non in prova, assunti a tempo indeterminato, un monte ore pro-capite pari a 12 ore di formazione.\" Art. 45 c. 6, same page: \"Gli interventi formativi saranno prioritariamente svolti nella modalità “on the job”\". These are employer-scheduled on-the-job training hours within the normal paid schedule, not an extra wage or individually cashable allowance; no independent payable event to compute. Probationary and fixed-term workers do not receive this training quota. Signed renewal source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf sha256 0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316."
+    },
+    {
+      "id": "safety_day_rlssa_extra_permit_2026_2028",
+      "institute": "paid_leave",
+      "variant": "safety_day_rlssa_extra_permit_2026_2028",
+      "source": {
+        "document_id": "filctem-rinnovo-2025",
+        "section": "Titolo V A - Giornata nazionale della sicurezza"
+      },
+      "discriminant": "RLSSA scheduled to work during the national safety day, employer approves attendance",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#coverage.notes",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Signed 2025 renewal, Titolo V A, PDF p. 13: \"In occasione della “Giornata nazionale della sicurezza”, alla RLSSA in servizio negli orari coincidenti con la stessa, viene riconosciuto un apposito permesso per partecipare a iniziative connesse alla sicurezza, in aggiunta a quelli spettanti per l'espletamento del suo incarico.\" The employer sets the safety day and approves this additional permission; no fixed number of hours or extra wage is stipulated. DECLARED READING: the approved attendance preserves normal pay as for the other RLSSA permits in 2023 renewal Art. 41 c. 11, PDF p. 18; for an eight-hour level-I shift in January 2026 the pay preserved is EUR 74.67 (EUR 1,614.73 / 173 * 8), not extra pay. A caller records approved hours as worked, not as unpaid absence. Signed renewal source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf sha256 0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316."
     }
   ]
 }

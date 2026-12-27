@@ -6,16 +6,17 @@ The result substitute is a separate allowance (H EUR 33; G EUR 35),
 so total fixed pay changes by EUR 89.34.
 """
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment
+from ccnl_engine import Employment, Headcount
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import NoPensionFund, Permanent, SeniorityFact, SenioritySource
 from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
-from tests.knowledge.ccnl_engine.support import regular_period
+from tests.knowledge.ccnl_engine.support import EMPLOYER, regular_period
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
@@ -53,6 +54,18 @@ def test_forklift_passage_needs_role_date_and_twelve_months(
     result = regular_period(employment=_base(role, started), year=year, month=month)
     (base,) = (i for i in result.pay_items if i.item_id.startswith("base_salary_"))
     assert base.amount == Decimal(minimum)
+
+
+def test_small_employer_forklift_follows_express_january_2027_cutoff() -> None:
+    """The specific forklift date takes precedence over new-position deferral."""
+    result = regular_period(
+        employment=_base(True, date(2026, 1, 1)),
+        year=2027,
+        month=1,
+        employer=replace(EMPLOYER, headcount=Headcount(20)),
+    )
+    (base,) = (i for i in result.pay_items if i.item_id.startswith("base_salary_"))
+    assert base.amount == Decimal("1883.45")
 
 
 def test_eligible_forklift_without_level_start_cannot_be_underpaid() -> None:
