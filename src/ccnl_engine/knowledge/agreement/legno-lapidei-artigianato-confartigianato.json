@@ -712,8 +712,7 @@
         "independence": "same_process",
         "scope": "2014 Art. 41 PDF p. 37 annual leave (checked 2026-12-27 11:42:44 CET)",
         "checked": [
-          "work_rules.leave_rules.default_annual_days",
-          "work_rules.leave_rules.entitlement_tiers"
+          "work_rules.leave_rules"
         ],
         "sources": [
           {
@@ -722,7 +721,8 @@
           }
         ],
         "findings": [
-          "160 hours equal 20 eight-hour days; the former 22-day tier has no basis in Art. 41."
+          "160 hours equal 20 eight-hour days; the former 22-day tier has no basis in Art. 41.",
+          "Checked: work_rules.leave_rules.default_annual_days; work_rules.leave_rules.entitlement_tiers."
         ],
         "outcome": "corrected"
       },
@@ -734,7 +734,7 @@
         "independence": "same_process",
         "scope": "PMI pay tables, signed 15 March 2024 PDF pp. 7-12 (read 2026-12-27 11:48:24 CET)",
         "checked": [
-          "levels[*].base_salary_by_subsector.pmi"
+          "levels.base_salary"
         ],
         "sources": [
           {
@@ -743,7 +743,8 @@
           }
         ],
         "findings": [
-          "PMI wood D pays 1650.71 instead of artisan 1639.71 in January 2026; PMI stone 5 pays 1729.71 instead of artisan 1718.71. The last row of the stone fourth tranche is split across pages 11 and 12."
+          "PMI wood D pays 1650.71 instead of artisan 1639.71 in January 2026; PMI stone 5 pays 1729.71 instead of artisan 1718.71. The last row of the stone fourth tranche is split across pages 11 and 12.",
+          "Checked: levels[*].base_salary_by_subsector.pmi."
         ],
         "outcome": "corrected"
       },
@@ -755,7 +756,8 @@
         "independence": "same_process",
         "scope": "2014 Art. 55(8) PDF p. 56 and 2018 new Art. 56(8) PDF pp. 6-7 (read 2026-12-27 11:48:24 CET)",
         "checked": [
-          "apprenticeship: wood and stone operai and impiegati percentage tracks"
+          "apprenticeship",
+          "levels.base_salary"
         ],
         "sources": [
           {
@@ -764,7 +766,8 @@
           }
         ],
         "findings": [
-          "Same semester percentages in both signed texts; distinguish clerical from manual tracks and wood from stone destination pay. Replaced an incorrect 2024 URL on the 2018-labelled stone track."
+          "Same semester percentages in both signed texts; distinguish clerical from manual tracks and wood from stone destination pay. Replaced an incorrect 2024 URL on the 2018-labelled stone track.",
+          "Checked: apprenticeship: wood and stone operai and impiegati percentage tracks."
         ],
         "outcome": "corrected"
       },
@@ -776,7 +779,7 @@
         "independence": "same_process",
         "scope": "2014 Art. 26 PDF p. 30, temporary higher-grade pay (read 2026-12-27 11:54:00 CET)",
         "checked": [
-          "tests/knowledge/ccnl_engine/compensation/test_wood_stone_higher_duties_text.py::test_wood_higher_duties_for_ten_working_days"
+          "levels.base_salary"
         ],
         "sources": [
           {
@@ -785,7 +788,8 @@
           }
         ],
         "findings": [
-          "Temporary higher duties earn the salary of the higher grade for the duration of the assignment; at wood level D, ten higher-grade working days of March 2026 add EUR 36.50 to base salary. The month_segments input already supports this."
+          "Temporary higher duties earn the salary of the higher grade for the duration of the assignment; at wood level D, ten higher-grade working days of March 2026 add EUR 36.50 to base salary. The month_segments input already supports this.",
+          "Checked: tests/knowledge/ccnl_engine/compensation/test_wood_stone_higher_duties_text.py::test_wood_higher_duties_for_ten_working_days."
         ],
         "outcome": "confirmed"
       },
@@ -797,7 +801,7 @@
         "independence": "same_process",
         "scope": "Art. 53(a), 2014 CCNL PDF p. 51, hourly proration (checked 2026-12-27 12:00:53 CET)",
         "checked": [
-          "wood D January 2026 base salary at 20 weekly hours"
+          "levels.base_salary"
         ],
         "sources": [
           {
@@ -806,7 +810,8 @@
           }
         ],
         "findings": [
-          "Art. 53(a) says all contractual pay is proportional to agreed hours; at 20/40 hours the signed January 2026 wood D minimum EUR 1,639.71 gives EUR 819.86 after rounding. This single base salary case passed; other part-time entitlements were not independently checked."
+          "Art. 53(a) says all contractual pay is proportional to agreed hours; at 20/40 hours the signed January 2026 wood D minimum EUR 1,639.71 gives EUR 819.86 after rounding. This single base salary case passed; other part-time entitlements were not independently checked.",
+          "Checked: wood D January 2026 base salary at 20 weekly hours."
         ],
         "outcome": "confirmed"
       },
@@ -818,14 +823,15 @@
         "independence": "same_process",
         "scope": "2014 CCNL arts. 27, 27 bis, 29, 29 bis, 17 and 18; checked 2026-12-27 12:11:07 CET",
         "checked": [
-          "wood D and stone 5 January 2026 ordinary night and shift-night premiums",
-          "wood D and stone 5 Sunday on weekly rest-day premiums",
-          "wood D weekday overtime at 28%",
-          "stone 5 sixth-day first two and subsequent two overtime hours",
-          "40-hour standard and half-time minimum for wood D and stone 5",
-          "employer-to-fund payments separated from employee pay",
-          "wood D weekday hours 41 to 44 at 25% and above 44 at 28%, stone 5 control at 28%",
-          "stone 5 festive work with compensatory rest at 12%, separate from Sunday on the weekly rest day"
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.subsector_rules",
+          "work_rules.time_supplements.overtime_bands",
+          "parameters.health_funds",
+          "census.bilateral_funds_employer",
+          "levels.base_salary",
+          "parameters.hourly_divisor",
+          "work_rules.time_supplements.annual_limits",
+          "work_rules.sunday_holidays"
         ],
         "sources": [
           {
@@ -837,7 +843,8 @@
           "2014 CCNL PDF p. 32 arts. 29 and 29 bis specify separate night and festive rates by sector. Sunday on the weekly rest day is festive, but a worker whose rest is elsewhere is excluded. Eleven hourly and salary cases passed.",
           "2014 CCNL PDF p. 31 art. 27 specifies 25% for wood hours 41 to 44, distinct from art. 29 ordinary 28%; the missing tier is still open.",
           "2014 CCNL PDF p. 18 art. 18 states the employer SAN.ARTI. contribution of EUR 10.42 per month; 2022 renewal p. 2 incorporates an unavailable 2021 bilateral accord, so current bilateral amounts are unknown.",
-          "Art. 27 PDF p. 31 states a 25% premium for the first four hours beyond 40 in wood; art. 29 p. 32 returns to 28% for other ordinary overtime. Art. 29 bis p. 32 states 12% for festive work with compensatory rest in stone. Added and tested distinct sector bands."
+          "Art. 27 PDF p. 31 states a 25% premium for the first four hours beyond 40 in wood; art. 29 p. 32 returns to 28% for other ordinary overtime. Art. 29 bis p. 32 states 12% for festive work with compensatory rest in stone. Added and tested distinct sector bands.",
+          "Checked: wood D and stone 5 January 2026 ordinary night and shift-night premiums; wood D and stone 5 Sunday on weekly rest-day premiums; wood D weekday overtime at 28%; stone 5 sixth-day first two and subsequent two overtime hours; 40-hour standard and half-time minimum for wood D and stone 5; employer-to-fund payments separated from employee pay; wood D weekday hours 41 to 44 at 25% and above 44 at 28%, stone 5 control at 28%; stone 5 festive work with compensatory rest at 12%, separate from Sunday on the weekly rest day."
         ],
         "outcome": "flagged"
       },
@@ -849,9 +856,8 @@
         "independence": "same_process",
         "scope": "2014 art. 86 p. 69 and 2024 arts. 91 p. 5 and 99 p. 6; checked 2026-12-27 12:18:05 CET",
         "checked": [
-          "wood D office one month from next half-month",
-          "wood D manual one month from next day",
-          "stone level 7 fifteen working days converted to 21 calendar days"
+          "work_rules.notice",
+          "levels.base_salary"
         ],
         "sources": [
           {
@@ -864,7 +870,8 @@
           }
         ],
         "findings": [
-          "Three notice cases have passed against the signed articles; other level bands and indemnity bases are not checked."
+          "Three notice cases have passed against the signed articles; other level bands and indemnity bases are not checked.",
+          "Checked: wood D office one month from next half-month; wood D manual one month from next day; stone level 7 fifteen working days converted to 21 calendar days."
         ],
         "outcome": "flagged"
       },
@@ -876,9 +883,9 @@
         "independence": "same_process",
         "scope": "2014 CCNL art. 48 p. 46 and art. 48 bis pp. 46-47; checked 2026-12-27 12:20 CET",
         "checked": [
-          "wood D overnight 20% and long-mission 15% of a daily wage",
-          "wood D day-trip 15% of eight hours worked",
-          "stone 5 overnight 20% daily allowance"
+          "work_rules.travel_allowance",
+          "work_rules.subsector_rules",
+          "levels.base_salary"
         ],
         "sources": [
           {
@@ -887,7 +894,8 @@
           }
         ],
         "findings": [
-          "Four hand-calculated travel amounts passed. Article 48 excludes installation workers from day-trip premium; their different role remains untested. The signed text does not specify a daily divisor; 26 is the existing engine reading and remains unverified."
+          "Four hand-calculated travel amounts passed. Article 48 excludes installation workers from day-trip premium; their different role remains untested. The signed text does not specify a daily divisor; 26 is the existing engine reading and remains unverified.",
+          "Checked: wood D overnight 20% and long-mission 15% of a daily wage; wood D day-trip 15% of eight hours worked; stone 5 overnight 20% daily allowance."
         ],
         "outcome": "flagged"
       },
@@ -899,7 +907,7 @@
         "independence": "same_process",
         "scope": "2024 renewal art. 45 pp. 4-5; checked 2026-12-27 12:22 CET",
         "checked": [
-          "wood AS A B CS C D E three-decimal step amounts that mature from 1 January 2025"
+          "parameters.seniority_increments"
         ],
         "sources": [
           {
@@ -908,7 +916,8 @@
           }
         ],
         "findings": [
-          "Restored the seven three-decimal values. Historical and already-maxed cohort computation is not verified; both wood scatto census rows remain open."
+          "Restored the seven three-decimal values. Historical and already-maxed cohort computation is not verified; both wood scatto census rows remain open.",
+          "Checked: wood AS A B CS C D E three-decimal step amounts that mature from 1 January 2025."
         ],
         "outcome": "flagged"
       },
@@ -920,7 +929,8 @@
         "independence": "same_process",
         "scope": "2024 renewal new violence-leave article, PDF p. 3; checked 2026-12-27 12:27 CET",
         "checked": [
-          "two additional months at 30% of contractual minimum and no indirect or deferred accrual"
+          "work_rules.insured_absence.gender_violence",
+          "levels.base_salary"
         ],
         "sources": [
           {
@@ -929,7 +939,8 @@
           }
         ],
         "findings": [
-          "The 2024 renewal replaces the unpaid two months in the 2022 amendment with two months of employer indemnity at 30% of table pay. Wood D October 2026 full month EUR 502.41."
+          "The 2024 renewal replaces the unpaid two months in the 2022 amendment with two months of employer indemnity at 30% of table pay. Wood D October 2026 full month EUR 502.41.",
+          "Checked: two additional months at 30% of contractual minimum and no indirect or deferred accrual."
         ],
         "outcome": "confirmed"
       },
@@ -941,8 +952,9 @@
         "independence": "same_process",
         "scope": "2014 CCNL art. 53 lett. b and c, PDF p. 51, checked 2026-12-27 12:32 CET",
         "checked": [
-          "8% moved hours",
-          "10% supplementary hours in both sectors"
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.subsector_rules",
+          "work_rules.time_supplements.annual_limits"
         ],
         "sources": [
           {
@@ -951,7 +963,8 @@
           }
         ],
         "findings": [
-          "The caller must distinguish moved hours from newly added supplementary hours; article 53 limits the latter to 25% of annual ordinary hours."
+          "The caller must distinguish moved hours from newly added supplementary hours; article 53 limits the latter to 25% of annual ordinary hours.",
+          "Checked: 8% moved hours; 10% supplementary hours in both sectors."
         ],
         "outcome": "confirmed"
       },
@@ -963,8 +976,9 @@
         "independence": "same_process",
         "scope": "2014 CCNL art. 30 bis PDF p. 33; 2018 amendment art. 30 PDF p. 11, checked 2026-12-27 12:32 CET",
         "checked": [
-          "stone 10% flexibility premium",
-          "wood 2018 replaced the 2014 96-hour ceiling with 104 hours and annual thresholds 80 and 96"
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.subsector_rules",
+          "work_rules.time_supplements.annual_limits"
         ],
         "sources": [
           {
@@ -973,7 +987,8 @@
           }
         ],
         "findings": [
-          "Wood flexibility remains open until the 2018 signed amendment can be cited with its own established URL and SHA; no wood band added."
+          "Wood flexibility remains open until the 2018 signed amendment can be cited with its own established URL and SHA; no wood band added.",
+          "Checked: stone 10% flexibility premium; wood 2018 replaced the 2014 96-hour ceiling with 104 hours and annual thresholds 80 and 96."
         ],
         "outcome": "flagged"
       },
@@ -985,8 +1000,7 @@
         "independence": "same_process",
         "scope": "2014 signed CCNL art. 18 PDF pp. 18-19, checked 2026-12-27T12:42:09+01:00",
         "checked": [
-          "Art. 18 enrollment eligibility, 10.42 employer contribution and 25.00 gross alternative on 13 pays",
-          "Art. 18 excludes fixed-term hires originally contracted for less than 12 months even if extended later"
+          "parameters.health_funds"
         ],
         "sources": [
           {
@@ -995,7 +1009,8 @@
           }
         ],
         "findings": [
-          "The signed text does not explicitly define whether the alternative enters the TFR; kept out pending checking."
+          "The signed text does not explicitly define whether the alternative enters the TFR; kept out pending checking.",
+          "Checked: Art. 18 enrollment eligibility, 10.42 employer contribution and 25.00 gross alternative on 13 pays; Art. 18 excludes fixed-term hires originally contracted for less than 12 months even if extended later."
         ],
         "outcome": "flagged"
       },
@@ -1007,9 +1022,7 @@
         "independence": "same_process",
         "scope": "2014 CCNL arts. 35-36 PDF pp. 35-36, checked 2026-12-27 12:45 CET",
         "checked": [
-          "closed holiday list omits 4 October",
-          "Sunday treatment for the shifted 4 November",
-          "daily quota for holiday on Sunday, excluding compensatory rest day"
+          "work_rules.sunday_holidays"
         ],
         "sources": [
           {
@@ -1018,7 +1031,8 @@
           }
         ],
         "findings": [
-          "DECLARED READING: the text does not state a divisor for the quota; /26 rather than /30 adds EUR 17.51 per two holidays at wood D with three steps in November 2026."
+          "DECLARED READING: the text does not state a divisor for the quota; /26 rather than /30 adds EUR 17.51 per two holidays at wood D with three steps in November 2026.",
+          "Checked: closed holiday list omits 4 October; Sunday treatment for the shifted 4 November; daily quota for holiday on Sunday, excluding compensatory rest day."
         ],
         "outcome": "flagged"
       },
@@ -1030,7 +1044,7 @@
         "independence": "same_process",
         "scope": "2024 signed renewal arts. 45 and 45 bis PDF pp. 4-5, checked 2026-12-27T12:45:02+01:00",
         "checked": [
-          "a far data dal 1 gennaio 2025 applies to newly matured steps in each sector, not earlier steps"
+          "parameters.seniority_increments"
         ],
         "sources": [
           {
@@ -1039,7 +1053,8 @@
           }
         ],
         "findings": [
-          "The EUR 5 adjustment for workers already at the maximum on 31 December 2024 is not modeled yet."
+          "The EUR 5 adjustment for workers already at the maximum on 31 December 2024 is not modeled yet.",
+          "Checked: a far data dal 1 gennaio 2025 applies to newly matured steps in each sector, not earlier steps."
         ],
         "outcome": "flagged"
       },
@@ -1051,7 +1066,7 @@
         "independence": "same_process",
         "scope": "2014 CCNL arts. 83 and 101 PDF pp. 68 and 74, checked 2026-12-27T12:47:13+01:00",
         "checked": [
-          "monthly role cash-handling allowance at 6% of contractual minimum and contingenza in both sectors"
+          "levels[*].fixed_allowances[maneggio_denaro]"
         ],
         "sources": [
           {
@@ -1060,7 +1075,8 @@
           }
         ],
         "findings": [
-          "Caller must give the maneggio_denaro role only to eligible impiegati, not operai."
+          "Caller must give the maneggio_denaro role only to eligible impiegati, not operai.",
+          "Checked: monthly role cash-handling allowance at 6% of contractual minimum and contingenza in both sectors."
         ],
         "outcome": "flagged"
       },
@@ -1072,7 +1088,7 @@
         "independence": "same_process",
         "scope": "2014 CCNL art. 77 PDF p. 66, checked 2026-12-27T12:49:11+01:00",
         "checked": [
-          "Fon.Te. replacement for Artifond, employer and employee 1% each on tabellare"
+          "parameters.employer_funds"
         ],
         "sources": [
           {
@@ -1080,7 +1096,9 @@
             "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
           }
         ],
-        "findings": [],
+        "findings": [
+          "Checked: Fon.Te. replacement for Artifond, employer and employee 1% each on tabellare."
+        ],
         "outcome": "confirmed"
       },
       {
@@ -1091,8 +1109,9 @@
         "independence": "same_process",
         "scope": "2014 CCNL arts. 27 bis, 36, 37 PDF pp. 31 and 36, checked 2026-12-27T12:51:04+01:00",
         "checked": [
-          "32 abolished-festivity hours for both sectors and January settlement",
-          "16 hours in each sector with a more-than-15-days month credit and January payment"
+          "work_rules.leave_rules",
+          "work_rules.subsector_rules",
+          "parameters.hourly_divisor"
         ],
         "sources": [
           {
@@ -1101,7 +1120,8 @@
           }
         ],
         "findings": [
-          "Wood art. 37 alternatively permits transfer to an individual hours bank; this opt-in remains open."
+          "Wood art. 37 alternatively permits transfer to an individual hours bank; this opt-in remains open.",
+          "Checked: 32 abolished-festivity hours for both sectors and January settlement; 16 hours in each sector with a more-than-15-days month credit and January payment."
         ],
         "outcome": "flagged"
       },
@@ -1113,7 +1133,8 @@
         "independence": "same_process",
         "scope": "2024 signed renewal art. 54(21) PDF p. 4, checked 2026-12-27T12:52:25+01:00",
         "checked": [
-          "EUR 8 per apprentice step from 1 January 2025 including apprentices already in training"
+          "parameters.seniority_increments",
+          "apprenticeship"
         ],
         "sources": [
           {
@@ -1122,7 +1143,8 @@
           }
         ],
         "findings": [
-          "DECLARED READING: retain the earlier service of an ongoing apprentice, so a January 2024 hire earns EUR 8 monthly from the first biennium in January 2026; EUR 96 more in 2026 than starting service only in 2025."
+          "DECLARED READING: retain the earlier service of an ongoing apprentice, so a January 2024 hire earns EUR 8 monthly from the first biennium in January 2026; EUR 96 more in 2026 than starting service only in 2025.",
+          "Checked: EUR 8 per apprentice step from 1 January 2025 including apprentices already in training."
         ],
         "outcome": "flagged"
       },
@@ -1134,9 +1156,12 @@
         "independence": "same_process",
         "scope": "2014 signed CCNL art. 49 PDF pp. 48-49, art. 87 PDF p. 69 and art. 92 PDF pp. 71-72, checked 2026-12-27T13:05:09+01:00",
         "checked": [
-          "wood operative sickness waiting days only when duration >7, stone >6; wood 34% and stone 45% of net daily wage on days 181-270",
-          "office gross through 180 days and net replacement thereafter",
-          "wood office TFR base divided by 13.5 for a 2026 hire, including earned thirteenth"
+          "work_rules.sickness_rules_by_category",
+          "work_rules.subsector_rules",
+          "work_rules.sickness_rules",
+          "levels.base_salary",
+          "parameters.additional_months",
+          "parameters.hourly_divisor"
         ],
         "sources": [
           {
@@ -1145,7 +1170,8 @@
           }
         ],
         "findings": [
-          "Manual wood post-1990 TFR example passes but the art. 92 row remains open for its older cohorts; no new TFR rule is claimed."
+          "Manual wood post-1990 TFR example passes but the art. 92 row remains open for its older cohorts; no new TFR rule is claimed.",
+          "Checked: wood operative sickness waiting days only when duration >7, stone >6; wood 34% and stone 45% of net daily wage on days 181-270; office gross through 180 days and net replacement thereafter; wood office TFR base divided by 13.5 for a 2026 hire, including earned thirteenth."
         ],
         "outcome": "flagged"
       },
@@ -1157,7 +1183,8 @@
         "independence": "same_process",
         "scope": "2018 signed renewal art. 30 PDF p. 11, wood flexibility, checked 2026-12-27T13:19:39+01:00",
         "checked": [
-          "wood flexible programme premiums 10% until 80, 15% from 81 to 96, 18% from 97 to 104; no stone overlap"
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.subsector_rules"
         ],
         "sources": [
           {
@@ -1166,7 +1193,8 @@
           }
         ],
         "findings": [
-          "Annual position must be stated by the caller as cumulative flexible programme hours; annual cap 104 is not an engine limit for this event."
+          "Annual position must be stated by the caller as cumulative flexible programme hours; annual cap 104 is not an engine limit for this event.",
+          "Checked: wood flexible programme premiums 10% until 80, 15% from 81 to 96, 18% from 97 to 104; no stone overlap."
         ],
         "outcome": "confirmed"
       },
@@ -1178,7 +1206,8 @@
         "independence": "same_process",
         "scope": "Art. 46 2014 signed CCNL PDF p. 45 checked 2026-12-27T13:22:54+01:00",
         "checked": [
-          "wood-only 5% of tabellare piecework floor; stone numeric levels have no wood floor"
+          "work_rules.piecework",
+          "levels.base_salary"
         ],
         "sources": [
           {
@@ -1186,7 +1215,9 @@
             "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
           }
         ],
-        "findings": [],
+        "findings": [
+          "Checked: wood-only 5% of tabellare piecework floor; stone numeric levels have no wood floor."
+        ],
         "outcome": "confirmed"
       },
       {
@@ -1197,7 +1228,7 @@
         "independence": "same_process",
         "scope": "2014 CCNL art. 56 PDF pp. 60-61 checked 2026-12-27T13:40:19.706482+01:00",
         "checked": [
-          "wood-only 22% indirect, 2% expenses, 7.4% TFR on full tariffs; stone excluded"
+          "work_rules.subsector_rules"
         ],
         "sources": [
           {
@@ -1205,7 +1236,9 @@
             "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
           }
         ],
-        "findings": [],
+        "findings": [
+          "Checked: wood-only 22% indirect, 2% expenses, 7.4% TFR on full tariffs; stone excluded."
+        ],
         "outcome": "confirmed"
       },
       {
@@ -1216,7 +1249,9 @@
         "independence": "same_process",
         "scope": "2014 art. 80 PDF p. 67 checked 2026-12-27T13:48:44.032923+01:00",
         "checked": [
-          "10% on tabular wages for actual hazardous work hours, wood only"
+          "work_rules.subsector_rules",
+          "levels.base_salary",
+          "parameters.hourly_divisor"
         ],
         "sources": [
           {
@@ -1225,7 +1260,8 @@
           }
         ],
         "findings": [
-          "Declared TFR exclusion, as the clause does not name a TFR base."
+          "Declared TFR exclusion, as the clause does not name a TFR base.",
+          "Checked: 10% on tabular wages for actual hazardous work hours, wood only."
         ],
         "outcome": "flagged"
       },
@@ -1237,7 +1273,8 @@
         "independence": "same_process",
         "scope": "2014 art. 55 section 13 PDF p. 58 checked 2026-12-27T13:51:52.584760+01:00",
         "checked": [
-          "Wood apprentice nine months in twelve, stone nine months in eighteen, qualified category sickness pay through day 180"
+          "work_rules.apprentice_sickness_rules_by_category",
+          "work_rules.subsector_rules"
         ],
         "sources": [
           {
@@ -1246,7 +1283,8 @@
           }
         ],
         "findings": [
-          "Declared conversion of nine calendar months to 270 comporto days."
+          "Declared conversion of nine calendar months to 270 comporto days.",
+          "Checked: Wood apprentice nine months in twelve, stone nine months in eighteen, qualified category sickness pay through day 180."
         ],
         "outcome": "flagged"
       },
@@ -1258,7 +1296,10 @@
         "independence": "same_process",
         "scope": "2014 art. 49 PDF p. 50 and 2022 art. 49 PDF p. 7 checked 2026-12-27T13:56:24.285000+01:00",
         "checked": [
-          "2014 other certified grave infirmities additional 12 months in 24; 2022 certified life-saving therapy 12 months in 24 and 50% net on days 181-270"
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.subsector_rules",
+          "work_rules.apprentice_sickness_rules_by_category"
         ],
         "sources": [
           {
@@ -1271,7 +1312,8 @@
           }
         ],
         "findings": [
-          "Earlier mixed provenance attributed the 2022 sentence to the 2014 document and paid 50% for every serious illness. Separated the cohorts."
+          "Earlier mixed provenance attributed the 2022 sentence to the 2014 document and paid 50% for every serious illness. Separated the cohorts.",
+          "Checked: 2014 other certified grave infirmities additional 12 months in 24; 2022 certified life-saving therapy 12 months in 24 and 50% net on days 181-270."
         ],
         "outcome": "corrected"
       },
@@ -1283,7 +1325,8 @@
         "independence": "same_process",
         "scope": "2014 arts. 42 and 72 PDF pp. 37 and 65 checked 2026-12-27T14:02:04.790899+01:00",
         "checked": [
-          "Unpaid absences do not accrue pay; the hourly wage divides monthly pay by 174"
+          "work_rules.absence_rules",
+          "parameters.hourly_divisor"
         ],
         "sources": [
           {
@@ -1292,7 +1335,8 @@
           }
         ],
         "findings": [
-          "Declared the daily divisor 26: the signed clauses do not name a day divisor. The earlier unverified absence provenance blocked absence calculation."
+          "Declared the daily divisor 26: the signed clauses do not name a day divisor. The earlier unverified absence provenance blocked absence calculation.",
+          "Checked: Unpaid absences do not accrue pay; the hourly wage divides monthly pay by 174."
         ],
         "outcome": "flagged"
       },
@@ -1304,7 +1348,9 @@
         "independence": "same_process",
         "scope": "2014 arts. 41 and 42 PDF p. 37 checked 2026-12-27T14:04:46.090897+01:00",
         "checked": [
-          "One-twelfth of ferie per service month; strictly more than 15 days count; accrued ferie paid upon dismissal or resignation at factual pay; day is 8 hours"
+          "work_rules.leave_rules",
+          "work_rules.subsector_rules",
+          "parameters.hourly_divisor"
         ],
         "sources": [
           {
@@ -1313,7 +1359,8 @@
           }
         ],
         "findings": [
-          "Corrected the initial 26-day divisor: Art. 41 explicitly equates a ferie day to eight hours, and Art. 42 divides pay by 174. The exact equivalent divisor is 21.75; a wood D ferie day pays EUR 75.39, EUR 12.32 more than at 26."
+          "Corrected the initial 26-day divisor: Art. 41 explicitly equates a ferie day to eight hours, and Art. 42 divides pay by 174. The exact equivalent divisor is 21.75; a wood D ferie day pays EUR 75.39, EUR 12.32 more than at 26.",
+          "Checked: One-twelfth of ferie per service month; strictly more than 15 days count; accrued ferie paid upon dismissal or resignation at factual pay; day is 8 hours."
         ],
         "outcome": "corrected"
       },
@@ -1325,7 +1372,9 @@
         "independence": "same_process",
         "scope": "Art. 89 p. 70 and art. 97 p. 73 checked 2026-12-27T14:12:08.326314+01:00",
         "checked": [
-          "Three hourly shares of base salary cap each fine; suspension up to three days of work and pay in each sector."
+          "work_rules.subsector_rules",
+          "parameters.hourly_divisor",
+          "levels.base_salary"
         ],
         "sources": [
           {
@@ -1334,7 +1383,8 @@
           }
         ],
         "findings": [
-          "Wood D January cap EUR 28.27; stone 5 EUR 29.63; fine is withheld from net pay."
+          "Wood D January cap EUR 28.27; stone 5 EUR 29.63; fine is withheld from net pay.",
+          "Checked: Three hourly shares of base salary cap each fine; suspension up to three days of work and pay in each sector.."
         ],
         "outcome": "confirmed"
       },
@@ -1346,7 +1396,8 @@
         "independence": "same_process",
         "scope": "Art. 74 PDF p. 66 checked 2026-12-27T14:13:51.478390+01:00",
         "checked": [
-          "Recall suspends work and preserves post; text refers indemnity to the law and sets a 30-day return limit."
+          "work_rules.insured_absence.military_recall",
+          "levels.base_salary"
         ],
         "sources": [
           {
@@ -1355,7 +1406,8 @@
           }
         ],
         "findings": [
-          "Declared reading on the employer advance for unspecified payer categories; test statutory five-day indemnity EUR 341.61 at wood D."
+          "Declared reading on the employer advance for unspecified payer categories; test statutory five-day indemnity EUR 341.61 at wood D.",
+          "Checked: Recall suspends work and preserves post; text refers indemnity to the law and sets a 30-day return limit.."
         ],
         "outcome": "confirmed"
       },
@@ -1367,7 +1419,7 @@
         "independence": "same_process",
         "scope": "Art. 25 p. 29 and art. 25 bis p. 30 checked 2026-12-27T14:15:33.199781+01:00",
         "checked": [
-          "Both sectors waive notice and its substitute indemnity during probation for either party."
+          "work_rules.notice"
         ],
         "sources": [
           {
@@ -1376,7 +1428,8 @@
           }
         ],
         "findings": [
-          "The existing notice calculation handles the zero indemnity. The special wood impiegato half-month settlement is not covered; this is not a complete probation exit rule."
+          "The existing notice calculation handles the zero indemnity. The special wood impiegato half-month settlement is not covered; this is not a complete probation exit rule.",
+          "Checked: Both sectors waive notice and its substitute indemnity during probation for either party.."
         ],
         "outcome": "flagged"
       },
@@ -1387,7 +1440,7 @@
         "independence": "same_process",
         "checked": [
           "work_rules.time_supplements.supplement_bands",
-          "Art. 29 and Art. 29 bis, 2014 p. 32"
+          "work_rules.subsector_rules"
         ],
         "sources": [
           {
@@ -1396,7 +1449,8 @@
           }
         ],
         "findings": [
-          "Both sectors exclude ordinary Sunday with alternative rest from festive pay; weekly-rest Sunday still receives its festive rate."
+          "Both sectors exclude ordinary Sunday with alternative rest from festive pay; weekly-rest Sunday still receives its festive rate.",
+          "Checked: Art. 29 and Art. 29 bis, 2014 p. 32."
         ],
         "outcome": "corrected",
         "date": "2026-12-27",
@@ -1409,9 +1463,7 @@
         "reviewer_kind": "ai",
         "independence": "same_process",
         "checked": [
-          "work_rules.notice.bands causes for death",
-          "Art. 81 2014 p. 68",
-          "2024 arts. 91 and 99 pp. 5-6"
+          "work_rules.notice"
         ],
         "sources": [
           {
@@ -1420,7 +1472,8 @@
           }
         ],
         "findings": [
-          "Death formerly had no matching notice band; heirs are owed the same notice indemnity as a dismissed worker."
+          "Death formerly had no matching notice band; heirs are owed the same notice indemnity as a dismissed worker.",
+          "Checked: work_rules.notice.bands causes for death; Art. 81 2014 p. 68; 2024 arts. 91 and 99 pp. 5-6."
         ],
         "outcome": "corrected",
         "scope": "Art. 81 p. 68 and 2024 arts. 91, 99 pp. 5-6 checked 2026-12-27T14:26:53.038726+01:00"
@@ -1433,8 +1486,7 @@
         "independence": "same_process",
         "scope": "Art. 86 2014 p. 69; 2024 arts. 91 and 99 pp. 5-6 checked 2026-12-27T14:28:33.098283+01:00",
         "checked": [
-          "Art. 86 2014 p. 69 notice indemnity",
-          "work_rules.notice.bands for resignation and dismissal"
+          "work_rules.notice"
         ],
         "sources": [
           {
@@ -1443,7 +1495,8 @@
           }
         ],
         "findings": [
-          "The signed text does not define just cause; the engine uses the caller statement and correctly pays the notice indemnity on resignation for just cause."
+          "The signed text does not define just cause; the engine uses the caller statement and correctly pays the notice indemnity on resignation for just cause.",
+          "Checked: Art. 86 2014 p. 69 notice indemnity; work_rules.notice.bands for resignation and dismissal."
         ],
         "outcome": "confirmed"
       },
@@ -1455,9 +1508,8 @@
         "independence": "same_process",
         "scope": "2014 arts. 41, 62 and 69 bis pp. 37, 64-65 checked 2026-12-27T14:30:49.439785+01:00",
         "checked": [
-          "work_rules.subsector_rules.lapidei.leave_rules.ferie_accrual and termination",
-          "work_rules.leave_rules.ferie_accrual",
-          "2014 arts. 41 p. 37, 62 p. 64, 69 bis p. 65"
+          "work_rules.subsector_rules",
+          "work_rules.leave_rules"
         ],
         "sources": [
           {
@@ -1466,7 +1518,8 @@
           }
         ],
         "findings": [
-          "Stone sector override had lost shared art. 41 ferie accrual and termination settlement; a full month of certified unpaid rehabilitation leave does not accrue ferie in either sector."
+          "Stone sector override had lost shared art. 41 ferie accrual and termination settlement; a full month of certified unpaid rehabilitation leave does not accrue ferie in either sector.",
+          "Checked: work_rules.subsector_rules.lapidei.leave_rules.ferie_accrual and termination; work_rules.leave_rules.ferie_accrual; 2014 arts. 41 p. 37, 62 p. 64, 69 bis p. 65."
         ],
         "outcome": "corrected"
       },
@@ -1478,8 +1531,7 @@
         "independence": "same_process",
         "scope": "2024 first tranche artisan and PMI tabular minima before renewal (reviewed 2026-12-27T14:34:47+01:00)",
         "checked": [
-          "parameters.renewals[0].minimum_before",
-          "parameters.renewals[0].minimum_before_by_subsector"
+          "parameters.renewals"
         ],
         "sources": [
           {
@@ -1488,7 +1540,8 @@
           }
         ],
         "findings": [
-          "The signed 15 March 2024 tables print the 29 February 2024 pre-tranche minima. Wood D: EUR 1,494.71 artisan / EUR 1,505.71 PMI; stone 5: EUR 1,573.71 artisan / EUR 1,584.71 PMI. First tranche adds EUR 55 to each. The renewal signed in 2024 does not itself qualify for the tax window restricted to agreements signed in 2025-2026."
+          "The signed 15 March 2024 tables print the 29 February 2024 pre-tranche minima. Wood D: EUR 1,494.71 artisan / EUR 1,505.71 PMI; stone 5: EUR 1,573.71 artisan / EUR 1,584.71 PMI. First tranche adds EUR 55 to each. The renewal signed in 2024 does not itself qualify for the tax window restricted to agreements signed in 2025-2026.",
+          "Checked: parameters.renewals[0].minimum_before; parameters.renewals[0].minimum_before_by_subsector."
         ],
         "outcome": "corrected"
       },
@@ -1500,7 +1553,7 @@
         "independence": "same_process",
         "scope": "Stone ROL January deadline, checked 2026-12-27 14:53 CET",
         "checked": [
-          "work_rules.subsector_rules.lapidei.leave_rules.permit_deadline.provenance"
+          "work_rules.subsector_rules"
         ],
         "sources": [
           {
@@ -1509,7 +1562,8 @@
           }
         ],
         "findings": [
-          "Stone art. 27 bis PDF p. 31 states the 16-hour deadline; common art. 36 PDF p. 36 states the abolished-holiday deadline. Wood art. 37 is not a stone source."
+          "Stone art. 27 bis PDF p. 31 states the 16-hour deadline; common art. 36 PDF p. 36 states the abolished-holiday deadline. Wood art. 37 is not a stone source.",
+          "Checked: work_rules.subsector_rules.lapidei.leave_rules.permit_deadline.provenance."
         ],
         "outcome": "corrected"
       },
@@ -1521,7 +1575,7 @@
         "independence": "same_process",
         "scope": "Signed 2018 renewal art. 44 PDF pp. 26-27, checked 2026-12-27 14:56 CET",
         "checked": [
-          "parameters.una_tantum[2018] payment dates, total and apprentice share"
+          "parameters.una_tantum"
         ],
         "sources": [
           {
@@ -1530,7 +1584,8 @@
           }
         ],
         "findings": [
-          "2018 art. 44 grants EUR 150 in two payments of EUR 75, with a 70% apprentice share and reductions for specified absences; the worked-month boundary is not specified."
+          "2018 art. 44 grants EUR 150 in two payments of EUR 75, with a 70% apprentice share and reductions for specified absences; the worked-month boundary is not specified.",
+          "Checked: parameters.una_tantum[2018] payment dates, total and apprentice share."
         ],
         "outcome": "flagged"
       },
@@ -1542,7 +1597,7 @@
         "independence": "same_process",
         "scope": "Signed 2022 renewal art. 44 PDF pp. 7-8, checked 2026-12-27 14:56 CET",
         "checked": [
-          "parameters.una_tantum[2022] payment dates, total and apprentice share"
+          "parameters.una_tantum"
         ],
         "sources": [
           {
@@ -1551,7 +1606,8 @@
           }
         ],
         "findings": [
-          "2022 art. 44 grants EUR 150 in two payments of EUR 75, with a 70% apprentice share and reductions for specified absences; the worked-month boundary is not specified."
+          "2022 art. 44 grants EUR 150 in two payments of EUR 75, with a 70% apprentice share and reductions for specified absences; the worked-month boundary is not specified.",
+          "Checked: parameters.una_tantum[2022] payment dates, total and apprentice share."
         ],
         "outcome": "flagged"
       },
@@ -1563,7 +1619,7 @@
         "independence": "same_process",
         "scope": "2018 renewal art. 44 exit payment, checked 2026-12-27 15:00 CET",
         "checked": [
-          "parameters.una_tantum[2018].paid_on_exit"
+          "parameters.una_tantum"
         ],
         "sources": [
           {
@@ -1572,7 +1628,8 @@
           }
         ],
         "findings": [
-          "2018 art. 44 pays the remaining EUR 75 installment upon either resignation or dismissal even before the later installment month."
+          "2018 art. 44 pays the remaining EUR 75 installment upon either resignation or dismissal even before the later installment month.",
+          "Checked: parameters.una_tantum[2018].paid_on_exit."
         ],
         "outcome": "confirmed"
       },
@@ -1584,7 +1641,7 @@
         "independence": "same_process",
         "scope": "2022 renewal art. 44 exit payment, checked 2026-12-27 15:00 CET",
         "checked": [
-          "parameters.una_tantum[2022].paid_on_exit"
+          "parameters.una_tantum"
         ],
         "sources": [
           {
@@ -1593,7 +1650,8 @@
           }
         ],
         "findings": [
-          "2022 art. 44 pays the remaining EUR 75 installment upon either resignation or dismissal even before the later installment month."
+          "2022 art. 44 pays the remaining EUR 75 installment upon either resignation or dismissal even before the later installment month.",
+          "Checked: parameters.una_tantum[2022].paid_on_exit."
         ],
         "outcome": "confirmed"
       },
@@ -1605,7 +1663,7 @@
         "independence": "same_process",
         "scope": "2024 art. 44 one-off, checked 2026-12-27T15:07:03+01:00",
         "checked": [
-          "parameters.una_tantum[2024] installments, eligibility, apprentice share"
+          "parameters.una_tantum"
         ],
         "sources": [
           {
@@ -1618,7 +1676,8 @@
           }
         ],
         "findings": [
-          "EUR 130 is paid as EUR 65 in April and May; the 15 March 2024 signed tables p. 2 exclude it from TFR, although the OCR misreads the abbreviation. The covered period is a declared reading."
+          "EUR 130 is paid as EUR 65 in April and May; the 15 March 2024 signed tables p. 2 exclude it from TFR, although the OCR misreads the abbreviation. The covered period is a declared reading.",
+          "Checked: parameters.una_tantum[2024] installments, eligibility, apprentice share."
         ],
         "outcome": "confirmed"
       },
@@ -1630,7 +1689,7 @@
         "independence": "same_process",
         "scope": "Wood impiegato probation settlement, art. 25 PDF p. 30, checked 2026-12-27T15:09:40+01:00",
         "checked": [
-          "work_rules.subsector_rules.legno.probation_exit"
+          "work_rules.subsector_rules"
         ],
         "sources": [
           {
@@ -1639,7 +1698,8 @@
           }
         ],
         "findings": [
-          "The later sentence pays impiegati to the half or end of the month after first two months of group A or first month of B/C. The explicit mention of resignations conflicts with the earlier service-only language; the worker-favourable reading pays both."
+          "The later sentence pays impiegati to the half or end of the month after first two months of group A or first month of B/C. The explicit mention of resignations conflicts with the earlier service-only language; the worker-favourable reading pays both.",
+          "Checked: work_rules.subsector_rules.legno.probation_exit."
         ],
         "outcome": "confirmed"
       },
@@ -1651,7 +1711,8 @@
         "independence": "same_process",
         "scope": "Wood January ROL settlement and worker bank choice, checked 2026-12-27T15:11:05+01:00",
         "checked": [
-          "work_rules.leave_rules.permit_deadline default January settlement"
+          "work_rules.leave_rules",
+          "parameters.hourly_divisor"
         ],
         "sources": [
           {
@@ -1660,7 +1721,8 @@
           }
         ],
         "findings": [
-          "Art. 37 PDF p. 36 says unused hours are paid by 31 January or managed under art. 34. Default is payment; caller must move hours for the worker-elected bank. EUR 153.80 is the difference at wood D with three steps."
+          "Art. 37 PDF p. 36 says unused hours are paid by 31 January or managed under art. 34. Default is payment; caller must move hours for the worker-elected bank. EUR 153.80 is the difference at wood D with three steps.",
+          "Checked: work_rules.leave_rules.permit_deadline default January settlement."
         ],
         "outcome": "confirmed"
       },
@@ -1672,8 +1734,7 @@
         "independence": "same_process",
         "scope": "Art. 59 six-month art. 22 trainee pay, checked 2026-12-27T15:12:54+01:00",
         "checked": [
-          "work_rules.subsector_rules.legno.entry_pay",
-          "work_rules.subsector_rules.lapidei.entry_pay"
+          "work_rules.subsector_rules"
         ],
         "sources": [
           {
@@ -1682,7 +1743,8 @@
           }
         ],
         "findings": [
-          "Only hires under art. 22 of law 56/87 qualify, wood D and stone 5. Permanent.entry_pay must be explicitly stated by the caller; a regular permanent hire keeps full pay."
+          "Only hires under art. 22 of law 56/87 qualify, wood D and stone 5. Permanent.entry_pay must be explicitly stated by the caller; a regular permanent hire keeps full pay.",
+          "Checked: work_rules.subsector_rules.legno.entry_pay; work_rules.subsector_rules.lapidei.entry_pay."
         ],
         "outcome": "confirmed"
       },
@@ -1694,8 +1756,7 @@
         "independence": "same_process",
         "scope": "Reinsertion entry pay on 2018 renewal PDF p. 20, checked 2026-12-27T15:22:50+01:00",
         "checked": [
-          "work_rules.subsector_rules.legno.entry_pay.alternative",
-          "work_rules.subsector_rules.lapidei.entry_pay.alternative"
+          "work_rules.subsector_rules"
         ],
         "sources": [
           {
@@ -1704,7 +1765,8 @@
           }
         ],
         "findings": [
-          "Caller must attest a reinsertion contract; 12 months two levels below and 12 months one level below final classification. Excludes wood F and stone 7. Wood E has only one lower rank, so clamp at F is declared worker-favourable, EUR 88.68 less than full E in March 2024. The distinct 70-day sickness guarantee is not implemented."
+          "Caller must attest a reinsertion contract; 12 months two levels below and 12 months one level below final classification. Excludes wood F and stone 7. Wood E has only one lower rank, so clamp at F is declared worker-favourable, EUR 88.68 less than full E in March 2024. The distinct 70-day sickness guarantee is not implemented.",
+          "Checked: work_rules.subsector_rules.legno.entry_pay.alternative; work_rules.subsector_rules.lapidei.entry_pay.alternative."
         ],
         "outcome": "flagged"
       },
@@ -1716,7 +1778,8 @@
         "independence": "same_process",
         "scope": "2022 renewal Art. 12 PDF p. 6, checked 2026-12-27T15:33:00+01:00",
         "checked": [
-          "work_rules.union_dues"
+          "work_rules.union_dues",
+          "levels.base_salary"
         ],
         "sources": [
           {
@@ -1737,7 +1800,10 @@
         "independence": "same_process",
         "scope": "2018 renewal Art. 56(5),(7) PDF pp. 5-6, checked 2026-12-27T15:35:22+01:00",
         "checked": [
-          "apprenticeship: credited months and calendar pay progression"
+          "apprenticeship",
+          "coverage.notes.19",
+          "coverage.notes.20",
+          "levels.base_salary"
         ],
         "sources": [
           {
@@ -1747,7 +1813,8 @@
         ],
         "findings": [
           "Apprentice.months_elapsed includes documented service at another employer in the same duties with a gap of at most twelve months; the caller attests eligibility. Wood D with 12 credited months pays 75% of EUR 1,639.71 = EUR 1,229.78, EUR 81.98 more than 70%.",
-          "Calendar months advance Apprentice.months_elapsed even across a sixty-day suspension. Wood D at twelve months pays EUR 1,229.78, EUR 81.98 more than at eleven. The separate extension of the contract end is not closed by this progression scenario."
+          "Calendar months advance Apprentice.months_elapsed even across a sixty-day suspension. Wood D at twelve months pays EUR 1,229.78, EUR 81.98 more than at eleven. The separate extension of the contract end is not closed by this progression scenario.",
+          "Checked: apprenticeship: credited months and calendar pay progression."
         ],
         "outcome": "flagged"
       },
@@ -1759,9 +1826,8 @@
         "independence": "same_process",
         "scope": "2018 renewal Art. 56(7) PDF pp. 5-6, checked 2026-12-27T15:37:56+01:00",
         "checked": [
-          "apprenticeship: training_months",
-          "apprenticeship: suspension_extension_over_days",
-          "apprenticeship: suspension_extension_total_days"
+          "apprenticeship",
+          "levels.base_salary"
         ],
         "sources": [
           {
@@ -1770,7 +1836,8 @@
           }
         ],
         "findings": [
-          "Episodes over 15 calendar days extend the training end by all eligible days once they total at least 60; 16 + 44 extends 28 February to 29 April. Salary continues to progress on the calendar: wood D is paid the full EUR 1,639.71 March 2026 minimum, EUR 0 wage difference compared with a qualified worker."
+          "Episodes over 15 calendar days extend the training end by all eligible days once they total at least 60; 16 + 44 extends 28 February to 29 April. Salary continues to progress on the calendar: wood D is paid the full EUR 1,639.71 March 2026 minimum, EUR 0 wage difference compared with a qualified worker.",
+          "Checked: apprenticeship: training_months; apprenticeship: suspension_extension_over_days; apprenticeship: suspension_extension_total_days."
         ],
         "outcome": "confirmed"
       },
@@ -1782,7 +1849,9 @@
         "independence": "same_process",
         "scope": "Art. 61 Formazione continua, renewal PDF p. 6, checked 2026-12-27T14:44:12+00:00",
         "checked": [
-          "coverage.notes"
+          "coverage.notes.21",
+          "levels.base_salary",
+          "parameters.hourly_divisor"
         ],
         "sources": [
           {
@@ -1791,7 +1860,8 @@
           }
         ],
         "findings": [
-          "Paid work-time training leaves the monthly salary whole for up to eight hours exercised by 31 December 2022. No 2022 minimum is supplied: the January 2026 wood D EUR 1,639.71 illustration is not a renewed entitlement; its eight-hour unpaid comparator is EUR 75.39."
+          "Paid work-time training leaves the monthly salary whole for up to eight hours exercised by 31 December 2022. No 2022 minimum is supplied: the January 2026 wood D EUR 1,639.71 illustration is not a renewed entitlement; its eight-hour unpaid comparator is EUR 75.39.",
+          "Checked: coverage.notes."
         ],
         "outcome": "confirmed"
       },
@@ -1803,7 +1873,11 @@
         "independence": "same_process",
         "scope": "New reinsertion article, sickness preservation, renewal PDF p. 20, checked 2026-12-27T14:44:12+00:00",
         "checked": [
-          "coverage.notes"
+          "coverage.notes.22",
+          "census.reinsertion_sickness_70_days_2018",
+          "levels.base_salary",
+          "work_rules.sickness_rules",
+          "work_rules.subsector_rules"
         ],
         "sources": [
           {
@@ -1812,7 +1886,8 @@
           }
         ],
         "findings": [
-          "DECLARED READING: the 70 calendar-day job guarantee is summed across illnesses without a specified lookback. AbsenceBand cannot distinguish caller-attested reinsertion from regular permanent employment; ordinary wood and stone comporto is 365 days. The caller must enforce 70 days and equal-category sick pay manually. At wood D January 2026 EUR 1,639.71 monthly, paying one full additional month of sick salary in error is EUR 1,639.71 before INPS offsets; no unsupported 2022 wage is inferred."
+          "DECLARED READING: the 70 calendar-day job guarantee is summed across illnesses without a specified lookback. AbsenceBand cannot distinguish caller-attested reinsertion from regular permanent employment; ordinary wood and stone comporto is 365 days. The caller must enforce 70 days and equal-category sick pay manually. At wood D January 2026 EUR 1,639.71 monthly, paying one full additional month of sick salary in error is EUR 1,639.71 before INPS offsets; no unsupported 2022 wage is inferred.",
+          "Checked: coverage.notes."
         ],
         "outcome": "flagged"
       }
@@ -8851,7 +8926,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "7d3301f9a66e050d7ef46d36ebdf082c57a9e81091604b0d34595b7a43580ef5",
+    "source_hash": "9aaeb2cbebe42a454a79f43f77cfdd5b227a08337e5681ef76ba827f3ca2fb51",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
