@@ -26,7 +26,12 @@ from ccnl_engine.period.services import (
     calculate_period,
 )
 from ccnl_engine.run.types import PeriodId
-from ccnl_engine.working_time.inputs import OvertimeEvent
+from ccnl_engine.working_time.inputs import (
+    HolidayWorkEvent,
+    HolidayWorkKind,
+    OvertimeEvent,
+    OvertimeKind,
+)
 
 pytestmark = pytest.mark.census("impiegati-tecnici-agricoli")
 
@@ -64,6 +69,88 @@ def test_bank_pays_only_the_premium() -> None:
         (item.amount for item in result.pay_items if "_evt0" in item.item_id),
         Decimal(0),
     ) == Decimal("10.07")
+
+
+@pytest.mark.parametrize(
+    ("kind", "before", "hours", "expected"),
+    [
+        (OvertimeKind.SUPPLEMENTARY, "249", "2", "18.01"),
+        (OvertimeKind.SUPPLEMENTARY, "250", "4", "38.89"),
+        (OvertimeKind.ELASTIC_INCREASE, None, "1", "8.28"),
+        (OvertimeKind.ELASTIC_PLACEMENT, None, "1", "1.08"),
+    ],
+)
+def test_part_time_supplementary_and_elastic_hours(
+    kind: OvertimeKind, before: str | None, hours: str, expected: str
+) -> None:
+    """Art. 11, pp. 16-17: level 6 / 169, +15%; beyond 250 of 1000 h +35%.
+
+    At hour 249, two hours cost (1217.23 / 169) * (1.15 + 1.35) =
+    18.01 EUR; four above the threshold cost (1217.23 / 169) * 4 *
+    1.35 = 38.89 EUR. One added elastic hour costs 1217.23 / 169 *
+    1.15 = 8.28 EUR; one relocated hour is already paid by the month,
+    so its premium is 1217.23 / 169 * 0.15 = 1.08 EUR.
+    """
+    result = calculate_period(
+        PeriodCalculationRequest(
+            employer=EmployerProfile(headcount=Headcount(20)),
+            period_id=PeriodId(year=2026, month=3),
+            payment_date=date(2026, 3, 27),
+            ccnl_id="impiegati-tecnici-agricoli",
+            level_code="6",
+            category=WorkerCategory.IMPIEGATO,
+            opening_state=PeriodState.zero(),
+            employment_period=EmploymentPeriod(date(2025, 1, 1), None),
+            events=(
+                OvertimeEvent(
+                    date(2026, 3, 12),
+                    Decimal(hours),
+                    kind=kind,
+                    supplementary_hours_before=(
+                        None if before is None else Decimal(before)
+                    ),
+                    agreed_annual_hours=None if before is None else Decimal(1000),
+                ),
+            ),
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert isinstance(result, PeriodResult)
+    assert sum(
+        (item.amount for item in result.pay_items if "_evt0" in item.item_id),
+        Decimal(0),
+    ) == Decimal(expected)
+
+
+def test_holiday_night_premium() -> None:
+    """Arts. 20(e), 22, pp. 27-28: 1417.89 / 169 * 2 * 165% = 27.69 EUR."""
+    result = calculate_period(
+        PeriodCalculationRequest(
+            employer=EmployerProfile(headcount=Headcount(20)),
+            period_id=PeriodId(year=2026, month=12),
+            payment_date=date(2026, 12, 27),
+            ccnl_id="impiegati-tecnici-agricoli",
+            level_code="3",
+            category=WorkerCategory.IMPIEGATO,
+            opening_state=PeriodState.zero(),
+            employment_period=EmploymentPeriod(date(2025, 1, 1), None),
+            events=(
+                HolidayWorkEvent(
+                    date(2026, 12, 25),
+                    hours=Decimal(2),
+                    kind=HolidayWorkKind.NIGHT_HOLIDAY,
+                ),
+            ),
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert isinstance(result, PeriodResult)
+    assert sum(
+        (item.amount for item in result.pay_items if "_evt0" in item.item_id),
+        Decimal(0),
+    ) == Decimal("27.69")
 
 
 def test_sunday_national_holidays_are_a_closed_list() -> None:

@@ -716,6 +716,95 @@
           "Exact Italian quotations and page numbers for twelve rows are in the census. Job placement and territorial starting pay are caller inputs; paid leave and scheduled hours do not add wages to monthly salary."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-quadri",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Q function allowance compared against signed Art. 18(b), PDF p. 24 at 2026-12-27T11:08:28+01:00.",
+        "checked": [
+          "levels[1Q].fixed_allowances[IND_FUN]",
+          "census.fixed_allowance_quadri_function"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "100 EUR monthly for fourteen payments; national Q minimum is 1788.38, so an entire regular month and an accrued extra month each total 1888.38."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-holiday-night",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Holiday night premium checked against the signed Art. 20(e), PDF p. 27 at 2026-12-27T11:09:51+01:00.",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_3]",
+          "census.night_work_holiday"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "Holiday work at night pays the 65% premium, not an additive combination of the separate night and holiday rates."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-part-time",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Part-time supplementary and elastic hours checked against signed Art. 11, PDF pp. 16-17 at 2026-12-27T11:11:12+01:00.",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE]",
+          "work_rules.time_supplements.overtime_bands[OT_ELASTICA_COLLOCAZIONE]",
+          "work_rules.time_supplements.overtime_bands[OT_ELASTICA_AUMENTO]",
+          "work_rules.time_supplements.supplementary_excess"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "Supplementary and elastic hours pay 15%; supplementary hours above a quarter of the agreed annual reduced hours pay 35% instead. A territorial flat substitute has no national amount."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-part-time-limits",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Yearly hours limits checked against signed Art. 11, PDF pp. 16-17 and Art. 20, p. 26 at 2026-12-27T11:13:17+01:00.",
+        "checked": [
+          "work_rules.time_supplements.annual_limits"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "Annual supplementary and elastic shares are 25% of agreed reduced hours; overtime is limited to 300 hours per year. Exceeding an hours limit does not forfeit payment."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -1884,18 +1973,24 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "impiegati-tecnici-agricoli",
-                "title": "impiegati-tecnici-agricoli",
-                "kind": "rivista",
-                "url": "https://www.contratticcnl.it/ccnl/a021/"
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
               },
-              "section": "Tabella retributiva"
+              "page": "24",
+              "section": "Art. 18 lett. b - Indennità di funzione",
+              "quote": "una indennità mensile pari a 100 euro, da corrispondersi per 14 mensilità."
             },
+            "transformation": "The Q level receives 100 EUR on top of its 1788.38 EUR national minimum on each of fourteen monthly payments. Only Q carries this allowance.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:08:28+01:00",
+              "effective_from": "2024-07-01",
+              "verification_status": "unverified"
             }
           }
         }
@@ -1929,7 +2024,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "fe70471b5747d866ac9603e018e93fd5da15c5dcc32cd5c9263d5db8d77adfb2",
+    "source_hash": "73ba07c28b391459304f962a474185f4ab76174af50d40fbe89bb78f14bb6e60",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2114,6 +2209,131 @@
               "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Part-time supplementary hours, 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "16",
+              "section": "Art. 11 - Rapporti di lavoro a tempo parziale",
+              "quote": "con una maggiorazione del 15 per cento."
+            },
+            "transformation": "Pay an extra 15% of the contractual hourly quota for each qualifying part-time hour; a locally agreed flat allowance in place of premiums is not available in the national text.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:11:12+01:00",
+              "effective_from": "2024-07-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Part-time elastic placement, 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione",
+            "elastica_collocazione_breve_preavviso"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "17",
+              "section": "Art. 11 - Rapporti di lavoro a tempo parziale",
+              "quote": "Le ore di lavoro prestate in attuazione delle clausole elastiche sono retribuite con una maggiorazione del 15"
+            },
+            "transformation": "Pay an extra 15% of the contractual hourly quota for each qualifying part-time hour; a locally agreed flat allowance in place of premiums is not available in the national text.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:11:12+01:00",
+              "effective_from": "2024-07-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO",
+          "description": "Part-time elastic increase, 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento",
+            "elastica_aumento_breve_preavviso"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "17",
+              "section": "Art. 11 - Rapporti di lavoro a tempo parziale",
+              "quote": "Le ore di lavoro prestate in attuazione delle clausole elastiche sono retribuite con una maggiorazione del 15"
+            },
+            "transformation": "Pay an extra 15% of the contractual hourly quota for each qualifying part-time hour; a locally agreed flat allowance in place of premiums is not available in the national text.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:11:12+01:00",
+              "effective_from": "2024-07-01",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "hourly_base_provenance": {
@@ -2240,29 +2460,27 @@
           },
           "hours_paid_apart": null,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "https-pub-44429b7b330a431e94aea589bd6b8bed-r2-dev-a021-216332-pdf",
-                "title": "216332",
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
                 "kind": "associazione",
-                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/A021/216332.pdf",
-                "sha256": "b251e33ea1f92bdd5572933f14dbbc89603cbeef5e5be2a2f3bee37c17067ab1"
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
               },
               "page": "27",
-              "section": "Art. 20, elenco maggiorazioni, lett. e",
-              "quote": "e) lavoro festivo notturno 65%"
+              "section": "Art. 20 lett. e - Lavoro festivo notturno",
+              "quote": "lavoro festivo notturno                                                 65%"
             },
-            "transformation": "Lavoro festivo notturno; maggiorazione complessiva non cumulata con le bande separate.",
+            "transformation": "The holiday night premium is 65 percent of the hourly contractual pay on hours actually worked, not the sum of separate holiday and night premiums.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
+              "extraction_timestamp": "2026-12-27T11:09:51+01:00",
               "effective_from": "2024-07-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-impiegati-tecnici-agricoli-time-supplements"
+              "verification_status": "unverified"
             }
           }
         }
@@ -2290,6 +2508,71 @@
           "extraction_timestamp": "2026-12-27T10:52:24+01:00",
           "effective_from": "2024-07-01",
           "verification_status": "unverified"
+        }
+      },
+      "supplementary_excess": {
+        "share": "0.25",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": null,
+              "value": "0.35"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+              "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+              "published_on": "2024-06-18",
+              "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+            },
+            "page": "16",
+            "section": "Art. 11 - Rapporti di lavoro a tempo parziale",
+            "quote": "maggiorazione del 35 per cento."
+          },
+          "transformation": "After 25% of the agreed annual reduced hours, replace the 15% supplementary rate with 35% on the exceeding hours, not an additional 35%.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T11:11:12+01:00",
+            "effective_from": "2024-07-01",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "annual_limits": {
+        "overtime_hours": "300",
+        "supplementary_share": "0.25",
+        "elastic_share": "0.25",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+              "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+              "published_on": "2024-06-18",
+              "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+            },
+            "page": "17",
+            "section": "Art. 11 - Rapporti di lavoro a tempo parziale; Art. 20, p. 26",
+            "quote": "25 per cento rispetto all'orario ridotto concordato."
+          },
+          "transformation": "Part-time supplementary and elastic hours are limited to 25% of the agreed reduced annual schedule; excess supplementary hours still pay 35%. Ordinary overtime is limited to 300 hours per year (Art. 20, p. 26). Exceeding these scheduling limits produces a notice, not an unpaid hour.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T11:11:12+01:00",
+            "effective_from": "2024-07-01",
+            "verification_status": "unverified"
+          }
         }
       }
     },

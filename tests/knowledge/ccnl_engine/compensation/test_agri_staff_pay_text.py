@@ -56,6 +56,33 @@ def test_national_minimum_and_biennial_increment(
     assert increments.maximum_count == 12
 
 
+def test_quadri_function_allowance_on_regular_and_extra_month() -> None:
+    """Art. 18(b), p. 24: Q gets 100 EUR on top of 1788.38, fourteen times."""
+    engine = PayrollEngine.bundled()
+    employment = Employment(
+        ccnl_id="impiegati-tecnici-agricoli",
+        level_code="1Q",
+        contract_type=Permanent(),
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+        pension_fund=NoPensionFund(),
+        tfr_treasury_fund=False,
+    )
+    for run, payment_date in (
+        (PayrollRun.regular(2026, 8), date(2026, 8, 31)),
+        (PayrollRun.fourteenth(2026, 8), date(2026, 8, 10)),
+    ):
+        result = engine.calculate_period(
+            PeriodInput(
+                run=run,
+                payment_date=payment_date,
+                employment=employment,
+                employer=EmployerProfile(headcount=Headcount(20)),
+                facts=PeriodFacts(),
+            )
+        )
+        assert result.period_gross == Decimal("1888.38")
+
+
 def test_divisors_and_extra_month_deadlines() -> None:
     """The 26-day and 169-hour bases and the two payment deadlines."""
     agreement = load_ccnl("impiegati-tecnici-agricoli")

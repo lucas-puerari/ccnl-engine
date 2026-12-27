@@ -239,9 +239,11 @@
       "discriminant": "quadri_function",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#levels[code=1Q].fixed_allowances",
       "calculation": "fixed_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_quadri_function_allowance_on_regular_and_extra_month"
+      ],
+      "remediation": ""
     },
     {
       "id": "fourteenth_month_impiegati",
@@ -306,9 +308,11 @@
       "discriminant": "holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements.overtime_bands",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_holiday_night_premium"
+      ],
+      "remediation": ""
     },
     {
       "id": "night_work_ordinary",
@@ -527,9 +531,12 @@
       "discriminant": "elastic_hours",
       "rule": "ccnl/impiegati-tecnici-agricoli:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement part_time/elastic_hours from Art. 11 (PDF p. 17); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[elastica_aumento-None-1-8.28]",
+        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[elastica_collocazione-None-1-1.08]"
+      ],
+      "remediation": ""
     },
     {
       "id": "part_time_proportional",
@@ -557,9 +564,12 @@
       "discriminant": "supplemental_hours",
       "rule": "ccnl/impiegati-tecnici-agricoli:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement part_time/supplemental_hours from Art. 11 (PDF p. 16); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[supplementare-249-2-18.01]",
+        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_part_time_supplementary_and_elastic_hours[supplementare-250-4-38.89]"
+      ],
+      "remediation": ""
     },
     {
       "id": "seniority_biennial",
