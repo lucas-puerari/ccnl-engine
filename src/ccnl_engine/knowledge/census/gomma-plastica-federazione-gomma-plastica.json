@@ -563,9 +563,12 @@
       "discriminant": "discontinuous",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 11 cc. 3-4 variant discontinuous and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_discontinuous_text.py::test_discontinuous_hour_uses_its_own_week[discontinuo_9_ore-45-11.01]",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_discontinuous_text.py::test_discontinuous_hour_uses_its_own_week[discontinuo_10_ore-60-11.67]"
+      ],
+      "remediation": ""
     },
     {
       "id": "overtime_time_bank",
