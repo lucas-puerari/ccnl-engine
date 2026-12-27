@@ -1164,6 +1164,27 @@
           "Art. 52 c. 1 caps the fine at three hourly pays and suspension at three days, consistent with the existing rule. The Art. 16 legacy group 1/2 cohort keeps 27.5 days; its earlier note that other tiers were still open is stale after the new 121-month category tier."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-death-notice",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T15:32:16+01:00 with signed base Art. 58, PDF p. 88, and Art. 56, PDF p. 86.",
+        "checked": [
+          "work_rules.notice.bands"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Art. 58 sends the indemnity in place of notice and TFR to the statutory beneficiaries. The dismissal notice band for F at under five years is one month; Art. 19 and Art. 25 give (EUR 2,021.12 + EUR 37) * 13 / 12 = EUR 2,229.63, in addition to TFR. The allocation among beneficiaries is not computed."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -5200,7 +5221,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "e5ef7809d56e5c0fa44b94d36ce5e642e1febe2ee352055f9874305671e4f686",
+    "source_hash": "43078270ab3d473763336010ffe2326982a23fd634a3fe682752ef17c6a69c85",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

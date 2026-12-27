@@ -178,6 +178,17 @@
     },
     {
       "id": "base_salary",
+      "variant": "renewal_prior_minimum",
+      "clause": "Art. 17 c. 3, 2023 renewal",
+      "text": 1,
+      "page": 15,
+      "quote": "] 1.493,30 1.529,25 1.566,80",
+      "requirement_ids": [
+        "base_salary_renewal_prior_minimum"
+      ]
+    },
+    {
+      "id": "base_salary",
       "variant": "unpaid_absence",
       "clause": "Art. 50 c. 2",
       "text": 0,
@@ -262,6 +273,17 @@
       "quote": "multa fino all'importo di 3 ore di paga;",
       "requirement_ids": [
         "disciplinary_deduction_fine_suspension"
+      ]
+    },
+    {
+      "id": "domestic_violence_leave",
+      "variant": "extra_three_months",
+      "clause": "2025 renewal, initiatives for victims of gender violence",
+      "text": 4,
+      "page": 10,
+      "quote": "diritto ad astenersi dal lavoro per motivi connessi al percorso di protezione per un periodo retribuito ulteriore di tre mesi",
+      "requirement_ids": [
+        "domestic_violence_leave_extra_three_months"
       ]
     },
     {
@@ -361,6 +383,17 @@
       "quote": "anche con riferimento alla 13ª mensilità.",
       "requirement_ids": [
         "maternity_leave_thirteenth_integration"
+      ]
+    },
+    {
+      "id": "military_recall",
+      "variant": "statutory_treatment",
+      "clause": "Art. 37 c. 2",
+      "text": 3,
+      "page": 64,
+      "quote": "Il richiamo alle armi non risolve il rapporto di lavoro, ed il lavoratore ha diritto, oltre che alla conservazione del posto, al trattamento previsto dalle disposizioni in vigore all'atto del richiamo.",
+      "requirement_ids": [
+        "military_recall_statutory_treatment"
       ]
     },
     {
@@ -893,6 +926,17 @@
     },
     {
       "id": "termination_notice",
+      "variant": "death_indemnity",
+      "clause": "Art. 58; Art. 56",
+      "text": 3,
+      "page": 88,
+      "quote": "sostitutiva del preavviso ed il trattamento di fine rapporto",
+      "requirement_ids": [
+        "termination_notice_death_indemnity"
+      ]
+    },
+    {
+      "id": "termination_notice",
       "variant": "e_over_10_dismissal",
       "clause": "Art. 56 cc. 3-7",
       "text": 0,
@@ -1013,6 +1057,17 @@
       ]
     },
     {
+      "id": "unpaid_leave",
+      "variant": "public_union_office_service_credit",
+      "clause": "Art. 64",
+      "text": 3,
+      "page": 94,
+      "quote": "Durante l'aspettativa non compete retribuzione alcuna, mentre decorre l'anzianità (non però agli effetti della tredicesima mensilità e del godimento delle ferie), fino ad una durata massima di 2 anni, prolungata a 3",
+      "requirement_ids": [
+        "unpaid_public_union_office_service_credit"
+      ]
+    },
+    {
       "id": "worker_category",
       "variant": "apprentice",
       "clause": "Art. 2 cc. 8-9",
@@ -1046,61 +1101,6 @@
       ]
     },
     {
-      "id": "workplace_injury",
-      "variant": "all",
-      "clause": "Art. 38 cc. 4-5",
-      "text": 0,
-      "page": 44,
-      "quote": "mentre a lui compete il trattamento dallo stesso articolo stabilito.",
-      "requirement_ids": [
-        "workplace_injury_all"
-      ]
-    },
-    {
-      "id": "domestic_violence_leave",
-      "variant": "extra_three_months",
-      "clause": "2025 renewal, initiatives for victims of gender violence",
-      "text": 4,
-      "page": 10,
-      "quote": "diritto ad astenersi dal lavoro per motivi connessi al percorso di protezione per un periodo retribuito ulteriore di tre mesi",
-      "requirement_ids": [
-        "domestic_violence_leave_extra_three_months"
-      ]
-    },
-    {
-      "id": "military_recall",
-      "variant": "statutory_treatment",
-      "clause": "Art. 37 c. 2",
-      "text": 3,
-      "page": 64,
-      "quote": "Il richiamo alle armi non risolve il rapporto di lavoro, ed il lavoratore ha diritto, oltre che alla conservazione del posto, al trattamento previsto dalle disposizioni in vigore all'atto del richiamo.",
-      "requirement_ids": [
-        "military_recall_statutory_treatment"
-      ]
-    },
-    {
-      "id": "unpaid_leave",
-      "variant": "public_union_office_service_credit",
-      "clause": "Art. 64",
-      "text": 3,
-      "page": 94,
-      "quote": "Durante l'aspettativa non compete retribuzione alcuna, mentre decorre l'anzianità (non però agli effetti della tredicesima mensilità e del godimento delle ferie), fino ad una durata massima di 2 anni, prolungata a 3",
-      "requirement_ids": [
-        "unpaid_public_union_office_service_credit"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "renewal_prior_minimum",
-      "clause": "Art. 17 c. 3, 2023 renewal",
-      "text": 1,
-      "page": 15,
-      "quote": "] 1.493,30 1.529,25 1.566,80",
-      "requirement_ids": [
-        "base_salary_renewal_prior_minimum"
-      ]
-    },
-    {
       "id": "working_time",
       "variant": "rotating_shift_annual_days",
       "clause": "Art. 8 par. A, 2025 renewal",
@@ -1109,6 +1109,17 @@
       "quote": "Nelle situazioni di organizzazione dell’attività lavorativa continuativamente programmata per 17 o più turni settimanali",
       "requirement_ids": [
         "working_time_rotating_shift_annual_days"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "all",
+      "clause": "Art. 38 cc. 4-5",
+      "text": 0,
+      "page": 44,
+      "quote": "mentre a lui compete il trattamento dallo stesso articolo stabilito.",
+      "requirement_ids": [
+        "workplace_injury_all"
       ]
     }
   ],

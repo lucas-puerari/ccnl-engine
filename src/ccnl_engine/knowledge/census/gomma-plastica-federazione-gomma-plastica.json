@@ -1324,6 +1324,22 @@
       "remediation": ""
     },
     {
+      "id": "termination_notice_death_indemnity",
+      "institute": "termination_notice",
+      "variant": "death_indemnity",
+      "source": {
+        "document_id": "cnel-b371-138012",
+        "section": "Art. 58, PDF p. 88; Art. 56, PDF p. 86"
+      },
+      "discriminant": "death receives indemnity in place of dismissal notice and TFR",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_rubber_death_text.py::test_death_pays_full_notice_indemnity_and_separate_tfr"
+      ]
+    },
+    {
       "id": "termination_notice_e_over_10_dismissal",
       "institute": "termination_notice",
       "variant": "e_over_10_dismissal",
