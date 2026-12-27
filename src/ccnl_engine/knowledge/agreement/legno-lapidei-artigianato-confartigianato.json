@@ -1140,7 +1140,7 @@
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
         "independence": "same_process",
-        "scope": "2024 signed renewal art. 54(21) PDF p. 4, checked 2026-12-27T12:52:25+01:00",
+        "scope": "2014 signed arts. 45/45 bis pp. 42–45 and 2024 renewal art. 54(21) p. 4; timing checked 2026-12-27T17:15:28+01:00",
         "checked": [
           "parameters.seniority_increments",
           "apprenticeship"
@@ -1152,7 +1152,7 @@
           }
         ],
         "findings": [
-          "DECLARED READING: retain the earlier service of an ongoing apprentice, so a January 2024 hire earns EUR 8 monthly from the first biennium in January 2026; EUR 96 more in 2026 than starting service only in 2025.",
+          "DECLARED READING: retain earlier apprenticeship service, but arts. 45/45 bis defer pay until the month after the first biennium: for a 1 January 2024 hire, first EUR 8 in February 2026, eleven monthly payments = EUR 88 through December (not EUR 96); starting the count only in 2025 would defer payment until February 2027.",
           "Checked: EUR 8 per apprentice step from 1 January 2025 including apprentices already in training."
         ],
         "outcome": "flagged"
@@ -2562,11 +2562,11 @@
                 "section": "Art. 54, comma 21, rinnovo 5 marzo 2024",
                 "quote": "A decorrere dal 1° gennaio 2025 gli apprendisti anche con rapporto in corso, hanno diritto agli scatti di anzianità che vengono maturati ed erogati con le stesse modalità dei lavoratori qualificati. L’importo dello scatto di anzianità maturato durante il periodo di apprendistato è di 8 euro."
               },
-              "transformation": "DECLARED READING: apprentices already training on 1 January 2025 retain their service toward a two-year step, including service before 2025; a step that actually matures from that day pays EUR 8, not any previously excluded step. An apprentice hired 1 January 2024 reaches the first two-year step in January 2026 and receives EUR 8 per month. Counting only service from 2025 would postpone the payment until January 2027, costing EUR 96 over 2026 at wood D.",
+              "transformation": "DECLARED READING: ongoing apprentices retain service before 2025 toward a two-year step; a step maturing after 1 January 2025 pays EUR 8, not any previously excluded step. A 1 January 2024 hire completes the biennium in January 2026 but is first paid February under signed arts. 45/45 bis ('dal primo mese immediatamente successivo'), EUR 8 x eleven months = EUR 88 in 2026; starting the count only in 2025 would defer the first payment to February 2027.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
-                "extraction_timestamp": "2026-12-27T12:52:25+01:00",
+                "extraction_timestamp": "2026-12-27T17:15:28+01:00",
                 "verified_by": "gpt-6-sol",
                 "verified_at": "2026-12-27T12:52:25+01:00",
                 "verification_status": "verified",
@@ -9249,7 +9249,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "6f898244219b3b0fc8384ffda359c4483d9dfe079188ea1159555a6a4d8229a8",
+    "source_hash": "accdb11d4ffeea8d0cdc9841482c04c5498b0ba27111ca633e6ca2beae20029d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
