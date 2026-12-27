@@ -1424,6 +1424,27 @@
           "The signed 15 March 2024 tables print the 29 February 2024 pre-tranche minima. Wood D: EUR 1,494.71 artisan / EUR 1,505.71 PMI; stone 5: EUR 1,573.71 artisan / EUR 1,584.71 PMI. First tranche adds EUR 55 to each. The renewal signed in 2024 does not itself qualify for the tax window restricted to agreements signed in 2025-2026."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-stone-permit-source",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Stone ROL January deadline, checked 2026-12-27 14:53 CET",
+        "checked": [
+          "work_rules.subsector_rules.lapidei.leave_rules.permit_deadline.provenance"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "Stone art. 27 bis PDF p. 31 states the 16-hour deadline; common art. 36 PDF p. 36 states the abolished-holiday deadline. Wood art. 37 is not a stone source."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -7960,7 +7981,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "e09bd03790cc3ea87d1c1faf2ffa1443c5cb46f4388393f6f731659bb99b5cdd",
+    "source_hash": "284ee6fd6684c9927e1d1ac1b649c1a7819af47c4ef05bd06fba1ee344f39984",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10192,10 +10213,10 @@
                   "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
                 },
                 "page": "31, 36",
-                "section": "Arts. 27 bis, 36 and 37: January settlement",
-                "quote": "qualora ciò non avvenga decadranno e saranno pagati con la retribuzione globale di fatto in atto al momento della loro scadenza. [Art. 27 bis] La parte eventualmente non utilizzata sarà direttamente retribuita al lavoratore entro il 31 gennaio dell’anno successivo. [Art. 37] nel caso essi non siano del tutto o in parte utilizzati saranno direttamente retribuiti al lavoratore entro il 31 gennaio dell’anno successivo oppure gestiti secondo quanto previsto dall’art 34"
+                "section": "Arts. 27 bis and 36: stone ROL and abolished holidays",
+                "quote": "La parte eventualmente non utilizzata sarà direttamente retribuita al lavoratore entro il 31 gennaio dell'anno successivo. [Art. 36] qualora ciò non avvenga decadranno e saranno pagati con la retribuzione globale di fatto in atto al momento della loro scadenza."
               },
-              "transformation": "The four abolished-holiday groups and the 16 sector-specific hours are carried into January and paid at that month’s hourly retribuzione globale di fatto if not used. Wood art. 37 also offers the art. 34 bank as an alternative; this case requires a separately recorded banking choice and is left open under the bank row.",
+              "transformation": "Stone art. 27 bis carries 16 ROL hours until January for settlement, and common art. 36 carries 32 abolished-holiday hours until January. Wood art. 37 and its optional bank do not apply to stone.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
