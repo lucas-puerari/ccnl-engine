@@ -905,7 +905,7 @@
       "calculation": "paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 43 par. A lett. a, 2020 base, PDF p. 75: \"un giorno di permesso retribuito per oghi\". Approved paid exam days preserve monthly pay; no extra wage. The scan reads \"oghi\" for \"ogni\". Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
+      "remediation": "Art. 43 par. A lett. a, 2020 base, PDF p. 75: \"un giorno di permesso retribuito per oghi\". The same letter continues: \"Per gli esami di diploma universitario e di laurea, i giorni di permesso retribuiti sono elevati a 4 (quattro)\". An ordinary university exam gives one paid day, a diploma universitario or laurea exam FOUR paid days, not one. Approved paid exam days preserve monthly pay; no extra wage. The scan reads \"oghi\" for \"ogni\". Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "parental_leave_hourly_groups",
