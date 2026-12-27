@@ -2009,6 +2009,23 @@
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2018_and_2022_one_off_on_exit"
       ],
       "remediation": "2022 renewal Art. 44 PDF pp. 7-8: \"Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150 euro.\" EUR 75 paid twice, with 70% for apprentices; worked fractions counted favourably as full months. The remaining EUR 75 is advanced at resignation or dismissal."
+    },
+    {
+      "id": "una_tantum_2024",
+      "institute": "una_tantum",
+      "variant": "2024",
+      "source": {
+        "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+        "section": "Nuovo art. 44, PDF p. 7"
+      },
+      "discriminant": "2024",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.una_tantum",
+      "calculation": "una_tantum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2024_one_off_wood_and_stone"
+      ],
+      "remediation": "2024 renewal art. 44 PDF p. 7: \"L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024.\" EUR 65 each, apprentice EUR 45.50. Engine excludes the EUR 130 from TFR; hypothetical EUR 9.63 if included."
     }
   ]
 }

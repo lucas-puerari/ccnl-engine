@@ -1529,6 +1529,31 @@
           "2022 art. 44 pays the remaining EUR 75 installment upon either resignation or dismissal even before the later installment month."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-one-off-2024",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2024 art. 44 one-off, checked 2026-12-27T15:07:03+01:00",
+        "checked": [
+          "parameters.una_tantum[2024] installments, eligibility, apprentice share"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+            "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+          },
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+            "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+          }
+        ],
+        "findings": [
+          "EUR 130 is paid as EUR 65 in April and May; the 15 March 2024 signed tables p. 2 exclude it from TFR, although the OCR misreads the abbreviation. The covered period is a declared reading."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -2562,75 +2587,229 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "cnel-151126-legno-lapidei-2022",
-                "title": "Rinnovo CCNL Area Legno Lapidei, 3 maggio 2022 (CNEL 151126)",
+                "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+                "title": "Rinnovo Area Legno Lapidei 5 marzo 2024",
                 "kind": "cnel",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
-                "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
+                "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+                "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
               },
               "page": "7",
-              "section": "Art. 44, una tantum",
-              "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150 euro."
+              "section": "Nuovo art. 44 Salario Minimo Contrattuale Nazionale",
+              "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 130 euro. L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024."
             },
-            "transformation": "The vacancy period is the renewal effective date to the month before its first wage tranche. DECLARED READING: a fraction of a worked month counts as a whole month; half an installment per month is EUR 1.88.",
+            "transformation": "DECLARED READING: the vacancy begins January 2023 and ends February 2024; any worked fraction counts as a month. One month earns EUR 4.64 of an installment.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-27T14:56:39+01:00",
+              "extraction_timestamp": "2026-12-27T15:07:03+01:00",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-27T14:56:39+01:00",
+              "verified_at": "2026-12-27T15:07:03+01:00",
               "verification_status": "verified",
-              "review_id": "2026-12-27-ai-wood-stone-one-off-2022"
+              "review_id": "2026-12-27-ai-wood-stone-one-off-2024"
             }
           },
           "part_time": {
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "cnel-151126-legno-lapidei-2022",
-                "title": "Rinnovo CCNL Area Legno Lapidei, 3 maggio 2022 (CNEL 151126)",
+                "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+                "title": "Rinnovo Area Legno Lapidei 5 marzo 2024",
                 "kind": "cnel",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
-                "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
+                "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+                "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
               },
               "page": "7",
-              "section": "Art. 44, una tantum",
-              "quote": "L'importo di \"una tantum\" sarà inoltre ridotto proporzionalmente per | casi di servizio militare, assenza facoltativa \"post-partum\", part-time, sospensioni per mancanza dilavoro concordate."
+              "section": "Nuovo art. 44 Salario Minimo Contrattuale Nazionale",
+              "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 130 euro. L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024."
             },
-            "transformation": "Part time reduces the full-time installment by contractual hours / 40. Unpaid covered months are stated by the caller.",
+            "transformation": "The clause explicitly reduces the payment proportionally for part-time and agreed suspension; the caller states reduced months.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-27T14:56:39+01:00",
+              "extraction_timestamp": "2026-12-27T15:07:03+01:00",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-27T14:56:39+01:00",
+              "verified_at": "2026-12-27T15:07:03+01:00",
               "verification_status": "verified",
-              "review_id": "2026-12-27-ai-wood-stone-one-off-2022"
+              "review_id": "2026-12-27-ai-wood-stone-one-off-2024"
             }
           },
           "taxation": {
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "cnel-151126-legno-lapidei-2022",
-                "title": "Rinnovo CCNL Area Legno Lapidei, 3 maggio 2022 (CNEL 151126)",
+                "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+                "title": "Rinnovo Area Legno Lapidei 5 marzo 2024",
                 "kind": "cnel",
-                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
-                "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
+                "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+                "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
               },
-              "page": "8",
-              "section": "Art. 44, una tantum",
-              "quote": "L'una tantum è esclusa dalla base di calcolo del t.f.r."
+              "page": "7",
+              "section": "Nuovo art. 44 Salario Minimo Contrattuale Nazionale",
+              "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 130 euro. L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024."
             },
-            "transformation": "The wage refers to earlier covered months and is excluded from TFR; the tax engine separates arrears by tax year.",
+            "transformation": "The 2024 renewal does not prescribe a tax mechanism; use the existing one-off taxation handling.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-27T14:56:39+01:00",
+              "extraction_timestamp": "2026-12-27T15:07:03+01:00",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-27T14:56:39+01:00",
+              "verified_at": "2026-12-27T15:07:03+01:00",
               "verification_status": "verified",
-              "review_id": "2026-12-27-ai-wood-stone-one-off-2022"
+              "review_id": "2026-12-27-ai-wood-stone-one-off-2024"
+            }
+          }
+        }
+      },
+      {
+        "code": "UT_2024",
+        "covers_from": "2023-01-01",
+        "covers_until": "2024-02-29",
+        "month_min_days": 1,
+        "in_service_on": "2024-03-05",
+        "apprentice_share": "0.70",
+        "paid_on_exit": true,
+        "period_reductions": true,
+        "installments": [
+          {
+            "paid_in": "2024-04-01",
+            "amounts": {
+              "AS": "65.00",
+              "A": "65.00",
+              "B": "65.00",
+              "CS": "65.00",
+              "C": "65.00",
+              "D": "65.00",
+              "E": "65.00",
+              "F": "65.00",
+              "1": "65.00",
+              "2": "65.00",
+              "3": "65.00",
+              "4": "65.00",
+              "5": "65.00",
+              "6": "65.00",
+              "7": "65.00"
+            }
+          },
+          {
+            "paid_in": "2024-05-01",
+            "amounts": {
+              "AS": "65.00",
+              "A": "65.00",
+              "B": "65.00",
+              "CS": "65.00",
+              "C": "65.00",
+              "D": "65.00",
+              "E": "65.00",
+              "F": "65.00",
+              "1": "65.00",
+              "2": "65.00",
+              "3": "65.00",
+              "4": "65.00",
+              "5": "65.00",
+              "6": "65.00",
+              "7": "65.00"
+            }
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+              "title": "Rinnovo Area Legno Lapidei 5 marzo 2024",
+              "kind": "cnel",
+              "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+              "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+            },
+            "page": "7",
+            "section": "Nuovo art. 44 Salario Minimo Contrattuale Nazionale",
+            "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 130 euro. L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024."
+          },
+          "transformation": "EUR 130 is two EUR 65 payments in April and May 2024; apprentices receive 70%, EUR 45.50 each. Reduce for caller-stated military service, part-time and agreed work suspension. DECLARED READING: the 2022 renewal expires at the end of 2022, so the vacancy starts January 2023 and ends February 2024; any worked fraction counts as one month. One month earns EUR 4.64 of an installment. The signed 15 March tables p. 2 say the payment is excluded from TFR (OCR reads \"thin.\"); the engine excludes EUR 130 from the TFR base, equivalent to EUR 9.63 of TFR at a full-time level if included. The tables also direct payment on resignation or dismissal; advance a remaining installment on exit.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T15:07:03+01:00",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T15:07:03+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-wood-stone-one-off-2024"
+          }
+        },
+        "readings": {
+          "months": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+                "title": "Rinnovo Area Legno Lapidei 5 marzo 2024",
+                "kind": "cnel",
+                "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+                "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+              },
+              "page": "7",
+              "section": "Nuovo art. 44 Salario Minimo Contrattuale Nazionale",
+              "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 130 euro. L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024."
+            },
+            "transformation": "DECLARED READING: the vacancy begins January 2023 and ends February 2024; any worked fraction counts as a month. One month earns EUR 4.64 of an installment.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T15:07:03+01:00",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T15:07:03+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-wood-stone-one-off-2024"
+            }
+          },
+          "part_time": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+                "title": "Rinnovo Area Legno Lapidei 5 marzo 2024",
+                "kind": "cnel",
+                "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+                "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+              },
+              "page": "7",
+              "section": "Nuovo art. 44 Salario Minimo Contrattuale Nazionale",
+              "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 130 euro. L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024."
+            },
+            "transformation": "The clause explicitly reduces the payment proportionally for part-time and agreed suspension; the caller states reduced months.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T15:07:03+01:00",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T15:07:03+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-wood-stone-one-off-2024"
+            }
+          },
+          "taxation": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+                "title": "Rinnovo Area Legno Lapidei 5 marzo 2024",
+                "kind": "cnel",
+                "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+                "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+              },
+              "page": "7",
+              "section": "Nuovo art. 44 Salario Minimo Contrattuale Nazionale",
+              "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 130 euro. L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024."
+            },
+            "transformation": "The 2024 renewal does not prescribe a tax mechanism; use the existing one-off taxation handling.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T15:07:03+01:00",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T15:07:03+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-wood-stone-one-off-2024"
             }
           }
         }
@@ -8375,7 +8554,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "22ebe194d62c39d5e128f340ffebbb22cd735e626f10140ad5200b5dbc621b75",
+    "source_hash": "591fde36e07238c73c13a6bf90440a93dd9c68f1d138534e36537e1a950a9e13",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

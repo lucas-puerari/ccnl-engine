@@ -1359,6 +1359,17 @@
       "requirement_ids": [
         "una_tantum_2022"
       ]
+    },
+    {
+      "id": "una_tantum",
+      "variant": "2024",
+      "clause": "Nuovo art. 44",
+      "text": 1,
+      "page": 7,
+      "quote": "interessato, pari a 130 euro.",
+      "requirement_ids": [
+        "una_tantum_2024"
+      ]
     }
   ],
   "exclusions": [
@@ -1577,22 +1588,6 @@
       "page": 4,
       "quote": "L'azienda è tenuta a dare evidenza della quota di versamento alla Bilateralità (EBNA-FSBA) e a San.Arti. nel cedolino paga mensile.",
       "reason": "Payslip display procedure; actual contribution obligations separately inventoried."
-    },
-    {
-      "institute": "y2024_lump_sum",
-      "clause": "Nuovo art. 44",
-      "text": 1,
-      "page": 7,
-      "quote": "la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024.",
-      "reason": "Both 2024 lump-sum instalments already paid before 2026."
-    },
-    {
-      "institute": "y2024_lump_sum_detail",
-      "clause": "Nuovo art. 44",
-      "text": 2,
-      "page": 2,
-      "quote": "L'una tantum\" è esclusa dalla base di calcolo del t.f.r.",
-      "reason": "2024-only lump sum, expired for 2026-27."
     },
     {
       "institute": "duplicate_tables",

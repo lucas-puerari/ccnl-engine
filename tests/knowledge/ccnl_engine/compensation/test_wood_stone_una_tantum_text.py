@@ -1,4 +1,4 @@
-"""2018 and 2022 signed renewals, Art. 44, one-off wage installments.
+"""2018, 2022 and 2024 signed renewals, Art. 44, one-off wage installments.
 
 The 2022 renewal PDF pp. 7-8 grants EUR 150 in two equal payments,
 July and October 2022, at 70% for an apprentice; 2018 PDF pp. 26-27
@@ -84,6 +84,20 @@ def test_2018_one_off_wood_and_stone() -> None:
         assert _paid(2018, 5, sector, level) == Decimal(0)
         assert _paid(2018, 4, sector, level, apprentice=True) == Decimal("52.50")
         assert _paid(2018, 4, sector, level, start=date(2018, 2, 28)) == Decimal("2.88")
+
+
+def test_2024_one_off_wood_and_stone() -> None:
+    """2024 renewal art. 44 p. 7: EUR 130 / 2 = EUR 65, 70% = EUR 45.50."""
+    for sector, level in (("legno", "D"), ("lapidei", "5")):
+        assert _paid(2024, 4, sector, level) == Decimal(65)
+        assert _paid(2024, 5, sector, level) == Decimal(65)
+        assert _paid(2024, 6, sector, level) == Decimal(0)
+        assert _paid(2024, 4, sector, level, apprentice=True) == Decimal("45.50")
+        assert _paid(2024, 4, sector, level, start=date(2024, 2, 29)) == Decimal("4.64")
+    assert _paid(2024, 4, "legno", "D", start=date(2024, 3, 6)) == Decimal(0)
+    assert _paid(
+        2024, 4, "lapidei", "5", ended=date(2024, 4, 20), kind=RunKind.TERMINATION
+    ) == Decimal(130)
 
 
 def test_2018_and_2022_one_off_on_exit() -> None:
