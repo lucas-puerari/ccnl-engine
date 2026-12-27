@@ -1000,9 +1000,11 @@
       "discriminant": "cumulation",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 12 c. 9 variant cumulation and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_sunday_rest_text.py::test_sunday_shift_premiums_are_additive"
+      ],
+      "remediation": ""
     },
     {
       "id": "shift_work_day_night",
@@ -1241,9 +1243,11 @@
       "discriminant": "work",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 12 c. 4 variant work and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_sunday_rest_text.py::test_ordinary_sunday_with_a_different_weekly_rest"
+      ],
+      "remediation": ""
     },
     {
       "id": "termination_notice_e_over_10_dismissal",
