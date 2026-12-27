@@ -614,6 +614,29 @@
           "Seven national minima and the 24-month fixed increments agree with tables 1 and art. 34; 169 hours and 26 days are printed in art. 31. Art. 35 specifies 15 December and 10 August, previously missing. The accrual year of the fourteenth is not expressly specified."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-hours",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Checked at 2026-12-27T10:52:24+01:00. Arts. 19-25, pp. 26-31: hours, bank, leave and national holidays.",
+        "checked": [
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.leave_rules.default_annual_days",
+          "work_rules.sunday_holidays.holidays"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "The signed text pays only the overtime premium immediately when an hour is banked; 30 working days of holiday leave yearly; 4 November is working, but its celebration on the first Sunday of November pays one daily quota. The closed list does not include 4 October."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -1827,7 +1850,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "be507ed2364a283aa35007c494c7f51a044638629c0daaf5dbf5890ff2a24484",
+    "source_hash": "9223fe7d5806388e8371514560b9b145741df89d00ecd19aa03eaa923f92d0bd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2164,7 +2187,32 @@
             }
           }
         }
-      ]
+      ],
+      "overtime_bank_share": "1",
+      "overtime_bank_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "27",
+          "section": "Art. 20 - Lavoro straordinario, festivo, notturno",
+          "quote": "optare per il percepimento delle sole maggiorazioni previste, maturando correlativamente il diritto a riposi compensativi delle prestazioni effettuate"
+        },
+        "transformation": "Pay the full premium immediately when the worker banks the ordinary hour, and bank the hour; if the rest cannot be taken pay the ordinary hour as well.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T10:52:24+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "unverified"
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -2206,18 +2254,24 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-agricoltura-impiegati-2022",
-            "title": "CCNL Agricoltura Impiegati e Quadri (Confagricoltura) 2022-2025",
-            "kind": "tabella_retributiva",
-            "url": "https://www.contratticcnl.it/ccnl/a021/"
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
           },
-          "section": "Art. ferie — 30 giorni lavorativi annui"
+          "page": "29",
+          "section": "Art. 23 - Ferie",
+          "quote": "L’impiegato ha diritto, per ogni anno di servizio prestato presso la stessa azienda - compreso il primo- a un periodo di ferie retribuite di giorni 30 lavorativi"
         },
+        "transformation": "Thirty paid working days every year, prorated in twelfths on termination.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T10:52:24+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "unverified"
         }
       }
     },
@@ -3017,22 +3071,23 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-quadri-impiegati-agricoli-2024-2027",
-            "title": "CCNL quadri e impiegati agricoli 2024-2027",
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
             "kind": "associazione",
             "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
             "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
           },
           "page": "28",
-          "section": "art. 22, ex giornate festive, lett. a)",
-          "quote": "a) per la festività nazionale del 4 novembre la cui celebrazione è stata spostata alla prima domenica di novembre, si applicherà il trattamento previsto dalla citata legge n. 90 del 31/3/1954 per il caso di feste nazionali coincidenti con la domenica come stabilito dal precedente 3° comma, punto 1). Pertanto il 4 novembre è una giornata lavorativa a tutti gli effetti;"
+          "section": "Art. 22 - Giorni festivi - festività nazionali e infrasettimanali",
+          "quote": "Qualora la festività ricorra nel giorno di domenica, spetterà agli impiegati una ulteriore retribuzione corrispondente all’aliquota giornaliera; per la festività nazionale del 4 novembre la cui celebrazione è stata spostata alla prima domenica di novembre, si applicherà il trattamento previsto"
         },
-        "transformation": "L'art. 22, punto 1, riconosce un'ulteriore aliquota giornaliera per le festività nazionali della lettera a) cadenti di domenica: 25 aprile, 1° maggio e 2 giugno. La lettera a) sulle ex giornate festive applica lo stesso trattamento alla celebrazione del 4 novembre, spostata alla prima domenica di novembre (11-04). Il testo non specifica un divisore per questa aliquota.",
+        "transformation": "The three national holidays on a Sunday and the first Sunday in November pay one additional daily rate. The 4th of November itself is a working day. The closed list excludes 4 October.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-14T00:00:00Z",
-          "effective_from": "2024-01-01",
+          "extraction_timestamp": "2026-12-27T10:52:24+01:00",
+          "effective_from": "2024-07-01",
           "verification_status": "unverified"
         }
       }
