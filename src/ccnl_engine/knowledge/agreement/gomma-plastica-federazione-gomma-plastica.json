@@ -1344,6 +1344,28 @@
           "The premiums of regular shifts averaged over the preceding twelve months enter holidays, ferie, 13th, sickness, injury, and additional rest. EUR 100 stated monthly average enters a full 13th and a whole month of sickness at level I."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-under-sixteen",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T15:44:29+01:00 with signed base Art. 2 c. 10, PDF p. 22.",
+        "checked": [
+          "work_rules.leave_rules.entitlement_tiers",
+          "census.annual_leave_apprentice_under_16"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Thirty calendar days convert to 150/7 working days on a five-day week, rather than thirty working days; at level I the extra 10/7 days over four weeks are approximately EUR 106.67."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -5380,7 +5402,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "79c704fe043e862423baa3e042ef4e2b5ebc031f8dee049628d982105dc11968",
+    "source_hash": "d417e4509c73f0e1dceb341eceeeba257ad8daa184bf9f9a6e7a49995742c429",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7647,6 +7669,11 @@
           "annual_days": "25"
         },
         {
+          "service_months_min": 0,
+          "annual_days": "21.42857142857142857142857143",
+          "role": "apprendista_sotto_16_anni"
+        },
+        {
           "service_months_min": 121,
           "annual_days": "25",
           "role": "gruppi_1_2"
@@ -7666,7 +7693,7 @@
           "section": "Art. 16 c. 1",
           "quote": "A) per i lavoratori di cui ai Gruppi 1) e 2) dell’art. 4 — 4 settimane (pari a 20 giorni lavorativi) per anzianità fino a 10 anni; — 5 settimane (pari a 25 giorni lavorativi) per anzianità oltre 10 anni. B) per i lavoratori di cui al Gruppo 3) dell’art. 4 — 4 settimane (pari a 20 giorni lavorativi) per anzianità fino a 18 anni; — 5 settimane (pari a 25 giorni lavorativi) per anzianità oltre 18 anni."
         },
-        "transformation": "Twenty working days until the qualifying seniority: groups 1 and 2 earn 25 from month 121, group 3 from month 217. The caller supplies the group as a role; legacy hires retain their separately modelled 2.5-day supplement. Five extra days at level I are EUR 373.35 at 1614.73 / (173 / 8). The under-16 calendar-day exception remains open.",
+        "transformation": "Twenty working days until the qualifying seniority: groups 1 and 2 earn 25 from month 121, group 3 from month 217. The caller supplies the group as a role; legacy hires retain their separately modelled 2.5-day supplement. Five extra days at level I are EUR 373.35 at 1614.73 / (173 / 8). DECLARED READING: the under-16 exception in Art. 2 c. 10 (p. 22), 'La durata delle ferie è di 30 giorni di calendario per gli apprendisti di età inferiore a 16 anni', is 30 * 5 / 7 = 150/7 working days on a five-day week. The caller states the under-16 role; at level I the extra 10/7 days over 20 days are about EUR 106.67.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",

@@ -13,9 +13,12 @@
       "discriminant": "apprentice_under_16",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed base Art. 2 c. 10, PDF p. 22: 'La durata delle ferie è di 30 giorni di calendario per gli apprendisti di età inferiore a 16 anni'. The existing working-day annual leave tier cannot represent 30 calendar days. Implement a calendar-day entitlement gated by apprentice age and test the 16th-birthday boundary; do not convert 30 calendar days to 30 working days."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_rubber_under_sixteen_text.py::test_apprentice_calendar_days_are_converted_to_working_days[younger-than-sixteen]",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_under_sixteen_text.py::test_apprentice_calendar_days_are_converted_to_working_days[sixteen-or-older]"
+      ],
+      "remediation": "DECLARED READING: Signed base Art. 2 c. 10, PDF p. 22: 'La durata delle ferie è di 30 giorni di calendario per gli apprendisti di età inferiore a 16 anni'. For a five-day working week, 30 * 5 / 7 = 150/7 working days. The caller must state the under-16 role; the engine does not derive the birthday from date of birth."
     },
     {
       "id": "annual_leave_category_seniority",
