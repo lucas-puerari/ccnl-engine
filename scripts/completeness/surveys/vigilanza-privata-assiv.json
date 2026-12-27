@@ -1139,6 +1139,17 @@
       "requirement_ids": [
         "one_off_2013_historical"
       ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "renewal_minimum_before_all_levels",
+      "clause": "2023 signed GPG salary table; 2024 signed replacement",
+      "text": 6,
+      "page": 38,
+      "quote": "4 1328,88 1353,88 1378,88 1398,88 1418,88",
+      "requirement_ids": [
+        "base_salary_renewal_minimum_before_all_levels"
+      ]
     }
   ],
   "exclusions": [

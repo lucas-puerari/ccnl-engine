@@ -2117,6 +2117,34 @@
         "limitations": [],
         "rules": []
       }
+    },
+    {
+      "id": "base_salary_renewal_minimum_before_all_levels",
+      "institute": "base_salary",
+      "variant": "renewal_minimum_before_all_levels",
+      "source": {
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "section": "VIGILANZA PRIVATA, Paga Conglobata 01/06/23, p. 38; 2024 replacement p. 2"
+      },
+      "discriminant": "renewal_minimum_before_all_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.renewals",
+      "calculation": "Five-percent substitute tax on the level-specific increase against the last signed pre-renewal minimum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[6-1108.06-242.38-12.12]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[5-1261.87-188.57-9.43]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[4-1328.88-200.00-10.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[3-1483.31-240.00-12.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[2-1660.38-285.71-14.29]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[1-1772.60-314.29-15.71]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[Q-2049.03-385.71-19.29]"
+      ],
+      "remediation": "Recheck the signed 2023 p. 38 baseline and the 2024 p. 2 replacement when amended.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
     }
   ]
 }
