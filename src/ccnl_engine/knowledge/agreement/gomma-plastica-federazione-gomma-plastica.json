@@ -1098,6 +1098,28 @@
           "The signed 2023 table column Dal 1/4/2025 gives the prior minimum before the 2026 tranche. At level I the minimum moves from EUR 1,566.80 to EUR 1,614.73, a EUR 47.93 increment. The OCR reads the level glyph I as ] and F as È; row amounts agree with the previously verified 2025 periods."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-group-three-leave",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T15:20:19+01:00 with signed base Art. 16 c. 1, PDF pp. 41-42.",
+        "checked": [
+          "work_rules.leave_rules.entitlement_tiers.1",
+          "work_rules.leave_rules.provenance"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Group 3 reaches 25 working days only after 18 years, at month 217. The 10-year threshold for groups 1 and 2 is still open; the shared tier is not enough. At level I five days are EUR 1,614.73 * 5 / (173 / 8) = EUR 373.35."
+        ],
+        "outcome": "partially_corrected"
       }
     ]
   },
@@ -5134,7 +5156,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "174dc6e9511c83c7475b736328bdf7e870ed432ee846dd52719cfdfaf1fab063",
+    "source_hash": "278b5534ecadb264f0bece2a53101906bbd89b1ee2328bfbd19a4e6aff91e995",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7395,6 +7417,10 @@
         {
           "service_months_min": 0,
           "annual_days": "20"
+        },
+        {
+          "service_months_min": 217,
+          "annual_days": "25"
         }
       ],
       "provenance": {
@@ -7409,18 +7435,18 @@
           },
           "page": "41-42",
           "section": "Art. 16 c. 1",
-          "quote": "4 settimane (pari a 20 giorni lavorativi) per anzianità fino a 10 anni;"
+          "quote": "A) per i lavoratori di cui ai Gruppi 1) e 2) dell’art. 4 — 4 settimane (pari a 20 giorni lavorativi) per anzianità fino a 10 anni; — 5 settimane (pari a 25 giorni lavorativi) per anzianità oltre 10 anni. B) per i lavoratori di cui al Gruppo 3) dell’art. 4 — 4 settimane (pari a 20 giorni lavorativi) per anzianità fino a 18 anni; — 5 settimane (pari a 25 giorni lavorativi) per anzianità oltre 18 anni."
         },
-        "transformation": "Baseline is 20 working days. The group- and seniority-specific 25 and 27.5 days remain open and must not be certified as implemented.",
+        "transformation": "Twenty working days are the baseline. For group 3, five weeks (25 working days) start after 18 completed years, meaning from month 217. This general tier also correctly pays group 1 and 2 workers after 18 years; their earlier 25-day threshold (after 10 years) remains open, as does the 30-calendar-day entitlement for apprentices under 16. The pre-1996 group 1 and 2 exception is handled separately by the hire cohort.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
           "extraction_timestamp": "2026-12-27T14:23:42+01:00",
           "effective_from": "2020-09-16",
           "verified_by": "gpt-6-sol",
-          "verified_at": "2026-12-27T14:23:42+01:00",
+          "verified_at": "2026-12-27T15:20:19+01:00",
           "verification_status": "verified",
-          "review_id": "2026-12-27-ai-rubber-leave-maternity"
+          "review_id": "2026-12-27-ai-rubber-group-three-leave"
         }
       },
       "banked_overtime": {

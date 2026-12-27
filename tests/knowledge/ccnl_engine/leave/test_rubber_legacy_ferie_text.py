@@ -3,7 +3,7 @@
 An employee hired before 31 March 1996 who has completed 18 years
 keeps five weeks plus 2.5 days, or 27.5 working days a year. A January
 2026 accrual is 27.5/12 days; a 31 March 1996 hire does not qualify.
-The ordinary twenty days give 20/12 days for the same month.
+A group 3 worker with over 18 years of service gets 25/12 days for the same month.
 """
 
 from datetime import date
@@ -26,8 +26,8 @@ pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
     ("hire_date", "roles", "days"),
     [
         (date(1996, 3, 30), frozenset({"gruppi_1_2"}), "27.5"),
-        (date(1996, 3, 31), frozenset({"gruppi_1_2"}), "20"),
-        (date(1996, 3, 30), frozenset(), "20"),
+        (date(1996, 3, 31), frozenset({"gruppi_1_2"}), "25"),
+        (date(1996, 3, 30), frozenset(), "25"),
     ],
     ids=["legacy-group", "hired-on-cutoff", "other-group"],
 )
@@ -53,6 +53,34 @@ def test_legacy_entitlement_accrues_in_january(
         if balance.bucket is LeaveBucket.FERIE
     )
     assert Decimal(ferie.accrued_twelfths) == Decimal(days)
+
+
+@pytest.mark.parametrize(
+    ("hire_date", "expected"),
+    [(date(2008, 1, 1), "20"), (date(2007, 12, 1), "25")],
+)
+def test_group_three_five_weeks_only_after_eighteen_years(
+    hire_date: date, expected: str
+) -> None:
+    """Art. 16 c. 1 B, base PDF p. 42: over 18 years means month 217."""
+    employment = Employment(
+        ccnl_id="gomma-plastica-federazione-gomma-plastica",
+        level_code="I",
+        seniority=SeniorityFact.since(hire_date, SenioritySource.EMPLOYER_RECORDS),
+        employment_period=EmploymentPeriod(hire_date, None),
+        roles=frozenset({"gruppo_3"}),
+        tfr_fund=no_tfr_fund(2026),
+        tfr_treasury_fund=False,
+        contract_type=Permanent(),
+        pension_fund=NoPensionFund(),
+    )
+    result = regular_period(employment=employment)
+    (ferie,) = (
+        balance
+        for balance in result.closing_state.accrual.leave.balances
+        if balance.bucket is LeaveBucket.FERIE
+    )
+    assert Decimal(ferie.accrued_twelfths) == Decimal(expected)
 
 
 def test_legacy_group_receives_unused_ferie_on_exit() -> None:
