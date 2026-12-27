@@ -8,7 +8,9 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-__all__ = ["EventPay", "SicknessEvent"]
+from ccnl_engine.sickness.event.year.models import YearBandPay
+
+__all__ = ["EventPay", "SicknessEvent", "YearBandPay"]
 
 
 class SicknessEvent(BaseModel):
