@@ -1,5 +1,7 @@
 """Compensation, allowance, and level models for CCNL contracts."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from typing import Self
@@ -212,8 +214,7 @@ class CCNLParameters(BaseModel):
 class Level(BaseModel):
     """A single classification level (*livello di inquadramento*).
 
-    ``base_salary`` is the contractual minimum, not complete pay; individual
-    elements and role floors belong in the calculated pay chain.
+    The ``base_salary`` minimum excludes individual pay and role floors.
 
     Attributes:
         code, order, description: Code (``"D3"``), rank (1 = lowest), name.
@@ -229,9 +230,8 @@ class Level(BaseModel):
             as assegno ad personam (Igiene ambientale Q, February 2026).
         base_salary_by_subsector, subsectors: Sub-sector pay and eligibility.
         default_subsector: Level material if unstated; otherwise absent.
-        absent_subsectors: Sub-sectors whose table does not print the level,
-            a run of theirs rejected (Tessile-moda artigianato verbale of 22
-            July 2024: no 6s for chimica, ceramica and occhialeria).
+        absent_subsectors: Sub-sectors whose table does not print the level;
+            a run of theirs is rejected (Tessile-moda artigianato, July 2024).
         base_salary_by_cohort, class_tables: Hired-worker or seniority-class tables.
         transition_to, transition_after_months, transition_hire_bands,
             transition_by, transition_apprentice_months: Entry promotion; an
