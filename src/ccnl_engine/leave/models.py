@@ -209,9 +209,15 @@ class LeaveRules(BaseModel):
             ``default_annual_days``.
         """
         current = [t for t in self.entitlement_tiers if t.in_force(day)]
-        held = [t.annual_days for t in current if roles and t.role in roles]
+        held = [
+            t
+            for t in current
+            if roles
+            and t.role in roles
+            and t.service_months_min <= (service_months or 0)
+        ]
         if held:
-            return max(held)
+            return max(held, key=lambda t: t.service_months_min).annual_days
         if service_months is None:
             return self.default_annual_days
         general = [t for t in current if t.role is None]

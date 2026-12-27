@@ -83,6 +83,43 @@ def test_group_three_five_weeks_only_after_eighteen_years(
     assert Decimal(ferie.accrued_twelfths) == Decimal(expected)
 
 
+@pytest.mark.parametrize(
+    ("hire_date", "roles", "expected"),
+    [
+        (date(2016, 1, 1), frozenset({"gruppi_1_2"}), "20"),
+        (date(2015, 12, 1), frozenset({"gruppi_1_2"}), "25"),
+        (date(2015, 12, 1), frozenset({"gruppo_3"}), "20"),
+        (date(2007, 12, 1), frozenset({"gruppi_1_2"}), "25"),
+    ],
+)
+def test_group_one_two_get_five_weeks_after_ten_years(
+    hire_date: date, roles: frozenset[str], expected: str
+) -> None:
+    """Base Art. 16 c. 1, PDF p. 42: groups 1/2 cross at month 121.
+
+    Five additional days at level I: 1614.73 * 5 / (173 / 8) = EUR 373.35.
+    Group 3 crosses only at month 217, and not at month 121.
+    """
+    employment = Employment(
+        ccnl_id="gomma-plastica-federazione-gomma-plastica",
+        level_code="I",
+        seniority=SeniorityFact.since(hire_date, SenioritySource.EMPLOYER_RECORDS),
+        employment_period=EmploymentPeriod(hire_date, None),
+        roles=roles,
+        tfr_fund=no_tfr_fund(2026),
+        tfr_treasury_fund=False,
+        contract_type=Permanent(),
+        pension_fund=NoPensionFund(),
+    )
+    result = regular_period(employment=employment)
+    (ferie,) = (
+        balance
+        for balance in result.closing_state.accrual.leave.balances
+        if balance.bucket is LeaveBucket.FERIE
+    )
+    assert Decimal(ferie.accrued_twelfths) == Decimal(expected)
+
+
 def test_legacy_group_receives_unused_ferie_on_exit() -> None:
     """Art. 16 c. 9 and Norma transitoria, pp. 42-43.
 

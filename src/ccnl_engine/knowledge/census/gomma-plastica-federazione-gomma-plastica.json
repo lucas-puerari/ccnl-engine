@@ -28,9 +28,13 @@
       "discriminant": "category_seniority",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed base Art. 16 c. 1, PDF p. 42: 'A) per i lavoratori di cui ai Gruppi 1) e 2) [...] 5 settimane (pari a 25 giorni lavorativi) per anzianità oltre 10 anni. B) per i lavoratori di cui al Gruppo 3) [...] 5 settimane (pari a 25 giorni lavorativi) per anzianità oltre 18 anni.' The group 3 217-month threshold now passes tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_group_three_five_weeks_only_after_eighteen_years; this row remains absent because groups 1 and 2 still need the 121-month threshold. The existing role-tier selection ignores service_months_min for held roles; correct and test that before closing this row."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_group_one_two_get_five_weeks_after_ten_years[hire_date0-roles0-20]",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_group_one_two_get_five_weeks_after_ten_years[hire_date1-roles1-25]",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_group_one_two_get_five_weeks_after_ten_years[hire_date2-roles2-20]",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_group_one_two_get_five_weeks_after_ten_years[hire_date3-roles3-25]"
+      ]
     },
     {
       "id": "annual_leave_termination_and_cohort",
