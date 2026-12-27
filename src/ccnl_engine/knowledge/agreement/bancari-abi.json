@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "69319b53a91a8a3f473d1602087bd0977182dc8de7637016431cbc7a99ae3c98",
+    "source_hash": "692fb03ab1d72ed1684767e8088640f29b814c4f2bcaaf70beab593a35de40db",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4401,6 +4401,31 @@
         ],
         "findings": [
           "Signed art. 60 c. 12 p. 155 specifies full months served and 1/360 annual salary per unused day. Hiring fractions count under c. 2 on p. 153, but the available month-credit mechanism does not distinguish hiring from exit."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-audit-81-120",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.part_time_apprentice_min_25h",
+          "census.seniority_apprentice_half",
+          "census.termination_notice_apprentice_end",
+          "census.on_call_standby",
+          "census.base_salary_precautionary_suspension"
+        ],
+        "scope": "Signed coordinated pages 81-120 audited at 2026-12-27T17:09:29+01:00; five stale citations replaced and open clauses flagged.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Apprentice half-seniority, 25-hour floor and one-month ending indemnity remain uncomputed. On-call pay is EUR 30.68 per day with EUR 13.95 floor; precautionary suspension keeps full wages. Other missing clauses are listed in audit.md."
         ],
         "outcome": "flagged"
       }

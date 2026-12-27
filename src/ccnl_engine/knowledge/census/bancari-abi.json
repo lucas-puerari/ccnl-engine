@@ -326,15 +326,15 @@
       "institute": "base_salary",
       "variant": "precautionary_suspension",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 46 comma 7"
+        "document_id": "cnel-221747",
+        "section": "Art. 46 c. 7, signed PDF p. 119"
       },
       "discriminant": "precautionary_suspension",
       "rule": "ccnl/bancari-abi:base_salary",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Preserve full pay and service during precautionary removal. Add variant-specific test."
+      "remediation": "Art. 46 c. 7, signed PDF p. 119: \"conserva, per il periodo relativo, il diritto all’intero trattamento economico\". Keep full wages and service during precautionary removal; no test yet."
     },
     {
       "id": "base_salary_probation_employer_month_end",
@@ -1198,15 +1198,15 @@
       "institute": "on_call",
       "variant": "standby",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 44"
+        "document_id": "cnel-221747",
+        "section": "Art. 44 c. 2, signed PDF p. 116"
       },
       "discriminant": "standby",
       "rule": "ccnl/bancari-abi:on_call",
       "calculation": "on_call",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay EUR 30.68 per 24h with EUR 13.95 floor and intervention transport; test."
+      "remediation": "Art. 44 c. 2, signed PDF p. 116: \"€ 30,68 ragguagliate ad una reperibilità per 24 ore, con un minimo di € 13,95\". Compute 30.68 per 24h with 13.95 floor; no test yet."
     },
     {
       "id": "overtime_bank_first_50",
@@ -1396,15 +1396,15 @@
       "institute": "part_time",
       "variant": "apprentice_min_25h",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 36 comma 4, minimum part-time apprenticeship hours"
+        "document_id": "cnel-221747",
+        "section": "Art. 36 c. 4, signed PDF p. 86"
       },
       "discriminant": "apprentice_min_25h",
       "rule": "ccnl/bancari-abi:part_time",
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Reject or flag part-time apprentice schedules below 25 weekly hours before calculating proportional apprentice pay; test 24 and 25-hour schedules."
+      "remediation": "Art. 36 c. 4, signed PDF p. 86: \"il rapporto non può avere durata inferiore a 25 ore settimanali\". Enforce 25 weekly hours for part-time apprentices; no test yet."
     },
     {
       "id": "part_time_areas_weekly_limits",
@@ -2028,15 +2028,15 @@
       "institute": "seniority",
       "variant": "apprentice_half",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 36 comma 5"
+        "document_id": "cnel-221747",
+        "section": "Art. 36 c. 5, signed PDF p. 86"
       },
       "discriminant": "apprentice_half",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Count apprenticeship fully for service, half for seniority increments and automatismi. Add variant-specific test."
+      "remediation": "Art. 36 c. 5, signed PDF p. 86: \"limitatamente alla metà, per la maturazione degli scatti di anzianità e degli automatismi\". At conversion, count half apprentice service toward steps; no test yet."
     },
     {
       "id": "seniority_increments_annex_table",
@@ -2619,15 +2619,15 @@
       "institute": "termination_notice",
       "variant": "apprentice_end",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 36 comma 8"
+        "document_id": "cnel-221747",
+        "section": "Art. 36 c. 8, signed PDF p. 90"
       },
       "discriminant": "apprentice_end",
       "rule": "ccnl/bancari-abi:termination_notice",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay substitute for one month notice when employer ends apprenticeship. Add variant-specific test."
+      "remediation": "Art. 36 c. 8, signed PDF p. 90: \"un preavviso di un mese, da riconoscersi tramite la corrispondente indennità sostitutiva\". Employer termination at apprenticeship end owes one month indemnity; no test yet."
     },
     {
       "id": "termination_notice_death",
