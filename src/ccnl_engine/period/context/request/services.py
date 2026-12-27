@@ -108,9 +108,7 @@ def _with_training_frozen(
 
 
 def _remember_completion(ctx: RunContext, completed: Apprentice | None) -> RunContext:
-    """Keep the original contract for the decision and the contributions.
-
-    Apprentice rates continue for twelve months after training.
+    """Keep apprentice decisions and twelve months of post-training rates.
 
     Returns:
         The context with the original apprentice when training has ended.
