@@ -1226,6 +1226,17 @@
       "requirement_ids": [
         "unpaid_leave_rehabilitation"
       ]
+    },
+    {
+      "id": "renewal_minimum",
+      "variant": "2024_pre_tranche",
+      "clause": "Nuovo Art. 44, retr. tabellare",
+      "text": 2,
+      "page": 2,
+      "quote": "D 1494,71 55 1549,71",
+      "requirement_ids": [
+        "renewal_2024_pre_tranche_minima"
+      ]
     }
   ],
   "exclusions": [

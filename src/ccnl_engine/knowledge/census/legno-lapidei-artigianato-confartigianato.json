@@ -1817,6 +1817,26 @@
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_rehabilitation_leave_does_not_accrue_ferie[lapidei-5]"
       ],
       "remediation": null
+    },
+    {
+      "id": "renewal_2024_pre_tranche_minima",
+      "institute": "renewal_minimum",
+      "variant": "2024_pre_tranche",
+      "source": {
+        "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+        "section": "Nuovo Art. 44, pre-renewal tabular minima PDF pp. 2, 5, 7, 10"
+      },
+      "discriminant": "sector and level before the first tranche",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.renewals",
+      "calculation": "renewal_minimum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_renewal_text.py::test_renewal_keeps_the_minimum_before_the_first_tranche[D-legno-1494.71-1549.71]",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_renewal_text.py::test_renewal_keeps_the_minimum_before_the_first_tranche[5-lapidei-1573.71-1628.71]",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_renewal_text.py::test_renewal_keeps_the_minimum_before_the_first_tranche[D-pmi-1505.71-1560.71]",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_renewal_text.py::test_renewal_keeps_the_minimum_before_the_first_tranche[5-pmi-1584.71-1639.71]"
+      ],
+      "remediation": ""
     }
   ]
 }

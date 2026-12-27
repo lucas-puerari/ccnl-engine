@@ -1402,6 +1402,28 @@
           "Stone sector override had lost shared art. 41 ferie accrual and termination settlement; a full month of certified unpaid rehabilitation leave does not accrue ferie in either sector."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-renewal-minima",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2024 first tranche artisan and PMI tabular minima before renewal (reviewed 2026-12-27T14:34:47+01:00)",
+        "checked": [
+          "parameters.renewals[0].minimum_before",
+          "parameters.renewals[0].minimum_before_by_subsector"
+        ],
+        "sources": [
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+            "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+          }
+        ],
+        "findings": [
+          "The signed 15 March 2024 tables print the 29 February 2024 pre-tranche minima. Wood D: EUR 1,494.71 artisan / EUR 1,505.71 PMI; stone 5: EUR 1,573.71 artisan / EUR 1,584.71 PMI. First tranche adds EUR 55 to each. The renewal signed in 2024 does not itself qualify for the tax window restricted to agreements signed in 2025-2026."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -2128,6 +2150,74 @@
             "verification_status": "verified",
             "review_id": "2026-12-27-ai-wood-stone-pension"
           }
+        }
+      }
+    ],
+    "renewals": [
+      {
+        "signed_on": "2024-03-05",
+        "tables_from": "2024-03-01",
+        "source": {
+          "source_document": {
+            "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+            "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+            "kind": "associazione",
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+            "published_on": "2024-03-21",
+            "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+          },
+          "page": "2-5",
+          "section": "Nuovo Art. 44 Salario Minimo Contrattuale Nazionale, Retribuzione tabellare - Imprese Artigiane",
+          "quote": "D 1494,71 55 1549,71"
+        },
+        "minimum_before": {
+          "AS": "2033.54",
+          "A": "1895.44",
+          "B": "1732.57",
+          "CS": "1657.27",
+          "C": "1581.22",
+          "D": "1494.71",
+          "E": "1415.50",
+          "F": "1329.97",
+          "1": "2135.77",
+          "2": "2002.42",
+          "3": "1743.75",
+          "4": "1635.27",
+          "5": "1573.71",
+          "6": "1501.31",
+          "7": "1395.75"
+        },
+        "minimum_before_by_subsector": {
+          "pmi": {
+            "AS": "2048.50",
+            "A": "1909.40",
+            "B": "1745.34",
+            "CS": "1669.48",
+            "C": "1592.85",
+            "D": "1505.71",
+            "E": "1425.91",
+            "F": "1339.76",
+            "1": "2150.70",
+            "2": "2016.41",
+            "3": "1755.94",
+            "4": "1646.70",
+            "5": "1584.71",
+            "6": "1511.80",
+            "7": "1405.51"
+          }
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+            "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+            "kind": "associazione",
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+            "published_on": "2024-03-21",
+            "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+          },
+          "page": "2, 5, 7, 10",
+          "section": "Retribuzione tabellare - Imprese Artigiane e Piccole e Medie Imprese, column Tabellare al 29/02/2024",
+          "quote": "D 1494,71 55 1549,71; 5 1573,71 55 1628,71; D 1505,71 55 1560,71; 5 1584,71 55 1639,71"
         }
       }
     ]
@@ -7870,7 +7960,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "7ba3a9d494d01c0480181576879645977d6bf3ef77ce90b3dd843a9ee4d694c7",
+    "source_hash": "d5fa2ebd336866ad8933fbfc2aae61d9c93dc0446b4d697ff966da3487fe6754",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
