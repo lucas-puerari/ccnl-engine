@@ -247,15 +247,17 @@
       "institute": "base_salary",
       "variant": "higher_level_substitution",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 106 comma 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 106 c. 3, signed PDF p. 252"
       },
       "discriminant": "higher_level_substitution",
-      "rule": "ccnl/bancari-abi:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay substitution rate pending level promotion. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_substitution_text.py::test_a_substitute_receives_the_higher_table_during_the_assignment"
+      ],
+      "remediation": "Signed art. 106 c. 3, PDF p. 252: \"deve essere corrisposto per il periodo della sostituzione ... l’assegno contrattuale inerente al livello superiore\". Seven April weekdays at 3A1 instead of 1e2A add EUR 83.64. This row covers pay during an expressly assigned substitution only; automatic level vesting under c. 1-2 is not established by this scenario."
     },
     {
       "id": "base_salary_hourly_divisor",

@@ -1909,7 +1909,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "7543136b2a5096aa2fc7f5be7251bdd766718324c8787f64d621987f2b118eb2",
+    "source_hash": "b98ef12e4a4100f4b100d6bb9ba5377d73a55c2ed62030f13684a4a188c15fcd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5340,6 +5340,27 @@
           "An actual cash shortfall may be recovered only after the worker is heard. The signed text gives no fixed amount, so the new row is open rather than computing a default deduction."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-substitution-pay",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.base_salary_higher_level_substitution"
+        ],
+        "scope": "Compared the substitution pay for an expressly assigned higher level with art. 106 c. 3 at 2026-12-27T18:50:24+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Seven substituted April weekdays raise pay by EUR 83.64 at the sampled levels; level vesting remains untested."
+        ],
+        "outcome": "verified"
       }
     ]
   }

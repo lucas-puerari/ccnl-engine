@@ -191,10 +191,10 @@
     {
       "id": "base_salary",
       "variant": "higher_level_substitution",
-      "clause": "Art. 106 comma 3",
-      "text": 0,
-      "page": 144,
-      "quote": "l’assegno contrattuale inerente al livello superiore corrispondente ai\n              compiti",
+      "clause": "Art. 106 c. 3",
+      "text": 5,
+      "page": 252,
+      "quote": "deve essere corrisposto per il periodo della sostituzione",
       "requirement_ids": [
         "base_salary_higher_level_substitution"
       ]
