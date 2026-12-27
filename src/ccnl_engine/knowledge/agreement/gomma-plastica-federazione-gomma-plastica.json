@@ -921,6 +921,27 @@
           "An ordered relocation with family pays one whole month; without family half; reimbursement of actual expenses requires actual cost facts."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-exclusive-guard",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T14:31:55+01:00 with signed base Art. 11 c. 6, PDF p. 37, and Art. 12 c. 4 n. 5, PDF p. 37.",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands.GP_GUARDIANO_ESCLUSIVAMENTE_NOTTURNO"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "A guard working nights exclusively receives five cents per day regardless of the 8/9/10-hour schedule; a day is represented by a shift event."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -4932,7 +4953,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "85c332f20ff6bb243fc33ce7839bbfd19b45dee53f6de4b040b4ae162ce5076b",
+    "source_hash": "b4a8711f8fb885621062e1da91ba0eafc89dbecea798a863dbb6b139907f638e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6719,6 +6740,50 @@
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
             }
           }
+        },
+        {
+          "code": "GP_GUARDIANO_ESCLUSIVAMENTE_NOTTURNO",
+          "description": "Exclusive night guard: extra EUR 0.05 for one day worked",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.05"
+              }
+            ]
+          },
+          "per_shift": true,
+          "added": true,
+          "role": "guardiano_esclusivamente_notturno",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "37",
+              "section": "Art. 11 c. 6",
+              "quote": "Ai guardiani che prestano servizio esclusivamente notturno, fermo restando quanto sopra previsto, viene riconosciuta una maggiore paga di € 0,05 giornaliere per i vari orari (8, 9, 10 ore)."
+            },
+            "transformation": "A guard who works exclusively nights receives EUR 0.05 for each day worked, added to the applicable ordinary night premium. A single night shift event represents one worked day of 8, 9 or 10 hours; the event must state the exclusive-night-guard role. Two events on the same calendar day would each pay EUR 0.05 and remain unsupported by this representation.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T14:31:55+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T14:31:55+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-exclusive-guard"
+            }
+          },
+          "hours_paid_apart": false
         }
       ],
       "overtime_bank_share": "1",

@@ -548,9 +548,11 @@
       "discriminant": "guards",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 11 c. 6 variant guards and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_guard_text.py::test_guard_exclusive_night_adds_five_cents_per_day"
+      ],
+      "remediation": ""
     },
     {
       "id": "overtime_discontinuous",
