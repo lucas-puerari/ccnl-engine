@@ -90,9 +90,11 @@
       "discriminant": "hourly_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.hourly_divisor",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_minima_text.py::test_hourly_divisor_from_article_18"
+      ],
+      "remediation": "Art. 18, signed 2020 base, PDF p. 45: \"Per tutti i lavoratori la retribuzione oraria si ottiene dividendo la retribuzione mensile per 173.\" Divide monthly pay by 173. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "base_salary_late_arrival",
@@ -120,9 +122,12 @@
       "discriminant": "level and effective date",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_minima_text.py::test_signed_level_f_minimum[2026]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_minima_text.py::test_signed_level_f_minimum[2027]"
+      ],
+      "remediation": "Signed minimum table PDF p. 1: \"F          2.021,12            2.081,12\". Monthly F minimum effective January 2026 and April 2027, respectively. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf sha256 8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d."
     },
     {
       "id": "base_salary_partial_month",
@@ -182,9 +187,9 @@
       "discriminant": "production_i_to_h",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 4 c. 17 for base_salary_production_i_to_h with variant-specific calculation and collected pytest test."
+      "remediation": "Art. 4, par. C c. 17, 2025 renewal, PDF p. 26: \"saranno inquadrati al livello H dopo il superamento del periodo di prova\". The employer changes the recorded classification after probation; monthly pay then uses the H table. No separate wage item. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf sha256 0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316."
     },
     {
       "id": "base_salary_quadro_allowance",
@@ -611,9 +616,9 @@
       "discriminant": "donated_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 8 cc. 25-31 variant donated_hours and collect specific test."
+      "remediation": "Art. 8 cc. 25-31, 2023 renewal, PDF p. 13: \"Le quote cedibili sono quelle maturate per le quali non sia stata già versata la contribuzione previdenziale e sono cedute al loro valore lordo nominale\". Voluntary donation under an employer agreement, not a new pay rate; beneficiary paid leave is supplied as approved paid hours. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf sha256 64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573."
     },
     {
       "id": "paid_leave_fund_assembly",
@@ -626,9 +631,9 @@
       "discriminant": "elected pension-fund assembly member and attendance",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement one paid day for fund assembly attendance with specific pytest scenario."
+      "remediation": "Titolo III, permessi per i componenti dell’Assemblea c. 9, 2020 base, PDF p. 13: \"fino ad un giorno di permesso retribuito per partecipare all'Assemblea.\". One approved paid absence for a monthly-paid member; no extra wage or automatic event. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "paid_leave_marrow_donor_extended",
@@ -686,9 +691,9 @@
       "discriminant": "safety_representatives_2023",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 41 c. 11 variant safety_representatives_2023 and collect specific test."
+      "remediation": "Art. 41 c. 11, 2023 renewal, PDF p. 18: \"ciascun componente la RLSSA ha\". The yearly paid absence ceiling is administered by the employer; approved absence preserves monthly pay without an extra supplement. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf sha256 64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573."
     },
     {
       "id": "paid_leave_school_exams",
@@ -701,9 +706,9 @@
       "discriminant": "school_exams",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 43 par. A variant school_exams and collect specific test."
+      "remediation": "Art. 43 par. A lett. b, 2020 base, PDF p. 75: \"tanti giorni di permesso retribuito quanti sono\". Approved paid exam days preserve monthly pay; no separate payroll rate. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "paid_leave_study_150_hours",
@@ -716,9 +721,9 @@
       "discriminant": "study_150_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 43 par. B variant study_150_hours and collect specific test."
+      "remediation": "Art. 43 par. B, 2020 base, PDF p. 76: \"permessi retribuiti nella misura massima di 150 ore triennali pro-capite\". Approved paid study hours preserve monthly pay; attendance and collective three-year cap are administered by the employer. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "paid_leave_union_assembly",
@@ -731,9 +736,9 @@
       "discriminant": "union_assembly",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 61 cc. 8-10 variant union_assembly and collect specific test."
+      "remediation": "Art. 61 cc. 8-10, 2020 base, PDF p. 91: \"compensate con la retribuzione che ciascun lavoratore\". Approved assembly hours replace ordinary paid time, not an additional wage item. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "paid_leave_union_officers",
@@ -746,9 +751,9 @@
       "discriminant": "union_officers",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 63 cc. 1-3 variant union_officers and collect specific test."
+      "remediation": "Art. 63 cc. 1-3, 2020 base, PDF p. 92: \"Tali permessi sono retribuiti fino ad un massimo di 56 ore all'anno\". Approved officer leave preserves monthly wages; the yearly leave ceiling is not a new pay component. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "paid_leave_union_representatives",
@@ -761,9 +766,9 @@
       "discriminant": "union_representatives",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 60 cc. 10-12 variant union_representatives and collect specific test."
+      "remediation": "Art. 60 cc. 10-12, 2020 base, PDF p. 90: \"permessi retribuiti per un monte ore annuo di 1,5 ore per dipendente\". The collective annual paid-time pool is allocated by the employer; approved hours preserve monthly wages. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "paid_leave_university_exam",
@@ -776,9 +781,9 @@
       "discriminant": "university_exam",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 43 c. 3 variant university_exam and collect specific test."
+      "remediation": "Art. 43 par. A lett. a, 2020 base, PDF p. 75: \"un giorno di permesso retribuito per oghi\". Approved paid exam days preserve monthly pay; no extra wage. The scan reads \"oghi\" for \"ogni\". Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "parental_leave_hourly_groups",
@@ -1366,9 +1371,9 @@
       "discriminant": "apprentice",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#apprenticeship",
       "calculation": "src/ccnl_engine: worker_category",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "remediation": "Art. 2, par. A, 2025 renewal, PDF p. 19: \"L'inquadramento dell’apprendista non potrà essere inferiore per più di due livelli\". The hiring level and target qualification are employer inputs; the rule limits placement, not a payroll calculation. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf sha256 0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316."
     },
     {
       "id": "worker_category_group_qualifications",
@@ -1396,9 +1401,9 @@
       "discriminant": "shift_17_18_21",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "working_hours",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 8 c. 3 for working_hours_shift_17_18_21 with variant-specific calculation and collected pytest test."
+      "remediation": "Art. 8 c. 3, 2025 renewal, PDF p. 29: \"il normale orario annuo dei lavoratori turnisti interessati è pari al seguente numero di giornate lavorative di 8 ore ciascuna\". Annual scheduling of shifts, not a monthly wage supplement; actual shifts and paid days are payroll inputs. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf sha256 0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316."
     },
     {
       "id": "workplace_injury_all",

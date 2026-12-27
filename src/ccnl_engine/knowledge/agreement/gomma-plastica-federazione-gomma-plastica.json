@@ -64,7 +64,7 @@
       },
       {
         "kind": "source",
-        "text": "HOURLY DIVISOR 173 derived from the standard formula (40h/week x 52 / 12 = 173.33 rounded to 173); secondary sources (contratticcnl.it, fiscoetasse.com) confirm the 40h week but the contractual clause was not retrieved directly."
+        "text": "HOURLY DIVISOR: signed base Art. 18, PDF p. 45: 'Per tutti i lavoratori la retribuzione oraria si ottiene dividendo la retribuzione mensile per 173.' The divisor is contractual, not a rounded weekly-hours estimate."
       },
       {
         "kind": "info",
@@ -539,6 +539,42 @@
         ],
         "findings": [
           "The hours of the month were not countable without the day: 8 hours by the clause. An absence of hours was refused."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-rubber-minimum-hour",
+        "date": "2026-12-27T13:26:38+0100",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Signed base Art. 18 PDF p. 45 and signed minimum table PDF p. 1; reviewed census applicability of classification, scheduling and paid absence clauses.",
+        "checked": [
+          "parameters.hourly_divisor.periods[0].value",
+          "levels.F.base_salary 2026-01-01 and 2027-04-01",
+          "census: worker_category_apprentice, base_salary_production_i_to_h, working_hours_shift_17_18_21, paid_leave_donated_hours, paid_leave_fund_assembly, paid_leave_safety_representatives_2023, paid_leave_school_exams, paid_leave_university_exam, paid_leave_study_150_hours, paid_leave_union_representatives, paid_leave_union_assembly, paid_leave_union_officers"
+        ],
+        "outcome": "verified",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
+            "sha256": "8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+            "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+          }
+        ],
+        "findings": [
+          "At F, the 2026 monthly minimum is EUR 2021.12, the 2027 minimum is EUR 2081.12 and the monthly-to-hourly divisor is 173.",
+          "Reviewed paid absence clauses preserve ordinary pay rather than create additional monthly wage items; placement and shift planning depend on employer inputs."
         ]
       }
     ]
@@ -3590,7 +3626,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "a01cd2cc13630f65ffdf2ad106ab3470544f4cfe6d3fda9a3a15652bf6df85b8",
+    "source_hash": "7c472c6e777a65d14f3ac22e8046dc29dca1a2b8b19e8a1d0b6e60929e46581e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
