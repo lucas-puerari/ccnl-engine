@@ -10,8 +10,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine import EmployerProfile, Headcount
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import WorkerCategory
 from tests.knowledge.ccnl_engine.employment.builders import commercio_run
 
@@ -44,7 +44,9 @@ def _printed(column: int, table: dict[str, tuple[str, str]]) -> dict[str, Decima
 
 def _actual(day: date, table: dict[str, tuple[str, str]]) -> dict[str, Decimal]:
     agreement = load_ccnl(_ID)
-    return {code: agreement.level_by_code(code).base_salary.value_at(day) for code in table}
+    return {
+        code: agreement.level_by_code(code).base_salary.value_at(day) for code in table
+    }
 
 
 _WOOD_PMI = {
@@ -79,7 +81,10 @@ def test_stone_pmi_2026() -> None:
     agreement = load_ccnl(_ID)
     for index, day in enumerate((date(2026, 1, 1), date(2026, 10, 1))):
         assert {
-            code: agreement.level_by_code(code).base_salary_by_subsector["pmi"].value_at(day)
+            code: agreement
+            .level_by_code(code)
+            .base_salary_by_subsector["pmi"]
+            .value_at(day)
             for code in _STONE_PMI
         } == _printed(index, _STONE_PMI)
     result = commercio_run(
@@ -88,7 +93,10 @@ def test_stone_pmi_2026() -> None:
         category=WorkerCategory.OPERAIO,
         employer=EmployerProfile(headcount=Headcount(20), subsector="pmi"),
     )
-    assert any(i.item_id.startswith("base_salary") and i.amount == Decimal("1729.71") for i in result.pay_items)
+    assert any(
+        i.item_id.startswith("base_salary") and i.amount == Decimal("1729.71")
+        for i in result.pay_items
+    )
 
 
 def test_wood_pmi_2026() -> None:
@@ -96,7 +104,10 @@ def test_wood_pmi_2026() -> None:
     agreement = load_ccnl(_ID)
     for index, day in enumerate((date(2026, 1, 1), date(2026, 10, 1))):
         assert {
-            code: agreement.level_by_code(code).base_salary_by_subsector["pmi"].value_at(day)
+            code: agreement
+            .level_by_code(code)
+            .base_salary_by_subsector["pmi"]
+            .value_at(day)
             for code in _WOOD_PMI
         } == _printed(index, _WOOD_PMI)
     result = commercio_run(
@@ -105,7 +116,10 @@ def test_wood_pmi_2026() -> None:
         category=WorkerCategory.OPERAIO,
         employer=EmployerProfile(headcount=Headcount(20), subsector="pmi"),
     )
-    assert any(i.item_id.startswith("base_salary") and i.amount == Decimal("1650.71") for i in result.pay_items)
+    assert any(
+        i.item_id.startswith("base_salary") and i.amount == Decimal("1650.71")
+        for i in result.pay_items
+    )
 
 
 def test_wood_october_2026() -> None:

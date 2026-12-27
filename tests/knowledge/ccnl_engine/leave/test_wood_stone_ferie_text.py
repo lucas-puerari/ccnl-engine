@@ -18,6 +18,7 @@ pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 def test_ferie_160_hours_at_hire_and_after_five_years() -> None:
     """The signed text promises four weeks, not a 22-day seniority tier."""
     work = load_ccnl("legno-lapidei-artigianato-confartigianato").work_rules
-    assert work is not None and work.leave_rules is not None
+    assert work is not None
+    assert work.leave_rules is not None
     for months in (0, 60, 120):
         assert work.leave_rules.annual_days(months, date(2026, 10, 1)) == Decimal(20)

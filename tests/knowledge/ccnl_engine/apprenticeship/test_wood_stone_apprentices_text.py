@@ -18,11 +18,13 @@ _ID = "legno-lapidei-artigianato-confartigianato"
 
 
 def _base(level: str, months: int, track: str, category: WorkerCategory) -> Decimal:
-    run = march_run(
-        _ID, level, category, contract=Apprentice(months, track=track)
-    )
+    run = march_run(_ID, level, category, contract=Apprentice(months, track=track))
     return sum(
-        (item.amount for item in run.pay_items if item.item_id.startswith("base_salary")),
+        (
+            item.amount
+            for item in run.pay_items
+            if item.item_id.startswith("base_salary")
+        ),
         Decimal(0),
     )
 
@@ -30,19 +32,27 @@ def _base(level: str, months: int, track: str, category: WorkerCategory) -> Deci
 def test_wood_operai_semesters() -> None:
     """Art. 56, p. 6: group 2 starts at 70%, then 75%, then 88%."""
     assert _base("D", 0, "gruppo_2_legno", WorkerCategory.OPERAIO) == Decimal("1147.80")
-    assert _base("D", 12, "gruppo_2_legno", WorkerCategory.OPERAIO) == Decimal("1229.78")
+    assert _base("D", 12, "gruppo_2_legno", WorkerCategory.OPERAIO) == Decimal(
+        "1229.78"
+    )
 
 
 def test_wood_impiegati_semesters() -> None:
     """Art. 56, p. 6: group 3's last semester stays at 95%."""
-    assert _base("E", 30, "gruppo_3_legno_impiegati", WorkerCategory.IMPIEGATO) == Decimal("1475.18")
+    assert _base(
+        "E", 30, "gruppo_3_legno_impiegati", WorkerCategory.IMPIEGATO
+    ) == Decimal("1475.18")
 
 
 def test_stone_operai_semesters() -> None:
     """Art. 56, p. 6: stone group 2 starts at 70%."""
-    assert _base("5", 0, "gruppo_2_lapidei", WorkerCategory.OPERAIO) == Decimal("1203.10")
+    assert _base("5", 0, "gruppo_2_lapidei", WorkerCategory.OPERAIO) == Decimal(
+        "1203.10"
+    )
 
 
 def test_stone_impiegati_semesters() -> None:
     """Art. 56, p. 7: stone group 3 reaches 95% in the last semester."""
-    assert _base("6", 30, "gruppo_3_lapidei_impiegati", WorkerCategory.IMPIEGATO) == Decimal("1557.66")
+    assert _base(
+        "6", 30, "gruppo_3_lapidei_impiegati", WorkerCategory.IMPIEGATO
+    ) == Decimal("1557.66")

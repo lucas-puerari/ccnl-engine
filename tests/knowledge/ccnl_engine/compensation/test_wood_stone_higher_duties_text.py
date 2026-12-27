@@ -18,7 +18,11 @@ from ccnl_engine.inputs import EmploymentPeriod
 from ccnl_engine.pay_item.models import BaseSalaryEarning
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.results import PeriodResult
-from ccnl_engine.period.services import bundled_policies, bundled_repository, calculate_period
+from ccnl_engine.period.services import (
+    bundled_policies,
+    bundled_repository,
+    calculate_period,
+)
 from ccnl_engine.run.types import PeriodId
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")

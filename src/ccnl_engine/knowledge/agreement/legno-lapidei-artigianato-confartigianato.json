@@ -700,6 +700,27 @@
           "Same semester percentages in both signed texts; distinguish clerical from manual tracks and wood from stone destination pay. Replaced an incorrect 2024 URL on the 2018-labelled stone track."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-higher-duties",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 Art. 26 PDF p. 30, temporary higher-grade pay (read 2026-12-27 11:54:00 CET)",
+        "checked": [
+          "tests/knowledge/ccnl_engine/compensation/test_wood_stone_higher_duties_text.py::test_wood_higher_duties_for_ten_working_days"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "Temporary higher duties earn the salary of the higher grade for the duration of the assignment; at wood level D, ten higher-grade working days of March 2026 add EUR 36.50 to base salary. The month_segments input already supports this."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -6029,7 +6050,7 @@
           },
           "page": "56",
           "section": "Nuovo art. 56 punto 8, Settore Escavazione e Lavorazione dei materiali Lapidei - IMPIEGATI; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 7",
-          "quote": "1° 70% 70% 73% 73% 80% 80% / 2° 70% 70% 75% 75% 88% 88% / 3° 70% 75% 80% 90% 95% 95%"
+          "quote": "1° 70% |70% |73% |73% |80% |80%"
         },
         "transformation": "Percentages of the retribuzione tabellare of the destination level by semester, the same as the Legno table; lapidei groups: 1st levels 1-3, 2nd levels 4-5 (5 years), 3rd level 6 (2 years 6 months); impiegati 3 years. For contracts signed from 13 March 2018. The signed 2018 renewal keeps these percentages; the source is the corresponding 2014 table.",
         "extraction": {
@@ -6079,9 +6100,9 @@
           },
           "page": "56",
           "section": "Nuovo art. 56 punto 8, Settore Escavazione e Lavorazione dei materiali Lapidei - IMPIEGATI; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 7",
-          "quote": "1° 70% 70% 73% 73% 80% 80% / 2° 70% 70% 75% 75% 88% 88% / 3° 70% 75% 80% 90% 95% 95%"
+          "quote": "2° 10% | 70% |75% |75% |88% |838%"
         },
-        "transformation": "Percentages of the retribuzione tabellare of the destination level by semester, the same as the Legno table; lapidei groups: 1st levels 1-3, 2nd levels 4-5 (5 years), 3rd level 6 (2 years 6 months); impiegati 3 years. For contracts signed from 13 March 2018. The signed 2018 renewal keeps these percentages; the source is the corresponding 2014 table.",
+        "transformation": "Percentages of the retribuzione tabellare of the destination level by semester, the same as the Legno table; lapidei groups: 1st levels 1-3, 2nd levels 4-5 (5 years), 3rd level 6 (2 years 6 months); impiegati 3 years. For contracts signed from 13 March 2018. The signed 2018 renewal keeps these percentages; the source is the corresponding 2014 table. DECLARED READING: the 2014 scan misreads the first and sixth percentages of group 2 as 10% and 838%; the clearly legible signed 2018 Art. 56(8), PDF p. 7, gives 70% and 88%. At stone level 5 in January 2026 the sixth semester at 88% is EUR 1512.46, not the unreadable OCR figure.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -6143,7 +6164,7 @@
           },
           "page": "56",
           "section": "Nuovo art. 56 punto 8, Settore Escavazione e Lavorazione dei materiali Lapidei - IMPIEGATI; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 7",
-          "quote": "1° 70% 70% 73% 73% 80% 80% / 2° 70% 70% 75% 75% 88% 88% / 3° 70% 75% 80% 90% 95% 95%"
+          "quote": "3° 70% |75% |80% |90% |95% |95%"
         },
         "transformation": "Percentages of the retribuzione tabellare of the destination level by semester, the same as the Legno table; lapidei groups: 1st levels 1-3, 2nd levels 4-5 (5 years), 3rd level 6 (2 years 6 months); impiegati 3 years. For contracts signed from 13 March 2018. The signed 2018 renewal keeps these percentages; the source is the corresponding 2014 table.",
         "extraction": {
@@ -6165,7 +6186,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "8e83a1897dc1f124267aa0bf1e0703d6be8b425fcfe74e3b10a7bdaa0f7177a6",
+    "source_hash": "a91e66aba33b2aff2eaf175f7d949953b77495ce352b504f8d073086e367b734",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
