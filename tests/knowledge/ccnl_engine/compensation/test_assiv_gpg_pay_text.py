@@ -8,9 +8,10 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine import PayrollRun, PeriodResult
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.events import HolidayWorkEvent, HolidayWorkKind
 from ccnl_engine.inputs import EmploymentPeriod, Weekday, WeeklyHours, WorkerCategory
-from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 
@@ -91,6 +92,34 @@ def test_the_fourteenth_pays_the_normal_month() -> None:
         employment_period=EmploymentPeriod(date(2024, 1, 1)),
     )
     assert result.period_gross == Decimal("1468.88")
+
+
+def test_the_fourteenth_at_the_last_day_of_the_year_is_whole() -> None:
+    """Art. 117 p. 81: a 30 June leaver earned all July-June ratei.
+
+    At level 4, twelve twelfths of EUR 1,468.88 is EUR 1,468.88;
+    payment is due no later than 15 July.
+    """
+    result = commercio_run(
+        month=6,
+        ccnl_id="vigilanza-privata-assiv",
+        level_code="4",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2025, 7, 1), date(2026, 6, 30)),
+    )
+    assert amounts(result, "extra_month_fourteenth") == [Decimal("1468.88")]
+    continuing = commercio_run(
+        run=PayrollRun.fourteenth(2026, 6),
+        month=6,
+        ccnl_id="vigilanza-privata-assiv",
+        level_code="4",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2025, 7, 1)),
+    )
+    assert continuing.period_gross == Decimal("1468.88")
+    day = load_ccnl("vigilanza-privata-assiv").parameters.fourteenth_payment_day
+    assert day is not None
+    assert (day.month, day.day) == (7, 15)
 
 
 def test_the_holiday_on_the_weekly_rest_day_pays_one_daily_quota() -> None:
