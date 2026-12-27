@@ -111,11 +111,15 @@
         "section": "Art. 47 c. 2"
       },
       "discriminant": "late_arrival",
-      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.absence_rules",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 47 c. 2 variant late_arrival and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_late_arrival_text.py::test_late_arrival[1-0.5]",
+        "tests/knowledge/ccnl_engine/absence/test_rubber_late_arrival_text.py::test_late_arrival[30-0.5]",
+        "tests/knowledge/ccnl_engine/absence/test_rubber_late_arrival_text.py::test_late_arrival[45-0.75]"
+      ],
+      "remediation": "Signed base Art. 47, PDF p. 80: \"Al ritardatario, il conteggio delle ore di lavoro sarà effettuato a partire da mezz'ora dopo l'orario normale di ingresso nello stabilimento, sempreché il ritardo non superi la mezz'ora stessa.\" The caller records a delay up to 30 minutes as a half-hour unpaid AbsenceEvent; over 30 minutes records actual time. At level I in January 2026 a half hour costs EUR 4.59 (EUR 1,614.73 / 176 / 2). Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "base_salary_levels_2026_2027",

@@ -104,8 +104,8 @@
       "variant": "late_arrival",
       "clause": "Art. 47 c. 2",
       "text": 0,
-      "page": 53,
-      "quote": "Al ritardatario, il conteggio delle ore di lavoro sarà effettuato a partire da mezz'ora",
+      "page": 80,
+      "quote": "Al ritardatario, il conteggio delle ore di lavoro sarà effettuato a partire da mezz'ora dopo l'orario normale di ingresso nello stabilimento, sempreché il ritardo non superi la mezz'ora stessa.",
       "requirement_ids": [
         "base_salary_late_arrival"
       ]
