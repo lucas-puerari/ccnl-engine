@@ -1958,6 +1958,23 @@
           "The signed 2014 clause prints EUR 10.42 x 12 employer contribution and EUR 25 x 13 non-contributor EAR; the signed 2022 incorporation does not state its successor amount. The reader overlooked the 2014 amount, not evidence for replacing later amounts."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-bank-settlement",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2014 signed pp. 30-35, arts. 27, 29, 29 bis, 33, 34 and 34 bis: overtime premiums converted to rest for wood and stone, and the alternative immediate-premium wood bank.",
+        "outcome": "corrected",
+        "checked": [
+          "work_rules.banked_overtime",
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.subsector_rules"
+        ],
+        "findings": [
+          "Wood night-holiday overtime is 60%, hence 1.664 rather than 1.56 credited hours with the 4% additional permit. Weekly wood 41-44 hours are at 25%, but the untiered weekday bank uses the worker-favourable 28% default: EUR 2.35 more per eight hours at D. Stone first two sixth-day hours are at 28%, but the untiered Saturday bank uses the worker-favourable 50% default: EUR 2.26 more per hour at level 5. Wood art. 34 pays premiums immediately rather than converting them; the banked flag uses art. 33 instead."
+        ],
+        "sources": []
       }
     ]
   },
@@ -9066,7 +9083,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "20bbef3198e40dac65cb7de0ddc646741e70b653e25ef042ad27ae15adb9a2b9",
+    "source_hash": "b447c131bcd63efa8b7a1997e2cbebf8e56d1653bb7831f76d4b15689a6ae3a9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10266,11 +10283,11 @@
           "section": "Art. 33, Flessibilità individuale, Settore Legno",
           "quote": "Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuite pari al 4% delle ore accumulate come previsto dal comma precedente."
         },
-        "transformation": "When the signed individual choice banks overtime and its premium, add 4% of the entire converted hours; pay the hours left at the current hourly rate. DECLARED READING: the annual account settles in December, no later than twelve months for hours accrued in the year. A weekday hour at 28% becomes 1.3312 hours; where the weekly tier pays 25%, the 28% bank credit is EUR 2.35 more per eight hours at wood D, January 2026.",
+        "transformation": "Art. 33 banks hours plus premium and adds 4% of converted hours. Art. 29 p. 32 prints 'lavoro straordinario festivo notturno 60%': a banked hour at 60% plus 4% credits 1.664 rather than 1.56 hours (EUR 0.98 per hour at wood D on EUR 1,639.71 / 174 in January 2026). DECLARED READING: settle the annual account in December, within twelve months of accumulation. The weekday default remains 28%; for hours 41-44 art. 27 instead gives 25%, and using the default gives 0.0312 more hours per hour (EUR 2.35 per eight hours at wood D); the event has no weekly tier input. Art. 34 is an alternative bank with premium paid at once.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-27T13:30:05+01:00",
+          "extraction_timestamp": "2026-12-27T16:19:26+01:00",
           "verified_by": "gpt-6-sol",
           "verified_at": "2026-12-27T13:30:05+01:00",
           "verification_status": "verified"
@@ -10507,7 +10524,7 @@
           "saturday": "1.3312",
           "night": "1.56",
           "holiday": "1.56",
-          "night_holiday": "1.56",
+          "night_holiday": "1.664",
           "supplementare": "1.144"
         },
         "in_tfr": false,
