@@ -1505,11 +1505,10 @@
           }
         ],
         "findings": [
-          "Death formerly had no matching notice band; heirs are owed the same notice indemnity as a dismissed worker.",
-          "Checked: work_rules.notice.bands causes for death; Art. 81 2014 p. 68; 2024 arts. 91 and 99 pp. 5-6."
+          "DECLARED art. 81 reading: heirs receive the applicable dismissal-band indemnity, not an independent one-month death benefit; art. 81 references statute rather than printing a formula. Alternative is no independently derivable death amount from the signed pages (EUR 0 vs EUR 1,791.84 wood D / EUR 1,875.75 stone 5). Including the thirteenth is declared (wood D EUR 1,791.84 vs EUR 1,654.01 without it). Ordinary probation, disciplinary and apprenticeship exceptions require the caller's actual status; no unconditional notice for those cases."
         ],
         "outcome": "corrected",
-        "scope": "Art. 81 p. 68 and 2024 arts. 91, 99 pp. 5-6 checked 2026-12-27T14:26:53.038726+01:00"
+        "scope": "Art. 81 p. 68 and 2024 arts. 91, 99 pp. 5-6 reread 2026-12-27T18:01:03+01:00"
       },
       {
         "id": "2026-12-27-ai-wood-stone-just-cause",
@@ -9344,7 +9343,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "923e93a11c1c12313c0526f8719b5af31fedfd69b6ca5a79d156320b5cf5ad7a",
+    "source_hash": "82d1c8c4ab9c0c5ae8fc118b717006b3c85a138d1278594881c2470f91adea8e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13959,7 +13958,7 @@
           "section": "Art. 91 (legno, operai) e art. 99 (lapidei) - Preavviso",
           "quote": "Il licenziamento dell'operaio non in prova e non ai sensi dell'articolo 90 (licenziamento per mancanze) e le dimissioni del lavoratore non in prova potranno aver luogo in qualunque giorno della settimana con un preavviso di:"
         },
-        "transformation": "Renewal of 5 March 2024, art. 91 (wood, operai, p. 5): AS, B and CS 2 months, C, D and E 1 month, F 15 days, on any day; art. 99 (stone, p. 6): levels 1 to 4 2 months, 5 and 6 1 month, 7 15 working days, the impiegati from the middle or the end of the month. CCNL of 2014, art. 86 (wood, impiegati, p. 69), unchanged: A and B 1 1/2, 2, 2 1/2 months up to 5 years, up to 10 and beyond; CS, C, D and E 1, 1 1/2, 2; from the middle or the end of the month. The same terms for either cause. AS takes the 2 months art. 91 names whatever the category; A is impiegato (classification pp. 20-21), stone 1 and 2 impiegati, stone 7 operai; the other levels hold both, so their bands name the category. Art. 81 p. 68 gives heirs the notice indemnity: one month of actual pay with the thirteenth: wood D (EUR 1,639.71 + EUR 14.296 step) x 13/12 = EUR 1,791.84 and stone 5 (EUR 1,718.71 + EUR 12.75 step) x 13/12 = EUR 1,875.75 in January 2026. A worker stating just cause in the termination input receives rather than pays the indemnity on immediate resignation; wood D operaio in January 2026 with one step receives (EUR 1,639.71 + EUR 14.296) x 13/12 = EUR 1,791.84. The agreement does not define grounds for just cause.",
+        "transformation": "Renewal of 5 March 2024, art. 91 (wood, operai, p. 5): AS, B and CS 2 months, C, D and E 1 month, F 15 days, on any day; art. 99 (stone, p. 6): levels 1 to 4 2 months, 5 and 6 1 month, 7 15 working days, the impiegati from the middle or the end of the month. CCNL of 2014, art. 86 (wood, impiegati, p. 69), unchanged: A and B 1 1/2, 2, 2 1/2 months up to 5 years, up to 10 and beyond; CS, C, D and E 1, 1 1/2, 2; from the middle or the end of the month. The same terms for either cause. AS takes the 2 months art. 91 names whatever the category; A is impiegato (classification pp. 20-21), stone 1 and 2 impiegati, stone 7 operai; the other levels hold both, so their bands name the category. DECLARED READING of art. 81 p. 68 ('in base alle disposizioni dell'art. 2122 del codice civile'): death gives heirs the applicable dismissal-band notice indemnity, not a fixed one-month death benefit; the alternative is to require external statutory adjudication and pay no separately inferred contractual death notice in this run (EUR 0 instead of EUR 1,791.84 wood D or EUR 1,875.75 stone 5). Applying ordinary notice bands to death and including the thirteenth in the indemnity base (13/12 rather than 12/12) are program readings, not an explicit death-specific formula in art. 81; ordinary probation/disciplinary and apprenticeship termination rules cannot be inferred from death. For D and stone 5 the applicable dismissal band is one month of actual pay with the thirteenth: wood D (EUR 1,639.71 + EUR 14.296 step) x 13/12 = EUR 1,791.84 and stone 5 (EUR 1,718.71 + EUR 12.75 step) x 13/12 = EUR 1,875.75 in January 2026. A worker stating just cause in the termination input receives rather than pays the indemnity on immediate resignation; wood D operaio in January 2026 with one step receives (EUR 1,639.71 + EUR 14.296) x 13/12 = EUR 1,791.84. The agreement does not define grounds for just cause.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
