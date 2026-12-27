@@ -1632,7 +1632,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/operai-agricoli-florovivaisti",
       "ruleset_version": "2026.2",
-      "source_hash": "d096ca3316ab1d75558c70d9e28d5cb11b36dcc17e24c5198be461df141e6326",
+      "source_hash": "8a60b32a62ac30a04d1fccd7d80e74cc094bfddb4a7aba70fc6520fabcef1061",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/operai-agricoli-florovivaisti.json.gz"

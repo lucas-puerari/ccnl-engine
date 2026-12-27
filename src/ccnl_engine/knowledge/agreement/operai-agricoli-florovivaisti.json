@@ -109,7 +109,7 @@
       },
       {
         "kind": "info",
-        "text": "ELEMENTO AGGIUNTIVO: from 1 January 2027 a fixed-term worker with three consecutive years of at least 150 days at the same employer has 0.4% of the salario contrattuale from the fourth (art. 54 bis, R p. 34): 3.31 on 100 hours at Area 2, 827.27. FixedTerm.qualifying_years states the years.",
+        "text": "ELEMENTO AGGIUNTIVO: from 1 January 2027 a fixed-term worker with three consecutive years of at least 150 days at the same employer has 0.4% of the salario contrattuale from the fourth (art. 54 bis, R p. 34): 3.31 on 100 hours at Area 2, 827.27. FixedTerm.qualifying_years states the years, 0 for none: from 2027 a run that does not know them is refused.",
         "capability": "base_salary"
       },
       {
@@ -153,7 +153,7 @@
       },
       {
         "kind": "info",
-        "text": "FERIE: 26 days a year for the permanent workers, a twelfth for each month of who is hired or leaves, more than fifteen days counting as one (art. 36, R p. 22). The days left at the end are paid a 26th of the month each (art. 50, R p. 29): 110.85 for one month of service at Area 2, 1,330.25 / 12. The days are 26 whatever the week the caller states. For who is under sixteen art. 36 sends to art. 23 of L. 977/1967, in force since 23 October 1999: 'non può essere inferiore a giorni 30', 20 past sixteen (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1967-10-17;977~art23!vig=). DECLARED READING: the law says days and not working days, so they are of the calendar, and the 26 of a week of six are 30.33: nothing more is due. As working days they would be four more, 99.15 a year for an apprentice at 45%."
+        "text": "FERIE: 26 days a year for the permanent workers, a twelfth for each month of who is hired or leaves, more than fifteen days counting as one (art. 36, R p. 22). The days left at the end are paid a 26th of the month each (art. 50, R p. 29): 110.85 for one month of service at Area 2, 1,330.25 / 12. The days are 26 whatever the week the caller states. For who is under sixteen art. 36 sends to art. 23 of L. 977/1967, in force since 23 October 1999: 'non può essere inferiore a giorni 30', 20 past sixteen (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1967-10-17;977~art23!vig=). DECLARED READING: the law says days and not working days, so they are of the calendar, and the 26 of a week of six are 30.33: nothing more is due. As working days they would be four more, 96.79 a year for an apprentice at 45% of 1,398.09."
       },
       {
         "kind": "info",
@@ -2005,7 +2005,7 @@
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "d096ca3316ab1d75558c70d9e28d5cb11b36dcc17e24c5198be461df141e6326",
+    "source_hash": "8a60b32a62ac30a04d1fccd7d80e74cc094bfddb4a7aba70fc6520fabcef1061",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5024,7 +5024,7 @@
         "date": "2026-12-27",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The clauses left open: the TFR paid with the month, the fixed-term workers paid as permanent, the contributo contrattuale, the ferie under sixteen, the CISOA and its 10%. Written at 01:05.",
+        "scope": "The clauses left open: the TFR paid with the month, the fixed-term workers paid as permanent, the contributo contrattuale, the ferie under sixteen, the CISOA and its 10%. Written at 01:08.",
         "independence": "same_process",
         "checked": [
           "parameters.fixed_term_pay.as_permanent",

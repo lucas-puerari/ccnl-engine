@@ -154,10 +154,11 @@ to the Fondo di Tesoreria (INPS message 1493 of 5 May 2026, par. 2.2).
 
 ## Days of CISOA of a farm worker
 
-`WeatherStopEvent`, CCNL rule `farm_stop` (Operai agricoli art. 64): each day takes a 26th off the month, the employer advances
-80% of the daily pay with the twelfths of the extra months, less 5.84%, without
-a ceiling (L. 457/1972, D.Lgs. 148/2015 art. 18 c. 2), and adds 10% of the
-contractual wage, in the INPS base. Whole days, 90 a year: `days_in_year` unstated
-is a `missing_fact` when they could be passed. `other_cause` is a stop not of the
-weather. For the weather from July to December 2026 INPS pays it, fixed-term
-workers and half days too (INPS msg. 2418/2026): the 10% alone is posted.
+`WeatherStopEvent`, CCNL rule `farm_stop` (Operai agricoli art. 64): each day
+takes a 26th off the month, the employer advances 80% of the daily pay with the
+twelfths of the extra months, less 5.84%, without a ceiling (L. 457/1972, D.Lgs.
+148/2015 art. 18 c. 2), and adds 10% of the contractual wage, in the INPS base.
+Whole days, 90 a year: `days_in_year` unstated is a `missing_fact` when they could
+be passed. `other_cause` is a stop not of the weather. For the weather from July
+to December 2026 INPS pays it, fixed-term workers and half days too (INPS msg.
+2418/2026): the 10% alone is posted.
