@@ -1094,6 +1094,28 @@
       "requirement_ids": [
         "paid_leave_termination_rol"
       ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "legno_three_hours",
+      "clause": "Art. 89",
+      "text": 0,
+      "page": 70,
+      "quote": "c) con la multa fino all'importo di tre quote orarie della retribuzione base;",
+      "requirement_ids": [
+        "disciplinary_fine_legno_three_hours"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "lapidei_three_hours",
+      "clause": "Art. 97",
+      "text": 0,
+      "page": 73,
+      "quote": "c) con la multa fino all'importo di tre quote orarie della retribuzione base;",
+      "requirement_ids": [
+        "disciplinary_fine_lapidei_three_hours"
+      ]
     }
   ],
   "exclusions": [

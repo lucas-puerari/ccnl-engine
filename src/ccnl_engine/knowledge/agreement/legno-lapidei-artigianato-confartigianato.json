@@ -1249,6 +1249,27 @@
           "Corrected the initial 26-day divisor: Art. 41 explicitly equates a ferie day to eight hours, and Art. 42 divides pay by 174. The exact equivalent divisor is 21.75; a wood D ferie day pays EUR 75.39, EUR 12.32 more than at 26."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-disciplinary-fine",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 89 p. 70 and art. 97 p. 73 checked 2026-12-27T14:12:08.326314+01:00",
+        "checked": [
+          "Three hourly shares of base salary cap each fine; suspension up to three days of work and pay in each sector."
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "Wood D January cap EUR 28.27; stone 5 EUR 29.63; fine is withheld from net pay."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -7717,7 +7738,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "4f0d42348c9569bbcf33bb5be447bca845d4fe24359080059342e23c07845f1b",
+    "source_hash": "25b0d89c8b9e66ef3d07815b20bebdeb21dd078ae22f0f8dfc73148e135ff199",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11268,7 +11289,47 @@
               }
             }
           }
-        }
+        },
+        "fine_caps": [
+          {
+            "levels": [
+              "7",
+              "6",
+              "5",
+              "4",
+              "3",
+              "2",
+              "1"
+            ],
+            "hours": "3",
+            "of_minimum": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-83-legno-lapidei-2014",
+                  "title": "CCNL Legno, arredamento, mobili ed escavazione e lavorazione lapidei, aziende artigiane, testo firmato 25 marzo 2014 (CNEL 83)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                  "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                },
+                "page": "73",
+                "section": "Art. 97 - Provvedimenti disciplinari (lapidei)",
+                "quote": "c) con la multa fino all'importo di tre quote orarie della retribuzione base;"
+              },
+              "transformation": "Cap each disciplinary fine at three hours of base salary divided by 174; the sanction withholds net pay, while a suspension of at most three days loses the corresponding pay. The two sectors have independent clauses.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-27T14:12:08.326314+01:00",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-27T14:12:08.326314+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-wood-stone-disciplinary-fine"
+              }
+            }
+          }
+        ]
       },
       "legno": {
         "home_work": {
@@ -11336,7 +11397,48 @@
               "review_id": "2026-12-27-ai-wood-stone-hazardous"
             }
           }
-        }
+        },
+        "fine_caps": [
+          {
+            "levels": [
+              "F",
+              "E",
+              "D",
+              "C",
+              "CS",
+              "B",
+              "A",
+              "AS"
+            ],
+            "hours": "3",
+            "of_minimum": true,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-83-legno-lapidei-2014",
+                  "title": "CCNL Legno, arredamento, mobili ed escavazione e lavorazione lapidei, aziende artigiane, testo firmato 25 marzo 2014 (CNEL 83)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                  "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                },
+                "page": "70",
+                "section": "Art. 89 - Provvedimenti disciplinari (legno)",
+                "quote": "c) con la multa fino all'importo di tre quote orarie della retribuzione base;"
+              },
+              "transformation": "Cap each disciplinary fine at three hours of base salary divided by 174; the sanction withholds net pay, while a suspension of at most three days loses the corresponding pay. The two sectors have independent clauses.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-27T14:12:08.326314+01:00",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-27T14:12:08.326314+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-wood-stone-disciplinary-fine"
+              }
+            }
+          }
+        ]
       }
     },
     "travel_allowance": {

@@ -1611,6 +1611,40 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_and_rol_left_at_resignation_are_paid"
       ]
+    },
+    {
+      "id": "disciplinary_fine_legno_three_hours",
+      "institute": "disciplinary_fine",
+      "variant": "legno_three_hours",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 89"
+      },
+      "discriminant": "legno_three_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.legno.fine_caps",
+      "calculation": "disciplinary_fine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_wood_stone_fine_text.py::test_fine_stops_at_three_hours_of_base_salary[legno-D-28.27]"
+      ],
+      "remediation": ""
+    },
+    {
+      "id": "disciplinary_fine_lapidei_three_hours",
+      "institute": "disciplinary_fine",
+      "variant": "lapidei_three_hours",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 97"
+      },
+      "discriminant": "lapidei_three_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.fine_caps",
+      "calculation": "disciplinary_fine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_wood_stone_fine_text.py::test_fine_stops_at_three_hours_of_base_salary[lapidei-5-29.63]"
+      ],
+      "remediation": ""
     }
   ]
 }
