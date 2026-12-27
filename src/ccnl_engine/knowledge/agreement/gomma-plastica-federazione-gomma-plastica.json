@@ -844,7 +844,7 @@
           }
         ],
         "findings": [
-          "Premium paid even on banked hours. New 2025 elastic increase premium 16%; old adjacent 40% is struck through. Declared worker-favourable liquidation for banked hours not taken by deadline."
+          "Art. 8 cc. 14-16 p. 32: 50% is the default recovery share, but 'Eventuali diverse Intese sulla percentuale di recupero' permit a different company/RSU or territorial-union agreement; caller supplies actual banked hours. For I, one overtime hour normally banks 0.5 hour (EUR 4.67 at EUR 1,614.73 / 173); a company-agreed 25% banks 0.25 hour (EUR 2.33), EUR 2.34 less rest credit, premium still paid next month. New elastic premium 16%; old struck-through 40% not effective. Declared worker-favourable payment of unused hours after deadline."
         ],
         "outcome": "corrected"
       },
@@ -6522,7 +6522,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "073d9af17304422f6e440ba45bb6a6b9fd73e9de215e40c7d90e31c62379cb38",
+    "source_hash": "9a50c2f71168f2cf84f2bc3d063006c51d8ad0d6be2651c63a4d975e51f6513e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8470,7 +8470,7 @@
           "section": "Art. 8 cc. 14-16",
           "quote": "Le ore straordinarie effettuate dal singolo lavoratore [...] saranno al 50% recuperate entro l’anno successivo a quello di effettuazione. [...] Le maggiorazioni verranno comunque corrisposte il mese successivo a quello dell’effettuazione."
         },
-        "transformation": "50% of overtime hours are recovered as rest by the end of the following year. The full premium is paid the next month, even on banked hours. DECLARED READING: leftover hours after the following December are paid at their ordinary hourly quota rather than lost (EUR 4.67 at level I in January 2026 for half an overtime hour). The event must declare the hours actually banked; it does not infer a 50% banked event automatically.",
+        "transformation": "Default: 50% of overtime hours are recovered as rest by the end of the following year; Art. 8 c. 14 expressly permits a different recovery percentage by company agreement with RSU and/or territorial unions. The full premium is paid the next month even on banked hours. DECLARED READING: leftover hours after the following December are paid at their ordinary hourly quota rather than lost (EUR 4.67 at level I in January 2026 for half an overtime hour). The event must declare hours actually banked (company percentage if agreed); it does not infer a 50% banked event automatically.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -9012,7 +9012,7 @@
             "section": "Art. 8 cc. 14-16",
             "quote": "Le ore straordinarie effettuate dal singolo lavoratore [...] saranno al 50% recuperate entro l’anno successivo a quello di effettuazione. [...] Le maggiorazioni verranno comunque corrisposte il mese successivo a quello dell’effettuazione."
           },
-          "transformation": "50% of overtime hours are recovered as rest by the end of the following year. The full premium is paid the next month, even on banked hours. DECLARED READING: leftover hours after the following December are paid at their ordinary hourly quota rather than lost (EUR 4.67 at level I in January 2026 for half an overtime hour). The event must declare the hours actually banked; it does not infer a 50% banked event automatically.",
+          "transformation": "Default: 50% of overtime hours are recovered as rest by the end of the following year; Art. 8 c. 14 expressly permits a different recovery percentage by company agreement with RSU and/or territorial unions. The full premium is paid the next month even on banked hours. DECLARED READING: leftover hours after the following December are paid at their ordinary hourly quota rather than lost (EUR 4.67 at level I in January 2026 for half an overtime hour). The event must declare hours actually banked (company percentage if agreed); it does not infer a 50% banked event automatically.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
