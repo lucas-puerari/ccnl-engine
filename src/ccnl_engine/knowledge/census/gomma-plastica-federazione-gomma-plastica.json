@@ -698,9 +698,11 @@
       "discriminant": "rol_accrual_paternity_104",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 9 c. 4 variant rol_accrual_paternity_104 and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_rol_insured_text.py::test_paternity_and_law_104_days_keep_rol_entitlement"
+      ],
+      "remediation": ""
     },
     {
       "id": "paid_leave_rol_profiles",
