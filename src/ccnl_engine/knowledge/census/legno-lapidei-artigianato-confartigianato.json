@@ -1990,7 +1990,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2018_one_off_wood_and_stone",
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2018_and_2022_one_off_on_exit"
       ],
-      "remediation": "2018 renewal Art. 44 PDF pp. 26-27: \"Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150.00 euro.\" EUR 75 paid twice, with 70% for apprentices; worked fractions counted favourably as full months. The remaining EUR 75 is advanced at resignation or dismissal."
+      "remediation": "2018 renewal Art. 44 PDF pp. 26-27: \"Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150.00 euro.\" EUR 75 paid twice, with 70% for apprentices; worked fractions counted favourably as full months. The remaining EUR 75 is advanced at resignation or dismissal. 2018 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is for the caller to deduct: up to 150.00 at a full level; no one-off-specific prior-payment input exists."
     },
     {
       "id": "una_tantum_2022",
@@ -2008,7 +2008,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2022_one_off_wood_and_stone",
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2018_and_2022_one_off_on_exit"
       ],
-      "remediation": "2022 renewal Art. 44 PDF pp. 7-8: \"Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150 euro.\" EUR 75 paid twice, with 70% for apprentices; worked fractions counted favourably as full months. The remaining EUR 75 is advanced at resignation or dismissal."
+      "remediation": "2022 renewal Art. 44 PDF pp. 7-8: \"Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150 euro.\" EUR 75 paid twice, with 70% for apprentices; worked fractions counted favourably as full months. The remaining EUR 75 is advanced at resignation or dismissal. 2022 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is for the caller to deduct: up to 150.00 at a full level; no one-off-specific prior-payment input exists."
     },
     {
       "id": "una_tantum_2024",
@@ -2025,7 +2025,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2024_one_off_wood_and_stone"
       ],
-      "remediation": "2024 renewal art. 44 PDF p. 7: \"L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024.\" EUR 65 each, apprentice EUR 45.50. Engine excludes the EUR 130 from TFR; hypothetical EUR 9.63 if included."
+      "remediation": "2024 renewal art. 44 PDF p. 7: \"L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024.\" EUR 65 each, apprentice EUR 45.50. Engine excludes the EUR 130 from TFR; hypothetical EUR 9.63 if included. 2024 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is for the caller to deduct: up to 130.00 at a full level; no one-off-specific prior-payment input exists."
     },
     {
       "id": "probation_exit_legno_impiegato_later",
