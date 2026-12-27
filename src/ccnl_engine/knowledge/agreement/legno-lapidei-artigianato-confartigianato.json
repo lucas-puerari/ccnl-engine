@@ -1379,7 +1379,7 @@
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
         "independence": "same_process",
-        "scope": "Art. 89 p. 70 and art. 97 p. 73 checked 2026-12-27T14:12:08.326314+01:00",
+        "scope": "Signed 2014 arts. 85 p. 68, 89 p. 70 and 97 p. 73, disciplinary fine by category; checked again against the complete clauses.",
         "checked": [
           "work_rules.subsector_rules",
           "parameters.hourly_divisor",
@@ -1393,7 +1393,7 @@
         ],
         "findings": [
           "Wood D January cap EUR 28.27; stone 5 EUR 29.63; fine is withheld from net pay.",
-          "Checked: Three hourly shares of base salary cap each fine; suspension up to three days of work and pay in each sector.."
+          "Arts. 89 and 97 say 'tre quote orarie della retribuzione base' for wood operai and stone; wood impiegati art. 85 instead says 'tre ore di retribuzione', without 'base'. DECLARED worker-favourable reading retains the three-hour minimum cap for wood impiegati too, though three hours of global pay is plausible. With wood D EUR 1,639.71 and EUR 46.48 seniority monthly, the retained fine cap is EUR 28.27 versus EUR 29.07 on global pay (EUR 0.80 less). Stone and wood operai use the unambiguous base; their three-day suspension cap is separate."
         ],
         "outcome": "confirmed"
       },
@@ -9166,7 +9166,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "67e0d5bd0640d7c20e967a4be9f63eb04c0d4ee5ec268c12b8ea7f920cafeca8",
+    "source_hash": "f7dfd558c164e54b6cbea4773ddba260b86009f6fbbb8cbf2380d99dea70306e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13233,7 +13233,7 @@
                 "section": "Art. 89 - Provvedimenti disciplinari (legno)",
                 "quote": "c) con la multa fino all'importo di tre quote orarie della retribuzione base;"
               },
-              "transformation": "Cap each disciplinary fine at three hours of base salary divided by 174; the sanction withholds net pay, while a suspension of at most three days loses the corresponding pay. The two sectors have independent clauses.",
+              "transformation": "Wood operai art. 89 limits the fine to three hours of base salary /174. Wood impiegati art. 85 p. 68 instead says 'tre ore di retribuzione' without 'base': DECLARED worker-favourable choice keeps the lower base cap, rather than a full-pay cap. D with EUR 46.48 seniority: EUR 28.27 retained versus EUR 29.07 including seniority. Fines withhold net pay; the suspension limit is distinct (five days for impiegati in art. 85, three for operai in art. 89).",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
