@@ -1293,6 +1293,28 @@
           "The signed replacement promises a top-up to whole net daily pay, including supplementary monthly entitlements, for five months."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-170303-gpt-assiv-injury",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 127 PDF p. 85: whole net wage and INAIL advanced, including carenza.",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "census.workplace_injury_full_net_advance"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "For four payable days in April 2026, the level 4 wage deduction is EUR 225.98, three employer carenza days EUR 169.49 and the advanced INAIL day EUR 39.62."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -3324,7 +3346,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "6ed27003189b3a551c78be9137d855414778d9bedcc65a4fccc8a0c1d5b53bff",
+    "source_hash": "e2b14f254c8f359923ad49917ef9031047c2a897e120b1c008541012cd5552f7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -1837,10 +1837,12 @@
       },
       "discriminant": "full_net_advance",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.insured_absence.injury",
-      "calculation": "INAIL integration",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has 100% net and advance; collect a GPG injury payroll test including INAIL reconciliation.",
+      "calculation": "Full net injury wage, employer advances INAIL and pays carenza",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_injury_text.py::test_the_employer_advances_the_whole_net_injury_pay"
+      ],
+      "remediation": "Recheck the signed art. 127 if amended",
       "origin": "text",
       "links": {
         "limitations": [],
