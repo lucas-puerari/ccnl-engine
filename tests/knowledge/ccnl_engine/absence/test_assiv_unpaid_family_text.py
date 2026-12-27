@@ -20,13 +20,13 @@ pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 
 def test_serious_family_leave_has_no_pay_or_accrual() -> None:
     """The signed exclusion covers ordinary pay, deferred months and TFR."""
-    fields = dict(
-        ccnl_id="vigilanza-privata-assiv",
-        level_code="4",
-        category=WorkerCategory.OPERAIO,
-        employment_period=EmploymentPeriod(date(2026, 1, 1)),
-        month=4,
-    )
+    fields: dict[str, object] = {
+        "ccnl_id": "vigilanza-privata-assiv",
+        "level_code": "4",
+        "category": WorkerCategory.OPERAIO,
+        "employment_period": EmploymentPeriod(date(2026, 1, 1)),
+        "month": 4,
+    }
     absent = commercio_run(
         AbsenceEvent(
             date(2026, 4, 1),
@@ -37,9 +37,9 @@ def test_serious_family_leave_has_no_pay_or_accrual() -> None:
             suspends_accrual=True,
             reason="serious_family_leave",
         ),
-        **fields,
+        **fields,  # type: ignore[arg-type]
     )
-    regular = commercio_run(**fields)
+    regular = commercio_run(**fields)  # type: ignore[arg-type]
     assert regular.period_gross == Decimal("1468.88")
     assert absent.unpaid_absence_deduction == Decimal("1468.88")
     assert [x.months for x in absent.extra_months] == [
