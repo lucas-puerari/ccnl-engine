@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "ba22f8d4a51896c2a71825a11f84b1e986340e52923b9537c96828e13c993ece",
+    "source_hash": "6d1045bc9c91c70a8f0e72438b01805ce6cf473ea2138f64cfb340eeace0aeeb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4448,6 +4448,28 @@
         ],
         "findings": [
           "Art. 41 c. 4, signed p. 112, pays the Christmas fraction on a worker resignation in probation: EUR 228.53 at 3A1 for a ten-day March spell. Employer continuation to month end remains open."
+        ],
+        "outcome": "verified"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-disciplinary-closed-list",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.disciplinary_fine",
+          "census.disciplinary_suspension_unpaid"
+        ],
+        "scope": "Compared the complete signed art. 49 sanction list with the fine and suspension institutes at 2026-12-27T17:16:00+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "No monetary disciplinary fine is authorised by the exhaustive list on p. 123. A suspension of up to ten days without pay is authorised and remains unimplemented."
         ],
         "outcome": "verified"
       }

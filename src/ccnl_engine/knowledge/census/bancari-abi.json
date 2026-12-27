@@ -3482,6 +3482,21 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Paid leave for an appointed substitute to the equality commission, up to 25 hours per year; test annual cap and paid hours. Signed quote: ciascuno di detti sostituti può, comunque, fruire di permessi retribuiti, per ogni tipo di impegno correlativo, nei limiti di 25 ore per ogni anno di calendario."
+    },
+    {
+      "id": "disciplinary_fine",
+      "institute": "disciplinary_fine",
+      "variant": "pecuniary_sanction",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 49 c. 1, signed PDF p. 123"
+      },
+      "discriminant": "pecuniary_sanction",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.absence_rules",
+      "calculation": "disciplinary_fine",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 49 c. 1, signed PDF p. 123: \"I provvedimenti disciplinari applicabili, in relazione alla gravità o recidività della mancanza o al grado della colpa valutato tenendo conto delle circostanze di fatto, sono: a) il rimprovero verbale; b) il rimprovero scritto; c) la sospensione dal servizio e dal trattamento economico per un periodo non superiore a 10 giorni; d) il licenziamento per notevole inadempimento degli obblighi contrattuali del prestatore di lavoro (giustificato motivo); e) il licenziamento per una mancanza così grave da non consentire la prosecuzione anche provvisoria del rapporto (giusta causa).\". The exhaustive disciplinary sanctions do not include a pecuniary fine, so no work_rules.fine_caps amount is owed. The unpaid suspension remains open until its ten-day limit is computed."
     }
   ]
 }

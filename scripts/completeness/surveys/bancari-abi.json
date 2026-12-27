@@ -2529,6 +2529,17 @@
       "requirement_ids": [
         "union_leave_equality_commission_substitutes"
       ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "pecuniary_sanction",
+      "clause": "Art. 49 c. 1",
+      "text": 0,
+      "page": 123,
+      "quote": "I provvedimenti disciplinari applicabili, in relazione alla gravità o recidività della mancanza o al grado della colpa valutato tenendo conto delle circostanze di fatto, sono: a) il rimprovero verbale; b) il rimprovero scritto; c) la sospensione dal servizio e dal trattamento economico per un periodo non superiore a 10 giorni; d) il licenziamento per notevole inadempimento degli obblighi contrattuali del prestatore di lavoro (giustificato motivo); e) il licenziamento per una mancanza così grave da non consentire la prosecuzione anche provvisoria del rapporto (giusta causa).",
+      "requirement_ids": [
+        "disciplinary_fine"
+      ]
     }
   ],
   "exclusions": [
