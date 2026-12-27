@@ -2276,6 +2276,22 @@
           "Declared gross-target reading of '100% della retribuzione' rather than net; Art. 39 expressly uses 'netto' for operai sickness, but the maternity clause does not. At D minimum EUR 2,162.08, a hypothetical net of EUR 1,800 and zero insurer benefit would yield EUR 2,162.08 instead of EUR 1,800 integration, +EUR 362.08; actual net and insurer amounts are unknown. No rule change."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-part-time-2025-rates",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed 2020 Art. 10 cc. 1–14 and clarification, pp. 35–36, Art. 19 pp. 45–46, and 2025 renewal Art. 10 p. 30 at 2026-12-27T18:35:41+01:00. This entry addresses the date of elastic premiums, not the still-unsettled hourly base or employee-request input.",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "sources": [],
+        "findings": [
+          "Art. 10 c. 5 already grants 10% on relocated and increased hours until the 2025 revision raises increased hours to 16% from 2026; c. 6 already grants 20% for short notice. Pre-2026 zero is contrary to clear text: on four eligible level-I hours at the minimum EUR 1,614.73 / 173, the 10% premium alone is EUR 3.73 rather than zero, and short notice is EUR 7.47. The art. 19 c. 2 result-substitute base and employee-request exception remain pending implementation."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -6691,7 +6707,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "b6d2e8003e9ec425b1c40ebc330ff6eec76e64c55f02bcf175fa562f952857ed",
+    "source_hash": "98012019588a82f5cf0bc077e6d83100d656c72a8e7d179cf1a0a874cd519bbf",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7245,7 +7261,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2026-01-01",
+                "valid_from": "2020-09-16",
                 "valid_until": null,
                 "value": "0.10"
               }
@@ -7268,11 +7284,11 @@
               "section": "Art. 10 cc. 5-6",
               "quote": "Per le ore prestate in orari diversi da quello iniziale, il lavoratore avrà diritto ad una maggiorazione del 10% sulla retribuzione di cui all’art. 19, comma 2. [...] In caso di preavviso inferiore le maggiorazioni di cui al comma 5 da corrispondere al lavoratore sono pari al 20% per le ore prestate nei giorni compresi tra il preavviso effettivamente dato e quello normale di 7 giorni."
             },
-            "transformation": "10% for relocated part-time hours with seven days notice, 20% with shorter notice.",
+            "transformation": "10% for relocated hours since the 2020 text; 20% for short notice. Both use Art. 19 c. 2 when due.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-27T13:51:56+01:00",
+              "extraction_timestamp": "2026-12-27T18:35:41+01:00",
               "effective_from": "2020-09-16",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-27T13:51:56+01:00",
@@ -7288,7 +7304,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2026-01-01",
+                "valid_from": "2020-09-16",
                 "valid_until": null,
                 "value": "0.20"
               }
@@ -7331,6 +7347,11 @@
           "rate": {
             "periods": [
               {
+                "valid_from": "2020-09-16",
+                "valid_until": "2026-01-01",
+                "value": "0.10"
+              },
+              {
                 "valid_from": "2026-01-01",
                 "valid_until": null,
                 "value": "0.16"
@@ -7354,16 +7375,16 @@
               "section": "Art. 10 c. 5",
               "quote": "La variazione in aumento della durata della prestazione (clausola ela- stica), è possibile entro un tetto massimo del 30% della durata dell’orario di lavoro a tempo parziale riferita all’anno ed è retribuita con la maggiorazione del 16 40% sulla retribuzione di cui all’art. 19, comma 2, comprensiva dell’incidenza degli isti- tuti retributivi contrattuali e legali, indiretti e differiti."
             },
-            "transformation": "2025 OCR shows old 40 struck beside new 16: use 16%, not 40%, from 2026. A shorter than seven-day notice raises the premium to 20% under unchanged Art. 10 c. 6 of the base text.",
+            "transformation": "Signed 2020 Art. 10 c. 5 grants 10% for increased hours until the 2025 renewal raises it to 16% from January 2026. Short notice remains 20% under unchanged c. 6; Art. 19 c. 2 includes the result substitute when due.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-27T13:51:56+01:00",
-              "effective_from": "2025-12-10",
+              "extraction_timestamp": "2026-12-27T18:35:41+01:00",
+              "effective_from": "2020-09-16",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-27T13:51:56+01:00",
+              "verified_at": "2026-12-27T18:35:41+01:00",
               "verification_status": "verified",
-              "review_id": "2026-12-27-ai-rubber-elastic-bank"
+              "review_id": "2026-12-27-ai-rubber-part-time-2025-rates"
             }
           }
         },
@@ -7374,7 +7395,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2026-01-01",
+                "valid_from": "2020-09-16",
                 "valid_until": null,
                 "value": "0.20"
               }
