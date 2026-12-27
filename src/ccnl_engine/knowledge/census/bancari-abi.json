@@ -15,7 +15,7 @@
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Signed art. 60 cc. 2-3, PDF p. 153: \"dall’anno successivo a quello in cui è avvenuta l’assunzione\"; the 3A4 22 days and quadro 26 days are now role-gated after twelve service months, but the calendar-year switch and first-year quadro 2 days per month (maximum 20) remain unsupported. Require correct role input and boundary tests."
+      "remediation": "Signed art. 60 c. 2, PDF p. 153: \"22 giorni per le lavoratrici/lavoratori inquadrati nella 39 area professionale, 4° livello retributivo\". 3A4 still gets 20 rather than 22 days after the year of hire; no invented caller role may stand in for the existing level_code."
     },
     {
       "id": "annual_leave_employer_recall_expenses",
@@ -90,7 +90,7 @@
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Signed art. 60 cc. 2-3, PDF p. 153: \"dall’anno successivo a quello in cui è avvenuta l’assunzione\"; the 3A4 22 days and quadro 26 days are now role-gated after twelve service months, but the calendar-year switch and first-year quadro 2 days per month (maximum 20) remain unsupported. Require correct role input and boundary tests."
+      "remediation": "Signed art. 60 c. 3, PDF p. 153: \"il periodo annuale di ferie è fissato in 26 giorni.\" The existing quadro role now selects 26 after twelve service months; first-year accrual and the switch at the next calendar year are not implemented."
     },
     {
       "id": "annual_leave_sickness_absence",

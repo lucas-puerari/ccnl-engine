@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "09fd58b31805987e476d04216b3ad718c25410d7f781698be0a1a41a1d5b3e69",
+    "source_hash": "eea1fd924277e75a98aaa918922f398e813d5f56fa71bc589deb47f11cae93cf",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2790,11 +2790,6 @@
         },
         {
           "service_months_min": 12,
-          "annual_days": "22",
-          "role": "abi_3a4"
-        },
-        {
-          "service_months_min": 12,
           "annual_days": "26",
           "role": "quadro"
         }
@@ -2822,7 +2817,7 @@
           "verified_at": "2026-12-27T17:26:27+01:00",
           "review_id": "2026-12-27-gpt-6-sol-leave-categories"
         },
-        "transformation": "Apply a distinct 22-day tier for 3A4 and a 26-day tier for quadri after twelve months of service, only where the corresponding role is stated. DECLARED READING: the text changes entitlement at the next calendar year rather than twelve completed months; for a December hire the unsupported January to November window costs 2 days (EUR 198.06 at the illustrative 3A1 daily rate) for 3A4, or six days for a quadro (EUR 594.17 at the illustrative 3A1 daily rate). First-year quadro accrual (2 days a month, max 20) remains open."
+        "transformation": "Apply a 26-day tier for quadri after twelve months of service, where the existing quadro role is stated. The rule cannot infer the 3A4 area from a role without asking for an unsourced role: no 3A4 tier is claimed. DECLARED READING: the text changes entitlement at the next calendar year rather than twelve completed months; for a December-hired quadro the unsupported January to November window costs six days (EUR 594.17 at the illustrative 3A1 daily rate). First-year quadro accrual (2 days a month, max 20) remains open."
       },
       "ferie_accrual": {
         "month_credit": "whole_month",
@@ -4594,7 +4589,7 @@
           }
         ],
         "findings": [
-          "Explicit-role leave tiers now distinguish 3A4 and quadri after twelve completed months. Neither census row is closed: first-year and next-calendar-year boundaries cannot be expressed with this tier mechanism."
+          "The existing quadro role selects 26 leave days after twelve months. No invented area role was kept. Both leave rows remain open because first-year and calendar-year boundary calculations are missing."
         ],
         "outcome": "flagged"
       },

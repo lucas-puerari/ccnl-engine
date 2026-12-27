@@ -24,13 +24,12 @@ def test_leave_tiers_start_only_after_five_and_ten_years() -> None:
     assert days == [Decimal(20), Decimal(22), Decimal(22), Decimal(25)]
 
 
-def test_area_four_and_quadri_have_their_own_leave_band() -> None:
-    """Art. 60 cc. 2-3, p. 153: after two years 3A4 gets 22, QD gets 26 days."""
+def test_established_quadri_have_twenty_six_leave_days() -> None:
+    """Art. 60 c. 3, p. 153: a quadro has 26 days after two years."""
     work = load_ccnl("bancari-abi").work_rules
     assert work is not None
     assert work.leave_rules is not None
     leave = work.leave_rules
-    assert leave.annual_days(24, date(2026, 3, 31), frozenset({"abi_3a4"})) == 22
     assert leave.annual_days(24, date(2026, 3, 31), frozenset({"quadro"})) == 26
     assert leave.annual_days(24, date(2026, 3, 31)) == 20
 
