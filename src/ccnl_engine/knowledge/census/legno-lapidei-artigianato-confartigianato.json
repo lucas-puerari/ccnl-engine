@@ -2210,6 +2210,23 @@
         "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_prior_service_text.py::test_suspension_months_remain_useful_for_pay_progression"
       ],
       "remediation": "2018 renewal Art. 56(7) PDF p. 6: \"| periodi di sospensione sono ritenuti utili ai fini della determinazione della progressione retributiva dell’apprendista.\" Calendar months advance Apprentice.months_elapsed even across a sixty-day suspension. Wood D at twelve months pays EUR 1,229.78, EUR 81.98 more than at eleven. The separate extension of the contract end is not closed by this progression scenario."
+    },
+    {
+      "id": "apprenticeship_suspension_end_2018",
+      "institute": "apprenticeship",
+      "variant": "suspension_end_2018",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "Art. 56(7) PDF pp. 5-6"
+      },
+      "discriminant": "suspension_end_2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_suspension_end_text.py::test_sixty_qualifying_days_extend_training_not_salary_steps"
+      ],
+      "remediation": "2018 renewal Art. 56(7) PDF p. 6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Episodes of 16 + 44 days extend training from 28 February to 29 April; episodes of 15 + 45 do not. The 2018 clause supersedes the older 2014 p. 55 condition. Full monthly pay after sixty elapsed months is EUR 1,639.71 at wood D, with zero difference to qualified pay."
     }
   ]
 }

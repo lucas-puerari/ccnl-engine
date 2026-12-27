@@ -1491,6 +1491,17 @@
       "requirement_ids": [
         "suspension_progression_2018"
       ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "suspension_end_2018",
+      "clause": "Art. 56(7)",
+      "text": 3,
+      "page": 6,
+      "quote": "Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.",
+      "requirement_ids": [
+        "apprenticeship_suspension_end_2018"
+      ]
     }
   ],
   "exclusions": [
