@@ -30,6 +30,12 @@
       "sha256": "1f2260dfeb404131c90cadb5c55b3798100234926c6e8f1f5dfead388b24476a",
       "version": "Tabelle rinnovo 23 novembre 2023",
       "signed_on": "2023-11-23"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+      "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76",
+      "version": "Signed coordinated CCNL of 14 July 2025, CNEL 221747",
+      "signed_on": "2025-07-14"
     }
   ],
   "institutes": [
@@ -2539,6 +2545,17 @@
       "quote": "I provvedimenti disciplinari applicabili, in relazione alla gravità o recidività della mancanza o al grado della colpa valutato tenendo conto delle circostanze di fatto, sono: a) il rimprovero verbale; b) il rimprovero scritto; c) la sospensione dal servizio e dal trattamento economico per un periodo non superiore a 10 giorni; d) il licenziamento per notevole inadempimento degli obblighi contrattuali del prestatore di lavoro (giustificato motivo); e) il licenziamento per una mancanza così grave da non consentire la prosecuzione anche provvisoria del rapporto (giusta causa).",
       "requirement_ids": [
         "disciplinary_fine"
+      ]
+    },
+    {
+      "id": "military_recall",
+      "variant": "seniority_and_suspension",
+      "clause": "Art. 68 cc. 1-2",
+      "text": 5,
+      "page": 178,
+      "quote": "I periodi di cui sopra vengono computati ai fini degli scatti di anzianità",
+      "requirement_ids": [
+        "military_recall_seniority_and_suspension"
       ]
     }
   ],

@@ -3499,6 +3499,21 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Art. 49 c. 1, signed PDF p. 123: \"I provvedimenti disciplinari applicabili, in relazione alla gravità o recidività della mancanza o al grado della colpa valutato tenendo conto delle circostanze di fatto, sono: a) il rimprovero verbale; b) il rimprovero scritto; c) la sospensione dal servizio e dal trattamento economico per un periodo non superiore a 10 giorni; d) il licenziamento per notevole inadempimento degli obblighi contrattuali del prestatore di lavoro (giustificato motivo); e) il licenziamento per una mancanza così grave da non consentire la prosecuzione anche provvisoria del rapporto (giusta causa).\". The exhaustive disciplinary sanctions do not include a pecuniary fine, so no work_rules.fine_caps amount is owed. The unpaid suspension remains open until its ten-day limit is computed."
+    },
+    {
+      "id": "military_recall_seniority_and_suspension",
+      "institute": "military_recall",
+      "variant": "seniority_and_suspension",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 68 cc. 1-2, signed PDF p. 178"
+      },
+      "discriminant": "seniority_and_suspension",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.insured_absence.military_recall",
+      "calculation": "military_recall",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 68 cc. 1-2, signed PDF p. 178: \"il richiamo alle armi non risolvono il rapporto di lavoro, ma lo sospendono a tutti gli effetti fino alla data di effettiva ripresa del servizio.\" Count recall for scatti and ferie, sickness and notice bands without paying ordinary wages; the statutory indemnity and who advances it are not specified by the signed CCNL. The two monthly lump sums of c. 6 apply to conscription only, whose operation is suspended from 1 January 2005 in the signed clarification on p. 179. Do not treat them as recall pay."
     }
   ]
 }
