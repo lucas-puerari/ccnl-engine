@@ -1099,6 +1099,17 @@
       "requirement_ids": [
         "base_salary_renewal_prior_minimum"
       ]
+    },
+    {
+      "id": "working_time",
+      "variant": "rotating_shift_annual_days",
+      "clause": "Art. 8 par. A, 2025 renewal",
+      "text": 4,
+      "page": 29,
+      "quote": "Nelle situazioni di organizzazione dell’attività lavorativa continuativamente programmata per 17 o più turni settimanali",
+      "requirement_ids": [
+        "working_time_rotating_shift_annual_days"
+      ]
     }
   ],
   "exclusions": [

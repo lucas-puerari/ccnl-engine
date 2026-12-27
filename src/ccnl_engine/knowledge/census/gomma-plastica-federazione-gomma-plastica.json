@@ -1556,6 +1556,21 @@
       "remediation": "Art. 8 c. 3, 2025 renewal, PDF p. 29: \"il normale orario annuo dei lavoratori turnisti interessati è pari al seguente numero di giornate lavorative di 8 ore ciascuna\". Annual scheduling of shifts, not a monthly wage supplement; actual shifts and paid days are payroll inputs. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf sha256 0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316."
     },
     {
+      "id": "working_time_rotating_shift_annual_days",
+      "institute": "working_time",
+      "variant": "rotating_shift_annual_days",
+      "source": {
+        "document_id": "filctem-gomma-plastica-rinnovo-2026-2028",
+        "section": "Art. 8 par. A, PDF p. 29"
+      },
+      "discriminant": "continuously scheduled 17, 18+ or 21 shifts per week, 2026-2028",
+      "rule": "caller-stated shift roster",
+      "calculation": "working_time",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Signed 2025 renewal Art. 8 par. A, PDF p. 29: \"Nelle situazioni di organizzazione dell’attività lavorativa continuativamente programmata per 17 o più turni settimanali, il normale orario annuo dei lavoratori turnisti interessati è pari al seguente numero di giornate lavorative di 8 ore ciascuna: 2026 2027 2028 . addetti/e a tre turni avvicendati giornalieri, con attività svolta su 17 turni settimanali 220 220 215\". The 18+ and 21 turn rosters also fall by five eight-hour days in 2028 (217.5 to 212.5 and 215.5 to 210.5). This governs the employer’s scheduled hours, not a separately payable wage rate or automatic deduction: a caller supplies the roster actually worked, while monthly minima stay unchanged. Do not invent 40 unpaid hours. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf sha256 0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316."
+    },
+    {
       "id": "workplace_injury_all",
       "institute": "workplace_injury",
       "variant": "all",
