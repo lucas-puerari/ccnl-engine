@@ -104,7 +104,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "PAY: one monthly amount for each level, the retribuzione tabellare of the signed tables of 15 March 2024, which hold paga base and contingenza together; monthly amounts for 174 hours (2014 text, PDF p. 20)."
+        "text": "PAY: one monthly amount for each level from the signed tables of 15 March 2024; monthly amounts for 174 hours (2014 text, PDF p. 20). DECLARED INPUT READING: the tables do not separately state contingenza, so treat their tabellare as the total of minimo plus contingenza when pricing art. 83/101 cash handling, but do not claim the CCNL says they were merged. If the caller has a separately documented contingenza excluded from that tabellare, its 6% must also be paid: each additional EUR 1.00 of excluded contingenza adds EUR 0.06 to the monthly allowance. An eligible wood D at the January 2026 tabellare EUR 1,639.71 receives EUR 98.38, or EUR 98.44 if EUR 1.00 of contingenza was separately excluded."
       },
       {
         "kind": "info",
@@ -1084,7 +1084,7 @@
           }
         ],
         "findings": [
-          "Caller must give the maneggio_denaro role only to eligible impiegati, not operai.",
+          "Caller gives the maneggio_denaro role only to impiegati whose prevalent duties are handling money for collections and payments with responsibility for errors, including financial errors. Arts. 83 and 101 explicitly require both conditions. The signed pages do not say contingenza is merged into the tabellare; the existing tabellare-only 6% relies on the table-input reading in coverage.notes.0, and a separately excluded contingenza must be added to the base.",
           "Checked: monthly role cash-handling allowance at 6% of contractual minimum and contingenza in both sectors."
         ],
         "outcome": "flagged"
@@ -9166,7 +9166,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "89ee3d0753854344bbb5b717800d833e89037bf050da64aa2dac9d80f030c326",
+    "source_hash": "0ea6a4f0ae7164971c5ce19f02c1b979eef6046a1b2d97c20ad589c25ed8f5b4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
