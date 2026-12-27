@@ -45,9 +45,11 @@
       "discriminant": "apprentice_stone_impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test three-year impiegato percentages and rate transitions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_stone_impiegati_semesters"
+      ],
+      "remediation": ""
     },
     {
       "id": "base_salary_apprentice_stone_operai",
@@ -60,9 +62,11 @@
       "discriminant": "apprentice_stone_operai",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify stone apprentices by group and semester against 2026 salary table."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_stone_operai_semesters"
+      ],
+      "remediation": ""
     },
     {
       "id": "base_salary_apprentice_wood_impiegati",
@@ -75,9 +79,11 @@
       "discriminant": "apprentice_wood_impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collected mutation test verifies explicit track selection, not amount of monthly payroll: add numeric scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_wood_impiegati_semesters"
+      ],
+      "remediation": ""
     },
     {
       "id": "base_salary_apprentice_wood_operai",
@@ -90,9 +96,11 @@
       "discriminant": "apprentice_wood_operai",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test all ten semesters in three groups, employer PMI shortened duration."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_wood_operai_semesters"
+      ],
+      "remediation": ""
     },
     {
       "id": "base_salary_discontinuous_50_hours",
@@ -120,9 +128,11 @@
       "discriminant": "higher_duties",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Support temporary higher-duty dates and applicable higher grade."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_higher_duties_text.py::test_wood_higher_duties_for_ten_working_days"
+      ],
+      "remediation": ""
     },
     {
       "id": "base_salary_hourly_divisor",
@@ -169,9 +179,11 @@
       "discriminant": "stone_other_levels_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[1..7].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test remaining lapidei grades including fourth tranche."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_stone_other_levels_2026"
+      ],
+      "remediation": ""
     },
     {
       "id": "base_salary_stone_pmi_2026",
@@ -184,9 +196,11 @@
       "discriminant": "stone_pmi_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add PMI lapidei table (level 5 EUR 1729.71 Jan 2026 and 1775.71 October) and employer discriminant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_stone_pmi_2026"
+      ],
+      "remediation": ""
     },
     {
       "id": "base_salary_wood_d_january_2026",
@@ -216,9 +230,11 @@
       "discriminant": "wood_october_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test the October tranche for every wood grade."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_wood_october_2026"
+      ],
+      "remediation": ""
     },
     {
       "id": "base_salary_wood_other_levels_2026",
@@ -231,9 +247,11 @@
       "discriminant": "wood_other_levels_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare all eight wood grades at both 2026 tranches in executable payroll tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_wood_other_levels_2026"
+      ],
+      "remediation": ""
     },
     {
       "id": "base_salary_wood_pmi_2026",
@@ -246,9 +264,11 @@
       "discriminant": "wood_pmi_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add PMI employer type and separate PMI wood salary tables (D EUR 1650.71 before October; 1686.71 thereafter)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_wood_pmi_2026"
+      ],
+      "remediation": ""
     },
     {
       "id": "bereavement_leave_stone",
@@ -261,9 +281,9 @@
       "discriminant": "stone",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules",
       "calculation": "bereavement_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid three-day leave for bereavement or grave illness."
+      "remediation": "Art. 66 (stone), 2014 CCNL PDF pp. 64-65: \"al lavoratore sarà concesso un permesso retribuito di tre giorni lavorativi all'anno in caso di decesso o di documentata grave infermità del coniuge o di un parente entro il secondo,grado o del convivente\". A monthly-paid worker retains the ordinary monthly salary during this paid leave; there is no separate amount, premium or accrual to calculate. The request to take leave belongs to absence scheduling, not a payroll adjustment."
     },
     {
       "id": "bilateral_alternative_apprentice",

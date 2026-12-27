@@ -1,0 +1,48 @@
+"""2018 signed renewal, new Art. 56(8), PDF pp. 6-7.
+
+Each semester pays the table salary of the destination level times its
+percentage. March 2026 table (2024 signed tables, pp. 4, 6): wood D
+1,639.71 and E 1,552.82; stone 5 1,718.71 and 6 1,639.64.
+The wood and stone scales are separate despite matching percentages.
+"""
+
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.inputs import Apprentice, WorkerCategory
+from tests.knowledge.ccnl_engine.employment.builders import march_run
+
+pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
+_ID = "legno-lapidei-artigianato-confartigianato"
+
+
+def _base(level: str, months: int, track: str, category: WorkerCategory) -> Decimal:
+    run = march_run(
+        _ID, level, category, contract=Apprentice(months, track=track)
+    )
+    return sum(
+        (item.amount for item in run.pay_items if item.item_id.startswith("base_salary")),
+        Decimal(0),
+    )
+
+
+def test_wood_operai_semesters() -> None:
+    """Art. 56, p. 6: group 2 starts at 70%, then 75%, then 88%."""
+    assert _base("D", 0, "gruppo_2_legno", WorkerCategory.OPERAIO) == Decimal("1147.80")
+    assert _base("D", 12, "gruppo_2_legno", WorkerCategory.OPERAIO) == Decimal("1229.78")
+
+
+def test_wood_impiegati_semesters() -> None:
+    """Art. 56, p. 6: group 3's last semester stays at 95%."""
+    assert _base("E", 30, "gruppo_3_legno_impiegati", WorkerCategory.IMPIEGATO) == Decimal("1475.18")
+
+
+def test_stone_operai_semesters() -> None:
+    """Art. 56, p. 6: stone group 2 starts at 70%."""
+    assert _base("5", 0, "gruppo_2_lapidei", WorkerCategory.OPERAIO) == Decimal("1203.10")
+
+
+def test_stone_impiegati_semesters() -> None:
+    """Art. 56, p. 7: stone group 3 reaches 95% in the last semester."""
+    assert _base("6", 30, "gruppo_3_lapidei_impiegati", WorkerCategory.IMPIEGATO) == Decimal("1557.66")

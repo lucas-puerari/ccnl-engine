@@ -658,6 +658,48 @@
           "160 hours equal 20 eight-hour days; the former 22-day tier has no basis in Art. 41."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-pmi",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "PMI pay tables, signed 15 March 2024 PDF pp. 7-12 (read 2026-12-27 11:48:24 CET)",
+        "checked": [
+          "levels[*].base_salary_by_subsector.pmi"
+        ],
+        "sources": [
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+            "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+          }
+        ],
+        "findings": [
+          "PMI wood D pays 1650.71 instead of artisan 1639.71 in January 2026; PMI stone 5 pays 1729.71 instead of artisan 1718.71. The last row of the stone fourth tranche is split across pages 11 and 12."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-apprentices",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 Art. 55(8) PDF p. 56 and 2018 new Art. 56(8) PDF pp. 6-7 (read 2026-12-27 11:48:24 CET)",
+        "checked": [
+          "apprenticeship: wood and stone operai and impiegati percentage tracks"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "Same semester percentages in both signed texts; distinguish clerical from manual tracks and wood from stone destination pay. Replaced an incorrect 2024 URL on the 2018-labelled stone track."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -1171,6 +1213,136 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2025-01-01",
+              "value": "1388.70",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "8",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Prima tranche, row F, tabellare dal 2024-03-01",
+                  "quote": "F 1339,76 48,94 1388,70"
+                },
+                "transformation": "Use the printed PMI tabellare 1388,70 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "1433.19",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "8",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Seconda tranche, row F, tabellare dal 2025-01-01",
+                  "quote": "F 1388,70 44,49 1433,19"
+                },
+                "transformation": "Use the printed PMI tabellare 1433,19 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-10-01",
+              "value": "1468.78",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "9",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Terza tranche, row F, tabellare dal 2026-01-01",
+                  "quote": "F 1433,19 35,59 1468,78"
+                },
+                "transformation": "Use the printed PMI tabellare 1468,78 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1500.81",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "9",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Quarta tranche, row F, tabellare dal 2026-10-01",
+                  "quote": "F 1468,78 32,03 1500,81"
+                },
+                "transformation": "Use the printed PMI tabellare 1500,81 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1327,6 +1499,136 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
+        }
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2025-01-01",
+              "value": "1478",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "8",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Prima tranche, row E, tabellare dal 2024-03-01",
+                  "quote": "E 1425,91 52,09 1478"
+                },
+                "transformation": "Use the printed PMI tabellare 1478 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "1525.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "8",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Seconda tranche, row E, tabellare dal 2025-01-01",
+                  "quote": "È 1478 47,35 1525,35"
+                },
+                "transformation": "Use the printed PMI tabellare 1525,35 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-10-01",
+              "value": "1563.23",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "9",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Terza tranche, row E, tabellare dal 2026-01-01",
+                  "quote": "E 1525,35 37,88 1563,23"
+                },
+                "transformation": "Use the printed PMI tabellare 1563,23 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1597.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "9",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Quarta tranche, row E, tabellare dal 2026-10-01",
+                  "quote": "E 1563,23 34,09 1597,32"
+                },
+                "transformation": "Use the printed PMI tabellare 1597,32 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -1485,6 +1787,136 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2025-01-01",
+              "value": "1560.71",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "8",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Prima tranche, row D, tabellare dal 2024-03-01",
+                  "quote": "D 1505,71 55 1560,71"
+                },
+                "transformation": "Use the printed PMI tabellare 1560,71 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "1610.71",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "8",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Seconda tranche, row D, tabellare dal 2025-01-01",
+                  "quote": "D 1560,71 50 1610,71"
+                },
+                "transformation": "Use the printed PMI tabellare 1610,71 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-10-01",
+              "value": "1650.71",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "9",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Terza tranche, row D, tabellare dal 2026-01-01",
+                  "quote": "D 1610,71 40 1650,71"
+                },
+                "transformation": "Use the printed PMI tabellare 1650,71 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1686.71",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "9",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Quarta tranche, row D, tabellare dal 2026-10-01",
+                  "quote": "D 1650,71 36 1686,71"
+                },
+                "transformation": "Use the printed PMI tabellare 1686,71 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1641,6 +2073,136 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
+        }
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2025-01-01",
+              "value": "1651.03",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "8",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Prima tranche, row C, tabellare dal 2024-03-01",
+                  "quote": "C 1592,85 58,18 1651,03"
+                },
+                "transformation": "Use the printed PMI tabellare 1651,03 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "1703.92",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "8",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Seconda tranche, row C, tabellare dal 2025-01-01",
+                  "quote": "Cc 1651,03 52,89 1703,92"
+                },
+                "transformation": "Use the printed PMI tabellare 1703,92 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-10-01",
+              "value": "1746.23",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "9",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Terza tranche, row C, tabellare dal 2026-01-01",
+                  "quote": "Cc 1703,92 42,31 1746,23"
+                },
+                "transformation": "Use the printed PMI tabellare 1746,23 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1784.31",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "9",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Quarta tranche, row C, tabellare dal 2026-10-01",
+                  "quote": "G 1746,23 38,08 1784,31"
+                },
+                "transformation": "Use the printed PMI tabellare 1784,31 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -1799,6 +2361,136 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2025-01-01",
+              "value": "1730.46",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "8",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Prima tranche, row CS, tabellare dal 2024-03-01",
+                  "quote": "C Super 1669,48 60,98 1730,46"
+                },
+                "transformation": "Use the printed PMI tabellare 1730,46 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "1785.90",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "8",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Seconda tranche, row CS, tabellare dal 2025-01-01",
+                  "quote": "€ Super 1730,46 55,44 1785,90"
+                },
+                "transformation": "Use the printed PMI tabellare 1785,90 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-10-01",
+              "value": "1830.25",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "9",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Terza tranche, row CS, tabellare dal 2026-01-01",
+                  "quote": "€ Super 1785,90 44,35 1830,25"
+                },
+                "transformation": "Use the printed PMI tabellare 1830,25 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1870.17",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "9",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Quarta tranche, row CS, tabellare dal 2026-10-01",
+                  "quote": "C Super 1830,25 39,92 1870,17"
+                },
+                "transformation": "Use the printed PMI tabellare 1870,17 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1955,6 +2647,136 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
+        }
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2025-01-01",
+              "value": "1809.09",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "8",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Prima tranche, row B, tabellare dal 2024-03-01",
+                  "quote": "B 1745,34 63,75 1809,09"
+                },
+                "transformation": "Use the printed PMI tabellare 1809,09 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "1867.05",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "8",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Seconda tranche, row B, tabellare dal 2025-01-01",
+                  "quote": "B 1809,09 57,96 1867,05"
+                },
+                "transformation": "Use the printed PMI tabellare 1867,05 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-10-01",
+              "value": "1913.42",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "9",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Terza tranche, row B, tabellare dal 2026-01-01",
+                  "quote": "B 1867,05 46,37 1913,42"
+                },
+                "transformation": "Use the printed PMI tabellare 1913,42 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1955.15",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "9",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Quarta tranche, row B, tabellare dal 2026-10-01",
+                  "quote": "B 1913,42 41,73 1955,15"
+                },
+                "transformation": "Use the printed PMI tabellare 1955,15 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -2113,6 +2935,136 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2025-01-01",
+              "value": "1979.15",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "8",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Prima tranche, row A, tabellare dal 2024-03-01",
+                  "quote": "A 1909,40 69,75 1979,15"
+                },
+                "transformation": "Use the printed PMI tabellare 1979,15 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "2042.56",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "8",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Seconda tranche, row A, tabellare dal 2025-01-01",
+                  "quote": "A 1979,15 63,41 2042,56"
+                },
+                "transformation": "Use the printed PMI tabellare 2042,56 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-10-01",
+              "value": "2093.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "9",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Terza tranche, row A, tabellare dal 2026-01-01",
+                  "quote": "A 2042,56 50,72 2093,28"
+                },
+                "transformation": "Use the printed PMI tabellare 2093,28 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "2138.93",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "9",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Quarta tranche, row A, tabellare dal 2026-10-01",
+                  "quote": "A 2093,28 45,65 2138,93"
+                },
+                "transformation": "Use the printed PMI tabellare 2138,93 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -2269,6 +3221,136 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
+        }
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2025-01-01",
+              "value": "2123.33",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "8",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Prima tranche, row AS, tabellare dal 2024-03-01",
+                  "quote": "AS 2048,50 74,83 2123,33"
+                },
+                "transformation": "Use the printed PMI tabellare 2123,33 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "2191.35",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "8",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Seconda tranche, row AS, tabellare dal 2025-01-01",
+                  "quote": "AS 2123,33 68,02 2191,35"
+                },
+                "transformation": "Use the printed PMI tabellare 2191,35 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-10-01",
+              "value": "2245.77",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "8",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Terza tranche, row AS, tabellare dal 2026-01-01",
+                  "quote": "AS 2191,35 54,42 2245,77"
+                },
+                "transformation": "Use the printed PMI tabellare 2245,77 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "2294.75",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "9",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Legno, Quarta tranche, row AS, tabellare dal 2026-10-01",
+                  "quote": "AS 2245,77 48,98 2294,75"
+                },
+                "transformation": "Use the printed PMI tabellare 2294,75 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -2437,6 +3519,136 @@
           "review_id": "2026-11-14-ai-lapidei"
         },
         "note": "Retribuzione tabellare conglobata, Imprese Artigiane, Settore Lapidei, Escavazione, Marmo (art. 44 CCNL Area Legno-Lapidei as renewed on 5 March 2024)."
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2025-01-01",
+              "value": "1454.29",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "10",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Prima tranche, row 7, tabellare dal 2024-03-01",
+                  "quote": "7 1405,51 48,78 1454,29"
+                },
+                "transformation": "Use the printed PMI tabellare 1454,29 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "1498.64",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "11",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Seconda tranche, row 7, tabellare dal 2025-01-01",
+                  "quote": "7 1454,29 44,35 1498,64"
+                },
+                "transformation": "Use the printed PMI tabellare 1498,64 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-10-01",
+              "value": "1534.12",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "11",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Terza tranche, row 7, tabellare dal 2026-01-01",
+                  "quote": "7 1498,64 35,48 1534,12"
+                },
+                "transformation": "Use the printed PMI tabellare 1534,12 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1574.92",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "12",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Quarta tranche, row 7, tabellare dal 2026-10-01",
+                  "quote": "1534,12\n\n40,80\n\n1574,92"
+                },
+                "transformation": "Use the printed PMI tabellare 1574,92 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. The row 7 continuation is broken across PDF pages 11 and 12; the final total also appears in the p. 10 regime table.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -2604,6 +3816,136 @@
           "review_id": "2026-11-14-ai-lapidei"
         },
         "note": "Retribuzione tabellare conglobata, Imprese Artigiane, Settore Lapidei, Escavazione, Marmo (art. 44 CCNL Area Legno-Lapidei as renewed on 5 March 2024)."
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2025-01-01",
+              "value": "1564.27",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "10",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Prima tranche, row 6, tabellare dal 2024-03-01",
+                  "quote": "6 1511,80 52,47 1564,27"
+                },
+                "transformation": "Use the printed PMI tabellare 1564,27 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "1611.97",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "11",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Seconda tranche, row 6, tabellare dal 2025-01-01",
+                  "quote": "6 1564,27 47,70 1611,97"
+                },
+                "transformation": "Use the printed PMI tabellare 1611,97 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-10-01",
+              "value": "1650.13",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "11",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Terza tranche, row 6, tabellare dal 2026-01-01",
+                  "quote": "6 1611,97 38,16 1650,13"
+                },
+                "transformation": "Use the printed PMI tabellare 1650,13 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1694.01",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "11",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Quarta tranche, row 6, tabellare dal 2026-10-01",
+                  "quote": "6 1650,13 43,88 1694,01"
+                },
+                "transformation": "Use the printed PMI tabellare 1694,01 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -2771,6 +4113,136 @@
           "review_id": "2026-11-14-ai-lapidei"
         },
         "note": "Retribuzione tabellare conglobata, Imprese Artigiane, Settore Lapidei, Escavazione, Marmo (art. 44 CCNL Area Legno-Lapidei as renewed on 5 March 2024)."
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2025-01-01",
+              "value": "1639.71",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "10",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Prima tranche, row 5, tabellare dal 2024-03-01",
+                  "quote": "5 1584,71 55 1639,71"
+                },
+                "transformation": "Use the printed PMI tabellare 1639,71 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "1689.71",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "11",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Seconda tranche, row 5, tabellare dal 2025-01-01",
+                  "quote": "5 1639,71 50 1689,71"
+                },
+                "transformation": "Use the printed PMI tabellare 1689,71 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-10-01",
+              "value": "1729.71",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "11",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Terza tranche, row 5, tabellare dal 2026-01-01",
+                  "quote": "5 1689,71 40 1729,71"
+                },
+                "transformation": "Use the printed PMI tabellare 1729,71 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1775.71",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "11",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Quarta tranche, row 5, tabellare dal 2026-10-01",
+                  "quote": "5 1729,71 46 1775,71"
+                },
+                "transformation": "Use the printed PMI tabellare 1775,71 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -2938,6 +4410,136 @@
           "review_id": "2026-11-14-ai-lapidei"
         },
         "note": "Retribuzione tabellare conglobata, Imprese Artigiane, Settore Lapidei, Escavazione, Marmo (art. 44 CCNL Area Legno-Lapidei as renewed on 5 March 2024)."
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2025-01-01",
+              "value": "1703.85",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "10",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Prima tranche, row 4, tabellare dal 2024-03-01",
+                  "quote": "4 1646,70 57,15 1703,85"
+                },
+                "transformation": "Use the printed PMI tabellare 1703,85 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "1755.81",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "11",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Seconda tranche, row 4, tabellare dal 2025-01-01",
+                  "quote": "4 1703,85 51,96 1755,81"
+                },
+                "transformation": "Use the printed PMI tabellare 1755,81 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-10-01",
+              "value": "1797.37",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "11",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Terza tranche, row 4, tabellare dal 2026-01-01",
+                  "quote": "4 1755,81 41,56 1797,37"
+                },
+                "transformation": "Use the printed PMI tabellare 1797,37 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1845.17",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "11",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Quarta tranche, row 4, tabellare dal 2026-10-01",
+                  "quote": "4 1797,37 47,80 1845,17"
+                },
+                "transformation": "Use the printed PMI tabellare 1845,17 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -3105,6 +4707,136 @@
           "review_id": "2026-11-14-ai-lapidei"
         },
         "note": "Retribuzione tabellare conglobata, Imprese Artigiane, Settore Lapidei, Escavazione, Marmo (art. 44 CCNL Area Legno-Lapidei as renewed on 5 March 2024)."
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2025-01-01",
+              "value": "1816.88",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "10",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Prima tranche, row 3, tabellare dal 2024-03-01",
+                  "quote": "3 1755,94 60,94 1816,88"
+                },
+                "transformation": "Use the printed PMI tabellare 1816,88 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "1872.28",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "10",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Seconda tranche, row 3, tabellare dal 2025-01-01",
+                  "quote": "3 1816,88 55,40 1872,28"
+                },
+                "transformation": "Use the printed PMI tabellare 1872,28 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-10-01",
+              "value": "1916.60",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "11",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Terza tranche, row 3, tabellare dal 2026-01-01",
+                  "quote": "3 1872,28 44,32 1916,60"
+                },
+                "transformation": "Use the printed PMI tabellare 1916,60 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "1967.57",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "11",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Quarta tranche, row 3, tabellare dal 2026-10-01",
+                  "quote": "3 1916,60 50,97 1967,57"
+                },
+                "transformation": "Use the printed PMI tabellare 1967,57 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -3272,6 +5004,136 @@
           "review_id": "2026-11-14-ai-lapidei"
         },
         "note": "Retribuzione tabellare conglobata, Imprese Artigiane, Settore Lapidei, Escavazione, Marmo (art. 44 CCNL Area Legno-Lapidei as renewed on 5 March 2024)."
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2025-01-01",
+              "value": "2086.39",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "10",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Prima tranche, row 2, tabellare dal 2024-03-01",
+                  "quote": "2 2016,41 69,98 2086,39"
+                },
+                "transformation": "Use the printed PMI tabellare 2086,39 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "2150.01",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "10",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Seconda tranche, row 2, tabellare dal 2025-01-01",
+                  "quote": "2 2086,39 63,62 2150,01"
+                },
+                "transformation": "Use the printed PMI tabellare 2150,01 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-10-01",
+              "value": "2200.91",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "11",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Terza tranche, row 2, tabellare dal 2026-01-01",
+                  "quote": "2 2150,01 50,90 2200,91"
+                },
+                "transformation": "Use the printed PMI tabellare 2200,91 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "2259.44",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "11",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Quarta tranche, row 2, tabellare dal 2026-10-01",
+                  "quote": "2 2200,91 58,53 2259,44"
+                },
+                "transformation": "Use the printed PMI tabellare 2259,44 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -3439,6 +5301,136 @@
           "review_id": "2026-11-14-ai-lapidei"
         },
         "note": "Retribuzione tabellare conglobata, Imprese Artigiane, Settore Lapidei, Escavazione, Marmo (art. 44 CCNL Area Legno-Lapidei as renewed on 5 March 2024)."
+      },
+      "base_salary_by_subsector": {
+        "pmi": {
+          "periods": [
+            {
+              "valid_from": "2024-03-01",
+              "valid_until": "2025-01-01",
+              "value": "2225.34",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "10",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Prima tranche, row 1, tabellare dal 2024-03-01",
+                  "quote": "1 2150,70 74,64 2225,34"
+                },
+                "transformation": "Use the printed PMI tabellare 2225,34 from 2024-03-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2025-01-01",
+              "valid_until": "2026-01-01",
+              "value": "2293.20",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "10",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Seconda tranche, row 1, tabellare dal 2025-01-01",
+                  "quote": "1 2225,34 67,86 2293,20"
+                },
+                "transformation": "Use the printed PMI tabellare 2293,20 from 2025-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-10-01",
+              "value": "2347.49",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "11",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Terza tranche, row 1, tabellare dal 2026-01-01",
+                  "quote": "1 2293,20 54,29 2347,49"
+                },
+                "transformation": "Use the printed PMI tabellare 2347,49 from 2026-01-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": null,
+              "value": "2409.92",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+                    "title": "Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)",
+                    "kind": "associazione",
+                    "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+                    "published_on": "2024-03-21",
+                    "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+                  },
+                  "page": "11",
+                  "section": "Retribuzione tabellare - Piccole e Medie Imprese, Settore Lapidei, Quarta tranche, row 1, tabellare dal 2026-10-01",
+                  "quote": "1 2347,49 62,43 2409,92"
+                },
+                "transformation": "Use the printed PMI tabellare 2409,92 from 2026-10-01 until the next tranche; employer selects subsector pmi. The artisan salary remains the default. ",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-27T11:48:24+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-27-ai-wood-stone-pmi"
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -3482,7 +5474,32 @@
           "months_until": null,
           "percentage": "1.00"
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          "page": "56",
+          "section": "Art. 55(8), Settore Legno - OPERAI, group 1; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
+          "quote": "19 70% | 70% |73% |73% |80% 80% 85% 85% 90% | 90%"
+        },
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The final 100% entry is the post-training amount.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T11:48:24+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-wood-stone-apprentices"
+        }
+      }
     },
     {
       "type": "percentage",
@@ -3523,7 +5540,32 @@
           "months_until": null,
           "percentage": "1.00"
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          "page": "56",
+          "section": "Art. 55(8), Settore Legno - OPERAI, group 2; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
+          "quote": "2° 70% | 70% |75% |75% |88% 88% 90% 90% 95% | 95%"
+        },
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The final 100% entry is the post-training amount.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T11:48:24+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-wood-stone-apprentices"
+        }
+      }
     },
     {
       "type": "percentage",
@@ -3562,7 +5604,32 @@
           "months_until": null,
           "percentage": "1.00"
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          "page": "56",
+          "section": "Art. 55(8), Settore Legno - OPERAI, group 3; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
+          "quote": "3° 70% | 75% |80% |90% |95%"
+        },
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The final 100% entry is the post-training amount.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T11:48:24+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-wood-stone-apprentices"
+        }
+      }
     },
     {
       "type": "percentage",
@@ -3774,25 +5841,25 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "cnel-legno-lapidei-artigianato-2018-03-13",
-            "title": "CCNL Area Legno-Lapidei artigianato, accordo 13 marzo 2018 (CNEL)",
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
             "kind": "cnel",
-            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/182848",
-            "sha256": "693e4155984b90854998da34d5315cdc34981eccef4822aa3633d2aadd510e47"
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
           },
-          "page": "6",
-          "section": "Nuovo art. 56 punto 8, Settore Escavazione e Lavorazione dei materiali Lapidei - OPERAI",
-          "quote": "1° 70% 70% 73% 73% 80% 80% 85% 85% 90% 90% / 2° 70% 70% 75% 75% 88% 88% 90% 90% 95% 95% / 3° 70% 75% 80% 90% 95%"
+          "page": "56",
+          "section": "Art. 55(8), Settore Lapidei - OPERAI, group 1; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
+          "quote": "1° 710% {70% |73% |73% |80% |80% 85% 85% 90% _| 90%"
         },
-        "transformation": "Percentages of the retribuzione tabellare of the destination level by semester, the same as the Legno table; lapidei groups: 1st levels 1-3, 2nd levels 4-5 (5 years), 3rd level 6 (2 years 6 months); impiegati 3 years. For contracts signed from 13 March 2018.",
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The final 100% entry is the post-training amount.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-15T00:10:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T00:10:00Z",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T11:48:24+01:00",
           "verification_status": "verified",
-          "review_id": "2026-11-15-ai-lapidei-apprenticeship"
+          "review_id": "2026-12-27-ai-wood-stone-apprentices"
         }
       }
     },
@@ -3839,25 +5906,25 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "cnel-legno-lapidei-artigianato-2018-03-13",
-            "title": "CCNL Area Legno-Lapidei artigianato, accordo 13 marzo 2018 (CNEL)",
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
             "kind": "cnel",
-            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/182848",
-            "sha256": "693e4155984b90854998da34d5315cdc34981eccef4822aa3633d2aadd510e47"
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
           },
-          "page": "6",
-          "section": "Nuovo art. 56 punto 8, Settore Escavazione e Lavorazione dei materiali Lapidei - OPERAI",
-          "quote": "1° 70% 70% 73% 73% 80% 80% 85% 85% 90% 90% / 2° 70% 70% 75% 75% 88% 88% 90% 90% 95% 95% / 3° 70% 75% 80% 90% 95%"
+          "page": "56",
+          "section": "Art. 55(8), Settore Lapidei - OPERAI, group 2; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
+          "quote": "2° 70% | 70% 175% |75% |88% |88% 90% 90% 95% | 95%"
         },
-        "transformation": "Percentages of the retribuzione tabellare of the destination level by semester, the same as the Legno table; lapidei groups: 1st levels 1-3, 2nd levels 4-5 (5 years), 3rd level 6 (2 years 6 months); impiegati 3 years. For contracts signed from 13 March 2018.",
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The final 100% entry is the post-training amount.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-15T00:10:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T00:10:00Z",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T11:48:24+01:00",
           "verification_status": "verified",
-          "review_id": "2026-11-15-ai-lapidei-apprenticeship"
+          "review_id": "2026-12-27-ai-wood-stone-apprentices"
         }
       }
     },
@@ -3903,25 +5970,25 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "cnel-legno-lapidei-artigianato-2018-03-13",
-            "title": "CCNL Area Legno-Lapidei artigianato, accordo 13 marzo 2018 (CNEL)",
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
             "kind": "cnel",
-            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/182848",
-            "sha256": "693e4155984b90854998da34d5315cdc34981eccef4822aa3633d2aadd510e47"
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
           },
-          "page": "6",
-          "section": "Nuovo art. 56 punto 8, Settore Escavazione e Lavorazione dei materiali Lapidei - OPERAI",
-          "quote": "1° 70% 70% 73% 73% 80% 80% 85% 85% 90% 90% / 2° 70% 70% 75% 75% 88% 88% 90% 90% 95% 95% / 3° 70% 75% 80% 90% 95%"
+          "page": "56",
+          "section": "Art. 55(8), Settore Lapidei - OPERAI, group 3; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 6",
+          "quote": "3° 70% | 75% |80% 190% |95%"
         },
-        "transformation": "Percentages of the retribuzione tabellare of the destination level by semester, the same as the Legno table; lapidei groups: 1st levels 1-3, 2nd levels 4-5 (5 years), 3rd level 6 (2 years 6 months); impiegati 3 years. For contracts signed from 13 March 2018.",
+        "transformation": "Use the printed six-month percentage bands on destination-level tabellare; wood and stone use different salary ladders. The 2018 renewal repeats the same pay percentages. The final 100% entry is the post-training amount.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-15T00:10:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T00:10:00Z",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:48:24+01:00",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T11:48:24+01:00",
           "verification_status": "verified",
-          "review_id": "2026-11-15-ai-lapidei-apprenticeship"
+          "review_id": "2026-12-27-ai-wood-stone-apprentices"
         }
       }
     },
@@ -3954,17 +6021,17 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "cnel-legno-lapidei-artigianato-2018-03-13",
-            "title": "CCNL Area Legno-Lapidei artigianato, accordo 13 marzo 2018 (CNEL)",
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
             "kind": "cnel",
-            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/182848",
-            "sha256": "693e4155984b90854998da34d5315cdc34981eccef4822aa3633d2aadd510e47"
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
           },
-          "page": "7",
-          "section": "Nuovo art. 56 punto 8, Settore Escavazione e Lavorazione dei materiali Lapidei - IMPIEGATI",
+          "page": "56",
+          "section": "Nuovo art. 56 punto 8, Settore Escavazione e Lavorazione dei materiali Lapidei - IMPIEGATI; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 7",
           "quote": "1° 70% 70% 73% 73% 80% 80% / 2° 70% 70% 75% 75% 88% 88% / 3° 70% 75% 80% 90% 95% 95%"
         },
-        "transformation": "Percentages of the retribuzione tabellare of the destination level by semester, the same as the Legno table; lapidei groups: 1st levels 1-3, 2nd levels 4-5 (5 years), 3rd level 6 (2 years 6 months); impiegati 3 years. For contracts signed from 13 March 2018.",
+        "transformation": "Percentages of the retribuzione tabellare of the destination level by semester, the same as the Legno table; lapidei groups: 1st levels 1-3, 2nd levels 4-5 (5 years), 3rd level 6 (2 years 6 months); impiegati 3 years. For contracts signed from 13 March 2018. The signed 2018 renewal keeps these percentages; the source is the corresponding 2014 table.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4004,17 +6071,17 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "cnel-legno-lapidei-artigianato-2018-03-13",
-            "title": "CCNL Area Legno-Lapidei artigianato, accordo 13 marzo 2018 (CNEL)",
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
             "kind": "cnel",
-            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/182848",
-            "sha256": "693e4155984b90854998da34d5315cdc34981eccef4822aa3633d2aadd510e47"
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
           },
-          "page": "7",
-          "section": "Nuovo art. 56 punto 8, Settore Escavazione e Lavorazione dei materiali Lapidei - IMPIEGATI",
+          "page": "56",
+          "section": "Nuovo art. 56 punto 8, Settore Escavazione e Lavorazione dei materiali Lapidei - IMPIEGATI; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 7",
           "quote": "1° 70% 70% 73% 73% 80% 80% / 2° 70% 70% 75% 75% 88% 88% / 3° 70% 75% 80% 90% 95% 95%"
         },
-        "transformation": "Percentages of the retribuzione tabellare of the destination level by semester, the same as the Legno table; lapidei groups: 1st levels 1-3, 2nd levels 4-5 (5 years), 3rd level 6 (2 years 6 months); impiegati 3 years. For contracts signed from 13 March 2018.",
+        "transformation": "Percentages of the retribuzione tabellare of the destination level by semester, the same as the Legno table; lapidei groups: 1st levels 1-3, 2nd levels 4-5 (5 years), 3rd level 6 (2 years 6 months); impiegati 3 years. For contracts signed from 13 March 2018. The signed 2018 renewal keeps these percentages; the source is the corresponding 2014 table.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4068,17 +6135,17 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "cnel-legno-lapidei-artigianato-2018-03-13",
-            "title": "CCNL Area Legno-Lapidei artigianato, accordo 13 marzo 2018 (CNEL)",
+            "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+            "title": "CCNL Area Legno-Lapidei, 25 March 2014",
             "kind": "cnel",
-            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/182848",
-            "sha256": "693e4155984b90854998da34d5315cdc34981eccef4822aa3633d2aadd510e47"
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
           },
-          "page": "7",
-          "section": "Nuovo art. 56 punto 8, Settore Escavazione e Lavorazione dei materiali Lapidei - IMPIEGATI",
+          "page": "56",
+          "section": "Nuovo art. 56 punto 8, Settore Escavazione e Lavorazione dei materiali Lapidei - IMPIEGATI; confirmed by new Art. 56(8), 2018 signed renewal PDF p. 7",
           "quote": "1° 70% 70% 73% 73% 80% 80% / 2° 70% 70% 75% 75% 88% 88% / 3° 70% 75% 80% 90% 95% 95%"
         },
-        "transformation": "Percentages of the retribuzione tabellare of the destination level by semester, the same as the Legno table; lapidei groups: 1st levels 1-3, 2nd levels 4-5 (5 years), 3rd level 6 (2 years 6 months); impiegati 3 years. For contracts signed from 13 March 2018.",
+        "transformation": "Percentages of the retribuzione tabellare of the destination level by semester, the same as the Legno table; lapidei groups: 1st levels 1-3, 2nd levels 4-5 (5 years), 3rd level 6 (2 years 6 months); impiegati 3 years. For contracts signed from 13 March 2018. The signed 2018 renewal keeps these percentages; the source is the corresponding 2014 table.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -4098,7 +6165,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "c8bee70e648a8294121df8849b73a52e485781c4b5954045ac6605c10d22cb99",
+    "source_hash": "8e83a1897dc1f124267aa0bf1e0703d6be8b425fcfe74e3b10a7bdaa0f7177a6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
