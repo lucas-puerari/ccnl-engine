@@ -1185,6 +1185,28 @@
           "Art. 58 sends the indemnity in place of notice and TFR to the statutory beneficiaries. The dismissal notice band for F at under five years is one month; Art. 19 and Art. 25 give (EUR 2,021.12 + EUR 37) * 13 / 12 = EUR 2,229.63, in addition to TFR. The allocation among beneficiaries is not computed."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-piecework-minimum",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T15:35:37+01:00 with signed base Art. 22 cc. 2-4, PDF p. 47.",
+        "checked": [
+          "work_rules.piecework.minimum",
+          "work_rules.piecework.base_deduction"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "8% of the minimum plus EUR 0.52 monthly; level I in 2026 is EUR 129.70 for 173 hours. A shortfall beyond the worker’s control is topped up."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -5221,7 +5243,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "43078270ab3d473763336010ffe2326982a23fd634a3fe682752ef17c6a69c85",
+    "source_hash": "5f25466bf2db5e3cfa2d26df01c3d90f6316a570795ed693186d6f35a3c5b42e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8892,6 +8914,55 @@
           "verified_at": "2026-12-27T14:15:32+01:00",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-rubber-probation-exit"
+        }
+      }
+    },
+    "piecework": {
+      "minimum": {
+        "periods": [
+          {
+            "valid_from": "2020-09-16",
+            "valid_until": null,
+            "value": "0.08"
+          }
+        ]
+      },
+      "base_deduction": {
+        "I": "-6.50",
+        "H": "-6.50",
+        "G": "-6.50",
+        "F": "-6.50",
+        "E": "-6.50",
+        "D": "-6.50",
+        "C": "-6.50",
+        "B": "-6.50",
+        "A": "-6.50",
+        "Q": "-6.50"
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b371-138012",
+            "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+            "kind": "cnel",
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          "page": "47",
+          "section": "Art. 22 cc. 2-4, Lavoro a cottimo",
+          "quote": "un utile di cottimo non inferiore al 8% del minimo contrattuale del proprio livello, con l’aggiunta dell’importo di € 0,52 mensili. [...] la retribuzione gli verrà integrata fino al raggiungimento del suddetto minimo di cottimo."
+        },
+        "transformation": "The minimum of an entire 173-hour month is 8% of the level minimum plus EUR 0.52; store the fixed addition as a negative base deduction of EUR 6.50 (= 0.52 / 0.08), so it scales with the hours. At level I in 2026: 0.08 x (1,614.73 + 6.50) = EUR 129.70. DECLARED READING: pay the top-up on the worker-stated hours when a tariff falls short for reasons beyond the worker; EUR 129.70 for a full month at I.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T15:35:37+01:00",
+          "effective_from": "2020-09-16",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T15:35:37+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-rubber-piecework-minimum"
         }
       }
     }

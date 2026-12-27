@@ -978,9 +978,12 @@
       "discriminant": "minimum_8_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 22 c. 2 variant minimum_8_percent and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_piecework_text.py::test_the_monthly_minimum_with_the_fixed_addition",
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_piecework_text.py::test_a_short_month_scales_the_addition"
+      ],
+      "remediation": "Signed base Art. 22 cc. 2-4, PDF p. 47: 8% of the level minimum plus EUR 0.52 per full month; the shortfall is topped up on worker-stated hours."
     },
     {
       "id": "piecework_pre_2000_cohort",
