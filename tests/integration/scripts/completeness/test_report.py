@@ -462,6 +462,7 @@ def test_the_complete_ccnls() -> None:
         "impiegati-tecnici-agricoli",
         "industria-turistica-federturismo",
         "informatica-pmi-unimatica",
+        "istituzioni-servizi-socio-assistenziali-anaste",
         "istruzione-ricerca-aran",
         "lapidei-industria",
         "laterizi-industria-f021",
@@ -545,7 +546,7 @@ def test_strict_fails_on_open_work(
     monkeypatch.setattr(report, "OUTPUT", tmp_path / "completeness.md")
 
     assert report.main(["--strict"]) == 1
-    assert "open: 102." in capsys.readouterr().out
+    assert "open: 101." in capsys.readouterr().out
 
 
 def test_check_and_strict_modes(

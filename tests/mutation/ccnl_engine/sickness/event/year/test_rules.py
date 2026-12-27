@@ -121,7 +121,7 @@ def test_a_relapse_has_the_waiting_days_left() -> None:
 )
 def test_an_exempt_day_is_whole(facts: dict[str, object], rates: list[str]) -> None:
     """A stay from its first day, with the days after it; a therapy its day."""
-    assert _rates(_ill(_NOW, **facts), at=(1, 2, 3, 5)) == rates
+    assert _rates(_ill(_NOW, 5, **facts), at=(1, 2, 3, 5)) == rates
 
 
 def test_the_exempt_waiting_days_are_out_of_the_twenty_one() -> None:
