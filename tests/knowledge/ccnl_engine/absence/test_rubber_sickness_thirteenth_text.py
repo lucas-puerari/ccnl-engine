@@ -11,7 +11,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import EmploymentPeriod, SeniorityFact, SenioritySource, WorkerCategory
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    SeniorityFact,
+    SenioritySource,
+    WorkerCategory,
+)
 from ccnl_engine.period.services import bundled_policies, bundled_repository
 from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.year.competence.services import calculate_competence_year
@@ -40,7 +45,8 @@ def test_insured_sickness_preserves_the_full_christmas_month() -> None:
         resolver=bundled_policies(),
     )
     (christmas,) = [
-        period for period in year.period_results
+        period
+        for period in year.period_results
         if period.run is not None and period.run.run_kind.value == "thirteenth"
     ]
     assert christmas.period_gross == Decimal("1644.73")

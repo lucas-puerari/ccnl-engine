@@ -11,7 +11,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.events import HolidayWorkEvent, HolidayWorkKind, ShiftKind, ShiftWorkEvent
+from ccnl_engine.events import (
+    HolidayWorkEvent,
+    HolidayWorkKind,
+    ShiftKind,
+    ShiftWorkEvent,
+)
 from ccnl_engine.inputs import Weekday
 from tests.knowledge.ccnl_engine.turismo_cases import run
 
@@ -24,13 +29,19 @@ def test_ordinary_sunday_with_a_different_weekly_rest() -> None:
         "regular",
         1,
         ccnl="gomma-plastica-federazione-gomma-plastica",
-        events=(HolidayWorkEvent(date(2026, 1, 4), hours=Decimal(8), kind=HolidayWorkKind.SUNDAY),),
+        events=(
+            HolidayWorkEvent(
+                date(2026, 1, 4), hours=Decimal(8), kind=HolidayWorkKind.SUNDAY
+            ),
+        ),
         weekly_rest_day=Weekday.TUESDAY,
         employment={"level_code": "I"},
     )
     amounts = [i.amount for i in result.pay_items if "_evt0" in i.item_id]
     assert amounts == [Decimal("18.67")]
-    assert (Decimal("1614.73") / 173 * 8 * Decimal("0.25")).quantize(Decimal("0.01")) == Decimal("18.67")
+    assert (Decimal("1614.73") / 173 * 8 * Decimal("0.25")).quantize(
+        Decimal("0.01")
+    ) == Decimal("18.67")
 
 
 def test_sunday_shift_premiums_are_additive() -> None:
@@ -40,7 +51,9 @@ def test_sunday_shift_premiums_are_additive() -> None:
         1,
         ccnl="gomma-plastica-federazione-gomma-plastica",
         events=(
-            HolidayWorkEvent(date(2026, 1, 4), hours=Decimal(8), kind=HolidayWorkKind.SUNDAY),
+            HolidayWorkEvent(
+                date(2026, 1, 4), hours=Decimal(8), kind=HolidayWorkKind.SUNDAY
+            ),
             ShiftWorkEvent(date(2026, 1, 4), hours=Decimal(8), kind=ShiftKind.DAY),
         ),
         weekly_rest_day=Weekday.TUESDAY,

@@ -24,10 +24,15 @@ def test_paternity_and_law_104_days_keep_rol_entitlement() -> None:
     days = tuple(date(2026, 1, n) for n in (5, 6, 7, 8, 9))
     permits = tuple(date(2026, 1, n) for n in (12, 13, 14))
 
-    def earned(events: tuple[PaternityLeaveEvent | DisabilityPermitEvent, ...]) -> Decimal:
+    def earned(
+        events: tuple[PaternityLeaveEvent | DisabilityPermitEvent, ...],
+    ) -> Decimal:
         result = run(
-            "regular", 1, ccnl="gomma-plastica-federazione-gomma-plastica",
-            events=events, employment={"level_code": "I", "category": WorkerCategory.OPERAIO},
+            "regular",
+            1,
+            ccnl="gomma-plastica-federazione-gomma-plastica",
+            events=events,
+            employment={"level_code": "I", "category": WorkerCategory.OPERAIO},
         )
         (rol,) = [b for b in result.leave_balances if b.bucket is LeaveBucket.ROL]
         return rol.accrued

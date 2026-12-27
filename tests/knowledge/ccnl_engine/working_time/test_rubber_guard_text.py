@@ -20,12 +20,22 @@ pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 def test_guard_exclusive_night_adds_five_cents_per_day() -> None:
     """The role amount is in addition to the group 3 ordinary night premium."""
     event = NightShiftEvent(date(2026, 1, 8), hours=Decimal(8), shifts=1)
+
     def paid(roles: frozenset[str]) -> Decimal:
         result = run(
-            "regular", 1, ccnl="gomma-plastica-federazione-gomma-plastica",
-            events=(event,), employment={"level_code": "I", "roles": roles, "category": WorkerCategory.OPERAIO},
+            "regular",
+            1,
+            ccnl="gomma-plastica-federazione-gomma-plastica",
+            events=(event,),
+            employment={
+                "level_code": "I",
+                "roles": roles,
+                "category": WorkerCategory.OPERAIO,
+            },
         )
-        return sum((i.amount for i in result.pay_items if "_evt0" in i.item_id), Decimal(0))
+        return sum(
+            (i.amount for i in result.pay_items if "_evt0" in i.item_id), Decimal(0)
+        )
 
     assert paid(frozenset()) == Decimal("22.40")
     assert paid(frozenset({"guardiano_esclusivamente_notturno"})) == Decimal("22.45")
