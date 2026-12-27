@@ -2059,6 +2059,22 @@
           "Renewal: \"certificata ai sensi degli articoli 3 e 5 della Legge n. 104/1992 e/o computati/e ai sensi della Legge n. 68/1999, e comunicata al datore di lavoro\". The role certified_disability must be set by caller only for a certified AND employer-notified disability. No automatic 8/12/16-month retention for an unreported disability. No separate monetary-rate change: at D January 2026 half a 1/26 daily minimum is EUR 41.58 when the extended period is payable."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-apprentice-renewal-date",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read signed 2025 renewal Art. 2 cc. 9-10 pp. 19-20, transitory provision p. 22 and Art. 70 p. 38 at 2026-12-27T17:56:28+01:00.",
+        "checked": [
+          "work_rules.apprentice_sickness_rules"
+        ],
+        "sources": [],
+        "findings": [
+          "The eight-month disability comporto starts 1 January 2026, not the signing date; at I the additional 61 days allow up to EUR 46.58 target per full-pay day only within the first two months; the added days carry no employer top-up. Apprentices already in force retain the 2023 rules and require cohort selection not represented by this undifferentiated rule."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -6474,7 +6490,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "7e35b8aff8f9b15f978691663fee449a399b42fdc79a3b05e32aae5e95540da5",
+    "source_hash": "d4e081a6ac8979d55146981a3eea0b628574a637aceff4a85f754bbd0d812bf5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10263,7 +10279,7 @@
           }
         ],
         "disability": {
-          "valid_from": "2025-12-10",
+          "valid_from": "2026-01-01",
           "bands": [
             {
               "seniority_months_from": 0,
@@ -10287,14 +10303,14 @@
           "section": "Art. 2 par. A cc. 9-10",
           "quote": "l’apprendista non in prova ha diritto alla conservazione del posto per 6 mesi. In caso di disabilità come definita all’art. 39 comma 8, il diritto alla conservazione del posto è pari a 8 mesi. [...] corresponsione di una integrazione della predetta indennità sino a raggiungere il 75% della retribuzione netta [...] per i primi 2 mesi di malattia o infortunio non professionale, computati sommando tutti gli eventi morbosi."
         },
-        "transformation": "After probation, advance INPS and integrate to 75% of net pay in the first 61 calendar sickness days (two months at 30.5 days, rounded up for the worker) across all episodes; then INPS alone. Comporto six 30.5-day months (183 days), or eight months (244 days) with certified disability, 61 additional days. The contractual 2-month pay limit counts all events, not just consecutive ones. Waiting days are paid at 75% even though INPS has no indemnity on those days; an INPS-denied indemnity outside waiting days receives no top-up. DECLARED READING: the 61st day at level I is protected by EUR 46.58 of target pay before INPS/net adjustments, compared with a 60-day reading. The period of observation for summing sickness days is not stated for apprentices: DECLARED READING uses the ordinary 36-month window of Art. 39, rather than resetting every year. At I in January 2026 a gross 1/26 daily quota is EUR 62.105, so 75% is EUR 46.58 before INPS/net adjustments.",
+        "transformation": "After probation, advance INPS and integrate to 75% of net pay in the first 61 calendar sickness days (two months at 30.5 days, rounded up for the worker) across all episodes; then INPS alone. Comporto six 30.5-day months (183 days), or eight months (244 days) with certified disability, 61 additional days, from 1 January 2026 for new apprentices under Art. 70 p. 38. For apprentices already in force at that date Art. 2 transitory provision p. 22 retains the 2023 rules; the undifferentiated apprentice sickness selector does not yet distinguish that cohort and must not be used to award its new disability extension. The contractual 2-month pay limit counts all events, not just consecutive ones. Waiting days are paid at 75% even though INPS has no indemnity on those days; an INPS-denied indemnity outside waiting days receives no top-up. DECLARED READING: the 61st day at level I is protected by EUR 46.58 of target pay before INPS/net adjustments, compared with a 60-day reading. The period of observation for summing sickness days is not stated for apprentices: DECLARED READING uses the ordinary 36-month window of Art. 39, rather than resetting every year. At I in January 2026 a gross 1/26 daily quota is EUR 62.105, so 75% is EUR 46.58 before INPS/net adjustments.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-27T14:03:39+01:00",
+          "extraction_timestamp": "2026-12-27T17:56:28+01:00",
           "effective_from": "2026-01-01",
           "verified_by": "gpt-6-sol",
-          "verified_at": "2026-12-27T14:03:39+01:00",
+          "verified_at": "2026-12-27T17:56:28+01:00",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-rubber-apprentice-sickness"
         }

@@ -31,6 +31,10 @@ def test_apprentice_sickness_top_up_and_comporto() -> None:
     assert sick.cumulation.bands[0].comporto_days == 183
     assert sick.cumulation.reduced_integration_rate == Decimal(0)
     assert sick.cumulation.disability is not None
+    # Art. 70 p. 38: the renewal takes effect on 1 January, not at signature.
+    # Art. 2 p. 22: the pre-existing apprentice cohort retains the 2023 rules.
+    assert sick.cumulation.disability.extra_days(0, date(2025, 12, 10)) == 0
+    assert sick.cumulation.disability.extra_days(0, date(2025, 12, 31)) == 0
     assert sick.cumulation.disability.extra_days(0, date(2026, 1, 1)) == 61
     assert Decimal("1614.73") / 26 * Decimal("0.75") > Decimal("46.57")
     assert Decimal("1614.73") / 26 * Decimal("0.75") < Decimal("46.59")
