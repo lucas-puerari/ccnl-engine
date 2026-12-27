@@ -671,15 +671,15 @@
       "institute": "equalisation_element",
       "variant": "no_second_level",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 31 declaration"
+        "document_id": "cnel-221747",
+        "section": "Art. 31 declaration, signed PDF p. 65"
       },
       "discriminant": "no_second_level",
       "rule": "ccnl/bancari-abi:equalisation_element",
       "calculation": "equalisation_element",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay annual 258 euro to employees without second-level collective pay, check criteria and period; test."
+      "remediation": "Art. 31 declaration, signed PDF p. 65: \"in 258,00 euro annui la misura dell'elemento di garanzia retributiva\". Implement and test EUR 258 yearly for a worker without second-level agreement or other collective pay."
     },
     {
       "id": "equalisation_element_post_expiry",
@@ -851,15 +851,15 @@
       "institute": "leave",
       "variant": "foc_contribution",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 35"
+        "document_id": "cnel-221747",
+        "section": "Art. 35 c. 6, signed PDF p. 70"
       },
       "discriminant": "foc_contribution",
       "rule": "ccnl/bancari-abi:leave",
       "calculation": "leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Debit 7h30 of area staff annual reduction or one ex-holiday of quadri through 31 March 2026 unless renewed; test."
+      "remediation": "Art. 35 c. 6, signed PDF p. 70: \"rinuncia per gli appartenenti alle aree professionali a 7 ore e 30 minuti delle 23 ore di riduzione d’orario\". Deduct 7.5 hours of annual reduction for area workers and one former holiday for quadri through March 2026."
     },
     {
       "id": "leave_gender_violence_four_months",
@@ -2997,15 +2997,15 @@
       "institute": "training",
       "variant": "paid_hours",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 80 comma 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 35 cc. 30-31, signed PDF p. 78"
       },
       "discriminant": "paid_hours",
       "rule": "ccnl/bancari-abi:training",
       "calculation": "training",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Track at least 24 paid hours plus 13 paid of 26 additional training hours. Add variant-specific test."
+      "remediation": "Art. 35 cc. 30-31, signed PDF p. 78: \"per le quali è riconosciuta la normale retribuzione\". Test normal wage during qualifying reskilling; EUR 90 per person-day is reimbursement to the employer, not extra worker pay."
     },
     {
       "id": "training_paid_part_time_minimum_24h",
@@ -3252,15 +3252,15 @@
       "institute": "wage_bridge",
       "variant": "generational_25",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 5 comma 12 rinnovo 2023"
+        "document_id": "cnel-221747",
+        "section": "Art. 35 c. 28, signed PDF p. 77"
       },
       "discriminant": "generational_25",
       "rule": "ccnl/bancari-abi:wage_bridge",
       "calculation": "wage_bridge",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement employer-paid 25% lost wages for voluntary generational part-time up to 36 months, partial-year proration and retirement cutoff; collect test."
+      "remediation": "Art. 35 c. 28, signed PDF p. 77: \"tramite il datore di lavoro, alla lavoratrice/lavoratore interessato da una riduzione dell’orario di lavoro, un importo pari al 25% della retribuzione persa\". Compute the FOC-backed 25% of lost pay during an eligible generational reduced schedule, up to 36 months."
     },
     {
       "id": "worker_category_complementary_post_1999",

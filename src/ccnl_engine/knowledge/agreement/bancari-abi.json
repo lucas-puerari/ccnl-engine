@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "985f011e3026fb3199b23717ca1701f0ca5888ca4433e02ad0cabf77471f966e",
+    "source_hash": "61ac5e2e2a6323cbe14a587de23df45d3c2b6a5eac2985b465cc25c1012c22d2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4278,6 +4278,30 @@
           "Durante il periodo di prova ciascuna delle Parti può recedere senza preavviso. This verifies zero notice only; art. 41 c. 4 employer pay through month-end is still not computed, EUR 1828.23 more than ten thirtieths at March 2026 3A1."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-audit-41-80",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.equalisation_element_no_second_level",
+          "census.leave_foc_contribution",
+          "census.wage_bridge_generational_25",
+          "census.training_paid_hours"
+        ],
+        "scope": "Signed coordinated pages 41-80 audited at 2026-12-27T17:01:57+01:00; source citations for four open wage clauses corrected; not marked implemented.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "EUR 258 yearly guarantee p. 65 is not computed. FOC costs 7.5 hours of leave p. 70; bridge is 25% lost pay p. 77; training hours keep normal wage p. 78. None is closed by this audit."
+        ],
+        "outcome": "flagged"
       }
     ]
   }
