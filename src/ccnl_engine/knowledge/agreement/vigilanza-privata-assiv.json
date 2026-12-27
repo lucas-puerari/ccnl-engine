@@ -315,6 +315,10 @@
       {
         "kind": "info",
         "text": "2023 unpaid elected public/union office leave, PDF p. 5, https://www.cnel.it/Archivio-Contratti, sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e: \"I lavoratori che siano eletti membri del Parlamento nazionale o di assemblee regionali ovvero siano chiamati ad altre funzioni pubbliche elettive possono, a richiesta, essere collocati in aspettativa non retribuita per tutta la durata del loro mandato; la medesima disposizione si applica ai lavoratori chiamati a ricoprire cariche sindacali, provinciali e nazionali.\" Transformation: Unpaid elected public or provincial/national union office leave deducts the unworked days at the normal daily wage over 26. DECLARED READING: the text does not exclude accrual; preserve deferred months and ferie rather than suspending them. At level 4 in April 2026 a whole month deducts EUR 1,468.88; the two extra-month twelfths of EUR 244.81 remain versus EUR 0 under non-accrual. Caller certifies elected office and duration."
+      },
+      {
+        "kind": "info",
+        "text": "2013 Art. 102 - Sospensione cautelare, PDF p. 72, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf, sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"Durante il periodo di sospensione cautelare il lavoratore avrà comunque diritto alla normale retribuzione.\" Transformation: the precautionary absence retains the full monthly normal wage (no unpaid AbsenceEvent). Unlike an unpaid disciplinary suspension of six days, level 4 April 2026 keeps EUR 338.97 more. Caller distinguishes the two suspensions."
       }
     ]
   },
@@ -1752,6 +1756,28 @@
           "DECLARED READING: no exclusion of accrual stated. A level 4 April 2026 whole month removes EUR 1,468.88 cash but keeps EUR 244.81 of two deferred twelfths rather than EUR 0. Eligibility remains caller-verified."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-assiv-precautionary",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 102 p. 72 paid precautionary suspension versus art. 101 pp. 70-71 unpaid disciplinary suspension.",
+        "checked": [
+          "coverage.notes.37",
+          "census.precautionary_suspension_paid"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Precautionary suspension keeps EUR 338.97 more than six unpaid disciplinary days at level 4 in April 2026; no absence deduction is submitted for precautionary time."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -4093,7 +4119,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "7d661b985dd0778f47b3e7c592cc3a4dbc121d6214c51c825c5e1b5df233d211",
+    "source_hash": "db45c61ad3c66d309c1a582ba6581335934027731802594ff3bd684eb76f458b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

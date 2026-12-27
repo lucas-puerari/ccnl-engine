@@ -2219,6 +2219,28 @@
         "limitations": [],
         "rules": []
       }
+    },
+    {
+      "id": "precautionary_suspension_paid",
+      "institute": "precautionary_suspension",
+      "variant": "paid",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 102, PDF p. 72"
+      },
+      "discriminant": "paid",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.37",
+      "calculation": "retain normal pay during precautionary suspension",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_precautionary_text.py::test_precautionary_suspension_retains_pay"
+      ],
+      "remediation": "Caller verifies the absence is precautionary, not a disciplinary sanction.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
     }
   ]
 }

@@ -1183,6 +1183,17 @@
       "requirement_ids": [
         "elected_office_leave_unpaid"
       ]
+    },
+    {
+      "id": "precautionary_suspension",
+      "variant": "paid",
+      "clause": "Art. 102 - Sospensione cautelare",
+      "text": 4,
+      "page": 72,
+      "quote": "Durante il periodo di sospensione cautelare il lavoratore avrà comunque diritto alla normale retribuzione.",
+      "requirement_ids": [
+        "precautionary_suspension_paid"
+      ]
     }
   ],
   "exclusions": [
