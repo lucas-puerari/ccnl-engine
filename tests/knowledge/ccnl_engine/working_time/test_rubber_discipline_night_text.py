@@ -40,6 +40,24 @@ def test_fine_above_three_hours_is_withheld_only_to_the_cap() -> None:
     ] == [Decimal("28.00")]
 
 
+def test_fine_below_the_three_hour_cap_is_not_raised_to_the_cap() -> None:
+    """Art. 52 c. 1, PDF p. 83: a EUR 10 fine stays EUR 10.
+
+    Three level-I hours cap the fine at 3 * 1614.73 / 173 = EUR 28.00;
+    they do not prescribe a minimum fine.
+    """
+    result = regular_period(
+        ccnl_id="gomma-plastica-federazione-gomma-plastica",
+        level_code="I",
+        events=(DisciplinaryFineEvent(date(2026, 1, 15), Decimal(10)),),
+    )
+    assert [
+        d.amount
+        for d in result.decisions
+        if d.reason_code == "disciplinary_fine_withheld"
+    ] == [Decimal("10.00")]
+
+
 def test_three_day_disciplinary_suspension_has_no_pay() -> None:
     """Arts. 20 and 52, pp. 46 and 83: three days cost 24/176 of January pay."""
     result = regular_period(
