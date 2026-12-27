@@ -1713,7 +1713,7 @@
           }
         ],
         "findings": [
-          "The signed clause caps monthly reductions at 10%; caller supplies the amount of the damage."
+          "Art. 29 cc. 1-2 p. 59 requires prompt contestation of known damages and instalments no greater than 10% of 'retribuzione mensile'. DECLARED READING: use regular monthly pay, not all gross monthly earnings. For D with EUR 2,162.08 regular pay and hypothetical EUR 100 variable pay, maximum deduction is EUR 216.21 rather than EUR 226.21, EUR 10 less per month; the alternative treats variable earnings as part of monthly remuneration."
         ],
         "outcome": "confirmed"
       },
@@ -6522,7 +6522,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "32d5e484d360e4d7950704afb0a27b5fde3925ce0990a77a227859d75c581dfc",
+    "source_hash": "073d9af17304422f6e440ba45bb6a6b9fd73e9de215e40c7d90e31c62379cb38",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10513,7 +10513,7 @@
           "section": "Art. 29 c. 2",
           "quote": "Le trattenute per risarcimento danni devono essere rateizzate in modo che la retribuzione mensile non subisca riduzioni superiori al 10% del suo importo."
         },
-        "transformation": "The caller states the documented damage in total_due. The sum of monthly instalments is capped at 10% of the monthly regular base. DECLARED READING: use the regular base rather than the whole monthly gross when different; this favours the worker.",
+        "transformation": "The caller states the contested damage in total_due. The sum of monthly instalments is capped at 10% of the monthly regular base. DECLARED READING: 'retribuzione mensile' means regular pay, not total gross including variable amounts. For D at EUR 2,162.08 with EUR 100 variable pay, regular-base cap EUR 216.21 versus gross-base EUR 226.21: EUR 10 less deducted monthly, in the worker's favour.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
