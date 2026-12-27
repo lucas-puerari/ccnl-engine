@@ -74,3 +74,37 @@ def test_a_banked_hour_keeps_its_own_weekday_premium() -> None:
     assert amount(result, "_evt1") == Decimal("44.06")
     (bank,) = (b for b in result.leave_balances if b.bucket is LeaveBucket.BANCA_ORE)
     assert bank.accrued == Decimal(4)
+
+
+def test_a_banked_night_shift_hour_keeps_the_28_percent_tier() -> None:
+    """Art. 12 c. 4 n. 7, p. 38: eight night-shift overtime hours at 28%.
+
+    Art. 8 cc. 14-16, p. 32 banks half: four hours pay 28% only,
+    (1614.73 / 173) * 4 * .28 = EUR 10.45; four other hours pay
+    (1614.73 / 173) * 4 * 1.28 = EUR 47.79.
+    """
+    result = run(
+        "regular",
+        1,
+        ccnl="gomma-plastica-federazione-gomma-plastica",
+        employment={"level_code": "I"},
+        events=(
+            OvertimeEvent(
+                date(2026, 1, 8),
+                Decimal(4),
+                kind=OvertimeKind.NIGHT,
+                in_periodic_shift=True,
+                banked=True,
+            ),
+            OvertimeEvent(
+                date(2026, 1, 8),
+                Decimal(4),
+                kind=OvertimeKind.NIGHT,
+                in_periodic_shift=True,
+            ),
+        ),
+    )
+    assert amount(result, "_evt0") == Decimal("10.45")
+    assert amount(result, "_evt1") == Decimal("47.79")
+    (bank,) = (b for b in result.leave_balances if b.bucket is LeaveBucket.BANCA_ORE)
+    assert bank.accrued == Decimal(4)
