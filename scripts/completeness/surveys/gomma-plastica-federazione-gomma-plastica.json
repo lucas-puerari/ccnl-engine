@@ -1132,6 +1132,28 @@
       "requirement_ids": [
         "seniority_level_change_keeps_matured"
       ]
+    },
+    {
+      "id": "classification",
+      "variant": "logistics_forklift_h_to_g_2027",
+      "clause": "Art. 4 par. C",
+      "text": 4,
+      "page": 26,
+      "quote": "A partire dal 1° gennaio 2027, i lavoratori e le lavoratrici inquadrati/e al liv H dell’area commerciale - logistica, con posizione professionale di carrellista, saranno inquadrati/e al livello G con posizione di “carrellista movimentatore merci” dopo dodici mesi di permanenza nel livello H.",
+      "requirement_ids": [
+        "classification_logistics_forklift_h_to_g_2027"
+      ]
+    },
+    {
+      "id": "classification",
+      "variant": "level_i_removed_2028",
+      "clause": "Art. 4 par. C",
+      "text": 4,
+      "page": 26,
+      "quote": "A far data dal 1° dicembre 2028 sarà eliminato il livello I nelle aree di produzione e delle funzioni integrate trasversali. Pertanto, le posizioni di “addetti/e a lavori di preparazione”, “aiuto esecutivo” per l’area produzione e le posizioni di “addetto/a a lavori non rientranti nel ciclo produttivo”, “addetto/a al prelievo e consegna di documenti” e “addetto/a all’archivio” saranno inquadrati nel livello H.",
+      "requirement_ids": [
+        "classification_level_i_removed_2028"
+      ]
     }
   ],
   "exclusions": [

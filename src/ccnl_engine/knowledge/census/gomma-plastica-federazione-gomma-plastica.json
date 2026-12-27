@@ -1680,6 +1680,36 @@
         "tests/knowledge/ccnl_engine/compensation/test_rubber_promotion_scatti_text.py::test_matured_i_scatti_stay_fixed_at_promotion_to_h[hired0-42.87]",
         "tests/knowledge/ccnl_engine/compensation/test_rubber_promotion_scatti_text.py::test_matured_i_scatti_stay_fixed_at_promotion_to_h[hired1-53.20]"
       ]
+    },
+    {
+      "id": "classification_logistics_forklift_h_to_g_2027",
+      "institute": "classification",
+      "variant": "logistics_forklift_h_to_g_2027",
+      "source": {
+        "document_id": "filctem-rinnovo-2025",
+        "section": "Art. 4 par. C, PDF p. 26"
+      },
+      "discriminant": "logistics_forklift_h_to_g_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Signed 2025 renewal, Art. 4 par. C, PDF p. 26: \"A partire dal 1° gennaio 2027, i lavoratori e le lavoratrici inquadrati/e al liv H dell’area commerciale - logistica, con posizione professionale di carrellista, saranno inquadrati/e al livello G con posizione di “carrellista movimentatore merci” dopo dodici mesi di permanenza nel livello H.\" Eligible H forklift operator after 12 months in the role from 1 January 2027: H EUR 1,796.11 versus G EUR 1,883.45 in January 2027, difference EUR 87.34. An employer must state the role and the start date; no automatic role-based promotion yet."
+    },
+    {
+      "id": "classification_level_i_removed_2028",
+      "institute": "classification",
+      "variant": "level_i_removed_2028",
+      "source": {
+        "document_id": "filctem-rinnovo-2025",
+        "section": "Art. 4 par. C, PDF p. 26"
+      },
+      "discriminant": "level_i_removed_2028",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Signed 2025 renewal, Art. 4 par. C, PDF p. 26: \"A far data dal 1° dicembre 2028 sarà eliminato il livello I nelle aree di produzione e delle funzioni integrate trasversali. Pertanto, le posizioni di “addetti/e a lavori di preparazione”, “aiuto esecutivo” per l’area produzione e le posizioni di “addetto/a a lavori non rientranti nel ciclo produttivo”, “addetto/a al prelievo e consegna di documenti” e “addetto/a all’archivio” saranno inquadrati nel livello H.\" Eligible I to H on 1 December 2028: EUR 1,722.57 versus EUR 1,916.08, difference EUR 193.51 monthly; no automatic role-based promotion yet."
     }
   ]
 }
