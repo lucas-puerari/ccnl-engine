@@ -75,6 +75,17 @@ def test_the_holiday_on_the_weekly_rest_day_pays_one_daily_quota() -> None:
     assert result.period_gross == Decimal("1525.38")
 
 
+def test_ordinary_holiday_hours_pay_the_thirty_five_percent_premium() -> None:
+    """Arts. 89 and 116(a), pp. 62, 80: 8 x (1468.88 / 173) x 35% = 23.77.
+
+    The ordinary day is already included in the monthly salary.
+    """
+    holiday = HolidayWorkEvent(
+        date(2026, 4, 6), hours=Decimal(8), kind=HolidayWorkKind.HOLIDAY
+    )
+    assert _run(holiday).period_gross - _run().period_gross == Decimal("23.77")
+
+
 def test_sunday_hours_pay_the_printed_hourly_allowance() -> None:
     """Art. 108 p. 75: eight hours at 0.71 add 5.68 to monthly pay."""
     sunday = HolidayWorkEvent(

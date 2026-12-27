@@ -1245,9 +1245,11 @@
       "discriminant": "holiday_ordinary_work",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_2]",
       "calculation": "holiday ordinary work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test ordinary holiday hours with the 35% premium and the separate art. 89 fact-pay quota.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_gpg_pay_text.py::test_ordinary_holiday_hours_pay_the_thirty_five_percent_premium"
+      ],
+      "remediation": "Recheck the signed clause and its payroll test after amendments",
       "origin": "text",
       "links": {
         "limitations": [],
