@@ -773,6 +773,33 @@
           "Art. 27 PDF p. 31 states a 25% premium for the first four hours beyond 40 in wood; art. 29 p. 32 returns to 28% for other ordinary overtime. Art. 29 bis p. 32 states 12% for festive work with compensatory rest in stone. Added and tested distinct sector bands."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-notice",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 art. 86 p. 69 and 2024 arts. 91 p. 5 and 99 p. 6; checked 2026-12-27 12:18:05 CET",
+        "checked": [
+          "wood D office one month from next half-month",
+          "wood D manual one month from next day",
+          "stone level 7 fifteen working days converted to 21 calendar days"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+            "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+          }
+        ],
+        "findings": [
+          "Three notice cases have passed against the signed articles; other level bands and indemnity bases are not checked."
+        ],
+        "outcome": "flagged"
       }
     ]
   },
@@ -6238,7 +6265,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "b14570ae7379f6ae535ab358614ad4305c3b9b85964be5a22ea9a501e311f0f7",
+    "source_hash": "2d20aba147db994c3b2db30142891bd42a936fd47bbce0e4253c7ace7e84a293",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

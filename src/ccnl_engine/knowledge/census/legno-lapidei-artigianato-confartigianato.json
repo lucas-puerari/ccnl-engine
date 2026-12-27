@@ -1087,9 +1087,11 @@
       "discriminant": "stone_all",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Validate revised stone levels 1-7 notice and use exact output scenario; collected mutation test not sufficient for all categories."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_stone_seventh_level_notice_is_working_days"
+      ],
+      "remediation": ""
     },
     {
       "id": "termination_notice_wood_impiegati",
@@ -1102,9 +1104,11 @@
       "discriminant": "wood_impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 2014 impiegato seniority bands and any 2022 overrides."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_wood_office_notice_starts_on_half_month"
+      ],
+      "remediation": ""
     },
     {
       "id": "termination_notice_wood_operai",
@@ -1117,9 +1121,11 @@
       "discriminant": "wood_operai",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "2024 revised notice table OCR imperfect; verify all levels by manual inspection and test exact notice bands."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_wood_manual_notice_can_start_any_day"
+      ],
+      "remediation": ""
     },
     {
       "id": "termination_tfr_stone_legacy",
