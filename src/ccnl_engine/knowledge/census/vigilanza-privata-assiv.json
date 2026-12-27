@@ -148,11 +148,11 @@
         "section": "Art. 31, chiarimento a verbale"
       },
       "discriminant": "legacy_ad_personam",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate preserved legacy ad personam differential and index it with subsequent contractual raises.",
+      "rule": "src/ccnl_engine/inputs.py#Employment.individual_elements",
+      "calculation": "Employer states the already matured and indexed individual amount using IndividualElement(code='assegno_ad_personam'); it enters the monthly and extra-month pay",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_assiv_legacy_personal_text.py::test_a_declared_legacy_element_enters_normal_and_extra_pay[classification-gap]"],
+      "remediation": "2013 art. 31, PDF p. 41: \"Gli importi degli ad personam di cui al presente articolo, seguiranno la dinamica dei futuri aumenti contrattuali\". The employer must supply the already indexed personal amount: neither the old classification table nor individual history is in the signed texts.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -190,11 +190,11 @@
         "section": "Art. 110"
       },
       "discriminant": "third_element_pre_1996",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Preserve historic third element (up to EUR 20.66) for employees in force on 31 December 1995 and include it in normal pay.",
+      "rule": "src/ccnl_engine/inputs.py#Employment.individual_elements",
+      "calculation": "Employer states the surviving capped amount using IndividualElement(code='terzo_elemento'); it enters normal and extra-month pay",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_assiv_legacy_personal_text.py::test_a_declared_legacy_element_enters_normal_and_extra_pay[third-element]"],
+      "remediation": "2013 art. 110, PDF p. 76: \"ove esistenti, e fino ad un massimo di 20,66 Euro sono trasformati in assegno ad personam da corrispondersi esclusivamente al personale in forza alla data del 31 dicembre 1995.\" Employer verifies cohort and amount before supplying the individual element; this test uses EUR 20.66.",
       "origin": "text",
       "links": {
         "limitations": [],
