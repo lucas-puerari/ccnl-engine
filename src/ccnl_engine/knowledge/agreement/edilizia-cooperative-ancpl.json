@@ -113,12 +113,12 @@
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL_MONTHS: the impiegati and quadri are paid 14 months, the tredicesima of Art. 96 (by 20 December) and the premio annuo of Art. 97 (1 July to 30 June, paid on 30 June); the operai 12, their ferie and gratifica natalizia being the 18.5% accrued with the Cassa Edile (Art. 58). A run that states no category is paid as an impiegato."
+        "text": "ADDITIONAL_MONTHS: the impiegati and quadri are paid 14 months, the tredicesima of Art. 96 (by 20 December) and the premio annuo of Art. 97 (1 July to 30 June, paid on 30 June); the operai 12, their ferie and gratifica natalizia being the 18.5% accrued with the Cassa Edile (Art. 58). A run that states no category is paid as an impiegato. The premio annuo is for the impiegato 'non in prova'."
       },
       {
         "kind": "info",
         "capability": "bilateral_funds",
-        "text": "CASSA EDILE: the operai are paid by the hour (Art. 51: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 46 bis in cash and the 18.5% of Art. 58 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Cassa Edile, 14.2% of the base withheld from the net pay (Allegato C); both on the Art. 64 point 3 elements of the ordinary hours and of the 8 hours of each holiday of Art. 57 point 3, never on the EVR, the mensa, the trasporto, the reperibilità, the tools and the driving allowance (their lists of exclusions). The run pays the contributions the national texts fix (parameters.health_funds, on Art. 64 point 3): 2.25% of the Cassa (1.875% the cooperative, 0.375% the operaio, 2018 p. 11), the quota nazionale of 0.22221% each (Art. 74), training and safety 1% and qualification 0.20% (2022 p. 5), prepensionamenti 0.20% (2018 p. 15), and the employment fund 0.10%, suspended for 2026 and 2027 by the accord of 8 October 2025 (ANCE coordinated text, PDF pp. 330-332), which the cooperative associations signed. A cooperative not registered leaves them out of EmployerProfile.contractual_funds. Territorial contributions (quota territoriale, RLST and others) are stated with BilateralFundEvent."
+        "text": "CASSA EDILE: the operai are paid by the hour (Art. 51: the monthly elements over 173 times PeriodFacts.ordinary_hours_worked) with the 4.95% riposi annui of Art. 46 bis in cash and the 18.5% of Art. 58 (8.50% ferie, 10% gratifica natalizia) as a gross earning accrued with the Cassa Edile, 14.2% of the base withheld from the net pay (Allegato C); both on the Art. 64 point 3 elements of the ordinary hours and of the 8 hours of each holiday of Art. 57 point 3, the 18.5% also in illness and injury within the comporto, at the rates of the Cassa. Neither is on the EVR, the mensa, the trasporto, the reperibilità, the tools and the driving allowance: the two lists of exclusions name the tools and the sums of Art. 61, the others are no element of point 3. Both percentages are also on the production premiums and the cottimi impropri, which are stated as individual elements. The run pays the contributions the national texts fix (parameters.health_funds, on Art. 64 point 3): 2.25% of the Cassa (1.875% the cooperative, 0.375% the operaio, 2018 p. 11), the quota nazionale of 0.22221% each (Art. 74), training and safety 1% and qualification 0.20% (2022 p. 5), prepensionamenti 0.20% (2018 p. 15), Sanedil 0.60% on minimo, contingenza, EDR and ITS, on 120 hours at least (2018 p. 10), and the employment fund 0.10%, suspended for 2026 and 2027 by the accord of 8 October 2025 (ANCE coordinated text, PDF pp. 330-332), which the cooperative associations signed. A cooperative not registered leaves them out of EmployerProfile.contractual_funds. Territorial contributions (quota territoriale, RLST and others) are stated with BilateralFundEvent. The base of the 0.10% has the minimi in force on 1 July 2018 (2018 p. 16); the run would take those of the month from 2028, when the contribution starts again: to be changed before then. DECLARED LIMIT: a migrant who on request joins the rest hours to the summer or winter closure, or takes them in a row with the ferie to go home, is paid the 4.95% of those months when he takes the hours (Art. 20 of 2010, p. 29): the run pays the same sum month by month."
       },
       {
         "kind": "info",
@@ -131,7 +131,7 @@
       },
       {
         "kind": "source",
-        "text": "APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount)."
+        "text": "APPRENTICE SENIORITY: the texts read rule no amount apart for the apprentices. They accrue the seniority increments of their level like the qualified workers, our reading: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1; parameters.seniority_increments.apprentice_level_amount)."
       },
       {
         "kind": "info",
@@ -166,7 +166,7 @@
       {
         "kind": "info",
         "capability": "base_salary",
-        "text": "ALLOWANCES BY ROLE (Employment.roles): cassa 8% of minimo and contingenza (Art. 86) and galleria 25.82 (Art. 88 b), outside the overtime hour. PERSONALE DIRETTIVO (Art. 82): the indennità 'potrà essere riconosciuta', from 10% to 35% of minimo and contingenza, by a company or territorial accord: the employer states the sum agreed as a company or territorial SecondLevelElement of code 'indennita_direttivo', which stays out of the overtime and Saturday hour and in the 13th and the premio annuo. The indennità di funzione of a quadro (170.00, Art. 15 of the renewal of 2010) is in the overtime and Saturday hour: Art. 90 names n. 7 of Art. 80. No clause gives a caposquadra or a graduate a supplement (Art. 14)."
+        "text": "ALLOWANCES BY ROLE (Employment.roles): cassa 8% of minimo and contingenza (Art. 86) and galleria 25.82 (Art. 88 b), outside the overtime hour. Both are of the impiegati: the cassa for who normally handles money and answers for the errors, the galleria for who works there continuously in the conditions of the operai, absorbed by a superminimo given neither for merit nor for another reason of its own. The employer names neither role for an operaio, whose gallery work is a HardshipWorkEvent. PERSONALE DIRETTIVO (Art. 82): the indennità 'potrà essere riconosciuta', from 10% to 35% of minimo and contingenza, by a company or territorial accord: the employer states the sum agreed as a company or territorial SecondLevelElement of code 'indennita_direttivo', which stays out of the overtime and Saturday hour and in the 13th and the premio annuo. A cooperative that deducts it from a superminimo set for the same reason states the superminimo net of it. The indennità di funzione of a quadro (170.00, the least amount of Art. 15 of the renewal of 2010) is in the overtime and Saturday hour: Art. 90 names n. 7 of Art. 80. No clause gives a caposquadra or a graduate a supplement (Art. 14)."
       },
       {
         "kind": "info",
@@ -181,12 +181,12 @@
       {
         "kind": "info",
         "capability": "injury",
-        "text": "INJURY OF THE OPERAI (Art. 67, text of 2004). The day of the injury is paid by law; the days 1 to 3 have the whole pay of Art. 64 point 3: 'una prestazione collaterale della Cassa Edile [...] tale da garantire la retribuzione di cui al punto 3)', which the cooperative advances with the part of INAIL and gets back from the Cassa. DECLARED READING on who pays: the run has the whole of it as pay of the cooperative; the other reading, the coefficient 0.2538 alone from the day after the injury as in the other building CCNLs, gives 19.88 less for each of the three days at level 3, 59.65 at most for an injury. From the 4th day the coefficient 0.2538 and from the 91st 0.0574 on a seventh of the weekly hours for every day INAIL pays; INAIL's own part is advanced. No coefficient in the probation, the percentages only."
+        "text": "INJURY OF THE OPERAI (Art. 67, text of 2004). The day of the injury is paid by law; the days 1 to 3 have the whole pay of Art. 64 point 3: 'una prestazione collaterale della Cassa Edile [...] tale da garantire la retribuzione di cui al punto 3)', which the cooperative advances with the part of INAIL and gets back from the Cassa. DECLARED READING on who pays: the run has the whole of it as pay of the cooperative; the other reading, the coefficient 0.2538 alone from the day after the injury as in the other building CCNLs, gives 19.88 less for each of the three days at level 3, 59.65 at most for an injury. From the 4th day the coefficient 0.2538 and from the 91st 0.0574 on a seventh of the weekly hours for every day INAIL pays; INAIL's own part is advanced. The 4.95% of the riposi annui is whole on the day of the injury and 60% of it, 2.97%, on the days 1 to 3. No coefficient in the probation, the percentages only. An injury in the probation gives the same treatment only once the probation is passed and the operaio confirmed: the run pays nothing in the probation, and the employer states the sum due at the confirmation as an element of the worker. The pay of the firm is less by 1/173 for each hour of unjustified absence of the month before, which the caller states."
       },
       {
         "kind": "info",
         "capability": "marriage_leave",
-        "text": "MARRIAGE LEAVE OF THE OPERAI (Art. 68): fifteen days in the calendar, whose hours of normal work the caller counts in PeriodFacts.ordinary_hours_worked: the clause gives them the pay of Art. 64 point 3 with the 4.95% and the 18.5% ('sono equiparate alle ore di lavoro normale contrattuale'). The EDR of those hours stays paid (4.78 for 80 hours), more than the clause: a declared simplification. PAID LEAVES in general (assemblies, study, exams, safety delegates, union office): their hours are counted in the hours of the month in the same way."
+        "text": "MARRIAGE LEAVE OF THE OPERAI (Art. 68, 'all'operaio non in prova'): fifteen days in the calendar, whose hours of normal work the caller counts in PeriodFacts.ordinary_hours_worked: the clause gives them the pay of Art. 64 point 3 with the 4.95% and the 18.5% ('sono equiparate alle ore di lavoro normale contrattuale'). The EDR of those hours stays paid (4.78 for 80 hours), more than the clause: a declared simplification. PAID LEAVES in general (assemblies, study, exams, safety delegates, union office): their hours are counted in the hours of the month in the same way. DECLARED READING: they so take the 4.95% too, while for the assemblies and the union office Arts. 8 and 10 name the elements of point 3 and the 18.5% alone."
       },
       {
         "kind": "info",
@@ -201,12 +201,12 @@
       {
         "kind": "info",
         "capability": "hardship_allowance",
-        "text": "HARDSHIP (Arts. 60 and 63): stated by the caller with HardshipWorkEvent, on the hour of Art. 64 point 3, the higher rate absorbing the lower but for the rain. Differences from the industry kept as printed: wells from 3.50 to 10 metres 17% (19%), gallery lining at most 20% (26%), electric and telephone lines 15% (code linee_elettriche). In galleries, seagoing work, mountain and malaria zones and the local hardship the rate is the one the provincial agreement sets: the caller states it. Impiegati in the mountains, in caissons and galleries have the rate of the operai on the elements of Art. 88: stated as an element."
+        "text": "HARDSHIP (Arts. 60 and 63): stated by the caller with HardshipWorkEvent, on the hour of Art. 64 point 3, the higher rate absorbing the lower but for the rain; the higher column of the ten provinces of Art. 60 ('situazioni extra') when the work is there, 100% for the divers. Differences from the industry kept as printed: wells from 3.50 to 10 metres 17%, 35% in the ten provinces (19%), gallery lining at most 20% (26%), electric and telephone lines 15% (code linee_elettriche). In galleries, seagoing work, mountain and malaria zones and the local hardship the rate is the one the provincial agreement sets: the caller states it. Impiegati in the mountains and in caissons have the rate of the operai on the elements of Art. 88: stated as an element; in galleries they have the 25.82 of the role lavori_galleria."
       },
       {
         "kind": "info",
         "capability": "shift_work",
-        "text": "SHIFTS OF SIX HOURS ON SIX DAYS (Art. 47): 6% by day and by night (role turni_sei_per_sei), 36 hours paid as 40, with no 8% for the Saturday. DECLARED READING: the 6% takes the place of the 12% of the night too, 4.09 less for a night of six hours at level 3. The text also absorbs a fifty-second of the riposi annui for each week of these shifts: the run does not do it, and pays the 4.95% whole, 22.49 a week more at level 3."
+        "text": "SHIFTS OF SIX HOURS ON SIX DAYS (Art. 47): 6% by day and by night (role turni_sei_per_sei), 36 hours paid as 40, with no 8% for the Saturday. The caller states the 40 hours paid with those of the month and the hours worked in the ShiftWorkEvent. DECLARED READING: the 6% takes the place of the 12% of the night too, 4.09 less for a night of six hours at level 3. A week of these shifts absorbs a fifty-second of the 88 hours of riposi annui: 1.6923 hours of pay off the 4.95%, 19.22 of the 22.49 of the week at level 3 (3.27 stay: the 4.95% is set on the weeks worked, the clause counts all the 52)."
       },
       {
         "kind": "info",
@@ -216,18 +216,26 @@
       {
         "kind": "info",
         "capability": "bilateral_funds",
-        "text": "A.P.E. (Art. 69; accord of 3 March 2022, PDF p. 12): the firm pays the Cassa the rate of the province, set for all the building CCNLs of the Casse by the accord of 8 October 2025, which the cooperative associations signed; computed when the caller names the province of the work. The benefit is paid to the operaio by the Cassa."
+        "text": "A.P.E. (Art. 69; accord of 3 March 2022, PDF p. 12): the firm pays the Cassa the rate of the region, or the lower one of the province, set for all the building CCNLs of the Casse by the accord of 8 October 2025, which the cooperative associations signed; computed when the caller names the province of the work, on 160 hours a month at least (accord of 3 March 2022, p. 12). The benefit is paid to the operaio by the Cassa."
       },
       {
         "kind": "info",
         "text": "RIGHTS: study leave 150 hours in three years (Art. 27); a fine of at most three hours (Art. 31), whose proceeds go to the Cassa Edile; union dues by delegation every month (Art. 74). An impiegato dismissed in the probation is paid to the half or the end of the month (accord of 2022, PDF p. 16); one who leaves, for the days served (declared reading). A late salary of an impiegato bears interest of the law plus 2% after ten days: a sum that arises after the run."
+      },
+      {
+        "kind": "info",
+        "capability": "base_salary",
+        "text": "PREMIO DI INGRESSO NEL SETTORE (accord of 3 March 2022, Allegato 5, PDF p. 10): from 1 March 2022, 100 euro once to an operaio under 29 at his first entry into the sector, at the end of 12 months with the same firm, outside every pay institute and the TFR ('Il suddetto premio, pari a 100 euro, sarà erogato una tantum, al termine dei predetti 12 mesi'). The run does not know the first entry into the sector: the employer states the premio with a BonusEvent in the month the 12 months end."
       }
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "confidence": "verified",
+    "readiness": "production",
     "verified_cases": 0,
+    "generated_cases": 1,
+    "owner": "maintainer",
+    "review_due": "2027-02-28",
     "reviews": [
       {
         "id": "2026-10-18-ai-accrual-rule",
@@ -1076,6 +1084,546 @@
           "The notice of the accord of 3 March 2022 was not in.",
           "The custodians of row b) had no level."
         ]
+      },
+      {
+        "id": "2026-12-27-ai-edilizia-cooperative-ancpl-shift-rests",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The riposi annui absorbed by the shifts of six hours on six days, against Arts. 46 bis and 47 of the text of 24 May 2004.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.hourly_pay"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
+            "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
+          }
+        ],
+        "findings": [
+          "The run paid the 4.95% whole in the weeks of these shifts: a fifty-second of the 88 hours is now absorbed, 19.22 a week at level 3."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-edilizia-cooperative-ancpl-after-reading",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The points a second model found wrong or incomplete in the whole reading of the agreement, settled on the texts of 2004, 2008, 2010, 2018 and 2022.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
+            "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148259",
+            "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5"
+          }
+        ],
+        "findings": [
+          "An operaio of level 5 or above had the notice in months of the impiegati: he has 7 or 10 working days (Art. 32, 2022 p. 18; Art. 43 names operai of those levels).",
+          "The premio di ingresso of 100 euro (2022 p. 10) was in no note and in no census row: added, stated by the employer.",
+          "The night rates of the operai, 28% and 12%, are in the table of 2008 p. 15, lost in its text layer and read on the image.",
+          "Wording of the notes on the apprentices' increments, the roles of the impiegati, the galleries, the injury in the probation, the sick pay past one illness and the base of the 0.10%."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-edilizia-cooperative-ancpl-conditions",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Conditions the second model found missing in the notes when it read the corrected parts again: wording only, no value changed.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.4.text",
+          "coverage.notes.14.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.21.text",
+          "coverage.notes.24.text"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
+            "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
+          }
+        ],
+        "findings": [
+          "The conditions are written: least hours, areas, who has a sum, which article sets it. No amount moves."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-edilizia-cooperative-ancpl-first-level-and-notes",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The allowances for the handling of money and for the galleries at level 1 (Arts. 86, 88 and 101).",
+        "independence": "same_process",
+        "checked": [
+          "levels.0.fixed_allowances.2",
+          "levels.0.fixed_allowances.3"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
+            "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
+          }
+        ],
+        "findings": [
+          "Art. 101 names impiegati of level 1: the two allowances, owed to the impiegati of any level, were missing there."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-edilizia-cooperative-ancpl-wording",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Sentences completed after the final reading of the rules and notes.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.4.text",
+          "coverage.notes.14.text",
+          "coverage.notes.17.text"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
+            "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/985",
+            "sha256": "414a0454a2b188665f3db108f496433ee8e133f3a66b606aca9f344355b3d485"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/61",
+            "sha256": "0655507846614c2454c61dc922679ae02a35c1e10b66a5933409b3b92ec09748"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92946",
+            "sha256": "a3f8629e324b84b14c11a2bf675d6e9de2f6dd44e805a9e64901a163383b5e7c"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148259",
+            "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/212523",
+            "sha256": "733baa5f8ef243aedfae152cc774993f12be3ddda6d30f567b9546c50051b3cf"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/archive/37937-Art%20%2092%20Apprendistato-Nota%20a%20verbale.pdf",
+            "sha256": "2c1dd751b7a557e1d9bd1cea08af236bf2d24c51bc8089c698ca27d79e084c29"
+          }
+        ],
+        "findings": [
+          "The final reading by a second model found these sentences incomplete or wrong: they now say what the pages say; no amount of a payslip moves.",
+          "The hours away of the operai in sickness, injury, maternity, paternity and gender-violence leave are in the TFR base at the pay of an hour worked (art. 2120 c. 3 c.c.): before, only the 18.5% of the days was."
+        ]
+      },
+      {
+        "id": "2026-12-27-claude-sonnet-edilizia-cooperative-ancpl-whole-reading",
+        "date": "2026-12-27",
+        "reviewer": "claude-sonnet-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What another model compared with the texts on 26 and 27 December 2026, with our values in view as statements to be tried: the text of 24 May 2004, the CCNL of 2000, the renewals from 2008 to 2025, the accord of 2019 on the apprentices, the tables of 2025 and two pages of the industry text. The list is of the names of the statements, fixed before each reading. Entry written at 08:25.",
+        "independence": "separate_model",
+        "checked": [
+          "levels.0",
+          "levels.0.base_salary.periods.0",
+          "levels.0.base_salary.periods.1",
+          "levels.0.base_salary.periods.2",
+          "levels.0.fixed_allowances.0",
+          "levels.0.fixed_allowances.1",
+          "levels.1",
+          "levels.1.base_salary.periods.0",
+          "levels.1.base_salary.periods.1",
+          "levels.1.base_salary.periods.2",
+          "levels.1.fixed_allowances.0",
+          "levels.1.fixed_allowances.1",
+          "levels.1.fixed_allowances.2",
+          "levels.1.fixed_allowances.3",
+          "levels.2",
+          "levels.2.base_salary.periods.0",
+          "levels.2.base_salary.periods.1",
+          "levels.2.base_salary.periods.2",
+          "levels.2.fixed_allowances.0",
+          "levels.2.fixed_allowances.1",
+          "levels.2.fixed_allowances.2",
+          "levels.2.fixed_allowances.3",
+          "levels.3",
+          "levels.3.base_salary.periods.0",
+          "levels.3.base_salary.periods.1",
+          "levels.3.base_salary.periods.2",
+          "levels.3.fixed_allowances.0",
+          "levels.3.fixed_allowances.1",
+          "levels.3.fixed_allowances.2",
+          "levels.3.fixed_allowances.3",
+          "levels.4",
+          "levels.4.base_salary.periods.0",
+          "levels.4.base_salary.periods.1",
+          "levels.4.base_salary.periods.2",
+          "levels.4.fixed_allowances.0",
+          "levels.4.fixed_allowances.1",
+          "levels.4.fixed_allowances.2",
+          "levels.4.fixed_allowances.3",
+          "levels.5",
+          "levels.5.base_salary.periods.0",
+          "levels.5.base_salary.periods.1",
+          "levels.5.base_salary.periods.2",
+          "levels.5.fixed_allowances.0",
+          "levels.5.fixed_allowances.1",
+          "levels.5.fixed_allowances.2",
+          "levels.5.fixed_allowances.3",
+          "levels.6",
+          "levels.6.base_salary.periods.0",
+          "levels.6.base_salary.periods.1",
+          "levels.6.base_salary.periods.2",
+          "levels.6.fixed_allowances.0",
+          "levels.6.fixed_allowances.1",
+          "levels.6.fixed_allowances.2",
+          "levels.6.fixed_allowances.3",
+          "levels.7",
+          "levels.7.base_salary.periods.0",
+          "levels.7.base_salary.periods.1",
+          "levels.7.base_salary.periods.2",
+          "levels.7.fixed_allowances.0",
+          "levels.7.fixed_allowances.1",
+          "levels.7.fixed_allowances.2",
+          "levels.7.fixed_allowances.2.monthly.periods.0",
+          "levels.7.fixed_allowances.3",
+          "levels.7.fixed_allowances.4",
+          "levels.8",
+          "levels.8.base_salary.periods.0",
+          "levels.8.base_salary.periods.1",
+          "levels.8.base_salary.periods.2",
+          "levels.8.fixed_allowances.0",
+          "levels.8.fixed_allowances.1",
+          "levels.8.fixed_allowances.2",
+          "levels.8.fixed_allowances.3",
+          "levels.9",
+          "levels.9.base_salary.periods.0",
+          "levels.9.base_salary.periods.1",
+          "levels.9.base_salary.periods.2",
+          "levels.9.fixed_allowances.0",
+          "levels.9.fixed_allowances.1",
+          "levels.9.fixed_allowances.2",
+          "levels.9.fixed_allowances.2.monthly.periods.0",
+          "levels.9.fixed_allowances.3",
+          "levels.9.fixed_allowances.4",
+          "levels.10",
+          "levels.10.base_salary.periods.0",
+          "levels.10.base_salary.periods.1",
+          "levels.10.base_salary.periods.2",
+          "levels.10.fixed_allowances.0",
+          "levels.10.fixed_allowances.1",
+          "parameters.additional_months.periods.0",
+          "parameters.seniority_increments",
+          "parameters.accrual_rule",
+          "parameters.additional_months_by_category.operaio.periods.0",
+          "parameters.thirteenth_payment_day",
+          "parameters.fourteenth_payment_day",
+          "parameters.hourly_pay.holiday",
+          "parameters.hourly_pay",
+          "parameters.hourly_pay.supplementary",
+          "parameters.hourly_pay.higher_duties",
+          "parameters.hourly_pay.percentages.0",
+          "parameters.hourly_pay.percentages.0.absence",
+          "parameters.hourly_pay.percentages.1",
+          "parameters.hourly_pay.percentages.1.absence",
+          "parameters.hourly_pay.percentages.2",
+          "parameters.hourly_pay.hardship",
+          "parameters.hourly_pay.hardship.tfr",
+          "parameters.cassa_edile_inps_base_share.periods.0",
+          "parameters.health_funds.0",
+          "parameters.health_funds.1",
+          "parameters.health_funds.2",
+          "parameters.health_funds.3",
+          "parameters.health_funds.4",
+          "parameters.health_funds.5",
+          "parameters.health_funds.6",
+          "parameters.health_funds.7",
+          "parameters.health_funds.7.employer.rate.periods.1",
+          "parameters.fourteenth_accrual",
+          "parameters.employer_funds.0",
+          "parameters.contractual_fund_contribution",
+          "apprenticeship.0",
+          "apprenticeship.1",
+          "dual_apprenticeship.0.failed_title_extension",
+          "dual_apprenticeship.0",
+          "dual_apprenticeship.1.failed_title_extension",
+          "dual_apprenticeship.1",
+          "dual_apprenticeship.2",
+          "parameters.hourly_divisor",
+          "parameters.additional_months",
+          "parameters.additional_months_by_category",
+          "parameters.cassa_edile_inps_base_share",
+          "parameters.health_funds",
+          "parameters.renewals",
+          "parameters.employer_funds",
+          "parameters.hourly_pay.percentages",
+          "apprenticeship",
+          "dual_apprenticeship",
+          "levels.base_salary",
+          "levels.fixed_allowances",
+          "renewals",
+          "levels[*].fixed_allowances[EDR]",
+          "work_rules.time_supplements.hourly_base",
+          "work_rules.time_supplements.overtime_bands.0",
+          "work_rules.time_supplements.overtime_bands.1",
+          "work_rules.time_supplements.overtime_bands.2",
+          "work_rules.time_supplements.overtime_bands.3",
+          "work_rules.time_supplements.overtime_bands.4",
+          "work_rules.time_supplements.overtime_bands.5",
+          "work_rules.time_supplements.overtime_bands.6",
+          "work_rules.time_supplements.overtime_bands.7",
+          "work_rules.time_supplements.supplement_bands.0",
+          "work_rules.time_supplements.supplement_bands.1",
+          "work_rules.time_supplements.supplement_bands.2",
+          "work_rules.time_supplements.supplement_bands.3",
+          "work_rules.time_supplements.supplement_bands.4",
+          "work_rules.time_supplements.supplement_bands.5",
+          "work_rules.time_supplements.supplement_bands.6",
+          "work_rules.time_supplements.supplement_bands.7",
+          "work_rules.time_supplements.supplement_bands.8",
+          "work_rules.time_supplements.supplement_bands.9",
+          "work_rules.time_supplements.supplement_bands.10",
+          "work_rules.time_supplements.supplement_bands.11",
+          "work_rules.time_supplements.supplement_bands.12",
+          "work_rules.time_supplements.supplement_bands.13",
+          "work_rules.time_supplements.supplement_bands.14",
+          "work_rules.time_supplements.supplement_bands.15",
+          "work_rules.time_supplements.supplement_bands.16",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.annual_limits",
+          "work_rules.parental_hourly",
+          "work_rules.sunday_holidays",
+          "work_rules.sunday_holidays.ex_november_fourth",
+          "work_rules.absence_rules",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category.operaio",
+          "work_rules.sickness_rules_by_category.impiegato",
+          "work_rules.sickness_rules_by_category.quadro",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.marriage_leave",
+          "work_rules.insured_absence.weather_stop",
+          "work_rules.notice",
+          "work_rules.leave_rules_by_category.impiegato",
+          "work_rules.leave_rules_by_category.impiegato.ferie_accrual",
+          "work_rules.leave_rules_by_category.impiegato.permits.0",
+          "work_rules.leave_rules_by_category.impiegato.termination",
+          "work_rules.leave_rules_by_category.quadro",
+          "work_rules.leave_rules_by_category.quadro.ferie_accrual",
+          "work_rules.leave_rules_by_category.quadro.permits.0",
+          "work_rules.leave_rules_by_category.quadro.termination",
+          "work_rules.injury_rules_by_category.impiegato",
+          "work_rules.injury_rules_by_category.quadro",
+          "work_rules.travel_allowance",
+          "work_rules.travel_allowance.by_category.operaio",
+          "work_rules.call_back",
+          "work_rules.supplement_tfr",
+          "work_rules.piecework",
+          "work_rules.paid_training",
+          "work_rules.study_permits.right_to_study",
+          "work_rules.probation_exit",
+          "work_rules.union_dues",
+          "work_rules.fine_caps.0",
+          "work_rules.time_supplements",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.insured_absence",
+          "work_rules.leave_rules_by_category",
+          "work_rules.injury_rules_by_category",
+          "work_rules.study_permits",
+          "work_rules.fine_caps",
+          "work_rules.time_supplements.supplement_bands",
+          "meta.territorial_family",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.2.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.22.text",
+          "coverage.notes.23.text",
+          "coverage.notes.24.text",
+          "coverage.notes.25.text",
+          "coverage.notes",
+          "census annual_leave_migrant_rol_timing",
+          "census annual_leave_operai_rol_timing",
+          "census base_salary_graduate_floor",
+          "census base_salary_operai_mixed_duties",
+          "census base_salary_training_progression",
+          "census bilateral_funds_ctp_territorial",
+          "census bilateral_funds_heavy_work_contribution",
+          "census bilateral_funds_operai_extra_benefits",
+          "census bilateral_funds_transferred_site",
+          "census board_lodging_impiegati_remote",
+          "census board_lodging_remote_site",
+          "census late_pay_impiegati_interest",
+          "census late_wages_interest_office_workers",
+          "census loyalty_bonus_historical_cohort",
+          "census marriage_leave_impiegati",
+          "census paid_leave_annual_rest_carryover",
+          "census paid_leave_migrant_annual_rest_accumulation",
+          "census paid_safety_leave_rls",
+          "census paid_study_leave_exams",
+          "census paid_union_leave_assembly",
+          "census paid_union_leave_office",
+          "census paid_union_leave_representative",
+          "census seniority_historic_impiegati",
+          "census seniority_operai_ape_payment",
+          "census travel_allowance_post_2025_site",
+          "census travel_allowance_territorial_minimum",
+          "census union_dues_transferred_workers",
+          "census work_stoppage_apprentice_weather",
+          "coverage.notes.26.text",
+          "work_rules.sickness_rules_by_category.impiegato.provenance.transformation",
+          "work_rules.sickness_rules_by_category.quadro.provenance.transformation",
+          "census entry_bonus_operai",
+          "work_rules.notice.starts",
+          "levels.0.fixed_allowances.2",
+          "levels.0.fixed_allowances.3"
+        ],
+        "rechecks": [
+          "2026-11-07-ai-edilizia-cooperative-ancpl-tables",
+          "2026-11-08-ai-edilizia-cooperative-ancpl-tables",
+          "2026-11-10-ai-legacy-loyalty",
+          "2026-12-10-ai-edilizia-cooperative-ancpl-cassa-worker-share",
+          "2026-12-16-ai-ancpl-notice",
+          "2026-12-22-ai-edilizia-cooperative-ancpl-seniority-threshold",
+          "2026-12-23-ai-patron-saint-holiday",
+          "2026-12-23-ai-edilizia-cooperative-ancpl-maternity",
+          "2026-12-24-ai-edilizia-cooperative-ancpl-sanedil",
+          "2026-12-24-ai-edilizia-cooperative-ancpl-leave",
+          "2026-12-24-ai-edilizia-cooperative-ancpl-renewal",
+          "2026-12-24-ai-edilizia-cooperative-ancpl-sick-pay-elements",
+          "2026-12-24-ai-edilizia-cooperative-ancpl-tfr-edr",
+          "2026-12-24-ai-edilizia-cooperative-ancpl-clerks-injury",
+          "2026-12-27-ai-edilizia-cooperative-ancpl-pay",
+          "2026-12-27-ai-edilizia-cooperative-ancpl-absences",
+          "2026-12-27-ai-edilizia-cooperative-ancpl-rights",
+          "2026-12-27-ai-edilizia-cooperative-ancpl-shift-rests",
+          "2026-12-27-ai-edilizia-cooperative-ancpl-after-reading",
+          "2026-12-27-ai-edilizia-cooperative-ancpl-conditions",
+          "2026-12-27-ai-edilizia-cooperative-ancpl-first-level-and-notes",
+          "2026-12-27-ai-edilizia-cooperative-ancpl-wording"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/VERBALE-DI-ACCORDO-CCNL-COOPERATIVE.pdf",
+            "sha256": "0655507846614c2454c61dc922679ae02a35c1e10b66a5933409b3b92ec09748"
+          },
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2009/04/c_edilicoop2000.pdf",
+            "sha256": "99e9fedbcad5b4a77ca54ba60394f092afbe677bc6837d0187d1e323109e8c4a"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1969-04-30;153",
+            "sha256": "d740720b62ce6a0dffe40f59b044a13a6f3516040cfe532e81436200cad84ca2"
+          },
+          {
+            "url": "https://cevi.it/wp-content/uploads/2026/03/Esempio-di-busta-paga-operaio-dal-01.03.2026.pdf",
+            "sha256": "848bc922b438de3d122d0a476077672a2309c19b4868fda203209a509d75975f"
+          },
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2025/02/20250221_Verbale-accordo-rinnovo-c-1-1.pdf",
+            "sha256": "f8c32f93abfee56487fc0a7836227c511ff00cd72a5a2ea7f2edc18fa013aa9f"
+          },
+          {
+            "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/",
+            "sha256": "917a3c2643ef1624ffc267cb7591080b47f04eb753cdc6768c1aacc2c2dedec5"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/GIORGI/Dipartimento_Edilizia/Verbale_Accordo_18.07.2018.pdf",
+            "sha256": "ca9d30d725ee684ee35c906a5fb6a00b8a9daed618a431f16b6aeea3c93645df"
+          },
+          {
+            "url": "https://www.fenealuil.it/sites/default/files/rinnovo_edilizia_coop_24-06-08.pdf",
+            "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/20250221_Verbale_accordo_rinnovo_CCNL_firmato.pdf",
+            "sha256": "0b7cb19806ab34c07589282ce8b01a41905d2a79b885203ebf3dc04a47228554"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/Verbale_di_Accordo_CCNL_Edilizia_industria_2022_firmato.pdf",
+            "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/archive/16814-01-07-14%20verbale%20di%20accordo.pdf",
+            "sha256": "7fe750482efa2bb4b273d512fb69b529b42660b7584f7c6e3616fa314f7a56c0"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
+            "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/985",
+            "sha256": "414a0454a2b188665f3db108f496433ee8e133f3a66b606aca9f344355b3d485"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/61",
+            "sha256": "0655507846614c2454c61dc922679ae02a35c1e10b66a5933409b3b92ec09748"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92946",
+            "sha256": "a3f8629e324b84b14c11a2bf675d6e9de2f6dd44e805a9e64901a163383b5e7c"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148259",
+            "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/212523",
+            "sha256": "733baa5f8ef243aedfae152cc774993f12be3ddda6d30f567b9546c50051b3cf"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/archive/37937-Art%20%2092%20Apprendistato-Nota%20a%20verbale.pdf",
+            "sha256": "2c1dd751b7a557e1d9bd1cea08af236bf2d24c51bc8089c698ca27d79e084c29"
+          }
+        ],
+        "findings": [
+          "No amount of the pay tables was contradicted.",
+          "CORRECTED on its reading: the EDR out of a closed TFR list, the cassa 8% and the galleria at level 1 too, notes and census rows on the injury, the shifts, the notice and the travel.",
+          "CHOICE, declared in the notes with their size: the first three days of an injury whole (59.65 at most), the three extra months of several illnesses in full, the 6% of the six-day shifts at night too, the custodians, the 4.95% on the union hours.",
+          "NOT ON THE PAGES it had: the rates of INPS, INAIL and of the funds of the law, hashes, dates and addresses of the sources.",
+          "Written after its last reading, on its own words and not read again: the Sanedil 0.60% in the list of the contributions."
+        ]
       }
     ]
   },
@@ -1424,6 +1972,11 @@
           "include_individual": true,
           "include_territorial": true,
           "settlement": "cash",
+          "absorbed": {
+            "role": "turni_sei_per_sei",
+            "yearly_hours": "88",
+            "weekly_hours": "36"
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -1435,19 +1988,20 @@
                 "published_on": "2004-05-24",
                 "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
               },
-              "section": "Art. 46 bis Riposi annui; Art. 64 point 3",
-              "quote": "La percentuale per i riposi annui pari al 4,95% calcolata sugli elementi della retribuzione di cui al punto 3) dell'art. 64 è corrisposta alla scadenza di ciascun periodo di paga direttamente dall'impresa al lavoratore per tutte le ore di lavoro normale contrattuale di cui all'art. 46 effettivamente prestate e sul trattamento economico delle festività di cui al punto 3) dell'art. 57. Detta percentuale va computata anche sull'utile effettivo di cottimo e sui premi di produzione o cottimi impropri. [...] -l'eventuale indennità per apporto di attrezzi di lavoro; -le quote supplementari dell'indennità di caropane non conglobate nella paga base (cioè per lavori pesantissimi, per minatori e boscaioli); -la retribuzione e la relativa maggiorazione per lavoro straordinario, sia esso diurno, notturno o festivo; -la retribuzione e la maggiorazione per lavoro normale festivo; -le maggiorazioni sulla retribuzione per lavoro normale o notturno; -la diaria e le indennità di cui all'articolo 61; -i premi ed emolumenti similari. [...] 3) Ai fini dell'applicazione degli artt. 48, 59, 60, 61, 68, 69, debbono essere assunti a base di calcolo i seguenti elementi della retribuzione: a) per gli operai che lavorano ad economia: -paga base di fatto; -indennità di contingenza; -ex-indennità territoriale di settore. b)"
+              "section": "Art. 46 bis Riposi annui; Art. 47 Regimi di orario e lavoro a turni; Art. 64 point 3",
+              "quote": "A decorrere dal 1° ottobre 2000 gli operai hanno diritto di usufruire di riposi annui mediante permessi individuali per 88 ore. [...] La percentuale per i riposi annui pari al 4,95% calcolata sugli elementi della retribuzione di cui al punto 3) dell'art. 64 è corrisposta alla scadenza di ciascun periodo di paga direttamente dall'impresa al lavoratore per tutte le ore di lavoro normale contrattuale di cui all'art. 46 effettivamente prestate e sul trattamento economico delle festività di cui al punto 3) dell'art. 57. Detta percentuale va computata anche sull'utile effettivo di cottimo e sui premi di produzione o cottimi impropri. [...] -l'eventuale indennità per apporto di attrezzi di lavoro; -le quote supplementari dell'indennità di caropane non conglobate nella paga base (cioè per lavori pesantissimi, per minatori e boscaioli); -la retribuzione e la relativa maggiorazione per lavoro straordinario, sia esso diurno, notturno o festivo; -la retribuzione e la maggiorazione per lavoro normale festivo; -le maggiorazioni sulla retribuzione per lavoro normale o notturno; -la diaria e le indennità di cui all'articolo 61; -i premi ed emolumenti similari. [...] 3) Ai fini dell'applicazione degli artt. 48, 59, 60, 61, 68, 69, debbono essere assunti a base di calcolo i seguenti elementi della retribuzione: a) per gli operai che lavorano ad economia: -paga base di fatto; -indennità di contingenza; -ex-indennità territoriale di settore. b) [Art. 47] In caso di più turni regolari articolati su 6 giorni alla settimana l'orario giornaliero sarà pari a 6 ore lavorative a parità di salario con assorbimento dei riposi annui di cui all'art. 46 Bis, in proporzione alla durata del lavoro a turni (1/52 dell'entità annua dei riposi per ogni settimana di lavoro a turno)."
             },
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-27T04:31:06Z",
+              "extraction_timestamp": "2026-12-27T05:35:16Z",
               "effective_from": "2025-02-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-27T04:31:06Z",
+              "verified_at": "2026-12-27T05:35:16Z",
               "verification_status": "verified",
-              "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-pay"
-            }
+              "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-shift-rests"
+            },
+            "transformation": "A week of the shifts of Art. 47 (role turni_sei_per_sei) takes 88 / 52 = 1.6923 hours of the same pay off the 4.95%, a part of a week by its hours over 36, from the hours of the ShiftWorkEvent."
           },
           "absence": {
             "sickness": [
@@ -3185,6 +3739,94 @@
           "apprenticeship_pct_relevant": true,
           "tfr_relevant": false,
           "extra_months_in_tfr": true
+        },
+        {
+          "code": "CASH_HANDLING",
+          "description": "Indennità di cassa e di maneggio di denaro (art. 86)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "cash_handler_with_error_liability",
+          "percentage_rate": "0.08",
+          "percentage_base_allowances": [
+            "CONTINGENZA"
+          ],
+          "percentage_include_individual": false,
+          "uncommon_role": true,
+          "apprenticeship_pct_relevant": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-f016-ccnl-2004-05-24",
+                "title": "CCNL cooperative di produzione e lavoro dell'edilizia, testo integrale 24 maggio 2004 (archivio CNEL)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
+                "published_on": "2004-05-24",
+                "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
+              },
+              "section": "Art. 86 Indennità di cassa e di maneggio di denaro",
+              "quote": "All'impiegato che ha normalmente maneggio di denaro con onere per errori deve essere corrisposta una maggiorazione dell'8% dello stipendio minimo mensile e dell'indennità di contingenza della sua categoria."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T04:31:06Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T04:31:06Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-pay"
+            }
+          }
+        },
+        {
+          "code": "GALLERIA",
+          "description": "Indennità per lavori in galleria (art. 88 b)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-02-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "lavori_galleria",
+          "absorbed_by_individual_excess": true,
+          "absorbed_by_absorbable_only": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-f016-ccnl-2004-05-24",
+                "title": "CCNL cooperative di produzione e lavoro dell'edilizia, testo integrale 24 maggio 2004 (archivio CNEL)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
+                "published_on": "2004-05-24",
+                "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
+              },
+              "section": "Art. 88 b Indennità per lavori in galleria",
+              "quote": "b) per lavori in galleria: una indennità di Euro 25,82 mensili. Le predette indennità vengono assorbite oltre che da quelle eventualmente corrisposte per lo stesso titolo, anche da superminimi in atto che non siano dati a titolo di merito per altri motivi specifici."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T04:31:06Z",
+              "effective_from": "2025-02-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T04:31:06Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-pay"
+            }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "provenance": {
@@ -6215,7 +6857,7 @@
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/212523",
     "verification_status": "unverified",
-    "source_hash": "b643a72dd71ef97e2b51b764fe919bf07d19833b6a351f40f0b4ed4105b7259d",
+    "source_hash": "d86f015b052b2acf59623ed3ac259c88ecc87563f8b585de4f08da3b2200b6c1",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -7713,7 +8355,7 @@
           "section": "Art. 99 Trattamento in caso di malattia (impiegati)",
           "quote": "1) per l'anzianità di servizio fino a 2 anni compiuti: conservazione del posto e corresponsione dell'intero trattamento economico per mesi 6; 2) per anzianità di servizio da oltre 2 anni fino a 6 anni compiuti: conservazione del posto per mesi 9 e corresponsione dell'intero trattamento economico per i primi 6 mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a 6 anni compiuti: conservazione del posto per mesi 12 e corresponsione dell'intero trattamento economico per i primi 6 mesi, del 75% per i successivi 3 mesi e del 50% per i restanti mesi. Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 per un periodo di 15 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3)."
         },
-        "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); a day within the aggregate but past the illness's own comporto is not paid, as Art. 99 sets no pay for it. The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 99 measures it on nn. 1 to 9 of art. 80: out of it are the indennità sostitutiva di mensa and the trasporto, which the list does not name and falls under 'ogni altra indennità avente carattere specifico' (n. 14), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 87-88, 97, read on the images). The EDR is in neither list and stays in the sick pay. Nothing is due in the probation (after_probation): 'All’impiegato in prova colpito da malattia non compete il trattamento del presente articolo' (art. 99). A missed medical check (art. 24, PDF p. 34) takes the employer's pay of the first 10 days of the illness and half of the later ones, but for the days of a hospital stay and those an earlier check confirmed; the pay of a month already closed is not taken back by the run.",
+        "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); the three months of the aggregate past the months of one illness are paid in full (extra_steps): Art. 99 sets no pay for them, a declared reading that favours the worker. The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 99 measures it on nn. 1 to 9 of art. 80: out of it are the indennità sostitutiva di mensa and the trasporto, which the list does not name and falls under 'ogni altra indennità avente carattere specifico' (n. 14), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 87-88, 97, read on the images). The EDR is in neither list and stays in the sick pay. Nothing is due in the probation (after_probation): 'All’impiegato in prova colpito da malattia non compete il trattamento del presente articolo' (art. 99). A missed medical check (art. 24, PDF p. 34) takes the employer's pay of the first 10 days of the illness and half of the later ones, but for the days of a hospital stay and those an earlier check confirmed; the pay of a month already closed is not taken back by the run.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -7924,7 +8566,7 @@
             "section": "Art. 99 Trattamento in caso di malattia (impiegati)",
             "quote": "1) per l'anzianità di servizio fino a 2 anni compiuti: conservazione del posto e corresponsione dell'intero trattamento economico per mesi 6; 2) per anzianità di servizio da oltre 2 anni fino a 6 anni compiuti: conservazione del posto per mesi 9 e corresponsione dell'intero trattamento economico per i primi 6 mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a 6 anni compiuti: conservazione del posto per mesi 12 e corresponsione dell'intero trattamento economico per i primi 6 mesi, del 75% per i successivi 3 mesi e del 50% per i restanti mesi. Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 per un periodo di 15 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3)."
           },
-          "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); a day within the aggregate but past the illness's own comporto is not paid, as Art. 99 sets no pay for it. The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 99 measures it on nn. 1 to 9 of art. 80: out of it are the indennità sostitutiva di mensa and the trasporto, which the list does not name and falls under 'ogni altra indennità avente carattere specifico' (n. 14), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 87-88, 97, read on the images). The EDR is in neither list and stays in the sick pay. Nothing is due in the probation (after_probation): 'All’impiegato in prova colpito da malattia non compete il trattamento del presente articolo' (art. 99). A missed medical check (art. 24, PDF p. 34) takes the employer's pay of the first 10 days of the illness and half of the later ones, but for the days of a hospital stay and those an earlier check confirmed; the pay of a month already closed is not taken back by the run.",
+          "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); the three months of the aggregate past the months of one illness are paid in full (extra_steps): Art. 99 sets no pay for them, a declared reading that favours the worker. The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 99 measures it on nn. 1 to 9 of art. 80: out of it are the indennità sostitutiva di mensa and the trasporto, which the list does not name and falls under 'ogni altra indennità avente carattere specifico' (n. 14), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 87-88, 97, read on the images). The EDR is in neither list and stays in the sick pay. Nothing is due in the probation (after_probation): 'All’impiegato in prova colpito da malattia non compete il trattamento del presente articolo' (art. 99). A missed medical check (art. 24, PDF p. 34) takes the employer's pay of the first 10 days of the illness and half of the later ones, but for the days of a hospital stay and those an earlier check confirmed; the pay of a month already closed is not taken back by the run.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -8032,7 +8674,7 @@
             "section": "Art. 99 Trattamento in caso di malattia (impiegati)",
             "quote": "1) per l'anzianità di servizio fino a 2 anni compiuti: conservazione del posto e corresponsione dell'intero trattamento economico per mesi 6; 2) per anzianità di servizio da oltre 2 anni fino a 6 anni compiuti: conservazione del posto per mesi 9 e corresponsione dell'intero trattamento economico per i primi 6 mesi e del 50% per i restanti mesi; 3) per anzianità di servizio superiore a 6 anni compiuti: conservazione del posto per mesi 12 e corresponsione dell'intero trattamento economico per i primi 6 mesi, del 75% per i successivi 3 mesi e del 50% per i restanti mesi. Nel caso di più malattie o di ricadute nella stessa malattia non potranno essere superati i seguenti periodi massimi complessivi di conservazione del posto: a) mesi 9 per un periodo di 15 mesi per gli aventi anzianità di cui al punto 1); b) mesi 12 in un periodo di 18 mesi per gli aventi anzianità di cui al punto 2); c) mesi 15 in un periodo di 24 mesi per gli aventi anzianità di cui al punto 3)."
           },
-          "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); a day within the aggregate but past the illness's own comporto is not paid, as Art. 99 sets no pay for it. The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 99 measures it on nn. 1 to 9 of art. 80: out of it are the indennità sostitutiva di mensa and the trasporto, which the list does not name and falls under 'ogni altra indennità avente carattere specifico' (n. 14), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 87-88, 97, read on the images). The EDR is in neither list and stays in the sick pay. Nothing is due in the probation (after_probation): 'All’impiegato in prova colpito da malattia non compete il trattamento del presente articolo' (art. 99). A missed medical check (art. 24, PDF p. 34) takes the employer's pay of the first 10 days of the illness and half of the later ones, but for the days of a hospital stay and those an earlier check confirmed; the pay of a month already closed is not taken back by the run.",
+          "transformation": "The employer pays the Art. 80 items 1-9 (the INPS pays no indemnity to the impiegati). One illness: up to two years of seniority 6 months (183 days) in full; from two to six years 9 months, 6 in full and 3 at 50%; above six years 12 months, 6 in full, 3 at 75% and 3 at 50%. Several illnesses or relapses: 9 months in 15, 12 in 18, 15 in 24 (274, 365, 456 days); the three months of the aggregate past the months of one illness are paid in full (extra_steps): Art. 99 sets no pay for them, a declared reading that favours the worker. The quadri take the rules of the impiegati. 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late). Art. 99 measures it on nn. 1 to 9 of art. 80: out of it are the indennità sostitutiva di mensa and the trasporto, which the list does not name and falls under 'ogni altra indennità avente carattere specifico' (n. 14), when the employer states them as elements of a second-level agreement with the codes 'mensa' and 'trasporto' (PDF pp. 87-88, 97, read on the images). The EDR is in neither list and stays in the sick pay. Nothing is due in the probation (after_probation): 'All’impiegato in prova colpito da malattia non compete il trattamento del presente articolo' (art. 99). A missed medical check (art. 24, PDF p. 34) takes the employer's pay of the first 10 days of the illness and half of the later ones, but for the days of a hospital stay and those an earlier check confirmed; the pay of a month already closed is not taken back by the run.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -8212,6 +8854,10 @@
             "2",
             "3",
             "4",
+            "5",
+            "6",
+            "7",
+            "8",
             "D1"
           ],
           "categories": [
@@ -8232,6 +8878,10 @@
             "2",
             "3",
             "4",
+            "5",
+            "6",
+            "7",
+            "8",
             "D1"
           ],
           "categories": [
@@ -8257,7 +8907,11 @@
             "dismissal"
           ],
           "up_to_months": 60,
-          "months": 2
+          "months": 2,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8271,7 +8925,11 @@
             "dismissal"
           ],
           "up_to_months": 120,
-          "months": 3
+          "months": 3,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8284,7 +8942,11 @@
           "causes": [
             "dismissal"
           ],
-          "months": 4
+          "months": 4,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8298,7 +8960,11 @@
             "resignation"
           ],
           "up_to_months": 60,
-          "months": 1
+          "months": 1,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8312,7 +8978,11 @@
             "resignation"
           ],
           "up_to_months": 120,
-          "months": 2
+          "months": 2,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8325,7 +8995,11 @@
           "causes": [
             "resignation"
           ],
-          "months": 3
+          "months": 3,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8336,7 +9010,11 @@
           ],
           "up_to_months": 60,
           "months": 1,
-          "days": 15
+          "days": 15,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8346,7 +9024,11 @@
             "dismissal"
           ],
           "up_to_months": 120,
-          "months": 2
+          "months": 2,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8355,7 +9037,11 @@
           "causes": [
             "dismissal"
           ],
-          "months": 3
+          "months": 3,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8365,7 +9051,11 @@
             "resignation"
           ],
           "up_to_months": 120,
-          "months": 1
+          "months": 1,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8374,7 +9064,11 @@
           "causes": [
             "resignation"
           ],
-          "months": 2
+          "months": 2,
+          "categories": [
+            "impiegato",
+            "quadro"
+          ]
         },
         {
           "levels": [
@@ -8531,7 +9225,7 @@
           "section": "Allegato 13, Preavviso di licenziamento e di dimissioni, impiegati",
           "quote": "mesi due per gli impiegati di prima categoria super e di prima categoria; — mesi uno e mezzo per gli impiegati di seconda categoria e gli impiegati di quarto livello; [...] In caso di dimissioni i termini suddetti sono stabiliti come segue: [...] termini di cui sopra decorrono dalla metà o dalla fine di ciascun mese"
         },
-        "transformation": "First category super and first: levels 7 and 6 (and 8, which the annex does not name: DECLARED READING); second category and fourth level: 5 and 4; third and fourth: 3, 2 and 1. A resignation has its own terms, no longer the half of those of Art. 101. The annex names Art. 71 of the industry; the accord brings the text of the cooperatives into line with it (PDF p. 2).",
+        "transformation": "First category super and first: levels 7 and 6 (and 8, which the annex does not name: DECLARED READING); second category and fourth level: 5 and 4; third and fourth: 3, 2 and 1. A resignation has its own terms, no longer the half of those of Art. 101. The annex names Art. 71 of the industry; the accord brings the text of the cooperatives into line with it (PDF p. 2). An operaio has the days of Art. 32 at every level: Art. 43 names 'operai di 5° livello e superiori' (corrected on 2026-12-27: from level 5 they had the months of the impiegati).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -9070,7 +9764,7 @@
           "section": "Art. 90 Lavoro straordinario, notturno e festivo (impiegati)",
           "quote": "Qualora venga richiesta all'impiegato occasionalmente ed improvvisamente una prestazione straordinaria, dopo che questi abbia lasciato l'ufficio o il cantiere al termine del proprio orario normale di servizio, è dovuto, in aggiunta a quanto spettante per la prestazione straordinaria stessa, un trattamento economico pari a due ore di lavoro a regime normale se la prestazione viene effettuata in ore diurne ed a tre ore se la prestazione viene effettuata in ore notturne."
         },
-        "transformation": "Two hours by day, three at night, at the hourly quota of the overtime without its premium; occasional, so out of the TFR.",
+        "transformation": "Two hours by day, three at night, at the hourly quota of the overtime without its premium; occasional, so out of the TFR. For the impiegato alone ('Qualora venga richiesta all'impiegato'): the employer does not state the event for an operaio.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",

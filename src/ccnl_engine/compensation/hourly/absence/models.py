@@ -1,4 +1,4 @@
-"""Percentages on the normal hours of the sick and injury days of a worker.
+"""Percentages on the normal hours of the days of absence of a worker.
 
 The CCNL edilizia keeps the percentages of the operai paid by the hour
 during sickness and injury: the 18.5% of ferie and gratifica natalizia
@@ -9,6 +9,8 @@ cantiere durante l'assenza", at the rates of the Allegato on the
 withholdings (18.5% gross and 14.2% net in sickness, 7.4% and 5.7% on
 injury days 4 to 90, 4.6% and 3.6% from day 91); the 4.95% of the riposi
 annui is paid on the carenza of a short illness and around the injury day.
+The text of Confapi Aniem adds the maternity leave (Art. 18: "e per congedo
+di maternità").
 """
 
 from __future__ import annotations
@@ -32,7 +34,7 @@ class AbsenceBand(BaseModel):
     Attributes:
         day_from: First day of the band: the episode day of an illness
             (from 1, a relapse continuing its count), the day from the
-            injury (the injury day is 0).
+            injury (the injury day is 0) or from the start of the leave (0).
         day_until: First day past the band; ``None`` for no end.
         rate: Share of the hourly base paid or earned on its hours.
         net_rate: Share of the base accrued with the Cassa Edile and
@@ -85,18 +87,20 @@ class AbsenceBand(BaseModel):
 
 
 class AbsencePercentage(BaseModel):
-    """A percentage on the normal hours of the sick and injury days.
+    """A percentage on the normal hours of the days of absence.
 
-    Each sick day within the comporto and each day of the inability after a
-    work injury that is a working day of the week and not a national
-    holiday takes the hours of a normal day: ``weekly_hours`` (the
-    worker's contracted hours, else ``standard_weekly_hours``) over
-    ``week_days`` (``Employment.full_time_week_days``, else the clause's).
-    A day takes the rate of the first band that holds it.
+    Each sick day within the comporto, each day of the inability after a work
+    injury and each day of a maternity leave that is a working day of the week
+    and not a national holiday takes the hours of a normal day:
+    ``weekly_hours`` (the worker's contracted hours, else
+    ``standard_weekly_hours``) over ``week_days``
+    (``Employment.full_time_week_days``, else the clause's). A day takes the
+    rate of the first band that holds it.
 
     Attributes:
         sickness: Bands of the sick days.
         injury: Bands of the days from a work injury.
+        maternity: Bands of the days of a compulsory maternity leave.
         standard_weekly_hours: Normal weekly hours of the CCNL.
         week_days: Working days of the normal week of the CCNL.
         provenance: Source of the clause.
@@ -109,13 +113,14 @@ class AbsencePercentage(BaseModel):
 
     sickness: tuple[AbsenceBand, ...] = ()
     injury: tuple[AbsenceBand, ...] = ()
+    maternity: tuple[AbsenceBand, ...] = ()
     standard_weekly_hours: Decimal = Field(gt=0)
     week_days: int = Field(ge=1, le=7)
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _check(self) -> Self:
-        if not self.sickness and not self.injury:
+        if not self.bands:
             msg = "an absence percentage needs a band"
             raise ValueError(msg)
         return self
@@ -123,4 +128,4 @@ class AbsencePercentage(BaseModel):
     @property
     def bands(self) -> tuple[AbsenceBand, ...]:
         """Every band of the clause, sickness first."""
-        return self.sickness + self.injury
+        return self.sickness + self.injury + self.maternity

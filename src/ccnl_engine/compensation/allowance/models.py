@@ -7,6 +7,7 @@ from typing import Annotated, Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 #: Elements of a service lodging an allowance can stand for.
@@ -149,9 +150,9 @@ class Allowance(BaseModel):
     "ivi incluse le indennità di vitto e alloggio"), the hourly base of the
     time supplements, the daily quota of a holiday on a Sunday, the notice
     indemnity and the ferie left at the end of the employment.
-    ``tfr_relevant_from`` dates the TFR relevance (Federalimentare art. 73).
-    ``extra_months_in_tfr``: with ``tfr_relevant`` false, its part of the extra
-    months is in the TFR (Terme art. 43 II lists them whole).
+    ``tfr_relevant_from`` dates the TFR relevance (Federalimentare art. 73);
+    ``tfr_excluded_categories`` denies it (EDR of the building crafts' operai).
+    ``extra_months_in_tfr``: ``tfr_relevant`` false, but not in the extra months.
     ``below_weekly_hours`` pays the allowance only to a worker whose stated
     ``Employment.weekly_hours`` is below it (Portieri art. 122 c. 2: B5 under
     8 weekly hours); a worker without stated hours works full time.
@@ -180,6 +181,7 @@ class Allowance(BaseModel):
     )
     tfr_relevant: bool = True
     tfr_relevant_from: date | None = None
+    tfr_excluded_categories: tuple[WorkerCategory, ...] = ()
     extra_months_in_tfr: bool = False
     contribution_relevant: bool = True
     apprenticeship_pct_relevant: bool = True

@@ -221,8 +221,9 @@ def _handle_maternity_leave(
     )
     effect.limitations, effect.cover = base.limitations, day_cover(pay)
     effect.insurer_ratei = pay.insurer_ratei
-    days = (day for day, _ in span_days(*span, span[0], 0))
-    effect.tfr_delta += suspension_tfr(terms, pay.units, days)
+    days = span_days(*span, since, 0)
+    post_absence(effect, terms.absence, "maternity", days, None, ctx)
+    effect.tfr_delta += suspension_tfr(terms, pay.units, (day for day, _ in days))
     return effect
 
 

@@ -110,18 +110,35 @@ def test_a_part_time_of_twenty_hours(
     [
         (ShiftKind.DAY, "", "8.18"),
         (ShiftKind.NIGHT, "", "10.90"),
-        (ShiftKind.DAY, " turni_sei_per_sei", "5.45"),
-        (ShiftKind.NIGHT, " turni_sei_per_sei", "5.45"),
+        (ShiftKind.DAY, " turni_sei_per_sei", "1.18"),
+        (ShiftKind.NIGHT, " turni_sei_per_sei", "1.18"),
     ],
     ids=["day", "night", "day_six", "night_six"],
 )
 def test_the_shifts_of_the_cooperatives(kind: ShiftKind, role: str, pay: str) -> None:
-    """9% and 12% of eight hours at 11.357514; 6% on six days of six hours."""
+    """9% and 12% of eight hours at 11.357514; 6% less the rests absorbed.
+
+    Eight of the 36 hours absorb 88 / 52 x 8 / 36 = 0.376068 hours: 5.45 - 4.27.
+    """
     worker = f"{_CO} 3 operaio{role}"
     shift = ShiftWorkEvent(date(2026, 3, 10), hours=Decimal(8), kind=kind)
     plain = building_payslip(worker, hours=160)
     paid = building_payslip(worker, hours=160, events=(shift,))
     assert paid.period_gross - plain.period_gross == Decimal(pay)
+
+
+def test_a_week_of_six_hour_shifts_absorbs_the_rests() -> None:
+    """24.53 of 6% on 36 hours, less 88 / 52 hours of 11.357514: 19.22."""
+    shift = ShiftWorkEvent(date(2026, 3, 10), hours=Decimal(36), kind=ShiftKind.DAY)
+    worker = f"{_CO} 3 operaio turni_sei_per_sei"
+    plain = building_payslip(worker, hours=160)
+    paid = building_payslip(worker, hours=160, events=(shift,))
+    assert paid.period_gross - plain.period_gross == Decimal("5.31")
+    rests = {
+        name: next(i.amount for i in run.pay_items if "riposi_annui" in i.item_id)
+        for name, run in (("plain", plain), ("paid", paid))
+    }
+    assert rests == {"plain": Decimal("89.95"), "paid": Decimal("70.73")}
 
 
 def test_the_transfer_of_a_quadro_of_the_pmi() -> None:

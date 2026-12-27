@@ -882,9 +882,12 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_building_maternity_text.py::test_a_month_of_leave_is_topped_up_to_the_whole_pay[edilizia-pmi-confapi-aniem-impiegato]",
-        "tests/knowledge/ccnl_engine/absence/test_building_maternity_text.py::test_a_month_of_leave_is_topped_up_to_the_whole_pay[edilizia-pmi-confapi-aniem-operaio]"
+        "tests/knowledge/ccnl_engine/absence/test_building_maternity_text.py::test_a_month_of_leave_is_topped_up_to_the_whole_pay[edilizia-pmi-confapi-aniem-operaio]",
+        "tests/knowledge/ccnl_engine/absence/test_building_maternity_percentage_text.py::test_a_whole_month_accrues_it[edilizia-pmi-confapi-aniem]",
+        "tests/knowledge/ccnl_engine/absence/test_building_maternity_percentage_text.py::test_part_of_the_month_accrues_the_conventional_net[edilizia-pmi-confapi-aniem]",
+        "tests/knowledge/ccnl_engine/severance/test_hourly_suspension_text.py::test_a_whole_month_on_leave[edilizia-pmi-confapi-aniem]"
       ],
-      "remediation": "100% for the whole leave. A father in place of the mother is stated with the same event."
+      "remediation": "100% for the whole leave. A father in place of the mother is stated with the same event. The operaie accrue the 18.5% in the leave too (Art. 18, PDF p. 43)."
     },
     {
       "id": "night_work_night_guard",
@@ -1072,7 +1075,7 @@
       "calculation": "src/ccnl_engine: paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 106 B (PDF p. 181): eight hours a year of territorial assembly. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
+      "remediation": "Art. 106 B (PDF p. 181): eight hours a year of territorial assembly, in the units of at least five employees outside art. 35 of L. 300/1970. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own. Arts. 106 and 107 give an operaio the elements of point 3 and the 18.5%: counted as worked hours they have the 4.95% too, a declared reading."
     },
     {
       "id": "paid_leave_union_3_of_10_hours",
@@ -1087,7 +1090,7 @@
       "calculation": "src/ccnl_engine: paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allegato E2025, part II (PDF p. 269): three of the ten hours of assembly are called by the unions that signed the CCNL: who calls them, not how many. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
+      "remediation": "Allegato E2025, part II (PDF p. 269): three of the ten hours of assembly are called by the unions that signed the CCNL: who calls them, not how many. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own. Arts. 106 and 107 give an operaio the elements of point 3 and the 18.5%: counted as worked hours they have the 4.95% too, a declared reading."
     },
     {
       "id": "paid_leave_union_assembly_10h",
@@ -1102,7 +1105,7 @@
       "calculation": "src/ccnl_engine: paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 106 A: ten hours a year of assembly. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
+      "remediation": "Art. 106 A: ten hours a year of assembly, in the units of art. 35 of L. 300/1970. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own. Arts. 106 and 107 give an operaio the elements of point 3 and the 18.5%: counted as worked hours they have the 4.95% too, a declared reading."
     },
     {
       "id": "paid_leave_union_officer_8h_month",
@@ -1117,7 +1120,7 @@
       "calculation": "src/ccnl_engine: paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 107 B (PDF p. 182): up to eight hours a month for the union bodies. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
+      "remediation": "Art. 107 B (PDF p. 182): up to eight hours a month for the union bodies, on a written request, and they may be added up over a quarter. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own. Arts. 106 and 107 give an operaio the elements of point 3 and the 18.5%: counted as worked hours they have the 4.95% too, a declared reading."
     },
     {
       "id": "paid_training_apprentice_80h_and_over26_40h",
@@ -1132,7 +1135,7 @@
       "calculation": "src/ccnl_engine: paid_training",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 94 M (PDF p. 167): 80 hours a year of training, half above 26 years of age, in the hours of work and paid as they are: the text sets no pay apart."
+      "remediation": "Art. 94 M (PDF p. 167): 80 hours a year of training of an apprentice on average, half for who was hired at 26 years of age or more. In the hours of work they are paid as they are; the firm that holds them at other hours states these with the hours of the month. The text sets no pay apart."
     },
     {
       "id": "paid_training_entry_site_16_hours",
@@ -1246,7 +1249,7 @@
       "calculation": "src/ccnl_engine: part_time",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 96 bis (PDF p. 172): the part-time contracts over the 3% 'si considerano a tempo pieno': the caller, who alone knows the quota, states a full-time contract. No rule of pay of its own."
+      "remediation": "Art. 96 bis (PDF p. 172): the part-time contracts of the operai over the 3% (one operaio is always allowed, within 30% of those full time) 'si considerano a tempo pieno', once every Cassa has adopted the rule and but for the exempt workers (impiegati, operai not of production, level 4 and others): the caller, who alone knows the quota, states a full-time contract. No rule of pay of its own."
     },
     {
       "id": "pension_fund_contribution_contractual_operai_hourly_18_5pct",
@@ -1645,7 +1648,7 @@
       "calculation": "src/ccnl_engine: sickness",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allegato F: when the Edilcassa refunds the firm the sick pay it paid (450 hours registered in the quarter before). A settlement of the firm with the Edilcassa: the payslip does not change."
+      "remediation": "Allegato F: when the Edilcassa refunds the firm for the sick and injury pay, at lower coefficients of its own (450 hours registered in the half year before, in proportion under them). A settlement of the firm with the Edilcassa: the payslip does not change."
     },
     {
       "id": "sickness_impiegati",
@@ -1895,9 +1898,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_building_confapi_quadri_text.py::test_the_tfr_has_it",
-        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_tfr_of_what_is_left[aniem]"
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_tfr_of_what_is_left[aniem]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_pmi_and_artigianato[p]"
       ],
-      "remediation": "Recheck Art. 72 (PDF pp. 100-101)."
+      "remediation": "Recheck Art. 72 (PDF pp. 100-101). The list does not name the EDR, which is out of the month; the 13th month and the premio annuo enter whole."
     },
     {
       "id": "termination_tfr_operai",
@@ -1914,9 +1918,10 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[group_a-pmi]",
         "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[group_c-pmi]",
-        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[overtime-pmi]"
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[overtime-pmi]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_pmi_and_artigianato[po]"
       ],
-      "remediation": "Recheck Art. 33 (PDF p. 67)."
+      "remediation": "Recheck Art. 33 (PDF p. 67). The closed list does not name the EDR, which is out."
     },
     {
       "id": "territorial_supplement_evr_territory",
@@ -2093,7 +2098,7 @@
       "calculation": "src/ccnl_engine: worker_category",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 93 (PDF p. 160): level 2 after 36 months certified by the Casse, level 3 after 48, 12 of them with the same employer: the level the caller states. No amount of its own."
+      "remediation": "Art. 93 (PDF p. 160): level 2 after 36 months certified by the Casse, level 3 after 48 for who is already of level 2, in both cases 12 of them with the same employer and a course passed that the firm proposed, within 60 days of the certificate: the level the caller states. No amount of its own."
     },
     {
       "id": "worker_category_impiegati_first_job_level_1",

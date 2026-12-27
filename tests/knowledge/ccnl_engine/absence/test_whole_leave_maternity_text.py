@@ -67,10 +67,16 @@ def test_a_late_birth_is_topped_up_to_its_end(
 
 @pytest.mark.census("edilizia-ance")
 def test_the_building_worker_paid_by_the_hour() -> None:
-    """No deduction for an operaio: 1,453.80 of hours lost less 1,117.81 of INPS."""
+    """No deduction for an operaio: 1,453.80 of hours lost less 1,117.81 of INPS.
+
+    The 18.5% of Art. 18 on the hours of the leave goes to the Cassa Edile: the
+    top-up is on the direct pay alone, so nothing is paid twice.
+    """
     assert _june("edilizia-ance", "4") == {
         "inps": Decimal("1117.81"),
         "intg": Decimal("335.99"),
+        "maternity0": Decimal("249.79"),
+        "accrual": Decimal("208.27"),
     }
 
 

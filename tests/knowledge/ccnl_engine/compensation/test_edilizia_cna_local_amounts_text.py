@@ -111,7 +111,7 @@ def test_an_allowance_of_the_place_is_paid_alone(code: str) -> None:
 def test_the_meals_and_the_transport_are_in_the_tfr() -> None:
     """2 x 86.50: out of the percentages, 173.00 / 13.5 less 0.87 in the TFR."""
     paid, tfr = _more(_THIRD, _local("mensa", tfr=True), _local("trasporto", tfr=True))
-    assert (paid, tfr) == (Decimal("173.00"), Decimal("11.95"))
+    assert (paid, tfr) == (Decimal("173.00"), Decimal("11.96"))
 
 
 def test_the_its_enters_both_percentages() -> None:

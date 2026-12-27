@@ -886,6 +886,13 @@
                 "net_rate": "0.036"
               }
             ],
+            "maternity": [
+              {
+                "day_from": 0,
+                "rate": "0.185",
+                "net_rate": "0.142"
+              }
+            ],
             "standard_weekly_hours": "40",
             "week_days": 5,
             "provenance": {
@@ -903,7 +910,7 @@
                 "section": "Art. 18 Ferie e gratifica natalizia; Art. 26 Trattamento in caso di malattia; Allegato D points 1-2",
                 "quote": "La percentuale spetta all’operaio anche durante l’assenza dal lavoro per malattia anche professionale o per infortunio sul lavoro e per congedo di maternità nei limiti della conservazione del posto con decorrenza dell’anzianità. Durante l’assenza dal lavoro per malattia l’impresa è tenuta, nei limiti di cui all’art. 26, penultimo comma, ad accantonare presso la Cassa Edile la percentuale nella misura del 18,5% lordo (allegato D). [...] Durante l’assenza dal lavoro per malattia professionale o infortunio sul lavoro l’impresa è tenuta ad accantonare presso la Cassa Edile la differenza fra l’importo della percentuale e il trattamento economico corrisposto per lo stesso titolo dall’Istituto assicuratore (allegato D). [...] Giornate di carenza INPS e INAIL 18,5% Dal 4° giorno di malattia in poi 18,5% Dal 4° al 90° giorno di infortunio o malattia professionale 7,4% Dal 91° giorno d’infortunio o malattia professionale in poi 4,6% [...] Giornate di carenza INPS e INAIL 14,2% Dal 4° giorno di malattia in poi 14,2% Dal 4° al 90° giorno di infortunio o malattia professionale 5,7% Dal 91° giorno d’infortunio o malattia professionale in poi 3,6%"
               },
-              "transformation": "On each sick day within the comporto and each day of the inability after a work injury, Monday to Friday and not a national holiday, the hours of a normal day (the contracted weekly hours, else 40, over 5 days) earn the gross percentage accrued with the Cassa Edile: sickness 18.5% and 14.2% on every day; injury 18.5% and 14.2% on the injury day and the three INAIL waiting days, 7.4% and 5.7% on days 4-90, 4.6% and 3.6% from day 91, counted from the injury. A pay period without any hour worked accrues the gross less its real withholdings (Allegato D point 4).",
+              "transformation": "On each sick day within the comporto and each day of the inability after a work injury, Monday to Friday and not a national holiday, the hours of a normal day (the contracted weekly hours, else 40, over 5 days) earn the gross percentage accrued with the Cassa Edile: sickness 18.5% and 14.2% on every day; injury 18.5% and 14.2% on the injury day and the three INAIL waiting days, 7.4% and 5.7% on days 4-90, 4.6% and 3.6% from day 91, counted from the injury. On each day of the compulsory maternity leave, 18.5% whole: Art. 18 gives it 'per congedo di maternità' (coordinated text of 2025, PDF p. 19) and sets no lower rate; The net is the general 14.2% of Allegato D point 2, whose own rates are of the sickness and the injury alone: a DECLARED READING for the leave, which the Allegato does not name. A pay period without any hour worked accrues the gross less its real withholdings (Allegato D point 4).",
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
@@ -3439,7 +3446,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "8a985d1c59bad0bfadf708b8ad241b92914b4bc514148aaa33377c604e1d58d1",
+    "source_hash": "6e120b0ed5ea38eea4a2d111c4505c5931dab4df121308834eb7fb684dd8b14e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8053,6 +8060,61 @@
           "CHOICE, declared in the file: the 18.5% of an illness stops in the probation because the comma sends to 'la conservazione del posto di cui al primo e terzo comma', given to the 'operaio non in prova'; the other reading takes that as a limit of time alone.",
           "DISAGREEMENT, declared in the file: 'il trattamento di cui al precedente comma', due in the suspended probation if the operaio is then confirmed, is by its place the comma of the 4.95% and of the 2.97%; we read it as the commas on the percentages, the 18.5% included, and pay them in the month.",
           "Not in the engine: the probation is suspended only if the work starts again within thirty days; the caller states its last day."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-edilizia-ance-maternity-percentage",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 18.5% of the Cassa Edile in the maternity leave (Art. 18, the coordinated text of 2025, PDF p. 19).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.hourly_pay.percentages.1.absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "The clause owes the 18.5% 'per congedo di maternità' as in the sickness: the run accrued none. 364.07 gross for the 176 hours of March 2026 at level 3 of the PMI.",
+          "The hours away of the operai in sickness, injury, maternity, paternity and gender-violence leave are in the TFR base at the pay of an hour worked (art. 2120 c. 3 c.c.): before, only the 18.5% of the days was."
+        ]
+      },
+      {
+        "id": "2026-12-27-claude-sonnet-edilizia-ance-maternity",
+        "date": "2026-12-27",
+        "reviewer": "claude-sonnet-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What another model compared with the texts on 27 December 2026, with our value in view as a statement to be tried: Art. 18 and the Allegato D of the coordinated text of 2025. Entry written at 08:25.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.hourly_pay.percentages.1.absence.maternity"
+        ],
+        "rechecks": [
+          "2026-12-27-ai-edilizia-ance-maternity-percentage"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          },
+          {
+            "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+            "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+          }
+        ],
+        "findings": [
+          "The words of Art. 18 on the maternity leave, with the net 14.2% of the Allegato D point 2, which names the sickness and the injury alone: a declared reading.",
+          "The hours of the leave and the holidays out of them are by analogy with the sickness: the article gives the count for the sickness and the injury alone."
         ]
       }
     ],

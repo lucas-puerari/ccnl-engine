@@ -108,17 +108,17 @@ def test_a_recovered_hour_is_an_ordinary_one() -> None:
 @pytest.mark.parametrize(
     ("role", "event", "quota"),
     [
-        ("", None, "166.48"),
-        ("", OvertimeEvent(event_date=_DAY, hours=Decimal(10)), "165.72"),
-        (" caposquadra", None, "168.65"),
-        (" armamento_ferroviario", None, "186.62"),
-        ("", HardshipWorkEvent(_DAY, Decimal(8), ("pioggia_neve",)), "166.46"),
+        ("", None, "165.71"),
+        ("", OvertimeEvent(event_date=_DAY, hours=Decimal(10)), "164.95"),
+        (" caposquadra", None, "167.89"),
+        (" armamento_ferroviario", None, "185.86"),
+        ("", HardshipWorkEvent(_DAY, Decimal(8), ("pioggia_neve",)), "165.69"),
         (
             "",
             HardshipWorkEvent(
                 _DAY, Decimal(8), (_GALLERY,), local_rates={_GALLERY: Decimal("0.18")}
             ),
-            "167.60",
+            "166.83",
         ),
     ],
     ids=["month", "overtime", "caposquadra", "rail_site", "rain", "gallery"],
@@ -126,7 +126,10 @@ def test_a_recovered_hour_is_an_ordinary_one() -> None:
 def test_the_tfr_of_the_list_of_art_38(
     role: str, event: WorkEvent | None, quota: str
 ) -> None:
-    """The elements of the list over 13.5, less the 0.50% (the APE in its base)."""
+    """The elements of the list over 13.5, less the 0.50% (the APE in its base).
+
+    The EDR of 10.33 is not on the list: 0.77 a month less.
+    """
     result = building_payslip(
         _THIRD + role,
         hours=173,

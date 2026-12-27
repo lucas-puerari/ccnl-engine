@@ -55,7 +55,7 @@ def test_a_month_of_sickness_has_it() -> None:
 
 
 def test_the_tfr_has_it() -> None:
-    """Art. 72: 2,861.41 / 13.5 less the 0.50% are 197.65, 187.98 without."""
+    """Art. 72: 2,851.08 / 13.5 less the 0.50% are 196.88, 187.21 without."""
     amounts = [
         d.amount
         for worker in (_CLERK, _QUADRO)
@@ -63,4 +63,4 @@ def test_the_tfr_has_it() -> None:
         if d.capability == "tfr"
     ]
 
-    assert amounts == [Decimal("187.98"), Decimal("197.65")]
+    assert amounts == [Decimal("187.21"), Decimal("196.88")]

@@ -11,7 +11,8 @@ April 2025 (PDF pages).  Level 3: 1,445.31 + 519.54 = 1,964.85 and 1,414.38 + 52
 - Arts. 44 and 3 (p. 28): 40 of 173 hours at level 4;
 - 2022 p. 5 and Art. 93 (p. 160): a course on a Saturday at the normal pay;
 - Arts. 53 and 13 (p. 37): 23% of minimo and contingenza, or 8% and 5% of the minimo;
-- Arts. 46 ter and 6 (pp. 31-32): the custodians, 90% of the paga base of level 1.
+- Arts. 46 ter and 6 (pp. 31-32): the custodians, 90% of the paga base of level 1;
+- 2022 p. 10: 100 euro at the end of the first twelve months in the sector.
 """
 
 from __future__ import annotations
@@ -253,3 +254,13 @@ def test_the_custodians(worker: str, hours: int, base: str, contingenza: str) ->
     paid = _items(building_payslip(worker, hours=hours, weekly=48, full_week=48))
     assert paid["base_salary"] == Decimal(base)
     assert paid["allowance_CONTINGENZA"] == Decimal(contingenza)
+
+
+def test_the_entry_premium_has_no_incidence() -> None:
+    """100 euro, out of the 4.95%, of the 18.5% and of the TFR."""
+    prize = BonusEvent(_DAY, Decimal(100))
+    plain = _items(building_payslip(_COOP, hours=173))
+    paid = _items(building_payslip(_COOP, hours=173, events=(prize,)))
+    assert Decimal(100) in set(paid.values()) - set(plain.values())
+    for item in ("riposi_annui", "cassa_edile"):
+        assert paid[item] == plain[item]

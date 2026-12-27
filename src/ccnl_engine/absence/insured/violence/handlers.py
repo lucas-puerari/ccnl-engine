@@ -51,6 +51,7 @@ from ccnl_engine.absence.insured.violence.rules import (
     split_leave,
 )
 from ccnl_engine.absence.payer.rules import day_cover
+from ccnl_engine.compensation.hourly.absence.suspension.rules import suspended_pay
 from ccnl_engine.decision.models import CalculationIssue
 from ccnl_engine.pay_item.rounding.policies import money
 
@@ -221,7 +222,8 @@ def _handle_gender_violence_leave(
     )
     accrues = rules is None or not rules.no_accrual
     normal = replace(terms.pay, agreed_share=terms.pay.tfr_share)
-    effect.tfr_delta += money(
+    away = suspended_pay(terms.absence, whole, hour_units)
+    effect.tfr_delta += away * accrues + money(
         agreed_pay(shares, hours, normal, monthly_hours, Decimal(accrues))
         + accrued_profit(shares, terms.pay.tfr_piecework, accrues=accrues)
     )
