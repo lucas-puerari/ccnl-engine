@@ -807,9 +807,9 @@
       "id": "sickness",
       "variant": "impiegati_quadri",
       "clause": "Art. 39 c. 9",
-      "text": 0,
-      "page": 45,
-      "quote": "Appartenenti ai Gruppi 1) e 2) di cui all'art. 4:",
+      "text": 3,
+      "page": 66,
+      "quote": "Appartenenti ai Gruppi 1) e 2) di cui all’art. 4:",
       "requirement_ids": [
         "sickness_impiegati_quadri"
       ]

@@ -47,6 +47,27 @@ def test_disability_and_certified_lifesaving_therapy() -> None:
     assert Decimal("1614.73") / 26 / 2 < Decimal("31.06")
 
 
+def test_groups_one_two_full_then_two_thirds_then_half() -> None:
+    """Base Art. 39 c. 9, PDF p. 66: three, four, five full months.
+
+    At level I the first reduced day is two thirds of EUR 1,614.73/26,
+    or EUR 41.40; the subsequent half-pay day is EUR 31.05.
+    """
+    _, categories = _sickness()
+    assert categories
+    for category, sick in categories.items():
+        assert category != WorkerCategory.OPERAIO
+        assert sick.cumulation is not None
+        assert [b.full_pay_days for b in sick.cumulation.bands] == [91, 122, 152]
+        assert sick.cumulation.reduced_integration_rate == Decimal("0.5")
+        assert not sick.cumulation.reduced_uncovered_only
+        assert [b.steps[0].integration_rate for b in sick.cumulation.bands] == [
+            Decimal("0.6667")
+        ] * 3
+    assert (Decimal("1614.73") / 26 * 2 / 3).quantize(Decimal("0.01")) == Decimal("41.40")
+    assert (Decimal("1614.73") / 26 / 2).quantize(Decimal("0.01")) == Decimal("31.05")
+
+
 def test_group_three_uncovered_only_half_pay() -> None:
     """Art. 39 c. 9, base PDF p. 65: half only after INPS stops."""
     ordinary, _ = _sickness()

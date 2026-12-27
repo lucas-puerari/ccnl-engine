@@ -1145,9 +1145,11 @@
       "discriminant": "impiegati_quadri",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sickness_rules_by_category",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_extension_text.py::test_groups_one_two_full_then_two_thirds_then_half"
+      ],
+      "remediation": "Signed 2020 base Art. 39 c. 9, PDF p. 66: \"intera nei primi 3, 4 o 5 mesi\"; \"due terzi nei successivi 3, 5 e 7 mesi\"; \"metà quando non risulti applicabile\". Full, then two-thirds, then half; for level I the two-thirds quota is EUR 41.40 and half quota EUR 31.05 per day (monthly minimum EUR 1,614.73 divided by 26)."
     },
     {
       "id": "sickness_operai",
