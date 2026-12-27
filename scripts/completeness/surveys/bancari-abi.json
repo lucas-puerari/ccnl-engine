@@ -240,10 +240,10 @@
     {
       "id": "base_salary",
       "variant": "multiperiod_exit_balance",
-      "clause": "Art. 113 comma 8",
+      "clause": "Art. 113 c. 8",
       "text": 0,
-      "page": 150,
-      "quote": "un compenso pari alla paga oraria per il numero delle ore eccedenti",
+      "page": 268,
+      "quote": "8. Nei casì di cessazione del rapporto di lavoro 0\ndi spostamento ad attività per la quale non è previsto\nl'orario multiperiodale, alla lavoratrice/lavoratore viene\ncorrisposto — per le ore eventualmente prestate oltre\nVorario settimanale medio di riferimento - un compenso\npari alla paga oraria per il numero delle ore eccedenti\n(nel caso di spostamento l'interessato può optare, d'’in-\ntesa con l'impresa, per il meccanismo della banca delle\nore).",
       "requirement_ids": [
         "base_salary_multiperiod_exit_balance"
       ]
@@ -2451,10 +2451,10 @@
     {
       "id": "working_time",
       "variant": "multiperiod",
-      "clause": "Art. 113",
+      "clause": "Art. 113 cc. 1-3",
       "text": 0,
-      "page": 150,
-      "quote": "l’orario settimanale medio nel periodo preso a riferimento deve comunque risultare",
+      "page": 267,
+      "quote": "Le lavoratrici/lavoratori interessati percepi-\nscono la retribuzione relativa all'orario settimanale con-\ntrattuale, sia nei periodi di superamento che in quelli di\ncorrispondente riduzione dell’orario contrattuale stesso.",
       "requirement_ids": [
         "working_time_multiperiod"
       ]

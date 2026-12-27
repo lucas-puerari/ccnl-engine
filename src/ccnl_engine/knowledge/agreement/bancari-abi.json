@@ -1889,7 +1889,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "b9c179857523fdcc6a81c9fe391e192cc7a17f8afbca3deea97ad7810cc6f152",
+    "source_hash": "e007efbc65aa7dbe14aeeb7173c4b1be83cb7eafd55f906d37c5fea6249ab553",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4722,6 +4722,28 @@
         ],
         "findings": [
           "One-month band applies across three areas; an employer early-release payroll run produced no notice indemnity, so the census row remains absent. Just-cause resignation remains separate."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-6-sol-audit-241-280",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.working_time_multiperiod",
+          "census.base_salary_multiperiod_exit_balance"
+        ],
+        "scope": "Audited signed coordinated PDF pp. 241-280 clause by clause at 2026-12-27T17:41:25+01:00; MISSING clauses retained in audit.md.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Signed art. 113 pays normal pay in high and low periods and ordinary hourly pay for hours over the balance at exit; both rows remain absent. Other uncovered pay clauses are listed by page in audit.md."
         ],
         "outcome": "flagged"
       }
