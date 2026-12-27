@@ -44,6 +44,28 @@ def test_wood_impiegati_semesters() -> None:
     ) == Decimal("1475.18")
 
 
+def test_qualified_or_pmi_completion_changes_pay_not_elapsed_semester() -> None:
+    """2018 art. 56(5)-(8), pp. 5-7: earlier completion ends reduced pay."""
+    # Relevant qualification: six months off the group-3 36-month term.
+    assert _base(
+        "E", 30, "gruppo_3_legno_impiegati", WorkerCategory.IMPIEGATO
+    ) == Decimal("1475.18")
+    qualified = march_run(_ID, "E", WorkerCategory.IMPIEGATO)
+    assert sum(
+        (i.amount for i in qualified.pay_items if i.item_id.startswith("base_salary")),
+        Decimal(0),
+    ) == Decimal("1552.82")  # +77.64 when the caller records completion
+    # PMI: the 60-month group-2 term ends no later than month 36, for pay too.
+    assert _base("D", 36, "gruppo_2_legno", WorkerCategory.OPERAIO) == Decimal(
+        "1475.74"
+    )
+    completed = march_run(_ID, "D", WorkerCategory.OPERAIO)
+    assert sum(
+        (i.amount for i in completed.pay_items if i.item_id.startswith("base_salary")),
+        Decimal(0),
+    ) == Decimal("1639.71")  # +163.97 on artisan comparison base; PMI table differs
+
+
 def test_stone_operai_semesters() -> None:
     """Art. 56, p. 6: stone group 2 starts at 70%."""
     assert _base("5", 0, "gruppo_2_lapidei", WorkerCategory.OPERAIO) == Decimal(
