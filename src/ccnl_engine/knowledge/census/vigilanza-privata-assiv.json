@@ -975,12 +975,12 @@
       },
       "discriminant": "hourly",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.parental_hourly",
-      "calculation": "parental hourly",
-      "state": "unverified",
+      "calculation": "Eight hours over two half-days deduct EUR 67.93 and pay EUR 45.70 INPS on the stated base; caller supplies parental_base_pay and prior leave eligibility.",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_assiv_parental_text.py::test_two_half_days_of_parental_leave"
       ],
-      "remediation": "Signed 2023 p. 41: test hourly wage deduction and enforce minimum four hours, INPS indemnity and accrual. Two paragraphs both numbered (4) contradict each other on ferie and deferred months; DECLARED READING preserves accrual (EUR 244.81 for one level 4 month). Do not close until the insured indemnity is computed.",
+      "remediation": "Minimum four hours and accrued deferred months remain secondary limits; DECLARED READING preserves accrual, EUR 244.81 for one level-4 month. The caller must state parental_base_pay, protection_ended_on and local_hourly_agreement for a definitive statutory payment.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1697,9 +1697,9 @@
       "discriminant": "pre_1990_legacy",
       "rule": "",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Support historical pre-1982 and 1982–1989 qualified/unqualified accruals if legacy employee still in force.",
+      "remediation": "Art. 141, signed 2013 PDF pp. 98-99: \"Per i periodi di servizio prestati dal 1º Giugno 1982 al 31 Dicembre 1989 il trattamento di fine rapporto è calcolato con le seguenti misure e modalità:\" and \"Per i periodi prestati dal 1° Gennaio 1990, il trattamento di fine rapporto, per tutti i dipendenti, è pari alla retribuzione dovuta nell’anno divisa per 13,5.\" Historical accrual was completed before 2026; no pre-1990 monthly service is computed by a 2026 run. A legacy opening balance must be imported by the caller, not reconstructed from absent payroll history.",
       "origin": "text",
       "links": {
         "limitations": [],

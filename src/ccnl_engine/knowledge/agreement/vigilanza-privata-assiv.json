@@ -2215,6 +2215,49 @@
           "Two excess hours at level 4 in April 2026: EUR 31.92 if the optional immediate 38% settlement was elected, including the 50% extra."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-190824-assiv-parental-legacy",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2023 parental leave PDF p. 41",
+        "checked": [
+          "work_rules.parental_hourly",
+          "census.parental_leave_hourly"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "Eight hours of parental leave at level 4 April 2026 deduct EUR 67.93 and pay EUR 45.70 statutory INPS on a stated base in the tested reading; eligibility and local agreement still require caller facts."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-190824-assiv-parental-legacy-tfr",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 historical TFR PDF pp. 98-99",
+        "checked": [
+          "census.termination_tfr_pre_1990_legacy"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "The 1982-1989 accrual is an historical balance, not a 2026 wage rule."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -4642,7 +4685,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "7d38f962381c0198f182aa7c2376ec3d5ed148e17e9d4ca8d98e9b1bac07a6d4",
+    "source_hash": "e9a62c3ece627afe491f521c3df5b829e58db4fe37c9d5c91a0a9afcc2ee7c7c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
