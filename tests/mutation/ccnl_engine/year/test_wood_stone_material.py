@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
@@ -14,6 +15,8 @@ from ccnl_engine.employment.change.inputs import EmploymentChange
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import WorkerCategory
 from ccnl_engine.period.context.request.material import employer_with_level_material
+from ccnl_engine.period.services import bundled_policies, bundled_repository
+from ccnl_engine.year.competence.services import calculate_competence_year
 from ccnl_engine.year.payment.category import rules
 from tests.unit.ccnl_engine.builders import year_plan
 
@@ -65,6 +68,50 @@ def test_only_an_unstated_employer_uses_the_level(level: str, material: str) -> 
         plan.employer,
         False,
     )
+
+
+@pytest.mark.parametrize(
+    ("subsector", "minimum", "warn"),
+    [
+        (None, "1718.71", True),
+        ("lapidei", "1718.71", False),
+        ("lapidei_pmi", "1729.71", False),
+    ],
+)
+def test_year_run_keeps_material_and_craft_notice(
+    subsector: str | None, minimum: str, warn: bool
+) -> None:
+    """The year calendar and its first run agree on the material and wage."""
+    plan = year_plan(
+        2026,
+        _ID,
+        "5",
+        employer=replace(year_plan(2026, _ID, "5").employer, subsector=subsector),
+    )
+    year = calculate_competence_year(
+        plan, repo=bundled_repository(), resolver=bundled_policies(), limit=1
+    )
+    (first,) = year.period_results
+    assert any(
+        item.amount == Decimal(minimum)
+        for item in first.pay_items
+        if item.item_id.startswith("base_salary")
+    )
+    assert any(i.code == "pay_table_subsector_default" for i in first.issues) is warn
+
+
+def test_year_rejects_wrong_material_for_stone() -> None:
+    """A calendar cannot turn a stone level into a wood worker."""
+    plan = year_plan(
+        2026,
+        _ID,
+        "5",
+        employer=replace(year_plan(2026, _ID, "5").employer, subsector="legno"),
+    )
+    with pytest.raises(InvalidInputError):
+        calculate_competence_year(
+            plan, repo=bundled_repository(), resolver=bundled_policies(), limit=1
+        )
 
 
 def test_calendar_category_precedence_and_unknown_level() -> None:
