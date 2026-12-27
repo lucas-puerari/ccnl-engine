@@ -562,9 +562,11 @@
       "discriminant": "time_bank",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 8 cc. 14-16 for overtime_time_bank with variant-specific calculation and collected pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_elastic_bank_text.py::test_half_of_overtime_goes_to_the_bank_but_premium_is_paid"
+      ],
+      "remediation": "Signed base Art. 8 cc. 14-16, PDF p. 32; verified premium; banked hours are stated by caller."
     },
     {
       "id": "overtime_weekday_41_48",
@@ -821,9 +823,11 @@
       "discriminant": "elastic_10_20",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 10 cc. 5-6 variant elastic_10_20 and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_elastic_bank_text.py::test_elastic_part_time_premiums"
+      ],
+      "remediation": "Signed base Art. 10 cc. 5-6, PDF p. 35; 2025 renewal Art. 10 c. 5, PDF p. 30; verified premium; banked hours are stated by caller."
     },
     {
       "id": "part_time_supplemental_16_50",

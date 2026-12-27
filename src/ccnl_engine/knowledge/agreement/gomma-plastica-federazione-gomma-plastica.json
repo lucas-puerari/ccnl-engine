@@ -679,6 +679,33 @@
           "Three-hour fine cap; three-day suspension; non-shift night rates by group. Fixed-term comporto and manual job placement do not themselves create additional wages."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-elastic-bank",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Checked at 2026-12-27T13:51:56+01:00 against signed base Arts. 8 and 10 (pp. 32, 35) and 2025 renewal Art. 10 (p. 30).",
+        "checked": [
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.time_supplements.overtime_bands[GP_ELASTIC_*]"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "Premium paid even on banked hours. New 2025 elastic increase premium 16%; old adjacent 40% is struck through. Declared worker-favourable liquidation for banked hours not taken by deadline."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -3761,7 +3788,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "27c8131dabcfd91268e84fe46588de7efc88b3ed9ffcafeb092b9ff9eb657dae",
+    "source_hash": "9064ccf8d648792f799a666350617b297b63614d9e6b4f093fb52a44629f1bc5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4305,6 +4332,178 @@
               "verified_at": "2026-12-10T17:55:21Z",
               "verification_status": "verified",
               "review_id": "2026-12-10-ai-gomma-plastica-federazione-gomma-plastica-overtime-weekly-thresholds"
+            }
+          }
+        },
+        {
+          "code": "GP_ELASTIC_RELOC",
+          "description": "Part-time elastic hours elastica_collocazione",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "35",
+              "section": "Art. 10 cc. 5-6",
+              "quote": "Per le ore prestate in orari diversi da quello iniziale, il lavoratore avrà diritto ad una maggiorazione del 10% sulla retribuzione di cui all’art. 19, comma 2. [...] In caso di preavviso inferiore le maggiorazioni di cui al comma 5 da corrispondere al lavoratore sono pari al 20% per le ore prestate nei giorni compresi tra il preavviso effettivamente dato e quello normale di 7 giorni."
+            },
+            "transformation": "10% for relocated part-time hours with seven days notice, 20% with shorter notice.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T13:51:56+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T13:51:56+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-elastic-bank"
+            }
+          }
+        },
+        {
+          "code": "GP_ELASTIC_RELOC_SHORT",
+          "description": "Part-time elastic hours elastica_collocazione_breve_preavviso",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione_breve_preavviso"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "35",
+              "section": "Art. 10 cc. 5-6",
+              "quote": "Per le ore prestate in orari diversi da quello iniziale, il lavoratore avrà diritto ad una maggiorazione del 10% sulla retribuzione di cui all’art. 19, comma 2. [...] In caso di preavviso inferiore le maggiorazioni di cui al comma 5 da corrispondere al lavoratore sono pari al 20% per le ore prestate nei giorni compresi tra il preavviso effettivamente dato e quello normale di 7 giorni."
+            },
+            "transformation": "10% for relocated part-time hours with seven days notice, 20% with shorter notice.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T13:51:56+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T13:51:56+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-elastic-bank"
+            }
+          }
+        },
+        {
+          "code": "GP_ELASTIC_INCREASE",
+          "description": "Part-time elastic hours elastica_aumento",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "0.16"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "renewal-gomma-2025",
+                "title": "Signed renewal 10 December 2025, 2026-2028",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+                "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+              },
+              "page": "30",
+              "section": "Art. 10 c. 5",
+              "quote": "La variazione in aumento della durata della prestazione (clausola ela- stica), è possibile entro un tetto massimo del 30% della durata dell’orario di lavoro a tempo parziale riferita all’anno ed è retribuita con la maggiorazione del 16 40% sulla retribuzione di cui all’art. 19, comma 2, comprensiva dell’incidenza degli isti- tuti retributivi contrattuali e legali, indiretti e differiti."
+            },
+            "transformation": "2025 OCR shows old 40 struck beside new 16: use 16%, not 40%, from 2026. A shorter than seven-day notice raises the premium to 20% under unchanged Art. 10 c. 6 of the base text.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T13:51:56+01:00",
+              "effective_from": "2025-12-10",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T13:51:56+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-elastic-bank"
+            }
+          }
+        },
+        {
+          "code": "GP_ELASTIC_INCREASE_SHORT",
+          "description": "Part-time elastic hours elastica_aumento_breve_preavviso",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "0.20"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento_breve_preavviso"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+                "kind": "cnel",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "35",
+              "section": "Art. 10 cc. 5-6",
+              "quote": "Per le ore prestate in orari diversi da quello iniziale, il lavoratore avrà diritto ad una maggiorazione del 10% sulla retribuzione di cui all’art. 19, comma 2. [...] In caso di preavviso inferiore le maggiorazioni di cui al comma 5 da corrispondere al lavoratore sono pari al 20% per le ore prestate nei giorni compresi tra il preavviso effettivamente dato e quello normale di 7 giorni."
+            },
+            "transformation": "10% for relocated part-time hours with seven days notice, 20% with shorter notice.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T13:51:56+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T13:51:56+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-elastic-bank"
             }
           }
         }
@@ -5333,7 +5532,34 @@
           },
           "role": "turni_18_settimanali"
         }
-      ]
+      ],
+      "overtime_bank_share": "1",
+      "overtime_bank_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b371-138012",
+            "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+            "kind": "cnel",
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          "page": "32",
+          "section": "Art. 8 cc. 14-16",
+          "quote": "Le ore straordinarie effettuate dal singolo lavoratore [...] saranno al 50% recuperate entro l’anno successivo a quello di effettuazione. [...] Le maggiorazioni verranno comunque corrisposte il mese successivo a quello dell’effettuazione."
+        },
+        "transformation": "50% of overtime hours are recovered as rest by the end of the following year. The full premium is paid the next month, even on banked hours. DECLARED READING: leftover hours after the following December are paid at their ordinary hourly quota rather than lost (EUR 4.67 at level I in January 2026 for half an overtime hour). The event must declare the hours actually banked; it does not infer a 50% banked event automatically.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T13:51:56+01:00",
+          "effective_from": "2020-09-16",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T13:51:56+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-rubber-elastic-bank"
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_month_hours",
@@ -5390,6 +5616,36 @@
           "verification_status": "unverified",
           "effective_from": "2022-01-01"
         }
+      },
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "year_end": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b371-138012",
+              "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+              "kind": "cnel",
+              "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+              "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+            },
+            "page": "32",
+            "section": "Art. 8 cc. 14-16",
+            "quote": "Le ore straordinarie effettuate dal singolo lavoratore [...] saranno al 50% recuperate entro l’anno successivo a quello di effettuazione. [...] Le maggiorazioni verranno comunque corrisposte il mese successivo a quello dell’effettuazione."
+          },
+          "transformation": "50% of overtime hours are recovered as rest by the end of the following year. The full premium is paid the next month, even on banked hours. DECLARED READING: leftover hours after the following December are paid at their ordinary hourly quota rather than lost (EUR 4.67 at level I in January 2026 for half an overtime hour). The event must declare the hours actually banked; it does not infer a 50% banked event automatically.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T13:51:56+01:00",
+            "effective_from": "2020-09-16",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T13:51:56+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-rubber-elastic-bank"
+          }
+        },
+        "carry_years": 1
       }
     },
     "sickness_rules": {
