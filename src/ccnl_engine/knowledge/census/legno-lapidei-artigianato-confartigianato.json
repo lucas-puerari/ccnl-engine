@@ -341,9 +341,9 @@
       "discriminant": "employer",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.solidarity_fund",
       "calculation": "bilateral_funds",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model EBNA employer contributions EUR 10.42 monthly or part-time <=20h half-rate, check later FSBA amendments."
+      "remediation": "Art. __ Diritto alle prestazioni della bilateralità, 2022 renewal PDF p. 2: \"L'Accordo Interconfederale del 17 dicembre 2021 sottoscritto da Confartigianato Imprese, CNA, Casartigiani, Claai insieme a CGIL, CISL e UIL sì intende integralmente recepito all’interno del CCNL e pertanto ne costituisce parte integrante con decorrenza dal 1° maggio 2022.\" This incorporates the outside bilateral agreement but specifies no worker payment or contribution amount. Employer contributions are not employee gross pay; the referenced agreement was not supplied, and the alternative employee-payment rows remain open."
     },
     {
       "id": "board_lodging_travel_expenses",
@@ -461,9 +461,9 @@
       "discriminant": "sanarti_employer",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters",
       "calculation": "health_fund",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add SAN.ARTI EUR 10.42 employer contribution twelve times, eligibility by contract duration."
+      "remediation": "Art. 18, 2014 CCNL PDF p. 18: \"Con pari decorrenza è attivato un contributo a carico dell'azienda pari a 10,42 euro mensili per 12 mensilità.\" This is an employer-to-fund payment, not a worker's gross wage. The separate EAR for non-enrolment is still open."
     },
     {
       "id": "health_fund_sanarti_nonmember",
@@ -538,9 +538,11 @@
       "discriminant": "stone_nonshift",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add lapidei-specific non-shift night rate of 50%."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_night[5-39.51]"
+      ],
+      "remediation": ""
     },
     {
       "id": "night_work_stone_shift",
@@ -553,9 +555,11 @@
       "discriminant": "stone_shift",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Distinguish lapidei night shift at 18% from ordinary night work at 50%."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_rotating_night[5-14.22]"
+      ],
+      "remediation": ""
     },
     {
       "id": "night_work_wood_regular",
@@ -568,9 +572,11 @@
       "discriminant": "wood_regular",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify wood 35% night work separately from night-shift 25%."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_night[D-26.39]"
+      ],
+      "remediation": ""
     },
     {
       "id": "night_work_wood_shift",
@@ -583,9 +589,11 @@
       "discriminant": "wood_shift",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test wood shift night premium of 25%."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_rotating_night[D-18.85]"
+      ],
+      "remediation": ""
     },
     {
       "id": "overtime_stone_sixth_day",
@@ -598,9 +606,11 @@
       "discriminant": "stone_sixth_day",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement first two sixth-day hours at 28%, following at 50%, with stone discriminant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_sixth_day_overtime"
+      ],
+      "remediation": ""
     },
     {
       "id": "overtime_wood_weekday",
@@ -613,9 +623,11 @@
       "discriminant": "wood_weekday",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add exact payroll calculation test for 28% wood overtime."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_weekday_overtime"
+      ],
+      "remediation": ""
     },
     {
       "id": "paid_break_wood_shift",
@@ -1022,9 +1034,11 @@
       "discriminant": "stone_worked",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement lapidei holiday 50%, holiday with compensatory rest 12%."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_sunday_on_weekly_rest[5-118.53]"
+      ],
+      "remediation": ""
     },
     {
       "id": "sunday_holiday_wood_worked",
@@ -1037,9 +1051,11 @@
       "discriminant": "wood_worked",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test 40% holiday and 50% holiday overtime."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_sunday_on_weekly_rest[D-105.55]"
+      ],
+      "remediation": ""
     },
     {
       "id": "supplementary_pension_employer_employee",
@@ -1339,9 +1355,11 @@
       "discriminant": "stone_standard",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "working_hours",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test 40-hour lapidei weekly schedule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_forty_hour_week_half_time[5-859.36]"
+      ],
+      "remediation": ""
     },
     {
       "id": "working_hours_wood_standard",
@@ -1354,9 +1372,11 @@
       "discriminant": "wood_standard",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "working_hours",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify scheduled weekly hours and 5-day week against tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_forty_hour_week_half_time[D-819.86]"
+      ],
+      "remediation": ""
     },
     {
       "id": "workplace_injury_wood_and_stone",
