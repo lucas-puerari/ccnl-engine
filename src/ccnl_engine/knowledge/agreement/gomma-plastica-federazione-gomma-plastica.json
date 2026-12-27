@@ -2453,6 +2453,38 @@
           "Art. 45 grants 12 training hours per eligible worker over the renewal period, with on-the-job training a priority, not an exclusive format. The hours' place in the paid schedule is not express. Declared worker-favourable paid normal schedule versus an off-schedule unpaid alternative: D twelve hours preserve EUR 149.97 versus EUR 0, conditional EUR 149.97 difference, no extra wage or cash-out. Corrected census sentence that had treated all hours as on-the-job."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-cumulative-protection-leave-reading",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed renewal 2023 Art. 34 c. 5-quater p. 17 and signed renewal 2025 section E pp. 9-10 at 2026-12-27T19:06:32+01:00; settle 2-notes-and-rows 19, distinct from row 18's eligibility.",
+        "checked": [
+          "census.domestic_violence_leave_extra_two_months"
+        ],
+        "sources": [],
+        "findings": [
+          "DECLARED worker-favourable cumulative interpretation: 2023 'ulteriore periodo retribuito di due mesi' survives 2025 'periodo retribuito ulteriore di tre mesi fermo restando ... primi tre mesi'; competing replacement reading is 3+3 rather than 3+2+3. Signed 2025 words do not expressly revoke the two months. At D, five post-statutory months preserve EUR 10,810.40 rather than EUR 6,486.24 for three, conditional difference EUR 4,324.16, never a double salary."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-neutral-sickness-leave-reading",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read complete signed Art. 39 cc. 8-18 and Chiarimento 2 pp. 65-67 at 2026-12-27T19:06:32+01:00; partially settle 2-notes-and-rows 9, neutral 10-month leave; rolling-window implementation remains open.",
+        "checked": [
+          "census.sickness_rolling_36_months"
+        ],
+        "sources": [],
+        "findings": [
+          "Art. 39 c. 16 says 'periodo neutro' and excludes approved unpaid leave from both job retention and the 36-month window. The calendar-day conversion remains a declared model reading, not printed in the clause. No leave interval input can pause the rolling window yet. Conditional D day after the three-month full-pay stage: EUR 55.44 retained if still within the extended limit versus EUR 0 outside it; no automatic award."
+        ],
+        "outcome": "flagged"
       }
     ]
   },
@@ -6868,7 +6900,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "6b287c1f6f76c2b05d723480cb8a3d84c3e9fe0a7a0517f625c2bae293ff5625",
+    "source_hash": "0d6c03ee93d273b57164f789f861f83d77ebae3d0112e71333a6181599d8629e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

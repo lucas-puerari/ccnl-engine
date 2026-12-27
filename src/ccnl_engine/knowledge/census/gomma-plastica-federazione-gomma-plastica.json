@@ -437,7 +437,7 @@
       "calculation": "domestic_violence_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "2025 renewal, initiatives for victims of gender violence, PDF p. 10: \"diritto ad astenersi dal lavoro per motivi connessi al percorso di protezione per un periodo retribuito ulteriore di tre mesi\" The 2023 extra two-month wording is superseded by THREE months in 2025; this historical two-month variant is no longer applicable. The current paid leave must not be interpreted as unpaid."
+      "remediation": "DECLARED worker-favourable cumulative reading after reading both complete clauses: signed 2023 Art. 34 c. 5-quater, PDF p. 17: \"per un ulteriore periodo retribuito di due mesi\" after the first certified three months. Signed 2025 renewal section E, PDF pp. 9-10: \"per un periodo retribuito ulteriore di tre mesi fermo restando quanto stabilito per i primi tre mesi di astensione dal lavoro dal comma 4 dell’art. 24 del D.Lgs. n. 80/2015 e dal comma 10 dell’art. 34 del CCNL\"; it does not explicitly revoke the 2023 two months. Read as 3+2+3 paid months, not the competing 3+3 months which reads the 2025 three as replacing the 2023 two. At D on the January 2026 minimum, five employer-paid months after the first three preserve EUR 10,810.40 versus EUR 6,486.24 under replacement, a conditional EUR 4,324.16 difference; not extra pay on top of ordinary wages. Certification, statutory path and employee request remain necessary; the engine does not model this leave and the employer must establish cohort/usage facts."
     },
     {
       "id": "hardship_location_group_1",
@@ -1319,7 +1319,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_rubber_shifts_text.py::test_rolling_sickness_window"
       ],
-      "remediation": "Recheck the signed clause and its current date before changing this rule."
+      "remediation": "Signed base Art. 39 c. 16 and Chiarimento 2, PDF pp. 66-67: \"Il periodo di aspettativa ... è considerato come periodo neutro. Di conseguenza non sarà computato né ai fini del calcolo del periodo di conservazione del posto né dell'arco temporale di 36 mesi\"; the 10-month written-request unpaid leave suspends both the job-retention count and rolling observation period. The current rolling 36-month window cannot pause for a supplied leave interval: caller must account for that neutral interval when calculating sickness days; no invented paid days. The calendar-day conversion of 36 months and the first-day boundary remain declared model readings. At D, one day beyond the 3-month full-pay band would be EUR 55.44 rather than EUR 0 if it remains inside the extended retention window; this is conditional, not a new unconditional sick-pay amount."
     },
     {
       "id": "sickness_serious_lifesaving",
