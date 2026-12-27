@@ -1359,9 +1359,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_fourteenth_is_whole_from_february_2025[hired-in-the-tep]",
-        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_fourteenth_is_whole_from_february_2025[four-months]"
+        "tests/knowledge/ccnl_engine/compensation/test_uneba_pay_text.py::test_the_fourteenth_is_whole_from_february_2025[four-months]",
+        "tests/knowledge/ccnl_engine/termination/test_uneba_end_text.py::test_an_end_on_the_last_day_of_the_fourteenth"
       ],
-      "remediation": "Recheck art. 46 (PDF p. 56): the pay in force on 30 June, the twelve months before 1 July."
+      "remediation": "Recheck art. 46 (PDF p. 56): the pay in force on 30 June, the twelve months before 1 July, paid in July (parameters.fourteenth_payment_day)."
     },
     {
       "id": "fourteenth_month_offset",

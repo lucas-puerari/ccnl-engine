@@ -22,6 +22,9 @@ Level 4S from March 2026: 1,542.86 a month, 1,800.00 with the ratei of 13th and
   for the others: May, 1,542.86 x (2 + 8.4) / 30.
 - Arts. 45, 50 and 55 (pp. 55-62): fifteen days of March are a twelfth of the
   13th; ferie and ROL need more than fifteen (declared for the ROL).
+- Art. 46 (p. 56): the 14th "entro il mese di luglio", on the pay of 30 June:
+  who leaves on that day has the whole of it in the last payslip, with six
+  twelfths of the 13th.
 """
 
 from __future__ import annotations
@@ -207,3 +210,11 @@ def test_a_fixed_term_has_the_pay_and_the_ratei_of_the_others() -> None:
     assert amounts(ended, "base_salary") == [Decimal("1542.86")]
     assert amounts(ended, "extra_month_thirteenth") == [Decimal("385.72")]
     assert amounts(ended, "leave_ferie") == [Decimal("128.57")]
+
+
+def test_an_end_on_the_last_day_of_the_fourteenth() -> None:
+    """The whole 14th and six twelfths of the 13th."""
+    result = terminate(_WORKER, date(2026, 6, 30))
+
+    assert amounts(result, "extra_month_fourteenth") == [Decimal("1542.86")]
+    assert amounts(result, "extra_month_thirteenth") == [Decimal("771.43")]

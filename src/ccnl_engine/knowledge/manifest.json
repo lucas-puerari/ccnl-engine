@@ -2244,7 +2244,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/uneba-uneba",
       "ruleset_version": "2026.2",
-      "source_hash": "f99ef9ca5417ae4b3fb608be033b2bcedddae076eadab4d127a052a2a68469b5",
+      "source_hash": "3b5a34dc9d1b2e70e93d3a5846e22b571f2972f8b7c617948a5ae4e58d98f58b",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/uneba-uneba.json.gz"
