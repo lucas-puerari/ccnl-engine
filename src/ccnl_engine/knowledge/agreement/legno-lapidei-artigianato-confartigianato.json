@@ -1454,8 +1454,7 @@
           }
         ],
         "findings": [
-          "Both sectors exclude ordinary Sunday with alternative rest from festive pay; weekly-rest Sunday still receives its festive rate.",
-          "Checked: Art. 29 and Art. 29 bis, 2014 p. 32."
+          "Both sectors exclude ordinary Sunday with alternative rest from festive pay; weekly-rest Sunday still receives its festive rate. Art. 29 bis expressly says 'Non si considera festivo il lavoro prestato di domenica dai lavoratori che godono del riposo compensativo in altro giorno della settimana'. Its separate 'lavoro festivo con riposo compensativo: 12%' may instead be read to include that Sunday. DECLARED READING: keep zero for an ordinary scheduled Sunday because it is explicitly not festivo; use the 12% band on an actual public holiday with compensatory rest. The other reading adds EUR 9.48 for eight ordinary Sunday hours at stone 5, January 2026 (EUR 1,718.71 / 174). No extra monthly pay under the chosen reading. Art. 29 gives the same Sunday exception for wood but no 12% band."
         ],
         "outcome": "corrected",
         "date": "2026-12-27",
@@ -9099,7 +9098,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "21567501b9276dadbe098c7100c46d8142fee47e7524fd634013945990c6c6b4",
+    "source_hash": "c6a0dcee75c1fb2f866bb805c3b1bd9405c576476d83fdd9f9d9706c9183b0ca",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
