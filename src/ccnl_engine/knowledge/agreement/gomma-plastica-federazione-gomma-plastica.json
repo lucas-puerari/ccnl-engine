@@ -2042,6 +2042,23 @@
           "Art. 38 c. 5: \"fino alla guarigione clinica o stabilizzazione\" is job retention, not unlimited employer wage. Chiarimento 1 conditions the INAIL advance on no contribution liability and guaranteed insurer reimbursement, also for probation. No signed clause states INAIL pays 75%; the previous transformation inferred zero employer top-up after 3/4/5 months without evidence. Rule values unchanged; insurer and employee facts remain required."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-disability-notification",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read all signed 2025 renewal Art. 39 c. 8, p. 33, against base 2020 Art. 39 cc. 7–17 pp. 65–67: disability comporto eligibility and worker notice.",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category"
+        ],
+        "sources": [],
+        "findings": [
+          "Renewal: \"certificata ai sensi degli articoli 3 e 5 della Legge n. 104/1992 e/o computati/e ai sensi della Legge n. 68/1999, e comunicata al datore di lavoro\". The role certified_disability must be set by caller only for a certified AND employer-notified disability. No automatic 8/12/16-month retention for an unreported disability. No separate monetary-rate change: at D January 2026 half a 1/26 daily minimum is EUR 41.58 when the extended period is payable."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -6457,7 +6474,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "4efaa72f5478b950f6a4c5f4728a6582416dc52e1d8ffdaff58840039146684d",
+    "source_hash": "7e35b8aff8f9b15f978691663fee449a399b42fdc79a3b05e32aae5e95540da5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9324,16 +9341,16 @@
           "section": "Art. 39 cc. 8-10 e chiarimento a verbale n. 2 (Gruppo 3, operai)",
           "quote": "anticipazione, alle normali scadenze dei periodi di paga, delle indennità a carico dei competenti istituti [...] corresponsione di un’integrazione della predetta indennità sino a raggiungere complessivamente l’importo netto dell’intera retribuzione [...] nei primi 3, 4 o 5 mesi, rispettivamente nella ipotesi di cui ai punti a), b) e c) del comma 8 [...] qualora la corresponsione delle indennità a carico degli istituti di cui sopra venisse a cessare esclusivamente per il superamento dei limiti temporali previsti dalle rispettive regolamentazioni, corresponsione della metà della retribuzione di cui sopra [...] Il trattamento economico di cui al precedente comma ricomincia ex novo in caso di malattia intervenuta dopo un periodo di 4 mesi senza alcuna assenza per malattia. [...] I periodi di conservazione del posto di cui al 8° comma, nel caso di più assenze, si intendono riferiti ad un arco temporale di 36 mesi."
         },
-        "transformation": "Operai (Gruppo 3): the employer tops the INPS indemnity up to the net pay for 3, 4 or 5 months (91, 122, 152 days) by seniority up to 3, 6 or over 6 years; then only INPS until it stops at the 180th day; then half the pay until the comporto of 6, 9 or 12 months (183, 274, 365 days) over 36 months. The count starts anew after 4 months (122 days) without sickness. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is. Signed 2025 renewal Art. 39 c. 8 (PDF p. 33) extends certified-disability comporto from 6/9/12 to 8/12/16 months, or 61/91/122 more days (at 30.5 days/month), and excludes certified lifesaving therapy days up to 100% of the ordinary comporto. DECLARED READING: the half-pay reduced treatment is retained in the additional months; at level I in January 2026, 50% of 1,614.73 / 26 is EUR 31.05 per day before insurer/net adjustments. Exactly 36 months is still \"fino a 3 anni\" and exactly 72 months still \"oltre 3 e fino a 6 anni\"; the higher bands start at 37 and 73 completed months. The half-pay on a group 3 day beyond the INPS coverage is owed only where the insurer stopped because its time limit was reached; an insured day of this stage receives INPS alone.",
+        "transformation": "Operai (Gruppo 3): the employer tops the INPS indemnity up to the net pay for 3, 4 or 5 months (91, 122, 152 days) by seniority up to 3, 6 or over 6 years; then only INPS until it stops at the 180th day; then half the pay until the comporto of 6, 9 or 12 months (183, 274, 365 days) over 36 months. The count starts anew after 4 months (122 days) without sickness. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is. Signed 2025 renewal Art. 39 c. 8 (PDF p. 33) extends comporto from 6/9/12 to 8/12/16 months only for disability certified under L. 104/1992 art. 3 or 5 or counted under L. 68/1999 AND communicated to the employer; the caller must use certified_disability only after that communication, or 61/91/122 more days (at 30.5 days/month), and excludes certified lifesaving therapy days up to 100% of the ordinary comporto. DECLARED READING: the half-pay reduced treatment is retained in the additional months; at level I in January 2026, 50% of 1,614.73 / 26 is EUR 31.05 per day before insurer/net adjustments. Exactly 36 months is still \"fino a 3 anni\" and exactly 72 months still \"oltre 3 e fino a 6 anni\"; the higher bands start at 37 and 73 completed months. The half-pay on a group 3 day beyond the INPS coverage is owed only where the insurer stopped because its time limit was reached; an insured day of this stage receives INPS alone.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-27T16:49:43+00:00",
+          "extraction_timestamp": "2026-12-27T16:53:24+00:00",
           "effective_from": "2021-04-12",
           "verified_by": "gpt-6-sol",
-          "verified_at": "2026-12-27T16:49:43+00:00",
+          "verified_at": "2026-12-27T16:53:24+00:00",
           "verification_status": "verified",
-          "review_id": "2026-12-27-ai-rubber-sickness-strict-bounds"
+          "review_id": "2026-12-27-ai-rubber-disability-notification"
         }
       },
       "net_basis": true,
@@ -9504,16 +9521,16 @@
             "section": "Art. 39 c. 9 (Gruppi 1 e 2)",
             "quote": "Appartenenti ai Gruppi 1) e 2) di cui all’art. 4: – corresponsione della retribuzione calcolata come sopra secondo le seguenti misure: a) intera nei primi 3, 4 o 5 mesi, rispettivamente nell’ipotesi di cui ai punti a), b) e c) del comma 8; b) due terzi nei successivi 3, 5 e 7 mesi, sempreché non risultino superati i limiti temporali delle prestazioni economiche di malattia dell’istituto assicuratore; c) metà quando non risulti applicabile, sempre nei limiti di conservazione del posto sopra indicati, quanto previsto dai precedenti punti a) e b)."
           },
-          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. The proviso on the INPS time limits is not modelled: the industry impiegati have no INPS sickness indemnity. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is. Signed 2025 renewal Art. 39 c. 8 (PDF p. 33) extends certified-disability comporto from 6/9/12 to 8/12/16 months, or 61/91/122 more days (at 30.5 days/month), and excludes certified lifesaving therapy days up to 100% of the ordinary comporto. DECLARED READING: the half-pay reduced treatment is retained in the additional months; at level I in January 2026, 50% of 1,614.73 / 26 is EUR 31.05 per day before insurer/net adjustments. Exactly 36 months is still \"fino a 3 anni\" and exactly 72 months still \"oltre 3 e fino a 6 anni\"; the higher bands start at 37 and 73 completed months.",
+          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. The proviso on the INPS time limits is not modelled: the industry impiegati have no INPS sickness indemnity. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is. Signed 2025 renewal Art. 39 c. 8 (PDF p. 33) extends comporto from 6/9/12 to 8/12/16 months only for disability certified under L. 104/1992 art. 3 or 5 or counted under L. 68/1999 AND communicated to the employer; the caller must use certified_disability only after that communication, or 61/91/122 more days (at 30.5 days/month), and excludes certified lifesaving therapy days up to 100% of the ordinary comporto. DECLARED READING: the half-pay reduced treatment is retained in the additional months; at level I in January 2026, 50% of 1,614.73 / 26 is EUR 31.05 per day before insurer/net adjustments. Exactly 36 months is still \"fino a 3 anni\" and exactly 72 months still \"oltre 3 e fino a 6 anni\"; the higher bands start at 37 and 73 completed months.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-12-27T16:49:43+00:00",
+            "extraction_timestamp": "2026-12-27T16:53:24+00:00",
             "effective_from": "2021-04-12",
             "verified_by": "gpt-6-sol",
-            "verified_at": "2026-12-27T16:49:43+00:00",
+            "verified_at": "2026-12-27T16:53:24+00:00",
             "verification_status": "verified",
-            "review_id": "2026-12-27-ai-rubber-sickness-strict-bounds"
+            "review_id": "2026-12-27-ai-rubber-disability-notification"
           }
         },
         "net_basis": false,
@@ -9599,16 +9616,16 @@
             "section": "Art. 39 c. 9 (Gruppi 1 e 2)",
             "quote": "Appartenenti ai Gruppi 1) e 2) di cui all’art. 4: – corresponsione della retribuzione calcolata come sopra secondo le seguenti misure: a) intera nei primi 3, 4 o 5 mesi, rispettivamente nell’ipotesi di cui ai punti a), b) e c) del comma 8; b) due terzi nei successivi 3, 5 e 7 mesi, sempreché non risultino superati i limiti temporali delle prestazioni economiche di malattia dell’istituto assicuratore; c) metà quando non risulti applicabile, sempre nei limiti di conservazione del posto sopra indicati, quanto previsto dai precedenti punti a) e b)."
           },
-          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. The proviso on the INPS time limits is not modelled: the industry impiegati have no INPS sickness indemnity. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is. Signed 2025 renewal Art. 39 c. 8 (PDF p. 33) extends certified-disability comporto from 6/9/12 to 8/12/16 months, or 61/91/122 more days (at 30.5 days/month), and excludes certified lifesaving therapy days up to 100% of the ordinary comporto. DECLARED READING: the half-pay reduced treatment is retained in the additional months; at level I in January 2026, 50% of 1,614.73 / 26 is EUR 31.05 per day before insurer/net adjustments. Exactly 36 months is still \"fino a 3 anni\" and exactly 72 months still \"oltre 3 e fino a 6 anni\"; the higher bands start at 37 and 73 completed months.",
+          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. The proviso on the INPS time limits is not modelled: the industry impiegati have no INPS sickness indemnity. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is. Signed 2025 renewal Art. 39 c. 8 (PDF p. 33) extends comporto from 6/9/12 to 8/12/16 months only for disability certified under L. 104/1992 art. 3 or 5 or counted under L. 68/1999 AND communicated to the employer; the caller must use certified_disability only after that communication, or 61/91/122 more days (at 30.5 days/month), and excludes certified lifesaving therapy days up to 100% of the ordinary comporto. DECLARED READING: the half-pay reduced treatment is retained in the additional months; at level I in January 2026, 50% of 1,614.73 / 26 is EUR 31.05 per day before insurer/net adjustments. Exactly 36 months is still \"fino a 3 anni\" and exactly 72 months still \"oltre 3 e fino a 6 anni\"; the higher bands start at 37 and 73 completed months.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-12-27T16:49:43+00:00",
+            "extraction_timestamp": "2026-12-27T16:53:24+00:00",
             "effective_from": "2021-04-12",
             "verified_by": "gpt-6-sol",
-            "verified_at": "2026-12-27T16:49:43+00:00",
+            "verified_at": "2026-12-27T16:53:24+00:00",
             "verification_status": "verified",
-            "review_id": "2026-12-27-ai-rubber-sickness-strict-bounds"
+            "review_id": "2026-12-27-ai-rubber-disability-notification"
           }
         },
         "net_basis": false,
