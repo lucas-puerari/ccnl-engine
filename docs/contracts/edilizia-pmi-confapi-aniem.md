@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
 | **Extraction review** | 🟢 Verified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 90 verified / 15 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 95 verified / 17 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
 | **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
 
@@ -91,6 +91,7 @@ ritoriale di settore. E.V.R. e percentuale per i riposi annui spettante al lavor
 | 2026-12-24 | claude-opus-5-6 (ai) | Injury of the impiegati (art. 67), sickness in the probation (art. 66) and after a missed medical check (art. 99), read on the page images. | corrected | The injury of an impiegato was paid at the statutory amounts alone: 60% of the waiting days and no top-up of the INAIL indemnity. Art. 67 gives the pay of the sickness.<br>A sickness in the probation was paid: art. 66 leaves it out.<br>A missed medical check stopped the run: art. 99 says what is lost.<br>OPEN, not encoded: art. 99 is for the operai too, for the pay of the firm and of the fund of the sector. Their sick pay is by hourly coefficients, on which the loss is not computed: a missed check of an operaio still stops the run. |
 | 2026-12-27 | claude-opus-5-6 (ai) | Pay of the month: percentages of the operai, holidays and 4 November, overtime hour, part time, Saturday, allowances by role, Fondapi and the national funds, against the text of 15 April 2025. | corrected | The 4 November of the operai is paid by the hour, outside the percentages.<br>The 10% and 14% of the caposquadra, cassa, direttivo, galleria, graduates and diplomati were missing.<br>The national contributions were missing.<br>Holidays of the 48-hour week are 9.5 hours. |
 | 2026-12-27 | claude-opus-5-6 (ai) | Absences of the operai: illness, injury, occupational disease, probation, marriage leave, weather stops, against the text of 15 April 2025. | corrected | An illness in the probation was paid.<br>An occupational disease was paid past the nine months of Art. 27.<br>The marriage leave and the weather stops had no rule. |
+| 2026-12-27 | claude-opus-5-6 (ai) | Trasferta, transfers, hardship, rail sites, higher duties, apprenticeship, custodians, call-back, piecework, notice, probation, TFR, study, fines and dues, read clause by clause on the text of 15 April 2025. | corrected | The operai of the groups 1 and 2 had no track of their own: one bound for level 3 took the pay of level 2 for 48 months.<br>The hardship, the rail site, the transfers, the piecework, the study leave, the fines and the dues had no rule.<br>The untaken leave paid at the end was in the TFR base.<br>The custodians of row b) had no level. |
 
 ## Salary table
 
@@ -98,6 +99,7 @@ Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
+| `D1` | Allegato A, lettera b) — custodi, guardiani, portinai, fattorini, uscieri e inservienti (art. 6): divisore 208 | € 1,258.40 | 2027-03-01 |
 | `7` | Livello VII — impiegato di 1a categoria Super / Quadro | € 2,325.96 | 2027-03-01 |
 | `6` | Livello VI — impiegato di 1a categoria | € 2,093.36 | 2027-03-01 |
 | `5` | Livello V — impiegato di 2a categoria | € 1,744.48 | 2027-03-01 |
@@ -123,7 +125,15 @@ Latest effective values per level (monthly gross, EUR).
 
 ## Apprenticeship
 
-**gruppo_4** (type: `percentage`)  
+**gruppo_1_operai** (type: `percentage`)  
+Destination levels: `4`, `5`  
+percentage: 1.00
+
+**gruppo_2_operai** (type: `percentage`)  
+Destination levels: `3`  
+percentage: 1.00
+
+**gruppo_4_operai** (type: `percentage`)  
 Destination levels: `2`  
 percentage: 1.00
 
@@ -131,16 +141,36 @@ percentage: 1.00
 Destination levels: `2`  
 percentage: 1.00
 
-**gruppo_3_impiegati_3** (type: `percentage`)  
-Destination levels: `3`  
+**gruppo_3_impiegati** (type: `percentage`)  
+Destination levels: `2`, `3`  
 percentage: 1.00
 
-**gruppo_2_impiegati_4_5** (type: `percentage`)  
+**gruppo_2_impiegati** (type: `percentage`)  
 Destination levels: `4`, `5`  
 percentage: 1.00
 
-**gruppo_1_impiegati_6_7** (type: `percentage`)  
+**gruppo_1_impiegati** (type: `percentage`)  
 Destination levels: `6`, `7`  
+percentage: 1.00
+
+**specialistico_1sp** (type: `percentage`)  
+Destination levels: `4`, `5`  
+percentage: 1.00
+
+**specialistico_2sp** (type: `percentage`)  
+Destination levels: `3`, `4`  
+percentage: 1.00
+
+**specialistico_3sp** (type: `percentage`)  
+Destination levels: `3`  
+percentage: 1.00
+
+**contratto_ante_aprile_2024_livello_2** (type: `percentage`)  
+Destination levels: `2`  
+percentage: 1.00
+
+**contratto_ante_aprile_2024** (type: `percentage`)  
+Destination levels: `3`, `4`, `5`, `6`, `7`  
 percentage: 1.00
 
 ## Known simplifications
@@ -343,9 +373,7 @@ Each simplification below is a model limitation of the registry. An open limitat
     
     INPS: reuses 2026-edilizia.json (the edilizia rates by employer size and worker category). Cassa Edile ~18.5% contribution is separate and not included in INPS rates (review of 2026-10-30)
     
-    APPRENTICESHIP TRACKS (Art. 94 F-H, PDF pp. 163-164): operai 4th group 36 months to level 2 (gruppo_4, the default of level 2); operai 3rd group 48 months to level 2 (gruppo_3_operai, paid when Apprentice.track names it, since both reach level 2); impiegati of level 3 take the 3rd group (gruppo_3_impiegati_3), levels 4-5 the 2nd group and levels 6-7 the 1st group, on the level 3 elements. Level 1 has no apprenticeship.
-    
-    APPRENTICE BASE (Art. 94 G, PDF p. 164): 'La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore. E.V.R. e percentuale per i riposi annui'. The ITS and the EVR are in the apprentice base though Art. 39 keeps the EVR out of every other institute: Art. 94 G prevails (maintainer decision of 2026-12-07). The engine applies the percentage to the minimo and the contingenza; the ITS and the EVR the employer states (SecondLevelElement, apprenticeship_pct true) take the same percentage.
+    APPRENTICESHIP (Art. 94 F to I, PDF pp. 163-165), contracts signed from 1 April 2024. Operai: group 1 60 months to levels 4 and 5 and group 2 51 months to level 3, on the pay of level 3; group 4 36 months and group 3 48 months to level 2, on level 2 (both reach it: Apprentice.track names the group 3; without it the shorter runs). Impiegati: levels 2 and 3 as group 3, levels 4 and 5 as group 2, levels 6 and 7 as group 1. Specialist: 54, 45 and 42 months at 78, 80 and 86% by year, then 91 and 96%, named by the caller. The rates are on the minimo, the contingenza, the ITS, the EVR and the 4.95% (Art. 94 G; the EVR though Art. 39 keeps it out of the other institutes); mensa, trasporto and the allowances by role whole. The semesters of the same training with another firm are stated in Apprentice.prior_periods. A contract signed before 1 April 2024 keeps the earlier pay (letter S, PDF p. 169): the signed accord of 12 November 2014, Art. 94 (PDF pp. 26-30), 75, 85, 87 and 95% by semester to level 2 and 80, 83, 85, 87, 90 and 95% to levels 3 to 7, on the pay of the level of destination, at most 24 and 36 months: the last ends in March 2027 but for the suspensions. The caller names it (track contratto_ante_aprile_2024_livello_2 or contratto_ante_aprile_2024): the engine does not know the date of the signature, and without the name the run pays the tracks of 2024, 174.09 a month less at level 3 and 384.91 at level 5 in the 31st month. First and third level (Art. 94, PDF p. 161): left to further accords, no track. Before this reading an operaio bound for level 3 had the pay of level 2: at 74% 106.77 a month less in 2026.
     
     FONDAPI (Art. 90, PDF pp. 147-148; Allegato Y, pp. 243-245): 1.10% each on the TFR pay for who enrols, and for every worker a contractual contribution of the employer, in force since 1 October 2019 on base 100: 10.00, 11.70, 13.00, 14.00, 15.00, 18.00 and 20.00 a month to an impiegato for 14 payments, whole with at least 15 calendar days worked, in proportion for a part time; 0.0685, 0.0801, 0.0890 and 0.0959 for each hour worked by an operaio (18.5% in), the total of the month rounded to the euro. Allegato Y announces values for the discontinui and the apprentices and prints none: they take those of their level, a declared reading (0.55 a month between the level 2 and the level 1 of an apprentice).
     
@@ -368,6 +396,18 @@ Each simplification below is a model limitation of the registry. An open limitat
     INJURY OF THE OPERAI (Art. 27, PDF pp. 62-63): past the probation the coefficient 0.2538 from the day after the injury and 0.0574 from the 91st day, on a seventh of the weekly hours for every day INAIL pays, beside the 60% of the law on the first three; an occupational disease is paid nine months, also in all in twelve. In the probation the percentages alone, if the worker is then confirmed.
     
     MARRIAGE LEAVE OF THE OPERAI (Art. 28, PDF p. 63): 104 hours of the elements of Art. 24 point 3, the INPS allowance in them, outside the 4.95% and the 18.5%: the article names no percentage. OTHER PAID LEAVES of the operai (assemblies, study, safety delegates, bereavement): their hours are counted in PeriodFacts.ordinary_hours_worked. WEATHER STOPS (Arts. 8 and 9, PDF p. 33): computed from WeatherStopEvent, the integration advanced up to 150 hours not authorised yet; one INPS refuses is recovered and the caller states it.
+    
+    CUSTODIANS (Art. 6 and Allegato A, letter b): level D1, 5.66 euro an hour, over 208 as the contingenza (Art. 11). A discontinuous worker on row a) is his level. DECLARED READING: the EDR over 208 too, as in the industry. The night guard has 8% (Art. 19 n. 7); who sleeps on the site when asked in writing 0.52 euro a night, stated as a BonusEvent.
+    
+    TRASFERTA AND TRANSFERS (Arts. 21, 22, 56 to 58). Operai: 10% of the elements of Art. 24 point 3 for each hour worked past the local limits and out of the comune of residence, none with a night there, where board and lodging are refunded; railway workers 15% for every hour worked in its place (role armamento_ferroviario), in the TFR. DECLARED READING on the unit: the text says 'una diaria del 10%'; on the hours worked it is 8.95 for a day of eight hours at level 3. The 'indennità territoriale temporanea' due when the place of work has a higher total is stated as an element. Impiegati: 15% of the board and lodging, and the indemnity of Art. 57 for a transfer; an operaio the sum agreed under Art. 22, stated as a BonusEvent, as the refund of a home the impiegato cannot find (Art. 58).
+    
+    HARDSHIP (Arts. 20 and 23): stated by the caller with HardshipWorkEvent, on the hour of Art. 24 point 3, the higher rate absorbing the lower but for the rain; ten provinces have the higher column (inclined planes 23% and dangerous demolitions 22%, 22% and 23% in the other building texts). In galleries (at most 46, 26 and 18%), seagoing work, mountain and malaria zones and the local hardship the rate is the one the provincial agreement sets: the caller states it. Impiegati in the mountains and in caissons (Art. 52) state it as an element.
+    
+    PIECEWORK (Art. 13): the profit is stated as the individual element 'utile_cottimo' and enters the hour; the run refuses less than 8% of the minimo, 5% for the role concottimista (0.65 and 0.41 an hour at level 3). TFR (Arts. 33 and 72): the closed lists of the text; overtime and its premiums, the leave paid at the end and group A of the hardship out.
+    
+    A.P.E. (Art. 29, PDF p. 64; Allegato B2025): the contribution of the firm is a rate of the province, paid by Edilcassa to the operaio. Confapi Aniem did not sign the accord of 8 October 2025 that lists the rates of the Casse Edili, and no table of its Edilcasse is published: the firm states it with BilateralFundEvent (fund 'ape').
+    
+    RIGHTS: study leave 150 hours in three years (Art. 92); a fine of at most three hours (Art. 100), and for an unjustified absence of 10% of the pay of its hours (Art. 99: 0.8 of an hour for a day, which the caller applies); union dues of the impiegati by delegation (Art. 75), those of the operai taken by the Edilcassa from what it holds. An impiegato dismissed in the probation is paid to the half or the end of the month (Art. 43); one who leaves, for the days served (declared reading). A late salary bears interest that arises after the run.
     
     APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
     

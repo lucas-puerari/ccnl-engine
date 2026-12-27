@@ -84,11 +84,13 @@
         "section": "Allegato E, par. 4"
       },
       "discriminant": "operai_full_absence_actual_tax",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "For full-pay-period sickness/injury with no direct wage use actual taxes and contributions, not fixed net percentage."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/hourly/test_accrual_without_work.py::test_a_sick_month_accrues_the_gross_less_its_real_withholdings[aniem]"
+      ],
+      "remediation": "Recheck Allegato E, points 3 and 4 (PDF pp. 193-194)."
     },
     {
       "id": "base_salary_apprentice_pre_april_2024_cohort",
@@ -99,11 +101,17 @@
         "section": "Art. 94 S"
       },
       "discriminant": "apprentice_pre_april_2024_cohort",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement superseded pre-April-2024 pay rules for still-active apprentice cohorts; obtain governing earlier signed contract."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#apprenticeship",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_a_contract_of_the_pmi_signed_before_april_2024[2 operaio-contratto_ante_aprile_2024_livello_2-6-1531.92]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_a_contract_of_the_pmi_signed_before_april_2024[3 operaio-contratto_ante_aprile_2024-0-1557.83]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_a_contract_of_the_pmi_signed_before_april_2024[3 operaio-contratto_ante_aprile_2024-30-1847.99]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_a_contract_of_the_pmi_signed_before_april_2024[3 operaio-contratto_ante_aprile_2024-36-1944.71]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_a_contract_of_the_pmi_signed_before_april_2024[5 impiegato-contratto_ante_aprile_2024-30-2058.81]"
+      ],
+      "remediation": "Recheck Art. 94 S (PDF p. 169) and Art. 94 of the accord of 12 November 2014 (PDF pp. 26-30). The caller names the track."
     },
     {
       "id": "base_salary_apprentice_prior_employer_semester",
@@ -114,11 +122,13 @@
         "section": "Art. 94 E"
       },
       "discriminant": "apprentice_prior_employer_semester",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Credit prior same-qualification apprenticeship spells separated by at most one year."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#apprenticeship",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_the_groups_of_the_pmi[2 operaio-18-1514.01]"
+      ],
+      "remediation": "Recheck Art. 94 E (PDF p. 163): the pay starts 'dal semestre nel quale il precedente periodo è stato interrotto': the caller states the months already done."
     },
     {
       "id": "base_salary_apprentice_specialist_groups",
@@ -129,11 +139,15 @@
         "section": "Art. 94 I"
       },
       "discriminant": "apprentice_specialist_groups",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement specialist groups 1 Sp/2 Sp/3 Sp at annual 78/80/86 and later semester 91/96; durations 54/45/42 months."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#apprenticeship",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_the_named_groups_of_the_pmi[3 operaio-specialistico_3sp-41-1770.62]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_the_named_groups_of_the_pmi[4 operaio-specialistico_2sp-44-1867.33]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_the_named_groups_of_the_pmi[5 operaio-specialistico_1sp-0-1519.15]"
+      ],
+      "remediation": "Recheck Art. 94 I (PDF p. 165)."
     },
     {
       "id": "base_salary_apprentice_standard_groups",
@@ -144,11 +158,27 @@
         "section": "Art. 94 F-G"
       },
       "discriminant": "apprentice_standard_groups",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify all 4 standard group sequences and durations (60, 51, 48, 36 months) against bundle with tests."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#apprenticeship",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_the_groups_of_the_pmi[2 impiegato-0-1335.01]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_the_groups_of_the_pmi[2 operaio-0-1335.01]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_the_groups_of_the_pmi[2 operaio-18-1514.01]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_the_groups_of_the_pmi[2 operaio-35-1728.83]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_the_groups_of_the_pmi[3 impiegato-0-1335.01]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_the_groups_of_the_pmi[3 impiegato-47-1728.83]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_the_groups_of_the_pmi[3 operaio-0-1441.77]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_the_groups_of_the_pmi[3 operaio-50-1867.33]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_the_groups_of_the_pmi[3 operaio-51-1944.71]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_the_groups_of_the_pmi[4 impiegato-0-1441.77]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_the_groups_of_the_pmi[4 operaio-0-1441.77]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_the_groups_of_the_pmi[5 operaio-0-1441.77]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_the_groups_of_the_pmi[5 operaio-59-1867.33]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_the_groups_of_the_pmi[7 impiegato-0-1441.77]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_building_coop_pmi_apprentices_text.py::test_the_named_groups_of_the_pmi[2 operaio-gruppo_3_operai-18-1424.51]"
+      ],
+      "remediation": "Recheck Art. 94 F to H (PDF pp. 163-164)."
     },
     {
       "id": "base_salary_apprentice_suspension_progression",
@@ -159,11 +189,11 @@
         "section": "Art. 94 R"
       },
       "discriminant": "apprentice_suspension_progression",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "base_salary",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Include suspensions for pay progression while allowing extensions after 60 calendar days."
+      "remediation": "Art. 94 R (PDF p. 168): 'I periodi di sospensione sono ritenuti utili ai fini della determinazione della progressione retributiva': the semesters run on the calendar from the start, which is what the engine does. A longer end is the date the caller states."
     },
     {
       "id": "base_salary_diploma_premium_8pct",
@@ -209,16 +239,18 @@
         "section": "Art. 76"
       },
       "discriminant": "function_allowance_quadri",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#levels[7].fixed_allowances[QUADRI_FUNZIONE]",
-      "calculation": "base_salary",
-      "state": "unverified",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#levels.6",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_building_confapi_quadri_text.py::test_a_quadro_has_140_more_than_a_clerk_of_the_same_level",
-        "tests/knowledge/ccnl_engine/compensation/test_building_confapi_quadri_text.py::test_the_extra_months_have_it[tredicesima]",
         "tests/knowledge/ccnl_engine/compensation/test_building_confapi_quadri_text.py::test_a_month_of_sickness_has_it",
-        "tests/knowledge/ccnl_engine/compensation/test_building_confapi_quadri_text.py::test_the_tfr_has_it"
+        "tests/knowledge/ccnl_engine/compensation/test_building_confapi_quadri_text.py::test_a_quadro_has_140_more_than_a_clerk_of_the_same_level",
+        "tests/knowledge/ccnl_engine/compensation/test_building_confapi_quadri_text.py::test_the_extra_months_have_it[premio-annuo]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_confapi_quadri_text.py::test_the_extra_months_have_it[tredicesima]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_confapi_quadri_text.py::test_the_tfr_has_it",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_rights_text.py::test_the_transfer_of_a_quadro_of_the_pmi"
       ],
-      "remediation": "The 140 is paid and enters the extra months, sickness and the TFR. Compute arts. 52 (caissons and tunnels) and 57 (transfer) of the impiegati, where it also counts."
+      "remediation": "Recheck Art. 76 (PDF p. 102)."
     },
     {
       "id": "base_salary_graduate_premium_5pct",
@@ -247,11 +279,13 @@
         "section": "Allegato A"
       },
       "discriminant": "guardians_90pct_hourly",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 90% level-1 hourly wage for guards, porters and ushers."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#levels.7",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_custodians[pmi]"
+      ],
+      "remediation": "Recheck Art. 11 and Allegato A (PDF pp. 35 and 187)."
     },
     {
       "id": "base_salary_higher_duties_impiegati",
@@ -262,11 +296,13 @@
         "section": "Art. 59"
       },
       "discriminant": "higher_duties_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement temporary top-up and permanent promotion after three months (or accumulated periods); test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#levels",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_rights_text.py::test_the_days_in_a_higher_category[pmi]"
+      ],
+      "remediation": "Recheck Art. 59 (PDF p. 92). The caller states the days at the higher level, and the level itself after three months."
     },
     {
       "id": "base_salary_higher_duties_operai",
@@ -277,11 +313,13 @@
         "section": "Art. 3"
       },
       "discriminant": "Temporary assignment to a higher paid duty",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#levels",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply higher-duties pay for duration of assignment and upgrade after two months; test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#parameters.hourly_pay.higher_duties",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_hours_at_a_higher_level[pmi]"
+      ],
+      "remediation": "Recheck Art. 3 (PDF p. 28)."
     },
     {
       "id": "base_salary_impiegati_2025_2027_minima",
@@ -315,11 +353,11 @@
         "section": "Art. 4"
       },
       "discriminant": "Continuous mixed duties with material higher-level content",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#levels",
-      "calculation": "base_salary",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Select higher classification for mixed duties and test."
+      "remediation": "Art. 4 (PDF p. 29): an operaio on the duties of two qualifiche 'sarà classificato nella qualifica del livello superiore e ne percepirà la relativa retribuzione': the caller states that level. No amount of its own."
     },
     {
       "id": "base_salary_operai_2025_2027_minima",
@@ -371,11 +409,11 @@
         "section": "Allegato F2025, art. 9"
       },
       "discriminant": "smart_work_equal_pay_bonus",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "base_salary",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Ensure agile workers receive equal base pay, territorial bonus, company bonus and welfare to on-site peers."
+      "remediation": "Allegato F2025 (PDF pp. 282-290), the national protocol on the lavoro agile: the worker away from the premises keeps the same treatment as the others: the run knows no difference between the two, so no item moves."
     },
     {
       "id": "base_salary_team_lead_10pct",
@@ -404,11 +442,11 @@
         "section": "Art. 93"
       },
       "discriminant": "training_adaptation_minimum",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "base_salary",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Guarantee level 1 minimum during 30-day practical adaptation after certified training."
+      "remediation": "Art. 93 (PDF p. 156): for up to 30 days after the course 'un trattamento economico non inferiore a quello dei lavoratori di primo livello': the caller states level 1. No amount of its own."
     },
     {
       "id": "bereavement_leave_foreign_origin_three_days",
@@ -419,11 +457,11 @@
         "section": "Art. 84"
       },
       "discriminant": "foreign_origin_three_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "bereavement_leave",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:bereavement_leave",
+      "calculation": "src/ccnl_engine: bereavement_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model three days leave for bereavement in country of origin and applicable pay."
+      "remediation": "Art. 84 (PDF p. 134): three days of leave to reach the country of origin. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
     },
     {
       "id": "bilateral_funds_contractual_membership_fee_operai",
@@ -523,11 +561,11 @@
         "section": "Art. 21 Trasferta Nazionale"
       },
       "discriminant": "Posted operative, fourth month and destination province",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "bilateral_funds",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:bilateral_funds",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Apply regional APE destination from fourth month and specified funds allocations; test."
+      "remediation": "Art. 21 (PDF pp. 53-55), sites opened from 1 October 2025: the firm deals with its own Edilcassa, which credits the contributions to the two; from the fourth pay period only the A.P.E. and the RLST are those of the place of the works, rates the firm states with BilateralFundEvent. The other rates and the pay do not change."
     },
     {
       "id": "bilateral_funds_prepensionamenti_operai",
@@ -623,11 +661,11 @@
         "section": "Allegato B2025, extraordinary benefits"
       },
       "discriminant": "housing_support_500_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "board_lodging",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:board_lodging",
+      "calculation": "src/ccnl_engine: board_lodging",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model CNCE annual €500 documented rent/mortgage support to operaio in 2026-27."
+      "remediation": "Allegato B2025 (PDF pp. 235-240): a benefit of the national fund for 2026 and 2027, paid on request: not pay of the firm."
     },
     {
       "id": "board_lodging_isolated_camp",
@@ -638,11 +676,11 @@
         "section": "Art. 87"
       },
       "discriminant": "isolated_camp",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "board_lodging",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:board_lodging",
+      "calculation": "src/ccnl_engine: board_lodging",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model employer-provided free accommodation and meals charged at cost for remote sites."
+      "remediation": "Art. 87 (PDF p. 135): lodging in kind, free, on a site far from any town, and a canteen on request: no money of the payslip."
     },
     {
       "id": "board_lodging_overnight_site_operai",
@@ -653,11 +691,13 @@
         "section": "Art. 6"
       },
       "discriminant": "Worker required in writing to overnight at construction site",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "board_lodging",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute 0.52 EUR per overnight for designated operative; test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#coverage.notes",
+      "calculation": "src/ccnl_engine: board_lodging",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_a_sum_agreed_or_of_the_nights_on_the_site[pmi]"
+      ],
+      "remediation": "Recheck Art. 6 (PDF p. 32): 0.52 euro a night, stated as a BonusEvent."
     },
     {
       "id": "cash_handling_impiegati",
@@ -685,11 +725,21 @@
         "section": "Art. 20 gruppo A"
       },
       "discriminant": "Discomfort work type and territory",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules",
-      "calculation": "hardship_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 22 work types, national and extra-province rates; collect tests."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#parameters.hourly_pay.hardship",
+      "calculation": "src/ccnl_engine: hardship_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_a_day_of_dives[pmi]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_a_day_of_dives[pmi_half]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_hardship[edilizia-pmi-confapi-aniem 3 operaio-conditions10-IT-RA-15.21]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_hardship[edilizia-pmi-confapi-aniem 3 operaio-conditions11-IT-RM-14.31]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_hardship[edilizia-pmi-confapi-aniem 3 operaio-conditions12-IT-RA-19.68]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_hardship[edilizia-pmi-confapi-aniem 3 operaio-conditions13-IT-RA-20.57]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_hardship[edilizia-pmi-confapi-aniem 3 operaio-conditions14-IT-RM-17.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_hardship[edilizia-pmi-confapi-aniem 3 operaio-conditions15-IT-RM-48.30]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_hardship[edilizia-pmi-confapi-aniem 3 operaio-conditions9-IT-RM-15.21]"
+      ],
+      "remediation": "Recheck Art. 20 (PDF pp. 45-49)."
     },
     {
       "id": "hardship_allowance_mountain_malaria_operai",
@@ -700,11 +750,14 @@
         "section": "Art. 23"
       },
       "discriminant": "High mountain or malarial zone and province",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Obtain still-governing local rates and implement location-specific allowances; test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#parameters.hourly_pay.hardship",
+      "calculation": "src/ccnl_engine: hardship_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_rates_of_the_local_agreement[edilizia-pmi-confapi-aniem 3 operaio-alta_montagna-0.10-8.95]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_rates_of_the_local_agreement[edilizia-pmi-confapi-aniem 3 operaio-zona_malarica-0.05-4.47]"
+      ],
+      "remediation": "Recheck Art. 23 (PDF p. 58): the rate is the local one, stated by the caller."
     },
     {
       "id": "hardship_allowance_tunnel_1969_operai",
@@ -715,11 +768,14 @@
         "section": "Art. 20 gruppo B"
       },
       "discriminant": "Province and tunnel work governed by 1969 CCNL rates",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Obtain signed CCNL 3 December 1969 provincial rates and implement variable rates; test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#parameters.hourly_pay.hardship",
+      "calculation": "src/ccnl_engine: hardship_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_gallery_has_a_maximum[pmi]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_rates_of_the_local_agreement[edilizia-pmi-confapi-aniem 3 operaio-galleria_rivestimento-0.26-23.26]"
+      ],
+      "remediation": "Recheck Art. 20 B (PDF pp. 47-48): the rate of the province, where not set anew that of the CCNL of 3 December 1969, is stated by the caller within the maximum."
     },
     {
       "id": "hardship_allowance_tunnel_impiegati",
@@ -782,11 +838,15 @@
         "section": "Art. 65"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "loyalty_premium",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify twentieth anniversary annual premium and dismissal pro-rata; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#parameters.loyalty_premium",
+      "calculation": "src/ccnl_engine: loyalty_premium",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/compensation/loyalty/test_aniem_dismissal.py::test_a_dismissal_pays_the_whole_months_since_the_award[disciplinary]",
+        "tests/mutation/ccnl_engine/compensation/loyalty/test_aniem_dismissal.py::test_a_dismissal_pays_the_whole_months_since_the_award[dismissal]",
+        "tests/mutation/ccnl_engine/compensation/loyalty/test_rules.py::test_actual_uninterrupted_service_controls_award_month[edilizia-pmi-confapi-aniem]"
+      ],
+      "remediation": "Recheck Art. 65."
     },
     {
       "id": "marriage_leave_operai",
@@ -935,11 +995,11 @@
         "section": "Allegato F2025, art. 3"
       },
       "discriminant": "smart_work_no_default_overtime",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "overtime",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:overtime",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Exclude remote-work overtime absent explicit collective agreement and authorization."
+      "remediation": "Allegato F2025 (PDF pp. 282-290), the national protocol on the lavoro agile: Art. 3 (p. 285): as a rule no overtime is authorised on those days: the caller states none."
     },
     {
       "id": "paid_leave_riposi_impiegati",
@@ -990,11 +1050,11 @@
         "section": "Art. 89 D"
       },
       "discriminant": "safety_representative_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "paid_leave",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 8/20/32 paid annual hours by company headcount."
+      "remediation": "Art. 89 D (PDF pp. 139-143): 8, 20 or 32 hours a year by the size of the firm. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
     },
     {
       "id": "paid_leave_territorial_assembly_8h",
@@ -1005,11 +1065,11 @@
         "section": "Art. 106 B"
       },
       "discriminant": "territorial_assembly_8h",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "paid_leave",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement eight paid territorial assembly hours for units of at least five."
+      "remediation": "Art. 106 B (PDF p. 181): eight hours a year of territorial assembly. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
     },
     {
       "id": "paid_leave_union_3_of_10_hours",
@@ -1020,11 +1080,11 @@
         "section": "Allegato E2025, parte II"
       },
       "discriminant": "union_3_of_10_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "paid_leave",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Reserve three of ten paid union-assembly hours for unions signing applied CCNL; avoid double counting Art.106."
+      "remediation": "Allegato E2025, part II (PDF p. 269): three of the ten hours of assembly are called by the unions that signed the CCNL: who calls them, not how many. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
     },
     {
       "id": "paid_leave_union_assembly_10h",
@@ -1035,11 +1095,11 @@
         "section": "Art. 106 A"
       },
       "discriminant": "union_assembly_10h",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "paid_leave",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 10 hours/year paid on-site assembly leave."
+      "remediation": "Art. 106 A: ten hours a year of assembly. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
     },
     {
       "id": "paid_leave_union_officer_8h_month",
@@ -1050,11 +1110,11 @@
         "section": "Art. 107 B"
       },
       "discriminant": "union_officer_8h_month",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "paid_leave",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement union officer eight paid hours monthly, quarterly cumulative."
+      "remediation": "Art. 107 B (PDF p. 182): up to eight hours a month for the union bodies. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
     },
     {
       "id": "paid_training_apprentice_80h_and_over26_40h",
@@ -1065,11 +1125,11 @@
         "section": "Art. 94 M"
       },
       "discriminant": "apprentice_80h_and_over26_40h",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "paid_training",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:paid_training",
+      "calculation": "src/ccnl_engine: paid_training",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement annual 80-hour apprenticeship training reduced by half for apprentice hired at age 26 or older."
+      "remediation": "Art. 94 M (PDF p. 167): 80 hours a year of training, half above 26 years of age, in the hours of work and paid as they are: the text sets no pay apart."
     },
     {
       "id": "paid_training_entry_site_16_hours",
@@ -1080,11 +1140,11 @@
         "section": "Art. 93"
       },
       "discriminant": "entry_site_16_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "paid_training",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:paid_training",
+      "calculation": "src/ccnl_engine: paid_training",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Pay 16 hours of entrance training during working time, coordinate Art.89."
+      "remediation": "Art. 93 (PDF pp. 157-158): a course normally before the hiring; the hours attended after it are hours of work: the caller counts them in ordinary_hours_worked. No amount of its own."
     },
     {
       "id": "paid_training_first_entry_safety_eight_hours",
@@ -1095,11 +1155,11 @@
         "section": "Art. 89 B"
       },
       "discriminant": "first_entry_safety_eight_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "paid_training",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:paid_training",
+      "calculation": "src/ccnl_engine: paid_training",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model eight paid hours for compulsory initial construction safety course."
+      "remediation": "Art. 89 B (PDF p. 139): eight paid hours in the working time. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
     },
     {
       "id": "paid_training_optional_saturday_normal_rate",
@@ -1110,11 +1170,13 @@
         "section": "Allegato D2025"
       },
       "discriminant": "optional_saturday_normal_rate",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "paid_training",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay normal wage for non-obligatory Saturday training but no overtime or Cassa contributions."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.paid_training",
+      "calculation": "src/ccnl_engine: paid_training",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_a_course_on_a_saturday[pmi]"
+      ],
+      "remediation": "Recheck Art. 93 (PDF p. 160)."
     },
     {
       "id": "paid_training_study_150h_triennium",
@@ -1125,11 +1187,13 @@
         "section": "Art. 92"
       },
       "discriminant": "study_150h_triennium",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "paid_training",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add 150-hour three-year ceiling and 3% annual workforce quota."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.study_permits",
+      "calculation": "src/ccnl_engine: paid_training",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_hours_of_study_are_150[pmi]"
+      ],
+      "remediation": "Recheck Art. 92 (PDF p. 151). The quota of 3% of the workers is a fact of the firm."
     },
     {
       "id": "paid_training_study_leave",
@@ -1140,11 +1204,13 @@
         "section": "Art. 92"
       },
       "discriminant": "study_leave",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "paid_training",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement entitlement under subsequent Art.92 conditions and test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.study_permits",
+      "calculation": "src/ccnl_engine: paid_training",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_hours_of_study_are_150[pmi]"
+      ],
+      "remediation": "Recheck Art. 92 (PDF pp. 150-151)."
     },
     {
       "id": "part_time_prorated_institutes",
@@ -1155,11 +1221,14 @@
         "section": "Art. 96 bis"
       },
       "discriminant": "prorated_institutes",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "part_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify horizontal, vertical and mixed prorating against worked schedule with test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_rights_text.py::test_a_part_time_of_twenty_hours[impiegato]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_rights_text.py::test_a_part_time_of_twenty_hours[operaio]"
+      ],
+      "remediation": "Recheck Art. 96 bis (PDF pp. 170-173)."
     },
     {
       "id": "part_time_unauthorized_excess_full_time",
@@ -1170,11 +1239,11 @@
         "section": "Art. 96 bis"
       },
       "discriminant": "unauthorized_excess_full_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "part_time",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:part_time",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Apply full-time pay and contributions when excess part-time hiring triggers conversion, subject to Edilcassa adoption."
+      "remediation": "Art. 96 bis (PDF p. 172): the part-time contracts over the 3% 'si considerano a tempo pieno': the caller, who alone knows the quota, states a full-time contract. No rule of pay of its own."
     },
     {
       "id": "pension_fund_contribution_contractual_operai_hourly_18_5pct",
@@ -1205,13 +1274,13 @@
         "section": "Allegato Y, par. 9"
       },
       "discriminant": "employer_solidarity_ten_pct",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#parameters.contractual_fund_contribution; src/ccnl_engine/knowledge/sector/2026/edilizia.json#pension_fund_rules.solidarity_rate",
-      "calculation": "pension_fund_contribution",
-      "state": "unverified",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#parameters.contractual_fund_contribution",
+      "calculation": "src/ccnl_engine: pension_fund_contribution",
+      "state": "implemented",
       "scenarios": [
         "tests/mutation/ccnl_engine/pension_fund/services/test_fondapi_building.py::test_solidarity_on_the_contractual_part"
       ],
-      "remediation": "10% is in the sector pension rules, not this CCNL bundle; pension_fund/rules.py applies it to the contractual contribution. Collected test checks the 2026 13.00 -> 1.30 case; add a 2027 test and verify the CCNL clause provenance and worker/employer separation."
+      "remediation": "Recheck Allegato Y, par. 9 (PDF p. 245)."
     },
     {
       "id": "pension_fund_contribution_enrolled_1_10pct",
@@ -1222,11 +1291,13 @@
         "section": "Art. 90"
       },
       "discriminant": "enrolled_1_10pct",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "pension_fund_contribution",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Check employer/employee 1.10% and TFR allocation, collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund_contribution",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/services/test_fondapi_building.py::test_added_to_the_ordinary_contributions"
+      ],
+      "remediation": "Recheck Art. 90 (PDF p. 147)."
     },
     {
       "id": "pension_fund_contribution_impiegati_fourteen_15_day_threshold",
@@ -1237,11 +1308,19 @@
         "section": "Allegato Y, par. 6"
       },
       "discriminant": "impiegati_fourteen_15_day_threshold",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "pension_fund_contribution",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 15 calendar days actually worked excluding sick leave/CIG and 13th/14th accrual and TFR exemption with test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#parameters.contractual_fund_contribution",
+      "calculation": "src/ccnl_engine: pension_fund_contribution",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/ccnl_engine/pension_fund/services/test_fondapi_building.py::test_owed_without_enrolment[1-10.00]",
+        "tests/mutation/ccnl_engine/pension_fund/services/test_fondapi_building.py::test_owed_without_enrolment[2-11.70]",
+        "tests/mutation/ccnl_engine/pension_fund/services/test_fondapi_building.py::test_owed_without_enrolment[3-13.00]",
+        "tests/mutation/ccnl_engine/pension_fund/services/test_fondapi_building.py::test_owed_without_enrolment[7-20.00]",
+        "tests/mutation/ccnl_engine/pension_fund/services/test_fondapi_building.py::test_partial_month_needs_15_days[15-13.00]",
+        "tests/mutation/ccnl_engine/pension_fund/services/test_fondapi_building.py::test_partial_month_needs_15_days[17-13.00]",
+        "tests/mutation/ccnl_engine/pension_fund/services/test_fondapi_building.py::test_partial_month_needs_15_days[20-0]"
+      ],
+      "remediation": "Recheck Allegato Y, par. 6 (PDF pp. 243-245)."
     },
     {
       "id": "pension_fund_contribution_impiegati_part_time_scale",
@@ -1252,11 +1331,13 @@
         "section": "Allegato Y, par. 7"
       },
       "discriminant": "impiegati_part_time_scale",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "pension_fund_contribution",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 15-day gate and impiegato part-time scaling with test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#parameters.contractual_fund_contribution",
+      "calculation": "src/ccnl_engine: pension_fund_contribution",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_rights_text.py::test_the_fund_of_a_part_time_impiegato"
+      ],
+      "remediation": "Recheck Allegato Y, par. 7 (PDF p. 245)."
     },
     {
       "id": "pension_fund_contribution_mandatory_scaled_10_euro",
@@ -1309,11 +1390,11 @@
         "section": "Allegato B2025, renewal"
       },
       "discriminant": "prepensionamento_2027_2029_renewal",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "pension_fund_contribution",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:pension_fund_contribution",
+      "calculation": "src/ccnl_engine: pension_fund_contribution",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement renewed fund 2027-29 including voluntary 1% Fondapi and amended early-retirement rules."
+      "remediation": "Allegato B2025 (PDF pp. 235-240): the fund goes on from 2027 to 2029 with the same 0.20% of the firm, the row of that contribution; what changes are the benefits of the fund."
     },
     {
       "id": "pension_fund_contribution_prepensionamento_2100h_condition",
@@ -1324,11 +1405,11 @@
         "section": "Allegato B2025, art. 3"
       },
       "discriminant": "prepensionamento_2100h_condition",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "pension_fund_contribution",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:pension_fund_contribution",
+      "calculation": "src/ccnl_engine: pension_fund_contribution",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Use APE database: 2100 hours in 24 months excluding CIG for access to benefit."
+      "remediation": "Allegato B2025 (PDF pp. 235-240): 2,100 hours in 24 months open the benefit of the fund to the worker who retires early: not pay of the firm."
     },
     {
       "id": "pension_fund_contribution_prepensionamento_eligible_operai",
@@ -1339,11 +1420,11 @@
         "section": "Allegato B2025, art. 1"
       },
       "discriminant": "prepensionamento_eligible_operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "pension_fund_contribution",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:pension_fund_contribution",
+      "calculation": "src/ccnl_engine: pension_fund_contribution",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Determine whether prepensionamento benefit lies within payroll scope; if so model eligibility, application and worker benefit."
+      "remediation": "Art. 41 (PDF p. 81): the fund pays the worker who retires early: no amount of the firm nor of a payslip."
     },
     {
       "id": "pension_fund_contribution_prepensionamento_extended_2026",
@@ -1354,11 +1435,11 @@
         "section": "Allegato B2025, amendment"
       },
       "discriminant": "prepensionamento_extended_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "pension_fund_contribution",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:pension_fund_contribution",
+      "calculation": "src/ccnl_engine: pension_fund_contribution",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Use extended 24+24, 48 voluntary, or 36 income months for 2026; confirm 2027 renewal."
+      "remediation": "Allegato B2025 (PDF pp. 235-240): the months the fund pays to who retires early in 2026: not pay of the firm."
     },
     {
       "id": "pension_fund_contribution_voluntary_fondapi_extra_1pct_2026",
@@ -1369,11 +1450,11 @@
         "section": "Allegato B2025, Verbale"
       },
       "discriminant": "voluntary_fondapi_extra_1pct_2026",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "pension_fund_contribution",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:pension_fund_contribution",
+      "calculation": "src/ccnl_engine: pension_fund_contribution",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model extra 1% of gross for voluntarily contributing operaio; expires 2026 then renewed 2027-29."
+      "remediation": "Allegato B2025 (PDF pp. 235-240): 1% more on the pension fund of the operaio enrolled in Fondapi, out of the means of the national Fondo Prepensionamenti, renewed from 2027 to 2029 (p. 239): neither the worker nor the firm pays it."
     },
     {
       "id": "pension_fund_contribution_voluntary_worker_extra_one_pct",
@@ -1384,11 +1465,11 @@
         "section": "Art. 90"
       },
       "discriminant": "voluntary_worker_extra_one_pct",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "pension_fund_contribution",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:pension_fund_contribution",
+      "calculation": "src/ccnl_engine: pension_fund_contribution",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement conditional extra employer contribution for voluntary Fondapi operaio membership; annex B2025."
+      "remediation": "Art. 90 (PDF p. 149) and Allegato B2025 (PDF pp. 235-240): 1% more on the pension fund of the operaio enrolled in Fondapi, out of the means of the national Fondo Prepensionamenti, renewed from 2027 to 2029 (p. 239): neither the worker nor the firm pays it."
     },
     {
       "id": "piecework_cottimo_operai",
@@ -1399,11 +1480,18 @@
         "section": "Art. 13"
       },
       "discriminant": "Piecework operative",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement minimum 8% cottimo, 5% concottimo and settlement; test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.piecework",
+      "calculation": "src/ccnl_engine: piecework",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_a_profit_under_the_minimum_is_said[at_8]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_a_profit_under_the_minimum_is_said[coop_at_23]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_a_profit_under_the_minimum_is_said[coop_under]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_a_profit_under_the_minimum_is_said[helper_at_5]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_a_profit_under_the_minimum_is_said[helper_under]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_a_profit_under_the_minimum_is_said[under]"
+      ],
+      "remediation": "Recheck Art. 13 (PDF p. 37)."
     },
     {
       "id": "relocation_impiegati",
@@ -1414,11 +1502,15 @@
         "section": "Art. 57"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "relocation",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay half or full monthly base according to dependents, five daily shares per accompanying family member, reimburse qualifying move and return; test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: relocation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_rights_text.py::test_the_transfer_of_a_quadro_of_the_pmi",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_transfer_of_an_impiegato[pmi_alone]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_transfer_of_an_impiegato[pmi_family]"
+      ],
+      "remediation": "Recheck Art. 57 (PDF p. 91)."
     },
     {
       "id": "relocation_operai",
@@ -1429,11 +1521,13 @@
         "section": "Art. 22"
       },
       "discriminant": "Employer-directed permanent relocation",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "relocation",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model agreed travel and family expenses, lump sum, and return on dismissal; test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#coverage.notes",
+      "calculation": "src/ccnl_engine: relocation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_a_sum_agreed_or_of_the_nights_on_the_site[pmi]"
+      ],
+      "remediation": "Recheck Art. 22: the sum agreed before the transfer, stated as a BonusEvent, and refunds of documented costs."
     },
     {
       "id": "seniority_ape_2016_rates_and_apprentices",
@@ -1444,11 +1538,11 @@
         "section": "Allegato C, parr. 5-6"
       },
       "discriminant": "ape_2016_rates_and_apprentices",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "seniority",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:seniority",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check current applicable APE rates versus 2016 table; calculate category, payment count, apprentice and discontinued-worker percentages."
+      "remediation": "Allegato C (PDF pp. 189-190): the Edilcassa pays the benefit on 1 May: the hourly amounts by number of years are its own. No amount of the firm."
     },
     {
       "id": "seniority_ape_2100_hours",
@@ -1459,11 +1553,11 @@
         "section": "Allegato C, parr. 1-2"
       },
       "discriminant": "ape_2100_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "seniority",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:seniority",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Compute Edilcassa APE qualifying hours in rolling biennium; include listed paid absences."
+      "remediation": "Allegato C (PDF pp. 189-190): the Edilcassa pays the benefit on 1 May: the hours that open it are counted by the Edilcassa. No amount of the firm."
     },
     {
       "id": "seniority_ape_local_1983_1600_hours",
@@ -1474,11 +1568,11 @@
         "section": "Allegato C, par. 4"
       },
       "discriminant": "ape_local_1983_1600_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "seniority",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:seniority",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Obtain CCNL 25 July 1983; implement 1,600-hour provincial exception and legacy conditions."
+      "remediation": "Allegato C (PDF pp. 189-190): the Edilcassa pays the benefit on 1 May: where the Casse of the province ask for 1,600 hours, so does it. No amount of the firm."
     },
     {
       "id": "seniority_ape_operai",
@@ -1489,11 +1583,13 @@
         "section": "Art. 29"
       },
       "discriminant": "Operative accrued sector service",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules",
-      "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify employer territorial APE contributions and separate fund benefit; collect tests."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#coverage.notes",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_ape_text.py::test_the_amount_a_pmi_states"
+      ],
+      "remediation": "Recheck Art. 29 (PDF p. 64): the rate of the province is stated by the firm; no table of the Edilcasse is published."
     },
     {
       "id": "seniority_impiegati_quadri",
@@ -1527,11 +1623,11 @@
         "section": "Art. 81 c"
       },
       "discriminant": "parental_leave_ape_credit",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "seniority",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:seniority",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Credit parental leave for annex C professional seniority benefit."
+      "remediation": "Art. 81 (PDF p. 133): the parental leave counts for the benefit of the Allegato C, which the Edilcassa pays. No amount of the firm."
     },
     {
       "id": "sickness_edilcassa_refund_450h",
@@ -1735,11 +1831,11 @@
         "section": "Art. 102"
       },
       "discriminant": "category_transfer_seniority",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "termination_notice",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:termination_notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Carry operaio service into impiegato notice and Art.72 entitlement only."
+      "remediation": "Art. 102 (PDF p. 179): the service as an operaio counts 'ai soli effetti del preavviso e del trattamento economico previsto dall’art. 72': the employment goes on, and the caller states the new category and the date the service of the scatti starts from. No amount of its own."
     },
     {
       "id": "termination_notice_impiegati",
@@ -1750,11 +1846,19 @@
         "section": "Art. 71"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify all level and tenure bands and half notice for resignations; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_end_in_the_probation[edilizia-pmi-confapi-aniem-dismissal-10-1102.09]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_end_in_the_probation[edilizia-pmi-confapi-aniem-dismissal-20-2166.62]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_end_in_the_probation[edilizia-pmi-confapi-aniem-resignation-10-801.52]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_notice[pmi_impiegato]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_notice_of_an_impiegato_who_leaves[edilizia-pmi-confapi-aniem-3-terms7]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_notice_of_an_impiegato_who_leaves[edilizia-pmi-confapi-aniem-4-terms6]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_notice_of_an_impiegato_who_leaves[edilizia-pmi-confapi-aniem-7-terms5]"
+      ],
+      "remediation": "Recheck Arts. 43 and 71 (PDF pp. 84, 99-100)."
     },
     {
       "id": "termination_notice_operai",
@@ -1765,11 +1869,14 @@
         "section": "Art. 32"
       },
       "discriminant": "Operative tenure up to or over three years",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules",
-      "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 7 versus 10 days, piecework earnings, and test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_notice[pmi_operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_notice[pmi_operaio_10]"
+      ],
+      "remediation": "Recheck Art. 32 (PDF p. 66)."
     },
     {
       "id": "termination_tfr_impiegati",
@@ -1780,11 +1887,14 @@
         "section": "Art. 72"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify exclusive base incl annual and loyalty premiums, cash and special allowances; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.leave_rules_by_category",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_confapi_quadri_text.py::test_the_tfr_has_it",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_tfr_of_what_is_left[aniem]"
+      ],
+      "remediation": "Recheck Art. 72 (PDF pp. 100-101)."
     },
     {
       "id": "termination_tfr_operai",
@@ -1795,11 +1905,15 @@
         "section": "Art. 33 A"
       },
       "discriminant": "Operative termination TFR base",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules",
-      "calculation": "termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare exclusive earnings base and 13.5 divisor to bundle and collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#parameters.hourly_pay.hardship",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[group_a-pmi]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[group_c-pmi]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[overtime-pmi]"
+      ],
+      "remediation": "Recheck Art. 33 (PDF p. 67)."
     },
     {
       "id": "territorial_supplement_evr_territory",
@@ -1864,13 +1978,13 @@
       },
       "discriminant": "Occasional mission and overnight expenses",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.travel_allowance",
-      "calculation": "travel_allowance",
-      "state": "unverified",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_aniem_supplements.py::test_trasferta[impiegato_overnight]",
-        "tests/mutation/ccnl_engine/compensation/hourly/test_aniem_supplements.py::test_trasferta[impiegato_day]"
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_a_trasferta_of_an_impiegato[day-pmi]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_a_trasferta_of_an_impiegato[night-pmi]"
       ],
-      "remediation": "Bundle and engine compute 15% for overnight board/lodging or a whole day of meals (collected tests); add exact CCNL test asserting documented actual expenses are reimbursed as well, including qualifying conditions."
+      "remediation": "Recheck Art. 56 (PDF p. 90)."
     },
     {
       "id": "travel_allowance_operai",
@@ -1881,11 +1995,16 @@
         "section": "Art. 21 A"
       },
       "discriminant": "Temporary other site beyond locally set boundaries",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules",
-      "calculation": "travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 10% and concrete-sector exception, destination floor and lodging; collect tests."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_diaria[pmi]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_diaria[pmi_leader]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_diaria[pmi_night]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_diaria[pmi_rail]"
+      ],
+      "remediation": "Recheck Art. 21 A (PDF pp. 49-50). The diaria on the hours worked is a declared reading (coverage note)."
     },
     {
       "id": "travel_allowance_railway_site_operai",
@@ -1896,11 +2015,14 @@
         "section": "Art. 21 B"
       },
       "discriminant": "Railway track work irrespective of location",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 15% railway site allowance replacing ordinary transfer allowance; test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_diaria[pmi_rail]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_rail_site[pmi]"
+      ],
+      "remediation": "Recheck Art. 21 B (PDF p. 52)."
     },
     {
       "id": "union_dues_delegated_associative_deduction",
@@ -1911,11 +2033,13 @@
         "section": "Allegato E2025, parte I"
       },
       "discriminant": "delegated_associative_deduction",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Support voluntary written-delegation union dues calculated from contract-specific base/rate; ascertain applicable rate."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules.union_dues",
+      "calculation": "src/ccnl_engine: union_dues",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_dues_of_a_delegation[pmi]"
+      ],
+      "remediation": "Recheck Art. 75 (PDF p. 102): the delegation states the amount."
     },
     {
       "id": "unpaid_leave_operai",
@@ -1926,11 +2050,11 @@
         "section": "Art. 40"
       },
       "discriminant": "Granted study or family unpaid leave",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json#work_rules",
-      "calculation": "unpaid_leave",
-      "state": "unverified",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:unpaid_leave",
+      "calculation": "src/ccnl_engine: unpaid_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Verify no salary or seniority accrual during leave and collect test."
+      "remediation": "Art. 40 (PDF p. 80): an unpaid leave that counts for nothing: the caller leaves its hours out of the hours of the operaio."
     },
     {
       "id": "work_stoppage_weather_operai",
@@ -1962,11 +2086,11 @@
         "section": "Art. 93"
       },
       "discriminant": "certified_training_promotion",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:worker_category",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Promote certified operaio with 36/48-month thresholds and 12 months with same employer."
+      "remediation": "Art. 93 (PDF p. 160): level 2 after 36 months certified by the Casse, level 3 after 48, 12 of them with the same employer: the level the caller states. No amount of its own."
     },
     {
       "id": "worker_category_impiegati_first_job_level_1",
@@ -1977,11 +2101,11 @@
         "section": "Art. 77, livello 1"
       },
       "discriminant": "impiegati_first_job_level_1",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-pmi-confapi-aniem.json",
-      "calculation": "worker_category",
-      "state": "unverified",
+      "rule": "ccnl/edilizia-pmi-confapi-aniem:worker_category",
+      "calculation": "src/ccnl_engine: worker_category",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Verify 12 months same employer and 24 months multiple employers before level progression; test."
+      "remediation": "Art. 77 (PDF p. 120): level 1 is for the first 24 months of simple work, 12 in the same firm: the caller states the level 2 after them. No amount of its own."
     },
     {
       "id": "worker_category_operai_qualificati_level_2",

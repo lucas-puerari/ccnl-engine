@@ -28,6 +28,7 @@ from ccnl_engine.employment.fact.category.rules import (
     once_per_category,
     pay_category_issue,
 )
+from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.events import NoticeIndemnityEvent
 from ccnl_engine.inputs import (
     Apprentice,
@@ -86,11 +87,14 @@ def _asking(result: PeriodResult) -> list[tuple[str, CalculationStatus]]:
     return [(i.code, i.status) for i in result.issues if i.fact == "category"]
 
 
-@pytest.mark.parametrize("contract", [Permanent(), Apprentice(2)], ids=["perm", "app"])
 @pytest.mark.parametrize(
-    ("ccnl", "level"),
-    [(_PMI, "3"), (_ANCPL, "3")],
-    ids=["confapi", "ancpl"],
+    ("ccnl", "level", "contract"),
+    [
+        (_PMI, "3", Permanent()),
+        (_ANCPL, "3", Permanent()),
+        (_ANCPL, "3", Apprentice(2)),
+    ],
+    ids=["confapi", "ancpl", "ancpl-app"],
 )
 def test_the_run_without_a_category_is_incomplete(
     ccnl: str, level: str, contract: Permanent | Apprentice
@@ -103,6 +107,12 @@ def test_the_run_without_a_category_is_incomplete(
     assert [b.feature for b in blockers] == ["base_salary"]
     assert not result.is_net_pay_payable
     assert not result.is_employer_cost_complete
+
+
+def test_the_tracks_of_the_pmi_ask_for_the_category() -> None:
+    """Level 3 is the group 2 of the operai and the group 3 of the impiegati."""
+    with pytest.raises(MissingRequiredFactError, match="category"):
+        _run(_PMI, "3", Apprentice(2))
 
 
 def test_the_fund_and_the_rate_do_not_ask_again() -> None:

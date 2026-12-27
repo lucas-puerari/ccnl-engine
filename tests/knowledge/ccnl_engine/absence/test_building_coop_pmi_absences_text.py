@@ -230,8 +230,12 @@ def test_the_cooperative_advances_the_indemnity_of_inail() -> None:
 )
 def test_the_percentages_of_an_injury(who: str, percentages: tuple[str, ...]) -> None:
     """4.95% of the day, 2.97% of three; 18.5% and 7.4%.  On trial they stay."""
-    lines = ("riposi_annui_injury0", "riposi_annui_injury1")
-    lines += ("cassa_edile_injury0", "cassa_edile_injury1")
+    lines = (
+        "riposi_annui_injury0",
+        "riposi_annui_injury1",
+        "cassa_edile_injury0",
+        "cassa_edile_injury1",
+    )
     found = _paid(who, _injury())
     on_trial = _paid(who, _injury(), probation=_LAST)
     assert tuple(str(found[x]) for x in lines) == percentages

@@ -30,6 +30,30 @@
       "sha256": "424ca3ece6a9164c13326da68dea2e3d394e72b2b74095462104ce4e2973f951",
       "version": "Accordo 24 giugno 2008",
       "signed_on": "2008-06-24"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
+      "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1",
+      "version": "CCNL 24 maggio 2004, testo integrale",
+      "signed_on": "2004-05-24"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92945",
+      "sha256": "30cd4c7dabf41ac93a796a075d7092e164d1bfe6f23e86f3d4eb92dd4ce968ef",
+      "version": "Rinnovo 1 luglio 2014",
+      "signed_on": "2014-07-01"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/92946",
+      "sha256": "a3f8629e324b84b14c11a2bf675d6e9de2f6dd44e805a9e64901a163383b5e7c",
+      "version": "Rinnovo 18 luglio 2018",
+      "signed_on": "2018-07-18"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148259",
+      "sha256": "8842aac0e23bd7060d5d9f81f7ab79ceaee2c5591b879daf0f8acfbcac2438d5",
+      "version": "Rinnovo 3 marzo 2022",
+      "signed_on": "2022-03-03"
     }
   ],
   "institutes": [
@@ -1734,6 +1758,6 @@
       "reason": "Cassa Edile reporting field and software specification, not entitlement; underlying holiday/EVR rights inventoried separately."
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "The 2000, 2008, 2010 and 2025 instruments refer to the 2014, 2018 and 3 March 2022 renewals, which were not available as signed primary documents."
+  "perimeter_verified": true,
+  "perimeter_reason": "Every signed text in force read clause by clause: the full text of 24 May 2004 (CNEL 657), the renewals of 24 June 2008 (985), 26 April 2010 (61), 1 July 2014 (92945), 18 July 2018 (92946), 3 March 2022 (148259) and 21 February 2025 (212523), the last three signed by the industry and by the cooperatives together, and Art. 31 on the apprentices as agreed in April 2019. The CCNL of 9 February 2000 counts only where the text of 2004 repeats it. SKIMMED, not read word by word: the tables of the congruity of the labour cost. Several annexes of 2022 cite the articles of the industry alone: page 2 of the accord extends them to the cooperatives. Out of the perimeter: the territorial agreements (ITS, EVR, mensa, trasporto, gallery rates, contributions of each Cassa), which the caller states."
 }

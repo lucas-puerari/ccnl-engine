@@ -6,6 +6,12 @@
       "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba",
       "version": "CCNL armonizzato 15 aprile 2025",
       "signed_on": "2025-04-15"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1265",
+      "sha256": "563e2858b8df0da7b4af50b29efaed77fe23d1ff7132f4c163a2b3e6c01f1e76",
+      "version": "Rinnovo 12 novembre 2014",
+      "signed_on": "2014-11-12"
     }
   ],
   "institutes": [
@@ -1679,5 +1685,5 @@
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "All 306 pages of the signed texts are read; the CCNL of 3 December 1969 (tunnel allowances), the earlier mountain and malaria agreements and the 2014 CCNL with the 2015 bilateral protocol, which still govern clauses, are not yet read."
+  "perimeter_reason": "The CCNL of 15 April 2025 (307 PDF pages) read article by article, but for the interconfederal accords on the union representation and on the bargaining model (PDF pp. 276-279 and 291-307), searched for amounts, hours and leaves alone; of the accord of 12 November 2014 only Art. 94 (PDF pp. 26-31), which still rules the apprentices signed before 1 April 2024. NOT FOUND, and still in force where a province set nothing after it: the CCNL of 3 December 1969 on the tunnel allowances (Art. 20 B, PDF p. 47) and the local accords on the high mountain and the malaria zone (Art. 23, PDF p. 58). The caller states those rates, and the run checks the maximum of the tunnels."
 }

@@ -40,7 +40,10 @@ from tests.knowledge.ccnl_engine.support import regular_period
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
 
-pytestmark = pytest.mark.legal_scenario
+pytestmark = [
+    pytest.mark.legal_scenario,
+    pytest.mark.census("edilizia-pmi-confapi-aniem"),
+]
 
 _EDILI = "edilizia-pmi-confapi-aniem"
 _PARTIAL = "edilizia-pmi-confapi-aniem/contractual_fund_partial"
@@ -102,7 +105,6 @@ def test_added_to_the_ordinary_contributions() -> None:
     assert inputs["solidarity"] == Decimal("3.44")
 
 
-@pytest.mark.census("edilizia-pmi-confapi-aniem")
 def test_solidarity_on_the_contractual_part() -> None:
     """Not enrolled: the 13.00 bears 10% solidarity, 1.30."""
     result = _january(NoPensionFund())

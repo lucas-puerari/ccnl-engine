@@ -74,12 +74,7 @@
       {
         "kind": "info",
         "capability": "base_salary",
-        "text": "APPRENTICESHIP TRACKS (Art. 94 F-H, PDF pp. 163-164): operai 4th group 36 months to level 2 (gruppo_4, the default of level 2); operai 3rd group 48 months to level 2 (gruppo_3_operai, paid when Apprentice.track names it, since both reach level 2); impiegati of level 3 take the 3rd group (gruppo_3_impiegati_3), levels 4-5 the 2nd group and levels 6-7 the 1st group, on the level 3 elements. Level 1 has no apprenticeship."
-      },
-      {
-        "kind": "info",
-        "capability": "base_salary",
-        "text": "APPRENTICE BASE (Art. 94 G, PDF p. 164): 'La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore. E.V.R. e percentuale per i riposi annui'. The ITS and the EVR are in the apprentice base though Art. 39 keeps the EVR out of every other institute: Art. 94 G prevails (maintainer decision of 2026-12-07). The engine applies the percentage to the minimo and the contingenza; the ITS and the EVR the employer states (SecondLevelElement, apprenticeship_pct true) take the same percentage."
+        "text": "APPRENTICESHIP (Art. 94 F to I, PDF pp. 163-165), contracts signed from 1 April 2024. Operai: group 1 60 months to levels 4 and 5 and group 2 51 months to level 3, on the pay of level 3; group 4 36 months and group 3 48 months to level 2, on level 2 (both reach it: Apprentice.track names the group 3; without it the shorter runs). Impiegati: levels 2 and 3 as group 3, levels 4 and 5 as group 2, levels 6 and 7 as group 1. Specialist: 54, 45 and 42 months at 78, 80 and 86% by year, then 91 and 96%, named by the caller. The rates are on the minimo, the contingenza, the ITS, the EVR and the 4.95% (Art. 94 G; the EVR though Art. 39 keeps it out of the other institutes); mensa, trasporto and the allowances by role whole. The semesters of the same training with another firm are stated in Apprentice.prior_periods. A contract signed before 1 April 2024 keeps the earlier pay (letter S, PDF p. 169): the signed accord of 12 November 2014, Art. 94 (PDF pp. 26-30), 75, 85, 87 and 95% by semester to level 2 and 80, 83, 85, 87, 90 and 95% to levels 3 to 7, on the pay of the level of destination, at most 24 and 36 months: the last ends in March 2027 but for the suspensions. The caller names it (track contratto_ante_aprile_2024_livello_2 or contratto_ante_aprile_2024): the engine does not know the date of the signature, and without the name the run pays the tracks of 2024, 174.09 a month less at level 3 and 384.91 at level 5 in the 31st month. First and third level (Art. 94, PDF p. 161): left to further accords, no track. Before this reading an operaio bound for level 3 had the pay of level 2: at 74% 106.77 a month less in 2026."
       },
       {
         "kind": "source",
@@ -138,6 +133,35 @@
         "kind": "info",
         "capability": "marriage_leave",
         "text": "MARRIAGE LEAVE OF THE OPERAI (Art. 28, PDF p. 63): 104 hours of the elements of Art. 24 point 3, the INPS allowance in them, outside the 4.95% and the 18.5%: the article names no percentage. OTHER PAID LEAVES of the operai (assemblies, study, safety delegates, bereavement): their hours are counted in PeriodFacts.ordinary_hours_worked. WEATHER STOPS (Arts. 8 and 9, PDF p. 33): computed from WeatherStopEvent, the integration advanced up to 150 hours not authorised yet; one INPS refuses is recovered and the caller states it."
+      },
+      {
+        "kind": "info",
+        "capability": "base_salary",
+        "text": "CUSTODIANS (Art. 6 and Allegato A, letter b): level D1, 5.66 euro an hour, over 208 as the contingenza (Art. 11). A discontinuous worker on row a) is his level. DECLARED READING: the EDR over 208 too, as in the industry. The night guard has 8% (Art. 19 n. 7); who sleeps on the site when asked in writing 0.52 euro a night, stated as a BonusEvent."
+      },
+      {
+        "kind": "info",
+        "capability": "travel_allowance",
+        "text": "TRASFERTA AND TRANSFERS (Arts. 21, 22, 56 to 58). Operai: 10% of the elements of Art. 24 point 3 for each hour worked past the local limits and out of the comune of residence, none with a night there, where board and lodging are refunded; railway workers 15% for every hour worked in its place (role armamento_ferroviario), in the TFR. DECLARED READING on the unit: the text says 'una diaria del 10%'; on the hours worked it is 8.95 for a day of eight hours at level 3. The 'indennità territoriale temporanea' due when the place of work has a higher total is stated as an element. Impiegati: 15% of the board and lodging, and the indemnity of Art. 57 for a transfer; an operaio the sum agreed under Art. 22, stated as a BonusEvent, as the refund of a home the impiegato cannot find (Art. 58)."
+      },
+      {
+        "kind": "info",
+        "capability": "hardship_allowance",
+        "text": "HARDSHIP (Arts. 20 and 23): stated by the caller with HardshipWorkEvent, on the hour of Art. 24 point 3, the higher rate absorbing the lower but for the rain; ten provinces have the higher column (inclined planes 23% and dangerous demolitions 22%, 22% and 23% in the other building texts). In galleries (at most 46, 26 and 18%), seagoing work, mountain and malaria zones and the local hardship the rate is the one the provincial agreement sets: the caller states it. Impiegati in the mountains and in caissons (Art. 52) state it as an element."
+      },
+      {
+        "kind": "info",
+        "capability": "piecework",
+        "text": "PIECEWORK (Art. 13): the profit is stated as the individual element 'utile_cottimo' and enters the hour; the run refuses less than 8% of the minimo, 5% for the role concottimista (0.65 and 0.41 an hour at level 3). TFR (Arts. 33 and 72): the closed lists of the text; overtime and its premiums, the leave paid at the end and group A of the hardship out."
+      },
+      {
+        "kind": "info",
+        "capability": "bilateral_funds",
+        "text": "A.P.E. (Art. 29, PDF p. 64; Allegato B2025): the contribution of the firm is a rate of the province, paid by Edilcassa to the operaio. Confapi Aniem did not sign the accord of 8 October 2025 that lists the rates of the Casse Edili, and no table of its Edilcasse is published: the firm states it with BilateralFundEvent (fund 'ape')."
+      },
+      {
+        "kind": "info",
+        "text": "RIGHTS: study leave 150 hours in three years (Art. 92); a fine of at most three hours (Art. 100), and for an unjustified absence of 10% of the pay of its hours (Art. 99: 0.8 of an hour for a day, which the caller applies); union dues of the impiegati by delegation (Art. 75), those of the operai taken by the Edilcassa from what it holds. An impiegato dismissed in the probation is paid to the half or the end of the month (Art. 43); one who leaves, for the days served (declared reading). A late salary bears interest that arises after the run."
       }
     ]
   },
@@ -456,6 +480,15 @@
               "value": "20.00"
             }
           ]
+        },
+        "D1": {
+          "periods": [
+            {
+              "valid_from": "2019-10-01",
+              "valid_until": null,
+              "value": "10.00"
+            }
+          ]
         }
       },
       "provenance": {
@@ -518,6 +551,15 @@
               "valid_from": "2019-10-01",
               "valid_until": null,
               "value": "0.0959"
+            }
+          ]
+        },
+        "D1": {
+          "periods": [
+            {
+              "valid_from": "2019-10-01",
+              "valid_until": null,
+              "value": "0.0685"
             }
           ]
         }
@@ -898,6 +940,63 @@
             "spostamenti",
             "guida_pulmini"
           ]
+        },
+        {
+          "code": "CANTIERE_FERROVIARIO",
+          "description": "Indennità di cantiere ferroviario degli addetti all'armamento (art. 21 B)",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "base_allowances": [
+            "CONTINGENZA"
+          ],
+          "settlement": "cash",
+          "include_individual": true,
+          "include_territorial": true,
+          "role": "armamento_ferroviario",
+          "worked_hours_only": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                "published_on": "2025-04-15",
+                "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+              },
+              "page": "52, 67",
+              "section": "Art. 21 B) Trasferta, addetti ai lavori dell'armamento ferroviario; Art. 33",
+              "quote": "è corrisposta una indennità di cantiere ferroviario del 15% da calcolarsi sugli elementi della retribuzione di cui al punto 3 dell’art. 24, per ogni ora effettiva di lavoro. [...] indennità di cantiere ferroviario di cui all’art. 21, lett. B)."
+            },
+            "transformation": "15% of the elements of Art. 24 point 3 for every hour worked, in the TFR (Art. 33), outside the 4.95% and the 18.5%.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T05:09:08Z",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T05:09:08Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+            }
+          },
+          "excluded": [
+            "evr",
+            "mensa",
+            "trasporto",
+            "reperibilita",
+            "attrezzi",
+            "spostamenti",
+            "guida_pulmini"
+          ]
         }
       ],
       "provenance": {
@@ -956,6 +1055,318 @@
       },
       "holiday_hours_by_week": {
         "48": "9.5"
+      },
+      "higher_duties": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "28",
+          "section": "Art. 3 Mutamento di mansioni",
+          "quote": "All’operaio che viene temporaneamente adibito a mansioni per le quali è stabilita una retribuzione superiore a quella che normalmente percepisce deve essere corrisposta la retribuzione propria delle nuove mansioni per tutto il periodo per il quale vi resta adibito. Qualora lo svolgimento delle mansioni suddette si prolunghi oltre due mesi consecutivi di effettiva prestazione, l’operaio acquisisce il diritto al livello relativo alle nuove mansioni,"
+        },
+        "transformation": "The hours the caller states at a higher level (ContributableHours.at_levels) are paid at the elements of that level over 173. DECLARED READING: the superminimo stays on them, and the holidays are at the level of the employment. After two months in a row the worker acquires the level: the caller then states it.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2025-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      },
+      "hardship": {
+        "items": [
+          {
+            "code": "pioggia_neve",
+            "description": "Lavori sotto la pioggia o neve oltre la prima mezz'ora, compresa (art. 20 A 1)",
+            "rate": "0.04",
+            "extra_rate": "0.05",
+            "cumulative": true
+          },
+          {
+            "code": "martelli_pneumatici",
+            "description": "Martelli pneumatici demolitori non montati su supporti (art. 20 A 2)",
+            "rate": "0.05"
+          },
+          {
+            "code": "palificazione_getti",
+            "description": "Palificazione o trivellazione sotto getti d'acqua o fango (art. 20 A 3)",
+            "rate": "0.05",
+            "extra_rate": "0.12"
+          },
+          {
+            "code": "sgombero_neve_ferrovia",
+            "description": "Sgombero della neve o del ghiaccio nell'armamento ferroviario (art. 20 A 4)",
+            "rate": "0.08",
+            "extra_rate": "0.15"
+          },
+          {
+            "code": "ponti_natanti",
+            "description": "Ponti a castello su natanti in mare, lago o fiume (art. 20 A 5)",
+            "rate": "0.08",
+            "extra_rate": "0.15"
+          },
+          {
+            "code": "scavo_cimiteri",
+            "description": "Scavo in cimiteri in contatto di tombe (art. 20 A 6)",
+            "rate": "0.08",
+            "extra_rate": "0.17"
+          },
+          {
+            "code": "pulizia_stampi",
+            "description": "Pulizia degli stampi metallici ad elevata temperatura nella prefabbricazione (art. 20 A 7)",
+            "rate": "0.10"
+          },
+          {
+            "code": "prefabbricazione_nebulizzazione",
+            "description": "Prefabbricazione con aria compressa o sostanze nocive nebulizzate (art. 20 A 8)",
+            "rate": "0.10"
+          },
+          {
+            "code": "stabilimenti_nocivi",
+            "description": "Stabilimenti con sostanze nocive, elevata temperatura o altri disagi (art. 20 A 9)",
+            "rate": "0.11",
+            "extra_rate": "0.17"
+          },
+          {
+            "code": "ponti_sospesi",
+            "description": "Ponti mobili a sospensione (art. 20 A 10)",
+            "rate": "0.12",
+            "extra_rate": "0.20"
+          },
+          {
+            "code": "scavo_oltre_3_50",
+            "description": "Scavo a sezione obbligata e ristretta oltre 3,50 m in effettivo disagio (art. 20 A 11)",
+            "rate": "0.13",
+            "extra_rate": "0.20"
+          },
+          {
+            "code": "piani_inclinati",
+            "description": "Piani inclinati con pendenza del 60% ed oltre (art. 20 A 12)",
+            "rate": "0.13",
+            "extra_rate": "0.23"
+          },
+          {
+            "code": "demolizione_pericolanti",
+            "description": "Demolizione di strutture pericolanti (art. 20 A 13)",
+            "rate": "0.16",
+            "extra_rate": "0.22"
+          },
+          {
+            "code": "lavori_in_acqua",
+            "description": "Lavori in acqua o melma oltre 12 cm (art. 20 A 14)",
+            "rate": "0.16",
+            "extra_rate": "0.28"
+          },
+          {
+            "code": "scale_aeree",
+            "description": "Scale aeree tipo Porta (art. 20 A 15)",
+            "rate": "0.17",
+            "extra_rate": "0.35"
+          },
+          {
+            "code": "camini_muratura",
+            "description": "Camini in muratura senza ponteggi esterni da 6 m (art. 20 A 16)",
+            "rate": "0.17",
+            "extra_rate": "0.35"
+          },
+          {
+            "code": "pozzi_3_50_10",
+            "description": "Pozzi a profondità da 3,50 a 10 m (art. 20 A 17)",
+            "rate": "0.19",
+            "extra_rate": "0.35"
+          },
+          {
+            "code": "fognature_galleria",
+            "description": "Fognature nuove in galleria (art. 20 A 18)",
+            "rate": "0.19",
+            "extra_rate": "0.35"
+          },
+          {
+            "code": "spurgo_pozzi_bianchi",
+            "description": "Spurgo di pozzi bianchi preesistenti oltre 3 m (art. 20 A 19)",
+            "rate": "0.20",
+            "extra_rate": "0.35"
+          },
+          {
+            "code": "fognature_preesistenti",
+            "description": "Riparazione e spurgo di fognature preesistenti (art. 20 A 20)",
+            "rate": "0.21",
+            "extra_rate": "0.40"
+          },
+          {
+            "code": "pozzi_oltre_10",
+            "description": "Pozzi a profondità oltre i 10 m (art. 20 A 21)",
+            "rate": "0.22",
+            "extra_rate": "0.40"
+          },
+          {
+            "code": "pozzi_neri",
+            "description": "Lavori in pozzi neri preesistenti (art. 20 A 22)",
+            "rate": "0.27",
+            "extra_rate": "0.55"
+          },
+          {
+            "code": "galleria_fronte",
+            "description": "Galleria: fronte di perforazione, avanzamento o allargamento, carico, riparazione straordinaria (art. 20 B a)",
+            "local_cap": "0.46",
+            "tfr_relevant": true
+          },
+          {
+            "code": "galleria_rivestimento",
+            "description": "Galleria: rivestimento, intonaco, rifinitura, opere sussidiarie, trasporti interni, consolidamento (art. 20 B b)",
+            "local_cap": "0.26",
+            "tfr_relevant": true
+          },
+          {
+            "code": "galleria_manutenzione",
+            "description": "Galleria: riparazione o manutenzione ordinaria, armamento, ristrutturazione di gallerie preesistenti (art. 20 B c)",
+            "local_cap": "0.18",
+            "tfr_relevant": true
+          },
+          {
+            "code": "galleria_eccezionale",
+            "description": "Galleria: ulteriore indennità di eccezionale disagio, fino al 20% o al 30% (art. 20 B)",
+            "local_cap": "0.30",
+            "cumulative": true,
+            "tfr_relevant": true
+          },
+          {
+            "code": "cassoni_fino_10",
+            "description": "Cassoni ad aria compressa da 0 a 10 m (art. 20 C a)",
+            "rate": "0.54",
+            "tfr_relevant": true
+          },
+          {
+            "code": "cassoni_10_16",
+            "description": "Cassoni ad aria compressa da oltre 10 a 16 m (art. 20 C b)",
+            "rate": "0.72",
+            "tfr_relevant": true
+          },
+          {
+            "code": "cassoni_16_22",
+            "description": "Cassoni ad aria compressa da oltre 16 a 22 m (art. 20 C c)",
+            "rate": "1.20",
+            "tfr_relevant": true
+          },
+          {
+            "code": "cassoni_oltre_22",
+            "description": "Cassoni ad aria compressa oltre 22 m (art. 20 C d)",
+            "rate": "1.80",
+            "tfr_relevant": true
+          },
+          {
+            "code": "natanti_fuori_porto",
+            "description": "Personale imbarcato su natanti che escono dal porto, indennità dei contratti regionali o provinciali (art. 20 D)",
+            "tfr_relevant": true
+          },
+          {
+            "code": "palombaro",
+            "description": "Palombari, lavori sotto acqua (art. 20 D)",
+            "rate": "1.00",
+            "tfr_relevant": true,
+            "dive_day": true
+          },
+          {
+            "code": "disagio_locale",
+            "description": "Disagio riconosciuto dalle Associazioni nazionali per situazioni locali, fino al 20% (art. 20, ultimo comma)",
+            "local_cap": "0.20",
+            "tfr_relevant": false
+          },
+          {
+            "code": "alta_montagna",
+            "description": "Lavori in alta montagna, indennità concordate localmente (art. 23)",
+            "cumulative": true,
+            "tfr_relevant": true
+          },
+          {
+            "code": "zona_malarica",
+            "description": "Lavori in zona malarica, indennità confermate (art. 23)",
+            "cumulative": true
+          }
+        ],
+        "base_allowances": [
+          "CONTINGENZA",
+          "its"
+        ],
+        "include_individual": true,
+        "extra_provinces": [
+          "IT-BO",
+          "IT-FE",
+          "IT-GE",
+          "IT-SP",
+          "IT-LE",
+          "IT-MO",
+          "IT-PR",
+          "IT-PC",
+          "IT-RA",
+          "IT-SV"
+        ],
+        "day_hours": "8",
+        "dive_hours": "1.5",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+              "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+              "published_on": "2025-04-15",
+              "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+            },
+            "page": "45, 47, 49",
+            "section": "Art. 20 Indennità per lavori speciali disagiati; Art. 23",
+            "quote": "Agli operai che lavorano nelle condizioni di disagio in appresso elencate vanno corrisposte, in aggiunta alla retribuzione, le indennità percentuali sottoindicate da computarsi sugli elementi della retribuzione di cui al punto 3) dell’art. 24 e, per gli operai lavoranti a cottimo, anche sul minimo contrattuale di cottimo. [...] In situazione extra si trovano le seguenti province: Bologna, Ferrara, Genova, La Spezia, Lecce, Modena, Parma, Piacenza, Ravenna e Savona. [...] Le percentuali di cui al presente articolo – eccezione fatta per quella relativa alla pioggia o neve – non sono cumulabili, cioè la maggiore assorbe la minore, e vanno corrisposte, nonostante i mezzi protettivi forniti dall’impresa, ove necessario, soltanto per il tempo di effettiva prestazione d’opera nei casi e nelle condizioni previste dal presente articolo."
+          },
+          "transformation": "Shares of the hour of Art. 24 point 3; the higher absorbs the lower, the rain and the snow add up.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T05:09:08Z",
+            "effective_from": "2025-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T05:09:08Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+          }
+        },
+        "tfr_provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+              "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+              "published_on": "2025-04-15",
+              "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+            },
+            "page": "67",
+            "section": "Art. 33 Trattamento di fine rapporto",
+            "quote": "la retribuzione da prendere in considerazione agli effetti del trattamento di fine rapporto è costituita esclusivamente dai seguenti elementi: [...] indennità per lavori speciali disagiati di cui all’art. 20, lett. B), C), D); • indennità per lavori in alta montagna; • indennità di cantiere ferroviario di cui all’art. 21, lett. B)."
+          },
+          "transformation": "In the TFR base: groups B, C and D and the alta montagna; not group A, the local disagio nor the zona malarica.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T05:09:08Z",
+            "effective_from": "2025-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T05:09:08Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+          }
+        }
       }
     },
     "cassa_edile_inps_base_share": {
@@ -1453,7 +1864,8 @@
           "4": "1383.17",
           "5": "1481.98",
           "6": "1778.36",
-          "7": "1975.96"
+          "7": "1975.96",
+          "D1": "1069.12"
         },
         "minimum_before_source": {
           "source_document": {
@@ -1465,7 +1877,7 @@
             "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
           },
           "page": "188",
-          "section": "Allegato B, the Nuovi minimi of 01/04/2025 less the Aumenti of the same day (level 4: 1,523.17 - 140.00)",
+          "section": "Allegato B, the Nuovi minimi of 01/04/2025 less the Aumenti of the same day (level 4: 1,523.17 - 140.00); level D1: 90% of the hour of the level 1, 5.71, x 208 (Allegato A, letter b)",
           "quote": "IV 140 Assistenti tecnici già inquadrati in 3° 245,00 140,00 105,00 1523,17 1628,17"
         }
       }
@@ -1563,256 +1975,11 @@
   "apprenticeship": [
     {
       "type": "percentage",
-      "name": "gruppo_4",
-      "destination_levels": [
-        "2"
-      ],
-      "reference_level": "2",
-      "periods": [
-        {
-          "months_from": 0,
-          "months_until": 6,
-          "percentage": "0.74"
-        },
-        {
-          "months_from": 6,
-          "months_until": 12,
-          "percentage": "0.76"
-        },
-        {
-          "months_from": 12,
-          "months_until": 18,
-          "percentage": "0.79"
-        },
-        {
-          "months_from": 18,
-          "months_until": 24,
-          "percentage": "0.84"
-        },
-        {
-          "months_from": 24,
-          "months_until": 30,
-          "percentage": "0.91"
-        },
-        {
-          "months_from": 30,
-          "months_until": 36,
-          "percentage": "0.96"
-        },
-        {
-          "months_from": 36,
-          "months_until": null,
-          "percentage": "1.00"
-        }
-      ]
-    },
-    {
-      "type": "percentage",
-      "name": "gruppo_3_operai",
-      "destination_levels": [
-        "2"
-      ],
-      "reference_level": "2",
-      "periods": [
-        {
-          "months_from": 0,
-          "months_until": 6,
-          "percentage": "0.74"
-        },
-        {
-          "months_from": 6,
-          "months_until": 12,
-          "percentage": "0.76"
-        },
-        {
-          "months_from": 12,
-          "months_until": 18,
-          "percentage": "0.79"
-        },
-        {
-          "months_from": 18,
-          "months_until": 24,
-          "percentage": "0.79"
-        },
-        {
-          "months_from": 24,
-          "months_until": 30,
-          "percentage": "0.86"
-        },
-        {
-          "months_from": 30,
-          "months_until": 36,
-          "percentage": "0.86"
-        },
-        {
-          "months_from": 36,
-          "months_until": 42,
-          "percentage": "0.91"
-        },
-        {
-          "months_from": 42,
-          "months_until": 48,
-          "percentage": "0.96"
-        },
-        {
-          "months_from": 48,
-          "months_until": null,
-          "percentage": "1.00"
-        }
-      ],
-      "named_only": true,
-      "provenance": {
-        "status": "verified",
-        "location": {
-          "source_document": {
-            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
-            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
-            "kind": "associazione",
-            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
-            "published_on": "2025-04-15",
-            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
-          },
-          "page": "163-164",
-          "section": "Art. 94 F, G, H Apprendistato professionalizzante",
-          "quote": "3° Gruppo Lavorazioni esecutive di carattere tradizionale ed a medio contenuto professionale, quali ad esempio muratore, verniciatore, imbianchino, pavimentatore, palchettista, piastrellista, linoleista, moquettista, selciatore, lastricatore. Durata: 48 mesi. [...] Gruppi I sem. II sem. III sem. IV sem. V sem. VI sem. VII sem. VIII sem. IX sem. X sem. [...] 3° 74 76 79 79 86 86 91 96 - - [...] gli apprendisti operai del 3° e 4° gruppo saranno inquadrati"
-        },
-        "transformation": "The operai of the 3rd group (muratore, verniciatore, piastrellista...) reach level 2 after 48 months, eight semesters at 74, 76, 79, 79, 86, 86, 91, 96% of the level 2 elements; level 2 is also the destination of the 4th group (36 months, the default track), so the 3rd group is paid when the caller names it (Apprentice.track 'gruppo_3_operai', from the qualification of the contract).",
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T21:00:00Z",
-          "effective_from": "2025-04-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T21:00:00Z",
-          "verification_status": "verified",
-          "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-apprentices"
-        }
-      }
-    },
-    {
-      "type": "percentage",
-      "name": "gruppo_3_impiegati_3",
-      "destination_levels": [
-        "3"
-      ],
-      "reference_level": "2",
-      "periods": [
-        {
-          "months_from": 0,
-          "months_until": 6,
-          "percentage": "0.74"
-        },
-        {
-          "months_from": 6,
-          "months_until": 12,
-          "percentage": "0.76"
-        },
-        {
-          "months_from": 12,
-          "months_until": 18,
-          "percentage": "0.79"
-        },
-        {
-          "months_from": 18,
-          "months_until": 24,
-          "percentage": "0.79"
-        },
-        {
-          "months_from": 24,
-          "months_until": 30,
-          "percentage": "0.86"
-        },
-        {
-          "months_from": 30,
-          "months_until": 36,
-          "percentage": "0.86"
-        },
-        {
-          "months_from": 36,
-          "months_until": 42,
-          "percentage": "0.91"
-        },
-        {
-          "months_from": 42,
-          "months_until": 48,
-          "percentage": "0.96"
-        },
-        {
-          "months_from": 48,
-          "months_until": null,
-          "percentage": "1.00"
-        }
-      ]
-    },
-    {
-      "type": "percentage",
-      "name": "gruppo_2_impiegati_4_5",
+      "name": "gruppo_1_operai",
       "destination_levels": [
         "4",
         "5"
       ],
-      "reference_level": "3",
-      "periods": [
-        {
-          "months_from": 0,
-          "months_until": 6,
-          "percentage": "0.74"
-        },
-        {
-          "months_from": 6,
-          "months_until": 12,
-          "percentage": "0.76"
-        },
-        {
-          "months_from": 12,
-          "months_until": 18,
-          "percentage": "0.79"
-        },
-        {
-          "months_from": 18,
-          "months_until": 24,
-          "percentage": "0.79"
-        },
-        {
-          "months_from": 24,
-          "months_until": 30,
-          "percentage": "0.86"
-        },
-        {
-          "months_from": 30,
-          "months_until": 36,
-          "percentage": "0.86"
-        },
-        {
-          "months_from": 36,
-          "months_until": 42,
-          "percentage": "0.91"
-        },
-        {
-          "months_from": 42,
-          "months_until": 48,
-          "percentage": "0.91"
-        },
-        {
-          "months_from": 48,
-          "months_until": 51,
-          "percentage": "0.96"
-        },
-        {
-          "months_from": 51,
-          "months_until": null,
-          "percentage": "1.00"
-        }
-      ]
-    },
-    {
-      "type": "percentage",
-      "name": "gruppo_1_impiegati_6_7",
-      "destination_levels": [
-        "6",
-        "7"
-      ],
-      "reference_level": "3",
       "periods": [
         {
           "months_from": 0,
@@ -1869,7 +2036,1083 @@
           "months_until": null,
           "percentage": "1.00"
         }
-      ]
+      ],
+      "reference_level": "3",
+      "categories": [
+        "operaio"
+      ],
+      "whole_elements": [
+        "mensa",
+        "trasporto",
+        "CASH_HANDLING",
+        "GALLERIA",
+        "DIRETTIVO",
+        "CAPOSQUADRA",
+        "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI"
+      ],
+      "maximum_months": 60,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "164",
+          "section": "Art. 94 F, G, H Apprendistato professionalizzante",
+          "quote": "G) Retribuzione La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore. E.V.R. e percentuale per i riposi annui spettante al lavoratore inquadrato al 2° livello. Per il gruppo 1° e 2° l’applicazione delle percentuali sottoindicate è effettuata sul lavoratore inquadrato nel 3° livello. Gruppi I II III IV V VI VII VIII IX X sem. sem. sem. sem. sem. sem. sem. sem. sem. sem. 1° 74 76 79 79 86 86 91 91 96 96 2° 74 76 79 79 86 86 91 91 96 - 3° 74 76 79 79 86 86 91 96 - - [...] gli apprendisti operai del 1° gruppo saranno inquadrati nel 4° e 5° livello; • gli apprendisti operai del 2° gruppo saranno inquadrati nel 3° livello; • gli apprendisti operai del 3° e 4° gruppo saranno inquadrati nel 2° livello. Gli apprendisti impiegati, al conseguimento della qualifica, saranno inquadrati nel livello proprio della qualifica finale."
+        },
+        "transformation": "For the contracts signed from 1 April 2024 (letter S, PDF p. 169).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2024-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_2_operai",
+      "destination_levels": [
+        "3"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.74"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.76"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 30,
+          "months_until": 36,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 36,
+          "months_until": 42,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 42,
+          "months_until": 48,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 48,
+          "months_until": 51,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 51,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "reference_level": "3",
+      "categories": [
+        "operaio"
+      ],
+      "whole_elements": [
+        "mensa",
+        "trasporto",
+        "CASH_HANDLING",
+        "GALLERIA",
+        "DIRETTIVO",
+        "CAPOSQUADRA",
+        "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI"
+      ],
+      "maximum_months": 51,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "164",
+          "section": "Art. 94 F, G, H Apprendistato professionalizzante",
+          "quote": "G) Retribuzione La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore. E.V.R. e percentuale per i riposi annui spettante al lavoratore inquadrato al 2° livello. Per il gruppo 1° e 2° l’applicazione delle percentuali sottoindicate è effettuata sul lavoratore inquadrato nel 3° livello. Gruppi I II III IV V VI VII VIII IX X sem. sem. sem. sem. sem. sem. sem. sem. sem. sem. 1° 74 76 79 79 86 86 91 91 96 96 2° 74 76 79 79 86 86 91 91 96 - 3° 74 76 79 79 86 86 91 96 - - [...] gli apprendisti operai del 1° gruppo saranno inquadrati nel 4° e 5° livello; • gli apprendisti operai del 2° gruppo saranno inquadrati nel 3° livello; • gli apprendisti operai del 3° e 4° gruppo saranno inquadrati nel 2° livello. Gli apprendisti impiegati, al conseguimento della qualifica, saranno inquadrati nel livello proprio della qualifica finale."
+        },
+        "transformation": "For the contracts signed from 1 April 2024 (letter S, PDF p. 169).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2024-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_4_operai",
+      "destination_levels": [
+        "2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.74"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.76"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.84"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 30,
+          "months_until": 36,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "reference_level": "2",
+      "categories": [
+        "operaio"
+      ],
+      "whole_elements": [
+        "mensa",
+        "trasporto",
+        "CASH_HANDLING",
+        "GALLERIA",
+        "DIRETTIVO",
+        "CAPOSQUADRA",
+        "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI"
+      ],
+      "maximum_months": 36,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "164",
+          "section": "Art. 94 F, G, H Apprendistato professionalizzante",
+          "quote": "G) Retribuzione La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore. E.V.R. e percentuale per i riposi annui spettante al lavoratore inquadrato al 2° livello. Per il gruppo 1° e 2° l’applicazione delle percentuali sottoindicate è effettuata sul lavoratore inquadrato nel 3° livello. Gruppi I II III IV V VI VII VIII IX X sem. sem. sem. sem. sem. sem. sem. sem. sem. sem. 1° 74 76 79 79 86 86 91 91 96 96 2° 74 76 79 79 86 86 91 91 96 - 3° 74 76 79 79 86 86 91 96 - - [...] gli apprendisti operai del 1° gruppo saranno inquadrati nel 4° e 5° livello; • gli apprendisti operai del 2° gruppo saranno inquadrati nel 3° livello; • gli apprendisti operai del 3° e 4° gruppo saranno inquadrati nel 2° livello. Gli apprendisti impiegati, al conseguimento della qualifica, saranno inquadrati nel livello proprio della qualifica finale."
+        },
+        "transformation": "For the contracts signed from 1 April 2024 (letter S, PDF p. 169).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2024-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_3_operai",
+      "destination_levels": [
+        "2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.74"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.76"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 30,
+          "months_until": 36,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 36,
+          "months_until": 42,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 42,
+          "months_until": 48,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 48,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "reference_level": "2",
+      "categories": [
+        "operaio"
+      ],
+      "named_only": true,
+      "whole_elements": [
+        "mensa",
+        "trasporto",
+        "CASH_HANDLING",
+        "GALLERIA",
+        "DIRETTIVO",
+        "CAPOSQUADRA",
+        "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI"
+      ],
+      "maximum_months": 48,
+      "description": "Operai of the 3rd group: traditional works of medium professional content (muratore, verniciatore, imbianchino, pavimentatore, piastrellista, ...), 48 months.",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "164",
+          "section": "Art. 94 F, G, H Apprendistato professionalizzante",
+          "quote": "G) Retribuzione La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore. E.V.R. e percentuale per i riposi annui spettante al lavoratore inquadrato al 2° livello. Per il gruppo 1° e 2° l’applicazione delle percentuali sottoindicate è effettuata sul lavoratore inquadrato nel 3° livello. Gruppi I II III IV V VI VII VIII IX X sem. sem. sem. sem. sem. sem. sem. sem. sem. sem. 1° 74 76 79 79 86 86 91 91 96 96 2° 74 76 79 79 86 86 91 91 96 - 3° 74 76 79 79 86 86 91 96 - - [...] gli apprendisti operai del 1° gruppo saranno inquadrati nel 4° e 5° livello; • gli apprendisti operai del 2° gruppo saranno inquadrati nel 3° livello; • gli apprendisti operai del 3° e 4° gruppo saranno inquadrati nel 2° livello. Gli apprendisti impiegati, al conseguimento della qualifica, saranno inquadrati nel livello proprio della qualifica finale."
+        },
+        "transformation": "For the contracts signed from 1 April 2024 (letter S, PDF p. 169).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2024-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_3_impiegati",
+      "destination_levels": [
+        "2",
+        "3"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.74"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.76"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 30,
+          "months_until": 36,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 36,
+          "months_until": 42,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 42,
+          "months_until": 48,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 48,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "reference_level": "2",
+      "categories": [
+        "impiegato"
+      ],
+      "whole_elements": [
+        "mensa",
+        "trasporto",
+        "CASH_HANDLING",
+        "GALLERIA",
+        "DIRETTIVO",
+        "CAPOSQUADRA",
+        "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI"
+      ],
+      "maximum_months": 48,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "164",
+          "section": "Art. 94 F, G, H Apprendistato professionalizzante",
+          "quote": "G) Retribuzione La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore. E.V.R. e percentuale per i riposi annui spettante al lavoratore inquadrato al 2° livello. Per il gruppo 1° e 2° l’applicazione delle percentuali sottoindicate è effettuata sul lavoratore inquadrato nel 3° livello. Gruppi I II III IV V VI VII VIII IX X sem. sem. sem. sem. sem. sem. sem. sem. sem. sem. 1° 74 76 79 79 86 86 91 91 96 96 2° 74 76 79 79 86 86 91 91 96 - 3° 74 76 79 79 86 86 91 96 - - [...] gli apprendisti operai del 1° gruppo saranno inquadrati nel 4° e 5° livello; • gli apprendisti operai del 2° gruppo saranno inquadrati nel 3° livello; • gli apprendisti operai del 3° e 4° gruppo saranno inquadrati nel 2° livello. Gli apprendisti impiegati, al conseguimento della qualifica, saranno inquadrati nel livello proprio della qualifica finale."
+        },
+        "transformation": "For the contracts signed from 1 April 2024 (letter S, PDF p. 169).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2024-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_2_impiegati",
+      "destination_levels": [
+        "4",
+        "5"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.74"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.76"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 30,
+          "months_until": 36,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 36,
+          "months_until": 42,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 42,
+          "months_until": 48,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 48,
+          "months_until": 51,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 51,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "reference_level": "3",
+      "categories": [
+        "impiegato"
+      ],
+      "whole_elements": [
+        "mensa",
+        "trasporto",
+        "CASH_HANDLING",
+        "GALLERIA",
+        "DIRETTIVO",
+        "CAPOSQUADRA",
+        "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI"
+      ],
+      "maximum_months": 51,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "164",
+          "section": "Art. 94 F, G, H Apprendistato professionalizzante",
+          "quote": "G) Retribuzione La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore. E.V.R. e percentuale per i riposi annui spettante al lavoratore inquadrato al 2° livello. Per il gruppo 1° e 2° l’applicazione delle percentuali sottoindicate è effettuata sul lavoratore inquadrato nel 3° livello. Gruppi I II III IV V VI VII VIII IX X sem. sem. sem. sem. sem. sem. sem. sem. sem. sem. 1° 74 76 79 79 86 86 91 91 96 96 2° 74 76 79 79 86 86 91 91 96 - 3° 74 76 79 79 86 86 91 96 - - [...] gli apprendisti operai del 1° gruppo saranno inquadrati nel 4° e 5° livello; • gli apprendisti operai del 2° gruppo saranno inquadrati nel 3° livello; • gli apprendisti operai del 3° e 4° gruppo saranno inquadrati nel 2° livello. Gli apprendisti impiegati, al conseguimento della qualifica, saranno inquadrati nel livello proprio della qualifica finale."
+        },
+        "transformation": "For the contracts signed from 1 April 2024 (letter S, PDF p. 169).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2024-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "gruppo_1_impiegati",
+      "destination_levels": [
+        "6",
+        "7"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.74"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.76"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.79"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 30,
+          "months_until": 36,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 36,
+          "months_until": 42,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 42,
+          "months_until": 48,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 48,
+          "months_until": 54,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 54,
+          "months_until": 60,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 60,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "reference_level": "3",
+      "categories": [
+        "impiegato"
+      ],
+      "whole_elements": [
+        "mensa",
+        "trasporto",
+        "CASH_HANDLING",
+        "GALLERIA",
+        "DIRETTIVO",
+        "CAPOSQUADRA",
+        "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI"
+      ],
+      "maximum_months": 60,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "164",
+          "section": "Art. 94 F, G, H Apprendistato professionalizzante",
+          "quote": "G) Retribuzione La retribuzione dell’apprendista è determinata mediante l’applicazione delle percentuali sottoindicate sul minimo di paga, indennità di contingenza, indennità territoriale di settore. E.V.R. e percentuale per i riposi annui spettante al lavoratore inquadrato al 2° livello. Per il gruppo 1° e 2° l’applicazione delle percentuali sottoindicate è effettuata sul lavoratore inquadrato nel 3° livello. Gruppi I II III IV V VI VII VIII IX X sem. sem. sem. sem. sem. sem. sem. sem. sem. sem. 1° 74 76 79 79 86 86 91 91 96 96 2° 74 76 79 79 86 86 91 91 96 - 3° 74 76 79 79 86 86 91 96 - - [...] gli apprendisti operai del 1° gruppo saranno inquadrati nel 4° e 5° livello; • gli apprendisti operai del 2° gruppo saranno inquadrati nel 3° livello; • gli apprendisti operai del 3° e 4° gruppo saranno inquadrati nel 2° livello. Gli apprendisti impiegati, al conseguimento della qualifica, saranno inquadrati nel livello proprio della qualifica finale."
+        },
+        "transformation": "For the contracts signed from 1 April 2024 (letter S, PDF p. 169).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2024-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "specialistico_1sp",
+      "destination_levels": [
+        "4",
+        "5"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.78"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.78"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 30,
+          "months_until": 36,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 36,
+          "months_until": 42,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 42,
+          "months_until": 48,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 48,
+          "months_until": 54,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 54,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "reference_level": "3",
+      "categories": [
+        "operaio"
+      ],
+      "named_only": true,
+      "whole_elements": [
+        "mensa",
+        "trasporto",
+        "CASH_HANDLING",
+        "GALLERIA",
+        "DIRETTIVO",
+        "CAPOSQUADRA",
+        "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI"
+      ],
+      "maximum_months": 54,
+      "description": "Specialist apprenticeship of Art. 94 I, group 1 Sp, 54 months, with the training plan agreed with the Scuola Edile.",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "165",
+          "section": "Art. 94 I Apprendistato professionalizzante specialistico",
+          "quote": "gli apprendisti operai del 1° gruppo Sp (durata 54 mesi) saranno inquadrati nel 4°o 5° livello; • gli apprendisti operai del 2°gruppo Sp (durata 45 mesi) saranno inquadrati nel 3°o 4°livello; • gli apprendisti operai del 3°gruppo Sp (durata 42 mesi) saranno inquadrati nel 3° livello. Agli apprendisti assunti in base al presente articolo si applicheranno le percentuali retributive indicate nella tabella sottostante: Gruppi I anno II anno III anno VII sem. VIII sem. IX sem. 1 Sp 78 80 86 91 96 96 2 Sp 78 80 86 91 96 - 3 Sp 78 80 86 91 - -"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2024-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "specialistico_2sp",
+      "destination_levels": [
+        "3",
+        "4"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.78"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.78"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 30,
+          "months_until": 36,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 36,
+          "months_until": 42,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 42,
+          "months_until": 45,
+          "percentage": "0.96"
+        },
+        {
+          "months_from": 45,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "reference_level": "3",
+      "categories": [
+        "operaio"
+      ],
+      "named_only": true,
+      "whole_elements": [
+        "mensa",
+        "trasporto",
+        "CASH_HANDLING",
+        "GALLERIA",
+        "DIRETTIVO",
+        "CAPOSQUADRA",
+        "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI"
+      ],
+      "maximum_months": 45,
+      "description": "Specialist apprenticeship of Art. 94 I, group 2 Sp, 45 months.",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "165",
+          "section": "Art. 94 I Apprendistato professionalizzante specialistico",
+          "quote": "gli apprendisti operai del 1° gruppo Sp (durata 54 mesi) saranno inquadrati nel 4°o 5° livello; • gli apprendisti operai del 2°gruppo Sp (durata 45 mesi) saranno inquadrati nel 3°o 4°livello; • gli apprendisti operai del 3°gruppo Sp (durata 42 mesi) saranno inquadrati nel 3° livello. Agli apprendisti assunti in base al presente articolo si applicheranno le percentuali retributive indicate nella tabella sottostante: Gruppi I anno II anno III anno VII sem. VIII sem. IX sem. 1 Sp 78 80 86 91 96 96 2 Sp 78 80 86 91 96 - 3 Sp 78 80 86 91 - -"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2024-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "specialistico_3sp",
+      "destination_levels": [
+        "3"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.78"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.78"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 30,
+          "months_until": 36,
+          "percentage": "0.86"
+        },
+        {
+          "months_from": 36,
+          "months_until": 42,
+          "percentage": "0.91"
+        },
+        {
+          "months_from": 42,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "reference_level": "3",
+      "categories": [
+        "operaio"
+      ],
+      "named_only": true,
+      "whole_elements": [
+        "mensa",
+        "trasporto",
+        "CASH_HANDLING",
+        "GALLERIA",
+        "DIRETTIVO",
+        "CAPOSQUADRA",
+        "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI"
+      ],
+      "maximum_months": 42,
+      "description": "Specialist apprenticeship of Art. 94 I, group 3 Sp, 42 months.",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "165",
+          "section": "Art. 94 I Apprendistato professionalizzante specialistico",
+          "quote": "gli apprendisti operai del 1° gruppo Sp (durata 54 mesi) saranno inquadrati nel 4°o 5° livello; • gli apprendisti operai del 2°gruppo Sp (durata 45 mesi) saranno inquadrati nel 3°o 4°livello; • gli apprendisti operai del 3°gruppo Sp (durata 42 mesi) saranno inquadrati nel 3° livello. Agli apprendisti assunti in base al presente articolo si applicheranno le percentuali retributive indicate nella tabella sottostante: Gruppi I anno II anno III anno VII sem. VIII sem. IX sem. 1 Sp 78 80 86 91 96 96 2 Sp 78 80 86 91 96 - 3 Sp 78 80 86 91 - -"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2024-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "contratto_ante_aprile_2024_livello_2",
+      "destination_levels": [
+        "2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.75"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.85"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.87"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.95"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "whole_elements": [
+        "mensa",
+        "trasporto",
+        "CASH_HANDLING",
+        "GALLERIA",
+        "DIRETTIVO",
+        "CAPOSQUADRA",
+        "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI"
+      ],
+      "maximum_months": 24,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-f018-rinnovo-2014-11-12",
+            "title": "Verbale di accordo 12 novembre 2014, rinnovo del CCNL edilizia PMI Confapi Aniem (archivio CNEL)",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1265",
+            "published_on": "2014-11-12",
+            "sha256": "563e2858b8df0da7b4af50b29efaed77fe23d1ff7132f4c163a2b3e6c01f1e76"
+          },
+          "page": "30",
+          "section": "Art. 94 Apprendistato, Trattamento retributivo",
+          "quote": "Il trattamento economico dei lavoratori in apprendistato è determinato mediante l'applicazione delle percentuali secondo la tabella sotto riportata. Le percentuali sono calcolate sulla retribuzione del livello per il quale è finalizzato il relativo contratto ed in relazione alle diverse qualifiche da conseguire."
+        },
+        "transformation": "Contracts signed before 1 April 2024, which keep the earlier pay (CCNL of 15 April 2025, Art. 94 S, PDF p. 169). The table under the clause, read on the page image: level 2, 75, 85, 87 and 95% by semester; levels 3 to 7, 80, 83, 85, 87, 90 and 95%. At most 24 months for the level 2 and 36 for the others (PDF p. 29).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2014-11-12",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      },
+      "named_only": true,
+      "description": "Contratti di apprendistato professionalizzante stipulati prima del 1 aprile 2024: percentuali della retribuzione del livello di destinazione (Art. 94 del rinnovo 12 novembre 2014)."
+    },
+    {
+      "type": "percentage",
+      "name": "contratto_ante_aprile_2024",
+      "destination_levels": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "percentage": "0.83"
+        },
+        {
+          "months_from": 12,
+          "months_until": 18,
+          "percentage": "0.85"
+        },
+        {
+          "months_from": 18,
+          "months_until": 24,
+          "percentage": "0.87"
+        },
+        {
+          "months_from": 24,
+          "months_until": 30,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 30,
+          "months_until": 36,
+          "percentage": "0.95"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "1.00"
+        }
+      ],
+      "whole_elements": [
+        "mensa",
+        "trasporto",
+        "CASH_HANDLING",
+        "GALLERIA",
+        "DIRETTIVO",
+        "CAPOSQUADRA",
+        "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI"
+      ],
+      "maximum_months": 36,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-f018-rinnovo-2014-11-12",
+            "title": "Verbale di accordo 12 novembre 2014, rinnovo del CCNL edilizia PMI Confapi Aniem (archivio CNEL)",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1265",
+            "published_on": "2014-11-12",
+            "sha256": "563e2858b8df0da7b4af50b29efaed77fe23d1ff7132f4c163a2b3e6c01f1e76"
+          },
+          "page": "30",
+          "section": "Art. 94 Apprendistato, Trattamento retributivo",
+          "quote": "Il trattamento economico dei lavoratori in apprendistato è determinato mediante l'applicazione delle percentuali secondo la tabella sotto riportata. Le percentuali sono calcolate sulla retribuzione del livello per il quale è finalizzato il relativo contratto ed in relazione alle diverse qualifiche da conseguire."
+        },
+        "transformation": "Contracts signed before 1 April 2024, which keep the earlier pay (CCNL of 15 April 2025, Art. 94 S, PDF p. 169). The table under the clause, read on the page image: level 2, 75, 85, 87 and 95% by semester; levels 3 to 7, 80, 83, 85, 87, 90 and 95%. At most 24 months for the level 2 and 36 for the others (PDF p. 29).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2014-11-12",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      },
+      "named_only": true,
+      "description": "Contratti di apprendistato professionalizzante stipulati prima del 1 aprile 2024: percentuali della retribuzione del livello di destinazione (Art. 94 del rinnovo 12 novembre 2014)."
     }
   ],
   "levels": [
@@ -4447,6 +5690,209 @@
           "effective_from": "2025-04-15"
         }
       }
+    },
+    {
+      "code": "D1",
+      "order": 8,
+      "description": "Allegato A, lettera b) — custodi, guardiani, portinai, fattorini, uscieri e inservienti (art. 6): divisore 208",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2025-04-01",
+            "valid_until": "2027-03-01",
+            "value": "1177.28",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                  "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                  "published_on": "2025-04-15",
+                  "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+                },
+                "page": "32, 35, 187",
+                "section": "Allegato A, letter b); Art. 6; Art. 11",
+                "quote": "custodi, guardiani, portinai, fattorini, uscieri ed inservienti anche con alloggio nello stabilimento, nel cantiere, nel magazzino o nelle vicinanze degli stessi, approntato anche in baracche o simili, per i quali valgono i minimi di paga base oraria di cui alla lett. b) della medesima tabella. [...] b) custodi, guardiani, portinai, 5,66 6,05 [...] la retribuzione si determina dividendo per 208 i valori minimi mensili."
+              },
+              "transformation": "5.66 euro an hour from 1 April 2025 and 6.05 from 1 March 2027, over the divisor 208: 1,177.28 and 1,258.40 a month.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T05:09:08Z",
+                "effective_from": "2025-04-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T05:09:08Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": null,
+            "value": "1258.40",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                  "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                  "published_on": "2025-04-15",
+                  "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+                },
+                "page": "32, 35, 187",
+                "section": "Allegato A, letter b); Art. 6; Art. 11",
+                "quote": "custodi, guardiani, portinai, fattorini, uscieri ed inservienti anche con alloggio nello stabilimento, nel cantiere, nel magazzino o nelle vicinanze degli stessi, approntato anche in baracche o simili, per i quali valgono i minimi di paga base oraria di cui alla lett. b) della medesima tabella. [...] b) custodi, guardiani, portinai, 5,66 6,05 [...] la retribuzione si determina dividendo per 208 i valori minimi mensili."
+              },
+              "transformation": "5.66 euro an hour from 1 April 2025 and 6.05 from 1 March 2027, over the divisor 208: 1,177.28 and 1,258.40 a month.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T05:09:08Z",
+                "effective_from": "2025-04-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T05:09:08Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+              }
+            }
+          }
+        ]
+      },
+      "category": "operaio",
+      "fixed_allowances": [
+        {
+          "code": "CONTINGENZA",
+          "description": "Indennita' di contingenza — frozen since 1992 Protocol",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "513.46"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-aniem-armonizzato-15042025",
+                "title": "CCNL Edilizia CONFAPI ANIEM — Testo Armonizzato 15/04/2025",
+                "kind": "tabella_retributiva",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf"
+              },
+              "section": "Allegato tabella retributiva — colonna contingenza"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-09-18T00:00:00",
+              "verification_status": "verified",
+              "effective_from": "2025-04-15"
+            }
+          },
+          "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "EDR",
+          "description": "Elemento Distinto della Retribuzione — frozen at EUR 10.33 since 1994",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "10.33"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-aniem-armonizzato-15042025",
+                "title": "CCNL Edilizia CONFAPI ANIEM — Testo Armonizzato 15/04/2025",
+                "kind": "tabella_retributiva",
+                "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf"
+              },
+              "section": "Allegato tabella retributiva — colonna EDR"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-09-18T00:00:00",
+              "verification_status": "verified",
+              "effective_from": "2025-04-15"
+            }
+          },
+          "apprenticeship_pct_relevant": false
+        }
+      ],
+      "ladder": "discontinui",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "32, 35, 187",
+          "section": "Allegato A, letter b); Art. 6; Art. 11",
+          "quote": "custodi, guardiani, portinai, fattorini, uscieri ed inservienti anche con alloggio nello stabilimento, nel cantiere, nel magazzino o nelle vicinanze degli stessi, approntato anche in baracche o simili, per i quali valgono i minimi di paga base oraria di cui alla lett. b) della medesima tabella. [...] b) custodi, guardiani, portinai, 5,66 6,05 [...] la retribuzione si determina dividendo per 208 i valori minimi mensili."
+        },
+        "transformation": "5.66 euro an hour from 1 April 2025 and 6.05 from 1 March 2027, over the divisor 208: 1,177.28 and 1,258.40 a month.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2025-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      },
+      "hourly_divisor": {
+        "periods": [
+          {
+            "valid_from": "2025-04-01",
+            "valid_until": null,
+            "value": "208",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+                  "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+                  "kind": "associazione",
+                  "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+                  "published_on": "2025-04-15",
+                  "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+                },
+                "page": "35",
+                "section": "Art. 11 Minimi di paga",
+                "quote": "la retribuzione si determina dividendo per 208 i valori minimi mensili."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T05:09:08Z",
+                "effective_from": "2025-04-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T05:09:08Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+              }
+            }
+          }
+        ]
+      }
     }
   ],
   "ruleset": {
@@ -4456,7 +5902,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
     "verification_status": "verified",
-    "source_hash": "17ff36f18cf00c92fc1788b09e33f3e7fe5d6d13c0f8ce201b95f3cae5f9d3a1",
+    "source_hash": "0fed3d4a6c66ab4778a46e49771b739db62e418c552981bd14d915de7d7a831a",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -6454,7 +7900,16 @@
             "base": "pay",
             "divisor": "173",
             "excluded": [
-              "EDR"
+              "EDR",
+              "CAPOSQUADRA",
+              "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI",
+              "evr",
+              "mensa",
+              "trasporto",
+              "reperibilita",
+              "attrezzi",
+              "spostamenti",
+              "guida_pulmini"
             ],
             "day_trip_hour_rate": "0.10",
             "day_trip_hour_divisor": "173",
@@ -6472,22 +7927,25 @@
                 "published_on": "2025-04-15",
                 "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
               },
-              "page": "49-50, 67",
-              "section": "Art. 21 lett. A Trasferta (operai); Art. 33",
-              "quote": "L’operaio in servizio, comandato a prestare la propria opera in un cantiere diverso da quello per il quale è stato assunto e situato oltre i limiti territoriali stabiliti dall’accordo locale di cui all’art. 39, ha diritto a percepire una diaria del 10% da [...] calcolarsi sugli elementi della retribuzione di cui al punto 3 dell’art. 24 oltre al rimborso delle spese di viaggio. [...] In caso di pernottamento in luogo, l’operaio non ha diritto alla diaria di cui al 2° comma. [...] la retribuzione da prendere in considerazione agli effetti del trattamento di fine rapporto è costituita esclusivamente dai seguenti elementi:"
+              "page": "49, 50",
+              "section": "Art. 21 A) Trasferta (operai)",
+              "quote": "L’operaio in servizio, comandato a prestare la propria opera in un cantiere diverso da quello per il quale è stato assunto e situato oltre i limiti territoriali stabiliti dall’accordo locale di cui all’art. 39, ha diritto a percepire una diaria del 10% da [...] calcolarsi sugli elementi della retribuzione di cui al punto 3 dell’art. 24 oltre al rimborso delle spese di viaggio. [...] In caso di pernottamento in luogo, l’operaio non ha diritto alla diaria di cui al 2° comma."
             },
-            "transformation": "Operai: 10% of the Art. 24 point 3 elements (minimo, ex contingenza, indennità territoriale; not the EDR) over 173 for each hour worked on a day of trasferta without an overnight stay (TravelAllowanceEvent.worked_hours), nothing on a day with one, the board and lodging refunded. The text says 'diaria del 10%' of hourly elements without the unit: each hour worked, as for edilizia-artigianato-cna (maintainer decision of 2026-12-07, general criterion: worker-favourable reading). The caller states the trasferta only past the territorial limits of the local agreement and away from the comune of residence. Not in the TFR base, which Art. 33 lists 'esclusivamente'. The indennità di cantiere ferroviario (lett. B), the calcestruzzo rule and the indennità territoriale temporanea are not modelled apart.",
+            "transformation": "10% of the elements of Art. 24 point 3 over 173 for each hour worked away without a night there; the caller states the trasferta only past the limits of the local agreement and out of the comune of residence. DECLARED READING: the text gives no unit to the 'diaria del 10%' of the general rule, and writes 'per ogni ora di effettivo lavoro' for the ready-mixed concrete. Railway workers have the 15% in its place.",
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T05:09:08Z",
               "effective_from": "2025-04-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T05:09:08Z",
               "verification_status": "verified",
-              "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
+              "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
             }
-          }
+          },
+          "absorbing_roles": [
+            "armamento_ferroviario"
+          ]
         }
       },
       "provenance": {
@@ -6501,21 +7959,42 @@
             "published_on": "2025-04-15",
             "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
           },
-          "page": "90, 100",
-          "section": "Art. 56 Trasferta (impiegati); Art. 72",
-          "quote": "All’impiegato occasionalmente e temporaneamente comandato in missione per esigenze di servizio vanno rimborsate, entro i limiti della normalità, a piè di lista, le spese che lo stesso ha incontrate per trasporto, vitto e alloggio nel rispetto della tracciabilità prevista dalla normativa vigente. Inoltre, all’impiegato deve essere corrisposto: • nel caso di pernottamento fuori sede, una indennità giornaliera del quindici per cento sull’ammontare delle spese di soggiorno (spese di vitto e alloggio); • nel caso che non sia costretto a pernottare fuori sede e la missione si protragga per l’intera giornata, una indennità del quindici per cento sull’ammontare delle spese di vitto."
+          "page": "90, 91, 101",
+          "section": "Arts. 56, 57 and 72",
+          "quote": "nel caso di pernottamento fuori sede, una indennità giornaliera del quindici per cento sull’ammontare delle spese di soggiorno (spese di vitto e alloggio); • nel caso che non sia costretto a pernottare fuori sede e la missione si protragga per l’intera giornata, una indennità del quindici per cento sull’ammontare delle spese di vitto. [...] se senza familiari a carico: una indennità di trasferimento commisurata a mezza mensilità degli elementi di cui ai nn. 1, 2, 3, 4 e 5 dell’art. 45; • se con familiari a carico: una indennità di trasferimento commisurata a una mensilità degli elementi di cui ai nn. 1, 2, 3, 4 e 5 dell’art. 45. Verrà inoltre corrisposta dall’impresa una indennità supplementare pari all’importo di cinque giornate degli elementi di cui sopra per ogni componente il nucleo familiare che con lui si trasferisce. [...] la retribuzione valevole agli effetti del trattamento di fine rapporto è computata secondo il criterio indicato nel 2° comma del citato art. 2120 cod. civ.:"
         },
-        "transformation": "Impiegati and quadri: 15% of the board and lodging expenses of each day with an overnight stay, 15% of the board of a whole day without one, the expenses refunded at cost; a flat amount agreed in their place is stated by the caller. Not in the TFR base: Art. 72 lists the elements of the TFR and no indemnity of trasferta.",
+        "transformation": "15% of the board and lodging of a night away, 15% of the board of a whole day; a flat sum agreed in their place is stated by the caller. A transfer with a change of residence pays half a month of the elements 1 to 5 of Art. 45, a month with dependants, and five days of eight hours at 1/173 for each member of the family who moves; the 140.00 of the quadri counts (Art. 76). Not in the TFR list of Art. 72.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T21:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
           "effective_from": "2025-04-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T21:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
           "verification_status": "verified",
-          "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
         }
+      },
+      "relocation_months": {
+        "alone": "0.5",
+        "family": "1",
+        "excluded": [
+          "EDR",
+          "seniority",
+          "CASH_HANDLING",
+          "GALLERIA",
+          "DIRETTIVO",
+          "LAUREATO",
+          "DIPLOMATO",
+          "evr",
+          "mensa",
+          "trasporto",
+          "CAPOSQUADRA",
+          "CAPOSQUADRA_ARMAMENTO_PIU_GRUPPI"
+        ],
+        "superminimi": true,
+        "member_hours": "40",
+        "divisor": "173"
       }
     },
     "notice": {
@@ -6525,7 +8004,8 @@
             "1",
             "2",
             "3",
-            "4"
+            "4",
+            "D1"
           ],
           "categories": [
             "operaio"
@@ -6543,7 +8023,8 @@
             "1",
             "2",
             "3",
-            "4"
+            "4",
+            "D1"
           ],
           "categories": [
             "operaio"
@@ -6873,7 +8354,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-aniem-notice"
         }
-      }
+      },
+      "apprentice_end_by_level": true
     },
     "leave_rules_by_category": {
       "impiegato": {
@@ -7035,7 +8517,9 @@
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-leave"
             }
-          }
+          },
+          "ferie_in_tfr": false,
+          "permits_in_tfr": false
         },
         "permit_deadline": {
           "carry_until_month": 6,
@@ -7231,7 +8715,9 @@
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-edilizia-pmi-confapi-aniem-leave"
             }
-          }
+          },
+          "ferie_in_tfr": false,
+          "permits_in_tfr": false
         },
         "permit_deadline": {
           "carry_until_month": 6,
@@ -7406,7 +8892,384 @@
           }
         }
       }
-    }
+    },
+    "call_back": {
+      "day_hours": "2",
+      "night_hours": "3",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "90",
+          "section": "Art. 54 Lavoro straordinario, notturno e festivo (impiegati)",
+          "quote": "Qualora venga richiesta all’impiegato occasionalmente ed improvvisamente una prestazione straordinaria, dopo che questi abbia lasciato l’ufficio o il cantiere al termine del proprio orario normale di servizio, è dovuto, in aggiunta a quanto spettante per la prestazione straordinaria stessa, un trattamento economico pari a due ore di lavoro a regime normale se la prestazione viene effettuata in ore diurne ed a tre ore se la prestazione viene effettuata in ore notturne."
+        },
+        "transformation": "Two hours by day, three at night, at the hourly quota of the overtime without its premium; occasional, so out of the TFR.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2025-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "excluded",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "67, 101",
+          "section": "Arts. 33 and 72 Trattamento di fine rapporto",
+          "quote": "la retribuzione da prendere in considerazione agli effetti del trattamento di fine rapporto è costituita esclusivamente dai seguenti elementi: [...] la retribuzione valevole agli effetti del trattamento di fine rapporto è computata secondo il criterio indicato nel 2° comma del citato art. 2120 cod. civ.:"
+        },
+        "transformation": "Both lists are closed and name neither the overtime nor the premiums of Arts. 19 and 54.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2025-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      }
+    },
+    "piecework": {
+      "minimum_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": null,
+              "value": "0.08"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": null,
+              "value": "0.08"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": null,
+              "value": "0.08"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-04-01",
+              "valid_until": null,
+              "value": "0.08"
+            }
+          ]
+        }
+      },
+      "minimum_by_role": {
+        "concottimista": {
+          "1": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.05"
+              }
+            ]
+          },
+          "2": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.05"
+              }
+            ]
+          },
+          "3": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.05"
+              }
+            ]
+          },
+          "4": {
+            "periods": [
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": null,
+                "value": "0.05"
+              }
+            ]
+          }
+        }
+      },
+      "element": "utile_cottimo",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "37",
+          "section": "Art. 13 Lavoro a cottimo",
+          "quote": "Le tariffe di cottimo devono essere determinate in modo da garantire, ai lavoratori a cottimo, un utile non inferiore all’8% dei minimi di paga base ed ai concottimisti una maggior retribuzione non inferiore al 5% dei minimi di paga base."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2025-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      }
+    },
+    "paid_training": {
+      "apprentices_only": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "160",
+          "section": "Art. 93 Addestramento professionale",
+          "quote": "I corsi di formazione professionalizzante non obbligatori per Legge, svolti presso il sistema bilaterale edile, potranno essere effettuati anche nella giornata del sabato e le imprese saranno esonerate dal relativo versamento in Cassa Edile, nonché dal pagamento dello straordinario, fermo restando il riconoscimento della normale retribuzione."
+        },
+        "transformation": "The hours of a voluntary course of the bilateral bodies on a Saturday are paid at the hourly quota (TrainingHoursEvent), without the overtime premium and the percentages of the Edilcassa.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2025-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 3,
+        "part_time_proportional": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+              "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+              "published_on": "2025-04-15",
+              "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+            },
+            "page": "151",
+            "section": "Art. 92 Diritto allo studio",
+            "quote": "Il lavoratore potrà richiedere permessi retribuiti per un massimo di 150 ore in un triennio, usufruibili anche in un solo anno."
+          },
+          "transformation": "150 paid hours in three years, for a worker past the probation. DECLARED READING: a part time has them in proportion to his hours, as his other institutes (Art. 96).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T05:09:08Z",
+            "effective_from": "2025-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T05:09:08Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+          }
+        }
+      }
+    },
+    "probation_exit": {
+      "longest_months": 6,
+      "dismissal_only": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "84",
+          "section": "Art. 43 Periodo di prova (impiegati)",
+          "quote": "In caso di risoluzione del rapporto per volontà dell’impresa deve essere corrisposto all’impiegato il trattamento economico dovuto sino alla metà o alla fine del mese in corso, a seconda che la risoluzione avvenga entro la prima o la seconda quindicina del mese stesso."
+        },
+        "transformation": "Impiegati and quadri: a dismissal in the probation by the 15th is paid to the 15th, after it to the end of the month. DECLARED READING: a resignation is paid for the days served.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2025-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      }
+    },
+    "union_dues": {
+      "payments": 12,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+            "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+            "kind": "associazione",
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "published_on": "2025-04-15",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          },
+          "page": "102",
+          "section": "Art. 75 Quote sindacali (impiegati)",
+          "quote": "È in facoltà del singolo impiegato di autorizzare il proprio datore di lavoro, con delega individuale debitamente sottoscritta e a tempo determinato, ad operare sulla retribuzione trattenute di importo definito per contributi a favore delle Organizzazioni sindacali."
+        },
+        "transformation": "The delegation states the amount, which the caller gives (Employment.union_dues_amount): withheld with each of the twelve monthly pays.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T05:09:08Z",
+          "effective_from": "2025-04-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T05:09:08Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "D1"
+        ],
+        "hours": "3",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+              "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+              "published_on": "2025-04-15",
+              "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+            },
+            "page": "177",
+            "section": "Art. 100 Provvedimenti disciplinari",
+            "quote": "c) multa non superiore all’importo di 3 ore di retribuzione, costituita per gli impiegati dagli elementi di cui ai punti da 1) a 8), art. 44 e, per gli operai, dagli elementi di cui al punto 3), art. 24;"
+          },
+          "transformation": "Three hours of the hourly base of the CCNL, off the net pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T05:09:08Z",
+            "effective_from": "2025-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T05:09:08Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+          }
+        }
+      },
+      {
+        "levels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "D1"
+        ],
+        "hours": "3",
+        "unjustified_absence": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
+              "title": "Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+              "published_on": "2025-04-15",
+              "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+            },
+            "page": "176",
+            "section": "Art. 99 Assenze",
+            "quote": "ogni assenza ingiustificata è punita con una multa non superiore al 10% della retribuzione relativa alle ore di assenza e comunque nel limite di 3 ore di retribuzione."
+          },
+          "transformation": "The cap of three hours is checked; that of 10% of the pay of the hours of absence (0.8 of an hour for a day) binds below thirty hours and is left to the caller, who knows the hours.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T05:09:08Z",
+            "effective_from": "2025-04-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T05:09:08Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights"
+          }
+        }
+      }
+    ]
   },
   "verification": {
     "confidence": "unverified",
@@ -8151,6 +10014,47 @@
           "An illness in the probation was paid.",
           "An occupational disease was paid past the nine months of Art. 27.",
           "The marriage leave and the weather stops had no rule."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-edilizia-pmi-confapi-aniem-rights",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Trasferta, transfers, hardship, rail sites, higher duties, apprenticeship, custodians, call-back, piecework, notice, probation, TFR, study, fines and dues, read clause by clause on the text of 15 April 2025.",
+        "independence": "same_process",
+        "checked": [
+          "levels.7",
+          "parameters.hourly_pay.hardship",
+          "parameters.hourly_pay.higher_duties",
+          "parameters.hourly_pay.percentages",
+          "parameters.contractual_fund_contribution",
+          "apprenticeship",
+          "work_rules.travel_allowance",
+          "work_rules.call_back",
+          "work_rules.notice",
+          "work_rules.leave_rules_by_category",
+          "work_rules.supplement_tfr",
+          "work_rules.piecework",
+          "work_rules.paid_training",
+          "work_rules.study_permits",
+          "work_rules.probation_exit",
+          "work_rules.union_dues",
+          "work_rules.fine_caps",
+          "coverage.notes"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
+        "findings": [
+          "The operai of the groups 1 and 2 had no track of their own: one bound for level 3 took the pay of level 2 for 48 months.",
+          "The hardship, the rail site, the transfers, the piecework, the study leave, the fines and the dues had no rule.",
+          "The untaken leave paid at the end was in the TFR base.",
+          "The custodians of row b) had no level."
         ]
       }
     ],
