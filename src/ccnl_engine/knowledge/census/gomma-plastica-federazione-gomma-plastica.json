@@ -174,9 +174,14 @@
       "discriminant": "pay_components",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 19 c. 2 variant pay_components and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_rest_holiday_text.py::test_article_nineteen_pay_elements_enter_the_holiday_quota",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_rest_holiday_text.py::test_article_nineteen_seniority_enters_daily_pay",
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_piecework_text.py::test_eighty_percent_of_the_lost_profit_is_retained",
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_shift_average_text.py::test_the_yearly_average_in_the_thirteenth"
+      ],
+      "remediation": "Signed base Art. 19 c. 2, PDF p. 45: 'Ai fini del pagamento degli istituti del contratto che richiamano il presente articolo, gli elementi retributivi contrattuali da computare ove spettanti e le relative modalità di calcolo sono i seguenti: - elementi retributivi di cui al 1° comma del presente articolo; - cottimo di cui all'art. 22: media del mese precedente; - ad personam cottimo di cui all'art. 22, comma 22; - ad personam compenso sostitutivo del cottimo e di altri incentivi'. The same closed list includes the result substitute, regular shift average and individual shift supplement. Caller-stated individual elements must be eligible. At I: 1614.73 + 30 + 20 merits over 25 = EUR 66.59 daily; one biennial increment of 10.33 instead of merit yields EUR 66.20. The separate shift-average-on-ferie case remains open."
     },
     {
       "id": "base_salary_probation_termination",
