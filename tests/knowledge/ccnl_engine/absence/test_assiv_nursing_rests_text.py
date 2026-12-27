@@ -12,7 +12,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.events import LeaveHours, NursingRestEvent
-from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
+from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours, WorkerCategory
 from tests.knowledge.ccnl_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
@@ -37,3 +37,27 @@ def test_first_year_daily_rests_are_advanced_at_whole_pay() -> None:
     assert decision.inputs["indemnity"] == Decimal("84.91")
     assert decision.inputs["integration"] == Decimal(0)
     assert result.period_gross == Decimal("1553.79")  # base plus INPS advance
+
+
+def test_a_four_hour_shift_has_only_one_paid_nursing_rest_hour() -> None:
+    """2023 p. 42: under six daily hours there is one rest, not two.
+
+    At half time, the monthly minimum is EUR 734.44; an hour is
+    EUR 1,468.88 / 173 = EUR 8.49, both deducted and advanced by INPS.
+    """
+    result = commercio_run(
+        NursingRestEvent(
+            (LeaveHours(date(2026, 4, 6), Decimal(1)),),
+            date(2026, 1, 1),
+        ),
+        month=4,
+        ccnl_id="vigilanza-privata-assiv",
+        level_code="4",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+        weekly_hours=WeeklyHours(Decimal(20)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+    )
+    (decision,) = (d for d in result.decisions if d.capability == "nursing_rests")
+    assert decision.inputs["deduction"] == Decimal("8.49")
+    assert decision.inputs["indemnity"] == Decimal("8.49")

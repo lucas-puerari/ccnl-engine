@@ -278,7 +278,7 @@
       },
       {
         "kind": "info",
-        "text": "NURSING REST (signed 2023 renewal PDF p. 42, Articolo ... - Riposi giornalieri, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e): \"Per detti riposi, è dovuta dall'INPS un'indennità pari all'intero ammontare della retribuzione relativa ai riposi medesimi. L'indennità è anticipata dal datore di lavoro.\" Transformation: In the first year, the employer advances the full pay for daily nursing rest hours and offsets the wage deduction with the INPS indemnity. At level 4 April 2026 ten hours are EUR 84.91 in each direction; the payroll gross includes the advance separately."
+        "text": "NURSING REST (signed 2023 renewal PDF p. 42, Articolo ... - Riposi giornalieri, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e): \"Il riposo è uno solo quando l'orario giornaliero di lavoro è inferiore a sei ore.\" \"Per detti riposi, è dovuta dall'INPS un'indennità pari all'intero ammontare della retribuzione relativa ai riposi medesimi. L'indennità è anticipata dal datore di lavoro.\" Transformation: In the first year, the employer advances the full pay for daily nursing rest hours and offsets the wage deduction with the INPS indemnity. At level 4 April 2026 ten hours are EUR 84.91 in each direction; the payroll gross includes the advance separately. On a four-hour shift one hour is EUR 8.49 deducted and advanced, not two."
       }
     ]
   },
@@ -1197,7 +1197,8 @@
           }
         ],
         "findings": [
-          "Ten hours at level 4 April 2026 deduct EUR 84.91 and advance the same amount from INPS; the employer does not bear the indemnity."
+          "Ten hours at level 4 April 2026 deduct EUR 84.91 and advance the same amount from INPS; the employer does not bear the indemnity.",
+          "The same p. 42 limits short shifts under six hours to one nursing rest hour; at half time level 4, April 2026, EUR 8.49 is advanced for that hour."
         ],
         "outcome": "confirmed"
       }
@@ -3231,7 +3232,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "f00f3255e9624f3ec21a7cb45c69b0afd2934686baa88f079ef7202cdd380fbf",
+    "source_hash": "1ec634f749426d3a06c10c4d562801e95eb8121c1cab26691d518a31d543e23c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

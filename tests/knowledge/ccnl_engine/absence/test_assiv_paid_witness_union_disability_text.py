@@ -27,7 +27,9 @@ pytestmark = pytest.mark.census("vigilanza-privata-assiv")
         pytest.param("union-assembly", "2", None, "16.98", id="union-assembly"),
         pytest.param("prenatal-visit", "2", None, "16.98", id="prenatal-visit"),
         pytest.param("disabled-relative", "24", 3, "169.49", id="disabled-relative"),
-        pytest.param("disabled-worker-hourly", "2", None, "16.98", id="disabled-worker-hourly"),
+        pytest.param(
+            "disabled-worker-hourly", "2", None, "16.98", id="disabled-worker-hourly"
+        ),
     ],
 )
 def test_authorised_paid_time_keeps_the_month_whole(
@@ -52,8 +54,11 @@ def test_authorised_paid_time_keeps_the_month_whole(
         **fields,  # type: ignore[arg-type]
     )
     assert leave in {
-        "court-witness", "union-assembly", "prenatal-visit",
-        "disabled-relative", "disabled-worker-hourly",
+        "court-witness",
+        "union-assembly",
+        "prenatal-visit",
+        "disabled-relative",
+        "disabled-worker-hourly",
     }
     assert paid.period_gross == Decimal("1468.88")
     assert paid.unpaid_absence_deduction == 0

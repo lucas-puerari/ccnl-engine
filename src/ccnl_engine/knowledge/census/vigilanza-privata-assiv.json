@@ -779,7 +779,8 @@
       "calculation": "Advance the INPS full-pay indemnity for authorised first-year daily nursing rests, offsetting wage deduction.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_nursing_rests_text.py::test_first_year_daily_rests_are_advanced_at_whole_pay"
+        "tests/knowledge/ccnl_engine/absence/test_assiv_nursing_rests_text.py::test_first_year_daily_rests_are_advanced_at_whole_pay",
+        "tests/knowledge/ccnl_engine/absence/test_assiv_nursing_rests_text.py::test_a_four_hour_shift_has_only_one_paid_nursing_rest_hour"
       ],
       "remediation": "Recheck the signed renewal and the ten-hour advance test if the rest changes.",
       "origin": "text",
