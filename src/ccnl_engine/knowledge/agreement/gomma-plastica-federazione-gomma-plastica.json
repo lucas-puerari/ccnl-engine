@@ -657,6 +657,28 @@
           "Replaced an unsourced seniority provenance and a derived Q allowance provenance with signed clauses; Q allowance is also in the Art. 19 and 57 lists."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-fine-and-night",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared at 2026-12-27T13:49:20+01:00 against signed base Arts. 2, 4, 12, 52; PDF pp. 24, 27-28, 37, 83.",
+        "checked": [
+          "work_rules.fine_caps",
+          "work_rules.time_supplements.supplement_bands[GP_NOTTURNO_OPERAI,GP_NOTTURNO_IMPIEGATI]"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Three-hour fine cap; three-day suspension; non-shift night rates by group. Fixed-term comporto and manual job placement do not themselves create additional wages."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -3739,7 +3761,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "c768729ff1cc594e7a3bdd6d9686f4e7042a32a32d963db62a89894a249f08f0",
+    "source_hash": "27c8131dabcfd91268e84fe46588de7efc88b3ed9ffcafeb092b9ff9eb657dae",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6132,6 +6154,49 @@
           }
         }
       }
-    }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "I",
+          "H",
+          "G",
+          "F",
+          "E",
+          "D",
+          "C",
+          "B",
+          "A",
+          "Q"
+        ],
+        "hours": "3",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b371-138012",
+              "title": "Signed rubber, cables and plastics industry agreement, CNEL 138012",
+              "kind": "cnel",
+              "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+              "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+            },
+            "page": "83",
+            "section": "Art. 52 c. 1 letters c-d",
+            "quote": "c) multa fino all'importo di 3 ore di paga; d) sospensione dal lavoro fino a 3 giorni."
+          },
+          "transformation": "The maximum fine is three hourly quotas of normal pay (monthly pay / 173). A three-day disciplinary suspension is a separate unpaid absence, not three hours of fine.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T13:49:20+01:00",
+            "effective_from": "2020-09-16",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T13:49:20+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-rubber-fine-and-night"
+          }
+        }
+      }
+    ]
   }
 }

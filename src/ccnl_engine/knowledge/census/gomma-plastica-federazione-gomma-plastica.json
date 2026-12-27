@@ -329,9 +329,11 @@
       "discriminant": "fine_suspension",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 52 c. 1 variant fine_suspension and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_discipline_night_text.py::test_fine_at_three_hours_and_three_days_suspension"
+      ],
+      "remediation": "Signed base Art. 52 c. 1, PDF p. 83; tested the signed rates and caps."
     },
     {
       "id": "domestic_violence_leave_extra_two_months",
@@ -479,9 +481,11 @@
       "discriminant": "categories",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/ccnl_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_discipline_night_text.py::test_non_shift_night_categories"
+      ],
+      "remediation": "Signed base Art. 12 cc. 2, 4, PDF p. 37; tested the signed rates and caps."
     },
     {
       "id": "night_work_continuous_cycle",
@@ -1079,9 +1083,9 @@
       "discriminant": "fixed_term_comporto",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "sickness",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 2 c. 26 for sickness_fixed_term_comporto with variant-specific calculation and collected pytest test."
+      "remediation": "Signed base Art. 2 c. 26, PDF p. 24: \"il periodo di conservazione del posto per malattia e infortunio, non sul lavoro per i lavoratori con contratto a tempo determinato non in prova, è pari a un quarto della durata del contratto, fino a un massimo di 6 mesi di comporto.\" This sets job protection and does not specify another amount of monthly sick pay; the sickness-pay rule is separately inventoried under Art. 39. Employment termination requires the actual fixed-term contract end, not a fictional paid absence."
     },
     {
       "id": "sickness_impiegati_quadri",
@@ -1404,9 +1408,9 @@
       "discriminant": "qualification group and classification",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels[*].category",
       "calculation": "worker_category",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check group 2 qualifiche speciali separately from impiegati and operai and collect group-specific tests."
+      "remediation": "Signed base Art. 4 par. C, PDF pp. 27-28: \"GRUPPO 2) Qualifica speciale: — area commerciale/logistica: c2 — area produzione: C2-E2 — area qualità: c2\". This classifies a worker by job and functional area; it does not prescribe an additional pay item. The caller supplies the actual worker category and level; its pay follows the level and the applicable category rules. The 2025 renewal Art. 4, PDF pp. 24 and 39-44 amends classification tables; their OCR is unreliable, so no automatic job placement is inferred."
     },
     {
       "id": "working_hours_shift_17_18_21",
