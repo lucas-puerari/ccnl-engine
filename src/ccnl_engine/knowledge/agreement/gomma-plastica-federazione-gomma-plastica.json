@@ -2373,6 +2373,22 @@
           "Art. 27 applies only to Gruppo 1 and requires both no lodging and no adequate public transport to the centres, the nearest centre at least 5 km away, and no employer transport. Corrected the incomplete census sentence. No nationally fixed euro amount: at D EUR 2,162.08 basic monthly pay before and after; a hypothetical locally agreed EUR 50 indemnity yields EUR 2,212.08 only on proof of every condition, not automatically."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-protection-path-leave",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read complete signed renewal 2025 section E pp. 9–10 at 2026-12-27T18:52:32+01:00; settle 2-notes-and-rows 18 only, not the separate cumulative-month question in row 19.",
+        "checked": [
+          "census.domestic_violence_leave_extra_three_months"
+        ],
+        "sources": [],
+        "findings": [
+          "The three additional paid months require a woman in the statutory protection path who requests them from the employer; the old sentence omitted both conditions. At D the retained minimum during one qualifying month is EUR 2,162.08 before and after; without the statutory path or a request this additional paid-leave entitlement is EUR 0, not EUR 2,162.08. This is clear text, not a declared reading."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -6788,7 +6804,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "cdd1b4be724669862a618cf6639fc00ad1f49aef82b35493c6449f18b552e304",
+    "source_hash": "ddd5ceaa664989dd6bd7f49c14c180cc1772a814dae95c740ad532ae4826b7ff",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

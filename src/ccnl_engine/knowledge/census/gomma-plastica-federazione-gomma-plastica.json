@@ -422,7 +422,7 @@
       "calculation": "domestic_violence_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Signed 2025 renewal, PDF p. 10: \"diritto ad astenersi dal lavoro per motivi connessi al percorso di protezione per un periodo retribuito ulteriore di tre mesi\". No extra amount on top of the ordinary monthly pay: this is paid time away, not a second payment. The existing monthly pay must be continued for all three extra months."
+      "remediation": "Signed 2025 renewal, PDF pp. 9-10: \"Alle lavoratrici inserite nei percorsi di protezione relativi alla violenza di genere di cui all'art. 24, primo comma, del D.Lgs. n. 80/2015, saranno riconosciute, qualora ne facciano richiesta al proprio datore di lavoro\" the measures including \"diritto ad astenersi dal lavoro per motivi connessi al percorso di protezione per un periodo retribuito ulteriore di tre mesi\". Only a worker in the specified protection path who requests the leave qualifies; these are paid months, not additional pay on top of wages. At D the January 2026 minimum of EUR 2,162.08 is preserved per eligible month, not paid twice."
     },
     {
       "id": "domestic_violence_leave_extra_two_months",
