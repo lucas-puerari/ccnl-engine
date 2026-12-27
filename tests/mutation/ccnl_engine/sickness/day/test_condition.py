@@ -7,14 +7,20 @@ fabbricati art. 106).
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
+from typing import Literal
 
 import pytest
 
 from ccnl_engine.sickness.cumulation.rules import CcnlDay
 from ccnl_engine.sickness.cumulation.worker import SicknessWorker
-from ccnl_engine.sickness.day.condition import day_conditions
+from ccnl_engine.sickness.day.condition import (
+    day_conditions,
+    in_probation,
+    starts_after_probation,
+)
 from ccnl_engine.sickness.day.models import SickPayRules
 from ccnl_engine.sickness.day.rules import classify_days
 from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
@@ -72,6 +78,32 @@ def test_the_probation_holds_with_the_service_done() -> None:
     assert day_conditions(trial, _WITHIN, after, hospital=True) == (False, _STAY)
     alone = _rules(probation=_MONDAY)
     assert day_conditions(alone, _WITHIN, _MONDAY, hospital=True) == (True, _ZERO)
+
+
+@pytest.mark.parametrize(
+    ("scope", "apprentice", "reached"),
+    [
+        (True, False, True),
+        (True, True, True),
+        ("apprentices", True, True),
+        ("apprentices", False, False),
+        (False, True, False),
+    ],
+)
+def test_whom_the_probation_reaches(
+    scope: bool | Literal["apprentices"], apprentice: bool, reached: bool
+) -> None:
+    """UNEBA art. 22 names the apprentices alone."""
+    rules = _rules(probation=_MONDAY)
+    rules = replace(
+        rules,
+        ccnl=rules.ccnl.model_copy(update={"after_probation": scope}),
+        worker=replace(rules.worker, apprentice=apprentice),
+    )
+
+    assert starts_after_probation(rules) is reached
+    assert in_probation(rules, _MONDAY) is reached
+    assert in_probation(rules, _MONDAY + timedelta(days=1)) is False
 
 
 def test_no_share_off_a_stay_or_past_the_comporto() -> None:

@@ -131,6 +131,24 @@ def test_a_ccnl_without_the_price_asks_for_it() -> None:
         _ccnl_price(None, "meal", _DAY)
 
 
+@pytest.mark.census("uneba-uneba")
+def test_a_month_of_lodging() -> None:
+    """UNEBA art. 49: 23.00 a month; a price of the firm stands in for it."""
+    ccnl = "uneba-uneba"
+    board = _run(ccnl, BoardTakenEvent(_DAY, lodging_months=1))
+    (decision,) = [d for d in board.decisions if d.capability == "board_price"]
+
+    assert _withheld(board) == Decimal("23.00")
+    assert decision.inputs == {
+        "lodging_months": Decimal(1),
+        "lodging_month_price": Decimal("23.00"),
+    }
+    agreed = BoardTakenEvent(_DAY, lodging_months=1, lodging_month_price=Decimal(30))
+    assert _withheld(_run(ccnl, agreed)) == Decimal("30.00")
+    with pytest.raises(InvalidInputError, match="no price of a lodging month"):
+        _run("turismo-federalberghi", BoardTakenEvent(_DAY, lodging_months=1))
+
+
 def test_a_price_before_the_series_is_missing() -> None:
     """The Turismo series starts on 1 July 2024."""
     with pytest.raises(InvalidInputError, match="2024-06-30"):
@@ -142,6 +160,11 @@ def test_a_price_before_the_series_is_missing() -> None:
     [
         ({}, "BoardTakenEvent"),
         ({"meals": -1}, "BoardTakenEvent.meals"),
+        ({"lodging_months": -1}, "BoardTakenEvent.lodging_months"),
+        (
+            {"lodging_months": 1, "lodging_month_price": Decimal(0)},
+            "BoardTakenEvent.lodging_month_price",
+        ),
         ({"meals": 1, "meal_price": Decimal(0)}, "BoardTakenEvent.meal_price"),
         (
             {"breakfasts": 1, "breakfast_price": Decimal(-1)},

@@ -382,6 +382,73 @@
           "The OSS apprentice of level 4 has the 18 months of the profile, not 24.",
           "Table B of the CCNL 2017-2019 plus the increases gives the Tabella A of every level: 70.00 at 4S."
         ]
+      },
+      {
+        "id": "2026-12-27-ai-uneba-uneba-hours-and-leave",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Working time and leave on the text layer of the signed text: art. 21 G and H (PDF pp. 32-33), art. 35 (p. 44), art. 42 (p. 52), arts. 50 to 57 (pp. 57-63), art. 66 (pp. 72-73), art. 71 (p. 77), art. 76 (pp. 81-82). Art. 52 compared with the text of 2017-2019 and with that of 2010-2012.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.absence_rules",
+          "work_rules.leave_rules",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.standby_rules",
+          "work_rules.late_tfr_interest",
+          "work_rules.study_permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+          },
+          {
+            "url": "https://www.uneba.org/wp-content/uploads/2021/10/CONTRATTO-UNEBA-TESTO-UFFICIALE.pdf",
+            "sha256": "c3e95f87c3de20b0aceec1b2dad227efa509bfe40da4eb97fee78c1c844c812d"
+          }
+        ],
+        "findings": [
+          "The file had none of the part-time premiums, no pay for a worked holiday without rest, no ROL, no payment of the leave left at the end and no bank of hours: a run asked for them stopped or paid nothing.",
+          "A holiday on a weekly rest day other than the Sunday paid nothing.",
+          "The premium of a banked overtime hour is read as that of art. 52, against a reference of the text to art. 53."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-uneba-uneba-absences-end-funds",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 12, 22 (sickness of apprentices), 49, 58, 61, 62, 72, 73, 78 and Allegato 7",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.military_recall",
+          "work_rules.insured_absence.parental_none",
+          "work_rules.sickness_rules",
+          "work_rules.parental_hourly",
+          "work_rules.travel_allowance",
+          "work_rules.notice",
+          "work_rules.fine_caps",
+          "work_rules.union_dues",
+          "work_rules.board_prices",
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+          }
+        ],
+        "findings": [
+          "The top-up of a sickness follows the indemnity of INPS: it stopped with the 180th day of an illness over two years and went on when INPS denied the days.",
+          "The notice, the hourly parental leave and the diaria are read again on the text in force: no value changes.",
+          "No pension fund is recorded: art. 79 (PDF pp. 83-84) owes the 1.05% only to a fund the parties have still to choose."
+        ]
       }
     ]
   },
@@ -801,7 +868,90 @@
           "review_id": "2026-12-27-ai-uneba-uneba-pay-clauses"
         }
       }
-    }
+    },
+    "health_funds": [
+      {
+        "code": "sanita_uneba",
+        "description": "Assistenza sanitaria integrativa, art. 78",
+        "minimum_fixed_term_months": 3,
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2014-04-01",
+                "valid_until": "2020-07-01",
+                "value": "5.00"
+              },
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2026-01-01",
+                "value": "6.00"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "8.00"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "employee_deductible": true,
+        "solidarity_rate": "0.1",
+        "alternative": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "21.00"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_tfr": true,
+        "alternative_scaled": false,
+        "alternative_in_pay": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-uneba-2023-2025",
+              "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+              "kind": "associazione",
+              "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+              "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+            },
+            "page": "83",
+            "section": "Art. 78 - Assistenza Sanitaria Integrativa",
+            "quote": "- 5 (cinque) euro mensili per 14 (quattordici) mensilità (a luglio e dicembre versamento doppio) per ogni dipendente iscritto; [...] - a far data dal 01.07.2020 viene istituito un contributo aggiuntivo pari ad € 2,00 mensili per quattordici mensilità così ripartiti € 1,00 a carico del datore di lavoro € 1,00 a carico del lavoratore. A decorrere dal 1° gennaio 2026, detto contributo viene implementato nella misura di € 2,00 a carico del datore di lavoro. [...] Per i lavoratori assunti con contratto a tempo determinato nessun versamento sarà dovuto per i contratti di durata inferiore ai tre mesi, comprese eventuali proroghe; [...] un elemento distinto della retribuzione di importo pari ad euro 21 lordi che non subirà alcun proporzionamento anche in caso di part time, da corrispondere per 14 mensilità in aggiunta alla retribuzione di fatto"
+          },
+          "transformation": "For fourteen payments, the same for a part time. DECLARED READINGS: from 2026 the 2.00 euro are added to the 6.00 of the employer, 8.00 a month; if they took the place of its 1.00 they would be 7.00, 14.00 a year less, and the worker pays 1.00 either way. The element of who is not enrolled, 21.00 from 2025, is in the direct and the indirect pay (\"avrà incidenza sia sulla retribuzione diretta che indiretta\"), so in the hourly pay, the extra months and the TFR: 21.00 x 14 = 294.00 a year and 1.81 a month of TFR quota with its ratei. It is not due when the worker refuses to enrol: the employer names the fund. INPS solidarity 10% on the share of the employer (L. 166/1991 art. 9-bis).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T08:03:30Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T08:03:30Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-uneba-uneba-absences-end-funds"
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -2966,7 +3116,7 @@
     "effective_until": null,
     "source": "https://www.uneba.org/wp-content/uploads/2025/01/contratto-uneba-2025-testo-firmato.pdf",
     "verification_status": "unverified",
-    "source_hash": "5805c20b85fc2d04811f07b16b68b6afc98aaa18db9a3b1d30eccf65d012651e",
+    "source_hash": "5f1460e407cb83bd65d933f825fe25d914c8cf8df8dba0b46d606ef5eedcf50a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3149,32 +3299,163 @@
               "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Lavoro supplementare del part time (art. 21 G)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.36"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "32",
+              "section": "Art. 21 - Rapporti a tempo parziale, lett. G",
+              "quote": "saranno compensate con quote orarie ordinarie maggiorate di una percentuale pari al 36%. Tale percentuale è comprensiva della quota per rateo ferie, tredicesima, quattordicesima e trattamento di fine rapporto."
+            },
+            "transformation": "The hour and 36% for the hours beyond the part time up to the full time. The 36% holds the shares of ferie, 13th, 14th and TFR, so the pay is in no TFR base.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:53:50Z",
+              "effective_from": "2025-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:53:50Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Clausola elastica: ore spostate (art. 21 H)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.06"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "33",
+              "section": "Art. 21 - Rapporti a tempo parziale, lett. H",
+              "quote": "applicando la maggiorazione del 6% sulla retribuzione oraria per le ore di effettivo spostamento della collocazione della prestazione lavorativa e applicando la maggiorazione complessiva del 36% sulla retribuzione oraria per le ore di effettivo aumento della durata della prestazione lavorativa."
+            },
+            "transformation": "Hours moved at the request of the employer: 6% of the hour, the month paying the hour itself. Not owed for a part time on a rota or for a rota changed in advance.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:53:50Z",
+              "effective_from": "2025-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:53:50Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO",
+          "description": "Clausola elastica: ore aggiunte (art. 21 H)",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.36"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "33",
+              "section": "Art. 21 - Rapporti a tempo parziale, lett. H",
+              "quote": "applicando la maggiorazione del 6% sulla retribuzione oraria per le ore di effettivo spostamento della collocazione della prestazione lavorativa e applicando la maggiorazione complessiva del 36% sulla retribuzione oraria per le ore di effettivo aumento della durata della prestazione lavorativa."
+            },
+            "transformation": "Hours added at the request of the employer: the hour and 36%. \"Complessiva\" is read as the \"comprensiva\" of the supplementary hours (letter G): out of the TFR base. DECLARED READING; in the base ten hours at level 4S would add 9.48 to the TFR.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:53:50Z",
+              "effective_from": "2025-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:53:50Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+            }
+          }
         }
       ],
       "hourly_base_provenance": {
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "tps-www-uneba-org-wp-content-uploads-2021-10-contratto-uneba-testo-ufficiale-pdf",
-            "title": "CONTRATTO UNEBA TESTO UFFICIALE",
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
             "kind": "associazione",
-            "url": "https://www.uneba.org/wp-content/uploads/2021/10/CONTRATTO-UNEBA-TESTO-UFFICIALE.pdf",
-            "sha256": "c3e95f87c3de20b0aceec1b2dad227efa509bfe40da4eb97fee78c1c844c812d"
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
           },
-          "page": "50",
-          "section": "Art. 42, commi 1-3",
-          "quote": "Gli elementi che concorrono a formare la retribuzione mensile globale della lavoratrice e dei lavoratore sono i seguenti: a) minimo retributivo mensile conglobato nazionale del livello di inquadramento; b) eventuali scatti di anzianità; c) eventuali superminimi e/o assegni <ad personam>; d) indennità di funzione e) altre indennità previste dal presente C.C.N.L. L’importo giornaliero della retribuzione si ottiene dividendo per 26 l’importo mensile. L’importo orario della retribuzione si ottiene dividendo l’importo mensile per 164."
+          "page": "52",
+          "section": "Art. 42 - Elementi della retribuzione",
+          "quote": "L’importo orario della retribuzione si ottiene dividendo l’importo mensile per 164."
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "transformation": "The hour of arts. 21, 52 and 53 is the whole monthly pay of art. 42 over 164: minimo, increments, superminimi and assegni ad personam, function allowance and the other allowances of the contract.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-15T00:00:00Z",
-          "effective_from": "2026-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T00:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T07:53:50Z",
+          "effective_from": "2025-01-24",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T07:53:50Z",
           "verification_status": "verified",
-          "review_id": "2026-11-15-ai-uneba-uneba-time-supplements"
+          "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
         }
       },
       "supplement_bands": [
@@ -3196,28 +3477,29 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tps-www-uneba-org-wp-content-uploads-2021-10-contratto-uneba-testo-ufficiale-pdf",
-                "title": "CONTRATTO UNEBA TESTO UFFICIALE",
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
                 "kind": "associazione",
-                "url": "https://www.uneba.org/wp-content/uploads/2021/10/CONTRATTO-UNEBA-TESTO-UFFICIALE.pdf",
-                "sha256": "c3e95f87c3de20b0aceec1b2dad227efa509bfe40da4eb97fee78c1c844c812d"
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
               },
-              "page": "58",
-              "section": "Art. 53, commi 1-3",
-              "quote": "In aggiunta alla normale retribuzione spettante alla lavoratrice ed al lavoratore competono le seguenti maggiorazioni: a) Servizio ordinario notturno in turno 20% b) Servizio ordinario notturno non programmato 25% c) Servizio ordinario domenicale e/o festivo 15% d) Servizio ordinario festivo-notturno 25% Le diverse maggiorazioni non sono cumulabili tra loro. È considerato lavoro ordinario notturno quello effettuato dalle ore 22 alle ore 6."
+              "page": "60",
+              "section": "Art. 53 - Lavoro ordinario notturno e festivo",
+              "quote": "In aggiunta alla normale retribuzione spettante alla lavoratrice ed al lavoratore competono le seguenti maggiorazioni: [...] a) Servizio ordinario notturno in turno 20%"
             },
-            "transformation": "Servizio ordinario notturno in turno (22–6).",
+            "transformation": "Ordinary hours between 22 and 6 of a planned rota: 20%.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2017-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:53:50Z",
+              "effective_from": "2025-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:53:50Z",
               "verification_status": "verified",
-              "review_id": "2026-11-15-ai-uneba-uneba-time-supplements"
+              "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
             }
-          }
+          },
+          "sunday_apart": true
         },
         {
           "code": "U_NIGHT_1",
@@ -3237,28 +3519,29 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tps-www-uneba-org-wp-content-uploads-2021-10-contratto-uneba-testo-ufficiale-pdf",
-                "title": "CONTRATTO UNEBA TESTO UFFICIALE",
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
                 "kind": "associazione",
-                "url": "https://www.uneba.org/wp-content/uploads/2021/10/CONTRATTO-UNEBA-TESTO-UFFICIALE.pdf",
-                "sha256": "c3e95f87c3de20b0aceec1b2dad227efa509bfe40da4eb97fee78c1c844c812d"
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
               },
-              "page": "58",
-              "section": "Art. 53, commi 1-3",
-              "quote": "In aggiunta alla normale retribuzione spettante alla lavoratrice ed al lavoratore competono le seguenti maggiorazioni: a) Servizio ordinario notturno in turno 20% b) Servizio ordinario notturno non programmato 25% c) Servizio ordinario domenicale e/o festivo 15% d) Servizio ordinario festivo-notturno 25% Le diverse maggiorazioni non sono cumulabili tra loro. È considerato lavoro ordinario notturno quello effettuato dalle ore 22 alle ore 6."
+              "page": "60",
+              "section": "Art. 53 - Lavoro ordinario notturno e festivo",
+              "quote": "In aggiunta alla normale retribuzione spettante alla lavoratrice ed al lavoratore competono le seguenti maggiorazioni: [...] b) Servizio ordinario notturno non programmato 25%"
             },
-            "transformation": "Servizio ordinario notturno non programmato (22–6); non è straordinario.",
+            "transformation": "Ordinary hours between 22 and 6 outside a planned rota: 25%.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2017-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:53:50Z",
+              "effective_from": "2025-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:53:50Z",
               "verification_status": "verified",
-              "review_id": "2026-11-15-ai-uneba-uneba-time-supplements"
+              "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
             }
-          }
+          },
+          "sunday_apart": true
         },
         {
           "code": "U_SUNDAY_2",
@@ -3278,26 +3561,26 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tps-www-uneba-org-wp-content-uploads-2021-10-contratto-uneba-testo-ufficiale-pdf",
-                "title": "CONTRATTO UNEBA TESTO UFFICIALE",
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
                 "kind": "associazione",
-                "url": "https://www.uneba.org/wp-content/uploads/2021/10/CONTRATTO-UNEBA-TESTO-UFFICIALE.pdf",
-                "sha256": "c3e95f87c3de20b0aceec1b2dad227efa509bfe40da4eb97fee78c1c844c812d"
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
               },
-              "page": "58",
-              "section": "Art. 53, commi 1-2",
-              "quote": "In aggiunta alla normale retribuzione spettante alla lavoratrice ed al lavoratore competono le seguenti maggiorazioni: a) Servizio ordinario notturno in turno 20% b) Servizio ordinario notturno non programmato 25% c) Servizio ordinario domenicale e/o festivo 15% d) Servizio ordinario festivo-notturno 25% Le diverse maggiorazioni non sono cumulabili tra loro."
+              "page": "60",
+              "section": "Art. 53 - Lavoro ordinario notturno e festivo",
+              "quote": "In aggiunta alla normale retribuzione spettante alla lavoratrice ed al lavoratore competono le seguenti maggiorazioni: [...] c) Servizio ordinario domenicale e/o festivo 15%"
             },
-            "transformation": "Servizio ordinario domenicale, anche con riposo settimanale in altro giorno; maggiorazione non cumulabile.",
+            "transformation": "Ordinary hours of a Sunday of who rests on another day: 15%. By art. 51 that Sunday is not paid any other premium.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2017-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:53:50Z",
+              "effective_from": "2025-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:53:50Z",
               "verification_status": "verified",
-              "review_id": "2026-11-15-ai-uneba-uneba-time-supplements"
+              "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
             }
           }
         },
@@ -3319,26 +3602,26 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tps-www-uneba-org-wp-content-uploads-2021-10-contratto-uneba-testo-ufficiale-pdf",
-                "title": "CONTRATTO UNEBA TESTO UFFICIALE",
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
                 "kind": "associazione",
-                "url": "https://www.uneba.org/wp-content/uploads/2021/10/CONTRATTO-UNEBA-TESTO-UFFICIALE.pdf",
-                "sha256": "c3e95f87c3de20b0aceec1b2dad227efa509bfe40da4eb97fee78c1c844c812d"
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
               },
-              "page": "58",
-              "section": "Art. 53, comma 1, lett. c; Art. 54, comma 3",
-              "quote": "In aggiunta alla normale retribuzione spettante alla lavoratrice ed al lavoratore competono le seguenti maggiorazioni: a) Servizio ordinario notturno in turno 20% b) Servizio ordinario notturno non programmato 25% c) Servizio ordinario domenicale e/o festivo 15% d) Servizio ordinario festivo-notturno 25%"
+              "page": "60",
+              "section": "Art. 53 - Lavoro ordinario notturno e festivo",
+              "quote": "In aggiunta alla normale retribuzione spettante alla lavoratrice ed al lavoratore competono le seguenti maggiorazioni: [...] c) Servizio ordinario domenicale e/o festivo 15%"
             },
-            "transformation": "Festivo ordinario con corrispondente accantonamento di riposo; art. 54 prevede l'accantonamento in aggiunta alla maggiorazione dell'art. 53.",
+            "transformation": "Hours of a listed holiday the institution sets aside as rest (art. 54): 15%, the month covering the hours.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2017-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:53:50Z",
+              "effective_from": "2025-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:53:50Z",
               "verification_status": "verified",
-              "review_id": "2026-11-15-ai-uneba-uneba-time-supplements"
+              "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
             }
           }
         },
@@ -3360,26 +3643,194 @@
             "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tps-www-uneba-org-wp-content-uploads-2021-10-contratto-uneba-testo-ufficiale-pdf",
-                "title": "CONTRATTO UNEBA TESTO UFFICIALE",
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
                 "kind": "associazione",
-                "url": "https://www.uneba.org/wp-content/uploads/2021/10/CONTRATTO-UNEBA-TESTO-UFFICIALE.pdf",
-                "sha256": "c3e95f87c3de20b0aceec1b2dad227efa509bfe40da4eb97fee78c1c844c812d"
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
               },
-              "page": "58",
-              "section": "Art. 53, commi 1-3",
-              "quote": "In aggiunta alla normale retribuzione spettante alla lavoratrice ed al lavoratore competono le seguenti maggiorazioni: a) Servizio ordinario notturno in turno 20% b) Servizio ordinario notturno non programmato 25% c) Servizio ordinario domenicale e/o festivo 15% d) Servizio ordinario festivo-notturno 25% Le diverse maggiorazioni non sono cumulabili tra loro. È considerato lavoro ordinario notturno quello effettuato dalle ore 22 alle ore 6."
+              "page": "60",
+              "section": "Art. 53 - Lavoro ordinario notturno e festivo",
+              "quote": "In aggiunta alla normale retribuzione spettante alla lavoratrice ed al lavoratore competono le seguenti maggiorazioni: [...] d) Servizio ordinario festivo-notturno 25%"
             },
-            "transformation": "Festivo-notturno ordinario (22–6) con riposo accantonato; non cumulabile con notte o festivo separati.",
+            "transformation": "The same between 22 and 6: 25% alone, the premiums not adding up. A Sunday night takes the same 25%.",
             "extraction": {
               "method": "ai",
-              "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
-              "effective_from": "2017-01-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:53:50Z",
+              "effective_from": "2025-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:53:50Z",
               "verification_status": "verified",
-              "review_id": "2026-11-15-ai-uneba-uneba-time-supplements"
+              "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+            }
+          }
+        },
+        {
+          "code": "DOMENICALE_NOTTURNO",
+          "description": "Servizio ordinario di notte in una domenica (art. 53 lett. d)",
+          "work": "night_sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "60",
+              "section": "Art. 53 - Lavoro ordinario notturno e festivo",
+              "quote": "In aggiunta alla normale retribuzione spettante alla lavoratrice ed al lavoratore competono le seguenti maggiorazioni: [...] c) Servizio ordinario domenicale e/o festivo 15% d) Servizio ordinario festivo-notturno 25%"
+            },
+            "transformation": "Ordinary hours between 22 and 6 of a Sunday. DECLARED READING: letter c) puts the Sunday with the holiday, so letter d) is of its night too, 25%; read as the night in shift of letter a), 20%, eight hours at level 4S would pay 3.77 less.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:53:50Z",
+              "effective_from": "2025-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:53:50Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+            }
+          }
+        },
+        {
+          "code": "FESTIVO_SENZA_RIPOSO",
+          "description": "Festività lavorata senza accantonamento del riposo (art. 54)",
+          "work": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "60-61",
+              "section": "Art. 54 - Festività nazionali e infrasettimanali",
+              "quote": "Nel caso che le esigenze di servizio non permettano il predetto accantonamento, l’Amministrazione sarà tenuta al pagamento, in aggiunta alla normale retribuzione, delle ore lavorate maggiorate sulla base di quanto previsto dall’art. 52 lettera c)."
+            },
+            "transformation": "A listed holiday worked with no rest set aside: the hours beside the month, with the 50% of art. 52 c). DECLARED READING: the clause names letter c) alone, so the hours between 22 and 6 of that holiday take the 60% of letter d), which art. 52 gives the festive night: eight hours at level 4S, 7.53 more.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:53:50Z",
+              "effective_from": "2025-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:53:50Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+            }
+          }
+        },
+        {
+          "code": "FESTIVO_NOTTURNO_SENZA_RIPOSO",
+          "description": "Festività lavorata di notte senza accantonamento del riposo (art. 54)",
+          "work": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "0.60"
+              }
+            ]
+          },
+          "hours_paid_apart": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "60-61",
+              "section": "Art. 54 - Festività nazionali e infrasettimanali",
+              "quote": "Nel caso che le esigenze di servizio non permettano il predetto accantonamento, l’Amministrazione sarà tenuta al pagamento, in aggiunta alla normale retribuzione, delle ore lavorate maggiorate sulla base di quanto previsto dall’art. 52 lettera c)."
+            },
+            "transformation": "A listed holiday worked with no rest set aside: the hours beside the month, with the 50% of art. 52 c). DECLARED READING: the clause names letter c) alone, so the hours between 22 and 6 of that holiday take the 60% of letter d), which art. 52 gives the festive night: eight hours at level 4S, 7.53 more.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:53:50Z",
+              "effective_from": "2025-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:53:50Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+            }
+          }
+        },
+        {
+          "code": "RICHIAMO_IN_SERVIZIO",
+          "description": "Richiamo in servizio dal riposo, con preavviso fino a 24 ore (art. 57)",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": null,
+                "value": "6.00"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "service": "richiamo_in_servizio",
+          "ordinary_tax": true,
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "63",
+              "section": "Art. 57 - Richiamo in servizio",
+              "quote": "Nel caso in cui la prestazione richiesta abbia luogo, il richiamo sarà compensato forfetariamente con € 6,00. La prestazione darà luogo a quanto previsto dall’art. 52."
+            },
+            "transformation": "6.00 for each recall of a worker at rest: ShiftWorkEvent of kind day_shift with service richiamo_in_servizio. The hours worked are an OvertimeEvent of their own. It is a flat sum on the call, no premium of a shift, a night or a holiday: taxed as ordinary pay, and out of the TFR base as an \"indennità non continuativa\" (art. 76).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:53:50Z",
+              "effective_from": "2025-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:53:50Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
             }
           }
         }
@@ -3419,27 +3870,120 @@
             "review_id": "2026-12-24-ai-uneba-uneba-contract-week"
           }
         }
+      },
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-uneba-2023-2025",
+              "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+              "kind": "associazione",
+              "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+              "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+            },
+            "page": "52",
+            "section": "Art. 42 - Elementi della retribuzione",
+            "quote": "eventuali superminimi e/o assegni <ad personam>;"
+          },
+          "transformation": "Letter c) of the monthly pay the hour is a 164th of.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T07:53:50Z",
+            "effective_from": "2025-01-24",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T07:53:50Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+          }
+        }
+      },
+      "overtime_bank_share": "1",
+      "overtime_bank_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+            "kind": "associazione",
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+          },
+          "page": "60",
+          "section": "Art. 52 - Lavoro straordinario",
+          "quote": "Su richiesta del lavoratore, il lavoro straordinario potrà essere compensato con riposo sosti- tutivo da accantonare nella <Banca-ore> di cui all’ art. 66, fatta salva la corresponsione della sola maggiorazione prevista all’articolo seguente."
+        },
+        "transformation": "The hour goes to the bank and its premium is paid at once. DECLARED READING: \"l’articolo seguente\" is art. 53, which has no premium for an ordinary day hour, a slip already in the text of 2010-2012; art. 21 G (p. 33) banks the hours of a part time \"fermo restando il pagamento delle maggiorazioni come sopra determinate\", those of art. 52. The premium paid is that of art. 52 for everyone: 25% for a day hour, 2.35 an hour at level 4S in 2026, where the literal reading pays nothing.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T07:53:50Z",
+          "effective_from": "2025-01-24",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T07:53:50Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+        }
       }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-uneba-2025",
-            "title": "CCNL Istituzioni Socio-Assistenziali UNEBA 2025",
-            "kind": "tabella_retributiva",
-            "url": "https://www.uneba.org/wp-content/uploads/2025/01/contratto-uneba-2025-testo-firmato.pdf"
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+            "kind": "associazione",
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
           },
-          "section": "Art. orario di lavoro"
+          "page": "52",
+          "section": "Art. 42 - Elementi della retribuzione",
+          "quote": "L’importo giornaliero della retribuzione si ottiene dividendo per 26 l’importo mensile."
         },
+        "transformation": "The day of the contract is a 26th of the month: that of an illness, of a month begun or ended in part and of an absence stated in working days.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T07:53:50Z",
+          "effective_from": "2025-01-24",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T07:53:50Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+        }
+      },
+      "hours": {
+        "method": "each_hour",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-uneba-2023-2025",
+              "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+              "kind": "associazione",
+              "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+              "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+            },
+            "page": "77",
+            "section": "Art. 71 - Ritardi ed assenze",
+            "quote": "daranno luogo a trattenuta dalla retribuzione di un importo corrispondente al ritardo e/o assenza."
+          },
+          "transformation": "An absence loses the pay of its hours, each a 164th of the month (art. 42, PDF p. 52): AbsenceEvent.hours.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T07:53:50Z",
+            "effective_from": "2025-01-24",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T07:53:50Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+          }
         }
       }
     },
@@ -3452,28 +3996,199 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-uneba-2025",
-            "title": "CCNL Istituzioni Socio-Assistenziali UNEBA 2025",
-            "kind": "tabella_retributiva",
-            "url": "https://www.uneba.org/wp-content/uploads/2025/01/contratto-uneba-2025-testo-firmato.pdf"
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+            "kind": "associazione",
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
           },
-          "section": "Art. ferie"
+          "page": "61",
+          "section": "Art. 55 - Ferie",
+          "quote": "Il personale dipendente ha diritto ad un periodo di ferie di 26 giorni lavorativi nell’arco di un anno. Ai soli fini del computo delle ferie fruite, i suddetti giorni corrispondono a 164 ore annue. La settimana lavorativa, quale che sia la distribuzione dell’orario settimanale, è comunque considerata di 6 gg., dal lunedì al sabato, agli effetti del computo delle ferie."
         },
+        "transformation": "26 days a year, six a week whatever the rota. Ferie taken by the hour are 164 for the 26 days: 6.3077 hours a day, which the caller turns into days.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-01-01"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T07:53:50Z",
+          "effective_from": "2025-01-24",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T07:53:50Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+        }
+      },
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-uneba-2023-2025",
+              "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+              "kind": "associazione",
+              "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+              "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+            },
+            "page": "62",
+            "section": "Art. 55 - Ferie",
+            "quote": "spetteranno alla lavoratrice ed al lavoratore tanti dodicesimi del periodo di ferie al quale hanno diritto, quanti sono i mesi di effettivo servizio prestato per l’anno di competenza. A tal fine le frazioni di mese superiori a 15 giorni sono considerate mese intero."
+          },
+          "transformation": "A twelfth of 26 days for each month; a fraction counts whole above 15 days, not at 15 as for the 13th, the 14th and the TFR (arts. 45 and 76).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T07:53:50Z",
+            "effective_from": "2025-01-24",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T07:53:50Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+          }
+        }
+      },
+      "permits": [
+        {
+          "bucket": "rol",
+          "annual_hours": [
+            {
+              "hours": "57.66"
+            }
+          ],
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-uneba-2023-2025",
+                "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                "kind": "associazione",
+                "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+              },
+              "page": "59",
+              "section": "Art. 50 - Riduzione di orario",
+              "quote": "Le lavoratrici ed i lavoratori avranno diritto ad un pacchetto di riduzione di orario di lavoro pari a nove giornate lavorative annue, convenzionalmente assimilate a 57,66 ore, comprensive della festività del 4 novembre,"
+            },
+            "transformation": "57.66 hours a year, 4.805 a month, 4 November included; the four abolished holidays are in the 38 hours of the week (p. 58), so there is no bucket of their own. The text does not say how a month begun in part counts: above 15 days it is whole, as for the ferie. A full-time week below 38 hours absorbs the nine days \"fino a concorrenza\", by an amount the text does not fix: the run grants them whole. From 1 February 2025 the hires after 14 February 2020 accrue them whole too (art. 80, p. 85).",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-27T07:53:50Z",
+              "effective_from": "2025-01-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-27T07:53:50Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+            }
+          }
+        }
+      ],
+      "termination": {
+        "ferie_divisor": "26",
+        "permits_hourly": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-uneba-2023-2025",
+              "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+              "kind": "associazione",
+              "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+              "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+            },
+            "page": "52",
+            "section": "Art. 42 - Elementi della retribuzione",
+            "quote": "L’importo giornaliero della retribuzione si ottiene dividendo per 26 l’importo mensile. L’importo orario della retribuzione si ottiene dividendo l’importo mensile per 164."
+          },
+          "transformation": "The days of ferie left are paid a 26th of the month each, the hours of ROL and of the bank a 164th. Arts. 55 (p. 62) and 66 (p. 73) owe them at the end of the employment and name no other measure.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T07:53:50Z",
+            "effective_from": "2025-01-24",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T07:53:50Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+          }
+        }
+      },
+      "permit_deadline": {
+        "carry_until_month": 6,
+        "carry_years": 1,
+        "carry_fixed": true,
+        "permits_hourly": true,
+        "buckets": [
+          "rol"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-uneba-2023-2025",
+              "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+              "kind": "associazione",
+              "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+              "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+            },
+            "page": "59, 73",
+            "section": "Art. 50 - Riduzione di orario; Art. 66 - Banca Ore",
+            "quote": "Qualora non vengano completamente utilizzate o assorbite, le giornate residue potranno essere accantonate nella Banca Ore di cui all’art. 66 del presente CCNL. [...] Le Istituzioni pagheranno, entro il 30 giugno di ciascun anno, i residui orari a credito relativi ad anni precedenti eventualmente non usufruiti."
+          },
+          "transformation": "The ROL not taken in the year goes to the bank of hours, whose hours of earlier years are paid by 30 June: the June pay settles those of the year before, at the hourly pay of June.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T07:53:50Z",
+            "effective_from": "2025-01-24",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T07:53:50Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+          }
+        }
+      },
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "pay_month": 6,
+        "carry_years": 1,
+        "in_tfr": false,
+        "year_end": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-uneba-2023-2025",
+              "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+              "kind": "associazione",
+              "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+              "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+            },
+            "page": "73",
+            "section": "Art. 66 - Banca Ore",
+            "quote": "Le Istituzioni pagheranno, entro il 30 giugno di ciascun anno, i residui orari a credito relativi ad anni precedenti eventualmente non usufruiti."
+          },
+          "transformation": "The overtime hours banked in a year and not rested are paid with the June pay of the next, at its hourly pay, the premium having been paid when they were worked. They are pay for overtime: out of the TFR base (art. 76, p. 81).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T07:53:50Z",
+            "effective_from": "2025-01-24",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T07:53:50Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+          }
         }
       }
     },
     "sickness_rules": {
       "carenza_integration_rate": "0.9",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
+      "max_duration_days": 365,
       "provenance": {
         "status": "verified",
         "location": {
@@ -3485,19 +4200,19 @@
             "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
           },
           "page": "75-76",
-          "section": "Art. 69 - Malattia ed infortunio, Malattia, lettere b) e c)",
-          "quote": "c) ad una integrazione dell'indennità a carico dell'INPS da corrispondersi dall'Istituzione, in modo da raggiungere complessivamente le seguenti misure: 1. il 90% della normale retribuzione per i giorni dal 1° al 17°; 2. il 100% della normale retribuzione per i giorni dal 18° in poi;"
+          "section": "Art. 69 - Malattia ed infortunio, Malattia",
+          "quote": "Durante la malattia il lavoratore non in prova ha diritto alla conservazione del posto per un massimo di 365 giorni di calendario continuativi ovvero frazionati nell’arco dell’ultimo triennio a partire dall’evento in corso e comprensivo dello stesso. [...] c) ad una integrazione dell’indennità a carico dell’INPS da corrispondersi dall’Istituzione, in modo da raggiungere complessivamente le seguenti misure: 1. il 90% della normale retribuzione per i giorni dal 1° al 17°; 2. il 100% della normale retribuzione per i giorni dal 18° in poi; [...] Le indennità a carico delle Istituzioni non sono dovute se l’INPS non corrisponde per qualsiasi motivo le indennità di cui alla lettera b); se l’indennità è corrisposta dall’INPS in misura ridotta, l’Istituzione non è tenuta ad integrare la parte di indennità non corrisposta dall’INPS stessa."
         },
-        "transformation": "The waiting days are in the 90%, \"dal 1°\". The days are calendar days of the illness. The top-up ends with the 180 days INPS pays: \"Le indennità a carico delle Istituzioni non sono dovute se l'INPS non corrisponde per qualsiasi motivo le indennità di cui alla lettera b)\". Comporto of several illnesses (2026-11-01): the comporto sums the sick days of the 36 months before the day, up to 365, on top of the 180 days of one illness. Source: https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf, p. 75 (sha256 5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc): 'un massimo di 365 giorni di calendario continuativi ovvero frazionati nell’arco dell’ultimo triennio a partire dall’evento in corso e comprensivo dello stesso'",
+        "transformation": "The waiting days are in the 90%, \"dal 1°\". The days are calendar days of the illness. The top-up follows the indemnity of INPS: it ends with the 180 days INPS pays in a calendar year and starts again in the next, and a day INPS denies has none. The place is kept for 365 days, summed over the 36 months before the day; the days of a life-saving therapy are out (SicknessEpisode.excluded_comporto_days). An apprentice in the probation has the INPS indemnity alone: art. 22 (PDF p. 37), \"Durante il periodo di prova, in caso di malattia, l'apprendista avrà diritto a percepire il solo trattamento INPS\". DECLARED READING: \"non in prova\" is said of the place kept, so the other workers have the treatment in the probation too.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T19:53:49Z",
+          "extraction_timestamp": "2026-12-27T08:03:30Z",
           "effective_from": "2025-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T19:53:49Z",
+          "verified_at": "2026-12-27T08:03:30Z",
           "verification_status": "verified",
-          "review_id": "2026-12-23-ai-uneba-sickness-pay"
+          "review_id": "2026-12-27-ai-uneba-uneba-absences-end-funds"
         }
       },
       "comporto_windows": [
@@ -3513,7 +4228,10 @@
           "day_until": 18,
           "integration_rate": "0.9"
         }
-      ]
+      ],
+      "after_probation": "apprentices",
+      "integration_follows_indemnity": true,
+      "integration_year_days": 180
     },
     "sunday_holidays": {
       "holidays": [
@@ -3530,47 +4248,76 @@
         "12-26",
         "patron"
       ],
+      "divisor": "26",
+      "on_rest_day": true,
+      "permit_on_request": [
+        "01-01",
+        "01-06",
+        "04-25",
+        "easter_monday",
+        "05-01",
+        "06-02",
+        "08-15",
+        "11-01",
+        "12-08",
+        "12-25",
+        "12-26",
+        "patron"
+      ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "ccnl-uneba-2023-2025",
-            "title": "CCNL UNEBA 2023–2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
             "kind": "associazione",
-            "url": "https://www.fpcgil.it/wp-content/uploads/2017/12/CCNL-UNEBA-2023-2025.pdf",
-            "sha256": "d17e610b45222238c83c4e9201262e111c3371c4afd3dcb515c256703e15bcaa"
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
           },
-          "page": "53",
-          "section": "art. 54",
-          "quote": "In caso di coincidenza di una delle predette festività infrasettimanali con la domenica, in aggiunta alla normale retribuzione sarà corrisposto alle lavoratrici ed ai lavoratori un ulteriore importo pari alla retribuzione di cui all’art.41."
+          "page": "60-61",
+          "section": "Art. 54 - Festività nazionali e infrasettimanali",
+          "quote": "In caso di coincidenza di una delle predette festività infrasettimanali con la domenica, in aggiunta alla normale retribuzione sarà corrisposto alle lavoratrici ed ai lavoratori un ulte- riore importo pari alla retribuzione di cui all’art. 41. In caso di coincidenza di una delle predette festività con il giorno di riposo settimanale non domenicale la lavoratrice ed il lavoratore avranno diritto all’ accantonamento in <Banca Ore> di cui all’ art. 66 di un giorno di riposo retribuito."
         },
-        "transformation": "Le 'predette festività' sono le dodici elencate nell'art. 54 (PDF p. 53, stampata p. 53), convertite nei codici del calendario; 04-25, 05-01 e 06-02 sono inclusi anche per legge. Il 4 novembre non è elencato: l'art. 50, «Riduzione di orario», stabilisce: «Le lavoratrici ed i lavoratori avranno diritto ad un pacchetto di riduzione di orario di lavoro pari a nove giornate lavorative annue, convenzionalmente assimilate a 57,66 ore, comprensive della festività del 4 novembre, del giorno di permesso retribuito previsto dal comma 9 dell’art. 6 del CCNL UNEBA 20.9.1991, da quanto previsto al comma 4 dell’art. 49 (Riduzione di orario) del CCNL UNEBA 18.4.2000 ed infine dai commi 12 e ss. dell’art. 50 (Riduzioni di orario) del CCNL UNEBA 27.5.2004.» (PDF p. 51; sha256 d17e610b45222238c83c4e9201262e111c3371c4afd3dcb515c256703e15bcaa). Il 4 novembre è dunque compreso nelle giornate di riduzione di orario, non dà una quota aggiuntiva in caso di coincidenza con la domenica né un pagamento in altro mese; holidays resta invariato. L'art. 54 rinvia all'art. 41 e non nomina una quota 1/26: divisor è null; nessun altro flag è espresso.",
+        "transformation": "The twelve holidays the article lists, a closed list: 4 October is not in it, and 4 November is among the nine days of reduction of art. 50 (PDF p. 59). On a Sunday they pay one more day, a 26th of the month (art. 42): \"art. 41\" is the number art. 42 had in the CCNL 2010-2012, and an amount equal to a month for one day has no sense. On a weekly rest day other than the Sunday the clause banks a paid day of rest. DECLARED READING: the run pays that day, a 26th, 59.34 at level 4S in 2026, unless the caller states that the rest was given or banked (PeriodFacts.holidays_as_permit). Two holidays on one day give a substitute day agreed between the parties, which pays nothing more.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-14T00:00:00Z",
-          "effective_from": "2023-01-01",
-          "verification_status": "unverified"
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T07:53:50Z",
+          "effective_from": "2025-01-24",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T07:53:50Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
         }
       }
     },
     "parental_hourly": {
       "regulated": true,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "fpcgil-2023-2025",
-            "title": "CCNL UNEBA 2023-2025",
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
             "kind": "associazione",
-            "url": "https://www.fpcgil.it/wp-content/uploads/2017/12/CCNL-UNEBA-2023-2025.pdf",
-            "sha256": "d17e610b45222238c83c4e9201262e111c3371c4afd3dcb515c256703e15bcaa"
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
           },
-          "page": "60",
-          "section": "Art. 62 — Congedo parentale a ore",
-          "quote": "Congedo parentale a ore\nAi fini di conciliare i tempi di lavoro e quelli famigliari, le parti - con il presente articolo - intendono\ndare attuazione alla disposizione di cui al D.lgs. 151/2001 per definire la modalità di fruizione del\ncongedo parentale disciplinato in modalità a ore, indistintamente per i lavoratori a tempo pieno o\nparziale.\nIn particolare:\n- la volontà di avvalersi del congedo in ossequio alla predetta articolazione dovrà essere comunicata\nal datore di lavoro con almeno 5 giorni di preavviso, indicando il numero di mesi di congedo parentale\n(spettante ai sensi del D.lgs. 151/2001) che intende usufruire, l'arco temporale entro il quale le ore di\ncongedo saranno fruite (inizio e fine), la programmazione mensile delle ore di congedo;\n- non sono comunque ammissibili richieste che prevedano l'effettuazione di prestazioni lavorative\ninferiori alla metà dell'orario giornaliero previsto dal contratto individuale;\n- il calcolo dell'indennità economica prevista dalla legge e da erogare per ogni ora di congedo viene\neffettuato secondo quanto previsto dal contratto;\n- la possibilità di convertire uno o più mesi di congedo parentale a ore è ammessa anche a più riprese,\nfino ad esaurimento del periodo massimo riconosciuto dalla legge;\n- il congedo a ore di cui al presente articolo è cumulabile, anche nell'ambito della stessa giornata, con\naltri riposi e permessi previsti dalla legge o dal CCNL, nei limiti ed alle condizioni di legge;\n- sono fatti salvi gli obblighi di legge a carico del lavoratore con riferimento all'apposita istanza di\ncongedo parentale che lo stesso deve presentare all'lnps.\nSono fatte salve eventuali intese stipulate a livello territoriale o con accordo aziendale.\nPer tutto quanto non previsto al presente titolo si fa riferimento alle norme di legge vigenti e s.m.i."
+          "page": "68",
+          "section": "Art. 62 - Congedo parentale a ore",
+          "quote": "non sono comunque ammissibili richieste che prevedano l’effettuazione di prestazioni lavorative inferiori alla metà dell’orario giornaliero previsto dal contratto individuale; [...] il calcolo dell’indennità economica prevista dalla legge e da erogare per ogni ora di congedo viene effettuato secondo quanto previsto dal contratto"
         },
-        "transformation": "L'articolo disciplina la fruizione oraria e vieta prestazioni residue inferiori alla metà dell'orario giornaliero individuale, ma non equipara espressamente un numero di ore a una giornata di congedo: day_hours = null. La menzione del tempo parziale non stabilisce un riproporzionamento di ore equivalenti: part_time_scaled = false. Nessuna decorrenza specifica nella clausola: effective_from = null."
+        "transformation": "The leave by the hour is regulated; the clause names no hours that make a day, so day_hours is left out, and the indemnity of each hour is read on the hourly pay of art. 42 (divisor 164). The law sets its share.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T08:03:30Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T08:03:30Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-uneba-uneba-absences-end-funds"
+        }
       }
     },
     "travel_allowance": {
@@ -3583,7 +4330,7 @@
         "no_overnight_discount": "0.3333333333"
       },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "ccnl-uneba-2023-2025",
@@ -3592,19 +4339,23 @@
             "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
             "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
           },
-          "page": "52, 63",
-          "section": "Art. 42 Elementi della retribuzione; Art. 58 Trattamento di missione",
-          "quote": "L’importo giornaliero della retribuzione si ottiene dividendo per 26 l’importo mensile. [...] d) una diaria non inferiore al doppio della retribuzione giornaliera di cui all’art. 42; qualora non vi sia pernottamento fuori sede la diaria verrà ridotta di un terzo. Per le missioni di durata superiori al mese sarà corrisposta una diaria ridotta del 10%. Analogamente si procederà quando le attribuzioni del lavoratore comportino viaggi abituali."
+          "page": "63",
+          "section": "Art. 58 - Trattamento di missione",
+          "quote": "d) una diaria non inferiore al doppio della retribuzione giornaliera di cui all’art. 42; qualora non vi sia pernottamento fuori sede la diaria verrà ridotta di un terzo. Per le missioni di durata superiori al mese sarà corrisposta una diaria ridotta del 10%. Analogamente si procederà quando le attribuzioni del lavoratore comportino viaggi abituali."
         },
-        "transformation": "The diaria is twice the daily pay of art. 42 (the global monthly pay over 26), less a third without an overnight stay, less 10% for missions over a month and for habitual travel; the employer may refund meals and lodging at cost instead, a caller choice stated on the event. Expenses refunded are not pay.",
+        "transformation": "Twice the daily pay of art. 42 (the month over 26), a third less without an overnight stay, 10% less for a mission over a month and for habitual travel. The employer may refund board and lodging \"a piè di lista\" in its place (PDF pp. 63-64), a choice stated on the event; the refunds of travel, luggage and other costs are not pay. A transfer of residence (art. 59, PDF p. 64) has the same diaria for the worker and for each dependent person who lives with him, 3/5 for the children: \"la diaria è ridotta a 3/5 per i figli conviventi a carico\"; the caller states the days, or the refund paid in its place.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-16T00:00:00Z",
-          "effective_from": "2024-10-01",
-          "verification_status": "unverified"
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T08:03:30Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T08:03:30Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-uneba-uneba-absences-end-funds"
         }
-      }
+      },
+      "relocation_child_share": "0.6"
     },
     "notice": {
       "bands": [
@@ -3691,27 +4442,59 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "uneba-uneba-official-notice",
-            "title": "UNEBA official collective agreement, art. 73",
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
             "kind": "associazione",
-            "url": "https://www.uneba.org/wp-content/uploads/2021/10/CONTRATTO-UNEBA-TESTO-UFFICIALE.pdf",
-            "sha256": "c3e95f87c3de20b0aceec1b2dad227efa509bfe40da4eb97fee78c1c844c812d"
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
           },
-          "page": "78",
-          "section": "Art. 73 Preavviso di licenziamento e dimissioni",
-          "quote": "Art. 73 Preavviso di licenziamento e dimissioni\nLa risoluzione del rapporto di lavoro per il personale assunto a tempo indeterminato, tanto nel caso di licenziamento da parte dell’Ente quanto in quello di dimissioni della lavoratrice o del lavoratore, deve essere preceduta dal regolare preavviso scritto [...] I termini di preavviso sono i seguenti:\nQuadri e 1° livello mesi 3\n2° livello mesi 2\n3° S – 3° livello mesi 1\n4° S – 4° livello gg. 25\n5° S – 5° livello gg. 25\n6° S – 6° livello gg. 15\n7° livello gg. 15\n[...] I termini di preavviso per il personale inquadrato dal 4° al 6° livello compresi, in caso di licenziamento da parte dell’Ente, sono incrementati di 15 (quindici) giorni.\nI termini di preavviso decorrono dalla fine o dal giorno 16 di ciascun mese."
+          "page": "80",
+          "section": "Art. 73 - Preavviso di licenziamento e dimissioni",
+          "quote": "I termini di preavviso per il personale inquadrato dal 4° al 6° livello compresi, in caso di licenziamento da parte dell’Ente, sono incrementati di 15 (quindici) giorni. I termini di preavviso decorrono dalla fine o dal giorno 16 di ciascun mese. Ai sensi del 2° comma dell’art. 2118 del Codice Civile, in caso di mancato preavviso alla lavoratrice o al lavoratore sarà corrisposta una indennità equivalente all’importo della retribuzione di cui all’art. 41 corrispondente al periodo di cui al 2° comma del presente articolo, comprensiva dei ratei di 13° e 14° mensilità. Parimenti si opererà nel caso di dimissioni."
         },
-        "transformation": "Quadri maps to Q; super levels retain S. The one open-ended band for each level and cause applies at any service. For dismissal, add 15 calendar days at levels 4, 5 and 6 including their super levels. The seventh-level row of the text is left out: the current level list has no seventh level. The text does not state that the indemnity enters the TFR base.",
+        "transformation": "Table of the same article: Quadri and level 1 three months, 2 two, 3S and 3 one, 4S to 5 25 days, 6S and 6 15; fifteen days more in a dismissal from level 4 to 6. The seventh level was suppressed on 31 January 2025. DECLARED READINGS: the indemnity of a dismissal is of the longer notice too, while the clause points to the terms of its second paragraph alone: at level 4S 15 days, 900.00 with the ratei; who resigns without notice owes the pay with the ratei, \"Parimenti si opererà nel caso di dimissioni\", where an earlier paragraph says \"un importo equivalente alla retribuzione che sarebbe spettata\": 214.28 more for the 25 days of level 4S. \"retribuzione di cui all'art. 41\" is the art. 42 of the text in force. The text does not say that the indemnity is in the TFR base.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-11T20:58:09Z",
-          "verified_at": "2026-12-11T20:58:09Z",
-          "verified_by": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T08:03:30Z",
+          "effective_from": null,
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T08:03:30Z",
           "verification_status": "verified",
-          "review_id": "2026-12-11-ai-uneba-uneba-notice"
+          "review_id": "2026-12-27-ai-uneba-uneba-absences-end-funds"
         }
-      }
+      },
+      "fixed_term_resignation": {
+        "bands": [],
+        "within_term": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-uneba-2023-2025",
+              "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+              "kind": "associazione",
+              "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+              "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+            },
+            "page": "80",
+            "section": "Art. 73 - Preavviso di licenziamento e dimissioni",
+            "quote": "Nel caso di dimissioni, i termini di preavviso devono essere rispettati anche dal lavoratore assunto a tempo determinato. Al lavoratore assunto a tempo indeterminato o determinato, nel caso di dimissioni senza preavviso, sarà trattenuto un importo equivalente alla retribuzione che sarebbe spettata per il periodo di mancato preavviso."
+          },
+          "transformation": "The same terms as a permanent worker, never past the end of the contract: after it no pay \"sarebbe spettata\".",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T08:03:30Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T08:03:30Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-uneba-uneba-absences-end-funds"
+          }
+        }
+      },
+      "apprentice_end_by_level": true
     },
     "insured_absence": {
       "injury": {
@@ -3763,6 +4546,415 @@
             "review_id": "2026-12-23-ai-uneba-uneba-work-injury-pay"
           }
         }
+      },
+      "maternity": {
+        "integration_rate": "1",
+        "integration_months": 5,
+        "net_basis": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-uneba-2023-2025",
+              "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+              "kind": "associazione",
+              "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+              "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+            },
+            "page": "67",
+            "section": "Art. 62 - Tutela della maternità e della paternità, Trattamento economico",
+            "quote": "provvederà, ad integrare il trattamento assistenziale a carico degli enti competenti, limitatamente al periodo di astensione obbligatoria, (5 mesi) fino al raggiungimento dell’100% della normale retribuzione."
+          },
+          "transformation": "The whole gross pay for the five months of the compulsory leave: Allegato 7 (PDF p. 121) says \"il 100% della retribuzione mensile lorda\", for the leaves from 1 January 2025, and nothing \"salvo che l'indennità economica dell'INPS non raggiunga un importo superiore\". The months of the leave count for the ferie, the permits, the 13th and the 14th (same article).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T08:03:30Z",
+            "effective_from": "2025-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T08:03:30Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-uneba-uneba-absences-end-funds"
+          }
+        }
+      },
+      "military_recall": {
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-uneba-2023-2025",
+              "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+              "kind": "associazione",
+              "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+              "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+            },
+            "page": "65",
+            "section": "Art. 61 - Chiamata e richiamo alle armi",
+            "quote": "Durante il periodo di richiamo alle armi il personale con mansioni impiegatizie avrà diritto al trattamento previsto dalla L.10 giugno 1940, n. 653."
+          },
+          "transformation": "The indemnity of L. 653/1940 for every worker: C. Cost. 136/1984 extends it to the operai, two months at the whole pay and then the difference, more than the month whole and the two at half this article keeps for the workers \"nei confronti dei quali non trova applicazione\" that law. The employer advances it and offsets it. The clause is silent on the accruals: as in the other agreements the recall days stop the ferie and the ratei and stay in the TFR base (declared reading).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T08:03:30Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T08:03:30Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-uneba-uneba-absences-end-funds"
+          }
+        }
+      },
+      "parental_none": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+            "kind": "associazione",
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+          },
+          "page": "123",
+          "section": "Allegato 7 - Congedo parentale (ex astensione facoltativa)",
+          "quote": "Per l’erogazione dell’importo e l’anticipazione dello stesso, valgono le stesse leggi e le stesse modalità previste per l’astensione obbligatoria. Il periodo di astensione facoltativa è computato nell’anzianità di servizio, inclusi gli effetti relativi alle ferie, permessi e alle mensilità supplementari."
+        },
+        "transformation": "The table (PDF pp. 122-124) repeats the indemnities of D.Lgs. 151/2001 art. 34, 30%, 80% and 60%, and adds no top-up; art. 62 (PDF p. 67) limits the integration to the compulsory leave. The months count for the ferie, the permits and the extra months (same table).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T08:03:30Z",
+          "effective_from": "2025-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T08:03:30Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-uneba-uneba-absences-end-funds"
+        }
+      }
+    },
+    "supplement_tfr": {
+      "overtime": "excluded",
+      "premiums": "if_regular",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+            "kind": "associazione",
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+          },
+          "page": "81",
+          "section": "Art. 76 - Trattamento di fine rapporto",
+          "quote": "Non costituiscono accessori computabili agli effetti del presente articolo, i rimborsi spese, i compensi per lavoro straordinario, l’aggiunta di famiglia, le gratificazioni straordinarie non contrattuali e simili, e le indennità non continuative."
+        },
+        "transformation": "Overtime is out whatever its frequency. The premiums of art. 53 are out when not continuous (\"indennità non continuative\"): a shift counts as regular by its rota, a night or a Sunday when the event states it.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T07:53:50Z",
+          "effective_from": "2025-01-24",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T07:53:50Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+        }
+      }
+    },
+    "late_tfr_interest": {
+      "within_months": 3,
+      "legal_from_end": true,
+      "points": "0",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+            "kind": "associazione",
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+          },
+          "page": "81-82",
+          "section": "Art. 76 - Trattamento di fine rapporto",
+          "quote": "Il TFR deve essere versato entro tre mesi dalla data di cessazione del servizio. [...] In caso di ritardo dovuto a contestazioni o ad altre cause non imputabili alla lavoratrice od al lavoratore sarà conteggiato l’interesse legale con decorrenza dal giorno dell’effettiva cessazione del servizio."
+        },
+        "transformation": "Paid after three months for a cause not of the worker, the TFR bears the legal interest from the last day of work, the three months included. The caller states the legal rate of the year (TerminationTFREvent.official_rate).",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T07:53:50Z",
+          "effective_from": "2025-01-24",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T07:53:50Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+        }
+      }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "30",
+        "years": 1,
+        "part_time_proportional": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-uneba-2023-2025",
+              "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+              "kind": "associazione",
+              "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+              "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+            },
+            "page": "44",
+            "section": "Art. 35 - Diritto allo studio",
+            "quote": "sono concessi permessi retribuiti nella misura di 30 ore pro-capite annue da riproporzionarsi in caso di orario part-time e/o a tempo determinato."
+          },
+          "transformation": "30 paid hours a year, in proportion for a part time. For a fixed term shorter than the year the caller states the share.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T07:53:50Z",
+            "effective_from": "2025-01-24",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T07:53:50Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+          }
+        }
+      }
+    },
+    "standby_rules": {
+      "in_tfr_base": true,
+      "turn_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": null,
+            "value": "12.00"
+          }
+        ]
+      },
+      "turn_hours": "12",
+      "minimum_turn_hours": "4",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+            "kind": "associazione",
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+          },
+          "page": "62",
+          "section": "Art. 56 - Reperibilità",
+          "quote": "darà diritto ad un compenso orario non inferiore a € 1,00 e non superiore a € 2,00. • ogni turno di reperibilità non potrà avere durata inferiore alle 4 ore e di norma non potrà superare le 12 ore consecutive."
+        },
+        "transformation": "1.00 an hour, the least the clause allows: 12.00 for a turn of twelve hours, 4.00 for one of four. The second level sets the amount up to 2.00; the caller states the difference as a BonusEvent. DECLARED READING: in the TFR base, a pay due each month of a rota being no \"indennità non continuativa\" (art. 76); 96 hours a month, the most, are 7.11 of TFR.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T07:53:50Z",
+          "effective_from": "2025-01-24",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T07:53:50Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+        }
+      },
+      "night_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": null,
+            "value": "20.66"
+          }
+        ]
+      },
+      "night_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-uneba-2023-2025",
+            "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+            "kind": "associazione",
+            "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+            "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+          },
+          "page": "63",
+          "section": "Art. 56 - Servizio passivo notturno",
+          "quote": "è retribuito nella misura di € 20,66 per notte in aggiunta alla normale retribuzione mensile,"
+        },
+        "transformation": "20.66 for each night spent on the premises asleep. The hours of a call in the night are overtime (art. 52), an OvertimeEvent of their own.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T07:53:50Z",
+          "effective_from": "2025-01-24",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T07:53:50Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-ai-uneba-uneba-hours-and-leave"
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "6",
+          "6S",
+          "5",
+          "5S",
+          "4",
+          "4S",
+          "3",
+          "3S",
+          "2",
+          "1",
+          "Q"
+        ],
+        "hours": "3",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-uneba-2023-2025",
+              "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+              "kind": "associazione",
+              "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+              "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+            },
+            "page": "77",
+            "section": "Art. 72 - Provvedimenti disciplinari",
+            "quote": "c) multa sino a tre ore di normale retribuzione;"
+          },
+          "transformation": "Three hours of the normal pay, over 164 (art. 42). The fines go to INPS (PDF p. 78).",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T08:03:30Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T08:03:30Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-uneba-uneba-absences-end-funds"
+          }
+        }
+      }
+    ],
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2025-01-24",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-uneba-2023-2025",
+                  "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                  "kind": "associazione",
+                  "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                  "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+                },
+                "page": "22",
+                "section": "Art. 12 - Trattenute associative",
+                "quote": "nella misura dell’1% dello stipendio base mensile e per 14 mensilità alle dipendenti ed ai dipendenti che ne facciano richiesta mediante consegna di una lettera di delega debitamente sottoscritta."
+              },
+              "transformation": "1% of the minimo of the level (art. 43), on the twelve months, the 13th and the 14th, from the month after the delegation is received (union_dues_from).",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T08:03:30Z",
+                "effective_from": "2025-01-24",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T08:03:30Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-uneba-uneba-absences-end-funds"
+              }
+            }
+          }
+        ]
+      },
+      "reference": "month",
+      "payments": 14
+    },
+    "board_prices": {
+      "meal": {
+        "periods": [
+          {
+            "valid_from": "2025-01-24",
+            "valid_until": null,
+            "value": "1.60",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-uneba-2023-2025",
+                  "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                  "kind": "associazione",
+                  "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                  "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+                },
+                "page": "57",
+                "section": "Art. 49 - Uso della mensa e dell’alloggio",
+                "quote": "In ogni caso l’importo non può essere inferiore ad € 1,60 per ciascun pasto e non superiore a quanto stabilito al secondo livello di contrattazione, ed a € 23,00 mensili per l’alloggio."
+              },
+              "transformation": "The least the worker refunds: a higher price of the second level is the caller's (BoardTakenEvent.meal_price). \"Il vitto e l'alloggio non costituiscono ad alcun titolo elemento della retribuzione\".",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T08:03:30Z",
+                "effective_from": "2025-01-24",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T08:03:30Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-uneba-uneba-absences-end-funds"
+              }
+            }
+          }
+        ]
+      },
+      "lodging_month": {
+        "periods": [
+          {
+            "valid_from": "2025-01-24",
+            "valid_until": null,
+            "value": "23.00",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-uneba-2023-2025",
+                  "title": "CCNL UNEBA 2023-2025, testo firmato (UNEBA)",
+                  "kind": "associazione",
+                  "url": "https://www.uneba.org/wp-content/uploads/2026/05/CCNL-UNEBA-2023-2025.pdf",
+                  "sha256": "5d70e03494dc0a1cdacd1b9f68d0faaf89c87809c41fe9cfa446f76c41f13cbc"
+                },
+                "page": "57",
+                "section": "Art. 49 - Uso della mensa e dell’alloggio",
+                "quote": "ed a € 23,00 mensili per l’alloggio. Potrà usufruire della somministrazione dei pasti soltanto il personale in servizio e in turno. Il vitto e l’alloggio non costituiscono ad alcun titolo elemento della retribuzione."
+              },
+              "transformation": "The refund of a month of lodging, withheld from the net pay.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-27T08:03:30Z",
+                "effective_from": "2025-01-24",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-27T08:03:30Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-27-ai-uneba-uneba-absences-end-funds"
+              }
+            }
+          }
+        ]
       }
     }
   }
