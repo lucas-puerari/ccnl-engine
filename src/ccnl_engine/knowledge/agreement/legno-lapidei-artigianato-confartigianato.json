@@ -1718,7 +1718,7 @@
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
         "independence": "same_process",
-        "scope": "Wood January ROL settlement and worker bank choice, checked 2026-12-27T15:11:05+01:00",
+        "scope": "Arts. 27 bis and 37 (stone and wood 16h ROL) versus common art. 36 (32h abolished-holiday leave), pp. 31, 36; checked 2026-12-27T17:15:28+01:00",
         "checked": [
           "work_rules.leave_rules",
           "parameters.hourly_divisor"
@@ -1731,7 +1731,7 @@
         ],
         "findings": [
           "Art. 37 PDF p. 36 says unused hours are paid by 31 January or managed under art. 34. Default is payment; caller must move hours for the worker-elected bank. EUR 153.80 is the difference at wood D with three steps.",
-          "Checked: work_rules.leave_rules.permit_deadline default January settlement."
+          "DECLARED READING: the run allows January use of the 16h ROL before settling, whereas the signed clauses only permit use within the accrual year and pay unused by 31 January. Common art. 36 expressly permits January use of the separate 32h abolished-holiday hours. Strict alternative on 16h unused wood D with three steps: pay EUR 153.80 instead of use; January salary for payout rather than salary at accrual is separately unprinted."
         ],
         "outcome": "confirmed"
       },
@@ -9268,7 +9268,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "4a677c117d241c51969307f12064707a8415cf9c379d3242c2cd2662e767464c",
+    "source_hash": "af2b0d5da5003405805110465d970457c0de7d8e5c3404a7f3e53aabfd425144",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10739,11 +10739,11 @@
             "section": "Arts. 27 bis, 36 and 37: January settlement",
             "quote": "qualora ciò non avvenga decadranno e saranno pagati con la retribuzione globale di fatto in atto al momento della loro scadenza. [Art. 27 bis] La parte eventualmente non utilizzata sarà direttamente retribuita al lavoratore entro il 31 gennaio dell’anno successivo. [Art. 37] nel caso essi non siano del tutto o in parte utilizzati saranno direttamente retribuiti al lavoratore entro il 31 gennaio dell’anno successivo oppure gestiti secondo quanto previsto dall’art 34"
           },
-          "transformation": "January settlement is the default for unused ROL: pay 16 annual hours at the January hourly factual salary. Art. 37 lets the wood worker choose an individual bank under art. 34; no bank is computed unless the caller moves the hours to the bank. Keeping 16 hours instead of paying them changes January cash by EUR 153.80 at wood D with three steps in January 2026. Stone retains its own January deadline under art. 27 bis; no wood bank rule is applied to stone.",
+          "transformation": "Arts. 27 bis and 37 say use 16 ROL hours in the accrual year and pay those unused by 31 January; wood may instead elect the art. 34 bank. DECLARED READING: the engine also permits January use before payout (the strict reading pays residual only); it prices the payout at January's factual salary, a choice because the clauses specify no pricing date. Withholding rather than paying 16 hours changes January cash by EUR 153.80 at wood D with three steps. Caller must state a wood bank transfer; stone has no wood-bank rule.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-12-27T15:11:05+01:00",
+            "extraction_timestamp": "2026-12-27T17:15:28+01:00",
             "verified_by": "gpt-6-sol",
             "verified_at": "2026-12-27T15:11:05+01:00",
             "verification_status": "verified",
@@ -11581,11 +11581,11 @@
                 "section": "Arts. 27 bis and 36: stone ROL and abolished holidays",
                 "quote": "La parte eventualmente non utilizzata sarà direttamente retribuita al lavoratore entro il 31 gennaio dell'anno successivo. [Art. 36] qualora ciò non avvenga decadranno e saranno pagati con la retribuzione globale di fatto in atto al momento della loro scadenza."
               },
-              "transformation": "Stone art. 27 bis carries 16 ROL hours until January for settlement, and common art. 36 carries 32 abolished-holiday hours until January. Wood art. 37 and its optional bank do not apply to stone.",
+              "transformation": "Stone art. 27 bis requires 16 ROL hours to be used in the accrual year and pays unused hours by 31 January; common art. 36 separately permits January use of 32 abolished-holiday hours. DECLARED READING: engine permits January use of ROL before payout rather than paying residual alone; that January-use option is not in art. 27 bis. Wood art. 37 and its optional bank do not apply to stone.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
-                "extraction_timestamp": "2026-12-27T12:51:04+01:00",
+                "extraction_timestamp": "2026-12-27T17:15:28+01:00",
                 "verified_by": "gpt-6-sol",
                 "verified_at": "2026-12-27T12:51:04+01:00",
                 "verification_status": "verified",
