@@ -23,6 +23,4 @@ def test_ordinary_comporto_outlasts_the_paid_period() -> None:
     assert sick is not None
     assert sick.comporto_calendar_year
     assert sick.max_duration_days == 240
-    assert [(t.month_from, t.integration_rate) for t in sick.tiers] == [
-        (7, Decimal(0))
-    ]
+    assert [(t.month_from, t.integration_rate) for t in sick.tiers] == [(7, Decimal(0))]

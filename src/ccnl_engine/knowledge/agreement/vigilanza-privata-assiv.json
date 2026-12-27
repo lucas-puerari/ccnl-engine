@@ -1555,7 +1555,7 @@
         "findings": [
           "Article 137 states no amount, rate or duration. The previous agreements that it incorporates are not supplied, so the recall calculation remains unverified."
         ],
-        "outcome": "needs_follow_up"
+        "outcome": "flagged"
       },
       {
         "id": "2026-12-27-assiv-family-rehabilitation-audit",
@@ -1577,7 +1577,7 @@
         "findings": [
           "A three-month unpaid family rehabilitation leave had no census row; accrued benefits remain unstated and the row remains open."
         ],
-        "outcome": "needs_follow_up"
+        "outcome": "flagged"
       }
     ]
   },
@@ -3815,7 +3815,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "9643d9b1bccfe36b62f834f396be2ebaeb43241b3abd776ee72e69e24ed0bc0b",
+    "source_hash": "c75ee6b8dbe54a44d30b6423676e2d2f721a6a22cbbf823785181eae6f9e4645",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
