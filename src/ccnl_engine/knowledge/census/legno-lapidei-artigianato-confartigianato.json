@@ -1676,7 +1676,8 @@
       "calculation": "notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_wood_stone_probation_text.py::test_no_notice_on_exit_during_probation[legno-D]"
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_probation_text.py::test_no_notice_on_exit_during_probation[legno-D]",
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_probation_text.py::test_resignation_during_probation_owes_no_notice[legno-D]"
       ],
       "remediation": ""
     },
@@ -1693,7 +1694,8 @@
       "calculation": "notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_wood_stone_probation_text.py::test_no_notice_on_exit_during_probation[lapidei-5]"
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_probation_text.py::test_no_notice_on_exit_during_probation[lapidei-5]",
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_probation_text.py::test_resignation_during_probation_owes_no_notice[lapidei-5]"
       ],
       "remediation": ""
     },
