@@ -1943,6 +1943,36 @@
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_family_rehabilitation_leave_has_no_deferred_cost[lapidei-5]"
       ],
       "remediation": null
+    },
+    {
+      "id": "relocation_wood_permanent",
+      "institute": "relocation",
+      "variant": "wood_permanent",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 48"
+      },
+      "discriminant": "wood_permanent",
+      "rule": "not_applicable: only temporary missions are governed",
+      "calculation": "relocation",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 48, signed 2014 CCNL PDF p. 46: \"Al lavoratore comandato a prestare la sua opera fuori dal luogo ove normalmente svolge la sua attività compete:\". This is the temporary travel clause, not an employer-directed permanent change of workplace; the signed agreement states no national relocation payment for this sector. The 2024 violence-leave transfer is a separate protected right, not a general relocation allowance."
+    },
+    {
+      "id": "relocation_stone_permanent",
+      "institute": "relocation",
+      "variant": "stone_permanent",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 48 bis"
+      },
+      "discriminant": "stone_permanent",
+      "rule": "not_applicable: only temporary missions are governed",
+      "calculation": "relocation",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 48 bis, signed 2014 CCNL PDF p. 46: \"I lavoratori che per ragioni di lavoro siano inviati fuori dei limiti del comune in cui ha sede l'impresa avranno diritto al rimborso delle spese di viaggio, vitto e alloggio\". This is the temporary travel clause, not an employer-directed permanent change of workplace; the signed agreement states no national relocation payment for this sector. The 2024 violence-leave transfer is a separate protected right, not a general relocation allowance."
     }
   ]
 }

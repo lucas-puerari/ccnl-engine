@@ -1303,6 +1303,28 @@
       "requirement_ids": [
         "unpaid_leave_family_rehabilitation"
       ]
+    },
+    {
+      "id": "relocation",
+      "variant": "wood_permanent",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 46,
+      "quote": "Al lavoratore comandato a prestare la sua opera fuori dal luogo ove normalmente svolge la sua attività compete:",
+      "requirement_ids": [
+        "relocation_wood_permanent"
+      ]
+    },
+    {
+      "id": "relocation",
+      "variant": "stone_permanent",
+      "clause": "Art. 48 bis",
+      "text": 0,
+      "page": 46,
+      "quote": "I lavoratori che per ragioni di lavoro siano inviati fuori dei limiti del comune in cui ha sede l'impresa avranno diritto al rimborso delle spese di viaggio, vitto e alloggio",
+      "requirement_ids": [
+        "relocation_stone_permanent"
+      ]
     }
   ],
   "exclusions": [
@@ -1556,5 +1578,5 @@
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "Cannot certify: signed CCNL 3 May 2022 governing clauses not included or reviewed; 2018 and earlier agreements and the 27 January 2011 Fon.Te. pension agreement also require verification (Art. 77)."
+  "perimeter_reason": "Cannot certify a full page-by-page audit of all signed texts or regional agreements; the 2022 renewal is present but its clauses still require complete review."
 }
