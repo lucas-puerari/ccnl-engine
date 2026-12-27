@@ -1483,6 +1483,23 @@
         "outcome": "confirmed"
       },
       {
+        "id": "2026-12-27-ai-rubber-paced-piecework",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed Art. 22 cc. 1–32 pp. 47–50 and Art. 57 p. 87 at 2026-12-27T18:24:13+01:00; paced non-pieceworkers' minimum.",
+        "checked": [
+          "work_rules.piecework",
+          "census.piecework_paced_by_pieceworkers"
+        ],
+        "sources": [],
+        "findings": [
+          "Art. 22 c. 30: 'Quando i lavoratori siano vincolati nel loro lavoro al ritmo di altri lavoratori retribuiti a cottimo sarà ad essi corrisposta, in aggiunta alla paga base, la percentuale minima di cottimo'. The same minimum event can pay a paced time worker; caller must state paced hours. Art. 22 c. 2 names '8% ... con l'aggiunta ... € 0,52 mensili'. Declared worker-favourable reading includes that addition: level I 40 hours EUR 29.99 rather than EUR 29.87 (EUR 0.12). Art. 22 c. 29 preserves existing piece earnings on an unchanged transfer; c. 24 says the larger amount absorbs the smaller on return. No default automatic event can be inferred without workplace facts."
+        ],
+        "outcome": "corrected"
+      },
+      {
         "id": "2026-12-27-ai-rubber-tfr-example-arithmetic",
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
@@ -6626,7 +6643,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "c5a26f9cdd2f9bb953d82d29ded8bb62fb1e9c7b189a9940cf6b6f10ac9081a9",
+    "source_hash": "56427d1be07386ea9af2257bcf7f7bcd343d575d46ea4473f464cfd0ce65b8cd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10536,7 +10553,7 @@
           "section": "Art. 22 cc. 2-4, 17, 22-24, Norme transitorie c. 2; Art. 57",
           "quote": "un utile di cottimo non inferiore al 8% del minimo contrattuale del proprio livello, con l'aggiunta dell'importo di € 0,52 mensili. Durante il periodo di assestamento sarà concessa al lavoratore una integrazione del guadagno di cottimo realizzato con le tariffe in corso di assestamento, in modo che il guadagno stesso non sia inferiore al 90% di quello medio realizzato nel trimestre precedente alla variazione della lavorazione. Ai lavoratori che abbiano lavorato a cottimo per oltre 15 anni, qualora vengano definitivamente spostati a lavori ad economia, sarà riconosciuto, \"ad personam\", un importo pari all’80% dell’eventuale conseguente perdita di guadagno, calcolata in base al rendimento medio realizzato negli ultimi 3 anni precedenti la decorrenza dell’\"ad personam\". [...] — cottimo o \"ad personam\" di cui al comma 22 dell’art. 22; Il compenso sostitutivo del cottimo e di altri incentivi di cui all'art. 25 del CCNL 30 marzo 1996, viene definitivamente consolidato negli importi in atto precedentemente alla stipula del CCNL 15.4.2000 e continuerà ad essere erogato \"ad personam\" ai soli lavoratori in forza alla data del 30 aprile 2000, Gli importi di cui sopra saranno corrisposti diminuiti di una cifra pari a € 4,13 nel caso in cui il lavoratore interessato usufruisca anche dell'indennità sostitutiva del premio di risultato"
         },
-        "transformation": "The minimum of an entire 173-hour month is 8% of the level minimum plus EUR 0.52; store the fixed addition as a negative base deduction of EUR 6.50 (= 0.52 / 0.08), so it scales with the hours. At level I in 2026: 0.08 x (1,614.73 + 6.50) = EUR 129.70. DECLARED READING: pay the top-up on the worker-stated hours when a tariff falls short for reasons beyond the worker; EUR 129.70 for a full month at I. During settlement, the floor is the greater of the 8% plus EUR 0.52 hourly floor and 90% of the caller-stated average hourly profit of the prior quarter, for at most 40 days (Art. 22 cc. 15, 17). After over 15 years of piecework and six months on time work, the caller states 80% of the lost average earnings of the preceding three years as a non-absorbable, extra-month and TFR-relevant IndividualElement (code ad_personam_cottimo); EUR 100 lost monthly becomes EUR 80 monthly at level I. The amount cannot be stacked with a later piecework profit (Art. 22 c. 24): caller supplies the higher of the two, not both. Art. 22 Norme transitorie c. 2, base PDF p. 50: 'continuerà ad essere erogato “ad personam” ai soli lavoratori in forza alla data del 30 aprile 2000' and 'Gli importi di cui sopra saranno corrisposti diminuiti di una cifra pari a € 4,13 nel caso in cui il lavoratore interessato usufruisca anche dell’indennità sostitutiva del premio di risultato'. The caller states the historically consolidated EUR 30 as an IndividualElement, or EUR 25.87 if also paid the result substitute; only HR can know the legacy sum. Do not infer the amount from the current pay table.",
+        "transformation": "The minimum of an entire 173-hour month is 8% of the level minimum plus EUR 0.52; store the fixed addition as a negative base deduction of EUR 6.50 (= 0.52 / 0.08), so it scales with the hours. At level I in 2026: 0.08 x (1,614.73 + 6.50) = EUR 129.70. DECLARED READING: pay the top-up on the worker-stated hours when a tariff falls short for reasons beyond the worker; EUR 129.70 for a full month at I. During settlement, the floor is the greater of the 8% plus EUR 0.52 hourly floor and 90% of the caller-stated average hourly profit of the prior quarter, for at most 40 days (Art. 22 cc. 15, 17). After over 15 years of piecework and six months on time work, the caller states 80% of the lost average earnings of the preceding three years as a non-absorbable, extra-month and TFR-relevant IndividualElement (code ad_personam_cottimo); EUR 100 lost monthly becomes EUR 80 monthly at level I. The amount cannot be stacked with a later piecework profit (Art. 22 c. 24): caller supplies the higher of the two, not both. Art. 22 Norme transitorie c. 2, base PDF p. 50: 'continuerà ad essere erogato “ad personam” ai soli lavoratori in forza alla data del 30 aprile 2000' and 'Gli importi di cui sopra saranno corrisposti diminuiti di una cifra pari a € 4,13 nel caso in cui il lavoratore interessato usufruisca anche dell’indennità sostitutiva del premio di risultato'. The caller states the historically consolidated EUR 30 as an IndividualElement, or EUR 25.87 if also paid the result substitute; only HR can know the legacy sum. Do not infer the amount from the current pay table. Art. 22 c. 30 p. 50 also grants the minimum piecework percentage to a worker paced by other pieceworkers, on top of base salary: caller records paced hours as PieceworkEvent with zero independent earnings. DECLARED READING: c. 30's 'percentuale minima di cottimo' includes c. 2's EUR 0.52 monthly addition (EUR 29.99 for 40 paced hours at I), rather than percentage alone (EUR 29.87); EUR 0.12 difference for those hours. Art. 22 c. 29 separately preserves profit for a transfer to time work on unchanged production conditions.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",

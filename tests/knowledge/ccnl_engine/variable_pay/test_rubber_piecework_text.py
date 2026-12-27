@@ -55,6 +55,20 @@ def test_the_90_percent_of_the_quarter_before(average: str, least: str) -> None:
     assert paid(run(event), "_piecework_minimum") == Decimal(least)
 
 
+def test_worker_paced_by_pieceworkers_receives_the_minimum() -> None:
+    """Art. 22 c. 30 p. 50: paced workers earn the minimum too.
+
+    'vincolati ... al ritmo di altri lavoratori retribuiti a cottimo ...
+    in aggiunta alla paga base, la percentuale minima di cottimo'.
+    """
+    # The worker is paid by time, has no own tariff, and declares 40 paced hours.
+    result = run(PieceworkEvent(_DAY, Decimal(40), Decimal(0)))
+    assert paid(result, "_piecework_minimum") == Decimal("29.99")
+    # Art. 22 c. 2 p. 47: '8% del minimo ... con l'aggiunta ... € 0,52 mensili'.
+    minimum = (Decimal("1614.73") * Decimal("0.08") + Decimal("0.52")) * 40 / 173
+    assert round(minimum, 2) == Decimal("29.99")
+
+
 def test_eighty_percent_of_the_lost_profit_is_retained() -> None:
     """Art. 22 c. 22: 100 lost yields 80 monthly, 9/12 x 80 in September's 13th."""
     retained = IndividualElement("ad_personam_cottimo", Decimal(100) * Decimal("0.80"))

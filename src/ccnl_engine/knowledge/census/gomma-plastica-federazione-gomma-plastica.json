@@ -994,6 +994,23 @@
       "remediation": "Recheck Titolo III at the next renewal: 2.00% of the employer from January 2028. The TFR share of the first employed before 29 April 1993 is the one the enrolment states (tfr_share)."
     },
     {
+      "id": "piecework_paced_by_pieceworkers",
+      "institute": "piecework",
+      "variant": "paced_by_pieceworkers",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 22 c. 30"
+      },
+      "discriminant": "work_paced_by_pieceworkers",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.piecework",
+      "calculation": "piecework",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_piecework_text.py::test_worker_paced_by_pieceworkers_receives_the_minimum"
+      ],
+      "remediation": "Art. 22 c. 30 p. 50 grants the minimum piecework percentage in addition to base pay also to workers paced by pieceworkers. Caller records their paced hours as PieceworkEvent with no independent piece earnings. Read the c. 2 EUR 0.52 addition as part of the minimum, in the worker's favour: EUR 29.99 for 40 hours at I; percentage-only alternative EUR 29.87, difference EUR 0.12."
+    },
+    {
       "id": "piecework_adjustment_90_percent",
       "institute": "piecework",
       "variant": "adjustment_90_percent",
