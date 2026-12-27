@@ -420,11 +420,13 @@
         "section": "Art. 30"
       },
       "discriminant": "wood_61_to_96_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
       "calculation": "flexibility",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement wood flexibility 10% first 60 and 15% for 61-96 hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_flex_2018_text.py::test_wood_flexibility_tiers"
+      ],
+      "remediation": "2018 renewal art. 30 PDF p. 11, Per le ore prestate oltre l'orario contrattuale verrà corrisposta la maggiorazione del 10%, da calcolarsi sulla retribuzione di fatto da liquidare nei periodi di superamento dei medesimi, per un massimo di 104 ore nell'anno; per le ore di flessibilità eccedenti le ottanta e fino al massimo delle novantasei ore verrà riconosciuta una maggiorazione del 15%; per le ore di flessibilità eccedenti le novantasei e fino ad un massimo di centoquattro, verrà riconosciuta una maggiorazione del 18%. The cumulative flexible programme hours are provided on the event; annual 104 hour limit is caller-checked."
     },
     {
       "id": "hardship_allowance_stone_region",

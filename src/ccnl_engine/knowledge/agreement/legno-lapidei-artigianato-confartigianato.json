@@ -1081,6 +1081,27 @@
           "Manual wood post-1990 TFR example passes but the art. 92 row remains open for its older cohorts; no new TFR rule is claimed."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-ai-wood-stone-flex-2018",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2018 signed renewal art. 30 PDF p. 11, wood flexibility, checked 2026-12-27T13:19:39+01:00",
+        "checked": [
+          "wood flexible programme premiums 10% until 80, 15% from 81 to 96, 18% from 97 to 104; no stone overlap"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          }
+        ],
+        "findings": [
+          "Annual position must be stated by the caller as cumulative flexible programme hours; annual cap 104 is not an engine limit for this event."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -7493,7 +7514,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "c83e727899e45ee0eb4ef38eee79e225efc7ca9459b2f788cd911233ff01ce8f",
+    "source_hash": "bc6697eb38a7aa397227c3fca6c737e8ab592bd434991eaba8071e9b4ca78017",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7985,6 +8006,146 @@
             "legno"
           ],
           "hour_threshold_per_week": 44
+        },
+        {
+          "code": "OT_LEGNO_FLESSIBILITA_0",
+          "description": "Wood flexible programme premium 0.10, 2018 art. 30",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-03-13",
+                "valid_until": null,
+                "value": "0.10"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "subsectors": [
+            "legno"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-84966-legno-lapidei-2018",
+                "title": "Rinnovo CCNL Area Legno-Lapidei 2018",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+                "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+              },
+              "page": "11",
+              "section": "Art. 30 - Flessibilità dell’orario di lavoro per il Settore Legno, Arredamento, Mobili",
+              "quote": "Per le ore prestate oltre l'orario contrattuale verrà corrisposta la maggiorazione del 10%, da calcolarsi sulla retribuzione di fatto da liquidare nei periodi di superamento dei medesimi, per un massimo di 104 ore nell'anno; per le ore di flessibilità eccedenti le ottanta e fino al massimo delle novantasei ore verrà riconosciuta una maggiorazione del 15%; per le ore di flessibilità eccedenti le novantasei e fino ad un massimo di centoquattro, verrà riconosciuta una maggiorazione del 18%."
+            },
+            "transformation": "For wood alone, pay only the premium on flexible hours (ordinary pay continues while compensatory rest replaces the hours): 10% through 80 programme hours, 15% for hours 81-96, 18% for hours 97-104. The caller supplies cumulative flexible programme hours as yearly_overtime_hours_before; hours beyond 104 are outside the agreed flexible programme.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T13:19:39+01:00",
+              "effective_from": "2018-03-13",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T13:19:39+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-wood-stone-flex-2018"
+            }
+          }
+        },
+        {
+          "code": "OT_LEGNO_FLESSIBILITA_1",
+          "description": "Wood flexible programme premium 0.15, 2018 art. 30",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-03-13",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "subsectors": [
+            "legno"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-84966-legno-lapidei-2018",
+                "title": "Rinnovo CCNL Area Legno-Lapidei 2018",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+                "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+              },
+              "page": "11",
+              "section": "Art. 30 - Flessibilità dell’orario di lavoro per il Settore Legno, Arredamento, Mobili",
+              "quote": "Per le ore prestate oltre l'orario contrattuale verrà corrisposta la maggiorazione del 10%, da calcolarsi sulla retribuzione di fatto da liquidare nei periodi di superamento dei medesimi, per un massimo di 104 ore nell'anno; per le ore di flessibilità eccedenti le ottanta e fino al massimo delle novantasei ore verrà riconosciuta una maggiorazione del 15%; per le ore di flessibilità eccedenti le novantasei e fino ad un massimo di centoquattro, verrà riconosciuta una maggiorazione del 18%."
+            },
+            "transformation": "For wood alone, pay only the premium on flexible hours (ordinary pay continues while compensatory rest replaces the hours): 10% through 80 programme hours, 15% for hours 81-96, 18% for hours 97-104. The caller supplies cumulative flexible programme hours as yearly_overtime_hours_before; hours beyond 104 are outside the agreed flexible programme.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T13:19:39+01:00",
+              "effective_from": "2018-03-13",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T13:19:39+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-wood-stone-flex-2018"
+            }
+          },
+          "hour_threshold_per_year": 80
+        },
+        {
+          "code": "OT_LEGNO_FLESSIBILITA_2",
+          "description": "Wood flexible programme premium 0.18, 2018 art. 30",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2018-03-13",
+                "valid_until": null,
+                "value": "0.18"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "subsectors": [
+            "legno"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-84966-legno-lapidei-2018",
+                "title": "Rinnovo CCNL Area Legno-Lapidei 2018",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+                "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+              },
+              "page": "11",
+              "section": "Art. 30 - Flessibilità dell’orario di lavoro per il Settore Legno, Arredamento, Mobili",
+              "quote": "Per le ore prestate oltre l'orario contrattuale verrà corrisposta la maggiorazione del 10%, da calcolarsi sulla retribuzione di fatto da liquidare nei periodi di superamento dei medesimi, per un massimo di 104 ore nell'anno; per le ore di flessibilità eccedenti le ottanta e fino al massimo delle novantasei ore verrà riconosciuta una maggiorazione del 15%; per le ore di flessibilità eccedenti le novantasei e fino ad un massimo di centoquattro, verrà riconosciuta una maggiorazione del 18%."
+            },
+            "transformation": "For wood alone, pay only the premium on flexible hours (ordinary pay continues while compensatory rest replaces the hours): 10% through 80 programme hours, 15% for hours 81-96, 18% for hours 97-104. The caller supplies cumulative flexible programme hours as yearly_overtime_hours_before; hours beyond 104 are outside the agreed flexible programme.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T13:19:39+01:00",
+              "effective_from": "2018-03-13",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T13:19:39+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-wood-stone-flex-2018"
+            }
+          },
+          "hour_threshold_per_year": 96
         }
       ],
       "hourly_base_provenance": {
