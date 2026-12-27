@@ -153,6 +153,30 @@ def test_holiday_night_premium() -> None:
     ) == Decimal("27.69")
 
 
+def test_work_on_weekday_holiday_is_paid_in_addition_to_monthly_pay() -> None:
+    """Art. 22, PDF p. 28: 2 hours at level 3: 1417.89/169*2*1.5 = 25.17."""
+    result = calculate_period(
+        PeriodCalculationRequest(
+            employer=EmployerProfile(headcount=Headcount(20)),
+            period_id=PeriodId(year=2026, month=12),
+            payment_date=date(2026, 12, 27),
+            ccnl_id="impiegati-tecnici-agricoli",
+            level_code="3",
+            category=WorkerCategory.IMPIEGATO,
+            opening_state=PeriodState.zero(),
+            employment_period=EmploymentPeriod(date(2025, 1, 1), None),
+            events=(HolidayWorkEvent(date(2026, 12, 25), hours=Decimal(2)),),
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert isinstance(result, PeriodResult)
+    assert sum(
+        (item.amount for item in result.pay_items if "_evt0" in item.item_id),
+        Decimal(0),
+    ) == Decimal("25.17")
+
+
 def test_sunday_national_holidays_are_a_closed_list() -> None:
     """November's shifted celebration is included, but 4 October is not."""
     rules = load_ccnl("impiegati-tecnici-agricoli").work_rules

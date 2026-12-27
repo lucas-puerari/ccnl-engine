@@ -25,6 +25,7 @@ from ccnl_engine import (
 )
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
+from ccnl_engine.ledger.models import AccountKind
 
 pytestmark = pytest.mark.census("impiegati-tecnici-agricoli")
 
@@ -55,6 +56,35 @@ def test_first_employment_fifteen_months(month: int, expected: str) -> None:
     )
     (pay,) = (i.amount for i in result.pay_items if i.kind == "base_salary_earning")
     assert pay == Decimal(expected)
+
+
+def test_tfr_accrues_after_june_1982() -> None:
+    """Art. 54, PDF p. 50 refers to L. 297/1982.
+
+    On one ordinary level 6 month 1217.23 / 13.5 = 90.17, less 0.5% IVS
+    of 1217.23 = 6.09, giving an 84.08 EUR TFR quota. Extra pay accrues separately.
+    """
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id="impiegati-tecnici-agricoli",
+                level_code="6",
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(date(2025, 1, 1)),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+            facts=PeriodFacts(),
+        )
+    )
+    assert [
+        entry.amount
+        for entry in result.ledger_entries
+        if entry.account is AccountKind.TFR_ACCRUAL
+    ] == [Decimal("84.08")]
 
 
 def test_notice_and_sickness_thresholds() -> None:

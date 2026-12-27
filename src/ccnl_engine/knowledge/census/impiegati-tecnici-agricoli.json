@@ -145,9 +145,11 @@
       "discriminant": "cac",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#parameters.health_funds",
       "calculation": "bilateral_funds",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add collected test tied to the exact clause and variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_contractual_bilateral_contribution_from_recorded_source"
+      ],
+      "remediation": ""
     },
     {
       "id": "board_lodging_territorial_withholdings",
@@ -158,11 +160,11 @@
         "section": "Art. 70 lett. C"
       },
       "discriminant": "territorial_withholdings",
-      "rule": "ccnl/impiegati-tecnici-agricoli:board_lodging",
+      "rule": "",
       "calculation": "board_lodging",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement board_lodging/territorial_withholdings per Art. 70 lett. C and collect specific test."
+      "remediation": "Art. 70 lett. C, PDF p. 57: 'gli importi mensili, in cifra fissa, che il datore di lavoro dovrà trattenere all'impiegato per la eventuale fornitura allo stesso dell'abitazione, luce, gas, telefono, legna ed altri generi in natura'. No national amount: territorial contracts set these employer-specific in-kind withholdings; a national rate cannot be computed from this agreement alone."
     },
     {
       "id": "contractual_fund_contribution_agrifondo_all",
@@ -222,11 +224,11 @@
         "section": "Allegato O"
       },
       "discriminant": "historic_degree",
-      "rule": "ccnl/impiegati-tecnici-agricoli:fixed_allowance",
+      "rule": "",
       "calculation": "fixed_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement fixed_allowance/historic_degree from Allegato O (PDF p. 115); add input facts and a collected test."
+      "remediation": "Allegato O, PDF p. 115: 'I valori dei titoli di studio, già determinati in cifra fissa dai contratti integrativi, restano bloccati nelle rispettive misure e sono corrisposti, come «assegni ad personam», unicamente agli impiegati in servizio alla data del 1 ° agosto 1988 che ne abbiano diritto.' Historic individual pay amounts are territorial and worker-specific, not a national fixed allowance; they belong in the employee's individual elements when known."
     },
     {
       "id": "fixed_allowance_quadri_function",
@@ -454,11 +456,11 @@
         "section": "Art. 46"
       },
       "discriminant": "military_recall",
-      "rule": "ccnl/impiegati-tecnici-agricoli:paid_leave",
+      "rule": "",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/military_recall per Art. 46 and collect specific test."
+      "remediation": "Art. 46, PDF p. 45: 'In caso di richiamo alle armi il datore di lavoro conserverà il posto all'impiegato e gli corrisponderà per il periodo di tre mesi un'indennità mensile pari allo stipendio in danaro.' A monthly-paid worker's first three months retain monthly cash salary; the employer administers the three-month entitlement, housing and in-kind grants, rather than a separate national payroll rate."
     },
     {
       "id": "paid_leave_safety_representative",
@@ -549,9 +551,11 @@
       "discriminant": "proportional",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules",
       "calculation": "part_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_agri_staff_pay_text.py::test_half_time_monthly_pay_is_proportional"
+      ],
+      "remediation": ""
     },
     {
       "id": "part_time_supplemental_hours",
@@ -661,11 +665,13 @@
         "section": "Art. 22"
       },
       "discriminant": "weekday",
-      "rule": "ccnl/impiegati-tecnici-agricoli:sunday_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/weekday from Art. 22 (PDF p. 28); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agri_staff_hours_text.py::test_work_on_weekday_holiday_is_paid_in_addition_to_monthly_pay"
+      ],
+      "remediation": ""
     },
     {
       "id": "termination_notice_from_2012",
@@ -746,9 +752,11 @@
       "discriminant": "post_1982",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#work_rules",
       "calculation": "termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a dedicated collected test comparing signed clause and bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agri_staff_entry_text.py::test_tfr_accrues_after_june_1982"
+      ],
+      "remediation": ""
     },
     {
       "id": "termination_tfr_pre_1982",
@@ -825,11 +833,11 @@
         "section": "Art. 38"
       },
       "discriminant": "meals_lodging_extra",
-      "rule": "ccnl/impiegati-tecnici-agricoli:travel_expenses",
+      "rule": "",
       "calculation": "travel_expenses",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement travel_expenses/meals_lodging_extra per Art. 38 and collect specific test."
+      "remediation": "Art. 38, PDF p. 38: 'Sul solo importo delle spese di vitto ed alloggio deve applicarsi una maggiorazione del 10 per cento, a titolo di rimborso delle piccole spese non documentabili, entro il limite massimo individuato dai contratti territoriali.' This is a reimbursement of costs, not wages; the cap is territorial and not in this national agreement. Payroll computes the separate 15/25 euro daily allowance."
     },
     {
       "id": "worker_category_dual_first_level",
@@ -876,9 +884,11 @@
       "discriminant": "first_level_55",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#dual_apprenticeship",
       "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add collected test tied to the exact clause and variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_first_level_apprentice_work_and_training[qualifica-3-0.55]"
+      ],
+      "remediation": ""
     },
     {
       "id": "worker_category_first_level_70",
@@ -891,9 +901,11 @@
       "discriminant": "first_level_70",
       "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#dual_apprenticeship",
       "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add collected test tied to the exact clause and variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_first_level_apprentice_work_and_training[diploma-5-0.70]"
+      ],
+      "remediation": ""
     },
     {
       "id": "worker_category_level_one",
@@ -934,11 +946,13 @@
         "section": "Allegato E"
       },
       "discriminant": "professional_apprentice",
-      "rule": "ccnl/impiegati-tecnici-agricoli:worker_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#apprenticeship",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement worker_category/professional_apprentice from Allegato E (PDF p. 72); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_professional_apprentice_three_periods[6-1217.23]"
+      ],
+      "remediation": ""
     },
     {
       "id": "worker_category_seasonal_apprentice",
@@ -949,11 +963,13 @@
         "section": "Allegato E"
       },
       "discriminant": "seasonal_apprentice",
-      "rule": "ccnl/impiegati-tecnici-agricoli:worker_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/impiegati-tecnici-agricoli.json#apprenticeship",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement worker_category/seasonal_apprentice from Allegato E (PDF p. 74); add input facts and a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_agri_staff_apprentices_text.py::test_seasonal_apprentice_fourth_category_floor"
+      ],
+      "remediation": ""
     },
     {
       "id": "working_hours_standard",

@@ -24,7 +24,12 @@ from ccnl_engine import (
     PeriodInput,
 )
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    WeeklyHours,
+)
 
 pytestmark = pytest.mark.census("impiegati-tecnici-agricoli")
 
@@ -123,3 +128,61 @@ def test_leaver_at_end_of_fourteenth_year_receives_all_twelve_twelfths() -> None
         )
     )
     assert result.period_gross == Decimal("1217.23")
+
+
+def test_contractual_bilateral_contribution_from_recorded_source() -> None:
+    """Art. 67, PDF p. 55 delegates the rate to a separate agreement.
+
+    The already-recorded ENPAIA contribution manual (2025, p. 14) quotes
+    1.72 EUR monthly for twelve months, split equally: 0.86 EUR each.
+    That external manual has not been independently re-read here.
+    """
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id="impiegati-tecnici-agricoli",
+                level_code="6",
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(date(2025, 1, 1)),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+            facts=PeriodFacts(),
+        )
+    )
+    assert [
+        item.amount
+        for item in result.pay_items
+        if item.item_id.endswith("regular_er") and item.item_id.startswith("cac_")
+    ] == [Decimal("0.86")]
+    assert [
+        item.amount
+        for item in result.pay_items
+        if item.item_id.endswith("regular_emp") and item.item_id.startswith("cac_")
+    ] == [Decimal("0.86")]
+
+
+def test_half_time_monthly_pay_is_proportional() -> None:
+    """Art. 11, PDF p. 16: 19.5/39 of level 6's 1217.23 = 608.62 EUR."""
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id="impiegati-tecnici-agricoli",
+                level_code="6",
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(date(2025, 1, 1)),
+                weekly_hours=WeeklyHours(Decimal("19.5")),
+                full_time_weekly_hours=WeeklyHours(Decimal(39)),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+            ),
+            employer=EmployerProfile(headcount=Headcount(20)),
+            facts=PeriodFacts(),
+        )
+    )
+    assert result.period_gross == Decimal("608.62")
