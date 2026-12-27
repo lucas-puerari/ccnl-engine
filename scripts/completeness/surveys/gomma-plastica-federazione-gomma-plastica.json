@@ -653,9 +653,9 @@
       "id": "part_time",
       "variant": "supplemental_16_50",
       "clause": "Art. 10 c. 11",
-      "text": 0,
-      "page": 23,
-      "quote": "Le prestazioni supplementari, comprese nel limite quantitativo di cui al comma 9, saranno retribuite con la",
+      "text": 3,
+      "page": 36,
+      "quote": "Le prestazioni supplementari, comprese nel limite quantitativo di cui al comma 9, saranno retribuite con la maggiorazione del 16% sulla retribuzione di cui all’art. 19, comma 2, comprensiva dell’incidenza degli istituti retributivi contrattuali e legali, indiretti e differiti.",
       "requirement_ids": [
         "part_time_supplemental_16_50"
       ]

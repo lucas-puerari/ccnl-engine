@@ -244,7 +244,8 @@
           "Rinnovo 10 dicembre 2025: the signed ipotesi (45-page scan, PDF p. 31) states only the level F increment (60 from 1/01/2026, 60 from 1/04/2027, 60 from 1/04/2028, 15 from 1/12/2028); FILCTEM-CGIL publishes the per-level table of Art. 17 as a separate one-page file, which prints the minimi of the ten levels on the four dates and the per-level increments. The 40 values of the file were derived parametrically from level F; 11 differ by one or two cents from the printed table and are corrected.",
           "The file's base_salary is the conglobated TEM (Art. 17 Paragrafo A), the same item the tables print. The ruleset names a source published by FILCTEM-CGIL, a signatory: source_type contracting_party.",
           "Corrected to the printed table: I 2027-04-01: 1662.67 -> 1662.66; I 2028-04-01: 1710.60 -> 1710.59; I 2028-12-01: 1722.59 -> 1722.57; G 2028-04-01: 1995.28 -> 1995.27; E 2027-04-01: 2136.42 -> 2136.43; E 2028-04-01: 2198.02 -> 2198.03; E 2028-12-01: 2213.42 -> 2213.43; D 2028-04-01: 2290.45 -> 2290.44; D 2028-12-01: 2306.50 -> 2306.49; B 2028-04-01: 2350.47 -> 2350.48; B 2028-12-01: 2366.94 -> 2366.95."
-        ]
+        ],
+        "checked": []
       },
       {
         "id": "2026-11-06-ai-gomma-plastica-apprentice-seniority",
@@ -642,9 +643,20 @@
         "independence": "same_process",
         "scope": "Checked 2026-12-27 at 13:26:38 +0100: signed base Art. 18 PDF p. 45 and signed minimum table PDF p. 1; reviewed census applicability of classification, scheduling and paid absence clauses.",
         "checked": [
-          "parameters.hourly_divisor.periods[0].value",
-          "levels.F.base_salary 2026-01-01 and 2027-04-01",
-          "census: worker_category_apprentice, base_salary_production_i_to_h, working_hours_shift_17_18_21, paid_leave_donated_hours, paid_leave_fund_assembly, paid_leave_safety_representatives_2023, paid_leave_school_exams, paid_leave_university_exam, paid_leave_study_150_hours, paid_leave_union_representatives, paid_leave_union_assembly, paid_leave_union_officers"
+          "parameters.hourly_divisor",
+          "levels.base_salary",
+          "census.worker_category_apprentice",
+          "census.base_salary_production_i_to_h",
+          "census.working_hours_shift_17_18_21",
+          "census.paid_leave_donated_hours",
+          "census.paid_leave_fund_assembly",
+          "census.paid_leave_safety_representatives_2023",
+          "census.paid_leave_school_exams",
+          "census.paid_leave_university_exam",
+          "census.paid_leave_study_150_hours",
+          "census.paid_leave_union_representatives",
+          "census.paid_leave_union_assembly",
+          "census.paid_leave_union_officers"
         ],
         "outcome": "confirmed",
         "sources": [
@@ -700,11 +712,10 @@
         "independence": "same_process",
         "scope": "Checked 2026-12-27T13:39:56+01:00: signed base arts. 12, 13, 15, 24, 27, 30, 36, 39 and 65; 2023 Art. 34; 2025 replacement of the 2023 leave.",
         "checked": [
-          "work_rules.time_supplements.supplement_bands (day and night shifts only)",
-          "work_rules.sickness_rules.cumulation.window_years",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.sickness_rules.cumulation",
           "work_rules.sunday_holidays.holidays",
-          "work_rules.travel_allowance.daily_share",
-          "work_rules.time_supplements.supplement_bands[GP_NOTTURNO_OPERAI].description"
+          "work_rules.travel_allowance"
         ],
         "sources": [
           {
@@ -738,7 +749,7 @@
           "parameters.seniority_increments.cadence_months",
           "parameters.seniority_increments.maximum_count",
           "parameters.seniority_increments.amount_by_level",
-          "levels[Q].fixed_allowances[IND_FUN]"
+          "levels.fixed_allowances[IND_FUN]"
         ],
         "sources": [
           {
@@ -760,7 +771,7 @@
         "scope": "Compared at 2026-12-27T13:49:20+01:00 against signed base Arts. 2, 4, 12, 52; PDF pp. 24, 27-28, 37, 83.",
         "checked": [
           "work_rules.fine_caps",
-          "work_rules.time_supplements.supplement_bands[GP_NOTTURNO_OPERAI,GP_NOTTURNO_IMPIEGATI]"
+          "work_rules.time_supplements.supplement_bands"
         ],
         "sources": [
           {
@@ -783,7 +794,7 @@
         "checked": [
           "work_rules.time_supplements.overtime_bank_share",
           "work_rules.leave_rules.banked_overtime",
-          "work_rules.time_supplements.overtime_bands[GP_ELASTIC_*]"
+          "work_rules.time_supplements.overtime_bands"
         ],
         "sources": [
           {
@@ -808,10 +819,10 @@
         "independence": "same_process",
         "scope": "Compared at 2026-12-27T13:54:19+01:00 against signed base Arts. 12, 25, 27 and 56, PDF pp. 39, 57-58, 86.",
         "checked": [
-          "levels[Q,A,B,C,D,E,F].fixed_allowances[GP_CASH]",
+          "levels.fixed_allowances[GP_CASH]",
           "parameters.accrual_rule",
-          "work_rules.notice.bands[GH]",
-          "work_rules.time_supplements.supplement_bands[GP_SABATO_FLESSIBILE]",
+          "work_rules.notice.bands",
+          "work_rules.time_supplements.supplement_bands",
           "work_rules.time_supplements.hourly_base_excluded"
         ],
         "sources": [
@@ -887,7 +898,7 @@
         "independence": "same_process",
         "scope": "Compared at 2026-12-27T14:09:38+01:00 with signed base Art. 24 p. 52, All. 1 p. 99, Arts. 19 and 57 pp. 45 and 87, and 2025 renewal Art. 24 p. 32.",
         "checked": [
-          "levels[I,H,G,F,E,D,C,B,A,Q].fixed_allowances[GP_PDR_SOSTITUTIVO]",
+          "levels.fixed_allowances[GP_PDR_SOSTITUTIVO]",
           "work_rules.time_supplements.hourly_base_excluded"
         ],
         "sources": [
@@ -1372,8 +1383,7 @@
         "independence": "same_process",
         "scope": "Compared at 2026-12-27T15:40:33+01:00 with signed base Art. 20 c. 2, PDF p. 46.",
         "checked": [
-          "census.late_pay_interest_employer_delay",
-          "survey.late_pay_interest_employer_delay"
+          "census.late_pay_interest_employer_delay"
         ],
         "sources": [
           {
@@ -1695,6 +1705,29 @@
         ],
         "findings": [
           "Title III states contributions on membership; Title IV states the EUR 14 monthly employer health contribution without opt-in for eligible workers."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-supplementary-page-image",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Signed base Art. 10 c. 11 PDF p. 36, 16% read on page image and 50% beyond the annual limit.",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplementary_excess",
+          "census.part_time_supplemental_16_50"
+        ],
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Signed image shows 16%, rather than OCR 1 %, up to 30% of annual part-time hours; beyond 30% the rate is 50%."
         ],
         "outcome": "confirmed"
       }
@@ -5733,7 +5766,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "26d7ff1d2736e3fc9202759961a52cdf4a34d204eacd54e39870a1826ce72e07",
+    "source_hash": "7f21fc21a1664aea51c8930fab4f61a90dd2ff884f37ea9a0c3ef6b2cfa49eed",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6449,6 +6482,50 @@
               "verified_at": "2026-12-27T13:51:56+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-elastic-bank"
+            }
+          }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Part-time supplementary hours through 30% of agreed annual part-time hours",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-09-16",
+                "valid_until": null,
+                "value": "0.16"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "tfr": "excluded",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "36",
+              "section": "Art. 10 cc. 9, 11",
+              "quote": "Le prestazioni supplementari, comprese nel limite quantitativo di cui al comma 9, saranno retribuite con la maggiorazione del 16% sulla retribuzione di cui all’art. 19, comma 2, comprensiva dell’incidenza degli istituti retributivi contrattuali e legali, indiretti e differiti."
+            },
+            "transformation": "The page image shows 16% up to 30% of agreed annual part-time hours, not the OCR 1 %. Use the Art. 19 c. 2 hourly base; the premium includes effects on indirect and deferred pay. The 2025 renewal Art. 10 PDF p. 30 changes c. 5, not c. 11.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T16:48:59+01:00",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T16:48:59+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-27-ai-rubber-supplementary-page-image"
             }
           }
         }
@@ -7956,7 +8033,45 @@
           },
           "hour_threshold_per_week": 61
         }
-      ]
+      ],
+      "supplementary_excess": {
+        "share": "0.30",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2020-09-16",
+              "valid_until": null,
+              "value": "0.50"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b371-138012",
+              "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+              "kind": "cnel",
+              "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+              "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+            },
+            "page": "36",
+            "section": "Art. 10 cc. 9, 11",
+            "quote": "Le prestazioni eccedenti il limite quantitativo di cui al precedente comma 9, saranno retribuite con una maggiorazione del 50% sulla retribuzione di cui all’art. 19, comma 2, comprensiva dell’incidenza degli istituti retributivi contrattuali e legali, indiretti e differiti."
+          },
+          "transformation": "50% replaces 16% on supplementary hours beyond 30% of the annual agreed part-time hours. Caller supplies supplementary_hours_before and agreed_annual_hours; crossing the limit splits the event.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T16:48:59+01:00",
+            "effective_from": "2020-09-16",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T16:48:59+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-rubber-supplementary-page-image"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_month_hours",
