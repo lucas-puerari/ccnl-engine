@@ -19,12 +19,14 @@ Area 2 hired in January 2020, March 2026: 1,364.33 and 52.47 for San Giuseppe.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
 
+from ccnl_engine.events import BilateralFundEvent
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     FundRate,
@@ -196,3 +198,17 @@ def test_the_tools_lost(ended: date | None, withheld: str) -> None:
     )
 
     assert amounts(result, "personal_withholding") == [D(withheld)]
+
+
+def test_the_share_of_the_firm_for_the_cassa_is_income() -> None:
+    """Allegato 7 (C p. 110): "concorre a formare il reddito del lavoratore".
+
+    1% of 1,416.80, 14.17, is no money of the worker: 23% of it is 3.26, and the
+    deductions of a higher income are 0.12 less.
+    """
+    share = BilateralFundEvent(_LAST, D(0), D("14.17"), fund="cassa_extra_legem")
+    plain = agri_run(share)
+    taxed = agri_run(replace(share, employer_amount_taxable=True))
+
+    assert taxed.period_gross == plain.period_gross
+    assert posted(taxed)["irpef"] - posted(plain)["irpef"] == D("3.38")

@@ -12,6 +12,7 @@
 
 from __future__ import annotations
 
+import calendar
 from datetime import date
 from decimal import Decimal
 
@@ -33,18 +34,30 @@ D = Decimal
 _FIRST, _LAST = date(2026, 9, 1), date(2026, 9, 30)
 
 
-def test_a_holiday_of_a_suspended_worker() -> None:
-    """Suspended from 3 to 30 June: 1 June and 2 June stay, 1,432.17 x 2 / 26 = 110.17.
+@pytest.mark.parametrize(
+    "month",
+    [6, 12],
+    ids=["2-june", "8-december"],
+)
+def test_the_holiday_of_a_suspended_worker(month: int) -> None:
+    """A month suspended whole, less the holiday that stays due: 55.08.
 
-    The 24 days taken off leave the holiday out: 1,432.17 / 26 x 24 = 1,322.00.
+    1,432.17 / 26 x 25 = 1,377.09 off.  2 June is national; 8 December is in the
+    first two weeks of a suspension from the first of the month and 25 December is
+    not.  The caller tells the days absent apart: the run does not count the weeks.
     """
+    days = 25
+    last = calendar.monthrange(2026, month)[1]
     stop = AbsenceEvent(
-        date(2026, 6, 3), D(156), end_date=date(2026, 6, 30), working_days=24
+        date(2026, month, 1),
+        D(days) * D("6.5"),
+        end_date=date(2026, month, last),
+        working_days=days,
     )
-    found = posted(agri_run(stop, month=6))
+    found = posted(agri_run(stop, month=month))
 
     assert found["base_salary"] + found["seniority"] == D("1432.17")
-    assert found["evt0"] == D("1322.00")
+    assert found["evt0"] == D("1377.09")
 
 
 @pytest.mark.parametrize(

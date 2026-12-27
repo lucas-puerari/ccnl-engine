@@ -288,11 +288,13 @@
         "section": "Allegato n. 7 (CCNL of 23 May 2022, p. 110)"
       },
       "discriminant": "cassa_tax_regime",
-      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json",
-      "calculation": "No amount passes through the payslip",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Allegato n. 7 (CCNL of 23 May 2022, p. 110): The amount is of the contratto provinciale, which this file does not hold: the contribution to the Cassa extra legem is set there. The text puts it in the income the worker is taxed on; a BilateralFundEvent does not add the share of the firm, 3.26 of tax on 1% of 1,416.80."
+      "rule": "src/ccnl_engine/knowledge/agreement/operai-agricoli-florovivaisti.json#levels",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_agricultural_end_text.py::test_the_share_of_the_firm_for_the_cassa_is_income"
+      ],
+      "remediation": "Recheck Allegato n. 7 (CCNL of 23 May 2022, p. 110) when the text changes."
     },
     {
       "id": "bilateral_funds_eban_otd",
@@ -1789,7 +1791,8 @@
       "calculation": "src/ccnl_engine: sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_agricultural_rights_text.py::test_a_holiday_of_a_suspended_worker"
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_rights_text.py::test_the_holiday_of_a_suspended_worker[2-june]",
+        "tests/knowledge/ccnl_engine/absence/test_agricultural_rights_text.py::test_the_holiday_of_a_suspended_worker[8-december]"
       ],
       "remediation": "Recheck Artt. 41 e 42 (renewal of 28 May 2026, p. 25) when the text changes."
     },
