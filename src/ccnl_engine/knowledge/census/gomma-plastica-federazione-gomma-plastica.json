@@ -669,7 +669,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_rubber_discontinuous_text.py::test_discontinuous_hour_uses_its_own_week[discontinuo_9_ore-45-11.01]",
         "tests/knowledge/ccnl_engine/working_time/test_rubber_discontinuous_text.py::test_discontinuous_hour_uses_its_own_week[discontinuo_10_ore-60-11.67]"
       ],
-      "remediation": ""
+      "remediation": "Art. 11 cc. 1-7, signed base PDF pp. 36-37: 45/48 hours are ordinary only while the work remains discontinuous. Chiarimento a verbale: 'qualora il cumulo delle mansioni da essi normalmente espletate tolga di fatto il carattere della discontinuità del lavoro', these workers are treated like continuous operai; caller must state the actual duties and select the continuous role, not the discontinuous 45/48-hour schedule. Art. 11 c. 5 also calculates thirteenth, ferie and holidays on the normal pay of the discontinuous worker's own schedule. Illustrative I 41st weekday hour: EUR 9.33 ordinary in a true discontinuous 45-hour week, versus EUR 9.33 base plus EUR 1.68 at 18% when continuous; the latter premium depends on actual classification."
     },
     {
       "id": "overtime_time_bank",

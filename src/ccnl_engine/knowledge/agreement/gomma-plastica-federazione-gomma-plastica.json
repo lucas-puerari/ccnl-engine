@@ -256,6 +256,22 @@
     "verified_cases": 0,
     "reviews": [
       {
+        "id": "2026-12-27-ai-rubber-discontinuous-duties-second-reading",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed Art. 11 cc. 1-7 and final chiarimento PDF pp. 36-37 on 2026-12-27T18:29:37+01:00; settle 1-rules 18's missing actual-duties and holiday-pay sentence.",
+        "checked": [
+          "census.overtime_discontinuous"
+        ],
+        "sources": [],
+        "findings": [
+          "When the usual combination of duties removes discontinuity in fact, treat the worker like a continuous operaio; the employer cannot apply a discontinuous premium schedule merely from an old job title. The caller must state duties. Art. 11 c. 5 calculates holiday, ferie and thirteenth pay from the discontinuous worker's own normal 45/48-hour pay. I 41st weekday hour with actual continuous duties: illustrative EUR 9.33 base plus EUR 1.68 premium versus EUR 9.33 base alone on a genuinely discontinuous 45-hour week, but this sentence does not change automatic cash without the duty facts."
+        ],
+        "outcome": "corrected"
+      },
+      {
         "id": "2026-12-27-ai-rubber-tfr-closed-list-second-reading",
         "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
@@ -6675,7 +6691,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "4faafbc464e2884d76707d1d0ee49315374e5c60f2872456ef4ae0d625da766b",
+    "source_hash": "b6d2e8003e9ec425b1c40ebc330ff6eec76e64c55f02bcf175fa562f952857ed",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
