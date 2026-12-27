@@ -1115,11 +1115,13 @@
         "section": "Art. 27 c. 4"
       },
       "discriminant": "change_of_contract",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Retain conventional tenure and scatti across contractor change without transferring TFR tenure.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.seniority_increments",
+      "calculation": "Retain conventional tenure for up to six triennial scatti while the employment period starts with the incoming employer",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_contractor_seniority_text.py::test_old_contractors_steps_survive_the_new_hire"
+      ],
+      "remediation": "Keep conventional step tenure distinct from actual hire at the incoming employer for TFR; art. 27 c. 4, PDF p. 30.",
       "origin": "text",
       "links": {
         "limitations": [],
