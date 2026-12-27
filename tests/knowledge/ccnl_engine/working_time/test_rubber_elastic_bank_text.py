@@ -11,6 +11,9 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.events import OvertimeEvent, OvertimeKind
+from ccnl_engine.leave.types import LeaveBucket
+from tests.knowledge.ccnl_engine.turismo_cases import amount, run
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
@@ -46,3 +49,28 @@ def test_half_of_overtime_goes_to_the_bank_but_premium_is_paid() -> None:
     assert rules.leave_rules.banked_overtime is not None
     assert rules.leave_rules.banked_overtime.carry_years == 1
     assert Decimal("1614.73") / 173 * Decimal("0.18") > Decimal("1.68")
+
+
+def test_a_banked_hour_keeps_its_own_weekday_premium() -> None:
+    """Art. 8 cc. 14-16, p. 32: four of eight hours banked, 18% on all eight.
+
+    The caller separates the four hours of rest from the four hours paid.
+    At level I the hour is 1614.73 / 173. Banked premiums: 8 * 18%
+    on the level minimum, EUR 13.44; no premium from a different tier.
+    """
+    result = run(
+        "regular",
+        1,
+        ccnl="gomma-plastica-federazione-gomma-plastica",
+        employment={"level_code": "I"},
+        events=(
+            OvertimeEvent(
+                date(2026, 1, 8), Decimal(4), kind=OvertimeKind.WEEKDAY, banked=True
+            ),
+            OvertimeEvent(date(2026, 1, 8), Decimal(4), kind=OvertimeKind.WEEKDAY),
+        ),
+    )
+    assert amount(result, "_evt0") == Decimal("6.72")
+    assert amount(result, "_evt1") == Decimal("44.06")
+    (bank,) = (b for b in result.leave_balances if b.bucket is LeaveBucket.BANCA_ORE)
+    assert bank.accrued == Decimal(4)
