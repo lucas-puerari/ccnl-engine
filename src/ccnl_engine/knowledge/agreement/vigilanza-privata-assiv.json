@@ -675,11 +675,11 @@
       },
       {
         "id": "2026-12-27-gpt-assiv-five-pay-rows",
-        "date": "2026-12-27T15:58:41+01:00",
+        "date": "2026-12-27",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
         "independence": "same_process",
-        "scope": "GPG monthly minimum, part-time, seniority, fourteenth, Sunday and holiday rest overlap",
+        "scope": "2026-12-27 15:58:41 +0100: GPG monthly minimum, part-time, seniority, fourteenth, Sunday and holiday rest overlap",
         "checked": [
           "levels[4].base_salary",
           "levels[6].base_salary",
@@ -701,6 +701,29 @@
         "findings": [
           "2024 p. 2 prints 4th level EUR 1468.88 and 1528.88 and 6th EUR 1293.87 and 1350.44 for April and December 2026; payroll test passes.",
           "2013 p. 77 prints 21.13 per triennium at level 4, six steps at most; p. 81 awards a normal month for the fourteenth; pp. 74-75 print 0.71 per Sunday hour; p. 62 grants a daily quota for holiday overlapping weekly rest without substitute. Five corresponding census tests pass."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-160121-gpt-assiv-unpaid-time",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-27 16:01:21 +0100: arts. 113 and 115, unpaid day and hour",
+        "checked": [
+          "work_rules.absence_rules.daily_divisor_method",
+          "work_rules.absence_rules.provenance",
+          "parameters.hourly_divisor"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Art. 113 p. 79 deducts daily or hourly quotas for unpaid time; art. 115 p. 79 sets daily quota to monthly pay over 26. Level 4 April 2026: 1468.88 / 26 = 56.50; two hours at 1468.88 / 173 = 16.98. Both scenario tests pass."
         ],
         "outcome": "confirmed"
       }
@@ -2539,7 +2562,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "0dcf533f78a38e5f73a59e57d48fe1c55bb422acf66ba82943784c443076d845",
+    "source_hash": "ca95c04b5056218734edb1acdc97b63131011257181c8fff9357e6614aaafa19",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

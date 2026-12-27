@@ -1787,6 +1787,50 @@
         "limitations": [],
         "rules": []
       }
+    },
+    {
+      "id": "unpaid_absence_day",
+      "institute": "unpaid_absence",
+      "variant": "day",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Arts. 113 and 115"
+      },
+      "discriminant": "day",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
+      "calculation": "unpaid day deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_assiv_unpaid_absence_text.py::test_an_unpaid_day_or_hour[day]"
+      ],
+      "remediation": "Recheck the linked test against arts. 113 and 115 when the text changes.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "unpaid_absence_hour",
+      "institute": "unpaid_absence",
+      "variant": "hour",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Arts. 113 and 115"
+      },
+      "discriminant": "hour",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
+      "calculation": "unpaid hour deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_assiv_unpaid_absence_text.py::test_an_unpaid_day_or_hour[hour]"
+      ],
+      "remediation": "Recheck the linked test against arts. 113 and 115 when the text changes.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
     }
   ]
 }

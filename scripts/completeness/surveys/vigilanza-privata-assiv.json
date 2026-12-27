@@ -995,6 +995,28 @@
       "requirement_ids": [
         "workplace_injury_full_net_advance"
       ]
+    },
+    {
+      "id": "unpaid_absence",
+      "variant": "day",
+      "clause": "Arts. 113 and 115",
+      "text": 4,
+      "page": 79,
+      "quote": "ai lavoratori che abbiano prestato la loro opera per un periodo inferiore ad un mese o comunque per parte dell’orario contrattuale, verranno detratte le quote di retribuzione giornaliera od oraria relative rispettivamente alle giornate od ore non lavorate.",
+      "requirement_ids": [
+        "unpaid_absence_day"
+      ]
+    },
+    {
+      "id": "unpaid_absence",
+      "variant": "hour",
+      "clause": "Arts. 113 and 115",
+      "text": 4,
+      "page": 79,
+      "quote": "ai lavoratori che abbiano prestato la loro opera per un periodo inferiore ad un mese o comunque per parte dell’orario contrattuale, verranno detratte le quote di retribuzione giornaliera od oraria relative rispettivamente alle giornate od ore non lavorate.",
+      "requirement_ids": [
+        "unpaid_absence_hour"
+      ]
     }
   ],
   "exclusions": [
