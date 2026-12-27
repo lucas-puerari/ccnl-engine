@@ -80,7 +80,9 @@ def _run(
                     else WorkerCategory.IMPIEGATO
                 ),
                 contract_type=Permanent(),
-                employment_period=EmploymentPeriod(hired, ended, probation_until=probation_until),
+                employment_period=EmploymentPeriod(
+                    hired, ended, probation_until=probation_until
+                ),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 roles=frozenset(),
                 weekly_hours=weekly_hours,
@@ -139,7 +141,11 @@ def test_the_thirteenth_accrues_on_resignation_in_probation() -> None:
         probation_until=date(2026, 5, 31),
     )
     assert sum(
-        (item.amount for item in result.pay_items if item.item_id.startswith("extra_month_thirteenth_")),
+        (
+            item.amount
+            for item in result.pay_items
+            if item.item_id.startswith("extra_month_thirteenth_")
+        ),
         Decimal(0),
     ) == Decimal("228.53")
 
