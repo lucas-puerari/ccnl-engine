@@ -27,7 +27,7 @@ def test_fine_stops_at_three_hours_of_base_salary(
 ) -> None:
     """The fine is a net deduction, subject to each sector's own art. 89/97."""
     result = commercio_run(
-        DisciplinaryFineEvent(date(2026, 1, 15), Decimal("50")),
+        DisciplinaryFineEvent(date(2026, 1, 15), Decimal(50)),
         month=1,
         employer=EmployerProfile(headcount=Headcount(20), subsector=subsector),
         ccnl_id="legno-lapidei-artigianato-confartigianato",

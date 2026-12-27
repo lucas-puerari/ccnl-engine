@@ -17,9 +17,7 @@ pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 _ID = "legno-lapidei-artigianato-confartigianato"
 
 
-@pytest.mark.parametrize(
-    ("subsector", "level"), [("legno", "D"), ("lapidei", "5")]
-)
+@pytest.mark.parametrize(("subsector", "level"), [("legno", "D"), ("lapidei", "5")])
 def test_no_notice_on_exit_during_probation(subsector: str, level: str) -> None:
     """Both sector articles waive notice at any point in the probation."""
     leaver = Leaver(

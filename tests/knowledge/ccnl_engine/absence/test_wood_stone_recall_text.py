@@ -32,6 +32,7 @@ def test_wood_recall_to_arms_keeps_statutory_indemnity() -> None:
     assert [
         item.amount for item in result.pay_items if item.kind == "absence_deduction"
     ] == [Decimal("315.33")]
-    assert [item.amount for item in result.pay_items if item.kind == "maternity_item"] == [
-        Decimal("341.61")
+    indemnities = [
+        item.amount for item in result.pay_items if item.kind == "maternity_item"
     ]
+    assert indemnities == [Decimal("341.61")]
