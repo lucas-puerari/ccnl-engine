@@ -2477,11 +2477,14 @@
         "section": "Art. 49"
       },
       "discriminant": "family",
-      "rule": "ccnl/tessile-smi:transfer_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.travel_allowance",
       "calculation": "transfer_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement half or full month relocation allowance and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_travel_text.py::test_a_transfer_pays_half_or_a_whole_month[alone]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_travel_text.py::test_a_transfer_pays_half_or_a_whole_month[family]"
+      ],
+      "remediation": "Art. 49 pays EUR 926.59 or EUR 1,853.17 at level 3; eligibility requires a dependent family that follows, not tested here."
     },
     {
       "id": "transfer_pay_return",
@@ -2522,11 +2525,14 @@
         "section": "Art. 48"
       },
       "discriminant": "excess_travel_hours",
-      "rule": "ccnl/tessile-smi:travel_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.travel_allowance",
       "calculation": "travel_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 100 percent ERN extra journey hours and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_travel_text.py::test_four_travel_hours_outside_normal_hours[worker]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_travel_text.py::test_four_travel_hours_outside_normal_hours[quadro]"
+      ],
+      "remediation": "Art. 48 pays four extra travel hours at ERN / 173; scenarios do not cover a transfer inside the municipality or agreement offset."
     },
     {
       "id": "union_contributions_membership",

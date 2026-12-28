@@ -2708,7 +2708,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "b5596838b9e3b51321d9a50fba11a4930f1ce8582157d6d70359316fe1d20292",
+    "source_hash": "27ac20b1b7b09e5739ca9cf4864b972491fb77146afc6a46e0d00e8f25c86e73",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4823,6 +4823,44 @@
           }
         }
       }
+    },
+    "travel_allowance": {
+      "outside_municipality_only": true,
+      "travel_hours_share": "1",
+      "relocation_months": {
+        "alone": "0.5",
+        "family": "1",
+        "superminimi": true
+      },
+      "tfr_base": "none",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          "page": "69",
+          "section": "Artt. 48-49 - Trasferte e trasferimenti",
+          "quote": "Ai lavoratori occasionalmente inviati in trasferta le ore di viaggio eccedenti l’orario normale di\nlavoro verranno retribuite con il 100% dell’Elemento Retributivo Nazionale. Sono esclusi da detto\ntrattamento i lavoratori che non sono soggetti alla limitazione dell’orario di lavoro.\n  Detto trattamento non è cumulabile con quanto comunque concesso allo stesso titolo aziendalmente\no individualmente.\n  In occasione delle trasferte all’estero, l’azienda provvede ad un’adeguata copertura assicurativa\ncontro i rischi derivanti dall’esercizio dell’attività professionale.\nART. 49 - TRASFERIMENTI\n   Il lavoratore trasferito per comprovate ragioni tecniche, organizzative o produttive, conserva il\ntrattamento economico goduto precedentemente, escluse quelle indennità e competenze che siano\ninerenti alle condizioni locali o alle particolari prestazioni svolte nella località di origine e che non\nricorrono nella nuova destinazione.\n   Al lavoratore trasferito deve essere corrisposto il rimborso delle spese sostenute durante il viaggio\nper trasporto, vitto ed eventuale alloggio per sè e per le persone di famiglia, nonchè il rimborso delle\nspese di trasporto per gli effetti familiari (mobili, bagagli, ecc.) previ opportuni accordi da prendersi\ncon l’azienda.\n   È dovuta inoltre un’indennità di trasferimento commisurata a mezza mensilità della retribuzione,\nper la cui determinazione si fa riferimento all’art. 44 per i lavoratori senza familiari a carico, ovvero\nad una mensilità di retribuzione, determinata con gli stessi criteri, per i lavoratori aventi familiari a\ncarico con lui conviventi e semprechè questi li seguano nel trasferimento."
+        },
+        "transformation": "Art. 48 pays travel hours outside ordinary hours at 100% of ERN / 173, excluding seniority, function and meal allowances; hours within the normal schedule are already in monthly pay. Art. 49 grants half a month without dependent family and one month with cohabiting dependants who move along; transfer on the worker request is excluded, and documented travel and lodging costs are separately reimbursed. The event states whether the qualifying transfer occurred; the normal month excludes local-only allowances.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T16:17:03+01:00",
+          "effective_from": "2022-01-31",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T16:17:03+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-28-ai-tessile-arts48-49"
+        },
+        "note": "Art. 78, signed 2022 PDF p. 88: \"Il trattamento di fine rapporto, spettante in caso di risoluzione del rapporto di lavoro, è disciplinato dall’art. 2120 del codice civile così come modificato dalla legge 29 maggio 1982, n. 297.\" Occasional travel and the one-time transfer indemnity do not recur under art. 2120. Art. 49 returns and exact reimbursed costs require caller evidence, not this event alone."
+      },
+      "travel_hours_base": "minimo_tabellare"
     }
   },
   "verification": {
@@ -5924,6 +5962,29 @@
         ],
         "findings": [
           "Replaced an unsourced general website in the allowance provenance with the signed 2022 art. 118. At level 8 the monthly EUR 2,457.72 plus EUR 51.65 is EUR 2,509.37 in March 2026; the 1995 legacy exception remains open."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-arts48-49",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T16:17:03+01:00: 2022 signed art. 48 travel hours and art. 49 transfer allowance, PDF p. 69, with art. 44 pay elements and art. 78 TFR.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel_allowance",
+          "census.travel_pay_excess_travel_hours",
+          "census.transfer_pay_family"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Four excess travel hours earn EUR 42.85 at level 3 and EUR 56.83 at level 8 with only ERN in the hourly base. At level 3 a transfer pays EUR 926.59 alone or EUR 1,853.17 for qualifying family. Company-agreed offsets and proof that dependants follow are caller obligations; no repeated salary benefit is added to TFR."
         ]
       }
     ]
