@@ -242,6 +242,84 @@ def test_wood_night_hours_41_to_44_declared_reading() -> None:
     assert _difference("D", event) == Decimal("14.14")
 
 
+def test_stone_sixth_day_two_hour_boundary() -> None:
+    """Art. 29 bis p. 32: two hours at 28%, third hour at 50%."""
+
+    def sixth(hours: int) -> Decimal:
+        return _difference(
+            "5",
+            OvertimeEvent(
+                date(2026, 1, 17),
+                hours=Decimal(hours),
+                kind=OvertimeKind.SATURDAY,
+                daily_hours_before=Decimal(0),
+            ),
+        )
+
+    assert sixth(2) == Decimal("25.29")
+    assert sixth(3) == Decimal("40.10")
+
+
+def test_wood_weekly_event_crosses_hour_forty_four() -> None:
+    """Arts. 27/29 pp. 31-32: hour 44 at 25%, hour 45 at 28%."""
+    assert _difference(
+        "D", OvertimeEvent(_DAY, hours=Decimal(2), weekly_hours_before=Decimal(43))
+    ) == Decimal("23.84")
+
+
+def test_stone_night_boundary_requires_caller_hours() -> None:
+    """Art. 29 bis p. 32: 21-23 has one night hour, 22-06 has eight.
+
+    Events carry a count rather than clock endpoints; the caller identifies
+    the 22-23 hour. Without a night event the monthly salary is unchanged.
+    """
+    assert _difference("5", NightShiftEvent(_DAY, hours=Decimal(1))) == Decimal("4.94")
+    assert _difference("5", NightShiftEvent(_DAY, hours=Decimal(8))) == Decimal("39.51")
+
+
+def test_rotating_shift_partial_night_requires_caller_hours() -> None:
+    """Arts. 29/29 bis p. 32: daytime hours have no night supplement.
+
+    For 18-02 the caller declares four hours after 22 rather than all eight.
+    No shift-night event means no night premium; daytime wages remain monthly.
+    """
+    assert _difference(
+        "D", ShiftWorkEvent(_DAY, hours=Decimal(4), kind=ShiftKind.NIGHT)
+    ) == Decimal("9.42")
+    assert _difference(
+        "5", ShiftWorkEvent(_DAY, hours=Decimal(4), kind=ShiftKind.NIGHT)
+    ) == Decimal("7.11")
+
+
+@pytest.mark.parametrize("level", ["D", "5"])
+def test_no_declared_night_hours_have_no_night_pay(level: str) -> None:
+    """Arts. 29/29 bis p. 32: no stated night hours, no night supplement."""
+    result = commercio_run(
+        month=1,
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code=level,
+        category=WorkerCategory.OPERAIO,
+        employer=EmployerProfile(
+            headcount=Headcount(20), subsector="legno" if level == "D" else "lapidei"
+        ),
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    assert not any(
+        item.kind in {"night_shift", "shift_work"} for item in result.pay_items
+    )
+
+
+def test_wood_sunday_rest_fact_changes_festive_pay() -> None:
+    """Art. 29 p. 32: Sunday with another rest day is ordinary, else 40%."""
+    sunday = date(2026, 1, 18)
+    assert _difference(
+        "D", HolidayWorkEvent(sunday, hours=Decimal(8), kind=HolidayWorkKind.SUNDAY)
+    ) == Decimal(0)
+    assert _difference("D", HolidayWorkEvent(sunday, hours=Decimal(8))) == Decimal(
+        "105.55"
+    )
+
+
 def test_wood_weekday_overtime() -> None:
     """Art. 29: 8 * (1639.71 / 174) * 1.28 = EUR 96.50."""
     assert _difference("D", OvertimeEvent(_DAY, hours=Decimal(8))) == Decimal("96.50")

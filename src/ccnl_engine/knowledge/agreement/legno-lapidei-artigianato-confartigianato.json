@@ -2436,6 +2436,25 @@
           "tests/knowledge/ccnl_engine/absence/test_wood_stone_suspension_text.py",
           "tests/knowledge/ccnl_engine/personal_withholding/test_wood_stone_fine_text.py"
         ]
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-eleven-census-boundaries-204936",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "At 20:57:37 +0100 compared the complete changed census and test files and this review entry with the supplied 2014 CCNL arts. 27, 29, 29 bis, 36, 41 and 74, pp. 31-32, 36-37 and 66.",
+        "outcome": "confirmed",
+        "sources": [],
+        "findings": [
+          "The overtime tier and permit fraction boundaries are paid as written; clock boundaries and scheduled rest are caller facts; the recall return deadline concerns job retention."
+        ],
+        "checked": [
+          "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json",
+          "src/ccnl_engine/knowledge/census/legno-lapidei-artigianato-confartigianato.json",
+          "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py",
+          "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py"
+        ]
       }
     ]
   },
@@ -9714,7 +9733,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "84e90b99d8fc3e642e6ea43d80e8c357f645823dd40c602ee8f2d84f589056ee",
+    "source_hash": "ca3984704db76baf0d22e5c85ef8616799f93de1d19c12f8fa66b91a22cd466b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

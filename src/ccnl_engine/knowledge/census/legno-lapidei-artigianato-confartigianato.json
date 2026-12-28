@@ -775,9 +775,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_sunday_holidays_text.py::test_abolished_fourth_november_and_all_saints_sunday_quotas",
-        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_sunday_holidays_text.py::test_fourth_october_is_not_a_contractual_holiday"
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_sunday_holidays_text.py::test_fourth_october_is_not_a_contractual_holiday",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_annual_permit_hours_in_each_sector[legno-D]"
       ],
-      "remediation": "Art. 36 also grants 32 hours of replacement permits for four abolished holidays; the Sunday-quota test does not check their accrual."
+      "remediation": "Art. 36 p. 36: '4 festività abolite' earn 32 replacement hours under paid leave, separately from the Sunday treatment for 4 November. The engine pays the transferred Sunday quota and accrues the 32 annual hours in the permit balance."
     },
     {
       "id": "holiday_work_stone_ordinary",
@@ -792,9 +793,10 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_worked_holiday[5-118.53]"
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_worked_holiday[5-118.53]",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_night_holiday_overtime_uses_one_premium"
       ],
-      "remediation": "Art. 29 bis makes the largest of overlapping night, festive and overtime premiums absorb the others; the test has only ordinary festive hours."
+      "remediation": "Art. 29 bis p. 32: 'la maggiore assorbe la minore'. The engine pays ordinary festive work at 50% plus the hour and selects one 50% premium on festive night overtime, not cumulative rates."
     },
     {
       "id": "holiday_work_wood_ordinary",
@@ -809,9 +811,10 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_worked_holiday[D-105.55]"
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_worked_holiday[D-105.55]",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_night_holiday_overtime_sixty_percent"
       ],
-      "remediation": "Art. 29 sets 60% for festive night overtime, not cumulative ordinary holiday and night premiums; the test checks only 40% holiday work."
+      "remediation": "Art. 29 p. 32: 'lavoro festivo 40%' and 'lavoro straordinario festivo notturno 60%'. The engine pays ordinary festive hours at 40% plus the hour and festive night overtime at 60% plus the hour."
     },
     {
       "id": "marriage_leave_all",
@@ -860,7 +863,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_wood_stone_recall_text.py::test_wood_recall_to_arms_keeps_statutory_indemnity"
       ],
-      "remediation": "Art. 74 preserves the job if the recalled worker returns within 30 days; the five-day recall test does not exercise that return deadline."
+      "remediation": "Art. 74 p. 66: 'ripresentatosi nei termini di 30 giorni' preserves the job, not an additional wage item. The engine suspends ordinary work pay during recall and advances the statutory indemnity for declared recall days; return-to-work eligibility is outside a payslip."
     },
     {
       "id": "night_work_stone_nonshift",
@@ -875,9 +878,11 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_night[5-39.51]"
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_night[5-39.51]",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_night_boundary_requires_caller_hours",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_no_declared_night_hours_have_no_night_pay[5]"
       ],
-      "remediation": "Art. 29 bis defines night as 22:00 to 06:00; the eight-hour nonshift test does not check a shift crossing either boundary."
+      "remediation": "Art. 29 bis p. 32: 'dalle ore 22 alle ore 6' and nonrotating night work 50%. The caller supplies night hours, not clock endpoints; the engine applies 50% to the stated hours. Without a night event the monthly wage has no night supplement."
     },
     {
       "id": "night_work_stone_shift",
@@ -892,9 +897,11 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_rotating_night[5-14.22]"
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_rotating_night[5-14.22]",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_night_holiday_overtime_uses_one_premium",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_rotating_shift_partial_night_requires_caller_hours"
       ],
-      "remediation": "Art. 29 bis pays 18% for rotating nights and 50% otherwise; the shift test does not check mixed night and festive hours."
+      "remediation": "Art. 29 bis p. 32: rotating night work 18%, nonrotating 50%, and 'la maggiore assorbe la minore'. The engine pays 18% on stated rotating night hours; festive night overtime uses one 50% premium."
     },
     {
       "id": "night_work_wood_regular",
@@ -926,9 +933,11 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_rotating_night[D-18.85]"
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_rotating_night[D-18.85]",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_rotating_shift_partial_night_requires_caller_hours",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_no_declared_night_hours_have_no_night_pay[D]"
       ],
-      "remediation": "Art. 29 pays rotating-night hours at 25%; the test does not exercise a partly daytime rotating shift."
+      "remediation": "Art. 29 p. 32: 'lavoro notturno a turni 25%' between 22 and 6. The caller supplies the night portion of a mixed shift; the engine pays 25% on those hours, with no night supplement when no night hours are declared."
     },
     {
       "id": "ordinary_sunday_lapidei_alternative_rest",
@@ -960,9 +969,10 @@
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_sunday_with_rest_elsewhere_is_not_festive[D]"
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_sunday_with_rest_elsewhere_is_not_festive[D]",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_sunday_rest_fact_changes_festive_pay"
       ],
-      "remediation": "Art. 29 excludes Sunday work from festive pay if weekly rest is on another day; the caller must identify the actual weekly rest day."
+      "remediation": "Art. 29 p. 32: 'Non si considera festivo' Sunday work where weekly rest falls on another day. The caller identifies ordinary Sunday versus festive work; the engine pays zero festive supplement for the former and the festive hour plus 40% for the latter."
     },
     {
       "id": "overtime_stone_sixth_day",
@@ -977,9 +987,10 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_sixth_day_overtime"
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_sixth_day_overtime",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_sixth_day_two_hour_boundary"
       ],
-      "remediation": "Art. 29 bis pays the first two sixth-day overtime hours at 28% and later ones at 50%; the four-hour test does not check the 2-hour boundary alone."
+      "remediation": "Art. 29 bis p. 32: sixth-day overtime 'prime due ore: 28%; ore successive: 50%'. The engine pays the first two hours at 28% plus base and the third at 50% plus base, splitting one event at the boundary."
     },
     {
       "id": "overtime_wood_41_to_44",
@@ -995,9 +1006,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_first_four_extra_weekday_hours",
-        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_ordinary_overtime_does_not_take_wood_tier"
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_ordinary_overtime_does_not_take_wood_tier",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_weekly_event_crosses_hour_forty_four"
       ],
-      "remediation": "Art. 27 sets 25% through weekly hour 44; the test starts at 40 and does not exercise an event spanning the 44-hour boundary."
+      "remediation": "Art. 27 p. 31: beyond 40 'sino a 44 ore settimanali' earns 25%; art. 29 p. 32 then pays 28% overtime. The engine splits a stated two-hour event starting at weekly hour 43 into one hour at each rate."
     },
     {
       "id": "overtime_wood_weekday",
@@ -1062,9 +1074,13 @@
       "calculation": "paid_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_unused_permits_paid_at_the_following_january_deadline"
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_unused_permits_paid_at_the_following_january_deadline",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_abolished_holiday_permits_partial_month[16-31-hours0]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_abolished_holiday_permits_partial_month[17-31-hours1]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_abolished_holiday_permits_partial_month[1-15-hours2]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_abolished_holiday_permits_partial_month[1-16-hours3]"
       ],
-      "remediation": "Art. 36 grants replacement permits in twelfths on hiring and leaving; the test pays a full prior-year balance but does not check a partial year."
+      "remediation": "Art. 36 p. 36: for new hires and leavers 32 replacement hours accrue 'in dodicesimi' by the holiday criteria. The engine credits 32/12 hours for over fifteen service days in a month and none for fifteen or fewer; unused hours settle at the next January deadline."
     },
     {
       "id": "paid_leave_stone_rol_16_hours",
