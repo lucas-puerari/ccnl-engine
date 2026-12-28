@@ -79,7 +79,6 @@ class TestAsRuleset:
                 "source": "unavailable",
                 "source_type": "derived",
                 "source_hash": "a" * 64,
-                "verification_status": "unverified",
             }
         })
         assert result is not None
@@ -112,7 +111,6 @@ class TestTryRuleset:
                 "source": "unavailable",
                 "source_type": "derived",
                 "source_hash": "a" * 64,
-                "verification_status": "unverified",
             }
         })
         assert result is not None
