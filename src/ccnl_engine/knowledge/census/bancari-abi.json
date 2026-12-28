@@ -2651,9 +2651,11 @@
       "discriminant": "generational_part_time",
       "rule": "ccnl/bancari-abi:solidarity_fund",
       "calculation": "solidarity_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pass through FOC supplement of 25% of earnings lost under intergenerational part-time for at most 36 months; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_abi_generational_bridge_text.py::test_approved_half_time_generational_bridge_enters_gross"
+      ],
+      "remediation": "BonusEvent.amount=342.79 at 3A1 half-time: employer verifies FOC approval, pension cutoff and 36-month maximum before sending the event."
     },
     {
       "id": "study_leave_annual_20_hours",
@@ -3635,9 +3637,11 @@
       "discriminant": "generational_25",
       "rule": "ccnl/bancari-abi:wage_bridge",
       "calculation": "wage_bridge",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 35 c. 28, signed PDF p. 77: \"tramite il datore di lavoro, alla lavoratrice/lavoratore interessato da una riduzione dell’orario di lavoro, un importo pari al 25% della retribuzione persa\". Compute the FOC-backed 25% of lost pay during an eligible generational reduced schedule, up to 36 months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_abi_generational_bridge_text.py::test_approved_half_time_generational_bridge_enters_gross"
+      ],
+      "remediation": "BonusEvent.amount=342.79 at 3A1 half-time: employer verifies FOC approval, pension cutoff and 36-month maximum before sending the event."
     },
     {
       "id": "wage_deduction_cash_deficit",
