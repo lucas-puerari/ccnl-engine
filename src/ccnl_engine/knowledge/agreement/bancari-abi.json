@@ -15323,7 +15323,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "4e605d2256c0224429801fcdc5cce14c0282bd8d7d9bf93b768d2cab9c8e9801",
+    "source_hash": "3dbe1669e89c93495b11ed6a5a290ebc2393cad665bb62cd36bcf37eacb7196a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17598,6 +17598,34 @@
             "verified_by": "gpt-6-sol",
             "verified_at": "2026-12-28T14:27:50+01:00",
             "review_id": "2026-12-28-gpt-6-sol-maternity-full"
+          }
+        }
+      },
+      "marriage_leave": {
+        "net_basis": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "168",
+            "section": "Art. 64 c. 6, Permessi per motivi personali o familiari",
+            "quote": "In occasione del matrimonio viene concesso un congedo straordinario retribuito di 15 giorni consecutivi di calendario non computabili come ferie."
+          },
+          "transformation": "The existing marriage leave handler keeps the salary of a credit-sector impiegato whole during the 15 calendar days; there is no INPS industry/craft allowance or deduction from annual ferie. The event states the actual consecutive days.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T15:57:42+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T15:57:42+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-marriage"
           }
         }
       }
@@ -20517,6 +20545,28 @@
           "The signed text says \"tramite il datore di lavoro\" and \"un importo pari al 25% della retribuzione persa\". For an employer-approved 3A1 half-time arrangement this is EUR 342.79 in June; employer submits BonusEvent.amount. The engine does not enforce the 36-month or pension cutoff."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-marriage",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.marriage_leave",
+          "census.leave_marriage"
+        ],
+        "scope": "Compared signed coordinated art. 64(6), PDF p. 168 on 2026-12-28T15:57:59+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "15 consecutive calendar days are paid and do not consume ferie. Credit-sector impiegati do not receive the industrial INPS marriage allowance. March 3A1 salary remains EUR 2742.34."
+        ],
+        "outcome": "corrected"
       }
     ]
   }
