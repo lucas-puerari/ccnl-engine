@@ -1495,11 +1495,14 @@
         "section": "Art. 125"
       },
       "discriminant": "same_episode_300_day_comporto",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Support 300-day job-protection limit for certified single illness episode; bundle max_duration_days=240 only.",
+      "rule": "work_rules.sickness_rules.single_episode_comporto_days, SicknessEpisode.same_episode_certified_on",
+      "calculation": "240 calendar-year days; 300 for one certified episode when certified before day 240; no extension of 180 paid days.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_single_episode_text.py::test_a_timely_certificate_extends_job_preservation_not_pay",
+        "tests/knowledge/ccnl_engine/absence/test_assiv_single_episode_text.py::test_a_second_illness_keeps_the_240_day_limit"
+      ],
+      "remediation": "Caller must state SicknessEpisode.same_episode_certified_on before day 240; day 301 is outside preservation; 180 paid days unchanged.",
       "origin": "text",
       "links": {
         "limitations": [],
