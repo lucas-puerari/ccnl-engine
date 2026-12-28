@@ -2129,6 +2129,23 @@
       "remediation": "2022 art. 49 p. 7: \"per un periodo massimo di 90 giorni, nei casi di malattia superiore a 180 giorni, è elevata al 50%.\" Certified life-saving therapy yields EUR 50 per EUR 100 net daily salary from day 181 instead of ordinary wood EUR 34 or stone EUR 45; certification is stated by the employer from the medical episode."
     },
     {
+      "id": "sickness_stone_comporto_exit",
+      "institute": "termination_notice",
+      "variant": "stone_comporto_exit",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 49, lapidei, PDF p. 48"
+      },
+      "discriminant": "stone_comporto_exit",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_comporto_exit_text.py::test_employer_dismissal_after_comporto_pays_notice_and_tfr[stone]"
+      ],
+      "remediation": "Art. 49 p. 48: 'Superati i termini massimi sopra indicati ... il datore di lavoro potrà risolvere il rapporto di lavoro corrispondendo al lavoratore la liquidazione del trattamento di fine rapporto e della indennità di preavviso.' The employer attests expiry and elects dismissal; the March 2026 stone level 5 exit yields EUR 1875.75 notice indemnity and EUR 50.02 current-month TFR quota."
+    },
+    {
       "id": "sickness_stone_impiegati",
       "institute": "sickness",
       "variant": "stone_impiegati",
@@ -2163,6 +2180,23 @@
         "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_manual_second_illness_keeps_its_own_waiting_boundary"
       ],
       "remediation": "Art. 49 pp. 48-49: 'primi 3 giorni ... malattia superiore a 6 giorni'. After a previous spell the engine still pays EUR 0 for day one of a six-day second illness and EUR 100 at EUR 100 net/day when the second illness lasts seven days. The 24-month window governs job protection."
+    },
+    {
+      "id": "sickness_wood_comporto_exit",
+      "institute": "termination_notice",
+      "variant": "wood_comporto_exit",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 49, legno, PDF pp. 47-48"
+      },
+      "discriminant": "wood_comporto_exit",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_comporto_exit_text.py::test_employer_dismissal_after_comporto_pays_notice_and_tfr[wood]"
+      ],
+      "remediation": "Art. 49 pp. 47-48: 'Superati i termini massimi sopra indicati ... il datore di lavoro potrà risolvere il rapporto di lavoro corrispondendo al lavoratore la liquidazione del trattamento di fine rapporto e della indennità di preavviso.' The employer attests expiry and elects dismissal; the March 2026 wood D exit yields EUR 1791.84 notice indemnity and EUR 47.78 current-month TFR quota."
     },
     {
       "id": "sickness_wood_impiegati",

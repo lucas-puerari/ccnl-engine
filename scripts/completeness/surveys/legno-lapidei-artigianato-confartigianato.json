@@ -767,6 +767,17 @@
       ]
     },
     {
+      "id": "termination_notice",
+      "variant": "stone_comporto_exit",
+      "clause": "Art. 49, lapidei",
+      "text": 0,
+      "page": 48,
+      "quote": "Superati i termini massimi sopra indicati qualora il lavoratore non possa riprendere il lavoro per il perdurare della malattia o suoi postumi, il datore di lavoro potrà risolvere il rapporto di lavoro corrispondendo al lavoratore la liquidazione del trattamento di fine rapporto e della indennità di preavviso.",
+      "requirement_ids": [
+        "sickness_stone_comporto_exit"
+      ]
+    },
+    {
       "id": "sickness",
       "variant": "stone_impiegati",
       "clause": "Art. 49, lapidei impiegati",
@@ -786,6 +797,17 @@
       "quote": "- il 100% della retribuzione netta per i primi 3 giorni in caso di malattia superiore a 6 giorni;",
       "requirement_ids": [
         "sickness_stone_operai"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "wood_comporto_exit",
+      "clause": "Art. 49, legno",
+      "text": 0,
+      "page": 47,
+      "quote": "Superati i termini massimi sopra indicati qualora il lavoratore non possa riprendere il lavoro per il perdurare della malattia o suoi postumi, il datore di lavoro potrà risolvere il rapporto di lavoro corrispondendo al lavoratore la liquidazione del trattamento di fine rapporto e della indennità di preavviso.",
+      "requirement_ids": [
+        "sickness_wood_comporto_exit"
       ]
     },
     {
