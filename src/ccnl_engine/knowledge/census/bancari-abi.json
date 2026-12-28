@@ -1060,11 +1060,13 @@
         "section": "Art. 69 comma 3"
       },
       "discriminant": "student_exam",
-      "rule": "ccnl/bancari-abi:leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.absence_rules",
       "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay exam leave, eight days secondary / five degree / three masters. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_exam_notice_text.py::test_exam_preparation_days_keep_pay"
+      ],
+      "remediation": "One graduation day is paid; five-day cap, one-time eligibility and firm approval are not enforced in the run."
     },
     {
       "id": "leave_time_bank",
@@ -2658,11 +2660,13 @@
         "section": "2019 Art. 37(2)(d), student absence on part-time schedule"
       },
       "discriminant": "part_time_proportional",
-      "rule": "ccnl/bancari-abi:study_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.absence_rules",
       "calculation": "study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Prorate paid study-leave hours to part-time contracted working hours and grant exam-related travel/preparation only where they overlap scheduled work; test both conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_exam_notice_text.py::test_part_time_study_hours_keep_the_part_time_month"
+      ],
+      "remediation": "Half-time approved five hours retain EUR 1,371.17; firm must limit annual entitlement to ten hours and verify scheduled overlap."
     },
     {
       "id": "study_leave_unpaid_30_days",
@@ -3011,11 +3015,13 @@
         "section": "2019 Art. 83 comma 2, paid job-search leave during employer notice"
       },
       "discriminant": "paid_job_search",
-      "rule": "ccnl/bancari-abi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.absence_rules",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "During employer notice actually worked, grant at least two paid daily job-search hours; exclude employee-initiated resignation; test prorating and scheduled hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_exam_notice_text.py::test_employer_notice_job_search_keeps_pay"
+      ],
+      "remediation": "Approved two hours/day retain EUR 2,742.34; caller must verify employer notice in service and schedule; no permission ledger."
     },
     {
       "id": "termination_notice_probation_none",

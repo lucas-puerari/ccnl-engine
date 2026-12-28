@@ -2297,7 +2297,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "b14743561294c17f03725d7df47304ca809a37db9bab36dd7e6d418a6cec709b",
+    "source_hash": "85769792444a227d33c64d6a09a9bfb37aa251caf2ef89c39aae4b473156c7e3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7221,6 +7221,29 @@
         ],
         "findings": [
           "Unpaid study day deducts EUR 99.03; five approved study hours retain EUR 2,742.34; 24 paid training hours are not prorated for half-time workers, with EUR 1,371.17 month retained."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-exam-notice",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.leave_student_exam",
+          "census.study_leave_part_time_proportional",
+          "census.termination_notice_paid_job_search"
+        ],
+        "scope": "Compared arts. 38(2)(d), 69(3), 87(2), signed pp. 95, 180, 216 on 2026-12-28 at 15:10 local time.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "A qualifying approved exam day and two-hour job-search permission keep the EUR 2,742.34 month; half-time five-hour study permission keeps EUR 1,371.17. Approval and caps remain caller-certified."
         ],
         "outcome": "confirmed"
       }
