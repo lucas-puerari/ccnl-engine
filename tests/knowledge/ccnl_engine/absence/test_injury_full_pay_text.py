@@ -254,21 +254,23 @@ def test_anaste() -> None:
 
 @pytest.mark.census("bancari-abi")
 def test_abi() -> None:
-    """2,890.41 / 26 = 111.170: 3 days 333.51; 5 days 555.85.
+    """2,890.41 x 13 / 360 = 104.376 each working day (the "criterio comune").
 
-    INAIL 338.52 x 13 / 12 = 366.73; top-up 555.85 - 366.73 = 189.12.
-    Six months end on 9 July: 8 days 889.36 less 9 of INAIL 687.62 = 201.74.
-    Over five years eight months: 2,713.80 - 2,175.93 = 537.87.
-    In probation the law alone pays 60% of 333.51.
+    Two of the three waiting days are working days: 208.75. Then five days,
+    521.88, less INAIL 338.52 x 13 / 12 = 366.73: top-up 155.16.
+    Six months end on 9 July: 7 days 730.63 less 9 of INAIL 687.62 = 43.02.
+    Over five years eight months: the 20 days, 2,087.52, are below the
+    2,175.93 of INAIL, no top-up.
+    In probation the law alone pays 60% of 208.75.
     """
     paid = _injury(_ABI, "3A2", _IMPIEGATO)
-    assert paid == ("333.51", "366.73", "189.12", "no", ())
+    assert paid == ("208.75", "366.73", "155.16", "no", ())
     six = _injury(_ABI, "3A2", _IMPIEGATO, date(2026, 7, 28))
-    assert (six.top_up, six.issues) == ("201.74", (_OPEN,))
+    assert (six.top_up, six.issues) == ("43.02", (_OPEN,))
     eight = _injury(_ABI, "3A2", _IMPIEGATO, date(2026, 7, 28), hired=date(2020, 1, 1))
-    assert (eight.top_up, eight.issues) == ("537.87", ())
+    assert (eight.top_up, eight.issues) == ("0.00", ())
     probation = _injury(_ABI, "3A2", _IMPIEGATO, hired=_IN_PROBATION)
-    assert probation[:4] == ("200.11", "366.73", "0", "no")
+    assert probation[:4] == ("125.25", "366.73", "0", "no")
 
 
 @pytest.mark.census("metalmeccanico-confimi-pmi")

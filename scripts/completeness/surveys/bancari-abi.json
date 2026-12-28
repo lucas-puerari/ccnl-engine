@@ -30,16 +30,28 @@
       "sha256": "1f2260dfeb404131c90cadb5c55b3798100234926c6e8f1f5dfead388b24476a",
       "version": "Tabelle rinnovo 23 novembre 2023",
       "signed_on": "2023-11-23"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+      "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76",
+      "version": "Signed coordinated CCNL of 14 July 2025, CNEL 221747",
+      "signed_on": "2025-07-14"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+      "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76",
+      "version": "Signed coordinated CCNL of 23 November 2023, 14 July 2025",
+      "signed_on": "2025-07-14"
     }
   ],
   "institutes": [
     {
       "id": "annual_leave",
       "variant": "areas",
-      "clause": "Art. 60 comma 2",
+      "clause": "Art. 60 c. 2",
       "text": 0,
-      "page": 89,
-      "quote": "–– con oltre 10 anni di anzianità giorni 25 lavorativi;",
+      "page": 153,
+      "quote": "da oltre 5 e sino a 10 anni di anzianità giorni 22 lavorativi",
       "requirement_ids": [
         "annual_leave_areas"
       ]
@@ -80,10 +92,10 @@
     {
       "id": "annual_leave",
       "variant": "part_time_vertical",
-      "clause": "Art. 38 comma 2 lettera a",
+      "clause": "Art. 38 c. 2(a)",
       "text": 0,
-      "page": 57,
-      "quote": "il computo delle ferie viene effettuato proporzionando previamente lo scaglio-\n              ne annuale dell’interessato al minor numero di giornate lavorative mediamente prestate",
+      "page": 93,
+      "quote": "il computo delle ferie viene effettuato proporzionando previamente lo scaglione annuale dell’interessato al minor numero di giornate lavorative mediamente prestate nella settimana",
       "requirement_ids": [
         "annual_leave_part_time_vertical"
       ]
@@ -91,9 +103,9 @@
     {
       "id": "annual_leave",
       "variant": "quadri",
-      "clause": "Art. 60 comma 3",
+      "clause": "Art. 60 c. 3",
       "text": 0,
-      "page": 89,
+      "page": 153,
       "quote": "il periodo annuale di ferie è fissato in 26 giorni.",
       "requirement_ids": [
         "annual_leave_quadri"
@@ -102,9 +114,9 @@
     {
       "id": "annual_leave",
       "variant": "sickness_absence",
-      "clause": "Art. 60 comma 13",
-      "text": 0,
-      "page": 90,
+      "clause": "Art. 60 c. 13",
+      "text": 5,
+      "page": 155,
       "quote": "la riduzione di cui sopra non si applica se l’assenza non supera i sei mesi",
       "requirement_ids": [
         "annual_leave_sickness_absence"
@@ -168,10 +180,10 @@
     {
       "id": "base_salary",
       "variant": "criminal_case_detention",
-      "clause": "Art. 47 comma 3",
-      "text": 0,
-      "page": 72,
-      "quote": "Nei casi di cui sopra, alla lavoratrice/lavoratore che sia privato della libertà per-\n              sonale verrà conservato il posto di lavoro con diritto alla retribuzione fermi restando i\n              casi di risoluzione del rapporto da imputare a causa diversa.",
+      "clause": "Art. 47 c. 3",
+      "text": 5,
+      "page": 120,
+      "quote": "alla lavoratrice/lavoratore che sia privato della libertà personale verrà conservato il posto di lavoro con diritto alla retribuzione",
       "requirement_ids": [
         "base_salary_criminal_case_detention"
       ]
@@ -179,10 +191,10 @@
     {
       "id": "base_salary",
       "variant": "higher_level_substitution",
-      "clause": "Art. 106 comma 3",
-      "text": 0,
-      "page": 144,
-      "quote": "l’assegno contrattuale inerente al livello superiore corrispondente ai\n              compiti",
+      "clause": "Art. 106 c. 3",
+      "text": 5,
+      "page": 252,
+      "quote": "deve essere corrisposto per il periodo della sostituzione",
       "requirement_ids": [
         "base_salary_higher_level_substitution"
       ]
@@ -234,10 +246,10 @@
     {
       "id": "base_salary",
       "variant": "multiperiod_exit_balance",
-      "clause": "Art. 113 comma 8",
+      "clause": "Art. 113 c. 8",
       "text": 0,
-      "page": 150,
-      "quote": "un compenso pari alla paga oraria per il numero delle ore eccedenti",
+      "page": 268,
+      "quote": "8. Nei casì di cessazione del rapporto di lavoro 0\ndi spostamento ad attività per la quale non è previsto\nl'orario multiperiodale, alla lavoratrice/lavoratore viene\ncorrisposto — per le ore eventualmente prestate oltre\nVorario settimanale medio di riferimento - un compenso\npari alla paga oraria per il numero delle ore eccedenti\n(nel caso di spostamento l'interessato può optare, d'’in-\ntesa con l'impresa, per il meccanismo della banca delle\nore).",
       "requirement_ids": [
         "base_salary_multiperiod_exit_balance"
       ]
@@ -476,10 +488,10 @@
     {
       "id": "disciplinary_suspension",
       "variant": "unpaid",
-      "clause": "Art. 49",
+      "clause": "Art. 49 c. 1(c)",
       "text": 0,
-      "page": 73,
-      "quote": "la sospensione dal servizio e dal trattamento economico per un periodo non supe-\n                  riore a 10 giorni;",
+      "page": 123,
+      "quote": "la sospensione dal servizio e dal trattamento economico per un periodo non superiore a 10 giorni",
       "requirement_ids": [
         "disciplinary_suspension_unpaid"
       ]
@@ -551,6 +563,28 @@
       ]
     },
     {
+      "id": "foc_grant",
+      "variant": "employer_only",
+      "clause": "Art. 35 c. 9",
+      "text": 0,
+      "page": 71,
+      "quote": "Fondo direttamente all'impresa interessata, al supera-",
+      "requirement_ids": [
+        "foc_employer_grants"
+      ]
+    },
+    {
+      "id": "foc_support",
+      "variant": "direct_fund_payment",
+      "clause": "Art. 35 c. 16",
+      "text": 0,
+      "page": 74,
+      "quote": "il F.O.C. eroga ai soggetti stessi le seguenti prestazioni:",
+      "requirement_ids": [
+        "foc_post_employment_support"
+      ]
+    },
+    {
       "id": "health_fund",
       "variant": "qd3_qd4",
       "clause": "Art. 71",
@@ -564,10 +598,10 @@
     {
       "id": "holiday_pay",
       "variant": "sunday_coincidence",
-      "clause": "Art. 59 comma 4",
-      "text": 0,
-      "page": 89,
-      "quote": "in alternativa al compenso aggiuntivo, altrettante\n              giornate di permesso",
+      "clause": "Art. 59 c. 4",
+      "text": 6,
+      "page": 152,
+      "quote": "l'impresa ha facoltà di riconoscere, d'intesa con la lavo-\nratrice/lavoratore, in alternativa al compenso aggiun-\ntivo, altrettante giornate di permesso, da fruire compa-\ntibilmente con le esigenze di servizio.",
       "requirement_ids": [
         "holiday_pay_sunday_coincidence"
       ]
@@ -619,10 +653,10 @@
     {
       "id": "leave",
       "variant": "ex_holidays_unused",
-      "clause": "Art. 61 comma 3",
+      "clause": "Art. 61 c. 3",
       "text": 0,
-      "page": 91,
-      "quote": "viene liquidata la corrispondente retribuzione sulla base dell’ultima mensili-\n              tà percepita nell’anno di competenza secondo il comune criterio",
+      "page": 156,
+      "quote": "viene liquidata la corrispondente retribuzione sulla base dell’ultima mensilità percepita nell’anno di competenza secondo il comune criterio (1/360 della retribuzione annua per ogni giornata), entro la fine di febbraio dell’anno successivo.",
       "requirement_ids": [
         "leave_ex_holidays_unused"
       ]
@@ -674,10 +708,10 @@
     {
       "id": "leave",
       "variant": "marriage",
-      "clause": "Art. 64 comma 6",
+      "clause": "Art. 64 c. 6",
       "text": 0,
-      "page": 99,
-      "quote": "In occasione del matrimonio viene concesso un congedo straordinario retribuito\n              di 15 giorni consecutivi di calendario",
+      "page": 168,
+      "quote": "In occasione del matrimonio viene concesso un congedo straordinario retribuito di 15 giorni consecutivi di calendario non computabili come ferie.",
       "requirement_ids": [
         "leave_marriage"
       ]
@@ -718,10 +752,10 @@
     {
       "id": "legal_costs",
       "variant": "work_related_advance",
-      "clause": "2019 Art. 46 comma 9, advance all legal fees",
-      "text": 2,
-      "page": 107,
-      "quote": "tutte le spese legali saranno anticipate dalle imprese\nnelle situazioni caratterizzate da significativi elementi\noggettivi di riscontro e per tutti i gradi di giudizio.",
+      "clause": "Art. 47 c. 9",
+      "text": 5,
+      "page": 121,
+      "quote": "tutte le spese legali saranno anticipate dalle imprese nelle situazioni caratterizzate da significativi elementi oggettivi di riscontro",
       "requirement_ids": [
         "legal_costs_work_related_advance"
       ]
@@ -806,10 +840,10 @@
     {
       "id": "meal_voucher",
       "variant": "standard",
-      "clause": "Art. 54",
+      "clause": "Art. 54 c. 1",
       "text": 0,
-      "page": 79,
-      "quote": "un buono giornaliero per la consuma-\n              zione del pasto di € 4,00.",
+      "page": 134,
+      "quote": "un buono giornaliero per la consumazione del pasto di € 4,00.",
       "requirement_ids": [
         "meal_voucher_standard"
       ]
@@ -1048,10 +1082,10 @@
     {
       "id": "part_time",
       "variant": "supplementary_hours",
-      "clause": "Art. 38 comma 16",
+      "clause": "Art. 38 c. 16, signed PDF p. 99",
       "text": 0,
-      "page": 60,
-      "quote": "nei limiti di 2 ore al giorno e 50 ore per anno (dal 1° gennaio\n                  al 31 dicembre)",
+      "page": 99,
+      "quote": "nei limiti di 2 ore al giorno e 50 ore per\nanno (dal 1° gennaio al 31 dicembre)",
       "requirement_ids": [
         "part_time_supplementary_hours"
       ]
@@ -1224,10 +1258,10 @@
     {
       "id": "risk_allowance",
       "variant": "absence_over_month",
-      "clause": "2019 Art. 52 comma 2, cash risk during absence",
-      "text": 2,
-      "page": 119,
-      "quote": "non spetta nel caso di as-\nsenza dal servizio superiore al mese che non sia dovuta\na ferie o a malattia,",
+      "clause": "Art. 53 c. 2",
+      "text": 0,
+      "page": 133,
+      "quote": "non spetta nel caso di assenza dal servizio superiore al mese che non sia dovuta a ferie o a malattia.",
       "requirement_ids": [
         "risk_allowance_absence_over_month"
       ]
@@ -1620,10 +1654,10 @@
     {
       "id": "sickness",
       "variant": "oncology",
-      "clause": "Art. 66 comma 5",
+      "clause": "Art. 66 c. 5",
       "text": 0,
-      "page": 101,
-      "quote": "sono raddoppiati con un massimo di 36 mesi com-\n              plessivi.",
+      "page": 173,
+      "quote": "5. In caso di malattia di carattere oncologico i pe-\nriodi di conservazione del posto e dell'intero trattamento\neconomico sono raddoppiati con un massimo dì 36 mesi\ncomplessivi.",
       "requirement_ids": [
         "sickness_oncology"
       ]
@@ -1631,10 +1665,10 @@
     {
       "id": "sickness",
       "variant": "rolling_48_months",
-      "clause": "Art. 66 comma 2",
+      "clause": "Art. 66 c. 2",
       "text": 0,
-      "page": 101,
-      "quote": "b) da oltre 5 anni e fino a 10 anni                                           10",
+      "page": 172,
+      "quote": "2. I periodi di assenza per malattia e infortunio\npossono essere calcolati dall'impresa con riferimento ai\n48 mesi precedenti l’ultimo giorno di assenza conside-\nrato. In tal caso i periodi di conservazione del posto e del\ntrattamento economico sono i seguenti:\n\nanzianità mesi\na) fino a 5 anni 8\nb}) da oltre 5 anni e fino a 10 anni 10\nc) da oltre 10 annî e fino a 15 anni 14\nd) da altre 15 anni e fino a 20 anni 18\ne) da oltre i 20 anni e fino a 25 anni 22\nf) oltre i 25 anni 24",
       "requirement_ids": [
         "sickness_rolling_48_months"
       ]
@@ -1642,10 +1676,10 @@
     {
       "id": "sickness",
       "variant": "secco",
-      "clause": "Art. 66 comma 1",
+      "clause": "Art. 66 c. 1",
       "text": 0,
-      "page": 101,
-      "quote": "a) fino a 5 anni                                                               6",
+      "page": 172,
+      "quote": "1. In caso di assenza per malattia o infortunio ac-\ncertati, l'impresa conserva il posto e l’intero trattamento\neconomico alla lavoratrice/lavoratore che abbia superato\nil periodo di prova per:\n\nanzianità mesi\na) fino a 5 anni 6\nb) da oltre 5 anni e fino a 10 anni 8\nc) da oltre 10 anni e fino a 15 anni 12\nd) da oltre 15 anni e fino a 20 anni 15\ne) da oltre 20 anni e fino a 25 anni 18\nf) oltre i 25 anni 22",
       "requirement_ids": [
         "sickness_secco"
       ]
@@ -1653,10 +1687,10 @@
     {
       "id": "sickness",
       "variant": "severe_disability",
-      "clause": "Art. 66 comma 4",
+      "clause": "Art. 66 c. 4",
       "text": 0,
-      "page": 101,
-      "quote": "I periodi suindicati sono aumentati del 50%",
+      "page": 173,
+      "quote": "caso di disabilità riconosciuta ai sensi dell'art. 3, comma\n3, legge 5 febbraio 1992, n. 104, con un minimo di 12\nmesi ed un massimo di 30 mesi complessivi.",
       "requirement_ids": [
         "sickness_severe_disability"
       ]
@@ -1686,10 +1720,10 @@
     {
       "id": "solidarity_contribution",
       "variant": "ten_euro_2023",
-      "clause": "Appendice 6 art. 22 rinnovo",
-      "text": 0,
-      "page": 205,
-      "quote": "il\n              contributo dei dipendenti è fissato nella misura di 10 (dieci) euro annui da trattenere",
+      "clause": "Renewal art. 22 cc. 2-3, signed PDF p. 46",
+      "text": 1,
+      "page": 46,
+      "quote": "a far tempo dall'anno 2023, il contributo dei dipendenti è fissato nella misura di 10 (dieci) euro annui da trattenere sull'importo della tredicesima mensilità",
       "requirement_ids": [
         "solidarity_contribution_ten_euro_2023"
       ]
@@ -1873,10 +1907,10 @@
     {
       "id": "termination_bonus",
       "variant": "justified_employee",
-      "clause": "Art. 88 comma 4",
-      "text": 0,
-      "page": 124,
-      "quote": "con anzianità fino a 10 anni di effettivo servizio 4 mensilità;",
+      "clause": "Art. 88 c. 4",
+      "text": 5,
+      "page": 217,
+      "quote": "con anzianità fino a 10 anni di effettivo servizio 4",
       "requirement_ids": [
         "termination_bonus_justified_employee"
       ]
@@ -1928,10 +1962,10 @@
     {
       "id": "termination_notice",
       "variant": "employer",
-      "clause": "Art. 87 comma 4",
+      "clause": "Art. 86 c. 1 lett. c; art. 87 c. 4; annex 6 point 3",
       "text": 0,
-      "page": 123,
-      "quote": "spetta alla lavoratrice/lavoratore un preavviso secondo quanto\n              previsto nell’allegato n. 6.",
+      "page": 304,
+      "quote": "3. In caso di risoluzione del rapporto di lavoro ai sensi\ndella lett. c) dell'art. 86, il preavviso - o in difetto la\ncorrispondente indennità - compete nelle seguenti\n\nmisure:",
       "requirement_ids": [
         "termination_notice_employer"
       ]
@@ -2038,10 +2072,10 @@
     {
       "id": "termination_notice",
       "variant": "resignation",
-      "clause": "Art. 88 comma 1",
+      "clause": "Art. 88 cc. 1-2",
       "text": 0,
-      "page": 124,
-      "quote": "con il preavviso di un mese",
+      "page": 217,
+      "quote": "1. In caso di risoluzione del rapporto ai sensi della\nlett. e) dell'art. 86, le dimissioni debbono essere presen-\ntate per iscritto o in modalità telematica laddove previsto\ndalla normativa con il preavviso di un mese, salvo di-\nverso termine concordato e fermo che, comunque, al di-\nmissionario compete l'intero trattamento economico fino\nalla scadenza del preavviso.",
       "requirement_ids": [
         "termination_notice_resignation"
       ]
@@ -2148,10 +2182,10 @@
     {
       "id": "thirteenth_month",
       "variant": "probation",
-      "clause": "Art. 41 comma 4",
+      "clause": "Art. 41 c. 4",
       "text": 0,
-      "page": 67,
-      "quote": "ivi compresi\n              i ratei della gratificazione di Natale per i mesi di servizio prestato",
+      "page": 112,
+      "quote": "ivi compresi i ratei della gratificazione di Natale per i mesi di servizio prestato, computando, a tal fine, come mese intero l'eventuale frazione dello stesso.",
       "requirement_ids": [
         "thirteenth_month_probation"
       ]
@@ -2203,10 +2237,10 @@
     {
       "id": "training",
       "variant": "unpaid_hours",
-      "clause": "Art. 80 comma 3",
-      "text": 0,
-      "page": 116,
-      "quote": "le residue 13 non retribuite",
+      "clause": "Art. 80 c. 3",
+      "text": 5,
+      "page": 201,
+      "quote": "le residue 13 non retribuite (18 fino al 31 dicembre 2023), da svolgere fuori dal normale orario di lavoro",
       "requirement_ids": [
         "training_unpaid_hours"
       ]
@@ -2214,10 +2248,10 @@
     {
       "id": "training_pay",
       "variant": "extra_thirteen_hours",
-      "clause": "Art. 16",
-      "text": 3,
-      "page": 34,
-      "quote": "un ulteriore “pacchetto” di 26 ore annuali, di cui 8 13 retribuite (8 fino\nal 31 dicembre 2023)",
+      "clause": "Art. 80 c. 3",
+      "text": 5,
+      "page": 201,
+      "quote": "un ulteriore “pacchetto” di 26 ore annuali, di cui 13 retribuite {8 fino al 31 dicembre 2023)",
       "requirement_ids": [
         "training_pay_extra_thirteen_hours"
       ]
@@ -2445,10 +2479,10 @@
     {
       "id": "working_time",
       "variant": "multiperiod",
-      "clause": "Art. 113",
+      "clause": "Art. 113 cc. 1-3",
       "text": 0,
-      "page": 150,
-      "quote": "l’orario settimanale medio nel periodo preso a riferimento deve comunque risultare",
+      "page": 267,
+      "quote": "Le lavoratrici/lavoratori interessati percepi-\nscono la retribuzione relativa all'orario settimanale con-\ntrattuale, sia nei periodi di superamento che in quelli di\ncorrispondente riduzione dell’orario contrattuale stesso.",
       "requirement_ids": [
         "working_time_multiperiod"
       ]
@@ -2495,6 +2529,83 @@
       "quote": "è corrisposto dall’impresa con deduzione di tutte\n              le somme che la lavoratrice/lavoratore ha diritto di riscuotere da parte dell’Istituto\n              assicuratore.",
       "requirement_ids": [
         "workplace_injury_inail_offset"
+      ]
+    },
+    {
+      "id": "unpaid_absence",
+      "variant": "day_hour",
+      "clause": "Art. 114 c. 15; Art. 60 c. 12",
+      "text": 0,
+      "page": 271,
+      "quote": "Il lavoro straordinario viene retribuito con la corresponsione di un compenso pari alla paga oraria calcolata secondo il comune criterio (1/360 della retribuzione annua per ogni giornata diviso 7,4)",
+      "requirement_ids": [
+        "unpaid_absence_day_hour"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "union_meetings",
+      "clause": "Art. 14 c. 2; Art. 15 cc. 5-6",
+      "text": 0,
+      "page": 35,
+      "quote": "in numero non superiore a tre, componenti degli organismi sindacali aziendali cui le imprese accordano permessi retribuiti per la partecipazione ai suddetti incontri.",
+      "requirement_ids": [
+        "union_leave_union_meetings"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "equality_commission_substitutes",
+      "clause": "Art. 17 c. 5",
+      "text": 0,
+      "page": 40,
+      "quote": "ciascuno di detti sostituti può, comunque, fruire di permessi retribuiti, per ogni tipo di impegno correlativo, nei limiti di 25 ore per ogni anno di calendario.",
+      "requirement_ids": [
+        "union_leave_equality_commission_substitutes"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "pecuniary_sanction",
+      "clause": "Art. 49 c. 1",
+      "text": 0,
+      "page": 123,
+      "quote": "I provvedimenti disciplinari applicabili, in relazione alla gravità o recidività della mancanza o al grado della colpa valutato tenendo conto delle circostanze di fatto, sono: a) il rimprovero verbale; b) il rimprovero scritto; c) la sospensione dal servizio e dal trattamento economico per un periodo non superiore a 10 giorni; d) il licenziamento per notevole inadempimento degli obblighi contrattuali del prestatore di lavoro (giustificato motivo); e) il licenziamento per una mancanza così grave da non consentire la prosecuzione anche provvisoria del rapporto (giusta causa).",
+      "requirement_ids": [
+        "disciplinary_fine"
+      ]
+    },
+    {
+      "id": "military_recall",
+      "variant": "seniority_and_suspension",
+      "clause": "Art. 68 cc. 1-2, signed PDF p. 178",
+      "text": 0,
+      "page": 178,
+      "quote": "I periodi di cui sopra vengono computati ai fini degli scatti di anzianità, nonché della maturazione degli scaglioni previsti per la determinazione dei trattamenti di ferie, di malattia e di preavviso.",
+      "requirement_ids": [
+        "military_recall_seniority_and_suspension"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "2023_una_tantum",
+      "clause": "Renewal art. 20, signed PDF p. 41",
+      "text": 1,
+      "page": 41,
+      "quote": "Gli aumenti mensili per il periodo intercorrente tra il 1° luglio 2023 e il 30 novembre 2023 vengono riconosciuti sotto forma di importo “una tantum”",
+      "requirement_ids": [
+        "base_salary_2023_una_tantum"
+      ]
+    },
+    {
+      "id": "wage_deduction",
+      "variant": "cash_deficit",
+      "clause": "Art. 43 c. 4, signed PDF p. 115",
+      "text": 5,
+      "page": 115,
+      "quote": "Le deficienze di cassa devono essere rimborsate\nnel termine stabilito dall'impresa che, ciopo aver sentito\nVinteressato, valuta i singoli casi anche in rapporto\nall'entità di tali deficienze.",
+      "requirement_ids": [
+        "wage_deduction_cash_deficit"
       ]
     }
   ],
