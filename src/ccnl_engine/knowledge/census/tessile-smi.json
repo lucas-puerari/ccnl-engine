@@ -2751,11 +2751,16 @@
         "section": "Art. 31 A"
       },
       "discriminant": "apprentice_qualifying_work",
-      "rule": "ccnl/tessile-smi:worker_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#apprenticeship",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 60/70/80/90 percent qualifying apprentice actual work and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_qualifying_text.py::test_actual_work_percentage_by_year[year-1]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_qualifying_text.py::test_actual_work_percentage_by_year[year-2]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_qualifying_text.py::test_actual_work_percentage_by_year[year-3]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_qualifying_text.py::test_actual_work_percentage_by_year[year-4]"
+      ],
+      "remediation": "Art. 31 A actual work at 60/70/80/90%; tests assume a whole month of work; 10% employer training and unpaid external instruction remain open."
     },
     {
       "id": "worker_category_apprentice_training_10",

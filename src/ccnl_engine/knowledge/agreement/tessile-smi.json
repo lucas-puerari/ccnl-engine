@@ -3255,6 +3255,70 @@
           "levels_below": 0
         }
       ]
+    },
+    {
+      "type": "percentage",
+      "name": "qualifica_diploma",
+      "destination_levels": [
+        "1",
+        "2",
+        "2S",
+        "3",
+        "3S",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.60"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "0.90"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          "page": "45",
+          "section": "Art. 31 A - Inquadramento e retribuzione",
+          "quote": "Per le ore di lavoro effettivo verranno applicate le seguenti percentuali rapportate all’ERN del livello di inquadramento da conseguire: - primi 12 mesi 60% - successivi 12 mesi 70% - successivi 12 mesi 80% - eventuali successivi 12 mesi 90%"
+        },
+        "transformation": "Apply each annual percentage to the ERN of the destination level for actual work; caller supplies track qualifica_diploma. Employer training hours and external classroom hours require separate accounting and are not represented by this monthly base.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T17:16:18.354618+00:00",
+          "effective_from": "2022-01-31",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T17:16:18.354618+00:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-28-ai-tessile-qualifying-apprentice"
+        }
+      }
     }
   ],
   "ruleset": {
@@ -3264,7 +3328,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "e099ff592c3f15abca60530546b72180c8b6a4645981aef578c9cbabdec65836",
+    "source_hash": "744d70f56505f91ebcfdc13300b27e2323e5b675dd486a03174fc7cccfd7f79f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8262,6 +8326,28 @@
         "findings": [
           "Per le ore prestate oltre il normale orario contrattuale settimanale verrà corrisposta la maggiorazione del 21%.",
           "Eight urgent hours earn EUR 18.00 premium at level 3."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-qualifying-apprentice",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T18:16:18.354608+01:00 Art. 31 A, signed 2022 PDF p. 45, qualifying apprenticeship actual work.",
+        "independence": "same_process",
+        "checked": [
+          "census.worker_category_apprentice_qualifying_work"
+        ],
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Per le ore di lavoro effettivo verranno applicate le seguenti percentuali rapportate all’ERN del livello di inquadramento da conseguire: - primi 12 mesi 60% - successivi 12 mesi 70% - successivi 12 mesi 80% - eventuali successivi 12 mesi 90%",
+          "Level 3 in March 2026: 60% of EUR 1,853.17 is EUR 1,111.90 in year one, 90% is EUR 1,667.85 in year four. Training hours are not yet calculated."
         ],
         "outcome": "confirmed"
       }
