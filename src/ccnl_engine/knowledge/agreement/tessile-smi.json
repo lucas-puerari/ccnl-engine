@@ -3264,7 +3264,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "8c40960a452b8d1fa8b1c717bc941a1305f8dac66b5ebd0c38ba75ac7b6d51d5",
+    "source_hash": "180814e426cafff0d0cc64dffbdaf0a2def47d0a3198eb7e200ee7333f515f0d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7703,7 +7703,8 @@
           "work_rules.time_supplements.overtime_bank_share",
           "work_rules.time_supplements.overtime_bank_provenance",
           "work_rules.leave_rules",
-          "census.overtime_time_bank"
+          "census.overtime_time_bank",
+          "census.overtime_time_bank_settlement"
         ],
         "outcome": "flagged",
         "sources": [
@@ -7713,7 +7714,8 @@
           }
         ],
         "findings": [
-          "Premium is paid immediately at its actual overtime tier; unspent rest can be monetised in the next year. Election, 32-hour cap and maintenance exclusion are not validated by this rule."
+          "Premium is paid immediately at its actual overtime tier; unspent rest can be monetised in the next year. Election, 32-hour cap and maintenance exclusion are not validated by this rule.",
+          "Two unspent hours of 2026 are settled at December 2027 hourly pay, EUR 21.96 at level 3, not at the 2026 rate."
         ]
       }
     ]

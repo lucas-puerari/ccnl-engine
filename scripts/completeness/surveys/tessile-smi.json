@@ -710,6 +710,17 @@
     },
     {
       "id": "overtime",
+      "variant": "time_bank_settlement",
+      "clause": "Art. 37",
+      "text": 1,
+      "page": 12,
+      "quote": "I riposi non fruiti entro il suddetto termine potranno essere monetizzati.",
+      "requirement_ids": [
+        "overtime_time_bank_settlement"
+      ]
+    },
+    {
+      "id": "overtime",
       "variant": "weekday_tiers",
       "clause": "Art. 36",
       "text": 0,

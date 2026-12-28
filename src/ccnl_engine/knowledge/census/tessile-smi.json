@@ -1050,6 +1050,23 @@
       "remediation": "Art. 37 p. 57: six banked hours and 35%/45% premiums checked; election, 32-hour annual cap and maintenance exclusion need verification."
     },
     {
+      "id": "overtime_time_bank_settlement",
+      "institute": "overtime",
+      "variant": "time_bank_settlement",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 37"
+      },
+      "discriminant": "time_bank_settlement",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.banked_overtime",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_bank_settlement_text.py::test_two_unrested_hours_are_paid_in_the_following_december"
+      ],
+      "remediation": "Art. 37 p. 57: two 2026 hours pay EUR 21.96 in December 2027, not November; test does not check worker-requested early rest."
+    },
+    {
       "id": "overtime_weekday_tiers",
       "institute": "overtime",
       "variant": "weekday_tiers",
