@@ -176,7 +176,7 @@
       },
       {
         "kind": "info",
-        "text": "Appendix 13, signed coordinated PDF pp. 409-411, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: \"il congedo in parola può essere fruito, sia dal personale a tempo pieno sia dal personale a tempo parziale, su base oraria o giornaliera\"; \"durante il periodo di congedo la lavoratrice ha diritto all’indennità prevista dalla legge\". Transformation: GenderViolenceLeaveEvent.hours applies the statutory daily indemnity in proportion to the 7.4-hour common day (art. 114 c. 15). The statutory three-month maximum applies to both forms. The employer certifies the protection path. TFR: a five-day March 2026 protected month accrues EUR 191.90 versus EUR 189.43 with no leave at 3A1; EUR 2.47 excess is unresolved, so no TFR or entire leave-accrual row is closed."
+        "text": "Appendix 13, signed coordinated PDF pp. 409-411, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: \"il congedo in parola può essere fruito, sia dal personale a tempo pieno sia dal personale a tempo parziale, su base oraria o giornaliera\"; \"durante il periodo di congedo la lavoratrice ha diritto all’indennità prevista dalla legge\". Transformation: GenderViolenceLeaveEvent.hours applies the statutory daily indemnity in proportion to the 7.4-hour common day (art. 114 c. 15). The statutory three-month maximum applies to both forms. The employer certifies the protection path. Appendix 13 p. 411: 'tale periodo è computato ... ai fini ... del trattamento di fine rapporto'. Transformation: five protected days preserve the 3A1 monthly TFR base of EUR 2742.34 (quota EUR 203.14). Actual employer IVS base is EUR 2247 rather than EUR 2742; the 0.5% deduction is EUR 11.24 rather than EUR 13.71. The correct TFR is EUR 191.90, EUR 2.47 above an ordinary March. The separate annual company-award accrual is not tested."
       },
       {
         "kind": "info",
@@ -15382,7 +15382,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "dea2ee3aceaeb1f1a070b625fe2a47aa601f0b15db30f6af5c3d957e0d435cca",
+    "source_hash": "f2f6c3598b30135e1cddaf3dd6972a285137a833479d567e5c9321e221535f6b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -24670,6 +24670,27 @@
           "Demoted the credit: quadri still receive a fourth day through 2026, EUR 99.03 too much at the illustrative 3A1 daily base; unpaid or nonworking former holidays also earn credit incorrectly."
         ],
         "outcome": "demoted"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-violence-tfr-ivs",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Compared appendix 13 p. 411 TFR accrual with the five-day March scenario at 2026-12-28T19:37:08+01:00.",
+        "checked": [
+          "census.termination_tfr_violence_leave_accrual"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "The full EUR 2742.34 remuneration remains the TFR base. Five INPS-funded protected days reduce actual employer IVS from EUR 2742 to EUR 2247, so the statutory deduction is EUR 11.24 rather than EUR 13.71. EUR 191.90 is correct; no EUR 2.47 excess."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

@@ -750,7 +750,7 @@
       "calculation": "domestic_violence_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Appendix 13 p. 411: March 3A1 TFR accrues EUR 191.90 with five protected days, EUR 2.47 above ordinary EUR 189.43; fix before closing."
+      "remediation": "Appendix 13 p. 411: ferie and TFR accrue; verify that five protected days also preserve the annual company award."
     },
     {
       "id": "education_bonus_degrees",
@@ -3300,15 +3300,17 @@
       "institute": "termination_tfr",
       "variant": "violence_leave_accrual",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "PDF page 388"
+        "document_id": "cnel-221747",
+        "section": "Appendix 13, signed PDF p. 411"
       },
       "discriminant": "violence_leave_accrual",
       "rule": "ccnl/bancari-abi:termination_tfr",
-      "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Appendix 13 p. 411: five protected days accrue EUR 191.90 TFR versus EUR 189.43 ordinary at 3A1; fix EUR 2.47 excess before closing."
+      "calculation": "The protected absence keeps the EUR 2742.34 monthly TFR base; deduct 0.5% only on the actual EUR 2247 employer IVS base.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_violence_accrual_text.py::test_five_certified_days_preserve_the_ordinary_tfr_quota"
+      ],
+      "remediation": "Appendix 13 p. 411: five protected days give EUR 191.90, not EUR 189.43, because actual employer IVS drops by EUR 495."
     },
     {
       "id": "thirteenth_month_acri_1999_components",

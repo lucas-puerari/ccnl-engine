@@ -15,6 +15,7 @@ import pytest
 from ccnl_engine.events import GenderViolenceLeaveEvent, InpsSicknessBase, LeaveHours
 from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
 from ccnl_engine.leave.types import LeaveBucket
+from ccnl_engine.ledger.models import AccountKind
 from tests.knowledge.ccnl_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("bancari-abi")
@@ -53,6 +54,37 @@ def test_five_certified_days_preserve_ferie_and_the_thirteenth() -> None:
         protected.closing_state.accrual.extra_month_windows
         == plain.closing_state.accrual.extra_month_windows
     )
+
+
+def test_five_certified_days_preserve_the_ordinary_tfr_quota() -> None:
+    """Appendix 13 p. 411 preserves the TFR base, not the IVS contribution.
+
+    Art. 2120's quota is 2742.34 / 13.5 = 203.14 also on leave.
+    The actual employer IVS base falls from EUR 2742 to EUR 2247:
+    2247 * 0.005 = 11.24 instead of 13.71. The TFR is 191.90.
+    """
+    days = tuple(date(2026, 3, n) for n in range(2, 7))
+    event = GenderViolenceLeaveEvent(
+        days=days,
+        violence_base_pay=InpsSicknessBase(Decimal("2715.28"), Decimal(0)),
+    )
+    result = commercio_run(
+        event,
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    assert sum(
+        (
+            entry.amount
+            for entry in result.ledger_entries
+            if entry.account is AccountKind.TFR_ACCRUAL
+        ),
+        Decimal(0),
+    ) == Decimal("191.90")
+    decision = next(d for d in result.decisions if d.capability == "tfr")
+    assert decision.inputs["base"] == Decimal("2742.34")
+    assert decision.inputs["additional_ivs_base"] == Decimal("2247.00")
 
 
 def test_hourly_protected_leave_pays_half_a_statutory_day() -> None:
