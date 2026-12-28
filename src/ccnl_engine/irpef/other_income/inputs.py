@@ -67,7 +67,7 @@ class CurrentYearTaxFacts:
     :meth:`employment_only`).  Without these facts the worker declared nothing,
     and the employer counts this employment alone (art. 23 cc. 2 and 4 DPR
     600/1973): a run whose family deductions, credits or contributions could
-    depend on other income is payable and carries a provisional notice.
+    depend on other income is payable and carries a notice.
 
     Attributes:
         tax_year: The tax year the income belongs to.  Facts of another

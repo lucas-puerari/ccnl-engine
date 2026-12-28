@@ -250,7 +250,7 @@ def test_renewal_increment_with_unknown_income_is_ordinary_and_provisional() -> 
 
     assert _event_tax(result) == Decimal(0)
     assert result.assurance.calculation is CalculationStatus.PROVISIONAL
-    assert {(issue.code, issue.fact) for issue in result.issues} == {
+    assert {(issue.code, issue.fact) for issue in result.issues if issue.blocks} == {
         ("rinnovo_eligibility_unknown", "employment_income")
     }
 

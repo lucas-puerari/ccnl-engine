@@ -68,7 +68,7 @@ def other_employers_issue(
             "in CurrentYearTaxFacts.other_employment_inps_base or in the imported "
             "OpeningBalances.inps_bases"
         ),
-        status=CalculationStatus.PROVISIONAL,
+        status=CalculationStatus.FINAL,
         fact=FACT,
         blocks=False,
     )

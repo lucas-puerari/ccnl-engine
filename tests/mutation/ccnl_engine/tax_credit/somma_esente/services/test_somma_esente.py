@@ -214,7 +214,7 @@ class TestBeforeTheConguaglio:
 
         (issue,) = outcome.issues
         assert issue.code == "somma_esente_income_undeclared"
-        assert issue.status is CalculationStatus.PROVISIONAL
+        assert issue.status is CalculationStatus.FINAL
         assert issue.fact == "current_year"
         assert not issue.blocks
 

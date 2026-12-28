@@ -54,7 +54,7 @@ FAMILY_UNDECLARED = CalculationIssue(
         "(art. 23 c. 2 DPR 600/1973); state PeriodFacts.family_composition once "
         "declared"
     ),
-    status=CalculationStatus.PROVISIONAL,
+    status=CalculationStatus.FINAL,
     fact="family_composition",
     blocks=False,
 )
@@ -175,7 +175,7 @@ class RunFamily:
                 "income beyond this employment is taken as zero (art. 23 cc. 2 "
                 "and 4 DPR 600/1973); state it once the worker declares it"
             ),
-            status=CalculationStatus.PROVISIONAL,
+            status=CalculationStatus.FINAL,
             fact=FACT,
             blocks=False,
         )

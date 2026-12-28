@@ -55,7 +55,7 @@ ULTERIORE_INCOME_UNDECLARED = CalculationIssue(
         "declared none: it is taken as zero (art. 23 cc. 2 and 4 DPR "
         "600/1973); state it in PeriodInput.current_year once declared"
     ),
-    status=CalculationStatus.PROVISIONAL,
+    status=CalculationStatus.FINAL,
     fact="current_year",
     blocks=False,
 )
