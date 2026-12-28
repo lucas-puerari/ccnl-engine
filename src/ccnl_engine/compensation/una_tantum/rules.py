@@ -258,21 +258,35 @@ def una_tantum_events(
         if not amounts:
             continue
         met.append(una)
-        pay = _whole if una.whole_in_service else _installment
-        advance = getattr(request, "una_tantum_advance", None)
-        remaining = advance if advance is not None else _ZERO
-        for base in amounts:
-            installment = pay(request, una, run, base)
-            if remaining:
-                adjusted = []
-                for event in reversed(installment):
-                    offset = min(remaining, event.amount)
-                    remaining -= offset
-                    if event.amount > offset:
-                        adjusted.append(replace(event, amount=event.amount - offset))
-                installment = tuple(reversed(adjusted))
-            events.extend(installment)
+        events.extend(_pay_installments(request, una, run, amounts))
     return tuple(events), tuple(met)
+
+
+def _pay_installments(
+    request: PeriodCalculationRequest, una: UnaTantum, run: date, amounts: list[Decimal]
+) -> tuple[ArrearsEvent, ...]:
+    pay = _whole if una.whole_in_service else _installment
+    remaining = request.una_tantum_advance or _ZERO
+    events: list[ArrearsEvent] = []
+    for base in amounts:
+        installment = pay(request, una, run, base)
+        installment, remaining = _deduct_advance(installment, remaining)
+        events.extend(installment)
+    return tuple(events)
+
+
+def _deduct_advance(
+    installment: tuple[ArrearsEvent, ...], remaining: Decimal
+) -> tuple[tuple[ArrearsEvent, ...], Decimal]:
+    if not remaining:
+        return installment, remaining
+    adjusted = []
+    for event in reversed(installment):
+        offset = min(remaining, event.amount)
+        remaining -= offset
+        if event.amount > offset:
+            adjusted.append(replace(event, amount=event.amount - offset))
+    return tuple(reversed(adjusted)), remaining
 
 
 def reductions_missing(

@@ -176,7 +176,7 @@ def _resolve_chain(
         if (
             seniority is not None
             and seniority.earned is not None
-            and seniority_months is not None
+            and payable_months is not None
             and eligible_for_seniority
         ):
             with rule_scope(feature="seniority"):
@@ -195,7 +195,7 @@ def _resolve_chain(
         elif (
             seniority is not None
             and seniority.promotion is not None
-            and seniority_months is not None
+            and payable_months is not None
             and _reprices_on_promotion(ccnl, worker_category)
             and eligible_for_seniority
         ):
