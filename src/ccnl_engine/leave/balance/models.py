@@ -61,6 +61,11 @@ class LeaveBalance:
             under a CCNL that cumulates them (``MonthCredit.CUMULATED``).
         hours_twelfths: Twelve times the days left, each at the part-time ratio
             of its month (``LeaveRules.period_hours``); ``None`` when not kept.
+        premium_twelfths: Twelve times the hours left of an overtime bank,
+            each times the premium of its kind (``OvertimeBank.kind_premiums``);
+            ``None`` when the bank does not price its hours by kind.
+        premium_lots: Twelve times the hours banked and their premium, in the
+            order they were banked; the hours taken leave from the first.
 
     Raises:
         InvalidInputError: When a field is not of its type, the year is not

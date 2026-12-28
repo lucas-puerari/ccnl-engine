@@ -42,15 +42,24 @@ def basis_of(rules: LeaveRules, terms: SettlementTerms) -> LeaveTermination | No
 def _bucket_basis(
     bucket: LeaveBucket, rules: LeaveRules, terms: SettlementTerms
 ) -> LeaveTermination | None:
-    """Return the hourly basis of a bank at termination, otherwise the usual one.
+    """Return the basis of ``bucket``: hourly for a bank that prices its hours.
+
+    A clause that pays the unspent hours of the bank with the premium of
+    their kind values them by the hour (ASSIV art. 82); a bank without one
+    keeps the termination basis (Sanità: no clause values the hour).
 
     Returns:
-        The basis with hourly permits for an own overtime bank; the original
-        basis for ferie and the other permits.
+        The basis with hourly permits for a bank with ``kind_premiums``; the
+        original basis for ferie, the other permits and the other banks.
     """
     basis = basis_of(rules, terms)
     bank = rules.banked_overtime
-    if bank is not None and bank.bucket is bucket and basis is not None:
+    if (
+        basis is not None
+        and bank is not None
+        and bank.kind_premiums
+        and bank.bucket is bucket
+    ):
         return basis.model_copy(update={"permits_hourly": True})
     return basis
 
