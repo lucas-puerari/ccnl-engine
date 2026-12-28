@@ -18,6 +18,7 @@ from ccnl_engine.inputs import IndividualElement
 from ccnl_engine.leave.types import LeaveBucket
 from tests.knowledge.ccnl_engine.federmeccanica_cases import paid
 from tests.knowledge.ccnl_engine.federmeccanica_cases import run as _run
+from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
 
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 run = partial(
@@ -62,10 +63,13 @@ def test_approved_extra_leave_cash_is_a_stated_one_off() -> None:
     """Art. 16 c. 8: justified impediment and days beyond four weeks are stated.
 
     One day at 1614.73 / 21.625 rounds to EUR 74.67. The employer must
-    establish that the day may be paid without ending the employment.
+    establish that the day may be paid without ending the employment. The
+    closed list of art. 57 has no leave paid in cash: outside the TFR.
     """
     before = run()
-    after = run(BonusEvent(DAY, Decimal("74.67"), tfr_relevant=True))
+    after = run(BonusEvent(DAY, Decimal("74.67"), tfr_relevant=False))
+    # Only the 0.50% of L. 297/1982 on the contribution base: 74.67 x 0.50%.
+    assert tfr_quota(after) - tfr_quota(before) == Decimal("-0.37")
     assert after.period_gross - before.period_gross == Decimal("74.67")
 
 

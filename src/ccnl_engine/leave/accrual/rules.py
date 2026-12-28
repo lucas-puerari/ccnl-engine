@@ -137,9 +137,14 @@ def _month(
 
     Returns:
         The credit, whether it is exact and the days summed: the month rule on
-        the days of ``service``; on the days with a pay under ``unpaid_days_unserved``;
+        the days of ``service``; on the days with a pay under ``unpaid_days_unserved``,
+        on those of work under ``worked_days_only``;
         less the share of the days without pay under ``absences_by_day``.
     """
+    if permit.worked_days_only and facts.employment and facts.worked:
+        return paid_month_credit(
+            permit.month_credit, facts.employment, facts.worked, before
+        )
     parental = permit.parental_leave_unserved
     if permit.absences_by_day:
         credited, exact, summed = month_credit(permit.month_credit, service, before)

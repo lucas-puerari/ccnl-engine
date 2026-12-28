@@ -80,6 +80,9 @@ class NoticeRules(BaseModel):
         apprentice_resignation_initial_level: Whether an apprentice's
             resignation notice uses the employer-stated initial grade rather
             than the current grade (Rubber Art. 2 A c. 15).
+        apprentice_initial_level_until: Last hire date of the apprentices that
+            clause is for; ``None`` for all (the rubber renewal of 2025 drops
+            "iniziale" for the hires from 2026).
         apprentice_end_days: Calendar days of notice of a withdrawal at the
             end of an apprenticeship, from its term (FIPE art. 60 c. 4).
         apprentice_end_by_level: Whether that notice is instead the one of
@@ -153,6 +156,7 @@ class NoticeRules(BaseModel):
     training_extensions: tuple[TrainingExtension, ...] = ()
     apprentice_end_days: int | None = Field(default=None, ge=1)
     apprentice_resignation_initial_level: bool = False
+    apprentice_initial_level_until: date | None = None
     apprentice_end_by_level: bool = False
     fixed_term_end: FixedTermEnd | None = None
     fixed_term_resignation: FixedTermResignation | None = None

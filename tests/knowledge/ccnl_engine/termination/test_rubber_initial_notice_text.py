@@ -27,12 +27,20 @@ from ccnl_engine.inputs import (
 
 
 @pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
-@pytest.mark.parametrize(("initial", "days"), [("I", "14"), (None, "21")])
+@pytest.mark.parametrize(
+    ("hired", "initial", "days"),
+    [
+        (date(2025, 1, 1), "I", "14"),
+        (date(2025, 12, 31), "I", "14"),
+        (date(2025, 1, 1), None, "21"),
+        (date(2026, 1, 1), "I", "21"),
+    ],
+    ids=["2025", "last-of-2025", "unstated", "2026"],
+)
 def test_resignation_uses_starting_i_even_after_h_progression(
-    initial: str | None, days: str
+    hired: date, initial: str | None, days: str
 ) -> None:
-    """Initial I owes two weeks, though paid at H; unstated, three as at H."""
-    hired = date(2025, 1, 1)
+    """Hired at I by 2025: two weeks, though paid at H; three from 2026."""
     ended = date(2026, 6, 30)
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(

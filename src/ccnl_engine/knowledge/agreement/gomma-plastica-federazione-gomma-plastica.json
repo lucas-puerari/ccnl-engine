@@ -7559,7 +7559,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "640c3227c39332eb80015419a986d8f210abedfbe9f5700fbae122708b6bdb92",
+    "source_hash": "bbdfb28bc477ca1e97c22339da47988f9b77f30bcdf40f30c100fe08b5a44a2a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10398,7 +10398,7 @@
               "section": "Art. 9 c. 4; Dichiarazione a verbale",
               "quote": "le assenze per congedo di paternità obbligatorio di cui all'articolo 27-bis del D.Lgs. n. 151/2001; i permessi mensili di cui all'art. 33 della legge n./104/1992;"
             },
-            "transformation": "Art. 9 c. 2 of the base (signed PDF pp. 34-35) sets 52 hours for non-shift workers and higher totals by shift profile; the 2023 renewal leaves it in place ('Omissis') and adds compulsory paternity and monthly L. 104 permits to actual worked days for ROL accrual from 1 February 2023. A full month with these insured leaves keeps its whole 52/12 hours. Other absence cases under Art. 9 c. 4 still need individual verification.",
+            "transformation": "Art. 9 c. 2 of the base (signed PDF pp. 34-35) sets 52 hours for non-shift workers and higher totals by shift profile; the 2023 renewal leaves it in place ('Omissis') and adds compulsory paternity and monthly L. 104 permits to actual worked days for ROL accrual from 1 February 2023. A full month with these insured leaves keeps its whole 52/12 hours. The hours mature \"in proporzione diretta con l'effettiva attività lavorativa prestata\": an ordinary sickness, a day without pay and a parental leave mature none; injuries, maternity, one illness of at least 150 days with a stay in hospital and the days of life-saving therapies do. The weekdays of an illness of five days in January 2026 take 5 of 22 parts of the month, 0.98 of its 4.33 hours, EUR 9.36 at level I. The list names only injuries other than those on the way to work and no other paid leave: the employer states those, whose hours are kept here.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -10409,7 +10409,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-rol-insured"
             }
-          }
+          },
+          "worked_days_only": true
         }
       ],
       "week_days_annual_days": [
@@ -11291,7 +11292,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
         }
-      }
+      },
+      "apprentice_initial_level_until": "2025-12-31"
     },
     "insured_absence": {
       "injury": {

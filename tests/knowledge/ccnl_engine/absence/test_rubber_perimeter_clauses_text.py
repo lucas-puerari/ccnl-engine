@@ -37,7 +37,11 @@ def test_four_month_sickness_gap_restores_full_pay() -> None:
 
 
 def test_dismissal_notice_keeps_sickness_pay_until_exit() -> None:
-    """Art. 39 c. 12: employer supplies notice expiry as employment end."""
+    """Art. 39 c. 12: employer supplies notice expiry as employment end.
+
+    The 20 weekdays of illness out of the 22 of January mature no ROL (art. 9
+    c. 4): 52 / 12 x 20 / 22 x 1644.73 / 173 = 37.45 less than 3417.03.
+    """
     episode = SicknessEpisode(
         "notice", date(2026, 1, 5), date(2026, 1, 31), inps_recognized=True
     )
@@ -52,7 +56,7 @@ def test_dismissal_notice_keeps_sickness_pay_until_exit() -> None:
         },
         events=(episode,),
     )
-    assert result.period_gross == Decimal("3417.03")
+    assert result.period_gross == Decimal("3379.58")
 
 
 def test_illness_after_maternity_is_paid_under_the_better_rule() -> None:
@@ -100,7 +104,10 @@ def _accrued(result: PeriodResult, bucket: LeaveBucket) -> Decimal:
 
 
 def test_sickness_and_maternity_preserve_contractual_leave() -> None:
-    """Art. 39 c. 15 and Art. 40 c. 4 retain ferie and ROL accrual."""
+    """Art. 39 c. 15 and art. 40 c. 4: ferie whole, ROL whole in maternity alone.
+
+    Five weekdays of illness out of 22 mature no ROL (art. 9 c. 4).
+    """
     ordinary = run(
         "regular",
         1,
@@ -128,7 +135,8 @@ def test_sickness_and_maternity_preserve_contractual_leave() -> None:
     for bucket in (LeaveBucket.FERIE, LeaveBucket.ROL):
         expected = _accrued(ordinary, bucket)
         assert expected > 0
-        assert _accrued(sick, bucket) == expected
+        share = Decimal(17) / 22 if bucket is LeaveBucket.ROL else Decimal(1)
+        assert round(_accrued(sick, bucket), 4) == round(expected * share, 4)
         assert _accrued(maternity, bucket) == expected
 
 

@@ -101,3 +101,20 @@ def test_bands_that_leave_somebody_out_are_refused(
     """Each category needs its bands from month 0, in order and of one kind."""
     with pytest.raises(ValidationError, match=f"injury seniority bands {message}"):
         _rules(*bands)
+
+
+@pytest.mark.parametrize(
+    "top_up",
+    [
+        {"integration_rate": Decimal(1)},
+        {"integration_bands": (InjuryIntegrationBand(day_from=1, rate=Decimal(1)),)},
+    ],
+    ids=["rate", "bands"],
+)
+def test_the_bands_by_service_replace_the_top_up(top_up: dict[str, object]) -> None:
+    """A clause has one measure of the top-up: by service or for everybody."""
+    data = _rules(_band(0, "0.1")).model_dump() | top_up
+    with pytest.raises(
+        ValidationError, match="injury seniority bands replace the top-up"
+    ):
+        InjuryRules.model_validate(data)

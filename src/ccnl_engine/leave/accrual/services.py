@@ -20,7 +20,7 @@ from ccnl_engine.leave.accrual.absence.services import month_absences
 from ccnl_engine.leave.accrual.models import AccrualFacts
 from ccnl_engine.leave.accrual.patron import patron_permit_day
 from ccnl_engine.leave.accrual.rules import month_service
-from ccnl_engine.leave.accrual.sickness.services import leave_cut
+from ccnl_engine.leave.accrual.sickness.services import leave_cut, ordinary_sick_days
 from ccnl_engine.leave.hours.services import month_ratio
 from ccnl_engine.seniority.services import seniority_months_at
 
@@ -110,6 +110,13 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         paid=month_service(month.year, month.month, period, off, known=True),
         paid_no_parental=month_service(
             month.year, month.month, period, off | parental, known=True
+        ),
+        worked=month_service(
+            month.year,
+            month.month,
+            period,
+            off | parental | ordinary_sick_days(request.events),
+            known=True,
         ),
         ferie_service=month_service(
             month.year,
