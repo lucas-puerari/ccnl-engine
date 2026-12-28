@@ -38,7 +38,11 @@ def test_the_night_turn_in_its_own_tier(
         ),
         ccnl_id="bancari-abi",
         level_code=level,
-        category=WorkerCategory.QUADRO if level.startswith("QD") else WorkerCategory.IMPIEGATO,
+        category=(
+            WorkerCategory.QUADRO
+            if level.startswith("QD")
+            else WorkerCategory.IMPIEGATO
+        ),
     )
     assert [
         item.amount for item in result.pay_items if item.item_id.endswith("_evt0")
