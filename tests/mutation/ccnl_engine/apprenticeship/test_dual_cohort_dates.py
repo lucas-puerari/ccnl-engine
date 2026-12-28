@@ -8,10 +8,12 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from ccnl_engine.apprenticeship.cohort.dual import dual_cohort
+from ccnl_engine.apprenticeship.dual.rules import _track
 from ccnl_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
     ApprenticeshipPeriod,
 )
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.errors import InvalidInputError, MissingRequiredFactError
@@ -66,6 +68,20 @@ def test_explicit_tracks_cannot_cross_the_change() -> None:
         == "old"
     )
     assert _choose(Apprentice(0, programme=_FIRST, track="new"), _CHANGE).track == "new"
+
+
+def test_named_only_track_is_not_chosen_by_default() -> None:
+    """The short third-level placement must be explicitly named."""
+    ccnl = load_ccnl("studi-professionali-confprofessioni")
+    level = ccnl.level_by_code("2")
+    ordinary = Apprentice(8, programme=ApprenticeshipProgramme.THIRD_LEVEL)
+    assert _track(ccnl, level, ordinary).name != "praticantato_breve_2026"
+    named = Apprentice(
+        8,
+        programme=ApprenticeshipProgramme.THIRD_LEVEL,
+        track="praticantato_breve_2026",
+    )
+    assert _track(ccnl, level, named).name == "praticantato_breve_2026"
 
 
 def test_unknown_start_and_other_programme() -> None:
