@@ -40,9 +40,8 @@ trattamento integrativo in [Tax credits](tax-credits.md).
    year has the issue `ulteriore_income_unknown` (`fact="current_year"`).
 5. **IRPEF net** = IRPEF gross − work income deduction − ulteriore detrazione
    − family deductions + clawback sterilisation (floored at 0). Art. 15
-   TUIR deductions are not applied in payroll (capability
-   `art15_deductions`, outside the input): the worker claims them in the
-   tax return.
+   deductions supplied for the conguaglio are applied there. See
+   [Art. 15 deductions](fiscal-adjustments.md#art-15-deductions-at-the-conguaglio).
 6. **Trattamento integrativo** (Art. 1 D.L. 3/2020): up to €1,200/year.
    Two income bands apply:
    - RC ≤ €15,000 (c. 1, first period): granted when IRPEF gross exceeds
@@ -277,6 +276,12 @@ unpaid absences is still rejected (`OutOfScopeError`, reason
 `withholding_shortfall`).
 
 ### Written deferral of the year-end shortfall
+
+A worker may request in writing that an IRPEF shortfall at the year-end
+conguaglio be withheld from later pay. Set `PriorYearTaxFacts.shortfall_deferral`
+to `ShortfallDeferralRequest(signed_on=...)`. The request must be signed
+between 1 January of the tax year and the end of the following February.
+Without it, report the shortfall to the worker. The statutory wording follows.
 
 Art. 23 c. 3 DPR 600/1973, second and third sentences (identical in art. 33
 c. 4 D.Lgs. 33/2025 from 2027):

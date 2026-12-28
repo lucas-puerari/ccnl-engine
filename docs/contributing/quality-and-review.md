@@ -277,10 +277,9 @@ Each value the review checked is `verified` and points to the entry with
 request that records it is merged; the log does not repeat it. Each
 [contract page](../contracts/index.md) renders its log as a review history.
 
-The INPS rates of a sector are verified against a table of the year when one
-exists. Where none exists, the owner accepted on 2026-10-10 a reconstruction
-by component from a table of the year of a sibling sector and the statutes of
-the components that differ: the INPS rates of the industria in genere for
+Verify INPS rates against a sector table for the year when one exists.
+Where none exists, use a sibling sector's table and the statutes of the
+components that differ, and record the derivation in provenance. For example, the INPS rates of the industria in genere for
 2026 are built from the 2026 table of the industria edile (Assimpredil ANCE)
 and the CIGO and CIGS of D.Lgs. 148/2015 arts. 13 and 23.
 The INPS rates of the artigianato for 2026 are built the same way from the
@@ -289,10 +288,8 @@ same table and the exemptions of L. 388/2000 art. 120 and L. 266/2005 art.
 and malattia of a non-construction craft firm have no primary source of the
 year.
 The INPS rates of the industria edile for 2026 are verified on the same
-Assimpredil ANCE table. The terziario has no table of the year: the owner
-accepted on 2026-10-13 the allegato of INPS circ. 117/2022, still in force,
-as the source of its components, with the FIS and CIGS of D.Lgs. 148/2015
-arts. 29 and 23 in force in 2026.
+Assimpredil ANCE table. For terziario, the bundle cites the annex of INPS circ. 117/2022 for its
+components, with FIS and CIGS under D.Lgs. 148/2015 arts. 29 and 23.
 
 The schema gate (`scripts/provenance/check.py --schema`) rejects a
 verified ruleset with an `assumed` or `missing` payable rule in its file or
@@ -301,16 +298,15 @@ without the fields above. These errors have no baseline.
 ## What a review records
 
 `verified` means checked by the review process of the project, not
-checked by an independent person. Today every review of the bundle is an
-AI review (`reviewer_kind` `ai`, `claude-opus-5-5`), and the owner of every
-ruleset is the role `maintainer`. When the run that extracted a value also
+necessarily by a person. See [What is verified](../trust/what-is-verified.md#completeness-and-readiness)
+for the readiness levels. The review log records `reviewer_kind` and the
+ruleset owner. When the run that extracted a value also
 reviews it, an interpretation error shared by both survives the review;
 only an output the engine did not produce (a `verified` reference case,
 see the [validation matrix](../trust/validation-matrix.md)) breaks that dependency.
 
 So that the log says how far each review stands from the extraction, every
-entry of a verified CCNL dated from 24 October 2026 must
-record its `sources`, the fields or values it `checked` and its
+verified CCNL review entry must record its `sources`, the fields or values it `checked` and its
 `independence`; the independence cannot be
 `same_process`, unless a later entry rechecked it: a `separate_model` or
 `human` review, dated on or after it, that names it in `rechecks` and
@@ -465,8 +461,8 @@ refuses a generated payslip beside it.
 
 #### A pay entered by us
 
-By a decision of the maintainer of 27 December 2026, a CCNL that no payslip,
-official example or program table covers (ANASTE first) may be `ai_verified` when:
+A CCNL with no independent payslip, official example or program table may
+be `ai_verified` when:
 
 - a `separate_model` review has read the whole pay table on the signed text;
 - the program computed contributions, tax, net and TFR on the pay entered by us,

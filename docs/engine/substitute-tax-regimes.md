@@ -8,6 +8,10 @@ item against the worker facts declared on the input before applying it.
 
 ## The regime model
 
+A regime record defines who qualifies, which kinds of pay it covers, its
+tax rate, and any annual cap. The engine reads the record for the payment's
+tax year. The following fields explain each part of that record.
+
 | Field | Meaning |
 |---|---|
 | `regime_id` | Stable identifier, e.g. `rinnovo` |
@@ -273,6 +277,10 @@ declared as `FOOD_AND_BEVERAGE_SERVICE`, `TOURISM` or `THERMAL_ESTABLISHMENT`
 is `ineligible` (`employer_activity_excluded`); `OTHER` passes the check; an
 activity left `None` is `unknown` (`activity_unknown`), because the law makes
 the exclusion depend on it.
+
+These are event constructor snippets, not a payroll calculation. Pass them in
+`PeriodFacts.events` with `PeriodInput.employment`, `employer` and
+`prior_year`, then inspect `result.decisions` for eligibility.
 
 ```python
 from datetime import date

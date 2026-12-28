@@ -168,31 +168,24 @@ on `code`, `feature` and `detail`, not on the sentence.
 ### What the bundle gives
 
 A result is payable when every fact it reads is stated and every rule it
-executes is at least `derived`. Two CCNLs reach it in CI: Metalmeccanico
-Federmeccanica, verified by AI, in `operational` mode, and Concia UNIC, a
-`draft`, in `simulation`
-(`tests/integration/ccnl_engine/api/test_engine_modes.py`, whose employer
-owes no INAIL premium). The ordinary month of the Federmeccanica validation
-packet is payable in `operational` with an INAIL rate stated, and its
-employer cost is blocked without one
-(`tests/integration/ccnl_engine/contribution/test_inail_employer_cost.py`).
+executes is at least `derived`. In operational mode, draft readiness blocks
+payment; simulation reports it without enforcing it. An employer whose
+INAIL rate is required must state it for employer cost to be payable.
 
-Stating only the common facts is not enough. For the first level of each
-CCNL, a regular run of June 2026 with no event, for a new hire whose
-residence and empty family are stated, is not payable:
+Stating only the common facts is not enough. For any run, inspect its
+blockers for the facts and rules that apply:
 
 - a fact the engine does not assume is still missing: the opening state of
   the year, the other employers and the income of the current year, the TFR
   destination of a company under the Tesoreria rule, and the INAIL rate of
   the employer's position (on the employer cost only) unless the sector
   sets one;
-- a rule the run executes is `assumed`: the municipal surtax of a comune with
-  no delibera for the year and, for most CCNLs, the base salary, since
-  <!-- trust:extra-months-assumed -->0 of 137<!-- /trust:extra-months-assumed -->
-  CCNLs cite no clause for their number of monthly payments;
-- for some CCNLs, an `open_limitation` that concerns every ordinary month (an
-  INPS rate reused from another sector, a salary table read from a proxy
-  source).
+- a rule the run executes is `assumed`, such as a municipal surtax row that
+  still needs a final applicable delibera; inspect the rule's provenance.
+  The bundle has <!-- trust:extra-months-assumed -->0 of 137<!-- /trust:extra-months-assumed -->
+  CCNLs without a cited clause for their number of monthly payments;
+- an `open_limitation` that applies to the selected contract and scenario,
+  such as a proxy source for a salary table.
 
 Without the residence or the family, each run also carries a
 `requirement_unresolved` blocker per unknown fact. None has a coverage gap:

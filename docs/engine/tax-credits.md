@@ -38,10 +38,10 @@ pays the credit still due, or opens a new recovery of the excess.
 
 ## Pay under a substitute tax
 
-Pay taxed apart is outside the reddito complessivo (TUIR art. 3 c. 3 lett. a),
-so it is outside every threshold and deduction measured on it. One test counts
-it: whether the gross tax is above the work deduction, for the trattamento
-integrativo up to 15,000 EUR. The Agenzia delle Entrate wants it there "per
+Substitute-taxed pay does not count toward ordinary-income thresholds or
+deductions (TUIR art. 3 c. 3 lett. a). For the trattamento integrativo test
+below 15,000 EUR, include that pay when comparing gross tax with the work
+deduction. The table shows which tests include it. The Agenzia delle Entrate wants it there "per
 evitare penalizzazioni": without it a worker would lose 1,200 EUR a year
 because a raise is taxed at 5%.
 
@@ -168,20 +168,4 @@ what is still deferred after the installment (decision reason
 plan closes and the balance settles the year
 (`recovery_absorbed_by_conguaglio`).
 
-The other decisions a run can record are `worker_category` (the category
-used and its origin: `declared` on the employment or `fixed_by_level`),
-`seniority` (on every run: `not_applicable_by_contract`, `zero_confirmed`,
-`increments_applied`, or `required_fact_missing` when the level needs the
-recognised seniority and none is given, see
-[Pay components](pay-components.md)), `apprenticeship_scaling` (`percentage_applied`
-with the percentage and the scaled and unscaled components, only for a
-percentage apprenticeship track), `family_deductions` (`deductions_applied`,
-`no_deduction_due`, `required_fact_missing` when the reddito complessivo or
-a condition of a dependant is unknown, or
-`estimated_income_at_conguaglio`, only with a family composition, see
-[Family deductions](fiscal-adjustments.md#family-deductions-art-12-tuir)), `bonus_pdr`
-(`substitute_tax_applied` or `annual_limit_reached`, only for a bonus routed
-to the PdR substitute tax), `fringe_benefit` (`within_threshold`,
-`above_threshold` or `above_threshold_retroactive`, one per `FringeEvent`,
-see [Fringe benefits](work-rules-taxed-events.md#fringe-benefits)) and the substitute tax
-regimes described in [Substitute tax regimes](substitute-tax-regimes.md).
+For other decisions, see [Reading a decision](trace-a-line.md#reading-a-decision).
