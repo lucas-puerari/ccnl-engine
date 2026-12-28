@@ -3,9 +3,9 @@
 CI runs this script with the interpreter of a clean virtual environment
 that holds only the built wheel, so the examples import the distribution
 that is published, not the source tree.  The checks cover every value they
-print: of the year, the contract and its levels, the three annual totals, the
-payability under the default mode and the blockers; of the payslip, the two
-totals compared.  The integration tests run the same checks against the source
+print: of the payslip, the two totals compared; of the year, the contract and
+its levels, the three annual totals, the payability under the default mode and
+the blockers.  The integration tests run the same checks against the source
 tree.
 
 Usage::
@@ -42,7 +42,7 @@ def examples(readme: Path) -> list[str]:
         readme: Path of the README.
 
     Returns:
-        The sources of its fenced ``python`` blocks: the year, the payslip.
+        The sources of its fenced ``python`` blocks: the payslip, the year.
 
     Raises:
         ReadmeExampleError: The README does not hold two Python blocks.
@@ -61,7 +61,7 @@ def run(readme: Path) -> dict[str, Any]:
         readme: Path of the README.
 
     Returns:
-        The global names the examples leave, those of the year first.
+        The global names the examples leave.
     """
     left: dict[str, Any] = {}
     for source in examples(readme):

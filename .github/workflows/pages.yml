@@ -41,13 +41,14 @@ jobs:
             demo/payslip.py demo/payslip.js \
             tests/integration/demo/payslip/fixtures/zucchetti_commercio.txt
 
-      # pdf.js reads a payslip in the browser: served from the demo, pinned.
+      # pdf.js, daisyUI and the fonts are served from the demo, pinned.
       - name: "Demo: assemble"
         run: |
-          npm install --no-save --prefix demo/release pdfjs-dist@4.10.38
+          npm install --no-save --prefix demo/release pdfjs-dist@4.10.38 daisyui@5.7.50 \
+            @fontsource-variable/ibm-plex-sans@6.0.1 @fontsource/ibm-plex-mono@6.0.1
           uv run --locked python scripts/distribution/site/build.py \
             --wheels demo/release/packages \
-            --pdfjs demo/release/node_modules/pdfjs-dist/build \
+            --modules demo/release/node_modules \
             --build "${GITHUB_SHA::12}" --out docs/_build/demo
           touch docs/_build/.nojekyll
 

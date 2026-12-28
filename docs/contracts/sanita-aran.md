@@ -10,7 +10,7 @@
 | **Workers** | 537,450 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 114 of 131 |
+| **Clauses modelled** | 115 of 132 |
 
 [← Contracts index](index.md)
 
@@ -54,7 +54,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2025-10-27 |
-| **Last review** | 2026-12-26 |
+| **Last review** | 2026-12-28 |
 | **Latest salary tranche** | 2024-01-01 |
 
 ## Review history
@@ -74,6 +74,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-25 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
 
 ??? note "Review 2026-09-18: maintainer"
     **Scope:** Whole file. The values checked were not recorded.
@@ -156,6 +157,11 @@ Derived from the capability registry. The scenario features and the ones outside
     **Scope:** The pay and the counts of the days of life-saving therapies (art. 41), read in the signed text.
 
     - The days were counted as ordinary sickness: past the ninth month a nurse had 229.82 a month less, past the twelfth 1,149.10 less, and the run was blocked. They are now out of the counts and paid in full.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** The quoted festive rates against the overtime bands of a Sunday worked with the weekly rest on another day.
+
+    - The festive band also covers a Sunday worked with the weekly rest on another day. On a base of 13.288 euro an hour: about 1.99 more by day, 2.66 at night.
 
 ## Salary table
 

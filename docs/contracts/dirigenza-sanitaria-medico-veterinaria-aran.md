@@ -10,7 +10,7 @@
 | **Workers** | 133,021 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 7 of 116 |
+| **Clauses modelled** | 8 of 117 |
 
 [← Contracts index](index.md)
 
@@ -53,7 +53,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-02-27 |
-| **Last review** | 2026-12-25 |
+| **Last review** | 2026-12-28 |
 | **Latest salary tranche** | 2024-01-01 |
 
 ## Review history
@@ -80,6 +80,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-25 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
 
 ??? note "Review 2026-11-08: gpt-6-sol"
     **Scope:** Open limitations claimed to be no longer gaps: one session read the clauses and the data, a second independent session checked the claim.
@@ -188,6 +189,11 @@ Derived from the capability registry. The scenario features and the ones outside
 
     - The hours of one date had no limit: 7 hours and 36 minutes took off 273.14 where the day is 215.64. They stop at the day, our reading.
     - The strike is named only for the staff exempted from it and for the fixed-term contracts: no clause prices its hours.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** The quoted festive rates against the overtime bands of a Sunday worked with the weekly rest on another day.
+
+    - The festive band also covers a Sunday worked with the weekly rest on another day. From March 2026: 4.01 euro an hour more by day, 5.34 at night.
 
 ## Salary table
 

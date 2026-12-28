@@ -35,6 +35,16 @@ def test_an_invalid_advance_is_rejected(
     assert raised.value.feature == "termination_tfr"
 
 
+def test_a_part_of_a_cent_is_named() -> None:
+    """The error says what is accepted and what was given."""
+    with pytest.raises(InvalidInputError) as raised:
+        TfrAdvanceEvent(_DAY, Decimal("1.001"))
+    assert str(raised.value) == (
+        "TfrAdvanceEvent.amount must be an amount with at most two decimals; "
+        "got Decimal('1.001')"
+    )
+
+
 def test_a_cent_is_an_advance() -> None:
     """The smallest amount in cents."""
     assert TfrAdvanceEvent(_DAY, Decimal("0.01")).amount == Decimal("0.01")

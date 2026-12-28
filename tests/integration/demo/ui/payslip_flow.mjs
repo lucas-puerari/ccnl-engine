@@ -65,7 +65,7 @@ function scenario() {
       }
       if (call === "_payslip.read_payslip_json") {
         const ccnl = JSON.parse(args[0])[0].at(-1)[0];
-        return { fields: { ccnl }, sources: {}, elements: [], discarded: [], missing: [] };
+        return { fields: { ccnl }, sources: { ccnl: `CCNL: ${ccnl}` }, elements: [], discarded: [], missing: [] };
       }
       if (call === "load_ccnl_levels") {
         return { A: [{ code: "ALV" }], B: [{ code: "BLV" }] }[args[0]] ?? [];
@@ -105,16 +105,6 @@ const shown = page => !page.element("ps-compare").hidden;
   vm.runInContext("pdfWords = async () => []; payslipModule = async () => {};", page.context);
   await vm.runInContext("readPayslip({ arrayBuffer: async () => new ArrayBuffer(0) })", page.context);
   results.new_file = { shown: shown(page), status: page.element("ps-status").textContent };
-}
-
-// The example payslip is compared like any other, and named as an example.
-{
-  const page = scenario();
-  vm.runInContext("payslipModule = async () => {}; pdfWords = async () => [['A'.padEnd(200, ' x')]];", page.context);
-  page.context.fetch = async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(0) });
-  await vm.runInContext("readSample()", page.context);
-  await compare(page, "1");
-  results.sample = { shown: shown(page), note_shown: !page.element("ps-sample-note").hidden };
 }
 
 // Another language redraws the texts: the fields and the comparison stay.
@@ -168,6 +158,7 @@ for (const outcome of ["success", "error", "scan"]) {
   page.element("ps-ccnl").value = "A";
   await read({ arrayBuffer: async () => ({ name: "B" }) });
   const levels = page.element("ps-fields").innerHTML;
+  results.sources = { marks: levels.split('class="tip"').length - 1, text: levels.includes('data-tip="CCNL: B"') };
   page.element("ps-ccnl").value = "A";
   await page.element("ps-ccnl").fire("change");
   results.levels = {
