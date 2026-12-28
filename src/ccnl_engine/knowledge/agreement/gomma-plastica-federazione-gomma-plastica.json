@@ -3008,6 +3008,36 @@
           "The employer supplies notice expiry, serious-illness unpaid leave and the maternity-interrupting illness; the exit indemnities and neutral leave were already recorded under other institutes.",
           "RLSSA training curriculum and duration do not prescribe an additional payroll payment."
         ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-safety-clothing",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed base Art. 41 par. B c. 16 p. 72, Art. 42 lett. d p. 73 and Art. 44 cc. 1-3, 5-6 pp. 78-79; 2023 renewal alters Art. 41 par. A only and 2025 renewal leaves these provisions in force.",
+        "checked": [
+          "census.safety_delegate_paid_discussion"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+            "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "Exposed-group delegates retain actual pay during employer-approved on-shift discussions; employer investigation and registration expenses do not enter payroll.",
+          "Art. 42 protective equipment and Art. 44 work clothing are already listed as in-kind exclusions; none specifies a payroll cash amount."
+        ]
       }
     ]
   },
@@ -7440,7 +7470,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "b45d7ac148adc6fd56e68c6b72e0e6ddc7a9bbadd11c5b9851acf9285c8b6d15",
+    "source_hash": "ee51068f3cdb3fea3759c1cba4c7035d9944b513355850cf9d90c6d254f11eb5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -1474,6 +1474,17 @@
       ]
     },
     {
+      "id": "paid_leave",
+      "variant": "safety_delegate_paid_discussion",
+      "clause": "Art. 41 par. B c. 16",
+      "text": 3,
+      "page": 72,
+      "quote": "delegati dei lavoratori del gruppo direttamente esposto alle specifiche condizioni ambientali in esame e da esso designati di volta in volta nel proprio ambito, in numero proporzionale alla consistenza del gruppo stesso e comunque non superiore a sei, partecipano alla discussione in uno con la RSU, con il riconoscimento della retribuzione di fatto, in quanto la discussione medesima si svolga in orario di lavoro;",
+      "requirement_ids": [
+        "safety_delegate_paid_discussion"
+      ]
+    },
+    {
       "id": "piecework",
       "variant": "delegate_paid_discussion",
       "clause": "Art. 22 cc. 13-14",

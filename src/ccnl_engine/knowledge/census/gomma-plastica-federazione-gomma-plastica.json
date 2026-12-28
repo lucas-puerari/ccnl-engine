@@ -1471,6 +1471,23 @@
       "remediation": "Signed 2025 renewal, Titolo V A, PDF p. 13: \"In occasione della “Giornata nazionale della sicurezza”, alla RLSSA in servizio negli orari coincidenti con la stessa, viene riconosciuto un apposito permesso per partecipare a iniziative connesse alla sicurezza, in aggiunta a quelli spettanti per l'espletamento del suo incarico.\" The employer sets the safety day and approves this additional permission; no fixed number of hours or extra wage is stipulated. DECLARED READING for row 33, worker-favourable: the approved attendance preserves normal pay as for the expressly «permesso retribuito» RLSSA permits in 2023 renewal Art. 41 c. 11, PDF p. 18; the competing reading treats this separately described «apposito permesso» as unpaid because the 2025 renewal does not repeat «retribuito». For an eight-hour level-I shift in January 2026 the pay preserved is EUR 74.67 (EUR 1,614.73 / 173 * 8) against EUR 0 under the unpaid alternative (difference EUR 74.67), not extra pay on top of the ordinary wage. A caller records approved hours as worked, not as unpaid absence. Signed renewal source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf sha256 0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316."
     },
     {
+      "id": "safety_delegate_paid_discussion",
+      "institute": "paid_leave",
+      "variant": "safety_delegate_paid_discussion",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 41 par. B c. 16"
+      },
+      "discriminant": "Employer and RLSSA agree on environmental investigation; employer states the exposed group's designated delegates and on-shift discussion hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_safety_delegate_discussion_text.py::test_approved_safety_delegate_discussion_preserves_actual_pay"
+      ],
+      "remediation": "Signed base PDF p. 72, Art. 41 par. B c. 16: \"con il riconoscimento della retribuzione di fatto, in quanto la discussione medesima si svolga in orario di lavoro\". The employer states the designated delegates and on-shift discussion; record that time as worked, preserving the actual wage without a second allowance. Level I EUR 1,614.73 plus a stated EUR 20 individual merit element yields EUR 1,634.73 monthly. The separately stated \"oneri per il complesso degli interventi\" and registration costs belong to the employer, outside payroll. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
+    },
+    {
       "id": "seniority_biennial_levels",
       "institute": "seniority",
       "variant": "biennial_levels",
