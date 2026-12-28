@@ -53,6 +53,7 @@ class OvertimeBank(BaseModel):
     carry_years: int = Field(default=0, ge=0, le=1)
     year_end_pay: bool = False
     in_tfr: bool | None = None
+    in_tfr_provenance: RuleProvenance | None = None
     hours_credited: dict[OvertimeKind, Annotated[Decimal, Field(ge=1)]] = Field(
         default_factory=dict
     )
