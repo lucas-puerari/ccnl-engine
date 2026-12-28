@@ -212,15 +212,7 @@ def check_commission(ccnl: CCNL, request: PeriodCalculationRequest) -> None:
     if facts is None:
         return
     level = request.level_code
-    if commission_worker(ccnl, request):
-        read = {f.name for f in fields(facts)}
-        if reads_average_only(ccnl, level):
-            read = {_AVERAGE}
-    else:
-        extra = (Window.THIRTEENTH, Window.FOURTEENTH, Window.LEAVE)
-        read = {_AVERAGE} if any(_by_role(ccnl, request, w) for w in extra) else set()
-    if _has_annual_floor(ccnl, request):
-        read.add("year_average")
+    read = _read_commission_fields(ccnl, request)
     for field in fields(facts):
         if field.name in read or field.name == "fixed_part":
             continue
@@ -232,3 +224,28 @@ def check_commission(ccnl: CCNL, request: PeriodCalculationRequest) -> None:
             raise InvalidInputError(
                 msg, field=f"CommissionFacts.{field.name}", feature=_FEATURE
             )
+
+
+def _read_commission_fields(ccnl: CCNL, request: PeriodCalculationRequest) -> set[str]:
+    """Find the averages and supplements that a worker's clauses read.
+
+    Returns:
+        Names of permitted fields on the commission facts.
+    """
+    level = request.level_code
+    facts = request.commission
+    if facts is None:
+        return set()
+    if commission_worker(ccnl, request):
+        read = {f.name for f in fields(facts)}
+        if reads_average_only(ccnl, level):
+            read = {_AVERAGE}
+    else:
+        extra = (Window.THIRTEENTH, Window.FOURTEENTH, Window.LEAVE)
+        read = {_AVERAGE} if any(_by_role(ccnl, request, w) for w in extra) else set()
+    if _has_annual_floor(ccnl, request):
+        read.add("year_average")
+    own = _levels(ccnl, request)
+    if own is not None and own.flat_mission_share is not None:
+        read.add("flat_mission_monthly")
+    return read

@@ -1,8 +1,9 @@
 """The notice of a dismissal by its ground: ABI allegato 6, Federcasse art. 84.
 
-ABI, 3a area, dismissal for justified reason (art. 86 lett. c): 3 monthly
-pays up to five years of service, 4 up to ten.  Lett. a) and b) depend on the
-supplementary pension treatment and are not encoded: no band.
+ABI signed coordinated text, PDF p. 302-304, annex 6: art. 86(a) with
+maximum improved pension pays third-area workers "2 mesi"; art. 86(b)
+without improved pension pays third-area workers "3 mensilità" from five
+to ten years. Art. 86(c) pays 3 monthly pays up to five years, 4 up to ten.
 
 Federcasse 3AP2 after 17 years: 7 months for justified reason, 8 for lasting
 invalidity.  Quadri: 5 months up to six years, half a month more for each
@@ -87,11 +88,24 @@ def test_the_ground_selects_the_ladder(
 
 
 @pytest.mark.parametrize(
-    "ground", [DismissalGround.INCAPACITY, DismissalGround.RETIREMENT, None]
+    ("ground", "roles", "months", "pays"),
+    [
+        (_INCAPACITY, frozenset({"maximum_improved_company_pension"}), 2, Decimal(2)),
+        (DismissalGround.RETIREMENT, frozenset(), 3, Decimal(3)),
+    ],
 )
-def test_abi_encodes_only_the_justified_reason(ground: DismissalGround | None) -> None:
-    """Lett. a) and b) wait for the supplementary pension treatment."""
-    assert _notice("bancari-abi").band("3A1", _D, 61, ground=ground) is None
+def test_abi_annex_six_pension_conditions(
+    ground: DismissalGround, roles: frozenset[str], months: int, pays: Decimal
+) -> None:
+    """Annex 6 pp. 302-303: 3a area, six years, 2 months for a), 3 for b)."""
+    band = _notice("bancari-abi").band("3A1", _D, 61, ground=ground, roles=roles)
+    assert band is not None
+    assert (band.months, band.indemnity_months) == (months, pays)
+
+
+def test_abi_missing_ground_has_no_band() -> None:
+    """Without a stated ground annex 6 does not select a ladder."""
+    assert _notice("bancari-abi").band("3A1", _D, 61) is None
 
 
 def _run(ground: DismissalGround | None) -> tuple[set[str], list[Decimal | str | None]]:

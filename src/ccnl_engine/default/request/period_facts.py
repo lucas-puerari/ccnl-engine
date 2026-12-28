@@ -73,6 +73,10 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "art. 221) raises MissingRequiredFactError without it; a CCNL without "
         "one rejects it",
     ),
+    "CommissionFacts.flat_mission_monthly": absence_is_fact(
+        "no flat mission payment, which the thirteenth counts in part for the "
+        "bank staff in service in November 1999 (ABI art. 51 c. 4)"
+    ),
     "CommissionFacts.twelve_month_average": requires_fact(
         "base_salary",
         "twelve_month_average",
@@ -239,6 +243,14 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "presence_days blocker, and the INPS minimum of an operaio agricolo "
         "paid by the hour below the monthly bound is undetermined; zero "
         "states no days present",
+    ),
+    "PeriodFacts.cash_duty_days": requires_fact(
+        "base_salary",
+        "facts.cash_duty_days",
+        _PERIOD_REPORTED,
+        "unknown employer-certified cash-desk hours per day: an active ABI "
+        "part-time duty role reports a missing_fact cash_duty_days blocker; "
+        "an empty tuple states no cash-desk days",
     ),
     "PeriodFacts.site_presence_days": requires_fact(
         "base_salary",

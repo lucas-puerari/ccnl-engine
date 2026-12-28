@@ -28,10 +28,11 @@ def test_a_substitute_receives_the_higher_table_during_the_assignment() -> None:
 
 
 def test_a_quadro_substitute_receives_the_assigned_qd3_rate() -> None:
-    """Art. 106(3), p. 252: QD2 to QD3 for 7/22 April weekdays.
+    """Art. 92(3), p. 225: QD2 to QD3 for 7/22 April weekdays.
 
-    QD2 is 3,965.48 and QD3 is 4,396.88; the excess on seven
-    days is (4,396.88 - 3,965.48) * 7 / 22 = EUR 137.26.
+    The QD3 table is due during substitution until permanent assignment
+    or the absent worker's return. QD2 is 3,965.48 and QD3 is 4,396.88;
+    (4,396.88 - 3,965.48) * 7 / 22 = EUR 137.26 extra.
     """
     segments = (
         MonthSegment(date(2026, 4, 1), "QD2"),

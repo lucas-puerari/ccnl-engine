@@ -111,7 +111,23 @@ def extra_month_commission(
     window = _WINDOWS.get(kind)
     if window is None or annual_floor(ccnl, request) is not None:
         return _ZERO
-    return monthly_commission(ccnl, request, window)
+    average = monthly_commission(ccnl, request, window)
+    rules = ccnl.work_rules
+    levels = None if rules is None else rules.commission_levels
+    holds_role = levels is not None and (
+        levels.role is None or levels.role in (request.roles or frozenset())
+    )
+    if (
+        kind == "thirteenth"
+        and levels is not None
+        and levels.flat_mission_share is not None
+        and request.level_code in levels.levels
+        and holds_role
+    ):
+        facts = request.commission
+        if facts is not None and facts.flat_mission_monthly is not None:
+            average += facts.flat_mission_monthly * levels.flat_mission_share
+    return average
 
 
 def annual_floor(ccnl: CCNL, request: PeriodCalculationRequest) -> Decimal | None:

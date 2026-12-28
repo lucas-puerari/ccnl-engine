@@ -80,6 +80,9 @@ class AccrualFacts:
             training has ended (the run goes on as a permanent contract).
         first_level: Whether the worker is a first-level apprentice.
         festivities: Abolished festivities of the month served.
+        scheduled_festivities: Served abolished festivities on a scheduled
+            ordinary working day, with whole unpaid days excluded.
+        quadro: Whether the worker belongs to the quadro category.
         employment: Days of the employment alone, the absences left in;
             ``None`` for :attr:`service`.
         unpaid_share: Share of the working days of the month without pay.
@@ -103,6 +106,9 @@ class AccrualFacts:
             ``None`` under a CCNL that does not pay them at it.
         vertical_week_ratio: Working days in the part-time week divided by
             those in the full-time week, ``None`` for horizontal schedules.
+        worked_weeks: Weeks ending in this month with a served working day,
+            from the employment period and the known whole-day absences.
+        sick_twelfths: Calendar-year sickness adjustment in monthly twelfths.
     """
 
     year: int
@@ -125,6 +131,8 @@ class AccrualFacts:
     apprenticeship_over: bool = False
     first_level: bool = False
     festivities: int = 0
+    scheduled_festivities: int = 0
+    quadro: bool = False
     employment: MonthService | None = None
     unpaid_share: Decimal = Decimal(0)
     parental_share: Decimal = Decimal(0)
@@ -136,6 +144,8 @@ class AccrualFacts:
     week_days: int = 5
     hours_ratio: Decimal | None = None
     vertical_week_ratio: Decimal | None = None
+    worked_weeks: int = 0
+    sick_twelfths: Decimal = Decimal(0)
 
     @property
     def last_day(self) -> date:

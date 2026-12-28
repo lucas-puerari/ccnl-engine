@@ -57,7 +57,7 @@ def _bucket_basis(
     if (
         basis is not None
         and bank is not None
-        and bank.kind_premiums
+        and (bank.kind_premiums or bank.cashout_overtime)
         and bank.bucket is bucket
     ):
         return basis.model_copy(update={"permits_hourly": True})

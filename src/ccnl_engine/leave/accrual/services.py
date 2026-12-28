@@ -12,6 +12,7 @@ from ccnl_engine.absence.insured.accrual.rules import unaccrued_days
 from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
 from ccnl_engine.apprenticeship.progress.rules import request_half
 from ccnl_engine.employment.apprentice.inputs import Apprentice, ApprenticeshipProgramme
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
 from ccnl_engine.extra_month.injury.rules import late_injury_days
@@ -19,7 +20,8 @@ from ccnl_engine.leave.accrual.abolished.rules import festivities_served
 from ccnl_engine.leave.accrual.absence.services import month_absences
 from ccnl_engine.leave.accrual.models import AccrualFacts
 from ccnl_engine.leave.accrual.patron import patron_permit_day
-from ccnl_engine.leave.accrual.rules import month_service
+from ccnl_engine.leave.accrual.rules import month_service, worked_weeks
+from ccnl_engine.leave.accrual.sickness.months.rules import sick_month_adjustment
 from ccnl_engine.leave.accrual.sickness.services import leave_cut, ordinary_sick_days
 from ccnl_engine.leave.hours.services import month_ratio
 from ccnl_engine.seniority.services import seniority_months_at
@@ -47,6 +49,20 @@ def _idle_days(request: PeriodCalculationRequest) -> frozenset[date]:
     )
 
 
+def _week_hours(request: PeriodCalculationRequest) -> tuple[Decimal, ...]:
+    """Return the hours of each weekday, Monday first.
+
+    Returns:
+        The stated pattern; without one, an hour on each day of the full-time
+        week, which only says that the day is worked.
+    """
+    pattern = request.work_pattern
+    if pattern is not None and pattern.weekday_hours is not None:
+        return pattern.weekday_hours
+    full = request.full_time_week_days or 5
+    return tuple(Decimal(1) if n < full else Decimal(0) for n in range(7))
+
+
 def _vertical_ratio(request: PeriodCalculationRequest) -> Decimal | None:
     """Return the share of the full-time week a vertical part time works.
 
@@ -60,6 +76,18 @@ def _vertical_ratio(request: PeriodCalculationRequest) -> Decimal | None:
     full = request.full_time_week_days or 5
     worked = sum(hours > 0 for hours in pattern.weekday_hours)
     return Decimal(worked) / Decimal(full) if worked < full else None
+
+
+def _sick_twelfths(ctx: RunContext, rules: LeaveRules) -> Decimal:
+    """Return the optional annual sickness adjustment in twelfths.
+
+    Returns:
+        The twelfths removed this month, or zero without the clause.
+    """
+    accrual = rules.ferie_accrual
+    if accrual is None or accrual.sickness_after_six_months is None:
+        return Decimal(0)
+    return sick_month_adjustment(ctx)
 
 
 def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
@@ -133,7 +161,15 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         if cut.permits
         else None,
         week_days=5 if cut.fifths else request.full_time_week_days or 5,
+        sick_twelfths=_sick_twelfths(ctx, rules),
         festivities=festivities_served(competence, period, unpaid.whole | suspended),
+        scheduled_festivities=festivities_served(
+            competence,
+            period,
+            unpaid.whole | suspended | idle,
+            _week_hours(request),
+        ),
+        quadro=ctx.worker_category is WorkerCategory.QUADRO,
         headcount=request.employer.headcount.value,
         hired_on=None if period is None else period.started_on,
         seniority_months=seniority_months_at(request.seniority, competence),
@@ -143,6 +179,9 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         part_time_ratio=ratio,
         hours_ratio=None if rules.period_hours is None else ratio,
         vertical_week_ratio=_vertical_ratio(request),
+        worked_weeks=worked_weeks(
+            month.year, month.month, period, off | cut.permits, _week_hours(request)
+        ),
         full_time_week=None if week is None else week.value,
         subsector=request.employer.subsector,
         qualifying_shifts=request.qualifying_shifts,

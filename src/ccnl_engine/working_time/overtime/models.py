@@ -87,6 +87,8 @@ class CCNLOvertimeBands:
     role_bands: tuple[OvertimeBand, ...] = ()
     unstated_exclusions: tuple[OvertimeBand, ...] = ()
     bank_fixed_premium: Decimal | None = None
+    flex_hours: Decimal | None = None
+    cash_after_hours: Decimal | None = None
 
     @classmethod
     def of(
@@ -140,6 +142,10 @@ class CCNLOvertimeBands:
             unstated_exclusions=role_exclusions(own) if roles is None else (),
             bank_fixed_premium=(
                 None if supplements is None else supplements.overtime_bank_fixed_premium
+            ),
+            flex_hours=None if supplements is None else supplements.overtime_flex_hours,
+            cash_after_hours=(
+                None if supplements is None else supplements.overtime_cash_after_hours
             ),
         )
 
