@@ -31,7 +31,9 @@ def test_only_the_clothing_special_duties_get_ten_point_twenty_two(
     worker = Employment(
         ccnl_id="tessile-smi",
         level_code="3",
-        seniority=SeniorityFact.since(date(2026, 1, 1), SenioritySource.EMPLOYER_RECORDS),
+        seniority=SeniorityFact.since(
+            date(2026, 1, 1), SenioritySource.EMPLOYER_RECORDS
+        ),
         roles=frozenset({role}) if role else frozenset(),
         tfr_fund=no_tfr_fund(2026),
         tfr_treasury_fund=False,

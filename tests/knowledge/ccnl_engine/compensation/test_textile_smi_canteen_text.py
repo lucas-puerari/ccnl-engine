@@ -31,8 +31,12 @@ def test_monthly_substitute_for_an_unavailable_canteen(
     worker = Employment(
         ccnl_id="tessile-smi",
         level_code="3",
-        seniority=SeniorityFact.since(date(2026, 1, 1), SenioritySource.EMPLOYER_RECORDS),
-        roles=frozenset({"no_canteen_or_cannot_use"}) if without_canteen else frozenset(),
+        seniority=SeniorityFact.since(
+            date(2026, 1, 1), SenioritySource.EMPLOYER_RECORDS
+        ),
+        roles=frozenset({"no_canteen_or_cannot_use"})
+        if without_canteen
+        else frozenset(),
         tfr_fund=no_tfr_fund(2026),
         tfr_treasury_fund=False,
         contract_type=Permanent(),

@@ -30,7 +30,9 @@ def _worker(year: int) -> Employment:
     return Employment(
         ccnl_id="tessile-smi",
         level_code="3",
-        seniority=SeniorityFact.since(date(2023, 1, 1), SenioritySource.EMPLOYER_RECORDS),
+        seniority=SeniorityFact.since(
+            date(2023, 1, 1), SenioritySource.EMPLOYER_RECORDS
+        ),
         roles=frozenset(),
         tfr_fund=no_tfr_fund(year),
         tfr_treasury_fund=False,
