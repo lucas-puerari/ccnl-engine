@@ -2665,6 +2665,31 @@
           "The declared readings for expired banked hours and the monthly damage cap now state opposing interpretations and amounts."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-rubber-choice-amounts",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T20:25:41+0100: compared selected declared readings and their alternatives with the signed clauses and conditional arithmetic.",
+        "checked": [
+          "census.base_salary_quadro_allowance",
+          "census.bonus_pdr_substitute",
+          "census.cash_handling_group_1",
+          "census.domestic_violence_leave_extra_two_months",
+          "census.maternity_leave_first_five_months",
+          "census.part_time_supplemental_16_50",
+          "census.safety_day_rlssa_extra_permit_2026_2028",
+          "census.shift_work_average_for_leave",
+          "census.sickness_fixed_term_comporto",
+          "census.sickness_rolling_36_months"
+        ],
+        "sources": [],
+        "findings": [
+          "Recorded worker-favourable election and base readings with the competing interpretation and conditional euro amount; no new payroll event inferred."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -7079,7 +7104,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "9e3b88b7ef5b18b049dd933d865168c45c632009feb9b83fccd1bdc8832203ff",
+    "source_hash": "311ef4e3abb23d21d659440035b028641c14cfbc586d6c147145c73dd2996647",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
