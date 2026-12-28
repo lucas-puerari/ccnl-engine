@@ -10,7 +10,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 |---|---:|---:|---:|---:|---:|---:|---|
 | pubblica-amministrazione | 14 | 7 548 000 | 0 | 326 | 424 | 0 | `funzioni-centrali-aran` |
 | terziario | 45 | 5 131 055 | 0 | 665 | 2969 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
-| industria | 47 | 5 087 600 | 0 | 1264 | 4581 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| industria | 47 | 5 087 600 | 0 | 1263 | 4587 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 1 800 000 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 244 505 | 0 | 126 | 819 | 1 | `metalmeccanico-artigianato` |
 | agricoltura | 8 | 748 860 | 0 | 83 | 315 | 5 | `operai-agricoli-florovivaisti` |
@@ -97,7 +97,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`logistica-trasporto-confetra-viaggiante`](../contracts/logistica-trasporto-confetra-viaggiante.md) | 430 000 | production | 0 | 29 | 183 | party or official | maintainer | 2027-06-01 |
 | [`metalmeccanico-confapi`](../contracts/metalmeccanico-confapi.md) | 350 000 | production | 0 | 15 | 106 | party or official | maintainer | 2027-05-01 |
 | [`chimica-farmaceutica-federchimica`](../contracts/chimica-farmaceutica-federchimica.md) | 210 000 | production | 0 | 3 | 429 | party or official | maintainer | 2027-04-30 |
-| [`tessile-smi`](../contracts/tessile-smi.md) | 160 000 | exploratory | 0 | 3 | 59 | party or official | none | none |
+| [`tessile-smi`](../contracts/tessile-smi.md) | 160 000 | exploratory | 0 | 2 | 65 | party or official | none | none |
 | [`alimentari-federalimentare`](../contracts/alimentari-federalimentare.md) | 145 000 | reviewed | 0 | 10 | 290 | party or official | maintainer | 2027-04-30 |
 | [`autoferrotranvieri-internavigatori`](../contracts/autoferrotranvieri-internavigatori.md) | 120 000 | exploratory | 0 | 138 | 115 | party or official | none | none |
 | [`poste-italiane-k700`](../contracts/poste-italiane-k700.md) | 117 000 | exploratory | 0 | 50 | 21 | party or official | none | none |
