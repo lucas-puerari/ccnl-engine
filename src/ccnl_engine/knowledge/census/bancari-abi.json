@@ -472,7 +472,11 @@
       "calculation": "bonus_pdr",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplies_the_award_after_absence_proration"
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplies_the_award_after_absence_proration[two whole unpaid months-1000]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplies_the_award_after_absence_proration[five paid months: first three protected-1000]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplies_the_award_after_absence_proration[five months maternity: entirely protected-1200]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplies_the_award_after_absence_proration[five months of ferie: entirely protected-1200]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplies_the_award_after_absence_proration[entire year absent-0]"
       ],
       "remediation": "Art. 52(9), p. 132: EUR 1,200 award loses EUR 200 for 2 absent months; employer determines payable award; 12-month rolling validation is not automated."
     },
@@ -738,7 +742,9 @@
       "calculation": "education_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_abi_student_and_family_awards_text.py::test_an_eligible_worker_receives_the_one_time_degree_award"
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_student_and_family_awards_text.py::test_an_eligible_worker_receives_the_one_time_degree_award[secondary school-133.51]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_student_and_family_awards_text.py::test_an_eligible_worker_receives_the_one_time_degree_award[degree-136.35]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_student_and_family_awards_text.py::test_an_eligible_worker_receives_the_one_time_degree_award[masters-85.22]"
       ],
       "remediation": "Art. 69(7-8), p. 182: signed EUR 133.51, 136.35, 85.22; duplicate awards and qualification checks remain employer-controlled."
     },
@@ -1998,7 +2004,11 @@
       "calculation": "scholarship",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_abi_student_and_family_awards_text.py::test_the_certified_dependent_student_award"
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_student_and_family_awards_text.py::test_the_certified_dependent_student_award[lower secondary-74.89]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_student_and_family_awards_text.py::test_the_certified_dependent_student_award[upper secondary-105.87]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_student_and_family_awards_text.py::test_the_certified_dependent_student_award[university-216.91]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_student_and_family_awards_text.py::test_the_certified_dependent_student_award[upper secondary away-157.52]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_student_and_family_awards_text.py::test_the_certified_dependent_student_award[university away-294.38]"
       ],
       "remediation": "Art. 70(1-5), pp. 183-184: EUR 74.89/105.87/216.91 plus EUR 51.65/77.47 away; course duration remains employer-checked."
     },
