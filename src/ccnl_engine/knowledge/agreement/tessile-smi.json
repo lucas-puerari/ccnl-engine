@@ -3259,7 +3259,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "ced5855c76cd63b038bdaf17efeac346118f7daf119df3272f3187ba651a1460",
+    "source_hash": "557d8e2a768021494030cb15f6fd28074d49fb6c32e58588c5af21c99c1394e4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7202,6 +7202,27 @@
         ],
         "findings": [
           "Clerk full salary is computed by omitting an absence; the intermediate category cannot yet be identified by the engine."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-rotating-break",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T17:10:46.665126+01:00: art. 38 paid half-hour squad break, signed 2022 pp. 57-58.",
+        "independence": "same_process",
+        "checked": [
+          "census.working_time_rotating_shift"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Eight squad hours including the half-hour break earn EUR 1.18 premium on EUR 1,853.17; piecework profit for break remains untested."
         ]
       }
     ]

@@ -3424,9 +3424,11 @@
       "discriminant": "rotating_shift",
       "rule": "ccnl/tessile-smi:working_time",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement shift paid break and hours and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_rotating_break_text.py::test_a_shift_includes_its_paid_half_hour_break"
+      ],
+      "remediation": "Art. 38 pp. 57-58: eight paid shift hours include the half-hour break; test does not check piecework profit during the break."
     },
     {
       "id": "working_time_six_by_six_36",
