@@ -1,6 +1,8 @@
-"""Which stated average of the commissions each institute reads.
+"""Which average of the commissions each institute reads.
 
-A stated amount no clause of the CCNL reads is refused, never ignored.
+The caller's average wins; without it the months the engine closed give it,
+where the clause names them.  A stated amount no clause of the CCNL reads is
+refused, never ignored.
 """
 
 from __future__ import annotations
@@ -11,6 +13,7 @@ from enum import StrEnum
 from typing import TYPE_CHECKING
 
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.variable_pay.commission.history.rules import closed_average
 from ccnl_engine.variable_pay.inputs import BonusEvent
 
 if TYPE_CHECKING:
@@ -130,13 +133,16 @@ def suspension_average(ccnl: CCNL, request: PeriodCalculationRequest) -> Decimal
     previste dal 3° comma dell'art. 2120 C.C.").
 
     Returns:
-        The stated monthly average, ``None`` when it is not stated, zero for a
-        worker not paid by commission.
+        The stated monthly average, else the one of the closed months;
+        ``None`` when both are unknown, zero for a worker not paid by
+        commission.
     """
     if not commission_worker(ccnl, request) and _levels(ccnl, request) is None:
         return _ZERO
     facts = request.commission
-    return None if facts is None else facts.twelve_month_average
+    if facts is not None and facts.twelve_month_average is not None:
+        return facts.twelve_month_average
+    return _from_closed_months(ccnl, request, _AVERAGE)
 
 
 def _has_annual_floor(ccnl: CCNL, request: PeriodCalculationRequest) -> bool:
@@ -172,21 +178,36 @@ def field_of(
     return _AVERAGE if _by_role(ccnl, request, window) else None
 
 
+def _from_closed_months(
+    ccnl: CCNL, request: PeriodCalculationRequest, name: str
+) -> Decimal | None:
+    """Return the average ``name`` of the months the engine closed.
+
+    Returns:
+        ``None`` for a CCNL without ``commission_pay``, whose clauses do not
+        name the months, or when the state misses one.
+    """
+    if not commission_worker(ccnl, request):
+        return None
+    return closed_average(request, name)
+
+
 def window_amount(
     ccnl: CCNL, request: PeriodCalculationRequest, window: Window
 ) -> Decimal | None:
     """Return the amount of commissions the institute of the worker holds.
 
     Returns:
-        The stated amount, ``None`` when it is needed and not stated, zero
-        when the institute holds no commissions.
+        The stated amount, else the average of the closed months; ``None``
+        when it is needed and both are unknown, zero when the institute holds
+        no commissions.
     """
     name = field_of(ccnl, request, window)
     if name is None:
         return _ZERO
     facts = request.commission
     value: Decimal | None = None if facts is None else getattr(facts, name)
-    return value
+    return _from_closed_months(ccnl, request, name) if value is None else value
 
 
 def role_leave_average(ccnl: CCNL, request: PeriodCalculationRequest) -> Decimal:

@@ -70,6 +70,7 @@ from ccnl_engine.severance.revaluation.services import (
 from ccnl_engine.sickness.month.validators import (
     WITH_UNPAID_ABSENCE,
 )
+from ccnl_engine.variable_pay.commission.history.services import average_decisions
 from ccnl_engine.working_time.hourly.services import hourly_terms
 
 if TYPE_CHECKING:
@@ -254,6 +255,7 @@ def run_decisions(
         base_stage_decisions(ctx, totals, run)
         + ivs_decision
         + accrual_decisions(ctx)
+        + average_decisions(ctx)
         + percentage_decisions(ctx)
         + contract_decisions_for_run(ctx, seniority_decision(ctx, run_seniority(ctx)))
         + ((pension,) if pension is not None else ())

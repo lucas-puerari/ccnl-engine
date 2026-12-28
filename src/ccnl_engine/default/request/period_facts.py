@@ -84,7 +84,8 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "operatore di vendita every one) of a worker paid by commission "
         "pays the fixed part only, with a missing_fact "
         "twelve_month_average blocker; zero is none; a CCNL without the "
-        "clause rejects it",
+        "clause rejects it; the months closed by the engine give it when the "
+        "state holds them all",
     ),
     "CommissionFacts.year_average": requires_fact(
         "base_salary",
@@ -93,7 +94,8 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "the tredicesima and its ratei of a worker paid by commission "
         "pays the fixed part only, with a missing_fact "
         "year_average blocker; zero is none; a CCNL without "
-        "the clause rejects it",
+        "the clause rejects it; the closed months of the year give it to a "
+        "tredicesima run",
     ),
     "CommissionFacts.leave_amount": requires_fact(
         "leave",
@@ -119,7 +121,8 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "overtime or night hours of a worker paid by "
         "commission pays the fixed part only, with a missing_fact "
         "half_year_average blocker; zero is none; a CCNL "
-        "without the clause rejects it",
+        "without the clause rejects it; the closed months of the half-year "
+        "give it when the state holds them all",
     ),
     "PeriodFacts.agreed_diaria_average": requires_fact(
         "base_salary",

@@ -15,19 +15,20 @@ _MAY, _JUNE = date(2026, 5, 1), date(2026, 6, 1)
 
 
 @pytest.mark.parametrize(
-    ("month", "hours", "path"),
+    ("month", "hours", "commissions", "path"),
     [
-        (date(2026, 5, 2), None, "ClosedMonth.month"),
-        ("2026-05", None, "ClosedMonth.month"),
-        (_MAY, Decimal(-1), "ClosedMonth.ordinary_hours"),
+        (date(2026, 5, 2), None, None, "ClosedMonth.month"),
+        ("2026-05", None, None, "ClosedMonth.month"),
+        (_MAY, Decimal(-1), None, "ClosedMonth.ordinary_hours"),
+        (_MAY, None, Decimal(-1), "ClosedMonth.commissions"),
     ],
 )
 def test_a_month_that_cannot_be_is_rejected(
-    month: object, hours: Decimal | None, path: str
+    month: object, hours: Decimal | None, commissions: Decimal | None, path: str
 ) -> None:
     """The error names the field."""
     with pytest.raises(InvalidInputError) as caught:
-        ClosedMonth(month, hours)  # type: ignore[arg-type]
+        ClosedMonth(month, hours, commissions)  # type: ignore[arg-type]
     assert caught.value.field == path
     assert caught.value.feature == "accrual_state"
 

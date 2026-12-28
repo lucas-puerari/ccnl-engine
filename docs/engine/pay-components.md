@@ -326,6 +326,24 @@ piecework](work-rules-sickness.md#piecework-of-the-days-away).
 | Parental leave, unpaid absence, unpaid leave asked after the comporto (Commercio art. 196) | no | no cause of art. 2110 c.c., or an "aspettativa non retribuita"; the fixed pay is out too |
 | Permits of L. 104/1992, recall to arms | no | no cause of art. 2110 c.c.: the permits keep the fixed pay in, the recall is of the "normale retribuzione" (Commercio art. 182) |
 
+The averages of a worker paid by commission need not be stated when the engine
+closed the months they count (Commercio, Confesercenti, DMO, travel agencies). Pass
+`PeriodFacts.commission` in every run and leave the averages `None`: the closing state
+keeps the last twelve months (`state.accrual.closed_months`), each with its sales and
+the averages paid for its days off.
+
+| Average left `None` | Months the engine counts |
+| --- | --- |
+| `twelve_month_average` | the twelve before the run; its own month too when closed already |
+| `year_average`, in a tredicesima run | the months of the year closed so far |
+| `half_year_average` | January to June, or July to December, whichever ended last |
+| `notice_average`, `leave_amount`, `year_average` at a termination | none: state them |
+
+A shorter service counts from its first whole month: hired on 12 January with 600, 800,
+1,000 and 900 of commissions from February to May, the quattordicesima holds 3,300 / 4 =
+825. The decision `averaged_on_closed_months` records the amount and the months. When a
+month is missing nothing is averaged and the blocker names it.
+
 The monthly minimum of a worker paid by commission (`work_rules.commission_guarantee`)
 counts the average commissions of the days away as paid, but not on a day whose pay
 holds none: a waiting day or a day past the comporto nobody pays, a day the insurer
