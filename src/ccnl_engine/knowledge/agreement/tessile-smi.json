@@ -2809,7 +2809,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "48927b1068c49bc8fdf465558f2502d9cf91f50e090642331efee7697659f1d8",
+    "source_hash": "e4808c3d7ab9c313bd815e5a0d9bea772b98ded67968a5aa11993e81c895c5f2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6189,6 +6189,27 @@
         ],
         "findings": [
           "Each sector names the super tasks; the same signed text art. 52 calls the grades economic subdivisions. Given a caller-verified 2S/3S grade, ERN is computed; automatic occupational task assessment is not a payroll calculation. The knitwear 2S survey heading is on PDF p. 128, not p. 129."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-protocol5-week",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T16:43:00+01:00: protocol 5, signed 2022 PDF p. 183, retail normal week and first overtime hour.",
+        "independence": "same_process",
+        "checked": [
+          "census.working_time_retail_40_hours"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Protocol 5 specifies normally forty hours across opening days; art. 36 first overtime tier pays 35%. One hour after forty at level 3 earns EUR 14.46 in March 2026. Retail designation and weekly hours are employer-stated."
         ]
       }
     ]

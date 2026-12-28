@@ -3386,11 +3386,13 @@
         "section": "Protocollo 5 / 7"
       },
       "discriminant": "retail_40_hours",
-      "rule": "ccnl/tessile-smi:working_time",
-      "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement retail weekly 40 hours; collect test."
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.normal_week",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_retail_week_text.py::test_a_retail_hour_beyond_forty_uses_the_first_overtime_tier"
+      ],
+      "remediation": "Protocol 5 p. 183: first hour after 40 tested at EUR 14.46; distribution over opening days and compensatory rest require employer scheduling."
     },
     {
       "id": "working_time_rotating_shift",
