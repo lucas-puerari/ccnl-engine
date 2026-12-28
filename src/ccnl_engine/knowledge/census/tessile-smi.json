@@ -2931,11 +2931,16 @@
         "section": "Art. 52"
       },
       "discriminant": "level_2s_3s",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement economic pay subdivisions 2S/3S and collect a variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#levels.base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_super_levels_text.py::test_super_is_an_economic_subdivision[2-1760.02]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_super_levels_text.py::test_super_is_an_economic_subdivision[2S-1799.17]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_super_levels_text.py::test_super_is_an_economic_subdivision[3-1853.17]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_super_levels_text.py::test_super_is_an_economic_subdivision[3S-1894.94]"
+      ],
+      "remediation": "Art. 52: March 2026 tested; the 2027 ERN for 2S EUR 1,843.81 and 3S EUR 1,941.98 is covered by the signed-table test, not this row."
     },
     {
       "id": "worker_category_level_2s_abbigliamento",

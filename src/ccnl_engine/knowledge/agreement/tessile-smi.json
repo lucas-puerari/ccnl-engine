@@ -2809,7 +2809,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "d196d466cd39d8d0deda2c95ccb5dae0ea0fed23441c4c0f21d4bca7c6ba4029",
+    "source_hash": "24f38f6020cea2473d5ec5692f1f8328b81d720c2980d8d92dd03b9ed384dbd8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6134,6 +6134,31 @@
         ],
         "findings": [
           "The prior band already computed 38% on rotating night shifts, but its source quote only named the general premium heading. Corrected the provenance to the exact 38% signed clause. Six night hours at level 3 earn EUR 24.42. The role and schedule must be verified by the caller."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-art52-super",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T16:31:58+01:00: art. 52 signed 2022 PDF p. 70 and signed renewal PDF p. 37; super economic subdivision.",
+        "independence": "same_process",
+        "checked": [
+          "census.worker_category_level_2s_3s"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "In March 2026 2S exceeds 2 by EUR 39.15 and 3S exceeds 3 by EUR 41.77. Art. 52 calls them economic subdivisions, not autonomous levels."
         ]
       }
     ]
