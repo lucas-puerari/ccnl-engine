@@ -113,6 +113,22 @@
         "kind": "missing",
         "capability": "sunday_holiday",
         "text": "Signed art. 59 c. 4, PDF p. 152: \"l'impresa ha facoltà di riconoscere, d'intesa con la lavo-\nratrice/lavoratore, in alternativa al compenso aggiun-\ntivo, altrettante giornate di permesso, da fruire compa-\ntibilmente con le esigenze di servizio.\" The three holidays are 25 April, 1 May and 2 June when coincident with Sunday. The existing sunday_holidays on_rest_day=false does not compute the additional daily wage where banking is not agreed. DECLARED READING: absent worker consent, pay the additional day; at 3A1 the common 1/360 annual day is EUR 99.03, rather than zero. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
+      },
+      {
+        "kind": "source",
+        "text": "Art. 69(7-8), signed PDF p. 182: \"un premio di € 133,51\" \"€ 136,35 al conseguimento della laurea;\" \"€ 85,22 al conseguimento della laurea magistrale.\" Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent; the first-year advance is deducted from the later award. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
+      },
+      {
+        "kind": "source",
+        "text": "Art. 70(1-2), signed PDF p. 183: \"€ 74,89 agli studenti\" \"€ 105,87 agli studenti\" \"€ 216,91 agli studenti universitari.\" Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent; the first-year advance is deducted from the later award. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
+      },
+      {
+        "kind": "source",
+        "text": "Art. 70(6-7), signed PDF p. 184: \"un importo pari a € 116,20.\" \"un importo pari alla differenza tra quanto spettante\" Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent; the first-year advance is deducted from the later award. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
+      },
+      {
+        "kind": "source",
+        "text": "Art. 77(9-10), signed PDF p. 193: \"corrisposta una provvidenza annuale di € 103,29.\" \"non oltre il compimento del ventiseiesimo anno\" Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent; the first-year advance is deducted from the later award. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
       }
     ]
   },
@@ -1909,7 +1925,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "73845d7ecc006e707437b9fee6dae32fbdb25b3a6512a3e5d19283991db59d9e",
+    "source_hash": "ba1ea4e7aa09673a4ebfed938b97c499324b674d86ee412e30a9ebdd38744cbf",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5725,6 +5741,34 @@
         ],
         "findings": [
           "The test prices EUR 82.52 on half-time leave payout, 26 days of established quadro leave and EUR 26.76 on two extra hours; listed boundary gaps remain."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-student-family-awards",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.education_bonus_degrees",
+          "census.scholarship_dependent_student",
+          "census.scholarship_university_first_year_advance",
+          "census.disability_allowance_dependent_child",
+          "coverage.notes.12",
+          "coverage.notes.13",
+          "coverage.notes.14",
+          "coverage.notes.15"
+        ],
+        "scope": "Compared arts. 69, 70, 77 with gross award tests at 2026-12-28T13:19:08+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Four documented worker and dependent awards use the existing BonusEvent. The employer supplies eligibility and the netted second instalment."
         ],
         "outcome": "confirmed"
       }

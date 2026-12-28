@@ -670,9 +670,11 @@
       "discriminant": "dependent_child",
       "rule": "ccnl/bancari-abi:disability_allowance",
       "calculation": "disability_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay annual EUR 103.29 until child turns 26 on certification. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_student_and_family_awards_text.py::test_certified_dependent_child_disability_annual_provision"
+      ],
+      "remediation": "Art. 77(9-10), p. 193: EUR 103.29 by June; employer checks certificate, dependency and age below 26."
     },
     {
       "id": "disciplinary_fine",
@@ -732,9 +734,11 @@
       "discriminant": "degrees",
       "rule": "ccnl/bancari-abi:education_bonus",
       "calculation": "education_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay graduation bonuses EUR 133.51 school, EUR 136.35 degree, EUR 85.22 masters. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_student_and_family_awards_text.py::test_an_eligible_worker_receives_the_one_time_degree_award"
+      ],
+      "remediation": "Art. 69(7-8), p. 182: signed EUR 133.51, 136.35, 85.22; duplicate awards and qualification checks remain employer-controlled."
     },
     {
       "id": "equalisation_element_no_second_level",
@@ -1990,9 +1994,11 @@
       "discriminant": "dependent_student",
       "rule": "ccnl/bancari-abi:scholarship",
       "calculation": "scholarship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay dependent child scholarship EUR 74.89/105.87/216.91 and away-from-home increments. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_student_and_family_awards_text.py::test_the_certified_dependent_student_award"
+      ],
+      "remediation": "Art. 70(1-5), pp. 183-184: EUR 74.89/105.87/216.91 plus EUR 51.65/77.47 away; course duration remains employer-checked."
     },
     {
       "id": "scholarship_university_first_year_advance",
@@ -2005,9 +2011,11 @@
       "discriminant": "university_first_year_advance",
       "rule": "ccnl/bancari-abi:scholarship",
       "calculation": "scholarship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay EUR 116.20 by December to an eligible dependent first-year university student and credit it against the subsequent EUR 216.91 scholarship upon earning 40 credits; test eligibility and netting."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_student_and_family_awards_text.py::test_first_year_university_advance_is_credited_against_final_award"
+      ],
+      "remediation": "Art. 70(6-7), p. 184: EUR 116.20 December and EUR 100.71 after 40 credits; credit proof is employer-checked."
     },
     {
       "id": "seniority_abi_1994_automatismi",
