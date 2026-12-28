@@ -10,7 +10,6 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.compensation.equalisation.models import EqualisationElement
 from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
 from ccnl_engine.compensation.equalisation.share import served
 from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours
@@ -19,6 +18,7 @@ from ccnl_engine.run.models import RunKind
 from ccnl_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
+    from ccnl_engine.compensation.equalisation.models import EqualisationElement
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
 _CCNL = load_ccnl("studi-professionali-confprofessioni")
