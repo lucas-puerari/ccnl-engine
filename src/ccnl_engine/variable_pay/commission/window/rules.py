@@ -46,6 +46,10 @@ class Window(StrEnum):
     OTHER = _AVERAGE
 
 
+#: What the yearly average with a floor pays: the extra months and the ferie.
+_FLOOR_WINDOWS = frozenset({Window.THIRTEENTH, Window.FOURTEENTH, Window.LEAVE})
+
+
 def reads_average_only(ccnl: CCNL, level_code: str) -> bool:
     """Return whether every institute of the level reads the yearly average.
 
@@ -135,6 +139,18 @@ def suspension_average(ccnl: CCNL, request: PeriodCalculationRequest) -> Decimal
     return None if facts is None else facts.twelve_month_average
 
 
+def _has_annual_floor(ccnl: CCNL, request: PeriodCalculationRequest) -> bool:
+    """Whether the yearly average of the worker has the floor of its level.
+
+    Returns:
+        True for a role the guarantee of the CCNL names.
+    """
+    rules = ccnl.work_rules
+    guarantee = None if rules is None else rules.commission_guarantee
+    role = None if guarantee is None else guarantee.annual_floor_role
+    return role is not None and role in (request.roles or frozenset())
+
+
 def field_of(
     ccnl: CCNL, request: PeriodCalculationRequest, window: Window
 ) -> str | None:
@@ -144,14 +160,7 @@ def field_of(
         The name of a field of ``CommissionFacts``, ``None`` when the
         institute holds no commissions.
     """
-    rules = ccnl.work_rules
-    guarantee = None if rules is None else rules.commission_guarantee
-    role = None if guarantee is None else guarantee.annual_floor_role
-    if (
-        role is not None
-        and role in (request.roles or frozenset())
-        and window in {Window.THIRTEENTH, Window.FOURTEENTH, Window.LEAVE}
-    ):
+    if window in _FLOOR_WINDOWS and _has_annual_floor(ccnl, request):
         return "year_average"
     if commission_worker(ccnl, request):
         own = window not in {Window.FOURTEENTH, Window.OTHER}
@@ -210,10 +219,7 @@ def check_commission(ccnl: CCNL, request: PeriodCalculationRequest) -> None:
     else:
         extra = (Window.THIRTEENTH, Window.FOURTEENTH, Window.LEAVE)
         read = {_AVERAGE} if any(_by_role(ccnl, request, w) for w in extra) else set()
-    rules = ccnl.work_rules
-    guarantee = None if rules is None else rules.commission_guarantee
-    role = None if guarantee is None else guarantee.annual_floor_role
-    if role is not None and role in (request.roles or frozenset()):
+    if _has_annual_floor(ccnl, request):
         read.add("year_average")
     for field in fields(facts):
         if field.name in read or field.name == "fixed_part":
