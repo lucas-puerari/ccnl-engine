@@ -13,6 +13,8 @@ the repository and
 by slug or CNEL code: the same value the run reports in `result.rulesets`.
 
 ```python
+from ccnl_engine import PayrollEngine
+
 engine = PayrollEngine.bundled(mode="operational")
 ruleset = engine.inspect_ruleset("commercio-confcommercio")
 if not ruleset.is_verified:
@@ -41,6 +43,9 @@ on 1 June): a competence or tax year of theirs from January is partial (see
 [Results](ccnl_engine.md#results)).
 
 ```python
+from ccnl_engine import PayrollEngine
+
+engine = PayrollEngine.bundled()
 (anas,) = (c for c in engine.list_contracts() if c.ccnl_id == "anas")
 anas.validity.first_day  # → datetime.date(2026, 3, 1)
 ```
@@ -59,6 +64,10 @@ keep the CCNLs of one family, in the bundle and in a custom repository
 alike; an id the catalog does not hold raises `InvalidInputError`.
 
 ```python
+from ccnl_engine import PayrollEngine
+from ccnl_engine.catalog import list_families
+
+engine = PayrollEngine.bundled()
 for family in list_families():
     print(family.id, family.name)
 engine.list_contracts(family="edilizia")  # the five construction CCNLs

@@ -2,7 +2,7 @@
 
 The versioned dataset bundle consumed by the loaders. Every file here is pure
 JSON data plus version metadata — the knowledge base carries no Python logic,
-so it can be updated or redistributed independently of the engine.
+but ships in the same package as the engine. Supply a custom `KnowledgeRepository` to substitute data without replacing the package.
 
 `ccnl_engine.bundle_version` identifies the bundled data set: its release
 series and a digest of the manifest (e.g. `"2026.3+5d69b5708cfb"`). The
@@ -31,7 +31,7 @@ schema version, carry an explanatory note in place of the absent metadata.
 | `surtax/regional/<year>.json`, `surtax/municipal/<year>.json` | Addizionale regionale e comunale |
 | `capability/registry/<year>.json`, `limitation/engine.json`, `pay_item/italy.json` | Capability catalog, engine limitations, policy ruleset |
 
-`scripts/knowledge/manifest/build.py` rebuilds the manifest from the files;
+Run `uv run python scripts/knowledge/manifest/build.py` after editing bundle data. Run it with `--check` to verify the manifest without changing it;
 `--check` fails in CI when it drifts.
 
 ## Version

@@ -1,5 +1,7 @@
 # Trust
 
+For a posted amount, see [Decisions and versioning](decisions.md). For the sources behind a rule, see [Provenance](provenance.md). The [model completeness report](completeness.md) and [review plan](review-plan.md) hold the evidence records.
+
 A payroll result reports what the engine computed and what still prevents payment.
 Read the result signals before relying on any total, and check the evidence
 behind the ruleset separately.

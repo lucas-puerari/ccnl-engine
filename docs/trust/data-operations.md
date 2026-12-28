@@ -94,8 +94,7 @@ that never instituted the surtax.
 4. Spot-check a few changed rows, and the largest cities, against the MEF
    page of each municipality
    (`.../nuova_addcomirpef/risultato.htm?lista=1&r=1&pagina=<region>.htm&pr=<province>&cc=<code>&anno=<year>`).
-5. Regenerate the docs (`gen_contract_pages.py`, `gen_trust_counts.py`,
-   `gen_capability_matrix.py`) and run the quality gates.
+5. Regenerate the pages (`uv run python scripts/documentation/contract_page/generate.py`, `uv run python scripts/documentation/trust_count/generate.py` and `uv run python scripts/documentation/capability_matrix/generate.py`) and run the quality gates.
 
 **Cases the build handles.**
 
@@ -143,8 +142,8 @@ substitute tax rule changes (table below).
 
 | When | Task |
 |---|---|
-| First week of each month | Rebuild `surtax/municipal/<year>.json` of the current year from the MEF list (see [Refreshing the municipal surtax table](#refreshing-the-municipal-surtax-table)). 2026: built on 7 and 14 October (`2026.4`, `2026.5`) and 11 December (`2026.6`: 462 more municipalities with an applicable 2026 delibera, 47 bracket, 36 threshold and 15 category-exemption changes against 14 October; the provisional 2027 copy rebuilt from it); next build after 20 December 2026. |
-| After 20 December | Consolidate the municipal table of the year: the MEF list closes on 20 December, so a build from 21 December 2026 has a delibera or a final `0*` for every municipality and no row carried from the year before; then start the table of the next year. |
+| First week of each month | Rebuild `surtax/municipal/<year>.json` of the current year from the MEF list (see [Refreshing the municipal surtax table](#refreshing-the-municipal-surtax-table)). Record the date and source of the last completed build. |
+| After 20 December | Consolidate the municipal table of the year: the MEF list closes on 20 December, so a build after 20 December has a delibera or a final `0*` for every municipality and no row carried from the year before; then start the table of the next year. |
 | Mid-January | Insert the ISTAT FOI index (without tobacco) of December of the previous year in `severance/revaluation/<year>.json` (`december` is `null` until then): every December run with a TFR fund to revalue is blocked without it (art. 2120 c. 4 c.c.). |
 | After the budget law and the INPS circulars of the year | Build the `<year>-<sector>.json` tax and INPS files, the somma esente, family deductions, variable pay, surtax and TFR revaluation files of the year, each record with its own source; drop the `provisional` flag of each, and resolve `provisional_ruleset` when no provisional ruleset is left. |
 
@@ -178,8 +177,7 @@ as percentage points for rate changes (INPS, IRPEF). This makes it possible
 to assess the economic impact of a knowledge-base update without running
 simulations.
 
-Programmatic consumers can watch GitHub releases or compare two dates of a
-CCNL with the rules diff of the engine.
+An internal rules-diff service compares two effective dates. Programmatic consumers can compare published bundle versions or implement their own data diff.
 
 ---
 
