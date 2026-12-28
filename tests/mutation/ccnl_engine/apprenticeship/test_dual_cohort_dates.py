@@ -1,0 +1,76 @@
+"""Dated dual cohorts: named tracks and the signing-day boundary."""
+
+from datetime import date
+from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+import pytest
+
+from ccnl_engine.apprenticeship.cohort.dual import dual_cohort
+from ccnl_engine.apprenticeship.models import (
+    ApprenticeshipPercentage,
+    ApprenticeshipPeriod,
+)
+from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme
+from ccnl_engine.employment.inputs import Apprentice
+from ccnl_engine.errors import InvalidInputError, MissingRequiredFactError
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.compensation.models import Level
+
+_CHANGE = date(2026, 12, 4)
+_FIRST = ApprenticeshipProgramme.FIRST_LEVEL
+
+
+def _choose(apprentice: Apprentice, hired: date | None) -> Apprentice:
+    """Apply a generic dated percentage track to a level and cohort.
+
+    Returns:
+        The apprentice selected for the cohort.
+    """
+    track = ApprenticeshipPercentage(
+        name="old",
+        destination_levels=("5",),
+        periods=(
+            ApprenticeshipPeriod(
+                months_from=0, months_until=None, percentage=Decimal("0.45")
+            ),
+        ),
+        programme=_FIRST,
+        signed_before=_CHANGE,
+    )
+    contract = SimpleNamespace(
+        apprenticeship=(track,), meta=SimpleNamespace(ccnl_id="example")
+    )
+    level = SimpleNamespace(code="5")
+    return dual_cohort(cast("CCNL", contract), cast("Level", level), apprentice, hired)
+
+
+def test_day_before_selects_old_track_and_day_of_change_does_not() -> None:
+    """The signed-before cut is exclusive on the signing day."""
+    ordinary = Apprentice(0, programme=_FIRST)
+    assert _choose(ordinary, date(2026, 12, 3)).track == "old"
+    assert _choose(ordinary, _CHANGE).track is None
+
+
+def test_explicit_tracks_cannot_cross_the_change() -> None:
+    """An explicit new track before the date or an old one on it fails."""
+    with pytest.raises(InvalidInputError):
+        _choose(Apprentice(0, programme=_FIRST, track="new"), date(2026, 12, 3))
+    with pytest.raises(InvalidInputError):
+        _choose(Apprentice(0, programme=_FIRST, track="old"), _CHANGE)
+    assert (
+        _choose(Apprentice(0, programme=_FIRST, track="old"), date(2026, 12, 3)).track
+        == "old"
+    )
+    assert _choose(Apprentice(0, programme=_FIRST, track="new"), _CHANGE).track == "new"
+
+
+def test_unknown_start_and_other_programme() -> None:
+    """Only a matching programme requires the dated signing fact."""
+    with pytest.raises(MissingRequiredFactError):
+        _choose(Apprentice(0, programme=_FIRST), None)
+    other = Apprentice(0, programme=ApprenticeshipProgramme.PROFESSIONALISING)
+    assert _choose(other, None) is other

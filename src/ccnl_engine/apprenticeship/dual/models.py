@@ -63,6 +63,8 @@ class DualTrack(BaseModel):
     Attributes:
         name: Identifier of the track, unique in the CCNL (the course of
             a first-level apprentice: qualifica, diploma...).
+        named_only: Require the apprentice to explicitly name this track;
+            otherwise it is excluded from automatic selection.
         programme: The apprenticeship it pays.
         destination_levels: Levels the apprentice is hired towards.
         reference_level: Level whose pay the rates apply to, when the CCNL

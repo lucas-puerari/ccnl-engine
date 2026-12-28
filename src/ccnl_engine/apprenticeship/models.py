@@ -132,6 +132,8 @@ class ApprenticeshipPercentage(BaseModel):
     the older contracts (Edilizia PMI art. 94 S). ``whole_elements`` lists the
     allowances the percentage does not reduce whatever their
     ``apprenticeship_pct_relevant`` (Edilizia art. 92: provincial mensa and trasporto).
+    ``programme`` restricts this percentage track to the stated apprenticeship
+    programme; ``None`` retains the ordinary programme-independent selection.
     ``maximum_months`` is the contractual maximum, not a payroll termination date.
     ``categories`` limits the track to those, if any. ``training_months`` and
     ``suspension_extension_over_days`` date the qualified pay as in

@@ -7,9 +7,9 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import rule_scope
+from ccnl_engine.apprenticeship.cohort.dual import dual_cohort
 from ccnl_engine.apprenticeship.completion import completed_contract
 from ccnl_engine.apprenticeship.dual.rules import dual_chain
-from ccnl_engine.apprenticeship.models import ApprenticeshipPercentage
 from ccnl_engine.apprenticeship.rules import _apprentice_chain
 from ccnl_engine.compensation.element.rules import _level_chain
 from ccnl_engine.compensation.element.seniority_helpers import (
@@ -26,7 +26,7 @@ from ccnl_engine.compensation.entry.transition import (
 )
 from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme
 from ccnl_engine.employment.inputs import Apprentice, FixedTerm, Permanent
-from ccnl_engine.errors import InvalidInputError, MissingRequiredFactError
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.seniority.cadence.rules import months_before_change
 from ccnl_engine.seniority.repricing.rules import (
     earned_seniority,
@@ -127,47 +127,12 @@ def _resolve_chain(
         :class:`~ccnl_engine.compensation.element.types.MonthlyPayChain` with each
         component rounded, and optional apprenticeship scaling.
 
-    Raises:
-        MissingRequiredFactError: When the date deciding a dual cohort is absent.
-        InvalidInputError: When a named dual track belongs to another cohort.
     """
     at_change = months_before_change(
         ccnl.parameters.seniority_increments.cadence_change, seniority
     )
     if isinstance(contract_type, Apprentice):
-        if contract_type.programme in _DUAL:
-            older = [
-                t
-                for t in ccnl.apprenticeship
-                if isinstance(t, ApprenticeshipPercentage)
-                and t.programme is contract_type.programme
-                and t.signed_before is not None
-                and level.code in t.destination_levels
-            ]
-            if len(older) == 1:
-                previous = older[0]
-                if hired_on is None:
-                    msg = "the dual apprentice cohort needs the contract start date"
-                    raise MissingRequiredFactError(
-                        msg,
-                        feature="apprenticeship",
-                        ruleset=ccnl.meta.ccnl_id,
-                        remediation="State Employment.employment_period.",
-                    )
-                assert previous.signed_before is not None
-                before = hired_on < previous.signed_before
-                if contract_type.track is None and before:
-                    contract_type = replace(contract_type, track=previous.name)
-                elif contract_type.track is not None and (
-                    (before and contract_type.track != previous.name)
-                    or (not before and contract_type.track == previous.name)
-                ):
-                    msg = "the named apprentice track belongs to another cohort"
-                    raise InvalidInputError(
-                        msg,
-                        field="Apprentice.track",
-                        feature="apprenticeship",
-                    )
+        contract_type = dual_cohort(ccnl, level, contract_type, hired_on)
         contract_type = completed_contract(ccnl, level, contract_type, as_of, hired_on)
     with rule_scope(ruleset=ccnl.meta.ccnl_id):
         require_preserved_seniority(
