@@ -13,6 +13,11 @@
       ]
     },
     "tax_sector": "artigianato",
+    "inps_sectors": [
+      "artigianato",
+      "industria"
+    ],
+    "inps_sector_default": true,
     "cigo_activities": [
       "stone_working"
     ],
@@ -186,7 +191,7 @@
       },
       {
         "kind": "info",
-        "text": "INPS SECTOR: artisan employers use the artigianato base INPS rates. The CCNL also covers PMI; its subsector label does not prove FSBA eligibility. The caller attests actual FSBA membership (CSC 4/7B or regulation art. 1 alternative) using EmployerProfile.solidarity_fund_covered; unstated blocks, false withholds the fund. For a stone employer in CIGO, state EmployerProfile.activity=stone_working; CIGO takes precedence. Give the previous-semester staff average as Headcount, not merely the current snapshot."
+        "text": "INPS SECTOR: the CCNL covers craft firms and small and medium firms (PMI). A run that states no EmployerProfile.inps_sector takes the artigianato rates and the FSBA; a PMI that INPS puts in the industria states inps_sector=industria, takes the industria rates with their wage integration and pays no FSBA. Stating the PMI pay table (legno_pmi, lapidei_pmi) does not change the INPS sector. For a stone employer under CIGO state EmployerProfile.activity=stone_working: the CIGO replaces the FSBA. The headcount to give is the average of the previous semester."
       },
       {
         "kind": "source",
@@ -2831,49 +2836,6 @@
         "note": "Quote read by OCR of a scanned PDF."
       }
     },
-    "solidarity_fund": {
-      "code": "FSBA",
-      "requires_employer_coverage": true,
-      "covers_fixed_term": true,
-      "top_up_tiers": [
-        {
-          "max_employees": 15,
-          "employer_rate": "0.0045",
-          "employee_rate": "0.0015"
-        },
-        {
-          "max_employees": null,
-          "employer_rate": "0.0075",
-          "employee_rate": "0.0025"
-        }
-      ],
-      "provenance": {
-        "status": "verified",
-        "location": {
-          "source_document": {
-            "document_id": "fsba-regolamento-2024",
-            "title": "Regolamento FSBA 11 settembre 2024",
-            "kind": "associazione",
-            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
-            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
-          },
-          "page": "2",
-          "section": "Art. 3 Aliquote contributive",
-          "quote": "Datori di lavoro sino a 15 lavoratori 0,60% in relazione alla RIP – retribuzione imponibile ai fini previdenziali di cui 1/4 per il lavoratore e 3/4 per il datore di lavoro; Datori di lavoro - più di 15 lavoratori 0,60% + 0,40%"
-        },
-        "transformation": "Art. 3: 0.60% of INPS pay up to 15, 1.00% above, three quarters employer and one quarter worker; art. 1 limits FSBA to qualifying artisan CSC 4/7B employers and listed exceptions, not every PMI under this CCNL. Caller states EmployerProfile.solidarity_fund_covered=True only after confirming fund membership; false withholds it, unstated blocks with a missing-fact notice. Stone employer activity under CIGO is stated separately using EmployerProfile.activity=stone_working; CIGO takes precedence over FSBA. Art. 3 c. 3 measures the prior semester average: caller supplies that as headcount, not the current snapshot. Additional 4% of pay lost to an ACIGS application (>15 workers) must be accounted outside this ordinary run.",
-        "extraction": {
-          "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-27T17:15:28+01:00",
-          "effective_from": "2023-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T09:00:00Z",
-          "verification_status": "verified",
-          "review_id": "2026-11-08-ai-legno-lapidei-artigianato-confartigianato-fsba"
-        }
-      }
-    },
     "health_funds": [
       {
         "code": "sanarti",
@@ -3571,6 +3533,53 @@
             }
           }
         }
+      }
+    ],
+    "solidarity_funds": [
+      {
+        "code": "FSBA",
+        "covers_fixed_term": true,
+        "top_up_tiers": [
+          {
+            "max_employees": 15,
+            "employer_rate": "0.0045",
+            "employee_rate": "0.0015"
+          },
+          {
+            "max_employees": null,
+            "employer_rate": "0.0075",
+            "employee_rate": "0.0025"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fsba-regolamento-2024",
+              "title": "Regolamento FSBA 11 settembre 2024",
+              "kind": "associazione",
+              "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+              "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+            },
+            "page": "2",
+            "section": "Art. 3 Aliquote contributive",
+            "quote": "Datori di lavoro sino a 15 lavoratori 0,60% in relazione alla RIP – retribuzione imponibile ai fini previdenziali di cui 1/4 per il lavoratore e 3/4 per il datore di lavoro; Datori di lavoro - più di 15 lavoratori 0,60% + 0,40%"
+          },
+          "transformation": "Art. 3 c. 1 (from 1 January 2023): 0.60% of the INPS taxable pay up to 15 employees, 1.00% above, three quarters employer and one quarter worker, fixed terms included. Art. 1: the employers of the artigianato (CSC 4, code 7B) are bound to FSBA, so the fund is of EmployerProfile.inps_sector artigianato, the one taken when the caller states none; a small or medium firm that INPS puts in the industria states it and pays no FSBA. A stone firm under CIGO states EmployerProfile.activity=stone_working and pays the CIGO in its place. Art. 3 c. 3 measures the headcount on the previous semester: the engine uses the headcount of the run. The additional 4% on the pay lost to ACIGS is not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T17:15:28+01:00",
+            "effective_from": "2023-01-01",
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-08T09:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-08-ai-legno-lapidei-artigianato-confartigianato-fsba"
+          }
+        },
+        "sectors": [
+          "artigianato"
+        ]
       }
     ]
   },
@@ -9495,7 +9504,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "18bd84a2271a3d50fa43411cfda1049bf8b4409b1b854c9a051e804233dcbe23",
+    "source_hash": "630567c2f7bc0cd6ed1f059bfdd308332048b4d5b5b235c2bc39d367b32e2aab",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

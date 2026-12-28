@@ -170,7 +170,6 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "edilizia-cooperative-ancpl": frozenset(),
     "edilizia-pmi-confapi-aniem": frozenset(),
     "metalmeccanico-artigianato": frozenset(),
-    "legno-lapidei-artigianato-confartigianato": frozenset(),
     _FARM: frozenset(),
     _FARM_OFFICE: frozenset(),
     "portieri-fabbricati-confedilizia": frozenset(),
@@ -280,7 +279,6 @@ _BUILDING: Final = frozenset({
 })
 _CRAFT: Final = frozenset({
     "edilizia-artigianato-cna",
-    "legno-lapidei-artigianato-confartigianato",
     "metalmeccanico-artigianato",
     "pulizia-artigianato-confartigianato",
     "acconciatura-estetica-confartigianato",

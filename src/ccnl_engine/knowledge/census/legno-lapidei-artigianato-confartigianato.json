@@ -347,7 +347,7 @@
         "section": "Art. 17"
       },
       "discriminant": "employer",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.solidarity_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.solidarity_funds",
       "calculation": "bilateral_funds",
       "state": "not_applicable",
       "scenarios": [],
@@ -417,7 +417,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_stone_flexible_week"
       ],
-      "remediation": null
+      "remediation": "Recheck the clause when the text changes."
     },
     {
       "id": "flexibility_wood_61_to_96_hours",
@@ -756,7 +756,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_wood_relocated_hours",
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_stone_relocated_hours"
       ],
-      "remediation": null
+      "remediation": "Recheck the clause when the text changes."
     },
     {
       "id": "part_time_proportional_all_institutes",
@@ -791,7 +791,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_wood_supplementary_hours",
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_stone_supplementary_hours"
       ],
-      "remediation": null
+      "remediation": "Recheck the clause when the text changes."
     },
     {
       "id": "piecework_homeworkers",
@@ -1411,7 +1411,7 @@
         "tests/knowledge/ccnl_engine/absence/test_wood_stone_violence_text.py::test_two_additional_months_pay_thirty_percent_of_the_table[10]",
         "tests/knowledge/ccnl_engine/absence/test_wood_stone_violence_text.py::test_two_additional_months_pay_thirty_percent_of_the_table[11]"
       ],
-      "remediation": null
+      "remediation": "Recheck the clause when the text changes."
     },
     {
       "id": "worker_category_stone_entry_seven",
@@ -1714,7 +1714,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_sunday_with_rest_elsewhere_is_not_festive[D]"
       ],
-      "remediation": null
+      "remediation": "Recheck the clause when the text changes."
     },
     {
       "id": "ordinary_sunday_lapidei_alternative_rest",
@@ -1731,7 +1731,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_sunday_with_rest_elsewhere_is_not_festive[5]"
       ],
-      "remediation": null
+      "remediation": "Recheck the clause when the text changes."
     },
     {
       "id": "health_fund_sanarti_unstated",
@@ -1748,7 +1748,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/fund/test_wood_stone_sanarti_text.py::test_unspecified_sanarti_enrolment_is_incomplete_not_free"
       ],
-      "remediation": null
+      "remediation": "Recheck the clause when the text changes."
     },
     {
       "id": "supplementary_pension_without_enrolment",
@@ -1783,7 +1783,7 @@
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_death_text.py::test_heirs_receive_notice_indemnity[legno-D-1791.84]",
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_death_text.py::test_heirs_receive_notice_indemnity[lapidei-5-1875.75]"
       ],
-      "remediation": null
+      "remediation": "Recheck the clause when the text changes."
     },
     {
       "id": "resignation_just_cause_notice",
@@ -1800,7 +1800,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_just_cause_text.py::test_just_cause_resignation_receives_notice_indemnity"
       ],
-      "remediation": null
+      "remediation": "Recheck the clause when the text changes."
     },
     {
       "id": "unpaid_leave_rehabilitation",
@@ -1818,12 +1818,12 @@
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_rehabilitation_leave_does_not_accrue_ferie[legno-D]",
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_rehabilitation_leave_does_not_accrue_ferie[lapidei-5]"
       ],
-      "remediation": null
+      "remediation": "Recheck the clause when the text changes."
     },
     {
       "id": "renewal_2024_pre_tranche_minima",
       "institute": "renewal_minimum",
-      "variant": "2024_pre_tranche",
+      "variant": "year_2024_pre_tranche",
       "source": {
         "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
         "section": "Nuovo Art. 44, pre-renewal tabular minima PDF pp. 2, 5, 7, 10"
@@ -1924,7 +1924,7 @@
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_educational_leave_excludes_wages_ferie_and_tfr[legno-D]",
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_educational_leave_excludes_wages_ferie_and_tfr[lapidei-5]"
       ],
-      "remediation": null
+      "remediation": "Recheck the clause when the text changes."
     },
     {
       "id": "unpaid_leave_family_rehabilitation",
@@ -1942,7 +1942,7 @@
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_family_rehabilitation_leave_has_no_deferred_cost[legno-D]",
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_family_rehabilitation_leave_has_no_deferred_cost[lapidei-5]"
       ],
-      "remediation": null
+      "remediation": "Recheck the clause when the text changes."
     },
     {
       "id": "relocation_wood_permanent",
@@ -1977,7 +1977,7 @@
     {
       "id": "una_tantum_2018",
       "institute": "una_tantum",
-      "variant": "2018",
+      "variant": "year_2018",
       "source": {
         "document_id": "cnel-84966-legno-lapidei-2018",
         "section": "Art. 44"
@@ -1995,7 +1995,7 @@
     {
       "id": "una_tantum_2022",
       "institute": "una_tantum",
-      "variant": "2022",
+      "variant": "year_2022",
       "source": {
         "document_id": "cnel-151126-legno-lapidei-2022",
         "section": "Art. 44"
@@ -2013,7 +2013,7 @@
     {
       "id": "una_tantum_2024",
       "institute": "una_tantum",
-      "variant": "2024",
+      "variant": "year_2024",
       "source": {
         "document_id": "legno-lapidei-artigiani-rinnovo-2024",
         "section": "Nuovo art. 44, PDF p. 7"
@@ -2180,7 +2180,7 @@
     {
       "id": "prior_service_2018",
       "institute": "prior_service",
-      "variant": "2018",
+      "variant": "year_2018",
       "source": {
         "document_id": "cnel-84966-legno-lapidei-2018",
         "section": "Art. 56(5) PDF p. 5"
@@ -2197,7 +2197,7 @@
     {
       "id": "suspension_progression_2018",
       "institute": "suspension_progression",
-      "variant": "2018",
+      "variant": "year_2018",
       "source": {
         "document_id": "cnel-84966-legno-lapidei-2018",
         "section": "Art. 56(7) PDF p. 6"
@@ -2248,7 +2248,7 @@
     {
       "id": "reinsertion_sickness_70_days_2018",
       "institute": "reinsertion_sickness",
-      "variant": "70_days_2018",
+      "variant": "year_70_days_2018",
       "source": {
         "document_id": "cnel-84966-legno-lapidei-2018",
         "section": "New reinsertion article PDF p. 20"
