@@ -2,8 +2,7 @@
 
 Targets field-name bugs since corrected: ``_latest_value`` and
 ``_latest_date`` previously sorted and read by ``"from"`` instead of
-``"valid_from"``; ``_track_params_line`` read ``"under_level"`` instead of
-``"levels_below"``.
+``"valid_from"``; apprenticeship periods must all be shown in order.
 """
 
 from __future__ import annotations
@@ -32,7 +31,7 @@ sys.modules.setdefault("gen_contract_pages", _gen)
 _spec.loader.exec_module(_gen)
 _latest_value = _gen._latest_value
 _latest_date = _gen._latest_date
-_track_params_line = _gen._track_params_line
+_render_one_track = _gen._render_one_track
 _render_sources = _gen._render_sources
 
 
@@ -96,41 +95,24 @@ class TestLatestDate:
 
 
 # ---------------------------------------------------------------------------
-# _track_params_line
+# Apprenticeship phases
 # ---------------------------------------------------------------------------
 
 
-class TestTrackParamsLine:
-    """_track_params_line reads 'levels_below', not 'under_level'."""
-
-    def test_empty_periods_returns_empty_string(self) -> None:
-        """Empty periods list returns empty string."""
-        assert not _track_params_line([])
-
-    def test_levels_below_is_included(self) -> None:
-        """levels_below key is read and included in the output."""
-        periods = [{"percentage": "80", "levels_below": "2"}]
-        result = _track_params_line(periods)
-        assert "under-level: `2`" in result
-
-    def test_old_under_level_key_ignored(self) -> None:
-        """Legacy 'under_level' key is not picked up."""
-        periods = [{"under_level": "2"}]
-        result = _track_params_line(periods)
-        assert "under-level" not in result
-
-    def test_percentage_is_included(self) -> None:
-        """Percentage key is included in the output."""
-        periods = [{"percentage": "80"}]
-        result = _track_params_line(periods)
-        assert "percentage: 80" in result
-
-    def test_both_fields_present(self) -> None:
-        """Both percentage and levels_below are included when present."""
-        periods = [{"percentage": "75", "levels_below": "1"}]
-        result = _track_params_line(periods)
-        assert "percentage: 75" in result
-        assert "under-level: `1`" in result
+def test_track_shows_every_period() -> None:
+    """Every phase has month bounds and remuneration."""
+    result = _render_one_track({
+        "name": "Track",
+        "type": "percentage",
+        "destination_levels": ["3"],
+        "periods": [
+            {"months_from": 0, "months_until": 9, "percentage": "0.85"},
+            {"months_from": 9, "months_until": None, "percentage": "1.00"},
+        ],
+    })
+    assert "| 0 | 9 | 0.85 |" in result
+    assert "| 9 | end of track | 1.00 |" in result
+    assert "Destination levels: `3`" in result
 
 
 # ---------------------------------------------------------------------------

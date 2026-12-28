@@ -37,7 +37,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Core payroll path** | ✅ |
 | **Limits of this contract** | — |
 
-0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
 
 ## Assurance
 
@@ -57,48 +57,320 @@ Derived from the capability registry. The scenario features and the ones outside
 
 ## Review history
 
-| Date | Reviewer | Scope | Outcome | Findings |
-|---|---|---|---|---|
-| 2026-09-18 | maintainer (human) | Whole file. The values checked were not recorded. | confirmed | The review recorded no list of the documents it read. |
-| 2026-10-14 | claude-opus-5-5 (ai) | P1 audit: the salary tranches of the renewal of 28 May 2026 against the signed verbale (Art. 50, Art. 54-bis, Allegato n. 1). | corrected | Allegato n. 1 prints the minimi of area 1532,999 / 1398,093 / 1042,434: the January 2027 salaries, compounded in the bundle (1533.84 / 1398.86 / 1043.00), are corrected to the printed minimi taken to the cent (1533.00 / 1398.09 / 1042.43) and verified.<br>June 2026: +3.4% of the 28 May 2026 salary (Art. 50): derived, the verbale prints no amount.<br>Art. 54-bis (0.4% for fixed-term workers with three years of 150 days) is new and not modelled: declared.<br>Art. 54 (seniority) is not amended by the verbale; the amounts stay aggregator-sourced (seniority_amounts_unconfirmed). |
-| 2026-10-15 | claude-opus-5-5 (ai) | Registry check: CNEL code, name, signatories and term against the 21st CNEL report of CCNLs in force (30 June 2025) and the term clause of the text read in the P1 review. | confirmed | CNEL A011 matches; the verbale of 28 May 2026 is signed by Confagricoltura, Coldiretti and CIA with FLAI, FAI and UILA. The report also lists Assoverde, API, the family-farm federations and UGL Agroalimentare as parties of the earlier text.<br>Term: the verbale renews the CCNL 'scaduto il 31 dicembre 2025' and is titled 2026-2029 (quadriennale): 1/1/2026 to 31/12/2029. |
-| 2026-10-15 | claude-opus-5-5 (ai) | Checklist item 'straordinario, notturno, festivo, turni e maggiorazioni cumulabili': the overtime bands and the night, holiday and shift premiums of the file against the text read in the P1 review. | flagged | The overtime bands (20% weekday, 40% night, 50% holiday) stay derived: the CCNL of 23 May 2022 is not published by a party, and the verbale of 28 May 2026 does not amend the overtime article. Provincial contracts may set higher rates. |
-| 2026-10-15 | claude-opus-5-5 (ai) | Checklist item 'ferie, permessi, festività, assenze, malattia e comporto': the leave, accrual, absence and sickness rules of the file against the text read in the P1 review. | corrected | Ferie 26 working days (Art. 36, p. 22), comporto 180 days (Art. 61, p. 37) and daily divisor 26 (Art. 50, p. 29): match and verified, cited to the verbale of 28 May 2026 instead of an aggregator.<br>Art. 62 (p. 38) gives the florovivaisti an employer integration of 25% of the daily wage for 90 days a year that the single file cannot pay: declared as an outside-input limitation. |
-| 2026-10-15 | claude-opus-5-5 (ai) | Checklist item 'scatti di anzianità, indennità e altri elementi fissi', re-read on the full text published by a party, found on 15 October 2026. | corrected | Art. 54 (p. 55): the scatti are biennial, not triennial: cadence corrected from 36 to 24 months; amounts 8,99 / 10,33 / 11,36 and the maximum of 5 match: verified. The super profiles (10,85 and 11,62) are declared. |
-| 2026-10-15 | claude-opus-5-5 (ai) | Checklist item 'straordinario, notturno, festivo, turni e maggiorazioni cumulabili', re-read on the full text published by a party, found on 15 October 2026. | corrected | Art. 43 (p. 48): straordinario 25% (was 20%), straordinario festivo 40% (was 50%), notturno 40%, festivo notturno 45% (added): corrected and verified. The florovivaisti rates of Art. 44 (p. 49) are declared. |
-| 2026-10-15 | claude-opus-5-5 (ai) | Checklist item 'part-time, tempo determinato, apprendistato e periodo di prova', re-read on the full text published by a party. | flagged | Allegato n. 10 (pp. 122-125): the under-classification counts provincial levels inside the areas, not the national areas the file uses: apprentice runs are now blocked by a limitation instead of paying the Area3 and Area2 minima. |
-| 2026-10-15 | claude-opus-5-5 (ai) | Checklist item 'confrontare lordo, netto e costo azienda con esempi indipendenti': a run of the engine against the labour cost table of the Regione Toscana price list (Allegato 3, section 4, operai agricoli e florovivaisti, CCNL 2022-2025). | flagged | The table prices the provincial wages of Firenze, Arezzo and the other provinces, not the national area minima of the file: only its structure compares. TFR: 1.312,85 on 17.723,44 a year is 1/13.5, as the engine accrues (991.85 / 13.5 = 73.47 for Area3). Match.<br>Deviation: the table's employer contributions in zona normale are 35.37% of the pay including INAIL; the engine applies 33.953% including the 8.50% INAIL of INPS circ. 43/2026 (25.453% without it). Cause not established (the table states neither its year nor its composition beyond the INAIL share of 13.24%); decision: flagged, the engine keeps the rates of circ. 43/2026. No independent net pay example. |
-| 2026-10-15 | claude-opus-5-5 (ai) | Closure of the divergence left open by the review 2026-10-15-ai-cost-check: the employer contributions against the labour cost table of the Regione Toscana price list. | confirmed | Year: the price list is the edition of December 2025 (file metadata 2 December 2025; the idraulico-forestale tables are dated 2025 and 2026), but its agricultural section (pp. 29-37) is headed 'CCNL operai agricoli e flovivaistici 2022-2025', prices the provincial wages of that contract and states 'in agricoltura i contributi inail sono compresi nell'inps e sono il 13,24% del totale'. The 2026 rates replace the INAIL share with the unified 8.50% of INPS circ. 43/2026, which the engine applies. The table's 35.37% (6.268,78 on 17.723,44, Firenze e Prato, comune) is built on rates before 2026 and does not split them further.<br>The engine keeps the 2026 rates of circ. 43/2026; the table compares for the TFR structure only.<br>Divergence (external_artifact_error): Employer contributions of an operaio comune in zona normale: 35.37% of the pay with INAIL in the Regione Toscana table against 33.953% with the 8.50% INAIL in the engine for 2026. Cause: The table applies the agricultural rates of the CCNL 2022-2025 years, INAIL included as 13.24% of the total, not the 2026 rates with the unified INAIL of INPS circ. 43/2026: it is no evidence for 2026 contributions. |
-| 2026-10-18 | claude-opus-5-5 (ai) | The accrual rule of the tredicesima (fractions of a month) against the full CCNL text. | corrected | Art. 52 - Tredicesima mensilità (p. 54-55): "l'operaio ha diritto a tanti dodicesimi dell'ammontare della tredicesima quanti sono i mesi di servizio prestati presso l'azienda. [...] La frazione di mese superiore ai quindici giorni viene considerata, a questi effetti, come mese intero.". Added: more_than 15 (the file applied the engine default, at least 15 days). |
-| 2026-10-18 | claude-opus-5-5 (ai) | Base salaries (minimi salariali di area mensili, operai agricoli, Areas 1-3) of every period, checked against the signed verbali of 23 May 2022 and 28 May 2026. | corrected | The 2023 values (1.389,15 / 1.266,90 / 944,62) match Allegato n. 1, Tabella n. 1 of the signed verbale of 23 May 2022 (scanned, OCR plus visual check of p. 33).<br>Date of the 2023 period: Art. 49 of the 2022 verbale applies the minimi from 1 June 2022 in provinces without a CPL under the CCNL 19 June 2018 and, elsewhere, from the CPL renewal date and not later than 1 January 2025; the accord of 27 October 2023 brought that date forward to 1 January 2024. The file start 2023-01-01 comes from the INPS label 'in vigore dall'1.1.2023' and is not a date stated by the parties; the value is in force throughout the file period in provinces without a CPL.<br>The 2025 values are not printed in any signatory text found: they follow from the 2022 minimi plus 5% (accord of 27 October 2023, signed text not located; the rule is reported by Confagricoltura Rovigo and Belluno) and are confirmed exactly by the 2026 minimi, which equal them times 1.051. Area 2 rounds 1330.245 half-up to 1330.25, which is the base the 2026 table uses (1330.25 x 1.051 = 1398.093).<br>The 2027 values are printed to three decimals (1532,999 / 1398,093 / 1042,434) and kept rounded to the cent.<br>Art. 50 of the 2026 verbale applies the new minimi (which already include both tranches) from 1 June 2026 in provinces without a CPL renewed under the CCNL of 23 May 2022, and elsewhere from the CPL renewal date and not later than 1 January 2029. No text supports a national minimo of 1025.57 / 1375.48 / 1508.20 for June to December 2026: those figures apply the 3.4% first tranche (which raises provincial salari contrattuali) to the 2025 minimi. The 2026-06-01 periods are left unbacked.<br>Maintainer decision: the 2026-06-01 periods take the printed minimi of Allegato n. 1 (p. 52), +5.1%, replacing the file values built on +3.4% (1508.20, 1375.48, 1025.57); the 2027-01-01 periods carried the same printed minimi and are merged into them.<br>Corrected to the printed table: Area1 2026-06-01: 1508.20 -> 1533.00; Area2 2026-06-01: 1375.48 -> 1398.09; Area3 2026-06-01: 1025.57 -> 1042.43. |
-| 2026-11-01 | claude-opus-5-5 (ai) | The notice clause (Art. 77 — Preavviso di risoluzione del rapporto (testo non modificato dal rinnovo 28 maggio 2026), p. 69–70). | corrected | Notice bands checked against the PDF by a separate session (delegated search and independent verification): work_rules.notice. |
-| 2026-11-08 | gpt-6-sol (ai) | Open limitations claimed to be no longer gaps: one session read the clauses and the data, a second independent session checked the claim. | confirmed | inps_on_actual_not_conventional_pay: The cited DL 338/1989 rule establishes a minimum contributory base, not a fixed annual conventional base replacing actual contractual pay; the cited INPS annex tabulates CCNL minima. The engine calculates INPS on monthly_gross + event_inps_base, raised to any configured minimum. <br>mountain_zone_reductions: INPS 43/2026 §7 sets 75% ex-mountain and 68% disadvantaged, excluding the article 25(4) contribution. The 2026 agricultural contribution JSON sets mountain=0.75, disadvantaged=0.68 and excluded_rate=0.0030; EmployerProfile.agricultural_zone feeds with_zone_reduction, which reduce |
-| 2026-11-08 | claude-opus-5-5 (ai) | Artt. 44, 50, 52, 53 and Allegato 14 of the CCNL 23 May 2022 (PDF pp. 48-58), text layer. | corrected | Added parameters.fixed_term_pay: hourly pay with the 30.44% terzo elemento, twelve monthly payments and no leave for the OTD.<br>Added parameters.fixed_term_pay.tfr_rate: 8.63% TFR of the OTD (Allegato 14).<br>Added parameters.fixed_term_pay.overtime_tfr_rate 0.10 on the non-occasional overtime hours (OvertimeEvent.non_occasional). |
-| 2026-11-08 | claude-opus-5-5 (ai) | Art. 43–44 overtime and ordinary night/holiday premiums by sub-sector against cached FLAI PDF pp. 48–49. | corrected | Selected agricultural and floriculture time premiums with the existing sub-sector mechanism.<br>Regular night-shift exception and provincial salary inputs remain limited.<br>Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched. |
-| 2026-11-09 | claude-opus-5-5 (ai) | FLAI full text pp. 49, 53 and signed 2026 Annex 1 p. 52: floriculture hourly floor, provenance, effective dates and open exceptions. | corrected | Corrected the 29% quote and /169 page; the signed annex prints hourly floriculture rates.<br>The 2022–2025 text begins 1 January 2022; its time bands now start then.<br>Regular-shift exceptions, provincial tariffs, third element and bank of hours remain limitations.<br>Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched. |
-| 2026-11-09 | claude-opus-5-5 (ai) | Art. 62 p. 38 and Art. 17(c) p. 10 of the signed renewal, checked against the cached PDF and SHA-256. | corrected | The daily 25% remains payable with zero monthly quota units; count only employed paid days toward 90 and the known relapse chain toward the more-than-three-day threshold.<br>Art. 17(c) p. 10: 'applicazione di tutti gli istituti diretti ed indiretti previsti dal presente CCNL per la prestazione ad orario ordinario, in proporzione all'orario ridotto.' The caller supplies the prorated part-time wage; previously posted months require rerunning after an extension; fixed-term 45-day entitlement remains unimplemented.<br>Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched. |
-| 2026-11-09 | claude-opus-5-5 (ai) | Article 54 seniority profile amounts and provincial qualification in the cached 2022-2025 signed text, PDF pages 55-56. | corrected | The older figures on page 55 are superseded by the post-2006 figures on page 56 for provincial profile assignments; the provincial contracts and actual profile assignments remain unsourced.<br>Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched. |
-| 2026-11-09 | claude-opus-5-5 (ai) | Article 54 permanent-worker eligibility, cached signed text PDF page 55. | corrected | Art. 54 explicitly grants biennial increments to permanent workers only; fixed-term workers have a separate, unmodelled element under the 2026 renewal.<br>Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched. |
-| 2026-11-14 | claude-opus-5-5 (ai) | Apprentice seniority increments against art. 54 of the CCNL and art. 41 D.Lgs. 81/2015, from the targeted research of a separate model session; text layer. | confirmed | Art. 54 covers the operai a tempo indeterminato; the apprenticeship is a contract a tempo indeterminato: the apprentice accrues the increments of the classification level. |
-| 2026-11-14 | gpt-6-sol (ai) | Apprentice seniority increments against art. 54 and Allegato 10 of the CCNL and art. 41 D.Lgs. 81/2015; text layer. | flagged | Confirmed for the permanent apprentice: art. 54 covers the operai a tempo indeterminato and does not exclude apprentices.<br>Allegato 10 allows seasonal fixed-term apprentices, outside art. 54: declared as the open limitation seasonal_apprentice_seniority. |
-| 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly payments against artt. 52-53 of the CCNL 2022-2025. | corrected | 14 monthly payments sourced: tredicesima (art. 52) and quattordicesima (art. 53). |
-| 2026-11-16 | claude-opus-5-5 (ai) | Holidays on a Sunday: artt. 41 and 42 of the verbale of 28 May 2026. | corrected | Operai agricoli: the law's national holidays and 4 November up to 2026, the infrasettimanali added from 1 January 2027 (art. 41); florovivaisti: every listed holiday but the Patrono (art. 42). |
-| 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).<br>Source added on 2026-12-27: Art. 54 (PDF pp. 55-56), silent on the apprentices. |
-| 2026-12-07 | claude-opus-5-5 (ai) | Minimi di area 2025-2026 against the signed accord of 27 October 2023 and the verbale of 28 May 2026; art. 54-bis start; Allegato 10 apprenticeship; art. 7 EBAN; art. 43 shift premiums; CPL timing and provincial seniority profiles. | corrected | The 2025 minimi (1458.61 / 1330.25 / 991.85; florovivaisti 8.83 / 8.09 / 7.60) match the signed table of the accord of 27 October 2023 (PDF p. 6), the 2026 ones the verbale of 28 May 2026 (PDF p. 52).<br>Art. 54-bis is in force from 1 January 2027: rate 0 before, so the tables cover the whole window.<br>The apprentice stays in the destination area: the file paid an Area1 apprentice two areas below.<br>EBAN 0.30% (OTI, apprentices) and 0.60% (OTD) of the INPS taxable pay is computed, with the 10% solidarity contribution on it.<br>Holiday day hours in regular shifts of the agricoli: 10% (art. 43). |
-| 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | Two texts pointed to the cpl_minimi_timing limitation, resolved on 2026-12-07: the national floor applies from 1 June 2026 everywhere.<br>The florovivaisti sickness transformation called the fixed-term entitlement a limitation; fixed_term_daily_share holds it.<br>Removed from the list on 2026-12-27: the text of the hourly minimum of the florovivaisti, no longer in the file. |
-| 2026-12-22 | claude-opus-5-6 (ai) | Art. 77 (PDF pp. 69-70) and art. 58 (p. 57): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva). | corrected | The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the extra months: the ratei rest on the civil code. The amount does not change. |
-| 2026-12-23 | gpt-6-sol (ai) | Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text. | flagged | Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given.<br>Silent on the indemnity in the TFR base: out of it, as the file has it by default. |
-| 2026-12-23 | claude-opus-5-6 (ai) | The Sunday of a worker who rests on another day: arts. 41 (PDF p. 44), 43 (PDF pp. 47-48) and 44 (PDF p. 49), page images. | corrected | The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 40% for the operai agricoli and 45% at night, 50% and 55% for the florovivaisti. |
-| 2026-12-23 | claude-opus-5-6 (ai) | Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement. | corrected | The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.<br>The table of January 2025 is of the accord of 27 October 2023, signed before the window: no 5% tax before June 2026. |
-| 2026-12-24 | claude-opus-5-6 (ai) | The pay an unpaid absence divides, apart from the base of the overtime premiums. | corrected | Art. 54 of the CCNL of 23 May 2022 (pp. 55-56, page images) makes the increments "frazionabili ad ora e/o a giornata secondo le norme sulla retribuzione". The quota of an absence took the contractual wage alone: the increments are now in.<br>Area 1 with five increments, one day in March 2026: 56.10 before, 58.50 now. |
-| 2026-12-27 | claude-opus-5-6 (ai) | The pay of the month: the provincial wage, the minimi, the extra months, the holidays, EBAN and the union dues, read clause by clause on the signed renewal of 28 May 2026 and on the CCNL of 23 May 2022. Written at 00:13. | corrected | A run on the minimo di area gave no warning: it now asks for the wage of the contratto provinciale (art. 50, R pp. 29-30), and again after the rises of June 2026 and January 2027.<br>The four abolished holidays paid nothing: a day more, 52.47 at Area 2 in March 2026 and 110.17 in June (arts. 41 and 42).<br>The 14th was counted from July to June and lost at an end in June: from May to April, 332.56 in April 2026 for who is hired on 1 February.<br>Fixed-term worker: 10% on the regular overtime was added to the 8.63% on the same hours, 96.96 for 87.19; the hours of a holiday were paid twice, 62.97 on eight hours.<br>EBAN: the 13.00 euro a month of a firm that does not pay it was not computed.<br>Sunday 4 October 2026 is paid to the agricoli, 55.08 (note 1 of art. 41, R p. 25): before it was not.<br>The minimi and the increments are those of the texts: no change. |
-| 2026-12-27 | claude-opus-5-6 (ai) | The hour of the supplements, the part time, the travel, the TFR of the overtime and the apprentices of first and third level. Written at 00:13. | corrected | The hour of the overtime left the provincial wage out: ten hours with 200.00 of excess at Area 2 were 98.39 and are 115.70 (florovivaisti 104.36 and 122.23).<br>The table of the hours of the florovivaisti was kept twice, by the hour and by the month: only the month is left.<br>Part time: the supplementary and elastic hours at 15% were missing, and past a quarter of the year the rate was 25% in place of 35% (art. 17, R p. 10).<br>Landscaping: the daily allowance by distance was missing (Allegato 2 art. 5, R p. 57), as the seven days of a transfer (art. 49, C p. 51).<br>The banca delle ore was not read: ten hours banked pay 20.18 at once and 80.73 in December if not rested (C pp. 48-50).<br>The regular overtime was out of the TFR of the permanent workers: 120.33 and 128.90 on ten hours. |
-| 2026-12-27 | claude-opus-5-6 (ai) | Ferie, injury, fines, maternity, marriage leave, parental leave and study permits. Written at 00:13. | corrected | The ferie did not accrue and those left at the end were not paid: 110.85 for one month of service at Area 2, 1,330.25 for a year (art. 36, R p. 22).<br>Injury of a florovivaista: the difference up to the whole wage from the fourth day (art. 62, R p. 38) was missing: 204.81 for 2-31 March 2026 at Area 2, 86.84 for a fixed-term worker (45 days a year).<br>The 150 hours of study in three years (art. 40, R p. 24) are held as a limit, in proportion for a part time.<br>A fine of a florovivaista is held to half a day, 26.95, in place of the four hours of the law, 33.17 (art. 79, R p. 47).<br>The normal week is 39 hours (art. 34, C p. 39): INAIL took 40 and the top-up came out 25.15 lower. |
-| 2026-12-27 | claude-opus-5-6 (ai) | The coverage notes, rewritten on the two texts: 24 before, 29 now. Written at 00:13. | corrected | Every note names the page of the signed renewal or of the CCNL of 2022 and the euro of its reading; the notes on other sites, on the CNEL code and on the history of the file are gone.<br>The note on the apprentice INPS rates was not read again. |
-| 2026-12-27 | claude-opus-5-6 (ai) | The clauses left open: the TFR paid with the month, the fixed-term workers paid as permanent, the contributo contrattuale, the ferie under sixteen, the CISOA and its 10%. Written at 01:11. | corrected | The TFR of a seasonal fixed term may be paid with the month (art. 58, R p. 35; Allegato 14, R p. 64): 67.93 less 15.62 of separate tax on 100 hours at Area 2; before the run refused it.<br>Who is paid as permanent has the 13th and the 14th by the days over 312 (arts. 21 and 22, R pp. 14 and 16): 85.27 each for 9-31 March 2026 at Area 2, 110.85 by the month before.<br>The contributo contrattuale of art. 88 (C p. 76) is withheld at the shares of the province the employer states; before the run withheld nothing.<br>The thirty days of art. 23 of L. 977/1967 are days of the calendar: 26 working days hold them.<br>A day of CISOA in March 2026 at Area 2 takes 52.47 off, pays 46.12 of INPS advanced and 5.12 of the firm (art. 64, R p. 40); before the run was incomplete. |
-| 2026-12-27 | claude-opus-5-6 (ai) | The rows a second reader did not find supported: the first day of the tables, the injury of the florovivaisti, the TFR of the fixed-term workers, the CISOA, the notes and the census. Written at 02:37. | corrected | The injury of a florovivaista is topped up to the contractual wage of 1 February (art. 62, C p. 61) and not to that of the month: 176.08 for 2-31 March 2026 at Area 2, 204.81 before.<br>The 45 days of a fixed-term florovivaista are of the year and not of each injury (C p. 61): the days of the earlier injuries are stated.<br>The 10% of the TFR is of all the hours 'di lavoro non ordinario' that are not occasional (art. 58, C p. 58): 40 regular hours of the night add 4.31.<br>The tables started on 1 January 2023, a day no text gives; the minimi of 2022 take effect on 1 January 2024 (A p. 4).<br>The share of the firm for a provincial Cassa extra legem is income of the worker (Allegato 7, C p. 110): 3.38 of tax on 14.17, not taxed before.<br>INPS measures the CISOA on the pay of the month before: it can be stated, and the run asks for it in the month of a new table. |
-| 2026-12-27 | claude-opus-5-6 (ai) | The last corrections: the 0.50% off the TFR, the increments in the daily wage of the injury and the CISOA, the Casse extra legem, the words of the fines and the monthly TFR, the notes and the census. Written at 03:51. | corrected | The 0.50% of L. 297/1982 art. 3 comes off the TFR of the permanent workers (INPS circ. 208/1982, letter B; art. 58, C p. 57): 97.86 in March 2026 at Area 2, 104.95 before. The 8.63% of a fixed-term worker stays whole.<br>The increments are in the daily wage of the injury and of the CISOA (art. 54, C p. 56, 'ad ogni effetto per il calcolo delle indennità'): 204.90 for 2-31 March 2026, 176.08 before; 5.25 a day of CISOA, 5.12 before.<br>Where the contratto provinciale has the Casse pay the supplements of art. 62 (R p. 39) that of an injury is theirs too: the firm states it is a member and pays neither.<br>The fine of a florovivaista has two steps (art. 79, R p. 47), of which the run holds the half day.<br>The 10% of the regular shifts asks for specific duties too, for the agricoli (art. 43, C p. 48); the TFR of the harvest 'sarà conglobata' in the pay and the monthly one needs a practice or a clause of the province (R p. 64).<br>Four clauses had no row: the end of the job-keeping, the flexible hours, the short stops of the florovivaisti, the start and the end of the payments to Agrifondo. |
-| 2026-12-27 | claude-sonnet-5-6 (ai) | What another model compared with the texts on 27 December 2026, with our values in view as statements to be tried: every rule with a source of its own, the groups of rules, the notes, the census rows with no amount, and what was corrected on its reports. Sources: the CCNL of 23 May 2022, the accord of 27 October 2023, the renewal of 28 May 2026 with its annexes, L. 297/1982 art. 3, L. 457/1972 art. 8, art. 19 TUIR, L. 977/1967, INPS circulars 208/1982, 85/1998 and 118/2007, INPS messages 1493 and 2418 of 2026, INL note 616/2025. The list is of the names of the statements, fixed before each reading. Entry written at 04:08. | corrected | No amount of the pay tables, of the increments nor of the percentages was contradicted.<br>CORRECTED on its reading: the first day of the tables, the wage of 1 February under the injury of the florovivaisti and the increments in it, the 45 days a year of the fixed-term workers, the supplements a provincial Cassa pays, the share of the firm for it in the income of the worker, the pay under the CISOA, and the wording of notes and census rows. It holds the 0.50% of L. 297/1982, found by us in a comparison with another payroll program, to be required for the permanent workers.<br>It holds AGAINST THE WORDS of the renewal the start on 1 June 2026 of the new minimi where the province has a contract of its own, which has until 1 January 2029: up to 67.84 a month. Kept as a choice in favour of the worker, declared in the notes.<br>CHOICE, declared in the notes with their size: the working days and the first day of the injury top-up, the calendar days of the sickness, the 45 days apart for the two, the thirty days counted from the hire, 4 October 2026 paid, the 10% of the TFR on regular nights and holidays, the 8.63% whole for the fixed-term workers, the TFR paid with the month without contributions, the notice due past the job-keeping period, the increments in the hour of the supplements, the 13.00 on the extra months.<br>Written after its last reading, on its own words and not read again: the last sentence of the note on the increments; the limits INPS leaves out in the note on the weather stops; five short additions to the notes on the leaves, the travel and EBAN; the limits of 85 and 44 hours, the permanent agricoli and the causes of the nine months in three census rows.<br>NOT ON THE PAGES it had: the rates of INPS and INAIL, the civil code, the D.M. of 20 March 2008, the circular 29/E of 2001, the tables of the provinces, hashes and dates of the sources; pp. 93-101, 106-109, 111-115 and from 161 of the CCNL of 2022 were not read in full. |
+| Date | Reviewer | Outcome |
+|---|---|---|
+| 2026-09-18 | maintainer (human) | confirmed |
+| 2026-10-14 | claude-opus-5-5 (ai) | corrected |
+| 2026-10-15 | claude-opus-5-5 (ai) | confirmed |
+| 2026-10-15 | claude-opus-5-5 (ai) | flagged |
+| 2026-10-15 | claude-opus-5-5 (ai) | corrected |
+| 2026-10-15 | claude-opus-5-5 (ai) | corrected |
+| 2026-10-15 | claude-opus-5-5 (ai) | corrected |
+| 2026-10-15 | claude-opus-5-5 (ai) | flagged |
+| 2026-10-15 | claude-opus-5-5 (ai) | flagged |
+| 2026-10-15 | claude-opus-5-5 (ai) | confirmed |
+| 2026-10-18 | claude-opus-5-5 (ai) | corrected |
+| 2026-10-18 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-01 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-08 | gpt-6-sol (ai) | confirmed |
+| 2026-11-08 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-08 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-09 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-09 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-09 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-09 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-14 | claude-opus-5-5 (ai) | confirmed |
+| 2026-11-14 | gpt-6-sol (ai) | flagged |
+| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-23 | gpt-6-sol (ai) | flagged |
+| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-sonnet-5-6 (ai) | corrected |
+
+??? note "Review 2026-09-18: maintainer"
+    **Scope:** Whole file. The values checked were not recorded.
+
+    - The review recorded no list of the documents it read.
+
+??? note "Review 2026-10-14: claude-opus-5-5"
+    **Scope:** P1 audit: the salary tranches of the renewal of 28 May 2026 against the signed verbale (Art. 50, Art. 54-bis, Allegato n. 1).
+
+    - Allegato n. 1 prints the minimi of area 1532,999 / 1398,093 / 1042,434: the January 2027 salaries, compounded in the bundle (1533.84 / 1398.86 / 1043.00), are corrected to the printed minimi taken to the cent (1533.00 / 1398.09 / 1042.43) and verified.
+    - June 2026: +3.4% of the 28 May 2026 salary (Art. 50): derived, the verbale prints no amount.
+    - Art. 54-bis (0.4% for fixed-term workers with three years of 150 days) is new and not modelled: declared.
+    - Art. 54 (seniority) is not amended by the verbale; the amounts stay aggregator-sourced (seniority_amounts_unconfirmed).
+
+??? note "Review 2026-10-15: claude-opus-5-5"
+    **Scope:** Registry check: CNEL code, name, signatories and term against the 21st CNEL report of CCNLs in force (30 June 2025) and the term clause of the text read in the P1 review.
+
+    - CNEL A011 matches; the verbale of 28 May 2026 is signed by Confagricoltura, Coldiretti and CIA with FLAI, FAI and UILA. The report also lists Assoverde, API, the family-farm federations and UGL Agroalimentare as parties of the earlier text.
+    - Term: the verbale renews the CCNL 'scaduto il 31 dicembre 2025' and is titled 2026-2029 (quadriennale): 1/1/2026 to 31/12/2029.
+
+??? note "Review 2026-10-15: claude-opus-5-5"
+    **Scope:** Checklist item 'straordinario, notturno, festivo, turni e maggiorazioni cumulabili': the overtime bands and the night, holiday and shift premiums of the file against the text read in the P1 review.
+
+    - The overtime bands (20% weekday, 40% night, 50% holiday) stay derived: the CCNL of 23 May 2022 is not published by a party, and the verbale of 28 May 2026 does not amend the overtime article. Provincial contracts may set higher rates.
+
+??? note "Review 2026-10-15: claude-opus-5-5"
+    **Scope:** Checklist item 'ferie, permessi, festività, assenze, malattia e comporto': the leave, accrual, absence and sickness rules of the file against the text read in the P1 review.
+
+    - Ferie 26 working days (Art. 36, p. 22), comporto 180 days (Art. 61, p. 37) and daily divisor 26 (Art. 50, p. 29): match and verified, cited to the verbale of 28 May 2026 instead of an aggregator.
+    - Art. 62 (p. 38) gives the florovivaisti an employer integration of 25% of the daily wage for 90 days a year that the single file cannot pay: declared as an outside-input limitation.
+
+??? note "Review 2026-10-15: claude-opus-5-5"
+    **Scope:** Checklist item 'scatti di anzianità, indennità e altri elementi fissi', re-read on the full text published by a party, found on 15 October 2026.
+
+    - Art. 54 (p. 55): the scatti are biennial, not triennial: cadence corrected from 36 to 24 months; amounts 8,99 / 10,33 / 11,36 and the maximum of 5 match: verified. The super profiles (10,85 and 11,62) are declared.
+
+??? note "Review 2026-10-15: claude-opus-5-5"
+    **Scope:** Checklist item 'straordinario, notturno, festivo, turni e maggiorazioni cumulabili', re-read on the full text published by a party, found on 15 October 2026.
+
+    - Art. 43 (p. 48): straordinario 25% (was 20%), straordinario festivo 40% (was 50%), notturno 40%, festivo notturno 45% (added): corrected and verified. The florovivaisti rates of Art. 44 (p. 49) are declared.
+
+??? note "Review 2026-10-15: claude-opus-5-5"
+    **Scope:** Checklist item 'part-time, tempo determinato, apprendistato e periodo di prova', re-read on the full text published by a party.
+
+    - Allegato n. 10 (pp. 122-125): the under-classification counts provincial levels inside the areas, not the national areas the file uses: apprentice runs are now blocked by a limitation instead of paying the Area3 and Area2 minima.
+
+??? note "Review 2026-10-15: claude-opus-5-5"
+    **Scope:** Checklist item 'confrontare lordo, netto e costo azienda con esempi indipendenti': a run of the engine against the labour cost table of the Regione Toscana price list (Allegato 3, section 4, operai agricoli e florovivaisti, CCNL 2022-2025).
+
+    - The table prices the provincial wages of Firenze, Arezzo and the other provinces, not the national area minima of the file: only its structure compares. TFR: 1.312,85 on 17.723,44 a year is 1/13.5, as the engine accrues (991.85 / 13.5 = 73.47 for Area3). Match.
+    - Deviation: the table's employer contributions in zona normale are 35.37% of the pay including INAIL; the engine applies 33.953% including the 8.50% INAIL of INPS circ. 43/2026 (25.453% without it). Cause not established (the table states neither its year nor its composition beyond the INAIL share of 13.24%); decision: flagged, the engine keeps the rates of circ. 43/2026. No independent net pay example.
+
+??? note "Review 2026-10-15: claude-opus-5-5"
+    **Scope:** Closure of the divergence left open by the review 2026-10-15-ai-cost-check: the employer contributions against the labour cost table of the Regione Toscana price list.
+
+    - Year: the price list is the edition of December 2025 (file metadata 2 December 2025; the idraulico-forestale tables are dated 2025 and 2026), but its agricultural section (pp. 29-37) is headed 'CCNL operai agricoli e flovivaistici 2022-2025', prices the provincial wages of that contract and states 'in agricoltura i contributi inail sono compresi nell'inps e sono il 13,24% del totale'. The 2026 rates replace the INAIL share with the unified 8.50% of INPS circ. 43/2026, which the engine applies. The table's 35.37% (6.268,78 on 17.723,44, Firenze e Prato, comune) is built on rates before 2026 and does not split them further.
+    - The engine keeps the 2026 rates of circ. 43/2026; the table compares for the TFR structure only.
+    - Divergence (external_artifact_error): Employer contributions of an operaio comune in zona normale: 35.37% of the pay with INAIL in the Regione Toscana table against 33.953% with the 8.50% INAIL in the engine for 2026. Cause: The table applies the agricultural rates of the CCNL 2022-2025 years, INAIL included as 13.24% of the total, not the 2026 rates with the unified INAIL of INPS circ. 43/2026: it is no evidence for 2026 contributions.
+
+??? note "Review 2026-10-18: claude-opus-5-5"
+    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
+
+    - Art. 52 - Tredicesima mensilità (p. 54-55): "l'operaio ha diritto a tanti dodicesimi dell'ammontare della tredicesima quanti sono i mesi di servizio prestati presso l'azienda. [...] La frazione di mese superiore ai quindici giorni viene considerata, a questi effetti, come mese intero.". Added: more_than 15 (the file applied the engine default, at least 15 days).
+
+??? note "Review 2026-10-18: claude-opus-5-5"
+    **Scope:** Base salaries (minimi salariali di area mensili, operai agricoli, Areas 1-3) of every period, checked against the signed verbali of 23 May 2022 and 28 May 2026.
+
+    - The 2023 values (1.389,15 / 1.266,90 / 944,62) match Allegato n. 1, Tabella n. 1 of the signed verbale of 23 May 2022 (scanned, OCR plus visual check of p. 33).
+    - Date of the 2023 period: Art. 49 of the 2022 verbale applies the minimi from 1 June 2022 in provinces without a CPL under the CCNL 19 June 2018 and, elsewhere, from the CPL renewal date and not later than 1 January 2025; the accord of 27 October 2023 brought that date forward to 1 January 2024. The file start 2023-01-01 comes from the INPS label 'in vigore dall'1.1.2023' and is not a date stated by the parties; the value is in force throughout the file period in provinces without a CPL.
+    - The 2025 values are not printed in any signatory text found: they follow from the 2022 minimi plus 5% (accord of 27 October 2023, signed text not located; the rule is reported by Confagricoltura Rovigo and Belluno) and are confirmed exactly by the 2026 minimi, which equal them times 1.051. Area 2 rounds 1330.245 half-up to 1330.25, which is the base the 2026 table uses (1330.25 x 1.051 = 1398.093).
+    - The 2027 values are printed to three decimals (1532,999 / 1398,093 / 1042,434) and kept rounded to the cent.
+    - Art. 50 of the 2026 verbale applies the new minimi (which already include both tranches) from 1 June 2026 in provinces without a CPL renewed under the CCNL of 23 May 2022, and elsewhere from the CPL renewal date and not later than 1 January 2029. No text supports a national minimo of 1025.57 / 1375.48 / 1508.20 for June to December 2026: those figures apply the 3.4% first tranche (which raises provincial salari contrattuali) to the 2025 minimi. The 2026-06-01 periods are left unbacked.
+    - Maintainer decision: the 2026-06-01 periods take the printed minimi of Allegato n. 1 (p. 52), +5.1%, replacing the file values built on +3.4% (1508.20, 1375.48, 1025.57); the 2027-01-01 periods carried the same printed minimi and are merged into them.
+    - Corrected to the printed table: Area1 2026-06-01: 1508.20 -> 1533.00; Area2 2026-06-01: 1375.48 -> 1398.09; Area3 2026-06-01: 1025.57 -> 1042.43.
+
+??? note "Review 2026-11-01: claude-opus-5-5"
+    **Scope:** The notice clause (Art. 77 — Preavviso di risoluzione del rapporto (testo non modificato dal rinnovo 28 maggio 2026), p. 69–70).
+
+    - Notice bands checked against the PDF by a separate session (delegated search and independent verification): work_rules.notice.
+
+??? note "Review 2026-11-08: gpt-6-sol"
+    **Scope:** Open limitations claimed to be no longer gaps: one session read the clauses and the data, a second independent session checked the claim.
+
+    - inps_on_actual_not_conventional_pay: The cited DL 338/1989 rule establishes a minimum contributory base, not a fixed annual conventional base replacing actual contractual pay; the cited INPS annex tabulates CCNL minima. The engine calculates INPS on monthly_gross + event_inps_base, raised to any configured minimum.
+    - mountain_zone_reductions: INPS 43/2026 §7 sets 75% ex-mountain and 68% disadvantaged, excluding the article 25(4) contribution. The 2026 agricultural contribution JSON sets mountain=0.75, disadvantaged=0.68 and excluded_rate=0.0030; EmployerProfile.agricultural_zone feeds with_zone_reduction, which reduce
+
+??? note "Review 2026-11-08: claude-opus-5-5"
+    **Scope:** Artt. 44, 50, 52, 53 and Allegato 14 of the CCNL 23 May 2022 (PDF pp. 48-58), text layer.
+
+    - Added parameters.fixed_term_pay: hourly pay with the 30.44% terzo elemento, twelve monthly payments and no leave for the OTD.
+    - Added parameters.fixed_term_pay.tfr_rate: 8.63% TFR of the OTD (Allegato 14).
+    - Added parameters.fixed_term_pay.overtime_tfr_rate 0.10 on the non-occasional overtime hours (OvertimeEvent.non_occasional).
+
+??? note "Review 2026-11-08: claude-opus-5-5"
+    **Scope:** Art. 43–44 overtime and ordinary night/holiday premiums by sub-sector against cached FLAI PDF pp. 48–49.
+
+    - Selected agricultural and floriculture time premiums with the existing sub-sector mechanism.
+    - Regular night-shift exception and provincial salary inputs remain limited.
+    - Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched.
+
+??? note "Review 2026-11-09: claude-opus-5-5"
+    **Scope:** FLAI full text pp. 49, 53 and signed 2026 Annex 1 p. 52: floriculture hourly floor, provenance, effective dates and open exceptions.
+
+    - Corrected the 29% quote and /169 page; the signed annex prints hourly floriculture rates.
+    - The 2022–2025 text begins 1 January 2022; its time bands now start then.
+    - Regular-shift exceptions, provincial tariffs, third element and bank of hours remain limitations.
+    - Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched.
+
+??? note "Review 2026-11-09: claude-opus-5-5"
+    **Scope:** Art. 62 p. 38 and Art. 17(c) p. 10 of the signed renewal, checked against the cached PDF and SHA-256.
+
+    - The daily 25% remains payable with zero monthly quota units; count only employed paid days toward 90 and the known relapse chain toward the more-than-three-day threshold.
+    - Art. 17(c) p. 10: 'applicazione di tutti gli istituti diretti ed indiretti previsti dal presente CCNL per la prestazione ad orario ordinario, in proporzione all'orario ridotto.' The caller supplies the prorated part-time wage; previously posted months require rerunning after an extension; fixed-term 45-day entitlement remains unimplemented.
+    - Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched.
+
+??? note "Review 2026-11-09: claude-opus-5-5"
+    **Scope:** Article 54 seniority profile amounts and provincial qualification in the cached 2022-2025 signed text, PDF pages 55-56.
+
+    - The older figures on page 55 are superseded by the post-2006 figures on page 56 for provincial profile assignments; the provincial contracts and actual profile assignments remain unsourced.
+    - Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched.
+
+??? note "Review 2026-11-09: claude-opus-5-5"
+    **Scope:** Article 54 permanent-worker eligibility, cached signed text PDF page 55.
+
+    - Art. 54 explicitly grants biennial increments to permanent workers only; fixed-term workers have a separate, unmodelled element under the 2026 renewal.
+    - Added on 2026-12-27: this entry did not list the values it checked; they are the ones its own change touched.
+
+??? note "Review 2026-11-14: claude-opus-5-5"
+    **Scope:** Apprentice seniority increments against art. 54 of the CCNL and art. 41 D.Lgs. 81/2015, from the targeted research of a separate model session; text layer.
+
+    - Art. 54 covers the operai a tempo indeterminato; the apprenticeship is a contract a tempo indeterminato: the apprentice accrues the increments of the classification level.
+
+??? note "Review 2026-11-14: gpt-6-sol"
+    **Scope:** Apprentice seniority increments against art. 54 and Allegato 10 of the CCNL and art. 41 D.Lgs. 81/2015; text layer.
+
+    - Confirmed for the permanent apprentice: art. 54 covers the operai a tempo indeterminato and does not exclude apprentices.
+    - Allegato 10 allows seasonal fixed-term apprentices, outside art. 54: declared as the open limitation seasonal_apprentice_seniority.
+
+??? note "Review 2026-11-16: claude-opus-5-5"
+    **Scope:** Number of monthly payments against artt. 52-53 of the CCNL 2022-2025.
+
+    - 14 monthly payments sourced: tredicesima (art. 52) and quattordicesima (art. 53).
+
+??? note "Review 2026-11-16: claude-opus-5-5"
+    **Scope:** Holidays on a Sunday: artt. 41 and 42 of the verbale of 28 May 2026.
+
+    - Operai agricoli: the law's national holidays and 4 November up to 2026, the infrasettimanali added from 1 January 2027 (art. 41); florovivaisti: every listed holiday but the Patrono (art. 42).
+
+??? note "Review 2026-12-05: claude-opus-5-5"
+    **Scope:** Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority.
+
+    - The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
+    - Source added on 2026-12-27: Art. 54 (PDF pp. 55-56), silent on the apprentices.
+
+??? note "Review 2026-12-07: claude-opus-5-5"
+    **Scope:** Minimi di area 2025-2026 against the signed accord of 27 October 2023 and the verbale of 28 May 2026; art. 54-bis start; Allegato 10 apprenticeship; art. 7 EBAN; art. 43 shift premiums; CPL timing and provincial seniority profiles.
+
+    - The 2025 minimi (1458.61 / 1330.25 / 991.85; florovivaisti 8.83 / 8.09 / 7.60) match the signed table of the accord of 27 October 2023 (PDF p. 6), the 2026 ones the verbale of 28 May 2026 (PDF p. 52).
+    - Art. 54-bis is in force from 1 January 2027: rate 0 before, so the tables cover the whole window.
+    - The apprentice stays in the destination area: the file paid an Area1 apprentice two areas below.
+    - EBAN 0.30% (OTI, apprentices) and 0.60% (OTD) of the INPS taxable pay is computed, with the 10% solidarity contribution on it.
+    - Holiday day hours in regular shifts of the agricoli: 10% (art. 43).
+
+??? note "Review 2026-12-10: claude-opus-5-5"
+    **Scope:** Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.
+
+    - Two texts pointed to the cpl_minimi_timing limitation, resolved on 2026-12-07: the national floor applies from 1 June 2026 everywhere.
+    - The florovivaisti sickness transformation called the fixed-term entitlement a limitation; fixed_term_daily_share holds it.
+    - Removed from the list on 2026-12-27: the text of the hourly minimum of the florovivaisti, no longer in the file.
+
+??? note "Review 2026-12-22: claude-opus-5-6"
+    **Scope:** Art. 77 (PDF pp. 69-70) and art. 58 (p. 57): the pay of the indemnity in lieu of notice and its place in the TFR, against arts. 2118 and 2121 c.c. (Normattiva).
+
+    - The provenance said that the ratei of the extra months are set only where the text states them, while the run always pays them. The clause does not name the extra months: the ratei rest on the civil code. The amount does not change.
+
+??? note "Review 2026-12-23: gpt-6-sol"
+    **Scope:** Blind reading by a separate model of the text named in the sources alone: on which pay the notice not given is owed by the employer and by the worker, and whether the indemnity is in the TFR. The model was asked what the clauses say and leave open, without the reading of this file; its quotes were then looked up in the text.
+
+    - Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given.
+    - Silent on the indemnity in the TFR base: out of it, as the file has it by default.
+
+??? note "Review 2026-12-23: claude-opus-5-6"
+    **Scope:** The Sunday of a worker who rests on another day: arts. 41 (PDF p. 44), 43 (PDF pp. 47-48) and 44 (PDF p. 49), page images.
+
+    - The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 40% for the operai agricoli and 45% at night, 50% and 55% for the florovivaisti.
+
+??? note "Review 2026-12-23: claude-opus-5-6"
+    **Scope:** Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.
+
+    - The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.
+    - The table of January 2025 is of the accord of 27 October 2023, signed before the window: no 5% tax before June 2026.
+
+??? note "Review 2026-12-24: claude-opus-5-6"
+    **Scope:** The pay an unpaid absence divides, apart from the base of the overtime premiums.
+
+    - Art. 54 of the CCNL of 23 May 2022 (pp. 55-56, page images) makes the increments "frazionabili ad ora e/o a giornata secondo le norme sulla retribuzione". The quota of an absence took the contractual wage alone: the increments are now in.
+    - Area 1 with five increments, one day in March 2026: 56.10 before, 58.50 now.
+
+??? note "Review 2026-12-27: claude-opus-5-6"
+    **Scope:** The pay of the month: the provincial wage, the minimi, the extra months, the holidays, EBAN and the union dues, read clause by clause on the signed renewal of 28 May 2026 and on the CCNL of 23 May 2022. Written at 00:13.
+
+    - A run on the minimo di area gave no warning: it now asks for the wage of the contratto provinciale (art. 50, R pp. 29-30), and again after the rises of June 2026 and January 2027.
+    - The four abolished holidays paid nothing: a day more, 52.47 at Area 2 in March 2026 and 110.17 in June (arts. 41 and 42).
+    - The 14th was counted from July to June and lost at an end in June: from May to April, 332.56 in April 2026 for who is hired on 1 February.
+    - Fixed-term worker: 10% on the regular overtime was added to the 8.63% on the same hours, 96.96 for 87.19; the hours of a holiday were paid twice, 62.97 on eight hours.
+    - EBAN: the 13.00 euro a month of a firm that does not pay it was not computed.
+    - Sunday 4 October 2026 is paid to the agricoli, 55.08 (note 1 of art. 41, R p. 25): before it was not.
+    - The minimi and the increments are those of the texts: no change.
+
+??? note "Review 2026-12-27: claude-opus-5-6"
+    **Scope:** The hour of the supplements, the part time, the travel, the TFR of the overtime and the apprentices of first and third level. Written at 00:13.
+
+    - The hour of the overtime left the provincial wage out: ten hours with 200.00 of excess at Area 2 were 98.39 and are 115.70 (florovivaisti 104.36 and 122.23).
+    - The table of the hours of the florovivaisti was kept twice, by the hour and by the month: only the month is left.
+    - Part time: the supplementary and elastic hours at 15% were missing, and past a quarter of the year the rate was 25% in place of 35% (art. 17, R p. 10).
+    - Landscaping: the daily allowance by distance was missing (Allegato 2 art. 5, R p. 57), as the seven days of a transfer (art. 49, C p. 51).
+    - The banca delle ore was not read: ten hours banked pay 20.18 at once and 80.73 in December if not rested (C pp. 48-50).
+    - The regular overtime was out of the TFR of the permanent workers: 120.33 and 128.90 on ten hours.
+
+??? note "Review 2026-12-27: claude-opus-5-6"
+    **Scope:** Ferie, injury, fines, maternity, marriage leave, parental leave and study permits. Written at 00:13.
+
+    - The ferie did not accrue and those left at the end were not paid: 110.85 for one month of service at Area 2, 1,330.25 for a year (art. 36, R p. 22).
+    - Injury of a florovivaista: the difference up to the whole wage from the fourth day (art. 62, R p. 38) was missing: 204.81 for 2-31 March 2026 at Area 2, 86.84 for a fixed-term worker (45 days a year).
+    - The 150 hours of study in three years (art. 40, R p. 24) are held as a limit, in proportion for a part time.
+    - A fine of a florovivaista is held to half a day, 26.95, in place of the four hours of the law, 33.17 (art. 79, R p. 47).
+    - The normal week is 39 hours (art. 34, C p. 39): INAIL took 40 and the top-up came out 25.15 lower.
+
+??? note "Review 2026-12-27: claude-opus-5-6"
+    **Scope:** The coverage notes, rewritten on the two texts: 24 before, 29 now. Written at 00:13.
+
+    - Every note names the page of the signed renewal or of the CCNL of 2022 and the euro of its reading; the notes on other sites, on the CNEL code and on the history of the file are gone.
+    - The note on the apprentice INPS rates was not read again.
+
+??? note "Review 2026-12-27: claude-opus-5-6"
+    **Scope:** The clauses left open: the TFR paid with the month, the fixed-term workers paid as permanent, the contributo contrattuale, the ferie under sixteen, the CISOA and its 10%. Written at 01:11.
+
+    - The TFR of a seasonal fixed term may be paid with the month (art. 58, R p. 35; Allegato 14, R p. 64): 67.93 less 15.62 of separate tax on 100 hours at Area 2; before the run refused it.
+    - Who is paid as permanent has the 13th and the 14th by the days over 312 (arts. 21 and 22, R pp. 14 and 16): 85.27 each for 9-31 March 2026 at Area 2, 110.85 by the month before.
+    - The contributo contrattuale of art. 88 (C p. 76) is withheld at the shares of the province the employer states; before the run withheld nothing.
+    - The thirty days of art. 23 of L. 977/1967 are days of the calendar: 26 working days hold them.
+    - A day of CISOA in March 2026 at Area 2 takes 52.47 off, pays 46.12 of INPS advanced and 5.12 of the firm (art. 64, R p. 40); before the run was incomplete.
+
+??? note "Review 2026-12-27: claude-opus-5-6"
+    **Scope:** The rows a second reader did not find supported: the first day of the tables, the injury of the florovivaisti, the TFR of the fixed-term workers, the CISOA, the notes and the census. Written at 02:37.
+
+    - The injury of a florovivaista is topped up to the contractual wage of 1 February (art. 62, C p. 61) and not to that of the month: 176.08 for 2-31 March 2026 at Area 2, 204.81 before.
+    - The 45 days of a fixed-term florovivaista are of the year and not of each injury (C p. 61): the days of the earlier injuries are stated.
+    - The 10% of the TFR is of all the hours 'di lavoro non ordinario' that are not occasional (art. 58, C p. 58): 40 regular hours of the night add 4.31.
+    - The tables started on 1 January 2023, a day no text gives; the minimi of 2022 take effect on 1 January 2024 (A p. 4).
+    - The share of the firm for a provincial Cassa extra legem is income of the worker (Allegato 7, C p. 110): 3.38 of tax on 14.17, not taxed before.
+    - INPS measures the CISOA on the pay of the month before: it can be stated, and the run asks for it in the month of a new table.
+
+??? note "Review 2026-12-27: claude-opus-5-6"
+    **Scope:** The last corrections: the 0.50% off the TFR, the increments in the daily wage of the injury and the CISOA, the Casse extra legem, the words of the fines and the monthly TFR, the notes and the census. Written at 03:51.
+
+    - The 0.50% of L. 297/1982 art. 3 comes off the TFR of the permanent workers (INPS circ. 208/1982, letter B; art. 58, C p. 57): 97.86 in March 2026 at Area 2, 104.95 before. The 8.63% of a fixed-term worker stays whole.
+    - The increments are in the daily wage of the injury and of the CISOA (art. 54, C p. 56, 'ad ogni effetto per il calcolo delle indennità'): 204.90 for 2-31 March 2026, 176.08 before; 5.25 a day of CISOA, 5.12 before.
+    - Where the contratto provinciale has the Casse pay the supplements of art. 62 (R p. 39) that of an injury is theirs too: the firm states it is a member and pays neither.
+    - The fine of a florovivaista has two steps (art. 79, R p. 47), of which the run holds the half day.
+    - The 10% of the regular shifts asks for specific duties too, for the agricoli (art. 43, C p. 48); the TFR of the harvest 'sarà conglobata' in the pay and the monthly one needs a practice or a clause of the province (R p. 64).
+    - Four clauses had no row: the end of the job-keeping, the flexible hours, the short stops of the florovivaisti, the start and the end of the payments to Agrifondo.
+
+??? note "Review 2026-12-27: claude-sonnet-5-6"
+    **Scope:** What another model compared with the texts on 27 December 2026, with our values in view as statements to be tried: every rule with a source of its own, the groups of rules, the notes, the census rows with no amount, and what was corrected on its reports. Sources: the CCNL of 23 May 2022, the accord of 27 October 2023, the renewal of 28 May 2026 with its annexes, L. 297/1982 art. 3, L. 457/1972 art. 8, art. 19 TUIR, L. 977/1967, INPS circulars 208/1982, 85/1998 and 118/2007, INPS messages 1493 and 2418 of 2026, INL note 616/2025. The list is of the names of the statements, fixed before each reading. Entry written at 04:08.
+
+    - No amount of the pay tables, of the increments nor of the percentages was contradicted.
+    - CORRECTED on its reading: the first day of the tables, the wage of 1 February under the injury of the florovivaisti and the increments in it, the 45 days a year of the fixed-term workers, the supplements a provincial Cassa pays, the share of the firm for it in the income of the worker, the pay under the CISOA, and the wording of notes and census rows. It holds the 0.50% of L. 297/1982, found by us in a comparison with another payroll program, to be required for the permanent workers.
+    - It holds AGAINST THE WORDS of the renewal the start on 1 June 2026 of the new minimi where the province has a contract of its own, which has until 1 January 2029: up to 67.84 a month. Kept as a choice in favour of the worker, declared in the notes.
+    - CHOICE, declared in the notes with their size: the working days and the first day of the injury top-up, the calendar days of the sickness, the 45 days apart for the two, the thirty days counted from the hire, 4 October 2026 paid, the 10% of the TFR on regular nights and holidays, the 8.63% whole for the fixed-term workers, the TFR paid with the month without contributions, the notice due past the job-keeping period, the increments in the hour of the supplements, the 13.00 on the extra months.
+    - Written after its last reading, on its own words and not read again: the last sentence of the note on the increments; the limits INPS leaves out in the note on the weather stops; five short additions to the notes on the leaves, the travel and EBAN; the limits of 85 and 44 hours, the permanent agricoli and the causes of the nine months in three census rows.
+    - NOT ON THE PAGES it had: the rates of INPS and INAIL, the civil code, the D.M. of 20 March 2008, the circular 29/E of 2001, the tables of the provinces, hashes and dates of the sources; pp. 93-101, 106-109, 111-115 and from 161 of the CCNL of 2022 were not read in full.
 
 ## Salary table
 
@@ -112,7 +384,8 @@ Latest effective values per level (monthly gross, EUR).
 
 ## Seniority increments
 
-**Cadence:** every 24 months  
+**Cadence:** every 24 months
+
 **Maximum:** 5 increments
 
 | Level | Increment (monthly) |
@@ -123,194 +396,25 @@ Latest effective values per level (monthly gross, EUR).
 
 ## Apprenticeship
 
-**apprendistato_professionalizzante** (type: `under_classification`)  
+**apprendistato_professionalizzante** (type: `under_classification`)
+
 Destination levels: `Area1`, `Area2`, `Area3`
+
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | end of track | not applicable | 0 |
 
 ## Known simplifications
 
+### CCNL-specific coverage notes
+
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
-    Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
+No CCNL-specific simplifications are recorded.
 
-    **Applies when:** `seniority` applies; the run takes the engine code path; contract type in apprentice.
+### Engine-wide limitations
 
-    **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
-
-!!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
-
-    **Applies when:** `sickness` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the INPS share is computed on the base of every regime of the bundle; an episode that states no base the engine can read has the missing_fact issue sickness_inps_base_unknown (fact inps_base), which blocks the run. Tests: tests/mutation/ccnl_engine/sickness/base/test_rules_wiring.py, tests/mutation/ccnl_engine/sickness/base/test_rules.py.
-
-!!! note "sickness_cumulation_equity · sickness · impact unknown · resolved"
-    The CCNL sets the comporto (180 days, arts. 61-62 of the operai agricoli e florovivaisti) without saying whether separate episodes are summed or over which window, and the law gives no default: art. 2110 c. 2 c.c. leaves the period to the law, the usages or equity, and Cass. 23596/2018 has the judge set both limits of the comporto per sommatoria by equity. The engine counts the comporto over one episode and its relapses; a judge may sum separate episodes. The run is affected when an earlier episode outside the relapse chain is recorded. The comporto counted over one episode and its relapses is the rule where the CCNL does not sum separate episodes (maintainer decision of 2026-12-05).
-
-    **Applies when:** `sickness` applies; the run takes the engine code path.
-
-    **Remediation:** None from the sources: the window is set by a judge case by case; a provincial contract or usage that sets it can be added as the sickness rule of the CCNL.
-
-!!! warning "provisional_ruleset · irpef · impact unknown · awaiting_publication"
-    The run reads a tax ruleset marked provisional: the sources of its year are not published yet (budget law of the year; regional and municipal surtax resolutions), so the values are those of the year before, carried over. Rules in force by statute (the IRPEF brackets of art. 11 and the deductions of art. 13 of the testo unico of D.Lgs. 117/2026) carry over unchanged; any change of the budget law is not applied.
-
-    **Applies when:** `irpef` applies; the run takes the engine code path.
-
-    **Remediation:** Replace each provisional ruleset of the year with the values of its published sources, drop its provisional flag, then resolve this limitation.
-
-!!! warning "provisional_inps_ruleset · inps_employer · impact unknown · awaiting_publication"
-    The run reads an INPS ruleset marked provisional: the INPS circulars of its year are not published yet, so the rates, the massimale and the minimale (and the hourly contributions of domestic work) are those of the year before, carried over. The indexed amounts change every January: the carried-over values understate them.
-
-    **Applies when:** `inps_employer` applies; the run takes the engine code path.
-
-    **Remediation:** Replace each provisional INPS ruleset of the year with the values of the INPS circulars of the year, drop its provisional flag, then resolve this limitation.
-
-!!! note "inps_minimum_base_exempt_category · inps_employer · impact unknown · resolved"
-    D.L. 463/1983 art. 7 c. 5 keeps the operai agricoli out of the 9.50% minimum daily base, and the run applies no minimum to them. Tabella A of INPS circ. 6/2026 still lists 51.70 for the operai agricoli, 'non soggetto all'adeguamento' of art. 7 c. 1; no source found says whether it is a floor of their contribution base. A base below it may understate the contributions.
-
-    **Applies when:** `inps_employer` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: Tabella A gives the operai agricoli the 51.70, kept by art. 7 c. 5 from the 9.50% adjustment; circ. INPS 43/2026 recalls the legal minimums for the OTI and OTD and gives their part time 58.13 x 6/39 = 8.94. contribution/2026/agricoltura.json holds both as daily_by_category and hourly_categories. Tests: tests/mutation/ccnl_engine/contribution/minimum_base/test_rules.py.
-
-!!! note "maternity_daily_base · maternity_leave · impact unknown · resolved"
-    The INPS indemnity of the leave is computed on the pay of the month before, as the sickness base (art. 23 D.Lgs. 151/2001): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `maternity_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! note "paternity_daily_base · paternity_leave · impact unknown · resolved"
-    The INPS indemnity of the leave is computed on the pay of the month before, as the sickness base (art. 23 D.Lgs. 151/2001): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `paternity_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! note "gender_violence_daily_base · gender_violence_leave · impact unknown · resolved"
-    The INPS indemnity of the gender-violence leave is computed on the pay of the month before, its fixed and continuous items, as the maternity base (art. 24 c. 4 D.Lgs. 80/2015; art. 23 D.Lgs. 151/2001 by INPS circ. 65/2016 par. 1): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `gender_violence_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! note "parental_daily_base · parental_leave · impact unknown · resolved"
-    The INPS indemnity of the leave is computed on the pay of the month before, as the sickness base (art. 23 D.Lgs. 151/2001): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! warning "parental_income_condition · parental_leave · impact unknown · awaiting_publication"
-    The days of parental leave beyond the indemnified months are paid 30% when the parent's individual income (ParentalLeaveEvent.individual_income) is below 2.5 times the yearly trattamento minimo di pensione (art. 34 c. 3 D.Lgs. 151/2001); a year whose minimum the INPS has not published yet (2027) pays them nothing.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Add the trattamento minimo of each new year to the parental rates when the INPS circular publishes it.
-
-!!! note "parental_month_split · parental_leave · impact unknown · resolved"
-    When a rate band or the indemnified months of the parental leave end inside a calendar month, the days of that month are paid in order at the rate of the period each falls in, one day of counter each, the last day what is left of the thirty. INPS attributes the rates to the periods of leave by day, within a month too: circ. 57/2024, example A, gives 30% to 21-31 December 2023 and 80% to 1-20 January 2024, and counts '10 giorni residui' of the further month after 20 days taken.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the rates follow the days of each period, as INPS circ. 57/2024.
-
-!!! note "parental_extra_month_share · parental_leave · impact unknown · resolved"
-    The days of parental leave accrue the 13th and the other extra months in full at the employer's charge: the leave does not reduce them (art. 34 c. 5 D.Lgs. 151/2001), and no source sets a netting of the share the INPS indemnity holds in its base (art. 23 c. 2); by the maintainer's decision of 2026-11-15 the employer pays the whole rateo, as the text reads.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: the employer pays the whole rateo of the extra months.
-
-!!! note "disability_permit_tfr · disability_permits · impact unknown · resolved"
-    The days of permit under L. 104/1992 art. 33 c. 3 keep the TFR base. Art. 33 c. 4 refers to art. 43 D.Lgs. 151/2001, which applies art. 34 c. 5: the days are paid and counted in the seniority; no primary source states their TFR base, and by the maintainer's decision of 2026-11-15 they stay in it, as payroll practice holds.
-
-    **Applies when:** `disability_permits` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: the permit days stay in the TFR base.
-
-!!! note "notice_indemnity_partial · termination_notice · impact unknown · resolved"
-    A notice partly worked pays the share of its calendar days left of the indemnity the CCNL band gives in monthly pays; the CCNL clause read (Federmeccanica Sez. Quarta Tit. VIII Art. 1) states the indemnity of the whole notice only, and practice also measures the rest by 30ths or 26ths of the monthly pay.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 2118 c. 2 c.c. (https://www.normattiva.it/atto/caricaArticolo?art.versione=1&art.idGruppo=267&art.flagTipoArticolo=2&art.codiceRedazionale=042U0262&art.idArticolo=2118&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1942-04-04&art.progressivo=0&, sha256 834213e542e77f0f1079835b14c444432e208be59a9d3d4c859ff5ede6c8e11d): 'un'indennità equivalente all'importo della retribuzione che sarebbe spettata per il periodo di preavviso'; a notice partly worked owes the pay of the days left, as the engine computes. How a day of that pay is measured stays the declared residual notice_indemnity_day_measure. Read on 2026-11-15.
-
-!!! note "notice_indemnity_extra_months · termination_notice · impact yes · resolved"
-    The indemnity is the monthly pays of the CCNL band on the monthly pay of art. 2121 c.c.; the 13th and 14th the notice would have accrued are not added, although art. 2121 counts 'ogni altro compenso di carattere continuativo', so the indemnity may be understated.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 2121 c. 1 c.c. (Normattiva, https://www.normattiva.it/atto/caricaArticolo?art.versione=2&art.idGruppo=267&art.flagTipoArticolo=2&art.codiceRedazionale=042U0262&art.idArticolo=2121&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1942-04-04&art.progressivo=0, sha256 d0e0175efc4dd4c7e4cc4d8431ed107547531932ccfc6dc5e078b94f0a45e7ec): 'L'indennità di cui all'articolo 2118 deve calcolarsi computando [...] ogni altro compenso di carattere continuativo'. The indemnity carries the rateo of the extra months; read on 2026-11-15.
-
-!!! note "notice_indemnity_tfr · termination_notice · impact yes · resolved"
-    The notice indemnity enters the TFR base only when the CCNL puts it there: the Cassazione holds that it is out of it, being referable to a period not worked after the end of the employment, and art. 2120 c. 2 c.c. leaves a different rule to the collective agreement.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the indemnity is out of the TFR base unless the CCNL notice sets tfr_base true.
-
-!!! note "notice_indemnity_day_measure · termination_notice · impact unknown · resolved"
-    A notice in calendar days is paid at the monthly pay over 30 for each calendar day ('la retribuzione che sarebbe spettata', art. 2118 c. 2 c.c.): no law sets a daily measure, and by the maintainer's decision of 2026-11-15 a calendar day is a thirtieth of the month unless the CCNL sets its own. A CCNL whose daily quota differs records its own limitation.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: a calendar day of notice is a thirtieth of the monthly pay.
-
-!!! note "extraordinary_leave_daily_base · extraordinary_leave · impact unknown · resolved"
-    The daily indemnity of the extraordinary leave is the last monthly pay of fixed and continuous items times the monthly payments of a year, over 365 days (366 in a leap year), as INPS circ. 64/2001 par. 4 sets for a month worked full time; for a vertical part time the circular divides the pay of the month by its paid days, rest days included, which ExtraordinaryLeaveEvent.last_month_paid_days states. A vertical or mixed part time that does not state them is paid on the full-time measure, so its indemnity may be misstated.
-
-    **Applies when:** `extraordinary_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: ExtraordinaryLeaveEvent.last_month_paid_days divides the pay of a vertical part time by its paid days (INPS circ. 64/2001 par. 4); a leave that does not state them is paid on the full-time measure with the provisional issue extraordinary_paid_days_unknown, which names the fact.
-
-!!! note "naspi_dismissal_exceptions · naspi_dismissal · impact unknown · resolved"
-    The NASpI contribution of the end of an employment that does not state its case (EmploymentPeriod.naspi_case) is read from the cause, the just cause and the contract type alone: a resignation in the protected period of maternity and a mutual agreement before the labour office or on a transfer over 50 km would owe it (INPS circ. 44/2013 par. 1), a collective dismissal would owe 82% for an employer owing the CIGS contribution (L. 205/2017 art. 1 c. 137) and three times without union agreement (L. 92/2012 art. 2 c. 35), the changes of contractor with a social clause and the closures of a construction site of c. 34 would leave it out. The service counts the fixed-term periods before the open-ended contract and leaves out the leave of art. 42 c. 5 D.Lgs. 151/2001 only through EmploymentPeriod.started_on.
-
-    **Applies when:** `naspi_dismissal` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: EmploymentPeriod.naspi_case states the cases that owe, leave out or multiply the contribution; an end that could be one and does not state it is decided from its cause alone with the provisional issue naspi_dismissal_case_unknown, which names the fact.
-
-!!! note "personal_withholding_same_kind · personal_withholdings · impact unknown · resolved"
-    Two garnishments of the same kind, or two salary assignments, share the measure of their kind (a fifth, or the tenth or seventh of the agente della riscossione) in the order of notification: art. 545 c. 4 c.p.c. sets 'un quinto per i tributi ... ed in eguale misura per ogni altro credito' and art. 5 DPR 180/1950 a cessione 'fino al quinto', but no text read says how two orders of the same kind split the measure, so the later order may be under- or overstated.
-
-    **Applies when:** `personal_withholdings` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 553 c. 1 c.p.c. (Normattiva, https://www.normattiva.it/atto/caricaArticolo?art.versione=4&art.idGruppo=93&art.flagTipoArticolo=1&art.codiceRedazionale=040U1443&art.idArticolo=553&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1940-10-28&art.progressivo=0&, sha256 b41bf831e63fcaacfe95231f9595da5d0e5619c162cc455a80632bba90c147cd): the judge 'le assegna in pagamento [...] ai creditori concorrenti' and 'L'obbligo di pagamento decorre, per il terzo, dalla notifica dell'ordinanza di assegnazione'. The amount each garnishment takes is the fact of its ordinanza: PersonalWithholding.installment, and two garnishments of one kind without it give the missing-fact issue personal_withholding_unassigned. Read on 2026-11-15.
-
-!!! note "sickness_agricultural_fixed_term_days · sickness · impact unknown · resolved"
-    INPS pays an operaio agricolo a tempo determinato for as many days as the registration in the elenchi of the year before (at most 180 a calendar year) when they are 51, else 30 days with 51 days of the current year before the illness, else none. An episode that does not state SicknessEpisode.agricultural_days is paid by INPS up to the 180 days a year, the 51-day requirements unchecked.
-
-    **Applies when:** `sickness` applies; the run takes the engine code path; contract type in fixed_term.
-
-    **Remediation:** Resolved: SicknessEpisode.agricultural_days limits the days INPS pays (ccnl_engine.sickness.agricultural.rules); an episode that does not state them is paid up to 180 days a year with the provisional issue sickness_agricultural_days_unknown, which names the fact.
-
-!!! note "mid_month_level_change · base_salary · impact unknown · resolved"
-    A promotion on a day other than the first of a month splits the monthly pay of the run between the level before and the new level by the payable days of the CCNL daily quota on each side of the promotion, component by component, as a month of hire or termination; the hourly quotas of the month read the same split chain. No source sets the split (art. 2103 c.c. gives the higher pay from the assignment): by the maintainer's decision of 2026-11-15 the partial-month rule of the CCNL applies.
-
-    **Applies when:** `base_salary` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: the month is split by the partial-month rule of the CCNL.
-
-!!! note "arrears_unused_deductions · contract_renewal_arrears · impact yes · resolved"
-    The engine computes the rate of the separate taxation of arrears from PriorYearTaxFacts.net_income_biennio (art. 21 cc. 1, 3 TUIR) and reduces the tax by ArrearsEvent.unused_deductions, the deductions of artt. 12 and 13 cc. 1-2 the worker did not use in the years the arrears refer to (art. 21 c. 4). An arrears event that does not state them, among which the una tantum the engine pays itself, is taxed without the reduction, so the tax may be overstated.
-
-    **Applies when:** `contract_renewal_arrears` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 21 c. 4 TUIR (Normattiva, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art21!vig=, sha256 aafc3e5d5cd7254c7eb52e74051e86f1243b3a7b3cbadcd951daf7bc5e113fc6): 'Gli aventi diritto agli arretrati devono dichiarare al soggetto che li corrisponde l'ammontare delle detrazioni fruite per ciascuno degli anni cui si riferiscono'. The deductions are a fact the worker declares: ArrearsEvent.unused_deductions, and PriorYearTaxFacts.arrears_unused_deductions for the una tantum the engine pays as arrears; unstated, the run carries the missing-fact issue arrears_unused_deductions_unknown. Read on 2026-11-14.
-
-!!! note "pension_extra_deduction_first_employed · pension_fund_contribution · impact unknown · resolved"
-    A worker first employed after D.Lgs. 252/2005 came into force may deduct, in the twenty years after the fifth year of membership, the contributions above the annual cap within the room the first five years left, up to half the annual cap (art. 8 c. 6). The withholding agent applies it (AdE circ. 70/E/2007: the employer excludes the deductible contributions from the income of the ritenute): the worker states the deduction of the year as PensionFundEnrolment.extra_deduction, and contributions above the cap left with none stated carry the missing fact extra_deduction.
-
-    **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the extra deduction is an input of the enrolment.
-
-!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
-    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The same holds for the ratei paid with a month, by consent or at the end of the employment, for the leave left and for the notice indemnity: they are added to the month raised by itself, and the notice of the run states the base of the other reading (full-time workers who leave on 31 March 2026, at every level of every CCNL whose full month is below the minimum: from 0.09 to 38.81 euros for the worker, the most at level I1 of sistemazioni-idraulico-forestali-impiegati, and from 0.30 to 116.88 for the employer, the most at level VI of vigilanza-privata-federdat-gpg; in the files of tier production at most 26.00 and 81.17, at level 1 of autoscuole-unasca). Two texts lean toward the reading not taken for the ratei paid every month and do not settle it: the UniEmens technical document 4.33 of 29 September 2026, pp. 46 and 54, lets RetribTeorica, brought up to the minimum, hold the extra months already in the monthly pay, for the unemployment benefits; INAIL circ. 25/2026, p. 14, counts the extra months in the contractual hourly pay of a part-timer, compared with the hourly minimum, for the INAIL premium. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
-
-    **Applies when:** `inps_employee` applies; the run takes the engine code path.
-
-    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. A run that adds pay to a month already paid by another run (an adjustment, a settlement after the last month) stays blocked, since there the reading can move the base of the run.
+Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
 
 ## Sources
 
