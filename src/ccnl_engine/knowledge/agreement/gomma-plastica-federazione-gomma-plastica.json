@@ -3038,6 +3038,31 @@
           "Exposed-group delegates retain actual pay during employer-approved on-shift discussions; employer investigation and registration expenses do not enter payroll.",
           "Art. 42 protective equipment and Art. 44 work clothing are already listed as in-kind exclusions; none specifies a payroll cash amount."
         ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-property-permits",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed base Art. 44 p. 79, Art. 48 p. 81, Art. 57 p. 87, Art. 63 pp. 92-93 and Art. 69 p. 96; later renewals leave these provisions in force.",
+        "checked": [
+          "census.property_negligent_loss",
+          "census.property_unreturned_tools",
+          "census.termination_tfr_second_advance",
+          "work_rules.tfr_advance"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Art. 44 c. 9 was already listed as an in-kind exclusion; Art. 48 property recoveries now have separate employer-stated scenarios.",
+          "Art. 57 second TFR advance now declares the 70% share; Art. 63 nomination arithmetic and Art. 69 copy distribution are not separate payroll amounts."
+        ]
       }
     ]
   },
@@ -7470,7 +7495,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "ee51068f3cdb3fea3759c1cba4c7035d9944b513355850cf9d90c6d254f11eb5",
+    "source_hash": "a44de6bd463d04861eb1bff01a80909b568f5e6ba586bb8550c58039fe2aa083",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11654,6 +11679,35 @@
           "verified_at": "2026-12-27T16:28:47+01:00",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-rubber-damage-instalments"
+        }
+      }
+    },
+    "tfr_advance": {
+      "max_share": "0.70",
+      "once_a_year": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b371-138012",
+            "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          "page": "87",
+          "section": "Art. 57 c. 5",
+          "quote": "Nelle aziende con oltre 50 dipendenti il lavoratore in costanza di rapporto di lavoro può chiedere per una seconda volta un'anticipazione sul TFR maturato per le causali previste dalla legge e fermo restando il limite del 70% di cui all'art. 2120 codice civile della posizione individuale giacente in azienda all'atto della richiesta."
+        },
+        "transformation": "Art. 57 p. 87: a worker in a firm with over 50 employees may request a second advance for statutory reasons, up to 70% of the individual TFR held by the employer. The employer states the firm headcount, statutory reason, earlier payment and fund held in the company; the worker states the amount in TfrAdvanceEvent. A stated EUR 500 second payment against EUR 1,000 accrued stays under EUR 700 and pays EUR 500 instead of EUR 0. The rule checks the 70% share; statutory eligibility and prior advances outside the current year remain employer facts, not inferred from a single run.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T23:05:14+01:00",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T23:05:14+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-28-ai-rubber-property-permits"
         }
       }
     }
