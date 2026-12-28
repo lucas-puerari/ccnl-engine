@@ -2131,7 +2131,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "2320ca43d69c310e98e76ed5915fbf34a97ca7a46049ab8f78fe84d0374ef583",
+    "source_hash": "0f385b6bfc35e0052d49cbc7efb793846df31b2fea9fdb049a0017d34dfc0315",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2982,7 +2982,7 @@
         }
       },
       "ferie_accrual": {
-        "month_credit": "half_or_more",
+        "month_credit": "two_weeks",
         "provenance": {
           "status": "verified",
           "location": {
@@ -2997,7 +2997,7 @@
             "section": "Art. 92 - Ferie",
             "quote": "All’operaio che non abbia maturato il diritto alle ferie intere spetterà 1/12 delle ferie per ogni mese o frazione di mese non inferiore a due settimane."
           },
-          "transformation": "One twelfth per full month. The existing half_or_more mechanism counts a fraction of 15 days; the text already counts 14. This is a declared engine gap, not an assertion that 14 days are implemented.",
+          "transformation": "Credit a twelfth of annual ferie for every full month or fraction of at least two weeks (14 calendar days), including a 14-day final month.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -4828,6 +4828,29 @@
         "findings": [
           "Clothing utility/roving role adds 10.22% ERN on pp. 121, 123; hunting goods first-year table-note pay on p. 144 is not implemented.",
           "Boiler pressurising and shutdown count as work on p. 151; inkjet operator training lasts 3 to 12 months on p. 156. None is automatically classified or paid."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-two-weeks",
+        "date": "2026-12-28T15:37:58+01:00",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Art. 92 two-week fraction, signed 2022 PDF p. 97.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules",
+          "census.annual_leave_operai_accrual",
+          "census.annual_leave_operai_end_unused"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Fourteen days now credit a twelfth, EUR 142.83 unused ferie at level 3 on termination."
         ]
       }
     ]

@@ -22,13 +22,21 @@ from ccnl_engine.inputs import (
     SenioritySource,
     TerminationCause,
 )
+from ccnl_engine.leave.types import MonthCredit
 from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
 from tests.knowledge.ccnl_engine.support import regular_period
 
 pytestmark = pytest.mark.census("tessile-smi")
 
 
-def test_a_leaver_is_paid_the_ferie_of_the_month() -> None:
+@pytest.mark.parametrize(("days", "credited"), [(13, False), (14, True), (15, True)])
+def test_two_weeks_credit_a_month_of_ferie(days: int, credited: bool) -> None:
+    """Art. 92: a fraction of at least two weeks is a twelfth, not 15 days."""
+    assert MonthCredit.TWO_WEEKS.credits(days, 31) is credited
+
+
+@pytest.mark.parametrize("start_day", [1, 18])
+def test_a_leaver_is_paid_the_ferie_of_the_month(start_day: int) -> None:
     """The four weeks can be paid out only on the end of the employment."""
     worker = Employment(
         ccnl_id="tessile-smi",
@@ -45,7 +53,7 @@ def test_a_leaver_is_paid_the_ferie_of_the_month() -> None:
         contract_type=Permanent(),
         pension_fund=NoPensionFund(),
         employment_period=EmploymentPeriod(
-            date(2026, 3, 1), date(2026, 3, 31), TerminationCause.RESIGNATION
+            date(2026, 3, start_day), date(2026, 3, 31), TerminationCause.RESIGNATION
         ),
     )
     result = regular_period(employment=worker, year=2026, month=3)

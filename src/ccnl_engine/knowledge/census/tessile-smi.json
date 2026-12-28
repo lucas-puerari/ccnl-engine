@@ -142,9 +142,10 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_textile_smi_end_text.py::test_a_leaver_is_paid_the_ferie_of_the_month"
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_end_text.py::test_a_leaver_is_paid_the_ferie_of_the_month[1]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_end_text.py::test_a_leaver_is_paid_the_ferie_of_the_month[18]"
       ],
-      "remediation": "One complete month credits 20/12 days; a 14-day fraction and protected absences still need a boundary test."
+      "remediation": "Art. 92: 14 days credit 20/12 unused days, EUR 142.83 at level 3; 6x6 and protected absences still need tests."
     },
     {
       "id": "annual_leave_operai_end_unused",
@@ -159,9 +160,10 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_textile_smi_end_text.py::test_a_leaver_is_paid_the_ferie_of_the_month"
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_end_text.py::test_a_leaver_is_paid_the_ferie_of_the_month[1]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_end_text.py::test_a_leaver_is_paid_the_ferie_of_the_month[18]"
       ],
-      "remediation": "Art. 92: test pays EUR 142.83 for one full month; 14-day partial months and 6x6 are not covered."
+      "remediation": "Art. 92: 14 days credit 20/12 unused days, EUR 142.83 at level 3; 6x6 and protected absences still need tests."
     },
     {
       "id": "annual_leave_operai_four_weeks",

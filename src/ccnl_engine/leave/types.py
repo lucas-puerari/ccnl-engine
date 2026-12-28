@@ -60,6 +60,8 @@ class MonthCredit(StrEnum):
         HALF_OR_MORE: A month served fifteen days or more counts as a whole
             month (lavoro domestico: "le frazioni di mese, quando
             raggiungono o superano i 15 giorni").
+        TWO_WEEKS: A fraction of at least fourteen calendar days accrues a
+            whole month (SMI art. 92: "non inferiore a due settimane").
         CUMULATED: The days of the fractions of month of the year are summed:
             one twelfth for every thirty, and one for a residue of fifteen or
             more (FIPE art. 114 c. 13 and art. 135 c. 9: "le frazioni di mese
@@ -87,6 +89,7 @@ class MonthCredit(StrEnum):
     WHOLE_MONTH = "whole_month"
     MORE_THAN_HALF = "more_than_half"
     HALF_OR_MORE = "half_or_more"
+    TWO_WEEKS = "two_weeks"
     CUMULATED = "cumulated"
     TWENTY_SIXTHS = "twenty_sixths"
     TWENTY_SIXTHS_OR_CUMULATED = "twenty_sixths_or_cumulated"
@@ -103,6 +106,8 @@ class MonthCredit(StrEnum):
             return served_days >= month_days
         if self is MonthCredit.HALF_OR_MORE:
             return served_days >= HALF_MONTH_DAYS
+        if self is MonthCredit.TWO_WEEKS:
+            return served_days >= 14
         if self in _BY_SHARE:
             return False
         return served_days > HALF_MONTH_DAYS
