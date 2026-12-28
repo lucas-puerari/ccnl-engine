@@ -1,0 +1,84 @@
+"""SMI arts. 33 and 91: paid reduction and former-festivity hours.
+
+Signed 2022 PDF pp. 50-52, 96; renewal PDF p. 12. Ordinary
+five-day workers earn 56 ROL and 4 x 8 = 32 former-holiday hours.
+The 5x8 rolling rest earns 64 ROL; the six-day 6x6 earns 24 ROL
+and 5 x 6 = 30 former-holiday hours. The squad-specific 52-hour
+baseline and its additional night hours remain open.
+"""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine import Employment
+from ccnl_engine.inputs import NoPensionFund, Permanent, WeeklyHours
+from ccnl_engine.leave.types import LeaveBucket
+from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
+from tests.knowledge.ccnl_engine.support import regular_period
+
+pytestmark = pytest.mark.census("tessile-smi")
+
+
+def _hours(
+    *, week: int = 40, roles: frozenset[str] = frozenset()
+) -> dict[LeaveBucket, Decimal]:
+    worker = Employment(
+        ccnl_id="tessile-smi",
+        level_code="3",
+        seniority=new_hire(2026),
+        roles=roles,
+        tfr_fund=no_tfr_fund(2026),
+        tfr_treasury_fund=False,
+        contract_type=Permanent(),
+        pension_fund=NoPensionFund(),
+    )
+    if week != 40:
+        worker = replace(
+            worker,
+            full_time_weekly_hours=WeeklyHours(Decimal(week)),
+            full_time_week_days=6,
+        )
+    balances = regular_period(
+        employment=worker, year=2026, month=3
+    ).closing_state.accrual.leave.balances
+    return {balance.bucket: balance.accrued_twelfths for balance in balances}
+
+
+def test_abolished_holidays_accrue_by_working_week() -> None:
+    """Four eight-hour or five six-hour abolished-holiday days, art. 91.2."""
+    assert _hours()[LeaveBucket.EX_FESTIVITA] == Decimal(32)
+    assert _hours(week=36)[LeaveBucket.EX_FESTIVITA] == Decimal(30)
+
+
+def test_rolling_five_day_week_has_eight_extra_rol_hours() -> None:
+    """Art. 33.2.1: 64 instead of the ordinary 56 annual hours."""
+    assert _hours()[LeaveBucket.ROL] == Decimal(56)
+    assert _hours(roles=frozenset({"rolling_5x8"}))[LeaveBucket.ROL] == Decimal(64)
+
+
+def test_six_by_six_has_twenty_four_rol_hours() -> None:
+    """Art. 33.2.2: 36 full-time hours a week earns 24 ROL."""
+    assert _hours(week=36)[LeaveBucket.ROL] == Decimal(24)
+
+
+def test_six_by_six_retains_the_forty_hour_weekly_pay() -> None:
+    """Art. 33.2.2: 36 actual hours retain the EUR 1,853.17 monthly ERN."""
+    worker = Employment(
+        ccnl_id="tessile-smi",
+        level_code="3",
+        seniority=new_hire(2026),
+        roles=frozenset(),
+        tfr_fund=no_tfr_fund(2026),
+        tfr_treasury_fund=False,
+        contract_type=Permanent(),
+        pension_fund=NoPensionFund(),
+        full_time_weekly_hours=WeeklyHours(Decimal(36)),
+        full_time_week_days=6,
+    )
+    month = regular_period(employment=worker, year=2026, month=3)
+    assert month.period_gross == Decimal("1853.17")

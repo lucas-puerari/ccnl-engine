@@ -48,11 +48,13 @@
         "section": "Art. 91 2"
       },
       "discriminant": "abolished_holidays_32_30",
-      "rule": "ccnl/tessile-smi:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.permits",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 32 hours 5-day or 30 hours 6-day former holidays and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_abolished_holidays_accrue_by_working_week"
+      ],
+      "remediation": "The test checks 32 hours in a five-day week and 30 in 6x6, but not transfer to the bank of hours."
     },
     {
       "id": "annual_leave_company_rol_monetisation",
@@ -221,11 +223,13 @@
         "section": "Art. 33 2.1"
       },
       "discriminant": "rol_5x8",
-      "rule": "ccnl/tessile-smi:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.permits",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 64 hours ROL 5x8 and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_rolling_five_day_week_has_eight_extra_rol_hours"
+      ],
+      "remediation": "The 64-hour rolling-rest entitlement is tested; employer schedule verification remains caller-stated."
     },
     {
       "id": "annual_leave_rol_6x6",
@@ -236,11 +240,13 @@
         "section": "Art. 33 2.2"
       },
       "discriminant": "rol_6x6",
-      "rule": "ccnl/tessile-smi:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.permits",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 24 hours ROL six by six and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_six_by_six_has_twenty_four_rol_hours"
+      ],
+      "remediation": "The test checks 24 hours in 6x6; it does not cover the daily value of unused ferie."
     },
     {
       "id": "annual_leave_rol_day_night",
@@ -255,7 +261,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement 56/52 hours annual ROL plus 8 for 50 night shifts and collect a variant-specific test."
+      "remediation": "Art. 33 p. 50: squad workers earn 52 hours, plus 8 after 50 night shifts in the prior year; these role-specific amounts remain unimplemented."
     },
     {
       "id": "annual_leave_rol_monetisation",
@@ -737,11 +743,13 @@
         "section": "Art. 55"
       },
       "discriminant": "domestic_violence_extra_month",
-      "rule": "ccnl/tessile-smi:leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.insured_absence.gender_violence",
       "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement one paid employer-funded month after INPS period and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_violence_text.py::test_the_employer_pays_the_extra_calendar_month"
+      ],
+      "remediation": "Art. 55 adds one employer-paid calendar month after 90 INPS days; the test covers five days, not the last day of the added month."
     },
     {
       "id": "leave_marrow_donor",
@@ -3376,11 +3384,13 @@
         "section": "Art. 33 2.2"
       },
       "discriminant": "six_by_six_36",
-      "rule": "ccnl/tessile-smi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.permits",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 36 hours equal pay six by six and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_six_by_six_retains_the_forty_hour_weekly_pay"
+      ],
+      "remediation": "Art. 33 p. 52: the test verifies the 36-hour full-time week retains EUR 1,853.17 monthly ERN; 6x6 night premium remains open."
     },
     {
       "id": "working_time_weekly_40",
