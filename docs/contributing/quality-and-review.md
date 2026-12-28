@@ -24,9 +24,7 @@ Evidence:
   of those modules runs the same campaign on the modules it changes, with
   the same minimum, so a regression cannot merge before the next weekly
   run: 218 of 227 (96.0%) on the deduction and assessment rules changed on
-  15 October 2026.  The mutants are shared among parallel jobs, a module
-  whole in one of them, and scored together: the count and the minimum are
-  those of a single run.  Every campaign records its commit, date, minimum and
+  15 October 2026.  Every campaign records its commit, date, minimum and
   modules in `mutants/mutation-score.json`, kept as a workflow artifact: a
   score without its perimeter and its date is not quoted.  A campaign of
   the whole perimeter also writes `scripts/quality/mutation/record.json`,
@@ -115,9 +113,8 @@ Evidence:
   3.13 and 3.14, docs build, security scan, provenance gates, public
   snippets, and the build of the wheel and sdist smoke-tested on Python
   3.12, 3.13 and 3.14). Pull requests and the release call the same
-  workflow; the suite runs in groups of files on parallel machines
-  (`scripts/quality/test_shard/groups.py`) and the coverage of the groups is
-  combined before the 100% check; the release publishes the distribution it built and tested,
+  workflow, in parallel jobs (`scripts/quality/test_shard/groups.py`);
+  the release publishes the distribution it built and tested,
   and only after the full mutation campaign passes on the tagged commit
   (`.github/workflows/mutation.yml`, called by the release).
 - Validation dossier: each GitHub release attaches `dossier.json` and
