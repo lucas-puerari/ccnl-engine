@@ -19,7 +19,8 @@ _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
     ("level", "category", "months", "expected"),
     [
         ("AS", WorkerCategory.QUADRO, 30, (2, 0, NoticeStart.DAY_AFTER)),
-        ("A", None, 30, (1, 15, NoticeStart.FIRST_OR_SIXTEENTH)),
+        ("AS", WorkerCategory.QUADRO, 130, (2, 15, NoticeStart.FIRST_OR_SIXTEENTH)),
+        ("A", None, 30, (2, 0, NoticeStart.FIRST_OR_SIXTEENTH)),
         ("B", _O, 30, (2, 0, NoticeStart.DAY_AFTER)),
         ("B", _I, 130, (2, 15, NoticeStart.FIRST_OR_SIXTEENTH)),
         ("D", _O, 30, (1, 0, NoticeStart.DAY_AFTER)),

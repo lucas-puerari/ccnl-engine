@@ -158,7 +158,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP: Art. 55 sections 6 and 8 of the signed 2014 CCNL (PDF pp. 55–56) distinguish operai and impiegati in the wood sector. Impiegati use three-year tracks: group 1 pays 70%, 73%, 80% by year; group 2 pays 70%, 75%, 88% by year; group 3 pays 70%, 75%, 80%, 90%, 95%, 95% by semester. For overlapping destination levels set Apprentice.track to gruppo_1_legno_impiegati, gruppo_2_legno_impiegati or gruppo_3_legno_impiegati for clerical apprentices; use the existing gruppo_*_legno tracks for operai. The caller ends the apprentice contract at its agreed end and changes the employment to Permanent only on actual qualification (2018 art. 56(7)-(8) and the continuation rule on p. 9); an elapsed 30 or 60 months alone is not qualification. DECLARED READING for a valid extension: keep the last printed band (wood E at 95% of EUR 1,552.82 = EUR 1,475.18), rather than treating expiry of the printed bands as automatic qualification (EUR 1,552.82; difference EUR 77.64). Document qualifying suspension of at least 60 calendar days (individual cumulative events longer than 15 days), pre-expiry notice and any crisis agreement; suspended time still advances pay progression. The six-month reduction for relevant post-compulsory qualifications and the PMI three-year maximum (including pay) change the caller's completion date, not the elapsed-month input. See coverage.notes.9."
+        "text": "APPRENTICESHIP: Art. 55 sections 6 and 8 of the signed 2014 CCNL (PDF pp. 55–56) distinguish operai and impiegati in the wood sector. Impiegati use three-year tracks: group 1 pays 70%, 73%, 80% by year; group 2 pays 70%, 75%, 88% by year; group 3 pays 70%, 75%, 80%, 90%, 95%, 95% by semester. For overlapping destination levels set Apprentice.track to gruppo_1_legno_impiegati, gruppo_2_legno_impiegati or gruppo_3_legno_impiegati for clerical apprentices; use the existing gruppo_*_legno tracks for operai. At the agreed end of the apprenticeship, including any documented extension, the caller changes employment to Permanent if neither party withdraws; the 2018 art. 56 continuation rule on p. 9 does not require a separate qualification act, and 30 or 60 elapsed months alone do not prove the agreed end was reached. DECLARED READING for a valid extension: keep the last printed band (wood E at 95% of EUR 1,552.82 = EUR 1,475.18), rather than treating expiry of the printed bands as automatic qualification (EUR 1,552.82; difference EUR 77.64). Document qualifying suspension of at least 60 calendar days (individual cumulative events longer than 15 days), pre-expiry notice and any crisis agreement; suspended time still advances pay progression. The six-month reduction for relevant post-compulsory qualifications and the PMI three-year maximum (including pay) change the caller's completion date, not the elapsed-month input. See coverage.notes.9."
       },
       {
         "kind": "info",
@@ -211,7 +211,7 @@
       },
       {
         "kind": "info",
-        "text": "TERMINATION NOTICE: wood operai art. 91 (2024), wood impiegati art. 86 (2014), stone art. 99 (2024). Levels B, CS, C, D, E and stone 3 to 6 can hold both operai and impiegati: Employment.category selects the ladder. F is operai ONLY (2018 art. 24 p. 19); AS is quadro, A impiegato, stone 1 quadro, stone 2 impiegato and stone 7 operaio. A caller must not present F as an impiegato; a false category could select the wrong notice and INPS rates. The six single-category levels now state their category; null on the other nine does not establish a category. Art. 91 lists AS among ex operai, but classification calls AS a quadro: DECLARED worker-favourable AS two-month art. 91 notice even as quadro, versus treating AS as art. 86 cat. A-B (over ten years 2.5 months, worth EUR 1,208.36 more at AS January 2026 EUR 2,230.81 x 13/24). For an operaio promoted to impiegato, art. 76 p. 66 first pays the former operaio's dismissal treatment and treats the new qualification as a new hiring; for notice, half of previous operaio service counts. The caller must state that effective notice seniority rather than all elapsed service: six operaio years plus four impiegato years = seven effective years, so wood D impiegato notice is 1.5 rather than 2 months; at EUR 1,639.71 monthly, excluding extras, the difference is EUR 819.86 for half a month. Arts. 86 p. 69 and 99 p. 74 allow the PARTY RECEIVING notice to terminate immediately or during notice without paying indemnity for the remainder; do not treat this as the giving party's waiver. The caller reconciles an early recipient release separately and does not report it as unserved notice by the giving party. A (impiegato by classification) uses art. 86.",
+        "text": "TERMINATION NOTICE: wood operai art. 91 (2024), wood impiegati art. 86 (2014), stone art. 99 (2024). Levels B, CS, C, D, E and stone 3 to 6 can hold both operai and impiegati: Employment.category selects the ladder. F is operai ONLY (2018 art. 24 p. 19); AS is quadro, A impiegato, stone 1 quadro, stone 2 impiegato and stone 7 operaio. A caller must not present F as an impiegato; a false category could select the wrong notice and INPS rates. The six single-category levels now state their category; null on the other nine does not establish a category. Art. 91 lists AS among ex operai, but classification calls AS a quadro: DECLARED READING uses the longer art. 86 A-B 2.5 months above ten years rather than always using art. 91's two months (EUR 1,208.36 less at AS January 2026 EUR 2,230.81 x 13/24). For an operaio promoted to impiegato, art. 76 p. 66 first pays the former operaio's dismissal treatment and treats the new qualification as a new hiring; for notice, half of previous operaio service counts. The caller must state that effective notice seniority rather than all elapsed service: six operaio years plus four impiegato years = seven effective years, so wood D impiegato notice is 1.5 months; ten full effective years also receive 1.5 months, not two. Only more than ten years receive two months; at EUR 1,639.71 monthly, excluding extras, wrongly applying two months at ten overpays EUR 819.86. Only wood art. 86 p. 69 allows the PARTY RECEIVING notice to end it early without indemnity for the remainder; stone art. 99 as reprinted in 2024 omits that sentence, so do not import the wood exception. The caller reconciles an early recipient release separately and does not report it as unserved notice by the giving party. DECLARED READING: A is impiegato by classification but also appears in the 2024 art. 91 ex-operai two-month list; use the longer two months for service up to five years, rather than art. 86's 1.5 months, a EUR 1,039.66 difference at January 2026 A base EUR 2,079.31 without extras.",
         "capability": "termination_notice"
       },
       {
@@ -284,6 +284,11 @@
       {
         "kind": "info",
         "text": "GROUP CROSS-CHECK (2014 arts. 26 p. 30, 38 p. 36, 48 pp. 46–47, 55(8) p. 56, 65–66 p. 64, 76 p. 66; 2018 art. 24 pp. 14–19 and art. 56 pp. 4–9): notes 6, 8, 12–16 and 19 now distinguish the wood and stone scales, 2014 versus 2018 rule dates, single versus mixed-category levels, FSBA versus CIGO, 3-decimal steps and the F six-month language-certificate route. Temporary higher duties (art. 26) pay the higher category for their actual duration, not a permanent promotion. Wood art. 65 gives THREE PAID WORKING DAYS for documented grave illness or death within the stated family circle; stone art. 66 p. 64 gives three paid working days PER YEAR and requires registry certification for a cohabitant. Do not copy stone's annual wording into wood or infer unlimited wood leave: caller supplies the qualifying documented dates; no separate statutory leave event is inferred from this note. At wood D January 2026 EUR 1,639.71 monthly, three days on a /26 illustrative daily share preserve EUR 189.20 of salary (not EUR 0 unpaid leave); the clause does not specify /26. Apprentice art. 55(8) caps net apprentice pay at net qualified pay when reduced contributions would make it higher; the caller checks actual net, not just gross percentage. Art. 48(B) grants 15% for eligible second-day worked hours only under its distance and two-day conditions (see travel rule). Art. 76 requires paying the former operaio's termination treatment on promotion to impiegato and using half of prior operaio service for the new notice band. Premiums of arts. 27–30, 46, 53 and 80 have separate work rules and signed-word tests; absence of a clause from the old notes is not evidence that the premium was absent from the agreement."
+      },
+      {
+        "kind": "info",
+        "text": "DECLARED READING for stone art. 34 bis p. 35: 'maggiorazioni spettanti secondo le modalità di cui all'articolo 30 bis' names the flexibility article with a 10% premium, but the garbled sentence also says 'ore di straordinario'; applying the worker-favourable overtime premium of art. 29 bis credits 1.3312 rather than 1.144 bank hours for one 28% weekday hour (EUR 1.75 more at stone level 5, EUR 1,628.71 / 174 in January 2026), and 1.56 rather than 1.144 for a 50% sixth-day hour (EUR 3.89 more).",
+        "capability": "banked_overtime"
       }
     ]
   },
@@ -935,7 +940,7 @@
           }
         ],
         "findings": [
-          "The recipient of notice may end the relationship at once without compensation for unserved notice; this is not the giving party's unilateral waiver. A promoted wood operaio counts half the former operaio service for the impiegato notice band. AS as quadro under the ex-operaio two-month band is declared against 2.5 months under the art. 86 A-B table at over ten years (EUR 1,208.36 on January 2026 AS). Wood D office starts at the half-month; stone 7 has fifteen working days."
+          "Only wood art. 86 allows the notice recipient to end notice early without indemnity for unserved notice; stone art. 99 as reprinted in 2024 does not. A promoted wood operaio counts half the former operaio service for the impiegato notice band. AS quadro's two-month ex-operaio band was compared with art. 86 A-B 2.5 months above ten years (EUR 1,208.36 difference on January 2026 AS); the later worker-favourable reading selects 2.5 months above ten years. Wood D office starts at the half-month; stone 7 has fifteen working days."
         ],
         "outcome": "flagged"
       },
@@ -1538,7 +1543,7 @@
           }
         ],
         "findings": [
-          "DECLARED art. 81 reading: heirs receive the applicable dismissal-band indemnity, not an independent one-month death benefit; art. 81 references statute rather than printing a formula. Alternative is no independently derivable death amount from the signed pages (EUR 0 vs EUR 1,791.84 wood D / EUR 1,875.75 stone 5). Including the thirteenth is declared (wood D EUR 1,791.84 vs EUR 1,654.01 without it). Ordinary probation, disciplinary and apprenticeship exceptions require the caller's actual status; no unconditional notice for those cases."
+          "DECLARED art. 81 reading: heirs receive the applicable dismissal-band indemnity, not an independent one-month death benefit; art. 81 references statute rather than printing a formula. Alternative is no independently derivable death amount from the signed pages (EUR 0 vs EUR 1,791.84 wood D / EUR 1,875.75 stone 5); art. 81 itself applies only to wood, so stone death notice requires an external-law assumption. Including the thirteenth is declared (wood D EUR 1,791.84 vs EUR 1,654.01 without it). Ordinary probation, disciplinary and apprenticeship exceptions require the caller's actual status; no unconditional notice for those cases."
         ],
         "outcome": "corrected",
         "scope": "Art. 81 p. 68 and 2024 arts. 91, 99 pp. 5-6 reread 2026-12-27T18:01:03+01:00"
@@ -2303,6 +2308,24 @@
           "parameters.una_tantum.1.provenance.transformation",
           "work_rules.insured_absence.injury.provenance.transformation"
         ]
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-wood-stone-final-reading",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T19:34:22+01:00: compared the complete changed coverage notes, wood promotion provenance and notice bands and provenance to the supplied signed texts.",
+        "checked": [
+          "coverage.notes",
+          "parameters.seniority_increments.on_promotion",
+          "work_rules.notice"
+        ],
+        "outcome": "corrected",
+        "findings": [
+          "Stone art. 99 in 2024 omits the former receiving-party early release; wood art. 86 retains it. At exactly ten years wood D impiegato has 1.5 months, not two. AS quadro over ten years takes the worker-favourable 2.5 month art. 86 reading; A impiegato with under five years takes the longer two months printed in art. 91. Art. 81 death is wood only; stone death notice is an external-law assumption. Stone bank art. 34 bis references flexibility art. 30 bis but describes overtime: worker-favourable art. 29 bis rates apply. Wood promotion alone preserves step money."
+        ],
+        "sources": []
       }
     ]
   },
@@ -2809,6 +2832,7 @@
             "section": "Art. 45",
             "quote": "In caso di passaggio di categoria il lavoratore manterrà l'importo degli aumenti periodici già maturati."
           },
+          "transformation": "Only wood art. 45 keeps the matured euro amount fixed on promotion, including it in the new category's money ceiling; stone art. 45 bis reprices matured steps at the promoted category's rate through subsector_rules.lapidei.seniority_on_promotion.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -9535,7 +9559,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "81bb9aa1f4e39dfba4392b0caafa0e915f00f3197b8c4857a6c079e469fc588d",
+    "source_hash": "2a5abb20b391adf0e5ab4fe7495d3414f93f7fecd2fdee79ea46b978d9389730",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16250,7 +16274,21 @@
             "resignation",
             "death"
           ],
+          "up_to_months": 120,
           "months": 2
+        },
+        {
+          "levels": [
+            "AS"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation",
+            "death"
+          ],
+          "months": 2,
+          "days": 15,
+          "starts": "first_or_sixteenth"
         },
         {
           "levels": [
@@ -16307,8 +16345,7 @@
             "death"
           ],
           "up_to_months": 60,
-          "months": 1,
-          "days": 15,
+          "months": 2,
           "starts": "first_or_sixteenth"
         },
         {
@@ -16571,7 +16608,7 @@
           "section": "Art. 91 (legno, operai) e art. 99 (lapidei) - Preavviso",
           "quote": "Il licenziamento dell'operaio non in prova e non ai sensi dell'articolo 90 (licenziamento per mancanze) e le dimissioni del lavoratore non in prova potranno aver luogo in qualunque giorno della settimana con un preavviso di:"
         },
-        "transformation": "Renewal of 5 March 2024, art. 91 (wood, operai, p. 5): AS, B and CS 2 months, C, D and E 1 month, F 15 days, on any day; art. 99 (stone, p. 6): levels 1 to 4 2 months, 5 and 6 1 month, 7 15 working days, the impiegati from the middle or the end of the month. CCNL of 2014, art. 86 (wood, impiegati, p. 69), unchanged: A and B 1 1/2, 2, 2 1/2 months up to 5 years, up to 10 and beyond; CS, C, D and E 1, 1 1/2, 2; from the middle or the end of the month. The same terms for either cause. AS takes the 2 months art. 91 names whatever the category; A is impiegato (classification pp. 20-21), stone 1 and 2 impiegati, stone 7 operai; the other levels hold both, so their bands name the category. DECLARED READING of art. 81 p. 68 ('in base alle disposizioni dell'art. 2122 del codice civile'): death gives heirs the applicable dismissal-band notice indemnity, not a fixed one-month death benefit; the alternative is to require external statutory adjudication and pay no separately inferred contractual death notice in this run (EUR 0 instead of EUR 1,791.84 wood D or EUR 1,875.75 stone 5). Applying ordinary notice bands to death and including the thirteenth in the indemnity base (13/12 rather than 12/12) are program readings, not an explicit death-specific formula in art. 81; ordinary probation/disciplinary and apprenticeship termination rules cannot be inferred from death. For D and stone 5 the applicable dismissal band is one month of actual pay with the thirteenth: wood D (EUR 1,639.71 + EUR 14.296 step) x 13/12 = EUR 1,791.84 and stone 5 (EUR 1,718.71 + EUR 12.75 step) x 13/12 = EUR 1,875.75 in January 2026. A worker stating just cause in the termination input receives rather than pays the indemnity on immediate resignation; wood D operaio in January 2026 with one step receives (EUR 1,639.71 + EUR 14.296) x 13/12 = EUR 1,791.84. The agreement does not define grounds for just cause.",
+        "transformation": "Renewal of 5 March 2024, art. 91 (wood, operai, p. 5): AS, B and CS 2 months, C, D and E 1 month, F 15 days, on any day; art. 99 (stone, p. 6): levels 1 to 4 2 months, 5 and 6 1 month, 7 15 working days, the impiegati from the middle or the end of the month. CCNL of 2014, art. 86 (wood, impiegati, p. 69), unchanged: A and B 1 1/2, 2, 2 1/2 months up to 5 years, up to 10 and beyond; CS, C, D and E 1, 1 1/2, 2; from the middle or the end of the month. The same terms for either cause. DECLARED READING: AS quadro takes the longer of art. 91 ex-operai two months and art. 86 A-B 2.5 months above ten years; always using two months costs EUR 1,208.36 at January 2026 AS pay of EUR 2,230.81 x 13/24. DECLARED READING: A is impiegato under classification, but art. 91 also prints A at two months for ex operai; choose its worker-favourable two months for service up to five years over art. 86's 1.5, EUR 1,039.66 more at January 2026 A base EUR 2,079.31 without extras. Stone 1 is quadro, stone 2 impiegato and stone 7 operaio; the other levels hold both, so their bands name the category. DECLARED READING of art. 81 p. 68 ('in base alle disposizioni dell'art. 2122 del codice civile'): death gives heirs the applicable dismissal-band notice indemnity, not a fixed one-month death benefit; the alternative is to require external statutory adjudication and pay no separately inferred contractual death notice in this run (EUR 0 instead of EUR 1,791.84 wood D or EUR 1,875.75 stone 5). Applying ordinary notice bands to death and including the thirteenth in the indemnity base (13/12 rather than 12/12) are program readings, not an explicit death-specific formula in art. 81; ordinary probation/disciplinary and apprenticeship termination rules cannot be inferred from death. For D and stone 5 the applicable dismissal band is one month of actual pay with the thirteenth: wood D (EUR 1,639.71 + EUR 14.296 step) x 13/12 = EUR 1,791.84 and stone 5 (EUR 1,718.71 + EUR 12.75 step) x 13/12 = EUR 1,875.75 in January 2026 only as an explicit external-law assumption: art. 81 is under wood alone, and stone art. 99 does not grant a death-specific payment. The alternative without that assumption is EUR 0 stone death notice. Stone art. 99 of 2024 omits the former sentence authorizing the notice recipient to end notice early without indemnity; do not apply the wood art. 86 waiver to stone. A worker stating just cause in the termination input receives rather than pays the indemnity on immediate resignation; wood D operaio in January 2026 with one step receives (EUR 1,639.71 + EUR 14.296) x 13/12 = EUR 1,791.84. The agreement does not define grounds for just cause.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
