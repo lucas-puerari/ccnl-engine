@@ -58,7 +58,7 @@ class CommissionGuarantee(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    share: Decimal = Field(gt=Decimal(1), le=Decimal(2))
+    share: Decimal = Field(ge=Decimal(1), le=Decimal(2))
     provenance: RuleProvenance
 
 
