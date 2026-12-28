@@ -32,7 +32,7 @@ api -> application -> service -> domain
   [Dependency tiers](architecture-contract.md#dependency-tiers)); cycles
   inside a tier are allowed. `scripts/architecture/check.py` enforces
   the tiers, with the upward imports the contract lists by module, and the
-  300-line limit of a module against a shrink-only baseline; `make check`
+  500-line limit of a module against a shrink-only baseline; `make check`
   and CI run it.
 - `ccnl_engine.version`, which holds the engine and bundle versions, and
   the bundle series in `bundle/facade.py` are metadata: any layer except `domain` may import them. A package
