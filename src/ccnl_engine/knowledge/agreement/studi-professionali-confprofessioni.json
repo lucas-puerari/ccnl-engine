@@ -4203,7 +4203,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "579741c71fae6c15253c7e2391e974d12d1adb5c7ec167e8bcbfd8015919d3e0",
+    "source_hash": "b8ff7400b44b2beadd96686091c9637e4f3944246e435389dda1444a60e57537",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4376,7 +4376,7 @@
               "section": "Art. 95 - Maggiorazione del lavoro straordinario festivo e notturno",
               "quote": "- 30% (trenta per cento) per le ore di lavoro prestate la notte, intendendosi per tali quelle effettuato dalle"
             },
-            "transformation": "30% for overtime hours worked at night (22:00-06:00); ordinary night work is left to second-level bargaining (Art. 93).",
+            "transformation": "30% for overtime hours worked at night (22:00-06:00). Before 4 December 2026 ordinary night work was left to second-level bargaining (Art. 93); from that day art. 95 bis gives ordinary night work its own national 30% premium.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -4432,6 +4432,50 @@
               "review_id": "2026-10-13-ai-production"
             }
           }
+        },
+        {
+          "code": "OT_DOMENICA_2026",
+          "description": "Sunday overtime from signing, including night Sunday at the higher single premium",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2026-12-04",
+                "valid_until": null,
+                "value": "0.30",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "studi-professionali-renewal-2026-12-04",
+                      "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                      "kind": "associazione",
+                      "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                      "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                    },
+                    "page": "12",
+                    "section": "Art. 95 - Lavoro straordinario; art. 95 bis c. 3",
+                    "quote": "30% (trenta per cento) per le ore di lavoro straordinario prestate nei giorni festivi e nelle domeniche [...] Le maggiorazioni di cui ai commi 1 e 2 non sono cumulabili tra loro né con quelle previste dall’art. 95 per il lavoro straordinario: in caso di concorso si applica il trattamento di misura più elevata."
+                  },
+                  "transformation": "From signature, Sunday overtime, including night Sunday, earns one 30% premium; before signing the rest-day rule STUDI_RIPOSO remains unchanged. Never add the night or ordinary-Sunday premiums.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T20:21:30+01:00",
+                    "verification_status": "verified",
+                    "effective_from": "2026-12-04",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T20:21:30+01:00",
+                    "review_id": "2026-12-28-ai-studi-sunday-overtime"
+                  }
+                }
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday",
+            "night_sunday"
+          ]
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
@@ -8322,6 +8366,25 @@
         ],
         "findings": [
           "Certified intensive support and direct attribution: 360 days of protection, 100% employer integration through day 300 only. Page 14 and page 20 last lines are cut on the images and were read in the OCR; no missing number was inferred."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-sunday-overtime",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "At 20:24 CET compared redacted p. 12 arts. 95 and 95 bis against the new Sunday overtime band; 4 December transition on p. 20.",
+        "checked": [],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "Sunday overtime takes 30% from signing; night Sunday overtime takes one premium, not two. Earlier rest-day band remains unchanged."
         ]
       }
     ],

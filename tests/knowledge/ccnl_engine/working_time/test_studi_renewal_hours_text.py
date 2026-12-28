@@ -6,6 +6,10 @@ Level 3 in December has the 1,726.37 minimum and two 22.00 scatti:
 Eight ordinary night or Sunday hours have 8 * 1,770.37/170 * .30 =
 24.99 premium; night on Sunday gets one premium, not two. The 50%
 omitted night/holiday overtime band still gives 31.24 for two hours.
+Art. 95 on p. 12 says "nei giorni festivi e nelle domeniche": Sunday
+6 December has 1,770.37/170 * 1.30 = EUR 13.54 for one overtime
+hour; the old weekly-rest premium was 30% under STUDI_RIPOSO.
+At night on Sunday art. 95 bis c. 3 applies the higher premium once.
 """
 
 from __future__ import annotations
@@ -53,6 +57,12 @@ def test_weekday_overtime_on_either_side_of_signature() -> None:
     assert _run(
         OvertimeEvent(date(2026, 12, 4), Decimal(2), kind=OvertimeKind.NIGHT_HOLIDAY)
     ) == Decimal("31.24")
+
+
+def test_sunday_overtime_includes_night_without_stacking() -> None:
+    """Sunday overtime first receives art. 95's single 30% at signing."""
+    for kind in (OvertimeKind.SUNDAY, OvertimeKind.NIGHT_SUNDAY):
+        assert _run(OvertimeEvent(date(2026, 12, 6), Decimal(1), kind=kind)) == Decimal("13.54")
 
 
 def test_ordinary_night_and_sunday_start_at_signature() -> None:
