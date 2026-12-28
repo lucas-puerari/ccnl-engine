@@ -324,7 +324,7 @@
       },
       {
         "kind": "info",
-        "text": "Certified illness directly attributable to an intensive-support disability keeps the job for 360 days, with employer integration to 100% only through day 300; days 301-360 have no employer top-up. From 4 December 2026 art. 120 c. 2 also protects for 270 days a serious chronic, degenerative or worsening illness needing documented continuous or life-saving therapy (a), an illness certified under the safeguard clause (b), and certified intensive-support disability without direct attribution (c): the caller marks these with SicknessEpisode.serious_illness. A generic certified-disability role alone does not qualify for the 360 protected or 300 paid days, which need direct attribution; job protection is for workers not on probation (non in prova). Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+        "text": "Certified illness directly attributable to an intensive-support disability keeps the job for 360 days, with employer integration to 100% only through day 300; days 301-360 have no employer top-up. From 4 December 2026 art. 120 c. 2 also protects for 270 days the listed illnesses, transplants and any other illness of particular gravity ('anche di natura cronica, degenerativa o ingravescente') needing documented continuous or life-saving therapy (a), an illness certified under the safeguard clause (b), and certified intensive-support disability without direct attribution (c): the caller marks these with SicknessEpisode.serious_illness. A generic certified-disability role alone does not qualify for the 360 protected or 300 paid days, which need direct attribution; job protection is for workers not on probation (non in prova). Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
         "provenance": {
           "status": "verified",
           "location": {
@@ -4208,7 +4208,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "88558ad029148865312c764f3e29f2cc1e88fe6a67b08634ef3f61687ebc3a93",
+    "source_hash": "305ed73c9cebfca2948923c434eaf33bb2e5bfab15d3cba9129dca1154b0ff55",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4440,7 +4440,7 @@
         },
         {
           "code": "OT_DOMENICA_2026",
-          "description": "Sunday overtime from signing, including night Sunday at the higher single premium",
+          "description": "Sunday overtime from signing",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -4464,10 +4464,10 @@
                       "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
                     },
                     "page": "12",
-                    "section": "Art. 95 - Lavoro straordinario; art. 95 bis c. 3",
-                    "quote": "30% (trenta per cento) per le ore di lavoro straordinario prestate nei giorni festivi e nelle domeniche [...] Le maggiorazioni di cui ai commi 1 e 2 non sono cumulabili tra loro né con quelle previste dall’art. 95 per il lavoro straordinario: in caso di concorso si applica il trattamento di misura più elevata."
+                    "section": "Art. 95 - Lavoro straordinario",
+                    "quote": "30% (trenta per cento) per le ore di lavoro straordinario prestate nei giorni festivi e nelle domeniche"
                   },
-                  "transformation": "From signature, Sunday overtime, including night Sunday, earns one 30% premium; before signing the rest-day rule STUDI_RIPOSO remains unchanged. Never add the night or ordinary-Sunday premiums.",
+                  "transformation": "From 4 December 2026 daytime Sunday overtime earns 30% (art. 95), never stacked with the ordinary Sunday premium of art. 95 bis; before that date the rest-day rule STUDI_RIPOSO is unchanged. Night overtime on a Sunday is OT_NOTTURNO_DOMENICA_2026.",
                   "extraction": {
                     "method": "ai",
                     "model": "gpt-6-sol",
@@ -4483,7 +4483,80 @@
             ]
           },
           "applies_to_kinds": [
-            "sunday",
+            "sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "studi-professionali-renewal-2026-12-04",
+                "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+              },
+              "page": "12",
+              "section": "Art. 95",
+              "quote": "30% (trenta per cento) per le ore di lavoro straordinario prestate nei giorni festivi e nelle domeniche"
+            },
+            "transformation": "From 4 December 2026 daytime Sunday overtime earns 30% (art. 95), never stacked with the ordinary Sunday premium of art. 95 bis; before that date the rest-day rule STUDI_RIPOSO is unchanged. Night overtime on a Sunday is OT_NOTTURNO_DOMENICA_2026.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T20:24:13+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T20:24:13+01:00",
+              "effective_from": "2026-12-04",
+              "review_id": "2026-12-28-ai-studi-sunday-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_DOMENICA_2026",
+          "description": "Night overtime on a Sunday from signing",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-01",
+                "valid_until": "2026-12-04",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-04",
+                "valid_until": null,
+                "value": "0.50",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "studi-professionali-renewal-2026-12-04",
+                      "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                      "kind": "associazione",
+                      "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                      "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                    },
+                    "page": "12",
+                    "section": "Art. 95 - Lavoro straordinario",
+                    "quote": "30% (trenta per cento) per le ore di lavoro straordinario prestate nei giorni festivi e nelle domeniche"
+                  },
+                  "transformation": "DECLARED READING: from 4 December 2026 art. 95 puts Sundays beside the holidays ('nei giorni festivi e nelle domeniche') and leaves unchanged the 50% of 'lavoro straordinario notturno festivo' (text of April 2026, art. 95): night overtime on a Sunday is paid at that 50%, one premium, the text being open and this reading better for the worker. The other reading keeps 30%, because the 50% names the holidays alone: EUR 2.08 less an hour at level 3 (1,770.37 / 170 x 20%).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T20:21:30+01:00",
+                    "verification_status": "verified",
+                    "effective_from": "2026-12-04",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T20:21:30+01:00",
+                    "review_id": "2026-12-28-ai-studi-sunday-overtime"
+                  }
+                }
+              }
+            ]
+          },
+          "applies_to_kinds": [
             "night_sunday"
           ],
           "provenance": {
@@ -4497,10 +4570,10 @@
                 "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
               },
               "page": "12",
-              "section": "Art. 95; art. 95 bis c. 3",
-              "quote": "30% (trenta per cento) per le ore di lavoro straordinario prestate nei giorni festivi e nelle domeniche [...] in caso di concorso si applica il trattamento di misura più elevata."
+              "section": "Art. 95",
+              "quote": "30% (trenta per cento) per le ore di lavoro straordinario prestate nei giorni festivi e nelle domeniche"
             },
-            "transformation": "From 4 December 2026 apply one 30% premium to Sunday overtime, including night Sunday, never stack it with the ordinary Sunday or night supplement.",
+            "transformation": "DECLARED READING: from 4 December 2026 art. 95 puts Sundays beside the holidays ('nei giorni festivi e nelle domeniche') and leaves unchanged the 50% of 'lavoro straordinario notturno festivo' (text of April 2026, art. 95): night overtime on a Sunday is paid at that 50%, one premium, the text being open and this reading better for the worker. The other reading keeps 30%, because the 50% names the holidays alone: EUR 2.08 less an hour at level 3 (1,770.37 / 170 x 20%).",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -5686,7 +5759,7 @@
             "section": "Articolo 113, Congedo di maternità/paternità",
             "quote": "Per gli eventi verificatisi a partire dal 1° gennaio 2025 l'indennità di maternità corrisposta dall'INPS per i periodi previsti dall'art. 16 d.lgs. n. 151/2001 verrà integrata dal datore di lavoro in modo da raggiungere il 90% della retribuzione mensile lorda cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto, salvo che l'indennità economica dell'INPS non raggiunga un importo superiore."
           },
-          "transformation": "90% of the gross monthly pay for the whole compulsory leave, less the whole INPS indemnity of the month. The text does not say whether the ratei of the 13th and 14th inside the indemnity count: they do, a decision of the maintainer of 2026-12-24 for every CCNL that is silent. Before 4 December 2026, INPS gives 93.3% of the pay in a 30-day month (80% x 14/12), so nothing is due under the old 90% target. From 4 December 2026 the target is 100% (art. 113, p. 13), so with the ratei counted the employer owes about 6.7%: EUR 118.02 for level 3 on EUR 1,770.37 and INPS EUR 1,652.35. The employer also tops up a month of 28 days, or a base lowered by an incomplete month before the leave. The other reading, the ratei left out, would add 10% of the pay in a month of 30 days. The father in the place of the mother has 'le stesse modalità e integrazioni sopra previste per la madre'. The holiday of the leave is art. 110 c. 8.",
+          "transformation": "90% of the gross monthly pay for the whole compulsory leave, less the whole INPS indemnity of the month. The text does not say whether the ratei of the 13th and 14th inside the indemnity count: they do, a decision of the maintainer of 2026-12-24 for every CCNL that is silent. Before 4 December 2026, INPS gives 93.3% of the pay in a 30-day month (80% x 14/12), so nothing is due under the old 90% target. From 4 December 2026 the target is 100% (art. 113, p. 13), so with the ratei counted the employer owes about 6.7%: EUR 118.02 for level 3 on EUR 1,770.37 and INPS EUR 1,652.35. The employer also tops up a month of 28 days, or a base lowered by an incomplete month before the leave. The other reading, the ratei left out, would have the employer pay 10% of a month of 30 days under the 90% target and 20% from 4 December 2026 (EUR 354.07 at level 3 in place of EUR 118.02). The father in the place of the mother has 'le stesse modalità e integrazioni sopra previste per la madre'. The holiday of the leave is art. 110 c. 8.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -8438,6 +8511,31 @@
         ],
         "findings": [
           "Sunday overtime takes 30% from signing; night Sunday overtime takes one premium, not two. Earlier rest-day band remains unchanged."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-night-sunday",
+        "date": "2026-12-28",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Night overtime on a Sunday moved from 30% to the 50% of the festive night, after the second reading showed the text open; the notes of the maternity ratei and of the serious illnesses reworded.",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands[OT_NOTTURNO_DOMENICA_2026]",
+          "work_rules.insured_absence.maternity",
+          "coverage.notes.31",
+          "census.renewal_bereavement_assembly",
+          "census.renewal_overtime_sunday"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "Art. 95 names 'giorni festivi' and 'domeniche' side by side and leaves the 50% of the 'notturno festivo' as it was: EUR 15.62 an hour at level 3 on a Sunday night, EUR 13.54 under the other reading."
         ]
       },
       {

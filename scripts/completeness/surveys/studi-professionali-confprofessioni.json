@@ -1463,6 +1463,17 @@
       ]
     },
     {
+      "id": "overtime",
+      "variant": "sunday_from_signing",
+      "clause": "Art. 95",
+      "text": 2,
+      "page": 12,
+      "quote": "30% (trenta per cento) per le ore di lavoro straordinario prestate nei giorni festivi e nelle domeniche",
+      "requirement_ids": [
+        "renewal_overtime_sunday"
+      ]
+    },
+    {
       "id": "night_shift",
       "variant": "ordinary_night",
       "clause": "Art. 95 bis",

@@ -1700,11 +1700,11 @@
         "section": "Arts. 102, 109, 19 bis"
       },
       "discriminant": "competence date, event date and employment facts",
-      "rule": "coverage.notes.34",
+      "rule": "coverage.notes.33",
       "calculation": "paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "From 4 December 2026 arts. 102 and 109 (p. 13) pay exam days and the two working days before; Annex C art. 10 (p. 19) grants 12 annual paid assembly hours only in units normally employing more than 15 people, including meetings outside working hours. Absences during working hours remain in monthly salary; caller checks entitlement and separate pay for outside-hours assemblies.",
+      "remediation": "Arts. 102, 109 and 19 bis (p. 13), Annex C art. 10 (p. 19): three working days for a bereavement up to the third degree, within seven days, two events a calendar year; the days of the exams and the two working days before; 12 yearly hours of assembly in units above 15 employees and one more hour on violence. They leave the monthly pay whole: no line of their own. The caller checks the limits and states the pay of an assembly held outside the working hours.",
       "links": {}
     },
     {
@@ -1885,6 +1885,24 @@
       "links": {}
     },
     {
+      "id": "renewal_overtime_sunday",
+      "institute": "overtime",
+      "variant": "sunday_from_signing",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 95"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_studi_renewal_hours_text.py::test_sunday_overtime_by_day_and_at_night"
+      ],
+      "remediation": "Art. 95 (p. 12): 30% by day on a Sunday from 4 December 2026; at night the 50% of the festive night, a declared reading (EUR 2.08 an hour at level 3 over the 30%).",
+      "links": {}
+    },
+    {
       "id": "renewal_overtime_weekday",
       "institute": "overtime",
       "variant": "weekday_from_signing",
@@ -1946,7 +1964,7 @@
         "section": "Art. 149"
       },
       "discriminant": "competence date, event date and employment facts",
-      "rule": "coverage.notes.33",
+      "rule": "coverage.notes.32",
       "calculation": "tfr",
       "state": "not_applicable",
       "scenarios": [],

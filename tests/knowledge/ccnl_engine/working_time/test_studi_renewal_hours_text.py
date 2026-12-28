@@ -9,7 +9,8 @@ omitted night/holiday overtime band still gives 31.24 for two hours.
 Art. 95 on p. 12 says "nei giorni festivi e nelle domeniche": Sunday
 6 December has 1,770.37/170 * 1.30 = EUR 13.54 for one overtime
 hour; the old weekly-rest premium was 30% under STUDI_RIPOSO.
-At night on Sunday art. 95 bis c. 3 applies the higher premium once.
+At night on Sunday the festive night's 50% applies, 1,770.37/170 * 1.50 =
+15.62, one premium: Sundays stand beside the holidays in the new art. 95.
 """
 
 from __future__ import annotations
@@ -59,12 +60,14 @@ def test_weekday_overtime_on_either_side_of_signature() -> None:
     ) == Decimal("31.24")
 
 
-def test_sunday_overtime_includes_night_without_stacking() -> None:
-    """Sunday overtime first receives art. 95's single 30% at signing."""
-    for kind in (OvertimeKind.SUNDAY, OvertimeKind.NIGHT_SUNDAY):
-        assert _run(OvertimeEvent(date(2026, 12, 6), Decimal(1), kind=kind)) == Decimal(
-            "13.54"
-        )
+def test_sunday_overtime_by_day_and_at_night() -> None:
+    """At 30% the hour is 13.54; at the 50% of a festive night it is 15.62."""
+    for kind, paid in (
+        (OvertimeKind.SUNDAY, "13.54"),
+        (OvertimeKind.NIGHT_SUNDAY, "15.62"),
+    ):
+        event = OvertimeEvent(date(2026, 12, 6), Decimal(1), kind=kind)
+        assert _run(event) == Decimal(paid)
 
 
 def test_ordinary_night_and_sunday_start_at_signature() -> None:
