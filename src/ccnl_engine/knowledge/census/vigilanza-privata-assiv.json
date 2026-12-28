@@ -758,7 +758,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_assiv_level_progression_text.py::test_the_guard_advances_after_eighteen_months[sixth-promoted]",
         "tests/knowledge/ccnl_engine/compensation/test_assiv_level_progression_text.py::test_the_guard_advances_after_eighteen_months[fifth-promoted]"
       ],
-      "remediation": "Prior classification rules for workers hired before 8 April 2013 are not supplied; caller must state their current level.",
+      "remediation": "Pre-8 April 2013 cohort excluded: previous progression rules absent; ordinary levels 5 and 6 auto-transition, so protected level 5/6 remains open.",
       "origin": "text",
       "links": {
         "limitations": [],
