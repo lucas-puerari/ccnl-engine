@@ -20,6 +20,7 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import (
     Apprentice,
     ApprenticeshipProgramme,
@@ -120,6 +121,31 @@ def test_short_practical_placement_halves() -> None:
             hours=_HOURS,
         ),
     ) == Decimal("745.52")
+
+
+def test_named_track_cannot_override_the_contract_cohort() -> None:
+    """The transitional paragraph 2 bars old pay on a newly signed contract."""
+    with pytest.raises(InvalidInputError):
+        _pay(
+            "5",
+            date(2026, 12, 4),
+            Apprentice(
+                0,
+                track="qualifica_diploma",
+                programme=ApprenticeshipProgramme.FIRST_LEVEL,
+            ),
+        )
+    with pytest.raises(InvalidInputError):
+        _pay(
+            "5",
+            date(2026, 12, 3),
+            Apprentice(
+                0,
+                track="qualifica_diploma_2026",
+                programme=ApprenticeshipProgramme.FIRST_LEVEL,
+                hours=_HOURS,
+            ),
+        )
 
 
 def test_unnamed_professionalising_is_unchanged_across_signature() -> None:
