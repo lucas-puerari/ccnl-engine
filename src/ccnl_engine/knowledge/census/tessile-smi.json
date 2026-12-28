@@ -139,9 +139,11 @@
       "discriminant": "operai_accrual",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement one twelfth for each >= two weeks including protected absences and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_end_text.py::test_a_leaver_is_paid_the_ferie_of_the_month"
+      ],
+      "remediation": "One complete month credits 20/12 days; a 14-day fraction and protected absences still need a boundary test."
     },
     {
       "id": "annual_leave_operai_end_unused",
@@ -338,9 +340,20 @@
       "discriminant": "levels_2026_2027",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#levels[].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains the 2026/2027 ERN for levels 1-8 incl 2S/3S; no collected test covers the full table."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[1-1469.68-1560.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[2-1760.02-1803.70]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[2S-1799.17-1843.81]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[3-1853.17-1899.25]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[3S-1894.94-1941.98]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[4-1938.95-1986.95]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[5-2037.96-2088.36]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[6-2175.37-2229.13]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[7-2318.50-2376.10]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_ern_table_text.py::test_the_signed_ern_table[8-2457.72-2518.68]"
+      ],
+      "remediation": "All 10 ERN levels tested for March 2026 and 2027; November and December 2024 columns not covered by this test."
     },
     {
       "id": "base_salary_quadri_function_51_65",
@@ -1092,9 +1105,11 @@
       "discriminant": "elastic_extra_24",
       "rule": "ccnl/tessile-smi:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 24 percent increased hours and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_part_time_text.py::test_four_hours_of_a_part_time[elastic-increase-24]"
+      ],
+      "remediation": "Four hours tested in March 2026; no test covers the 40-hour weekly ceiling or elastic 50% increase limit."
     },
     {
       "id": "part_time_elastic_schedule_15",
@@ -1107,9 +1122,11 @@
       "discriminant": "elastic_schedule_15",
       "rule": "ccnl/tessile-smi:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 15 percent scheduling change and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_part_time_text.py::test_four_hours_of_a_part_time[elastic-placement-15]"
+      ],
+      "remediation": "Four hours tested in March 2026; no test covers the 40-hour weekly ceiling or elastic 50% increase limit."
     },
     {
       "id": "part_time_supplementary_24",
@@ -1122,9 +1139,11 @@
       "discriminant": "supplementary_24",
       "rule": "ccnl/tessile-smi:part_time",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 24 percent supplementary hours and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_part_time_text.py::test_four_hours_of_a_part_time[supplementary-24]"
+      ],
+      "remediation": "Four hours tested in March 2026; no test covers the 40-hour weekly ceiling or elastic 50% increase limit."
     },
     {
       "id": "pension_fund_premorienza",

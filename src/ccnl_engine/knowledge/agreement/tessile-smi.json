@@ -2131,7 +2131,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "3f97fcdecde05d182aca1147b2b1bf9ebf854e71f902364007bde3d746aeff60",
+    "source_hash": "eabcc963d3ef6aeaadc2634dedfe78c397591e015bafd3b3ee346a4208afb88f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2435,6 +2435,132 @@
               "review_id": "2026-12-23-ai-tessile-smi-sunday-rest"
             },
             "note": "The Sunday of who rests on another day is festive work: art. 39 (PDF p. 58) 'È considerato lavoro festivo quello prestato nelle giornate domenicali e festive', with no exception. Not modelled: the 67% and 72% of the half hour of the workers in teams, and the 38% of the workers of discontinuous work (PDF p. 91)."
+          }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Part-time supplementare, art. 40 C",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0.24"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "61",
+              "section": "Art. 40 C",
+              "quote": "Le eventuali ore di lavoro supplementare prestate saranno compensate con la quota oraria di retribuzione diretta, maggiorata forfettariamente nella misura del 24% per comprendervi l’incidenza e i riflessi degli istituti indiretti e differiti."
+            },
+            "transformation": "Pay supplementare hours at the direct hourly rate with a 0.24 flat premium; placement pays premium only.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T15:24:13+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:24:13+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Part-time elastica_collocazione, art. 40 C",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-11-11",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-src-58c099d2",
+                "title": "tessile-smi: renewal-2024.pdf",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "13",
+              "section": "Art. 40 C",
+              "quote": "15% nei casi di variazione della collocazione temporale della prestazione;"
+            },
+            "transformation": "Pay elastica_collocazione hours at the direct hourly rate with a 0.15 flat premium; placement pays premium only.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T15:24:13+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:24:13+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO",
+          "description": "Part-time elastica_aumento, art. 40 C",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-11-11",
+                "valid_until": null,
+                "value": "0.24"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-src-58c099d2",
+                "title": "tessile-smi: renewal-2024.pdf",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "13",
+              "section": "Art. 40 C",
+              "quote": "24% nei casi di variazione in aumento della prestazione lavorativa."
+            },
+            "transformation": "Pay elastica_aumento hours at the direct hourly rate with a 0.24 flat premium; placement pays premium only.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T15:24:13+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:24:13+01:00",
+              "verification_status": "verified"
+            }
           }
         }
       ],
@@ -4588,6 +4714,71 @@
         ],
         "findings": [
           "Art. 65: \"I permessi retribuiti potranno essere richiesti per un massimo di 150 ore pro-capite ogni anno.\" The employer pool is six hours per employee a year. No rule enforces either pool; census remains absent."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-part-time-rows",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "15:24 CET, compared signed text with part-time calculation and census scenarios.",
+        "independence": "same_process",
+        "checked": [
+          "census.part_time_supplementary_24",
+          "census.part_time_elastic_schedule_15",
+          "census.part_time_elastic_extra_24"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "2022 PDF p. 61 sets supplementary at 24% and elastic placement at 15%; renewal p. 13 keeps placement at 15% and increases added elastic hours to 24%."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-ERN-rows",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "15:24 CET, compared signed text with ERN calculation and census scenarios.",
+        "independence": "same_process",
+        "checked": [
+          "census.base_salary_levels_2026_2027"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "Renewal PDF p. 37 prints the ten 2026 and 2027 ERN entries; all agree with the signed table."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-ferie-rows",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "15:24 CET, compared signed text with ferie calculation and census scenarios.",
+        "independence": "same_process",
+        "checked": [
+          "census.annual_leave_operai_accrual"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "2022 PDF pp. 96-97 pays 20/12 days for one whole month on exit; the 14-day boundary remains open."
         ]
       }
     ]
