@@ -2925,6 +2925,49 @@
           "The insurer Christmas rateo is counted in the sickness top-up, while the Christmas accrual remains whole; existing sickness and justified-absence coverage already records this distinction.",
           "The 2018 title reduction, SME three-year limit, net cap and qualification credit have collected wage scenarios. The earlier four-month SME limit is superseded. The eighty-hour average is already excluded as a training-delivery duty without an additional payslip amount."
         ]
+      },
+      {
+        "id": "2026-12-28-ai-wood-stone-eight-perimeter",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 signed CCNL arts. 30, 35, 38, 41, 43, 48, 55 and 56 pp. 33-60; 2018 renewal art. 30 p. 11 and art. 56 p. 5",
+        "checked": [
+          "work_rules.time_supplements.role_overtime_bands",
+          "work_rules.travel_allowance.daily_share.second_day_hour_rate",
+          "work_rules.sunday_holidays.holidays",
+          "work_rules.leave_rules.ferie_accrual",
+          "work_rules.subsector_rules.legno.home_work",
+          "census.annual_leave_first_year",
+          "census.base_salary_wood_definitions",
+          "census.holiday_schedule_patron",
+          "census.overtime_wood_discontinuous",
+          "census.piecework_home_full_tariff",
+          "census.travel_wood_two_day_work",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.role_week"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/cannata/LAPIDEI/2014_CcnlLegnoLapideiArtigiani.pdf",
+            "sha256": "d5b66672860a63bf6e51adacccf6030ea09ddabaa88fc036f08bbb3bfcbbd6ef"
+          },
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2014/10/CCNL-Legno-Lapidei-Artigiani-25.03.14.pdf",
+            "sha256": "6e40ca166cb3acb734bc103bf1692e60c4ca97344138d20dba07d66d59b3de30"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          }
+        ],
+        "findings": [
+          "The 2018 flexible-hours bands and credited apprentice semester already supersede or cover the cited 2014 wording.",
+          "The existing holiday list, first-year leave accrual, wage elements and employer-attested home tariff require separate clause coverage.",
+          "Discontinuous weekday overtime follows the fifty-hour or resident sixty-hour role week; eligible second-day mission work adds its hourly premium to the overnight allowance."
+        ]
       }
     ]
   },
@@ -10230,7 +10273,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "af6300f1ba33ca6b741ece3588b6e68c82652be167b7e3af1aef07d6f2d68873",
+    "source_hash": "243e3d9e1ac95659018cddd5a47dbf5f0e82857238bd3e517a2f12ec6e480fbe",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11583,6 +11626,137 @@
             "verified_by": "gpt-6-sol",
             "verified_at": "2026-12-27T13:33:53+01:00",
             "verification_status": "verified"
+          }
+        },
+        "resident_role": "discontinuo_legno_con_alloggio"
+      },
+      "role_overtime_bands": [
+        {
+          "code": "OT_DISCONTINUO_LEGNO_AFTER_50",
+          "description": "Discontinuous wood weekday work beyond the fifty-hour normal week",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-25",
+                "value": "0.28",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-f060-83",
+                "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+              },
+              "page": "36",
+              "section": "Art. 38",
+              "quote": "Le ore di lavoro prestate oltre l'orario settimanale suindicato sono considerate straordinarie e retribuite con una maggiorazione del 28% sulla retribuzione globale di fatto."
+            },
+            "transformation": "The employer states the discontinuous role and hours past the fifty-hour week; the role's 28% replaces the ordinary wood weekday tiers.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2014-03-25",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+            }
+          },
+          "subsectors": [
+            "legno",
+            "legno_pmi"
+          ],
+          "hour_threshold_per_week": 50,
+          "role": "discontinuo_legno"
+        },
+        {
+          "code": "OT_DISCONTINUO_LEGNO_AFTER_60",
+          "description": "Resident discontinuous wood weekday work beyond the sixty-hour normal week",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-25",
+                "value": "0.28",
+                "provenance": null,
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-f060-83",
+                "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+              },
+              "page": "36",
+              "section": "Art. 38",
+              "quote": "Le ore di lavoro prestate oltre l'orario settimanale suindicato sono considerate straordinarie e retribuite con una maggiorazione del 28% sulla retribuzione globale di fatto."
+            },
+            "transformation": "The employer attests residence at the workplace and states the sixty-hour ordinary week. The special 28% replaces the ordinary wood weekday tiers above sixty hours.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-04T00:00:00Z",
+              "effective_from": "2014-03-25",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-04T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-04-ai-legno-lapidei-artigianato-art29"
+            }
+          },
+          "subsectors": [
+            "legno",
+            "legno_pmi"
+          ],
+          "hour_threshold_per_week": 60,
+          "role": "discontinuo_legno_con_alloggio"
+        }
+      ],
+      "individual_elements": {
+        "in_hourly_base": "included",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+              "title": "CCNL Area Legno-Lapidei, 25 March 2014",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+              "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+            },
+            "page": "37-38",
+            "section": "Art. 43, retribuzione",
+            "quote": "per retribuzione normale si intende la retribuzione globale di fatto."
+          },
+          "transformation": "The individual monthly element belongs to the factual hourly base for the hour and its premium; the caller attests its amount.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T14:04:46.090897+01:00",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T14:04:46.090897+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-wood-stone-leave-end"
           }
         }
       }
@@ -17080,7 +17254,8 @@
         "base": "pay",
         "divisor": "26",
         "day_trip_hour_rate": "0.15",
-        "day_trip_hour_divisor": "174"
+        "day_trip_hour_divisor": "174",
+        "second_day_hour_rate": "0.15"
       },
       "long_mission_discount": "0.25",
       "travel_hours_share": "1",
@@ -17099,7 +17274,7 @@
           "section": "Art. 48 lett. A e B (Settore Legno, Arredamento, Mobili)",
           "quote": "A) Trasferte che si esauriscono nell'arco della giornata [...] 3) una indennità pari al 100% della retribuzione normale (minimo tabellare più contingenza, più eventuale terzo elemento) per le ore di viaggio effettivamente compiute dal lavoratore per recarsi sul luogo del lavoro, detratto il tempo che sarebbe stato necessario per accedere allo stabilimento [...] 4) una indennità del 15% per le ore di lavoro effettivamente prestate. [...] B) Trasferte che non si esauriscono nell'arco della giornata [...] d) una indennità di trasferta pari al 20% della retribuzione giornaliera. Nel caso in cui il lavoratore venga inviato in missione fuori sede, per incarichi che richiedono la sua permanenza con pernottamento fuori della normale residenza per periodi superiori ad un mese, l'indennità verrà ridotta al 15%."
         },
-        "transformation": "A day trip (no overnight stay) pays 15% of the hourly pay (monthly over the 174 hours of the tables, art. 44) for each hour worked; a firm that installs its products outside pays none, stated as worked_hours 0. A trasferta with an overnight stay pays 20% of the daily pay (monthly over 26, the text names no divisor), 15% (a quarter less) past a month away. For day trips art. 48(A)(3) pays actual outbound and return travel time at 100% of retribuzione normale (minimum plus contingenza plus any third element), less the usual commute time for access to the plant; caller supplies net payable travel hours after that deduction, not gross travel hours, and must supply any excluded third element separately. The existing hourly minimum is the amount when no separate third element is documented. For an overnight trip protracted beyond the first day by excessive distance and ending on day two, art. 48(B) gives 15% for work actually performed on the second day (not every second day of any trip); the overnight daily-share calculation does not derive this work premium, so caller must reconcile 15% of eligible second-day worked hours separately; do not relabel an overnight stay as a day trip. Three paid days of leave may be requested after three months away; not automatic travel allowance. The text does not take the allowance out of the pay, so it enters the TFR (art. 2120 c.c.): declared inclusion reading, since no TFR treatment is specified. Meals are refunded or paid by a territorial allowance.",
+        "transformation": "A day trip (no overnight stay) pays 15% of the hourly pay (monthly over the 174 hours of the tables, art. 44) for each hour worked; a firm that installs its products outside pays none, stated as worked_hours 0. A trasferta with an overnight stay pays 20% of the daily pay (monthly over 26, the text names no divisor), 15% (a quarter less) past a month away. For day trips art. 48(A)(3) pays actual outbound and return travel time at 100% of retribuzione normale (minimum plus contingenza plus any third element), less the usual commute time for access to the plant; caller supplies net payable travel hours after that deduction, not gross travel hours, and must supply any excluded third element separately. The existing hourly minimum is the amount when no separate third element is documented. For an overnight trip protracted beyond the first day by excessive distance and ending on day two, art. 48(B) gives 15% for work actually performed on the second day (not every second day of any trip); the overnight daily-share calculation does not derive this work premium, so caller must reconcile 15% of eligible second-day worked hours separately; do not relabel an overnight stay as a day trip. Three paid days of leave may be requested after three months away; not automatic travel allowance. The text does not take the allowance out of the pay, so it enters the TFR (art. 2120 c.c.): declared inclusion reading, since no TFR treatment is specified. Meals are refunded or paid by a territorial allowance. When the employer states a two-day overnight mission extended by distance and its second-day worked hours, add 15% of the hourly pay for those hours to the normal daily allowance.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",

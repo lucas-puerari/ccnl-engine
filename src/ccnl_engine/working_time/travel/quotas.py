@@ -144,6 +144,20 @@ def share_amount(
         _require(event, "overnight", "whether the day has an overnight stay away")
         if not event.overnight:
             daily *= Decimal(1) - share.no_overnight_discount
+    if (
+        share.second_day_hour_rate is not None
+        and event.overnight
+        and event.mission_days == 2
+        and event.mission_day == 2
+    ):
+        _require(event, "worked_hours", "the hours worked on the second day")
+        assert share.day_trip_hour_divisor is not None
+        daily += (
+            share.second_day_hour_rate
+            * monthly
+            * (event.worked_hours or _ZERO)
+            / share.day_trip_hour_divisor
+        )
     return money(daily)
 
 

@@ -52,6 +52,23 @@
       "remediation": "Art. 41 p. 37: 'Le ferie sono retribuite con la retribuzione di fatto.' At wood D, one carried eight-hour day plus 20/12 newly earned days pays EUR 222.37 on factual monthly EUR 1,813.71 (including EUR 174 individual pay), using divisor 174/8 = 21.75."
     },
     {
+      "id": "annual_leave_first_year",
+      "institute": "annual_leave",
+      "variant": "first_year_twelfths",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 41"
+      },
+      "discriminant": "first_year_twelfths",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_eight_clauses_text.py::test_first_year_leave_twelfths"
+      ],
+      "remediation": "Art. 41 p. 37: 'un dodicesimo di ferie per ogni mese di servizio prestato'. A first service month accrues 160/12 = 13.3333 hours, or 1.6667 eight-hour days, before any leave or termination."
+    },
+    {
       "id": "annual_leave_standard_160_hours",
       "institute": "annual_leave",
       "variant": "standard_160_hours",
@@ -452,6 +469,23 @@
         "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_4.py::TestLoadLegnoLapideiArtigianatoConfartigianato::test_legno_lapidei_artigianato_confartigianato_level_d_salary_jan2026"
       ],
       "remediation": "EUR 1639.71 from 1 January 2026; collected loader test verifies this value."
+    },
+    {
+      "id": "base_salary_wood_definitions",
+      "institute": "base_salary",
+      "variant": "base_and_normal",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 43"
+      },
+      "discriminant": "base_and_normal",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.individual_elements",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_eight_clauses_text.py::test_normal_pay_includes_individual_element"
+      ],
+      "remediation": "Art. 43 pp. 37-38: 'retribuzione base si intende il minimo tabellare più la contingenza' and 'retribuzione normale si intende la retribuzione globale di fatto'. The employer states individual pay: wood D with EUR 174 individual pay has EUR 1,813.71 factual monthly instead of EUR 1,639.71 tabular; its hourly premium uses the factual rate. One overtime hour with that element earns EUR 1.28 more than without it."
     },
     {
       "id": "base_salary_wood_october_2026",
@@ -1072,6 +1106,23 @@
       "remediation": "Art. 36 p. 36: '4 festività abolite' earn 32 replacement hours under paid leave, separately from the Sunday treatment for 4 November. The engine pays the transferred Sunday quota and accrues the 32 annual hours in the permit balance."
     },
     {
+      "id": "holiday_schedule_patron",
+      "institute": "sunday_holiday",
+      "variant": "contractual_calendar",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 35"
+      },
+      "discriminant": "contractual_calendar",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.sunday_holidays.holidays",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_eight_clauses_text.py::test_patron_is_on_contractual_calendar"
+      ],
+      "remediation": "Art. 35 p. 35: 'la ricorrenza del Santo Patrono della località dove ha sede l'impresa'. The employer states the locality and patron date; a Sunday patron day yields one factual daily quota, EUR 63.07 at wood D, versus EUR 0 without the stated patron coincidence."
+    },
+    {
       "id": "holiday_work_stone_ordinary",
       "institute": "holiday_work",
       "variant": "stone_ordinary",
@@ -1410,6 +1461,24 @@
       "remediation": "Art. 29 p. 32: 'lavoro straordinario notturno 50%; lavoro straordinario festivo 50%; lavoro straordinario festivo notturno 60%'. Wood D at EUR 1639.71 / 174 earns EUR 14.14, 14.14 and 15.08 for one hour of each stated combination, rather than stacked premiums."
     },
     {
+      "id": "overtime_wood_discontinuous",
+      "institute": "overtime",
+      "variant": "discontinuous_50_or_resident_60_hour_week",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 38"
+      },
+      "discriminant": "discontinuous_50_hour_week",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.role_overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_eight_clauses_text.py::test_discontinuous_overtime_after_fifty_hours",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_eight_clauses_text.py::test_resident_discontinuous_overtime_after_sixty_hours"
+      ],
+      "remediation": "Art. 38 p. 36: 'oltre l'orario settimanale suindicato ... maggiorazione del 28% sulla retribuzione globale di fatto'. The employer states fifty ordinary hours and two additional weekday hours: EUR 24.12 at wood D on the EUR 2,049.64 monthly role pay and 217.5-hour divisor, instead of the ordinary 40-hour tier. The resident sixty-hour role uses a 261-hour divisor and also earns EUR 24.12 for two hours past its own week."
+    },
+    {
       "id": "overtime_wood_weekday",
       "institute": "overtime",
       "variant": "wood_weekday",
@@ -1623,6 +1692,23 @@
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_stone_supplementary_hours"
       ],
       "remediation": "The rule reads Art. 53(c)'s annual 25% ceiling as 520 full-time hours; an alternative uses a 20-hour part-timer's 260 hours."
+    },
+    {
+      "id": "piecework_home_full_tariff",
+      "institute": "piecework",
+      "variant": "home_full_tariff",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 56 comma 4"
+      },
+      "discriminant": "home_full_tariff",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.legno.home_work",
+      "calculation": "piecework",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_eight_clauses_text.py::test_employer_measured_home_tariff"
+      ],
+      "remediation": "Art. 56(4) p. 60: 'tariffa di cottimo ... moltiplicazione delle quote orarie ... per i tempi accertati'. The employer measures work and states the full tariff; EUR 1,000 of tariff produces EUR 1,000 direct earnings and EUR 220 substitute pay, while EUR 2,000 produces EUR 2,000 direct and EUR 440 substitute pay."
     },
     {
       "id": "piecework_homeworkers",
@@ -2784,6 +2870,23 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_wood_long_overnight_daily_allowance"
       ],
       "remediation": "2014 art. 48(B) PDF p. 46: wood D January 2026 pays EUR 12.61 per overnight day (EUR 1,639.71 / 26 x 20%) until the month-away threshold and EUR 9.46 thereafter (15%); both cases are covered."
+    },
+    {
+      "id": "travel_wood_two_day_work",
+      "institute": "travel_allowance",
+      "variant": "two_day_second_day_work",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 48 B"
+      },
+      "discriminant": "two_day_second_day_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.travel_allowance.daily_share.second_day_hour_rate",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_eight_clauses_text.py::test_two_day_overnight_work_premium"
+      ],
+      "remediation": "Art. 48 B p. 46: 'lavoro prestato nel secondo giorno è del 15%, salvo nel caso in cui la trasferta non si esaurisca nei due giorni'. The employer attests excessive distance and eight second-day work hours; wood D receives EUR 23.92 (EUR 12.61 overnight share plus EUR 11.31 work premium), versus EUR 12.61 without eligible work."
     },
     {
       "id": "una_tantum_2018",

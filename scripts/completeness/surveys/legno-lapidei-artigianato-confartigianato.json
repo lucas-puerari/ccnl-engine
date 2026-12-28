@@ -2030,6 +2030,72 @@
       "requirement_ids": [
         "travel_allowance_wood_home_visit"
       ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "first_year_twelfths",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 37,
+      "quote": "Al lavoratore che all'epoca delle ferie non ha maturato il diritto all'intero periodo di ferie per non avere ancora un'anzianità di servizio di almeno dodici mesi consecutivi presso l'impresa, spetterà un dodicesimo di ferie per ogni mese di servizio prestato.",
+      "requirement_ids": [
+        "annual_leave_first_year"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "base_and_normal",
+      "clause": "Art. 43",
+      "text": 0,
+      "page": 38,
+      "quote": "per retribuzione base si intende il minimo tabellare più la contingenza e per retribuzione normale si intende la retribuzione globale di fatto.",
+      "requirement_ids": [
+        "base_salary_wood_definitions"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "discontinuous_50_or_resident_60_hour_week",
+      "clause": "Art. 38",
+      "text": 0,
+      "page": 36,
+      "quote": "Le ore di lavoro prestate oltre l'orario settimanale suindicato sono considerate straordinarie e retribuite con una maggiorazione del 28% sulla retribuzione globale di fatto.",
+      "requirement_ids": [
+        "overtime_wood_discontinuous"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "home_full_tariff",
+      "clause": "Art. 56 comma 4",
+      "text": 0,
+      "page": 60,
+      "quote": "Il trattamento di cui sopra si concreterà in una tariffa di cottimo pieno costituita dai medesimi elementi che compongono ia retribuzione di fatto degli operai interni.",
+      "requirement_ids": [
+        "piecework_home_full_tariff"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "contractual_calendar",
+      "clause": "Art. 35",
+      "text": 0,
+      "page": 35,
+      "quote": "Sono considerati giorni festivi: a) le domeniche oppure i giorni di riposo compensativo; b) le due festività nazionali del 25 aprile, del 1° maggio; c) Capodanno (1° gennaio), Epifania (6 gennaio), Festa della Repubblica (2 giugno) Assunzione (15 agosto), Ognissanti (1° novembre), Immacolata Concezione (8 dicembre), Natale (25 dicembre), S. Stefano (26 dicembre), lunedì di Pasqua; d) la ricorrenza del Santo Patrono della località dove ha sede l'impresa (o un altro giorno, sostitutivo da concordare fra le parti, nel caso di coincidenza del Santo Patrono con la domenica o altro giorno festivo).",
+      "requirement_ids": [
+        "holiday_schedule_patron"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "two_day_second_day_work",
+      "clause": "Art. 48 B",
+      "text": 0,
+      "page": 46,
+      "quote": "Quando particolari condizioni ambientali caratterizzate da eccessiva distanza dai normale luogo di lavoro a quello in cui si deve svolgere l'attività lavorativa che comporta obiettivamente il protrarsi della trasferta oltre il primo giorno, la maggiorazione dovuta per il lavoro prestato nel secondo giorno è del 15%, salvo nel caso in cui la trasferta non si esaurisca nei due giorni.",
+      "requirement_ids": [
+        "travel_wood_two_day_work"
+      ]
     }
   ],
   "exclusions": [
