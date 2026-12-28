@@ -225,3 +225,8 @@ def test_only_an_unsourced_limitation_covers_rules() -> None:
         covers=("agreement/x.json#accrual_rule",),
     )
     assert covered.covers == ("agreement/x.json#accrual_rule",)
+
+
+def test_red_trial() -> None:
+    """Fail on purpose: the pull request must turn red."""
+    assert len("red") == 0
