@@ -387,7 +387,7 @@
             "review_id": "2026-12-28-ai-studi-open-clauses"
           }
         },
-        "capability": "sick_pay",
+        "capability": "sickness",
         "monetary_impact": "yes",
         "limitation": {
           "variant": "studi_disability_comporto_360",
@@ -4184,7 +4184,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "43240ec77e1915399a2a8600be38d510956f11c0c752b8893153abd8de729eb6",
+    "source_hash": "4b201674dc448276c19693c20524d3eae5d791ae3ad88e4ca9e34c919caecf18",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

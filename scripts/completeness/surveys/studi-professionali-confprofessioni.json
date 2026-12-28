@@ -1496,7 +1496,7 @@
       ]
     },
     {
-      "id": "sick_pay",
+      "id": "sickness",
       "variant": "serious_270_full",
       "clause": "Arts. 120-121",
       "text": 2,
@@ -1507,7 +1507,7 @@
       ]
     },
     {
-      "id": "sick_pay",
+      "id": "sickness",
       "variant": "disabled_360_pay_300",
       "clause": "Arts. 120-121",
       "text": 2,

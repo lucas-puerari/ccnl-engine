@@ -1709,7 +1709,7 @@
     },
     {
       "id": "renewal_disability_protection",
-      "institute": "sick_pay",
+      "institute": "sickness",
       "variant": "disabled_360_pay_300",
       "source": {
         "document_id": "studi-professionali-renewal-2026-12-04",
@@ -1717,7 +1717,7 @@
       },
       "discriminant": "competence date, event date and employment facts",
       "rule": "coverage.notes.31",
-      "calculation": "sick_pay",
+      "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement and test the complete signed provision; see the linked coverage limitation.",
@@ -1915,7 +1915,7 @@
     },
     {
       "id": "renewal_sick_extra_ninety",
-      "institute": "sick_pay",
+      "institute": "sickness",
       "variant": "serious_270_full",
       "source": {
         "document_id": "studi-professionali-renewal-2026-12-04",
@@ -1923,9 +1923,11 @@
       },
       "discriminant": "competence date, event date and employment facts",
       "rule": "work_rules.sickness_rules",
-      "calculation": "sick_pay",
+      "calculation": "sickness",
       "state": "implemented",
-      "scenarios": [],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_renewal_sickness_text.py::test_extra_illness_day_before_and_after_signature"
+      ],
       "remediation": "Add payroll boundary tests for serious illness.",
       "links": {}
     },
