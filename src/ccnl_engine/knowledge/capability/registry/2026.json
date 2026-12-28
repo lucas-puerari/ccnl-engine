@@ -658,9 +658,6 @@
         "facts.family_composition",
         "current_year"
       ],
-      "applicability_facts": [
-        "facts.family_composition"
-      ],
       "description": "Detrazioni familiari a carico (Art. 12 TUIR)"
     },
     {

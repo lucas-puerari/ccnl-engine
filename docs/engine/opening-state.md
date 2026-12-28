@@ -71,7 +71,7 @@ The massimale is per worker (INPS circ. 237/2016 par. 3.1): the base of
 earlier or simultaneous employments of the competence year counts toward it,
 and toward the band of the additional 1% IVS (D.L. 384/1992 art. 3-ter;
 INPS circ. 6/2026 note 10). `InpsBaseYtd.other_employers` is tri-state:
-`None` is not known, `Decimal(0)` states that there is no other employment,
+`None` is not declared, `Decimal(0)` states that there is no other employment,
 an amount is the certified (CU) or declared base. It is stated in one of two
 places:
 
@@ -83,13 +83,11 @@ places:
   runs;
 - `OpeningBalances.inps_bases`, with the base of this employment.
 
-An unknown base has no upper bound, so some value of it moves any run with
-a positive INPS base across the massimale or the 1% threshold. The engine
-encodes no estimate: the run computes on this employment alone and, when
-its INPS rules carry a massimale the worker may be subject to (the
-contribution history is unknown or within the contributory cohort) or a 1%
-threshold, reports a `missing_fact other_employers` blocker (issue
-`other_employment_inps_base_unknown`). Domestic work, contributed per hour
+The worker shows the pay of the other employers (INPS circ. 48/2024). Without
+it the run contributes on this employment alone and stays payable; when its
+INPS rules carry a massimale the worker may be subject to (the contribution
+history is unknown or within the contributory cohort) or a 1% threshold, it
+carries the notice `other_employment_inps_base_undeclared`. Domestic work, contributed per hour
 without either, reads no base of other employments.
 
 ## Sickness history

@@ -132,6 +132,7 @@ def required_facts(
     """
     others = _REQUESTS - {type(request).__name__}
     named = {b.detail for b in result.blockers}
+    noticed = {i.fact for i in result.issues if not i.blocks}
     decided = {d.capability for d in result.decisions}
     found: list[RequiredFact] = []
     for path, default in INPUT_DEFAULTS.items():
@@ -145,7 +146,7 @@ def required_facts(
         # A blocker names the fact, or its last part (``category``).
         if {fact, fact.rpartition(".")[2], name} & named:
             status = "missing"
-        elif (
+        elif (enforcement is FactEnforcement.NOTICED and fact in noticed) or (
             enforcement is FactEnforcement.PENDING
             and capability in decided
             and _defaulted(request, owner, name)

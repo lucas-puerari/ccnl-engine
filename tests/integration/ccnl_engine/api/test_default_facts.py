@@ -153,25 +153,25 @@ class TestDefaultIsNotAFact:
         assert {b.detail for b in default.blockers} >= {"opening_state"}
         assert not default.closing_state.history_known
 
-    def test_unknown_base_of_other_employments_is_not_zero(self) -> None:
-        """January without the current-year facts adds two missing facts.
+    def test_a_worker_who_declared_nothing_is_payable(self) -> None:
+        """January without the current-year facts and the family: notices only.
 
-        The January run of a hire on 1 January opens with the zero state, a
-        fact; the INPS base of other employments of 2026 is not stated, and
-        it counts toward the massimale (L. 335/1995 art. 2 c. 18); nor is
-        the income beyond this employment, which the ulteriore detrazione
-        due on this income reads (L. 207/2024 art. 1 c. 6).
+        The employer takes other income and dependants into account once the
+        worker declares them (art. 23 cc. 2 and 4 DPR 600/1973), and the pay
+        of other employers once shown (INPS circ. 48/2024).
         """
         stated = regular_run(1, opening_state=PeriodState.zero())
-        unknown = replace(stated, current_year=None)
+        undeclared = replace(
+            stated,
+            current_year=None,
+            facts=replace(stated.facts, family_composition=None),
+        )
+        known, assumed = (_ENGINE.calculate_period(r) for r in (stated, undeclared))
 
-        def details(request: PeriodInput) -> set[str]:
-            return {b.detail for b in _ENGINE.calculate_period(request).blockers}
-
-        assert details(unknown) - details(stated) == {
-            "other_employers",
-            "current_year",
-        }
+        assert set(assumed.blockers) == set(known.blockers)
+        assert assumed.period_net == known.period_net
+        notices = {i.fact for i in assumed.issues if not i.blocks}
+        assert {"other_employers", "current_year", "family_composition"} <= notices
 
     @pytest.mark.parametrize(
         ("declared", "fact"),
@@ -243,6 +243,16 @@ def _blocked(request: Request, engine: PayrollEngine = _ENGINE) -> set[str]:
     return {feature or detail for _, feature, detail in _triples(request, engine)}
 
 
+def _result(
+    request: Request, engine: PayrollEngine = _ENGINE
+) -> PeriodResult | CompetenceYearResult | TaxYearResult:
+    if isinstance(request, PeriodInput):
+        return engine.calculate_period(request)
+    if isinstance(request, CompetenceYearPlan):
+        return engine.calculate_competence_year(request)
+    return engine.calculate_tax_year(request)
+
+
 def _triples(
     request: Request, engine: PayrollEngine = _ENGINE
 ) -> set[tuple[BlockerCode, str | None, str]]:
@@ -251,15 +261,20 @@ def _triples(
     Returns:
         The code, feature and detail of every blocker of the result.
     """
-    if isinstance(request, PeriodInput):
-        result: PeriodResult | CompetenceYearResult | TaxYearResult = (
-            engine.calculate_period(request)
-        )
-    elif isinstance(request, CompetenceYearPlan):
-        result = engine.calculate_competence_year(request)
-    else:
-        result = engine.calculate_tax_year(request)
-    return {(b.code, b.feature, b.detail) for b in result.blockers}
+    found = _result(request, engine).blockers
+    return {(b.code, b.feature, b.detail) for b in found}
+
+
+def _noticed(request: Request, engine: PayrollEngine) -> set[str]:
+    """Return the undeclared facts of the worker the notices of a run name.
+
+    Returns:
+        Those the run takes as none (``FactEnforcement.NOTICED``).
+    """
+    result = _result(request, engine)
+    runs = (result,) if isinstance(result, PeriodResult) else result.period_results
+    undeclared = {"current_year", "family_composition", "other_employers"}
+    return undeclared & {i.fact for r in runs for i in r.issues if not i.blocks}
 
 
 _CASES = [
@@ -281,8 +296,8 @@ class TestTrueFactHasNoMoreBlockers:
     Otherwise the false default is the one path that looks payable.  Each
     ``requires_fact`` field of the registry of input defaults has a case
     (:mod:`tests.integration.ccnl_engine.default.builders`); a
-    field honoured by a blocker
-    also shows the blocker its default adds.
+    field honoured by a blocker or by a notice
+    also shows the one its default adds.
     """
 
     @pytest.mark.parametrize("case", _CASES)
@@ -298,7 +313,8 @@ class TestTrueFactHasNoMoreBlockers:
 
     @pytest.mark.parametrize("case", _NAMING_CASES)
     def test_default_names_the_fact(self, case: DefaultCase) -> None:
-        """The default adds a blocker naming the fact the true run states."""
+        """The default adds a blocker, or a notice, naming the fact stated."""
         engine = _ENGINE if case.engine is None else case.engine
         added = _triples(case.default, engine) - _triples(case.true, engine)
-        assert case.names in {detail for _, _, detail in added}
+        noticed = _noticed(case.default, engine) - _noticed(case.true, engine)
+        assert case.names in {detail for _, _, detail in added} | noticed

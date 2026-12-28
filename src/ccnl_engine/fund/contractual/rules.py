@@ -23,9 +23,9 @@ from typing import TYPE_CHECKING
 from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.fund.contractual.deferral.rules import deferred_ratei, new_hire
+from ccnl_engine.fund.contractual.deferral.services import earlier_hours
 from ccnl_engine.fund.contractual.models import (
     CATEGORY_UNKNOWN,
-    EARLIER_HOURS_UNKNOWN,
     FEATURE,
     HOURS_UNKNOWN,
     UNCOVERED,
@@ -167,7 +167,7 @@ def _hourly(
     CNCE vademecum: "dovrà essere calcolato [...] con esclusivo riferimento
     [...] alle ore ordinarie effettivamente lavorate", the monthly amount
     "arrotondato all'euro".  The fourth month of a new hire adds the amount
-    of each earlier one, on ``PeriodFacts.earlier_ordinary_hours``.
+    of each earlier one, on its own hours (:func:`earlier_hours`).
 
     Returns:
         The amount rounded to the euro, an issue without the hours or the
@@ -187,9 +187,9 @@ def _hourly(
         rate = series.value_at(ctx.contract.tctx.competence)
     paid = [hours.value]
     if hire is not None and hire.catches_up:
-        earlier = ctx.request.earlier_ordinary_hours
-        if earlier is None:
-            return ContractualRun(series=series, issue=EARLIER_HOURS_UNKNOWN, key=key)
+        earlier = earlier_hours(ctx)
+        if not isinstance(earlier, tuple):
+            return ContractualRun(series=series, issue=earlier, key=key)
         paid += earlier
     amount = sum(
         ((rate * h).quantize(_EURO, rounding=ROUND_HALF_UP) for h in paid), _ZERO

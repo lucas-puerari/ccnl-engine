@@ -34,7 +34,12 @@ from ccnl_engine.event.facade import (
 from ccnl_engine.event.standard.handlers import (
     _standard_event_gross,
 )
-from ccnl_engine.inputs import InailCoverage, NoPensionFund, WorkerCategory
+from ccnl_engine.inputs import (
+    FamilyComposition,
+    InailCoverage,
+    NoPensionFund,
+    WorkerCategory,
+)
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.services import (
     bundled_policies,
@@ -116,6 +121,7 @@ def _run(
             events=(event,),
             employment_period=_HIRED,
             current_year=employment_only(),
+            family_composition=FamilyComposition(),
             regione=REGIONE,
             comune_belfiore=COMUNE_BELFIORE,
             prior_year=RENEWAL_WAIVED,

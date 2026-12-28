@@ -56,7 +56,9 @@ CCNL owes for every worker and the engine does not compute (the mètaSalute
 health fund of the Metalmeccanico CCNL) leaves the employer cost short: the
 net pay can be paid, the cost cannot be reported as complete. So does an INAIL
 rate the employer does not state (`EmployerProfile.inail_rate`), unless it
-states `InailCoverage.NOT_APPLICABLE` or the sector sets the rate.
+states `InailCoverage.NOT_APPLICABLE` or the sector sets the rate, and a TFR
+that may go to the Fondo Tesoreria (`Employment.tfr_treasury_fund`): the
+reductions of art. 10 D.Lgs. 252/2005 are the employer's alone.
 
 See the complete [assurance example](#reading-the-assurance) for code that inspects blockers.
 
@@ -118,11 +120,12 @@ The required capabilities and their applicability facts today:
 |---|---|---|
 | `addizionale_regionale` | `facts.regione` | a supplied region, or an employer that is not a withholding agent |
 | `addizionale_comunale` | `facts.comune_belfiore` | a supplied municipality, or an employer that is not a withholding agent |
-| `family_deductions` | `facts.family_composition` | a supplied composition (`FamilyComposition()` states that there is no dependant), or an employer that is not a withholding agent |
 
 A household employer is not a withholding agent (art. 23 c. 1 DPR
 600/1973): its run decides that no surtax and no deduction is due, so it
-needs neither fact. A resident owes both surtaxes when net IRPEF is due
+needs neither fact. The family is not one of them: a worker who declares no
+dependant has none, with a notice (see [What the worker did not
+declare](../engine/fiscal-adjustments.md#what-the-worker-did-not-declare)). A resident owes both surtaxes when net IRPEF is due
 (D.Lgs. 446/1997 art. 50 c. 2, D.Lgs. 360/1998 art. 1 c. 4), so an unknown
 residence cannot stand for "no surtax". The run also records a
 `residence_unknown` decision on each surtax whose code is missing
@@ -158,7 +161,7 @@ does not report its gap as well.
 
 A `derived` rule (taken from a cited document location, with no recorded
 human check) lowers the evidence axis but does not block on its own. Only
-<!-- trust:rules-verified -->10575<!-- /trust:rules-verified --> payable rules of
+<!-- trust:rules-verified -->10916<!-- /trust:rules-verified --> payable rules of
 the bundle are `verified`, so requiring `verified` would block almost every
 result; the evidence axis keeps the difference visible instead.
 
@@ -379,7 +382,7 @@ result = engine.calculate_period(
             contract_type=Permanent(),
         ),
         employer=EmployerProfile(headcount=Headcount(50)),
-        facts=PeriodFacts(regione="IT-25"),  # municipality and family unknown
+        facts=PeriodFacts(regione="IT-25"),  # municipality unknown
     )
 )
 
@@ -388,7 +391,6 @@ if not result.is_payable:
         print(blocker.code.value, blocker.feature, blocker.detail)
 # among others (the seniority is unknown too):
 # → requirement_unresolved addizionale_comunale facts.comune_belfiore
-# → requirement_unresolved family_deductions facts.family_composition
 
 for requirement in result.capability_report.unresolved:
     print(requirement.feature, requirement.fact)

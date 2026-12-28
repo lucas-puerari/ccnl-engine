@@ -225,9 +225,11 @@ class TestFamilyDeductionDecision:
         assert decision.reason_code == "no_deduction_due"
         assert decision.amount == _D(0)
 
-    def test_no_composition_takes_no_decision(self) -> None:
-        """Without a family composition nothing is decided."""
-        assert _decisions(_run(), "family_deductions") == []
+    def test_no_composition_is_read_as_no_dependant(self) -> None:
+        """A family the worker never declared gives no deduction, and says so."""
+        (decision,) = _decisions(_run(), "family_deductions")
+        assert decision.reason_code == "no_dependant_declared"
+        assert decision.amount == _D(0)
 
 
 class TestPdrDecision:
@@ -297,7 +299,8 @@ class TestYearDecisions:
         # Five base stages (pay chain, INPS worker and employer, TFR, IRPEF)
         # and three credits (ulteriore detrazione, trattamento, somma esente),
         # the IVS massimale eligibility, the INAIL premium the plan's employer
-        # rules out, the seniority, the worker category
+        # rules out, the family deductions of who declared no dependant, the
+        # seniority, the worker category
         # that picks the industria employer rate, the two surtaxes left
         # undetermined by the residence the plan omits, the renewal regime on
         # the minimo (waived by the plan) from the first tranche of the renewal
@@ -318,7 +321,7 @@ class TestYearDecisions:
         # incomplete, the plan imports no leave history.
         conto_ore = 1
         assert len(year.decisions) == (
-            16 * len(runs)
+            17 * len(runs)
             + 2
             - before_the_renewal
             + funds

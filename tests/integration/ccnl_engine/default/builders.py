@@ -1232,7 +1232,7 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
         DefaultCase(
             _january(),
             replace(_january(), facts=replace(FACTS, family_composition=None)),
-            "facts.family_composition",
+            "family_composition",
         ),
     ),
     "Dependent.own_income": (_dependent_pair("own_income", _SPOUSE),),

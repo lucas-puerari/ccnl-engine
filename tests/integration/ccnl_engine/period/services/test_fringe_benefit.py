@@ -293,14 +293,13 @@ class TestUnknownChildren:
         ]
         assert issue.fact == "own_income"
 
-    def test_unknown_family_blocks_when_it_matters(self) -> None:
-        """Without a family composition the threshold is unknown."""
+    def test_an_undeclared_family_has_the_threshold_without_children(self) -> None:
+        """1.500 against 1.000: taxable, final, with the notice of the family."""
         result = _run(3, _D(1500), family=None)
-        (issue,) = [
-            i for i in result.issues if i.code == "fringe_threshold_undetermined"
-        ]
-        assert issue.fact is None
-        assert "fringe_threshold_undetermined" in {b.detail for b in result.blockers}
+        assert _item(result).taxable_amount == _D(1500)
+        assert _decisions(result)[0].status is CalculationStatus.FINAL
+        assert "fringe_threshold_undetermined" not in {i.code for i in result.issues}
+        assert "family_undeclared" in {n.code for n in result.notices}
 
     def test_unknown_children_within_both_thresholds_is_final(self) -> None:
         """400 is exempt against either threshold: nothing is missing."""

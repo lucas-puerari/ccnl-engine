@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.family.inputs import FamilyComposition
 from ccnl_engine.irpef.prior.rules import surtax_withheld
 from ccnl_engine.surtax.conguaglio.rules import (
     ConguaglioSurtax,
@@ -217,7 +218,7 @@ def run_surtax(inp: _AmountsInput, taxable: Decimal, irpef_due: Decimal) -> RunS
         comune_belfiore=inp.position.comune_belfiore,
         irpef_due=irpef_due,
         at_conguaglio=inp.conguaglio,
-        family_composition=inp.position.family_composition,
+        family_composition=inp.position.family_composition or FamilyComposition(),
     )
     if not inp.conguaglio:
         return RunSurtax(

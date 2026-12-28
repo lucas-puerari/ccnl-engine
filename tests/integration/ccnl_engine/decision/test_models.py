@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
+from ccnl_engine import PeriodFacts
 from ccnl_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
@@ -15,6 +16,7 @@ from ccnl_engine.decision.models import (
     DecisionOrigin,
     IssueCause,
 )
+from ccnl_engine.inputs import FamilyComposition
 from ccnl_engine.period.services import bundled_policies, bundled_repository
 from ccnl_engine.provenance.source.models import (
     SourceDocument,
@@ -86,7 +88,7 @@ def year_result() -> CompetenceYearResult:
             "metalmeccanico-federmeccanica",
             "C3",
             employer=replace(EMPLOYER_50, contractual_funds=frozenset()),
-            facts=resident(),
+            facts=resident(PeriodFacts(family_composition=FamilyComposition())),
             opening_state=fresh_tax_year(2026, leave_balances=()),
             current_year=employment_only(2026),
         ),
