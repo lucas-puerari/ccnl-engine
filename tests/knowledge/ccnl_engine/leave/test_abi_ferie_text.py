@@ -8,7 +8,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import EmploymentPeriod, TerminationCause
+from ccnl_engine.inputs import EmploymentPeriod, TerminationCause, WorkerCategory
 from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 
 pytestmark = pytest.mark.census("bancari-abi")
@@ -30,7 +30,8 @@ def test_established_quadri_have_twenty_six_leave_days() -> None:
     assert work is not None
     assert work.leave_rules is not None
     leave = work.leave_rules
-    assert leave.annual_days(24, date(2026, 3, 31), frozenset({"quadro"})) == 26
+    quadri = work.leave_rules_by_category[WorkerCategory.QUADRO]
+    assert quadri.annual_days(24, date(2026, 3, 31)) == 26
     assert leave.annual_days(24, date(2026, 3, 31)) == 20
 
 

@@ -111,7 +111,7 @@
       },
       {
         "kind": "missing",
-        "capability": "holiday_pay",
+        "capability": "sunday_holiday",
         "text": "Signed art. 59 c. 4, PDF p. 152: \"l'impresa ha facoltà di riconoscere, d'intesa con la lavo-\nratrice/lavoratore, in alternativa al compenso aggiun-\ntivo, altrettante giornate di permesso, da fruire compa-\ntibilmente con le esigenze di servizio.\" The three holidays are 25 April, 1 May and 2 June when coincident with Sunday. The existing sunday_holidays on_rest_day=false does not compute the additional daily wage where banking is not agreed. DECLARED READING: absent worker consent, pay the additional day; at 3A1 the common 1/360 annual day is EUR 99.03, rather than zero. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
       }
     ]
@@ -2888,11 +2888,6 @@
         {
           "service_months_min": 121,
           "annual_days": "25"
-        },
-        {
-          "service_months_min": 12,
-          "annual_days": "26",
-          "role": "quadro"
         }
       ],
       "provenance": {
@@ -2974,6 +2969,103 @@
             "verified_by": "gpt-6-sol",
             "verified_at": "2026-12-27T17:07:50+01:00",
             "review_id": "2026-12-27-gpt-6-sol-ferie-end"
+          }
+        }
+      }
+    },
+    "leave_rules_by_category": {
+      "quadro": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "20"
+          },
+          {
+            "service_months_min": 12,
+            "annual_days": "26"
+          }
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "153",
+            "section": "Art. 60 cc. 2-3",
+            "quote": "il periodo annuale di ferie è fissato in 26 giorni."
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-27T17:26:27+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-27T17:26:27+01:00",
+            "review_id": "2026-12-27-gpt-6-sol-leave-categories"
+          },
+          "transformation": "Apply a 26-day tier for quadri after twelve months of service, where the existing quadro role is stated. The rule cannot infer the 3A4 area from a role without asking for an unsourced role: no 3A4 tier is claimed. DECLARED READING: the text changes entitlement at the next calendar year rather than twelve completed months; for a December-hired quadro the unsupported January to November window costs six days (EUR 594.17 at the illustrative 3A1 daily rate). First-year quadro accrual (2 days a month, max 20) remains open."
+        },
+        "ferie_accrual": {
+          "month_credit": "whole_month",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "155",
+              "section": "Art. 60 c. 12",
+              "quote": "tanti dodicesimi del periodo di ferie che gli sarebbe spettato nell’anno quanti sono i mesi interi di servizio prestato dal 1° gennaio dello stesso anno"
+            },
+            "transformation": "Credit one twelfth for each full service month at termination. A hiring fraction instead counts as a full month under c. 2, which this mechanism does not yet support; the hiring case remains open.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-27T17:07:50+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T17:07:50+01:00",
+              "review_id": "2026-12-27-gpt-6-sol-ferie-end"
+            }
+          }
+        },
+        "termination": {
+          "ferie_divisor": "27.69230769230769230769230769",
+          "permits_hourly": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "155",
+              "section": "Art. 60 c. 12",
+              "quote": "1/360 della retribuzione annua per ogni giornata"
+            },
+            "transformation": "With 13 monthly pay instalments, pay a leftover leave day at monthly pay times 13/360; do not claim that ex-holiday permits are implemented.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-27T17:07:50+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-27T17:07:50+01:00",
+              "review_id": "2026-12-27-gpt-6-sol-ferie-end"
+            }
           }
         }
       }

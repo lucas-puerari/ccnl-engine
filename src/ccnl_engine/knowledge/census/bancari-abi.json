@@ -122,7 +122,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_abi_ferie_text.py::test_a_full_march_of_ferie_left_at_termination"
       ],
-      "remediation": null
+      "remediation": "Recheck the clause when the text changes."
     },
     {
       "id": "base_salary_1999_nonabsorbable_personal",
@@ -144,7 +144,7 @@
     {
       "id": "base_salary_2023_una_tantum",
       "institute": "base_salary",
-      "variant": "2023_una_tantum",
+      "variant": "year_2023_una_tantum",
       "source": {
         "document_id": "cnel-173022",
         "section": "Renewal art. 20, signed PDF p. 41"
@@ -3104,7 +3104,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_the_thirteenth_accrues_on_resignation_in_probation"
       ],
-      "remediation": null
+      "remediation": "Recheck the clause when the text changes."
     },
     {
       "id": "time_bank_exit_absence_cashout",
@@ -3455,6 +3455,21 @@
       "remediation": "Art. 35 c. 28, signed PDF p. 77: \"tramite il datore di lavoro, alla lavoratrice/lavoratore interessato da una riduzione dell’orario di lavoro, un importo pari al 25% della retribuzione persa\". Compute the FOC-backed 25% of lost pay during an eligible generational reduced schedule, up to 36 months."
     },
     {
+      "id": "wage_deduction_cash_deficit",
+      "institute": "wage_deduction",
+      "variant": "cash_deficit",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 43 c. 4, signed PDF p. 115"
+      },
+      "discriminant": "cash_deficit",
+      "rule": "ccnl/bancari-abi:wage_deduction",
+      "calculation": "wage_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Signed art. 43 c. 4, PDF p. 115: 'Le deficienze di cassa devono essere rimborsate nel termine stabilito dall'impresa che, ciopo aver sentito Vinteressato, valuta i singoli casi' (OCR of the signed page). Requires evidence of an actual deficit, an employee hearing and an employer-set deadline; do not make an automatic deduction. No amount is specified by the national text."
+    },
+    {
       "id": "worker_category_complementary_post_1999",
       "institute": "worker_category",
       "variant": "complementary_post_1999",
@@ -3604,22 +3619,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_a_standard_week_since_july_2024_uses_a_seven_point_four_hour_day"
       ],
-      "remediation": null
-    },
-    {
-      "id": "wage_deduction_cash_deficit",
-      "institute": "wage_deduction",
-      "variant": "cash_deficit",
-      "source": {
-        "document_id": "cnel-221747",
-        "section": "Art. 43 c. 4, signed PDF p. 115"
-      },
-      "discriminant": "cash_deficit",
-      "rule": "ccnl/bancari-abi:wage_deduction",
-      "calculation": "wage_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed art. 43 c. 4, PDF p. 115: 'Le deficienze di cassa devono essere rimborsate nel termine stabilito dall'impresa che, ciopo aver sentito Vinteressato, valuta i singoli casi' (OCR of the signed page). Requires evidence of an actual deficit, an employee hearing and an employer-set deadline; do not make an automatic deduction. No amount is specified by the national text."
+      "remediation": "Recheck the clause when the text changes."
     },
     {
       "id": "workplace_injury_inail_offset",
