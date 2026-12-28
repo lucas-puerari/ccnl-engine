@@ -451,9 +451,11 @@
       "discriminant": "salespeople_2026_2027",
       "rule": "ccnl/tessile-smi:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "January 2026 ERN for VP1 and VP2 is illegible on renewal p. 37; €2,156.91/€2,033.07 in 2027 is present, but both 2026 figures are needed."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_reps_text.py::test_sales_minimums_in_both_years"
+      ],
+      "remediation": "Renewal p. 37: VP1/VP2 January 2026 ERN €2,103.15/€1,982.67 and January 2027 €2,156.91/€2,033.07."
     },
     {
       "id": "base_salary_silk_finishing_designers_photographers",

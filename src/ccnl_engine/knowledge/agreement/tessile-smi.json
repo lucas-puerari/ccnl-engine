@@ -694,6 +694,8 @@
     ],
     "home_work": {
       "role": "lavorante_a_domicilio",
+      "night_code": "TESS_NOTTE",
+      "holiday_code": "TESS_FESTIVO",
       "minimum_gain": null,
       "indirect_share": "0.22",
       "tfr_share": "0.074",
@@ -9331,7 +9333,7 @@
                 "section": "Viaggiatori e piazzisti, ERN",
                 "quote": "1a cat. 1.932,91 € 2.039,31 € 2.1 03,1p€ 2.156,91 €"
               },
-              "transformation": "Separate sales-representative ERN; 2026 OCR digits are unreadable and recorded as a missing salary period.",
+              "transformation": "Separate sales-representative ERN; 2026 ERN read on the page image; the machine-read digits are covered by a signature.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -9362,7 +9364,7 @@
                 "section": "Viaggiatori e piazzisti, ERN",
                 "quote": "1a cat. 1.932,91 € 2.039,31 € 2.1 03,1p€ 2.156,91 €"
               },
-              "transformation": "Separate sales-representative ERN; 2026 OCR digits are unreadable and recorded as a missing salary period.",
+              "transformation": "Separate sales-representative ERN; 2026 ERN read on the page image; the machine-read digits are covered by a signature.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -9378,7 +9380,33 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": "2027-01-01",
-            "gap_kind": "missing"
+            "value": "2103.15",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "tessile-smi-src-58c099d2",
+                  "title": "SMI renewal signed 11 November 2024",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                  "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+                },
+                "page": "37",
+                "section": "Viaggiatori e piazzisti, ERN",
+                "quote": "1a cat. 1.932,91 € 2.039,31 € 2.1 03,1p€ 2.156,91 €"
+              },
+              "transformation": "Separate sales-representative ERN; 2026 ERN read on the page image; the machine-read digits are covered by a signature.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
+                "effective_from": "2024-11-11",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T21:41:59.277290+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-28-ai-textile-sales-cash"
+              }
+            }
           },
           {
             "valid_from": "2027-01-01",
@@ -9398,7 +9426,7 @@
                 "section": "Viaggiatori e piazzisti, ERN",
                 "quote": "1a cat. 1.932,91 € 2.039,31 € 2.1 03,1p€ 2.156,91 €"
               },
-              "transformation": "Separate sales-representative ERN; 2026 OCR digits are unreadable and recorded as a missing salary period.",
+              "transformation": "Separate sales-representative ERN; 2026 ERN read on the page image; the machine-read digits are covered by a signature.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -9444,7 +9472,7 @@
                     "section": "Allegato viaggiatori e piazzisti, art. 5",
                     "quote": "indennità pari al 6 per cento dell’elemento retributivo nazionale in vigore al 1° gennaio di ciascun anno"
                   },
-                  "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; unreadable 2026 January ERN stays a missing period.",
+                  "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; 2026 January ERN read on the page image; the machine-read digits are covered by a signature.",
                   "extraction": {
                     "method": "ai",
                     "model": "gpt-6-sol",
@@ -9460,7 +9488,33 @@
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "gap_kind": "missing"
+                "value": "126.19",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "tessile-smi-testo-coordinato-2022",
+                      "title": "CCNL SMI signed 31 January 2022",
+                      "kind": "associazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                      "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                    },
+                    "page": "204",
+                    "section": "Allegato viaggiatori e piazzisti, art. 5",
+                    "quote": "indennità pari al 6 per cento dell’elemento retributivo nazionale in vigore al 1° gennaio di ciascun anno"
+                  },
+                  "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; 2026 January ERN read on the page image; the machine-read digits are covered by a signature.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
+                    "effective_from": "2024-11-11",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T21:41:59.277290+01:00",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-28-ai-textile-sales-cash"
+                  }
+                }
               },
               {
                 "valid_from": "2027-01-01",
@@ -9480,7 +9534,7 @@
                     "section": "Allegato viaggiatori e piazzisti, art. 5",
                     "quote": "indennità pari al 6 per cento dell’elemento retributivo nazionale in vigore al 1° gennaio di ciascun anno"
                   },
-                  "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; unreadable 2026 January ERN stays a missing period.",
+                  "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; 2026 January ERN read on the page image; the machine-read digits are covered by a signature.",
                   "extraction": {
                     "method": "ai",
                     "model": "gpt-6-sol",
@@ -9509,7 +9563,7 @@
               "section": "Allegato viaggiatori e piazzisti, art. 5",
               "quote": "indennità pari al 6 per cento dell’elemento retributivo nazionale in vigore al 1° gennaio di ciascun anno"
             },
-            "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; unreadable 2026 January ERN stays a missing period.",
+            "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; 2026 January ERN read on the page image; the machine-read digits are covered by a signature.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -9539,7 +9593,7 @@
           "section": "Viaggiatori e piazzisti, ERN",
           "quote": "1a cat. 1.932,91 € 2.039,31 € 2.1 03,1p€ 2.156,91 €"
         },
-        "transformation": "Separate sales-representative ERN; 2026 OCR digits are unreadable and recorded as a missing salary period.",
+        "transformation": "Separate sales-representative ERN; 2026 ERN read on the page image; the machine-read digits are covered by a signature.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -9576,7 +9630,7 @@
                 "section": "Viaggiatori e piazzisti, ERN",
                 "quote": "2alcaf 1.823,07 € 1.922,82 € 1.982.6](€ 2.033,07 €"
               },
-              "transformation": "Separate sales-representative ERN; 2026 OCR digits are unreadable and recorded as a missing salary period.",
+              "transformation": "Separate sales-representative ERN; 2026 ERN read on the page image; the machine-read digits are covered by a signature.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -9607,7 +9661,7 @@
                 "section": "Viaggiatori e piazzisti, ERN",
                 "quote": "2alcaf 1.823,07 € 1.922,82 € 1.982.6](€ 2.033,07 €"
               },
-              "transformation": "Separate sales-representative ERN; 2026 OCR digits are unreadable and recorded as a missing salary period.",
+              "transformation": "Separate sales-representative ERN; 2026 ERN read on the page image; the machine-read digits are covered by a signature.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -9623,7 +9677,33 @@
           {
             "valid_from": "2026-01-01",
             "valid_until": "2027-01-01",
-            "gap_kind": "missing"
+            "value": "1982.67",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "tessile-smi-src-58c099d2",
+                  "title": "SMI renewal signed 11 November 2024",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                  "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+                },
+                "page": "37",
+                "section": "Viaggiatori e piazzisti, ERN",
+                "quote": "2alcaf 1.823,07 € 1.922,82 € 1.982.6](€ 2.033,07 €"
+              },
+              "transformation": "Separate sales-representative ERN; 2026 ERN read on the page image; the machine-read digits are covered by a signature.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
+                "effective_from": "2024-11-11",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T21:41:59.277290+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-28-ai-textile-sales-cash"
+              }
+            }
           },
           {
             "valid_from": "2027-01-01",
@@ -9643,7 +9723,7 @@
                 "section": "Viaggiatori e piazzisti, ERN",
                 "quote": "2alcaf 1.823,07 € 1.922,82 € 1.982.6](€ 2.033,07 €"
               },
-              "transformation": "Separate sales-representative ERN; 2026 OCR digits are unreadable and recorded as a missing salary period.",
+              "transformation": "Separate sales-representative ERN; 2026 ERN read on the page image; the machine-read digits are covered by a signature.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -9689,7 +9769,7 @@
                     "section": "Allegato viaggiatori e piazzisti, art. 5",
                     "quote": "indennità pari al 6 per cento dell’elemento retributivo nazionale in vigore al 1° gennaio di ciascun anno"
                   },
-                  "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; unreadable 2026 January ERN stays a missing period.",
+                  "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; 2026 January ERN read on the page image; the machine-read digits are covered by a signature.",
                   "extraction": {
                     "method": "ai",
                     "model": "gpt-6-sol",
@@ -9705,7 +9785,33 @@
               {
                 "valid_from": "2026-01-01",
                 "valid_until": "2027-01-01",
-                "gap_kind": "missing"
+                "value": "118.96",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "tessile-smi-testo-coordinato-2022",
+                      "title": "CCNL SMI signed 31 January 2022",
+                      "kind": "associazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                      "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                    },
+                    "page": "204",
+                    "section": "Allegato viaggiatori e piazzisti, art. 5",
+                    "quote": "indennità pari al 6 per cento dell’elemento retributivo nazionale in vigore al 1° gennaio di ciascun anno"
+                  },
+                  "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; 2026 January ERN read on the page image; the machine-read digits are covered by a signature.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
+                    "effective_from": "2024-11-11",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T21:41:59.277290+01:00",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-28-ai-textile-sales-cash"
+                  }
+                }
               },
               {
                 "valid_from": "2027-01-01",
@@ -9725,7 +9831,7 @@
                     "section": "Allegato viaggiatori e piazzisti, art. 5",
                     "quote": "indennità pari al 6 per cento dell’elemento retributivo nazionale in vigore al 1° gennaio di ciascun anno"
                   },
-                  "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; unreadable 2026 January ERN stays a missing period.",
+                  "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; 2026 January ERN read on the page image; the machine-read digits are covered by a signature.",
                   "extraction": {
                     "method": "ai",
                     "model": "gpt-6-sol",
@@ -9754,7 +9860,7 @@
               "section": "Allegato viaggiatori e piazzisti, art. 5",
               "quote": "indennità pari al 6 per cento dell’elemento retributivo nazionale in vigore al 1° gennaio di ciascun anno"
             },
-            "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; unreadable 2026 January ERN stays a missing period.",
+            "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; 2026 January ERN read on the page image; the machine-read digits are covered by a signature.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -9784,7 +9890,7 @@
           "section": "Viaggiatori e piazzisti, ERN",
           "quote": "2alcaf 1.823,07 € 1.922,82 € 1.982.6](€ 2.033,07 €"
         },
-        "transformation": "Separate sales-representative ERN; 2026 OCR digits are unreadable and recorded as a missing salary period.",
+        "transformation": "Separate sales-representative ERN; 2026 ERN read on the page image; the machine-read digits are covered by a signature.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -10212,7 +10318,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "2c099d94032ffca587467b75c63093e35600d42582bfc0f9be177e58dff16aa6",
+    "source_hash": "c8cf4250277d86866674aeefbad5e6f678dd6c1f2ddfb58c0ba4390a163ea3df",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -18124,7 +18230,7 @@
           }
         ],
         "findings": [
-          "2027 VP1 2156.91 and VP2 2033.07 legible; both January 2026 ERN cells are unreadable."
+          "2026 VP1 2103.15 and VP2 1982.67 read on the page image; 2027 VP1 2156.91 and VP2 2033.07."
         ],
         "outcome": "flagged"
       },

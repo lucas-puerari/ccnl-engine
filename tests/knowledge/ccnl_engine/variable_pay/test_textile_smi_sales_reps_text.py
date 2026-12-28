@@ -88,6 +88,30 @@ def _paid(result: PeriodResult, kind: str) -> Decimal:
     )
 
 
+@pytest.mark.parametrize(
+    ("year", "level", "salary", "cash"),
+    [
+        (2026, "VP1", "2103.15", "126.19"),
+        (2026, "VP2", "1982.67", "118.96"),
+        (2027, "VP1", "2156.91", "129.41"),
+        (2027, "VP2", "2033.07", "121.98"),
+    ],
+)
+def test_sales_minimums_in_both_years(
+    year: int, level: str, salary: str, cash: str
+) -> None:
+    """Renewal p. 37 sets the January ERN and art. 5 pays 6% on it."""
+    worker = replace(
+        _employment(), level_code=level, seniority=new_hire(year),
+        tfr_fund=no_tfr_fund(year),
+    )
+    plain = regular_period(employment=worker, year=year, month=3)
+    handler = replace(worker, roles=frozenset({"sales_rep", "sales_rep_cash_handler"}))
+    paid = regular_period(employment=handler, year=year, month=3)
+    assert plain.period_gross == Decimal(salary)
+    assert paid.period_gross - plain.period_gross == Decimal(cash)
+
+
 def test_sales_representative_rest_days() -> None:
     """2022 p. 203: four eight-hour rests and seven reduction days per year."""
     balances = regular_period(
