@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.compensation.entry.models import EntryPay
     from ccnl_engine.compensation.models import Level
 
 __all__ = ["entry_level"]
@@ -49,18 +50,7 @@ def entry_level(
     if not chosen:
         return level
     rule = None if ccnl.entry_pay is None else ccnl.entry_pay.named(clause)
-    problem = None
-    if rule is None:
-        named = "" if clause is None else f" clause {clause!r}"
-        problem = f"{ccnl.meta.ccnl_id} has no entry pay{named}"
-    elif level.code in rule.excluded_levels:
-        problem = f"the entry pay of {ccnl.meta.ccnl_id} excludes level {level.code}"
-    elif rule.required_role is not None and rule.required_role not in (roles or ()):
-        problem = f"entry pay needs role {rule.required_role}"
-    elif hired_on is None:
-        problem = "the entry pay needs Employment.employment_period"
-    elif rule.suspended_on(hired_on):
-        problem = f"the entry pay of {ccnl.meta.ccnl_id} was suspended on {hired_on}"
+    problem = _entry_pay_problem(ccnl, level, rule, clause, roles, hired_on)
     if problem is not None or rule is None or hired_on is None:
         raise InvalidInputError(str(problem), field=_FIELD, feature="base_salary")
     since = SeniorityFact.since(hired_on, SenioritySource.EMPLOYER_RECORDS)
@@ -81,3 +71,31 @@ def entry_level(
         return paid
     share = scaled(paid.base_salary, period.percentage)
     return paid.model_copy(update={"base_salary": share})
+
+
+def _entry_pay_problem(
+    ccnl: CCNL,
+    level: Level,
+    rule: EntryPay | None,
+    clause: str | None,
+    roles: frozenset[str] | None,
+    hired_on: date | None,
+) -> str | None:
+    """Return the first reason a hire cannot use the chosen entry-pay clause.
+
+    Returns:
+        The unchanged validation message, or ``None`` for an eligible hire.
+    """
+    problem = None
+    if rule is None:
+        named = "" if clause is None else f" clause {clause!r}"
+        problem = f"{ccnl.meta.ccnl_id} has no entry pay{named}"
+    elif level.code in rule.excluded_levels:
+        problem = f"the entry pay of {ccnl.meta.ccnl_id} excludes level {level.code}"
+    elif rule.required_role is not None and rule.required_role not in (roles or ()):
+        problem = f"entry pay needs role {rule.required_role}"
+    elif hired_on is None:
+        problem = "the entry pay needs Employment.employment_period"
+    elif rule.suspended_on(hired_on):
+        problem = f"the entry pay of {ccnl.meta.ccnl_id} was suspended on {hired_on}"
+    return problem

@@ -212,6 +212,30 @@ def check_commission(ccnl: CCNL, request: PeriodCalculationRequest) -> None:
     if facts is None:
         return
     level = request.level_code
+    read = _read_commission_fields(ccnl, request)
+    for field in fields(facts):
+        if field.name in read or field.name == "fixed_part":
+            continue
+        if getattr(facts, field.name) is not None:
+            msg = (
+                f"no clause of {ccnl.meta.ccnl_id} reads "
+                f"CommissionFacts.{field.name} for a worker of level {level}"
+            )
+            raise InvalidInputError(
+                msg, field=f"CommissionFacts.{field.name}", feature=_FEATURE
+            )
+
+
+def _read_commission_fields(ccnl: CCNL, request: PeriodCalculationRequest) -> set[str]:
+    """Find the averages and supplements that a worker's clauses read.
+
+    Returns:
+        Names of permitted fields on the commission facts.
+    """
+    level = request.level_code
+    facts = request.commission
+    if facts is None:
+        return set()
     if commission_worker(ccnl, request):
         read = {f.name for f in fields(facts)}
         if reads_average_only(ccnl, level):
@@ -224,14 +248,4 @@ def check_commission(ccnl: CCNL, request: PeriodCalculationRequest) -> None:
     own = _levels(ccnl, request)
     if own is not None and own.flat_mission_share is not None:
         read.add("flat_mission_monthly")
-    for field in fields(facts):
-        if field.name in read or field.name == "fixed_part":
-            continue
-        if getattr(facts, field.name) is not None:
-            msg = (
-                f"no clause of {ccnl.meta.ccnl_id} reads "
-                f"CommissionFacts.{field.name} for a worker of level {level}"
-            )
-            raise InvalidInputError(
-                msg, field=f"CommissionFacts.{field.name}", feature=_FEATURE
-            )
+    return read

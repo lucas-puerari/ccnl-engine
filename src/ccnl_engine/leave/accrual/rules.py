@@ -114,20 +114,7 @@ def _ferie(
     )
     day = facts.last_day
     days = rules.annual_days(ferie_months(rules, facts), day, facts.roles)
-    minimum = rules.first_year_disabled_minimum
-    hired = facts.hired_on
-    if (
-        minimum is not None
-        and hired is not None
-        and hired.year == facts.year
-        and facts.roles is not None
-        and "disabled_law_68" in facts.roles
-    ):
-        entitled = minimum[0 if hired.month <= 6 else 1]
-        days = max(days, entitled * _TWELVE / Decimal(13 - hired.month))
-        # Art. 60 c. 2 counts even a hiring fraction as a full month.
-        if facts.month == hired.month and facts.service.served and facts.service.known:
-            credited, exact = Decimal(1), True
+    days, credited, exact = _disabled_first_year(rules, facts, days, credited, exact)
     if rules.vertical_week_prorated and facts.vertical_week_ratio is not None:
         days *= facts.vertical_week_ratio
     known = facts.seniority_months is not None or not rules.days_depend_on_seniority(
@@ -142,6 +129,35 @@ def _ferie(
     legal = min(days, Decimal(_LEGAL_WEEKS * facts.week_days))
     twelfths = legal * credited + (days - legal) * within
     return twelfths, exact and known and (sure or not own.served), summed
+
+
+def _disabled_first_year(
+    rules: LeaveRules,
+    facts: AccrualFacts,
+    days: Decimal,
+    credited: Decimal,
+    exact: bool,
+) -> tuple[Decimal, Decimal, bool]:
+    """Apply the disabled new hire's first-year minimum to ferie.
+
+    Returns:
+        The yearly days, month credit, and certainty of the credit.
+    """
+    minimum = rules.first_year_disabled_minimum
+    hired = facts.hired_on
+    if (
+        minimum is not None
+        and hired is not None
+        and hired.year == facts.year
+        and facts.roles is not None
+        and "disabled_law_68" in facts.roles
+    ):
+        entitled = minimum[0 if hired.month <= 6 else 1]
+        days = max(days, entitled * _TWELVE / Decimal(13 - hired.month))
+        # Art. 60 c. 2 counts even a hiring fraction as a full month.
+        if facts.month == hired.month and facts.service.served and facts.service.known:
+            credited, exact = Decimal(1), True
+    return days, credited, exact
 
 
 def _month(
@@ -189,23 +205,7 @@ def _permit(
     if facts.permit_service is not None and not service.served:
         exact = service.known
     if permit.abolished_festivities:
-        served = (
-            facts.scheduled_festivities
-            if permit.abolished_scheduled_only
-            else facts.festivities
-        )
-        if (
-            facts.quadro
-            and permit.abolished_quadro_reduction_through is not None
-            and facts.year <= permit.abolished_quadro_reduction_through
-        ):
-            # Keep the first qualifying day in fraction_days even though it
-            # credits no hours: later eligible days must still accrue.
-            credited = festivity_twelfths(served - int(before == 0 and served > 0))
-            summed = before + served
-        else:
-            credited = festivity_twelfths(served)
-        exact = service.known
+        credited, exact, summed = _abolished_credit(permit, facts, service, before)
     ratio = Decimal(1)
     if facts.part_time_ratio is not None and permit.bucket.unit == "hours":
         ratio = facts.part_time_ratio
@@ -224,7 +224,42 @@ def _permit(
     more, sure = seniority_hours(
         permit.seniority_hours, facts.seniority_months, facts.last_day
     )
-    if any(
+    if _unknown_extra_hours(permit, facts):
+        exact = False
+    share, known = ramp_factor(permit, facts, facts.months_since_hire())
+    return (hours + more) * share * ratio * credited, exact and known and sure, summed
+
+
+def _abolished_credit(
+    permit: PermitRules, facts: AccrualFacts, service: MonthService, before: int
+) -> tuple[Decimal, bool, int]:
+    """Credit eligible abolished holidays, including the quadro exclusion.
+
+    Returns:
+        Holiday twelfths, service certainty, and cumulative qualifying days.
+    """
+    served = (
+        facts.scheduled_festivities
+        if permit.abolished_scheduled_only
+        else facts.festivities
+    )
+    if (
+        facts.quadro
+        and permit.abolished_quadro_reduction_through is not None
+        and facts.year <= permit.abolished_quadro_reduction_through
+    ):
+        credited = festivity_twelfths(served - int(before == 0 and served > 0))
+        return credited, service.known, before + served
+    return festivity_twelfths(served), service.known, before
+
+
+def _unknown_extra_hours(permit: PermitRules, facts: AccrualFacts) -> bool:
+    """Return whether an additive shift entitlement lacks a required fact.
+
+    Returns:
+        True if any ordinary-pay extra has an unknown shift fact.
+    """
+    return any(
         item.shift_fact_unknown(
             facts.last_day,
             facts.subsector,
@@ -235,10 +270,7 @@ def _permit(
         )
         for item in permit.extra_hours
         if not item.paid_with_thirteenth
-    ):
-        exact = False
-    share, known = ramp_factor(permit, facts, facts.months_since_hire())
-    return (hours + more) * share * ratio * credited, exact and known and sure, summed
+    )
 
 
 def _patron(permit: PermitRules, facts: AccrualFacts) -> tuple[Decimal, bool]:

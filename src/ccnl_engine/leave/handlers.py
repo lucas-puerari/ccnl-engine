@@ -79,27 +79,11 @@ def _handle_leave_taken(event: LeaveTakenEvent, ctx: _EventHandlerCtx) -> EventE
     Returns:
         Handler result with the ``leave`` decision only.
 
-    Raises:
-        InvalidInputError: When the requested fraction is below the CCNL minimum.
     """
     terms = ctx.leave
     rules = None if terms is None else terms.rules
-    if rules is not None:
-        for permit in rules.permits:
-            if (
-                event.bucket is permit.bucket
-                and permit.minimum_taken_hours is not None
-                and event.quantity < permit.minimum_taken_hours
-            ):
-                msg = f"{event.bucket} needs {permit.minimum_taken_hours} hours"
-                raise InvalidInputError(
-                    msg,
-                    field="LeaveTakenEvent.quantity",
-                    feature="leave",
-                )
-    modelled = (rules is not None and event.bucket in rules.buckets) or (
-        terms is not None and not terms.counts(event.bucket)
-    )
+    _check_minimum_taken(event, rules)
+    modelled = _bucket_modelled(event, terms)
     provenance = None if rules is None else rules.provenance
     decision = CalculationDecision(
         capability=LEAVE,
@@ -120,3 +104,40 @@ def _handle_leave_taken(event: LeaveTakenEvent, ctx: _EventHandlerCtx) -> EventE
         amount=Decimal(0),
     )
     return EventEffect(decisions=[decision])
+
+
+def _check_minimum_taken(event: LeaveTakenEvent, rules: LeaveRules | None) -> bool:
+    """Reject a permit request below its bucket's minimum.
+
+    Returns:
+        True for an allowed request.
+
+    Raises:
+        InvalidInputError: When the requested fraction is below the minimum.
+    """
+    if rules is None:
+        return True
+    for permit in rules.permits:
+        if (
+            event.bucket is permit.bucket
+            and permit.minimum_taken_hours is not None
+            and event.quantity < permit.minimum_taken_hours
+        ):
+            msg = f"{event.bucket} needs {permit.minimum_taken_hours} hours"
+            raise InvalidInputError(
+                msg, field="LeaveTakenEvent.quantity", feature="leave"
+            )
+    return True
+
+
+def _bucket_modelled(event: LeaveTakenEvent, terms: LeaveTerms | None) -> bool:
+    """Return whether the requested bucket has a balance or an event grant.
+
+    Returns:
+        True for a bucket accrued by the CCNL or granted by the event.
+    """
+    if terms is None:
+        return False
+    return (terms.rules is not None and event.bucket in terms.rules.buckets) or (
+        not terms.counts(event.bucket)
+    )

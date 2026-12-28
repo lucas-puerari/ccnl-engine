@@ -161,6 +161,33 @@ class PermitRules(BaseModel):
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
+        """Validate the bucket, absence measure, and yearly-hour tiers.
+
+        Returns:
+            This validated permit clause.
+
+        Raises:
+            ValueError: When a clause combines incompatible options or tiers.
+        """
+        self._check_bucket_options()
+        self._check_absence_measure()
+        self._check_hour_tiers()
+        if self.entry_ramp:
+            check_steps(self.entry_ramp)
+        if () not in {h.subsectors for h in self.annual_hours}:
+            msg = "annual_hours needs the tiers of the employers of no sub-sector"
+            raise ValueError(msg)
+        return self
+
+    def _check_bucket_options(self) -> bool:
+        """Validate the permit bucket and abolished-holiday options.
+
+        Returns:
+            True for compatible options.
+
+        Raises:
+            ValueError: For an invalid bucket or holiday configuration.
+        """
         if self.bucket is LeaveBucket.FERIE:
             msg = "ferie are not a permit bucket: state them in LeaveRules"
             raise ValueError(msg)
@@ -172,6 +199,17 @@ class PermitRules(BaseModel):
         ) and not self.abolished_festivities:
             msg = "abolished-holiday eligibility needs abolished_festivities"
             raise ValueError(msg)
+        return True
+
+    def _check_absence_measure(self) -> bool:
+        """Validate that parental absences use exactly one stated measure.
+
+        Returns:
+            True for a compatible absence measure.
+
+        Raises:
+            ValueError: For conflicting or missing absence measures.
+        """
         if self.absences_by_day and self.unpaid_days_unserved:
             msg = "absences_by_day and unpaid_days_unserved are two measures: state one"
             raise ValueError(msg)
@@ -179,6 +217,17 @@ class PermitRules(BaseModel):
         if self.parental_leave_unserved and not measured:
             msg = "parental_leave_unserved needs a measure of the absences"
             raise ValueError(msg)
+        return True
+
+    def _check_hour_tiers(self) -> bool:
+        """Validate unique yearly-hour tiers for every sub-sector group.
+
+        Returns:
+            True for valid tiers.
+
+        Raises:
+            ValueError: For duplicate sizes or a missing default tier.
+        """
         for group in {h.subsectors for h in self.annual_hours}:
             sizes = [
                 h.headcount_above for h in self.annual_hours if h.subsectors == group
@@ -189,12 +238,7 @@ class PermitRules(BaseModel):
                     f"without headcount_above and distinct sizes; got {sizes}"
                 )
                 raise ValueError(msg)
-        if self.entry_ramp:
-            check_steps(self.entry_ramp)
-        if () not in {h.subsectors for h in self.annual_hours}:
-            msg = "annual_hours needs the tiers of the employers of no sub-sector"
-            raise ValueError(msg)
-        return self
+        return True
 
     def hours_for(
         self,
