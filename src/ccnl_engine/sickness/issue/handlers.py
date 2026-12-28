@@ -125,6 +125,7 @@ def episode_issues(
         rules is not None
         and rules.ccnl.disability_extension is not None
         and episode.intensive_support_disability_illness is None
+        and SickDayKind.BEYOND_COMPORTO in kinds
     ):
         issues.append(
             _issue(

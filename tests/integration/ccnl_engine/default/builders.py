@@ -609,14 +609,15 @@ def _certified_studi_sickness(stated: bool | None) -> PeriodInput:
     """Return a Studi sickness with direct disability attribution stated or unknown.
 
     Returns:
-        The December run with the certified episode fact or its default.
+        The December run, past the 180 days of the ordinary comporto, with the
+        certified episode fact or its default.
     """
     employment = replace(
         CONCIA_D2, ccnl_id="studi-professionali-confprofessioni", level_code="3"
     )
     episode = SicknessEpisode(
         "SD",
-        date(2026, 12, 12),
+        date(2026, 6, 1),
         date(2026, 12, 16),
         intensive_support_disability_illness=stated,
     )

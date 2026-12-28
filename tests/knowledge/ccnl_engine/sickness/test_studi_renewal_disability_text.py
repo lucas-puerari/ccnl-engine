@@ -127,3 +127,32 @@ def test_before_signature_the_disability_extension_does_not_apply() -> None:
     """Without a December 4 clause day 271 is past the 270-day limit."""
     year = _treatment(True, month=11)
     assert year.day(271, year.episode.started_on + timedelta(days=270)).beyond_comporto
+
+
+@pytest.mark.census("studi-professionali-confprofessioni")
+@pytest.mark.parametrize(
+    ("first", "last", "asked"),
+    [
+        (date(2026, 12, 9), date(2026, 12, 11), False),
+        (date(2026, 6, 20), date(2026, 12, 16), False),
+        (date(2026, 6, 19), date(2026, 12, 16), True),
+    ],
+)
+def test_the_certification_is_asked_only_past_the_ordinary_limit(
+    first: date, last: date, asked: bool
+) -> None:
+    """Three days of influenza never ask it: day 180 does not, day 181 does."""
+    result = commercio_run(
+        SicknessEpisode(
+            "sick",
+            first,
+            last,
+            inps_base=InpsSicknessBase(Decimal("1750.37"), Decimal(0)),
+        ),
+        month=12,
+        ccnl_id="studi-professionali-confprofessioni",
+        level_code="3",
+        category=WorkerCategory.IMPIEGATO,
+    )
+    codes = {issue.code for issue in result.issues}
+    assert ("sickness_intensive_support_unknown" in codes) is asked

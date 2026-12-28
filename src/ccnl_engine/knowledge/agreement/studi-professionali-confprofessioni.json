@@ -264,7 +264,7 @@
       },
       {
         "kind": "info",
-        "text": "Implement the exact 31 July eligibility and August platform contribution including fixed-term and part-time rules.",
+        "text": "Art. 13 ter, pp. 5-6: EUR 120 a year of welfare from 2027, credited in August to who is in service on 31 July, past the probation, with three months of service in the year for a fixed term, in proportion for a part time. The engine names the credit on the August run and never adds it to the payslip or to the TFR.",
         "provenance": {
           "status": "verified",
           "location": {
@@ -279,7 +279,7 @@
             "section": "Art. 13 ter",
             "quote": "una quota pari a euro 120 annui per ciascun lavoratore a decorrere dall’anno 2027"
           },
-          "transformation": "Implement the exact 31 July eligibility and August platform contribution including fixed-term and part-time rules.",
+          "transformation": "Art. 13 ter, pp. 5-6: EUR 120 a year of welfare from 2027, credited in August to who is in service on 31 July, past the probation, with three months of service in the year for a fixed term, in proportion for a part time. The engine names the credit on the August run and never adds it to the payslip or to the TFR.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -294,7 +294,7 @@
       },
       {
         "kind": "info",
-        "text": "Implement EEG June-May reference period, level bands, prorating and second-level-pay shortfall.",
+        "text": "Art. 3 bis, pp. 1-2: the elemento economico di garanzia of EUR 100, 90 or 80 by level is paid in June from 2029 for the months from June to May, a part of a month of 15 days or more counting whole, in proportion for a part time, less the second-level pay of the same months.",
         "provenance": {
           "status": "verified",
           "location": {
@@ -309,7 +309,7 @@
             "section": "Art. 3 bis",
             "quote": "L’EEG è riconosciuto con la retribuzione del mese di giugno di ciascun anno, a decorrere dal mese di giugno 2029"
           },
-          "transformation": "Implement EEG June-May reference period, level bands, prorating and second-level-pay shortfall.",
+          "transformation": "Art. 3 bis, pp. 1-2: the elemento economico di garanzia of EUR 100, 90 or 80 by level is paid in June from 2029 for the months from June to May, a part of a month of 15 days or more counting whole, in proportion for a part time, less the second-level pay of the same months.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -4203,7 +4203,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "fff20b178bca83878e29c467bb0ee09806312fb40a3326515b590a5aab577ca3",
+    "source_hash": "4c1150f8f03036dc7ea7f253c50675af69dea7c9865b781b81b655c670535cfa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8112,7 +8112,7 @@
         "independence": "same_process",
         "checked": [
           "work_rules.sickness_rules",
-          "coverage.notes.35"
+          "coverage.notes.34"
         ],
         "rechecks": [],
         "outcome": "confirmed",
@@ -8123,8 +8123,8 @@
           }
         ],
         "findings": [
-          "100% instead of 70% on days 241-270 of certified serious illness. Additional disability protection is not yet implemented.",
-          "Monthly sick-pay selection treats 1-3 December as renewed; December runs explicitly blocked pending per-day selection."
+          "100% instead of 70% on days 241-270 of certified serious illness, from the day of signing: 1 to 3 December 2026 keep the 70% band, day by day.",
+          "The protection of the intensive-support disability is read in 2026-12-28-ai-studi-disability-final."
         ]
       },
       {
