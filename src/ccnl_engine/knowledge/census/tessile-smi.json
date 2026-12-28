@@ -2998,9 +2998,9 @@
       "discriminant": "jolly",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement jolly higher level classification and collect a variant-specific test."
+      "remediation": "Art. 90, 2022 PDF p. 94: \"sarà esaminato a livello aziendale\"; jolly classification is a company decision, not an automatic payroll level increase."
     },
     {
       "id": "worker_category_knitwear_level2_18_month",
