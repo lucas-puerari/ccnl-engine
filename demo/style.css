@@ -205,7 +205,7 @@ fieldset.tool:disabled { opacity: .6; }
   border-radius: 50%; font-size: 13px; color: var(--color-primary); background: var(--c-primary-bg);
 }
 .step > p { margin: 10px 0; }
-.ps-choose-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.ps-choose-row { margin-bottom: 10px; }
 #ps-fields th { font-weight: 500; }
 #ps-fields th label { margin: 0; font-size: 13px; }
 #ps-fields .input, #ps-fields .select { min-width: 150px; }

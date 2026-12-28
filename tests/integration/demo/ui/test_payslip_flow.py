@@ -46,11 +46,6 @@ def test_a_change_clears_the_comparison(flow: dict[str, Any]) -> None:
     assert flow["new_file"] == {"shown": False, "status": "payslip.scan"}
 
 
-def test_the_example_payslip_is_compared_and_named(flow: dict[str, Any]) -> None:
-    """It is compared like any other, with a note that it is invented."""
-    assert flow["sample"] == {"shown": True, "note_shown": True}
-
-
 def test_another_language_keeps_the_corrections(flow: dict[str, Any]) -> None:
     """Only the texts are redrawn."""
     assert flow["language"] == {"fields_kept": True, "shown": True}

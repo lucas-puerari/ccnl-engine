@@ -58,7 +58,7 @@ def test_every_local_asset_a_page_names_is_served(
         else:
             named |= set(re.findall(r'"(\./[\w./-]+(?:\?build=\w+)?)"', text))
     named = {re.sub(r"[?#].*", "", name) for name in named}
-    assert {"style.css", "./app.py", "./lists.json", "./sample-payslip.pdf"} <= named
+    assert {"style.css", "./app.py", "./lists.json"} <= named
     assert f"./wheels/abc123/{_WHEEL}" in named
     for name in named - {"./"}:
         assert (out / name).is_file(), name

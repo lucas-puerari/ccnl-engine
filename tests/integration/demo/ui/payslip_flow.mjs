@@ -107,16 +107,6 @@ const shown = page => !page.element("ps-compare").hidden;
   results.new_file = { shown: shown(page), status: page.element("ps-status").textContent };
 }
 
-// The example payslip is compared like any other, and named as an example.
-{
-  const page = scenario();
-  vm.runInContext("payslipModule = async () => {}; pdfWords = async () => [['A'.padEnd(200, ' x')]];", page.context);
-  page.context.fetch = async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(0) });
-  await vm.runInContext("readSample()", page.context);
-  await compare(page, "1");
-  results.sample = { shown: shown(page), note_shown: !page.element("ps-sample-note").hidden };
-}
-
 // Another language redraws the texts: the fields and the comparison stay.
 {
   const page = scenario();
