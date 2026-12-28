@@ -921,12 +921,10 @@
       },
       "discriminant": "annual_reduction",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.permits",
-      "calculation": "annual paid day credited as ROL hours",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_abi_annual_reduction_text.py::test_annual_paid_day_is_credited_as_hours"
-      ],
-      "remediation": "Art. 108 c. 7, p. 256: one-hour minimum for fractions of the 7.4-hour day is not enforced when taking leave."
+      "calculation": "annual paid day credited as ROL hours; minimum use not enforced",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 108(7), p. 256: reject leave requests below one hour; a half-hour at 3A1 is EUR 6.69 of leave wrongly usable."
     },
     {
       "id": "leave_dsa_child_hours",
@@ -972,12 +970,10 @@
       },
       "discriminant": "ex_holidays_unused",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.permit_deadline",
-      "calculation": "February settlement of ex_festivita balance",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_unused_ex_holiday_is_paid_in_february"
-      ],
-      "remediation": "Art. 61(3): a December-to-February pay rise incorrectly raises the 1/360 day, which must use the last salary of the prior year."
+      "calculation": "February settlement currently uses February pay, not December pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 61(3), p. 156: use last December salary for 1/360 annual wage per unused day; a EUR 100 monthly raise over 13 months adds EUR 3.61 wrongly."
     },
     {
       "id": "leave_family_hospital",
@@ -1483,12 +1479,10 @@
       },
       "discriminant": "on_call_intervention",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "overtime",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_abi_standby_text.py::test_two_hours_of_recalled_work_are_paid_apart_from_availability"
-      ],
-      "remediation": "Only two hours above the EUR 18.42 intervention floor are tested; the floor on shorter calls and transport reimbursement are not enforced."
+      "calculation": "overtime on intervention is paid, but the per-call minimum is missing",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 44(2), p. 116: enforce EUR 18.42 minimum per call; one weekday hour at 3A1 pays EUR 16.73, EUR 1.69 short."
     },
     {
       "id": "overtime_quadri_self_managed",
@@ -2018,12 +2012,10 @@
       },
       "discriminant": "part_time",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels[*].fixed_allowances[CASH_*]",
-      "calculation": "risk_allowance, prorated using Employment.weekly_hours / full_time_weekly_hours",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_abi_part_time_risk_text.py::test_half_time_cash_desk_receives_half_the_full_time_risk_allowance"
-      ],
-      "remediation": "Art. 38(13): EUR 63.31 half-time monthly cash allowance is tested; the separate 2/5 daily minimum on short assignments is not enforced."
+      "calculation": "monthly part-time cash allowance is prorated; short-duty minimum is not enforced",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 38(13), p. 97: enforce 2/5 daily minimum for short cash-desk duty; daily divisor is not specified in the signed text."
     },
     {
       "id": "role_allowance_company_key_role",
