@@ -15382,7 +15382,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "675e191f5837ae72f8b1e81d056c255484fc823453701d0a65326e7108994f3d",
+    "source_hash": "f292447726a3e0376fde9e2c7d65b9b2238f6f967d139569350c0b22c9fb75c4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16533,6 +16533,32 @@
               "verified_at": "2026-12-28T14:15:50.228485+01:00",
               "review_id": "2026-12-28-gpt-6-sol-annex-three-duties"
             }
+          },
+          "maximum_shift_hours": "8.5",
+          "hours_limit_provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "277",
+              "section": "Art. 117 cc. 11, 15, signed PDF p. 277",
+              "quote": "I servizi di pernottamento e di vigilanza notturna prestati dalle medesime lavoratrici/lavoratori in base ai precedenti comma non devono in nessun caso superare le ore 8,30 per notte."
+            },
+            "transformation": "Reject a paid turn exceeding 8.5 hours; divide stated event hours by the number of turns.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T14:15:50.228485+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T14:15:50.228485+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-annex-three-duties"
+            }
           }
         },
         {
@@ -16570,6 +16596,32 @@
               "quote": "- vigilanza notturna superiore all’orario normale 24,52\ndiurno"
             },
             "transformation": "The employer states qualifying duty in ShiftWorkEvent.service or NightShiftEvent.service; pay EUR 24.52 per actual turn (shifts=1). The event does not infer duty eligibility from the clock.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T14:15:50.228485+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T14:15:50.228485+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-annex-three-duties"
+            }
+          },
+          "maximum_shift_hours": "8.5",
+          "hours_limit_provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "277",
+              "section": "Art. 117 cc. 11, 15, signed PDF p. 277",
+              "quote": "I servizi di pernottamento e di vigilanza notturna prestati dalle medesime lavoratrici/lavoratori in base ai precedenti comma non devono in nessun caso superare le ore 8,30 per notte."
+            },
+            "transformation": "Reject a paid turn exceeding 8.5 hours; divide stated event hours by the number of turns.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T14:15:50.228485+01:00",
@@ -16623,6 +16675,32 @@
               "verified_at": "2026-12-28T14:15:50.228485+01:00",
               "review_id": "2026-12-28-gpt-6-sol-annex-three-duties"
             }
+          },
+          "maximum_shift_hours": "8.5",
+          "hours_limit_provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "277",
+              "section": "Art. 117 cc. 11, 15, signed PDF p. 277",
+              "quote": "I servizi di pernottamento e di vigilanza notturna prestati dalle medesime lavoratrici/lavoratori in base ai precedenti comma non devono in nessun caso superare le ore 8,30 per notte."
+            },
+            "transformation": "Reject a paid turn exceeding 8.5 hours; divide stated event hours by the number of turns.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T14:15:50.228485+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T14:15:50.228485+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-annex-three-duties"
+            }
           }
         },
         {
@@ -16660,6 +16738,32 @@
               "quote": "- custodia diurna nella giornata di sabato 49,04"
             },
             "transformation": "The employer states qualifying duty in ShiftWorkEvent.service or NightShiftEvent.service; pay EUR 49.04 per actual turn (shifts=1). The event does not infer duty eligibility from the clock.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T14:15:50.228485+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T14:15:50.228485+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-annex-three-duties"
+            }
+          },
+          "maximum_shift_hours": "8.5",
+          "hours_limit_provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "277",
+              "section": "Art. 117 cc. 11, 15, signed PDF p. 277",
+              "quote": "per tale servizio, che non può durare per più di ore 8.30"
+            },
+            "transformation": "Reject a paid turn exceeding 8.5 hours; divide stated event hours by the number of turns.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T14:15:50.228485+01:00",
@@ -24520,6 +24624,29 @@
         ],
         "findings": [
           "A ten-hour turn pays EUR 13.95 instead of prorated EUR 12.78, an increase of EUR 1.17; twelve hours pay EUR 15.34."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-guard-limit",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Compared the guard shift limit with signed art. 117(11,15), PDF p. 277. Checked at 2026-12-28T19:31:00+01:00.",
+        "checked": [
+          "census.night_work_auxiliary_overnight",
+          "census.night_work_auxiliary_security",
+          "census.saturday_work_day_guard_flat"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "A nine-hour guard shift is not eligible for the EUR 18.42 overnight or EUR 49.04 Saturday turn allowance; eight and a half hours is eligible."
         ],
         "outcome": "corrected"
       }

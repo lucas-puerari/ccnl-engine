@@ -1298,9 +1298,10 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_unified_area_overnight_duties[overnight]"
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_unified_area_overnight_duties[overnight]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_a_night_longer_than_eight_and_a_half_hours_is_not_a_guard_turn[abi_overnight]"
       ],
-      "remediation": "Employer states qualifying duty through event.service and one actual turn via shifts=1; the test does not check the schedule or companion time-bank credit."
+      "remediation": "Art. 117(11,15), p. 277: each guard turn is limited to 8.5 hours; companion rest and other duties still require employer certification."
     },
     {
       "id": "night_work_auxiliary_security",
@@ -1316,9 +1317,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_unified_area_overnight_duties[security-extra]",
-        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_unified_area_overnight_duties[security-normal]"
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_unified_area_overnight_duties[security-normal]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_a_night_longer_than_eight_and_a_half_hours_is_not_a_guard_turn[abi_watch_extra]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_a_night_longer_than_eight_and_a_half_hours_is_not_a_guard_turn[abi_watch_normal]"
       ],
-      "remediation": "Employer states qualifying duty through event.service and one actual turn via shifts=1; the test does not check the schedule or companion time-bank credit."
+      "remediation": "Art. 117(11,15), p. 277: each guard turn is limited to 8.5 hours; companion rest and other duties still require employer certification."
     },
     {
       "id": "night_work_guard_monthly_2015_legacy",
@@ -2101,9 +2104,10 @@
       "calculation": "saturday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_daytime_duty_allowances[saturday-guard]"
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_daytime_duty_allowances[saturday-guard]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_a_long_saturday_guard_turn_is_refused"
       ],
-      "remediation": "Employer states qualifying duty through event.service and one actual turn via shifts=1; the test does not check the schedule or companion time-bank credit."
+      "remediation": "Art. 117(11,15), p. 277: each guard turn is limited to 8.5 hours; companion rest and other duties still require employer certification."
     },
     {
       "id": "saturday_work_tourist_branch",

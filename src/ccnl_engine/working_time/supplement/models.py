@@ -133,6 +133,8 @@ class SupplementBand(BaseModel):
         rate: Share of the hourly base, or an amount if ``fixed_per_hour``.
         fixed_per_hour: Whether the rate is an absolute EUR amount per hour.
         per_shift: Whether the rate is an EUR amount per turn of the event.
+        maximum_shift_hours: Maximum hours of one eligible turn, if specified.
+        hours_limit_provenance: Signed source of that limit.
         half_day_hours: With ``shift_divisor``, the hours of half a day: an event is
             one turn, half when shorter (Chimica art. 21 c. 9: "1/50 o [...] 1/25").
         shift_divisor: With ``per_shift``, the rate is a share of the monthly
@@ -212,6 +214,8 @@ class SupplementBand(BaseModel):
     rate: TimeSeries
     fixed_per_hour: bool = False
     per_shift: bool = False
+    maximum_shift_hours: Decimal | None = Field(default=None, gt=0)
+    hours_limit_provenance: RuleProvenance | None = None
     shift_divisor: int | None = Field(default=None, ge=1)
     half_day_hours: Decimal | None = Field(default=None, gt=0)
     per_day: bool = False
