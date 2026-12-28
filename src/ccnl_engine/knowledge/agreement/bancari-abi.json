@@ -17507,7 +17507,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "fd163a7ec4acf8db62927e973bcf681639f48621a2047502f8076ba62df3cf27",
+    "source_hash": "b81fe80f1574053523ef602b989daadef588043f19d1b7feefa0afacc151d6a8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -28278,7 +28278,7 @@
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
         "independence": "same_process",
-        "scope": "Compared complete changed paths with signed Art. 38 c. 13 p. 97 and Art. 60 c. 12 p. 155 at 2026-12-28T22:25:37+01:00.",
+        "scope": "Compared complete changed paths with signed Art. 38 c. 13 p. 97 and Art. 60 c. 12 p. 155 at 2026-12-28T22:47:03+01:00.",
         "checked": [
           "src/ccnl_engine/knowledge/agreement/bancari-abi.json",
           "src/ccnl_engine/knowledge/census/bancari-abi.json",
@@ -28293,6 +28293,7 @@
           "src/ccnl_engine/period/request/validators.py",
           "src/ccnl_engine/period/context/request/services.py",
           "src/ccnl_engine/default/request/period_facts.py",
+          "src/ccnl_engine/decision/fact/models.py",
           "tests/integration/ccnl_engine/default/builders.py",
           "tests/knowledge/ccnl_engine/compensation/test_abi_cash_duty_text.py"
         ],

@@ -1110,6 +1110,7 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
                         CONCIA_D2,
                         ccnl_id="bancari-abi",
                         level_code="3A1",
+                        category=WorkerCategory.IMPIEGATO,
                         roles=frozenset({"cash_duty_a_busy"}),
                     )
                 ),
@@ -1120,6 +1121,7 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
                     CONCIA_D2,
                     ccnl_id="bancari-abi",
                     level_code="3A1",
+                    category=WorkerCategory.IMPIEGATO,
                     roles=frozenset({"cash_duty_a_busy"}),
                 )
             ),
