@@ -2968,15 +2968,18 @@
       "institute": "termination_notice",
       "variant": "death",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 87 comma 5"
+        "document_id": "cnel-221747",
+        "section": "Art. 87(5) p. 216; annex 6(4) p. 305"
       },
       "discriminant": "death",
-      "rule": "ccnl/bancari-abi:termination_notice",
-      "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay survivors substitute notice and salary through death month. Add variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice",
+      "calculation": "death notice from area, service and improved_company_pension role",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_death_notice_text.py::test_survivors_notice_by_area_service_and_improved_pension[QD3-4-False-5]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_death_notice_text.py::test_a_death_pays_survivors_three_months_in_addition_to_monthly_salary"
+      ],
+      "remediation": "Art. 87(5), annex 6(4): recheck half-month QD steps beyond six years and improved-pension status on renewal."
     },
     {
       "id": "termination_notice_employer",
@@ -3011,15 +3014,18 @@
       "institute": "termination_notice",
       "variant": "employer_death",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Allegato 6 comma 4"
+        "document_id": "cnel-221747",
+        "section": "Art. 87(5) p. 216; annex 6(4) p. 305"
       },
       "discriminant": "employer_death",
-      "rule": "ccnl/bancari-abi:termination_notice",
-      "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute death-related notice compensation by level, tenure and improved pension provision."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice",
+      "calculation": "death notice from area, service and improved_company_pension role",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_death_notice_text.py::test_survivors_notice_by_area_service_and_improved_pension[QD3-4-False-5]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_death_notice_text.py::test_a_death_pays_survivors_three_months_in_addition_to_monthly_salary"
+      ],
+      "remediation": "Art. 87(5), annex 6(4): recheck half-month QD steps beyond six years and improved-pension status on renewal."
     },
     {
       "id": "termination_notice_employer_disability",
