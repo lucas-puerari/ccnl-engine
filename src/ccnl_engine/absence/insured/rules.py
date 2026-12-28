@@ -273,7 +273,21 @@ def maternity_pay(
     ):
         end = first_end
         covered = topped = _days(first, min(last, end))
-        integration = top_up(rules.integration_rate * owed - offset, covered, days)
+        changes = [
+            change.valid_from
+            for change in rules.integration_rate_changes
+            if first < change.valid_from <= min(last, end)
+        ]
+        starts = [first, *changes]
+        ends = [*(day - timedelta(days=1) for day in changes), min(last, end)]
+        integration = sum(
+            (
+                top_up(rate * owed - offset, _days(start, stop), days)
+                for start, stop in zip(starts, ends, strict=True)
+                if (rate := rules.rate_on(start)) is not None
+            ),
+            _ZERO,
+        )
         if rules.next_integration_rate is not None:
             next_end = rules.next_integration_end(end)
             next_days = _days(max(first, end + timedelta(days=1)), min(last, next_end))

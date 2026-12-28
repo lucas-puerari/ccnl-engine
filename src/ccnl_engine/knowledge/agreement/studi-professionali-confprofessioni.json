@@ -3862,7 +3862,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "82435ba6be357e08ccf123dcfb84471f4d0c36ea620e5158cd46069444050d38",
+    "source_hash": "22f1ba8450300fdffef5a2503465ad95376d4b462d50ac339a0231e5d7e9a58d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5314,7 +5314,39 @@
           "includes_patron_saint": true
         },
         "integration_rate": "0.90",
-        "integration_whole_leave": true
+        "integration_whole_leave": true,
+        "integration_rate_changes": [
+          {
+            "valid_from": "2026-12-04",
+            "rate": "1",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "13",
+                "section": "Art. 113, maternity leave top-up; transitional paragraph 2, page 20",
+                "quote": "Per gli eventi verificatisi a partire dalla data di stipula del presente accordo l’indennità di maternità corrisposta dall’INPS per i periodi previsti dall’art. 16 d.lgs. n. 151/2001 verrà integrata dal datore di lavoro in modo da raggiungere il 100% della retribuzione mensile lorda cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto, salvo che l’indennità economica dell’INPS non raggiunga un importo superiore."
+              },
+              "transformation": "From the signing day for each day of maternity leave taken, replace 90% by 100% of gross ordinary pay; subtract the whole INPS indemnity including the twelfths of the thirteenth and fourteenth months, as under the pre-existing reading. A leave begun before the change gets the new target for its days from the change.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:26:57+01:00",
+                "verification_status": "verified",
+                "effective_from": "2026-12-04",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:26:57+01:00",
+                "review_id": "2026-12-28-ai-studi-maternity"
+              }
+            }
+          }
+        ]
       },
       "gender_violence": {
         "employer_days": 90,
@@ -7738,6 +7770,28 @@
         ],
         "findings": [
           "100% instead of 70% on days 241-270 of certified serious illness. Additional disability protection is not yet implemented."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-maternity",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Art. 113 page 13 and transitional paragraph page 20: top-up for days of maternity leave taken, including cross-date months.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "rechecks": [],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "100% target from 4 December 2026, after subtracting the entire INPS indemnity; old target 90% before the change."
         ]
       }
     ],
