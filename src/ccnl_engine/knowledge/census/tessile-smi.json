@@ -201,9 +201,11 @@
       "discriminant": "photogravure_2010_seniority",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement photogravure intermedi/clerical vacation seniority since May 2010; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_photogravure_text.py::test_photogravure_2010_leave_clock"
+      ],
+      "remediation": "PDF p. 177: \"decorre dal 21 maggio 2010\"; incumbent role accrues 20/21/25 ferie days from that date."
     },
     {
       "id": "annual_leave_photogravure_elba_10_hours",
@@ -216,9 +218,11 @@
       "discriminant": "photogravure_elba_10_hours",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement ELBA compliant artisan-company ROL 10-hour absorption; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_photogravure_text.py::test_photogravure_elba_rol"
+      ],
+      "remediation": "PDF p. 176: \"potranno assorbire 10 ore\"; compliant ELBA roles reduce annual ROL by ten."
     },
     {
       "id": "annual_leave_rol_5x8",
@@ -622,9 +626,11 @@
       "discriminant": "photogravure",
       "rule": "ccnl/tessile-smi:company_supplement",
       "calculation": "company_supplement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement photogravure incorporated 1979 superminimum after obtaining source; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_photogravure_text.py::test_company_supplement_from_caller"
+      ],
+      "remediation": "PDF p. 176: \"Resta confermata l’applicazione dell’Accordo 21 novembre 1979\"; caller-stated company element enters monthly pay."
     },
     {
       "id": "disciplinary_fine_two_hours",
@@ -1432,9 +1438,11 @@
       "discriminant": "photogravure_legacy",
       "rule": "ccnl/tessile-smi:production_bonus",
       "calculation": "production_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement photogravure incumbent award; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_photogravure_text.py::test_legacy_production_award_from_caller"
+      ],
+      "remediation": "PDF p. 176: \"congelato in cifra fissa nel valore individuale\" at 30 June 2004; caller-stated retained award enters monthly pay."
     },
     {
       "id": "production_bonus_photogravure_new_hire",
@@ -1449,7 +1457,7 @@
       "calculation": "production_bonus",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement photogravure level award and tenure progression; collect variant-specific test."
+      "remediation": "EUR 71.99/month at level 2 (100%): national award progression by hire tenure is not computed; printed months 19-24 unspecified."
     },
     {
       "id": "production_bonus_silk_finishing_legacy",
@@ -3310,7 +3318,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement photogravure CAD graduate L2 first two years and collect a variant-specific test."
+      "remediation": "EUR 1,516.28/month level 2 in April 2023: missing photogravure-specific ERN and two-year graduate classification."
     },
     {
       "id": "worker_category_photogravure_first_hire_12_month",

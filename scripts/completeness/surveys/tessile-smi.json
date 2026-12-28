@@ -142,7 +142,7 @@
       "clause": "Capitolo VIII",
       "text": 0,
       "page": 177,
-      "quote": "l’anzianità di servizio ai fini dell’applicazione degli articoli 99 e 108 decorre dal 21 maggio 2010.",
+      "quote": "Per i lavoratori intermedi ed impiegati in forza al 21 maggio 2010, l’anzianità di servizio ai fini dell’applicazione degli articoli 99 e 108 decorre dal 21 maggio 2010.",
       "requirement_ids": [
         "annual_leave_photogravure_2010_seniority"
       ]
@@ -153,7 +153,7 @@
       "clause": "Capitolo VIII",
       "text": 0,
       "page": 176,
-      "quote": "potranno assorbire 10 ore di riduzione orario di lavoro",
+      "quote": "Le aziende iscritte all’Albo Imprese Artigiane aderenti all’ELBA ed in regola con i relativi versamenti, potranno assorbire 10 ore di riduzione orario di lavoro",
       "requirement_ids": [
         "annual_leave_photogravure_elba_10_hours"
       ]
@@ -934,7 +934,7 @@
       "clause": "Capitolo VIII",
       "text": 0,
       "page": 176,
-      "quote": "Dal 7° al 12° mese                                               20%",
+      "quote": "Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%",
       "requirement_ids": [
         "production_bonus_photogravure_new_hire"
       ]
@@ -2188,7 +2188,7 @@
       "clause": "Capitolo VII Fotoincisione L2",
       "text": 0,
       "page": 166,
-      "quote": "La permanenza in questo livello è di due anni.",
+      "quote": "OPERAI QUALIFICATI LUCIDISTI ed ELABORATORI A CAD in possesso di diploma di Scuola Superiore di indirizzo artistico o tecnico; La permanenza in questo livello è di due anni.",
       "requirement_ids": [
         "worker_category_photogravure_cad_2_years"
       ]

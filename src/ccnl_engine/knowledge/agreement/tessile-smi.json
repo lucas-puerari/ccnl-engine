@@ -119,6 +119,10 @@
         "kind": "info",
         "capability": "expense_reimbursement_sales_reps_car_damage",
         "text": "Art. 12 (Viaggiatori e Piazzisti), signed 2022 PDF p. 206: \"Le spese di riparazione automezzo per danni provocati - senza dolo - da Viaggiatori o Piazzisti durante lo svolgimento delle prestazioni lavorative, saranno sostenute dalle aziende nella misura dell’80% e comunque con un massimale di Euro 1.549,37 per sinistro anche con forme assicurative o altre equivalenti convenzionalmente pattuite fra le parti interessate, fermo il diritto di controllo sull’effettività del danno e della rispondenza della fattura.\" Transformation: 80% of an authorized repair invoice, at most EUR 1,549.37, is a third-party repair cost or insurance claim, not earnings or a regular payroll reimbursement. No worker wage is generated; payment belongs to the invoice settlement. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1."
+      },
+      {
+        "kind": "info",
+        "text": "Photogravure transitional ferie, signed 2022 PDF p. 177: employees and intermediates in force on 21 May 2010 count service for arts. 99 and 108 from that day. State Employment.roles photogravure_in_force_2010 only for that cohort; 20 days through 21 May 2020, 21 through 21 May 2028, 25 thereafter. Non-cohort service is unchanged."
       }
     ]
   },
@@ -3549,7 +3553,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "f772fada4de86092509213f6efc88a7fb6bd804fa0b3632d3228601d393c4895",
+    "source_hash": "27ff4758e57e5fb22694731c9c6e59b32549ecaad9c0b15e1c19ac35ad71b702",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5112,6 +5116,27 @@
         {
           "service_months_min": 0,
           "annual_days": "20"
+        },
+        {
+          "service_months_min": 0,
+          "annual_days": "20",
+          "role": "photogravure_in_force_2010",
+          "valid_from": "2010-05-21",
+          "valid_until": "2020-05-22"
+        },
+        {
+          "service_months_min": 0,
+          "annual_days": "21",
+          "role": "photogravure_in_force_2010",
+          "valid_from": "2020-05-22",
+          "valid_until": "2028-05-22"
+        },
+        {
+          "service_months_min": 0,
+          "annual_days": "25",
+          "role": "photogravure_in_force_2010",
+          "valid_from": "2028-05-22",
+          "valid_until": null
         }
       ],
       "termination": {
@@ -5366,6 +5391,99 @@
                 }
               },
               "replaces_base": true
+            },
+            {
+              "role": "photogravure_elba_day",
+              "hours": "46",
+              "replaces_base": true,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "tessile-smi-testo-coordinato-2022",
+                    "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                    "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                  },
+                  "page": "176",
+                  "section": "Norme specifiche di comparto, Permessi",
+                  "quote": "Le aziende iscritte all’Albo Imprese Artigiane aderenti all’ELBA ed in regola con i relativi versamenti, potranno assorbire 10 ore di riduzione orario di lavoro a partire dal 1° luglio 1995. Nel caso di non adempimento di quanto previsto dall’ELBA viene meno l’assorbimento di cui sopra"
+                },
+                "transformation": "Caller states a photogravure employer eligible and compliant with ELBA, with the appropriate day or squad role; deduct ten hours from the art. 33 1.1 entitlement.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-28T21:34:24.227325+01:00",
+                  "effective_from": "2022-01-31",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-28T21:34:24.227325+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-28-ai-textile-photogravure-elba"
+                }
+              }
+            },
+            {
+              "role": "photogravure_elba_squad",
+              "hours": "42",
+              "replaces_base": true,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "tessile-smi-testo-coordinato-2022",
+                    "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                    "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                  },
+                  "page": "176",
+                  "section": "Norme specifiche di comparto, Permessi",
+                  "quote": "Le aziende iscritte all’Albo Imprese Artigiane aderenti all’ELBA ed in regola con i relativi versamenti, potranno assorbire 10 ore di riduzione orario di lavoro a partire dal 1° luglio 1995. Nel caso di non adempimento di quanto previsto dall’ELBA viene meno l’assorbimento di cui sopra"
+                },
+                "transformation": "Caller states a photogravure employer eligible and compliant with ELBA, with the appropriate day or squad role; deduct ten hours from the art. 33 1.1 entitlement.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-28T21:34:24.227325+01:00",
+                  "effective_from": "2022-01-31",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-28T21:34:24.227325+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-28-ai-textile-photogravure-elba"
+                }
+              }
+            },
+            {
+              "role": "photogravure_elba_squad_50_nights",
+              "hours": "50",
+              "replaces_base": true,
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "tessile-smi-testo-coordinato-2022",
+                    "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                    "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                  },
+                  "page": "176",
+                  "section": "Norme specifiche di comparto, Permessi",
+                  "quote": "Le aziende iscritte all’Albo Imprese Artigiane aderenti all’ELBA ed in regola con i relativi versamenti, potranno assorbire 10 ore di riduzione orario di lavoro a partire dal 1° luglio 1995. Nel caso di non adempimento di quanto previsto dall’ELBA viene meno l’assorbimento di cui sopra"
+                },
+                "transformation": "Caller states a photogravure employer eligible and compliant with ELBA, with the appropriate day or squad role; deduct ten hours from the art. 33 1.1 entitlement.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-28T21:34:24.227325+01:00",
+                  "effective_from": "2022-01-31",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-28T21:34:24.227325+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-28-ai-textile-photogravure-elba"
+                }
+              }
             }
           ],
           "week_absorption": [
@@ -6610,6 +6728,27 @@
           {
             "service_months_min": 217,
             "annual_days": "25"
+          },
+          {
+            "service_months_min": 0,
+            "annual_days": "20",
+            "role": "photogravure_in_force_2010",
+            "valid_from": "2010-05-21",
+            "valid_until": "2020-05-22"
+          },
+          {
+            "service_months_min": 0,
+            "annual_days": "21",
+            "role": "photogravure_in_force_2010",
+            "valid_from": "2020-05-22",
+            "valid_until": "2028-05-22"
+          },
+          {
+            "service_months_min": 0,
+            "annual_days": "25",
+            "role": "photogravure_in_force_2010",
+            "valid_from": "2028-05-22",
+            "valid_until": null
           }
         ],
         "termination": {
@@ -6865,6 +7004,99 @@
                   }
                 },
                 "replaces_base": true
+              },
+              {
+                "role": "photogravure_elba_day",
+                "hours": "46",
+                "replaces_base": true,
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "tessile-smi-testo-coordinato-2022",
+                      "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                      "kind": "associazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                      "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                    },
+                    "page": "176",
+                    "section": "Norme specifiche di comparto, Permessi",
+                    "quote": "Le aziende iscritte all’Albo Imprese Artigiane aderenti all’ELBA ed in regola con i relativi versamenti, potranno assorbire 10 ore di riduzione orario di lavoro a partire dal 1° luglio 1995. Nel caso di non adempimento di quanto previsto dall’ELBA viene meno l’assorbimento di cui sopra"
+                  },
+                  "transformation": "Caller states a photogravure employer eligible and compliant with ELBA, with the appropriate day or squad role; deduct ten hours from the art. 33 1.1 entitlement.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T21:34:24.227325+01:00",
+                    "effective_from": "2022-01-31",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T21:34:24.227325+01:00",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-28-ai-textile-photogravure-elba"
+                  }
+                }
+              },
+              {
+                "role": "photogravure_elba_squad",
+                "hours": "42",
+                "replaces_base": true,
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "tessile-smi-testo-coordinato-2022",
+                      "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                      "kind": "associazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                      "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                    },
+                    "page": "176",
+                    "section": "Norme specifiche di comparto, Permessi",
+                    "quote": "Le aziende iscritte all’Albo Imprese Artigiane aderenti all’ELBA ed in regola con i relativi versamenti, potranno assorbire 10 ore di riduzione orario di lavoro a partire dal 1° luglio 1995. Nel caso di non adempimento di quanto previsto dall’ELBA viene meno l’assorbimento di cui sopra"
+                  },
+                  "transformation": "Caller states a photogravure employer eligible and compliant with ELBA, with the appropriate day or squad role; deduct ten hours from the art. 33 1.1 entitlement.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T21:34:24.227325+01:00",
+                    "effective_from": "2022-01-31",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T21:34:24.227325+01:00",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-28-ai-textile-photogravure-elba"
+                  }
+                }
+              },
+              {
+                "role": "photogravure_elba_squad_50_nights",
+                "hours": "50",
+                "replaces_base": true,
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "tessile-smi-testo-coordinato-2022",
+                      "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                      "kind": "associazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                      "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                    },
+                    "page": "176",
+                    "section": "Norme specifiche di comparto, Permessi",
+                    "quote": "Le aziende iscritte all’Albo Imprese Artigiane aderenti all’ELBA ed in regola con i relativi versamenti, potranno assorbire 10 ore di riduzione orario di lavoro a partire dal 1° luglio 1995. Nel caso di non adempimento di quanto previsto dall’ELBA viene meno l’assorbimento di cui sopra"
+                  },
+                  "transformation": "Caller states a photogravure employer eligible and compliant with ELBA, with the appropriate day or squad role; deduct ten hours from the art. 33 1.1 entitlement.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T21:34:24.227325+01:00",
+                    "effective_from": "2022-01-31",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T21:34:24.227325+01:00",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-28-ai-textile-photogravure-elba"
+                  }
+                }
               }
             ],
             "week_absorption": [
@@ -9574,6 +9806,136 @@
           "EUR 1,350 solidarity lost TFR pay accrues EUR 100 to the fund, even when the month earns no pay: zero employee and employer ERN contributions. In first five months of compulsory maternity the level 4 ERN of EUR 1,938.95 gives EUR 29.08 worker and EUR 43.43 employer."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-textile-photogravure-2010",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T21:34:24.227325+01:00 Photogravure transitional ferie, PDF pp. 106-107 and 177; only incumbent employees and intermediates.",
+        "checked": [
+          "work_rules.leave_rules",
+          "work_rules.leave_rules_by_category",
+          "coverage.notes.15",
+          "census.annual_leave_photogravure_2010_seniority"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Art. 108 grants 20, 21 or 25 five-day ferie days after strictly more than 10 or 18 years; the transitional note starts this count on 21 May 2010. The incumbent role identifies the caller-known cohort."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-textile-photogravure-elba",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T21:34:24.227325+01:00 Photogravure ELBA absorption, PDF pp. 50 and 176.",
+        "checked": [
+          "work_rules.leave_rules",
+          "census.annual_leave_photogravure_elba_10_hours"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Art. 33 1.1 gives 56/52/60 ROL hours; a compliant ELBA artisan employer may absorb 10, resulting in 46/42/50. Caller states eligibility via the matching role."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-textile-photogravure-supplement",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T21:34:24.227325+01:00 Photogravure 1979 supplement, PDF p. 176.",
+        "checked": [
+          "census.company_supplement_photogravure"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The signed text confirms the 1979 agreement without a rate. Caller states the individual company supplement; no uniform rate was invented."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-textile-photogravure-legacy",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T21:34:24.227325+01:00 Photogravure incumbent award, PDF p. 176.",
+        "checked": [
+          "census.production_bonus_photogravure_legacy"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The award is frozen at the individually paid amount on 30 June 2004 for employees then in force. Caller supplies that amount; the engine pays the stated monthly individual element."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-textile-photogravure-new-hire",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T21:34:24.227325+01:00 Photogravure new-hire award, PDF p. 176.",
+        "checked": [
+          "census.production_bonus_photogravure_new_hire"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Level 2 annual EUR 863.88 means EUR 71.99 monthly at full award; the printed schedule omits months 19-24, and no automated progression exists."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-ai-textile-photogravure-cad",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T21:34:24.227325+01:00 Photogravure level-2 qualified CAD graduates, PDF pp. 165-166, 175.",
+        "checked": [
+          "census.worker_category_photogravure_cad_2_years"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Level 2 lasts two years, but its photogravure ERN is distinct from the main level 2, and no sector-specific ERN selector is present."
+        ],
+        "outcome": "flagged"
       }
     ]
   }
