@@ -483,6 +483,92 @@
           "quote": "3a Area 1° Livello | 2.599,29 41,55 7,99"
         }
       }
+    ],
+    "daily_presence_allowances": [
+      {
+        "code": "BLIND_FIVE",
+        "description": "Blind switchboard daily allowance, 5-day week",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "7"
+            }
+          ]
+        },
+        "role": "blind_switchboard_five",
+        "day_kind": "work",
+        "exclusive_group": "blind_switchboard_week",
+        "uncommon_role": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "190",
+            "section": "Art. 76, Indennità per centralinisti non vedenti",
+            "quote": "L'indennità giornaliera per i centralinisti non vedenti prevista dalla legge n. 113 del 29 marzo 1985 è fissata in € 6, elevata ad € 7 in caso di settimana lavorativa distribuita su cinque giorni."
+          },
+          "transformation": "Pay EUR 7 per employer-stated qualifying presence day for a blind switchboard worker on a 5-day week; do not pay twice if both week roles are supplied. Ten qualifying days pay EUR 70.00.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T15:27:12.718981+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T15:27:12.718981+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-blind-switchboard"
+          }
+        }
+      },
+      {
+        "code": "BLIND_SIX",
+        "description": "Blind switchboard daily allowance, 6-day week",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "6"
+            }
+          ]
+        },
+        "role": "blind_switchboard_six",
+        "day_kind": "work",
+        "exclusive_group": "blind_switchboard_week",
+        "uncommon_role": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "190",
+            "section": "Art. 76, Indennità per centralinisti non vedenti",
+            "quote": "L'indennità giornaliera per i centralinisti non vedenti prevista dalla legge n. 113 del 29 marzo 1985 è fissata in € 6, elevata ad € 7 in caso di settimana lavorativa distribuita su cinque giorni."
+          },
+          "transformation": "Pay EUR 6 per employer-stated qualifying presence day for a blind switchboard worker on a 6-day week; do not pay twice if both week roles are supplied. Ten qualifying days pay EUR 60.00.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T15:27:12.718981+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T15:27:12.718981+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-blind-switchboard"
+          }
+        }
+      }
     ]
   },
   "levels": [
@@ -15221,7 +15307,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "8c057b7b81a5d6f0db65a13e43f3377f482d692f6e5d2aa20ae953cfb3ce1c2b",
+    "source_hash": "ec6825e632b9e5a6110f2d93774fa6df24ce32d4ac64198022fe01f626635f5c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20244,6 +20330,28 @@
         ],
         "findings": [
           "EUR 966.60 for 3A1 full paid service; actual paid-service share and payment date are caller facts. The signed article gives no settlement month; the explicit arrears event enters the TFR."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-blind-switchboard",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "parameters.daily_presence_allowances",
+          "census.blind_switchboard_five_days"
+        ],
+        "scope": "Compared signed coordinated art. 76 p. 190 on 2026-12-28T15:27:12.718981+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "EUR 7 per qualifying day on a five-day week, EUR 6 on a six-day week; role and qualifying days supplied by employer."
         ],
         "outcome": "confirmed"
       }

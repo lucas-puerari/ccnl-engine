@@ -461,15 +461,18 @@
       "institute": "blind_switchboard",
       "variant": "five_days",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 76"
+        "document_id": "cnel-221747",
+        "section": "Art. 76, signed PDF p. 190"
       },
       "discriminant": "five_days",
-      "rule": "ccnl/bancari-abi:blind_switchboard",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#parameters.daily_presence_allowances",
       "calculation": "blind_switchboard",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay EUR 6 per day, EUR 7 for five-day weeks, to blind switchboard staff. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_blind_switchboard_text.py::test_qualifying_days_pay_the_switchboard_rate[blind_switchboard_five-7-70.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_blind_switchboard_text.py::test_no_qualifying_days_pay_no_allowance"
+      ],
+      "remediation": "Only employer-certified qualifying presence_days and five-day role earn EUR 7/day; six-day role pays EUR 6/day; no automatic role inference."
     },
     {
       "id": "bonus_pdr_absence",

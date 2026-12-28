@@ -1,0 +1,50 @@
+"""Art. 76 signed coordinated text, PDF p. 190, blind switchboard staff.
+
+"L'indennità giornaliera per i centralinisti non vedenti [...] è fissata in
+€ 6, elevata ad € 7 in caso di settimana lavorativa distribuita su cinque
+giorni." The employer states the worker's role and qualifying days.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine import PeriodFacts
+from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
+from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+
+pytestmark = pytest.mark.census("bancari-abi")
+
+
+@pytest.mark.parametrize(
+    ("role", "day", "expected"),
+    [("blind_switchboard_five", "7", "70.00"),
+     ("blind_switchboard_six", "6", "60.00")],
+)
+def test_qualifying_days_pay_the_switchboard_rate(
+    role: str, day: str, expected: str
+) -> None:
+    """Ten qualifying days pay ten times the signed daily EUR 7 or EUR 6."""
+    result = commercio_run(
+        month=3, ccnl_id="bancari-abi", level_code="3A1",
+        category=WorkerCategory.IMPIEGATO,
+        employment_period=EmploymentPeriod(date(2024, 1, 1)),
+        roles=frozenset({role}), facts=PeriodFacts(presence_days=10),
+    )
+    code = "BLIND_FIVE" if day == "7" else "BLIND_SIX"
+    assert amounts(result, f"allowance_{code}") == [Decimal(expected)]
+
+
+def test_no_qualifying_days_pay_no_allowance() -> None:
+    """The role alone does not produce a daily allowance."""
+    result = commercio_run(
+        month=3, ccnl_id="bancari-abi", level_code="3A1",
+        category=WorkerCategory.IMPIEGATO,
+        employment_period=EmploymentPeriod(date(2024, 1, 1)),
+        roles=frozenset({"blind_switchboard_five"}),
+        facts=PeriodFacts(presence_days=0),
+    )
+    assert amounts(result, "allowance_BLIND_FIVE") == []
