@@ -8,7 +8,21 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
 
-__all__ = ["DamageCharge", "DamageMeasure"]
+__all__ = ["DamageCharge", "DamageInstalments", "DamageMeasure"]
+
+
+class DamageInstalments(BaseModel):
+    """Monthly limit when the contract leaves the damage amount to the caller.
+
+    Attributes:
+        monthly_share: Maximum share of the monthly pay withheld.
+        provenance: Signed source of the limit.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    monthly_share: Decimal = Field(gt=Decimal(0), le=Decimal(1))
+    provenance: RuleProvenance
 
 
 class DamageMeasure(BaseModel):

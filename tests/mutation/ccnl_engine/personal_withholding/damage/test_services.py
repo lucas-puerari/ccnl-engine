@@ -68,7 +68,7 @@ def _june(
             payment_date=date(2026, 6, 27),
             employment=Employment(
                 ccnl_id=ccnl_id,
-                level_code="3",
+                level_code="I" if ccnl_id.startswith("gomma-") else "3",
                 category=WorkerCategory.IMPIEGATO,
                 roles=frozenset(),
                 contract_type=Permanent(),
@@ -96,6 +96,18 @@ def test_the_oldest_takes_the_room_first() -> None:
     result = _june(_one("c", 300, day=3), _one("b", 300, day=2), _one("a", 300, day=1))
 
     assert _taken(result) == {"a": Decimal(300), "b": Decimal("83.37")}
+
+
+def test_a_cap_without_a_damage_measure_keeps_the_caller_cost() -> None:
+    """The rubber contract caps two 300 EUR losses together at 161.47."""
+    result = _june(
+        _one("a", 300),
+        _one("b", 300),
+        ccnl_id="gomma-plastica-federazione-gomma-plastica",
+    )
+    assert _taken(result) == {"a": Decimal("161.47")}
+    charged = next(d for d in result.decisions if d.inputs.get("withholding_id") == "a")
+    assert charged.inputs["residual_before"] == Decimal(300)
 
 
 def test_the_instalment_stated_is_kept_within_the_room() -> None:

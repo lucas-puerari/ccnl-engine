@@ -89,14 +89,16 @@ def _injury(
 
 @pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 def test_gomma() -> None:
-    """2,035.06 a month: 3 days 234.82; 5 days 391.36.
+    """2,072.06 a month: 3 days 239.09; 5 days 398.46.
 
-    INAIL: 2,035.06 / 173 x 40 / 6, with the extra month, x 60% x 6 =
-    305.85. It stands for 305.85 / 0.9051 gross: the top-up is 53.44.
+    Art. 39 c. 9 takes the pay of art. 19 c. 2 (p. 45), which counts the
+    37.00 of Annex 1 (p. 99): 2,021.12 + 13.94 + 37.00 = 2,072.06.
+    INAIL: 2,072.06 / 173 x 40 / 6, with the extra month, x 60% x 6 =
+    311.41. It stands for 311.41 / 0.9051 gross: the top-up is 54.42.
     """
     paid = _injury(_GOMMA, "F", _MARCH)
-    assert (paid["deduction"], paid["carenza"]) == ("626.17", "234.82")
-    assert (paid["indemnity"], paid["integration"]) == ("305.85", "53.44")
+    assert (paid["deduction"], paid["carenza"]) == ("637.55", "239.09")
+    assert (paid["indemnity"], paid["integration"]) == ("311.41", "54.42")
     assert paid["indemnity_advanced"] == "yes"
 
 
@@ -128,12 +130,12 @@ def test_calzaturiero() -> None:
 def test_the_waiting_days_of_a_short_injury() -> None:
     """2 to 6 February: 3 to 5 in full, the 6th topped up.
 
-    INAIL pays 2,035.06 / 173 x 40 / 6 x 13 / 12 x 60% = 50.97; the top-up is
-    78.28 - 50.97 / 0.9051 = 21.97.
+    INAIL pays 2,072.06 / 173 x 40 / 6 x 13 / 12 x 60% = 51.90; the top-up is
+    79.69 - 51.90 / 0.9051 = 22.35, 22.36 with each element rounded.
     """
     paid = _injury(_GOMMA, "F", WorkInjuryEvent(date(2026, 2, 2), date(2026, 2, 6)))
-    assert (paid["carenza"], paid["indemnity"]) == ("234.82", "50.97")
-    assert paid["integration"] == "21.97"
+    assert (paid["carenza"], paid["indemnity"]) == ("239.09", "51.90")
+    assert paid["integration"] == "22.36"
 
 
 @pytest.mark.parametrize(
@@ -153,6 +155,9 @@ def test_the_months_of_gomma_grow_with_the_seniority(
 
 
 def test_no_top_up_in_the_probation_of_gomma() -> None:
-    """Art. 39 c. 9: "non in prova": the 60% of the law, 2,021.12 a month."""
+    """Art. 39 c. 9: "non in prova": the 60% of the law.
+
+    2,021.12 + 37.00 = 2,058.12 a month, x 3/26 x 60% = 142.49.
+    """
     paid = _injury(_GOMMA, "F", _MARCH, date(2026, 2, 16), date(2026, 4, 15))
-    assert (paid["carenza"], paid["integration"]) == ("139.93", "0")
+    assert (paid["carenza"], paid["integration"]) == ("142.49", "0")

@@ -51,10 +51,11 @@ def _notice(code: str, message: str) -> CalculationIssue:
     )
 
 
-def _rule(ctx: RunContext) -> DamageCharge:
+def _rule(ctx: RunContext) -> tuple[DamageCharge | None, Decimal]:
     rules = ctx.contract.ccnl.work_rules
     rule = None if rules is None else rules.damage_charge
-    if rule is None:
+    instalments = None if rules is None else rules.damage_instalments
+    if rule is None and instalments is None:
         msg = "the CCNL has no sourced measure of what a damage charges the worker"
         raise MissingRuleError(
             msg,
@@ -62,7 +63,10 @@ def _rule(ctx: RunContext) -> DamageCharge:
             as_of=ctx.contract.tctx.competence,
             remediation="State the sum charged as total_due, without damage.",
         )
-    return rule
+    if instalments is not None:
+        return rule, instalments.monthly_share
+    assert rule is not None
+    return rule, rule.monthly_share
 
 
 def _measured(
@@ -90,7 +94,7 @@ def _measured(
 
 
 def _within_the_month(
-    ctx: RunContext, rule: DamageCharge, damages: list[PersonalWithholding]
+    ctx: RunContext, share: Decimal, damages: list[PersonalWithholding]
 ) -> list[PersonalWithholding]:
     """Bound the instalments of the damages of the month together.
 
@@ -98,7 +102,7 @@ def _within_the_month(
         The damages, the oldest first, each with the instalment the share of
         the base salary leaves it; one without room starts after the run.
     """
-    room = money(ctx.regular_chain.base * rule.monthly_share)
+    room = money(ctx.regular_chain.base * share)
     carried = {
         w.withholding_id: w.withheld
         for w in ctx.opening.cash.obligations.personal_withholdings
@@ -133,12 +137,12 @@ def post_with_damages(
     stated = ctx.request.personal_withholdings
     if all(w.damage is None for w in stated):
         return post_personal_withholdings(ctx, entries)
-    rule = _rule(ctx)
-    measured = [_measured(rule, w) for w in stated]
+    rule, share = _rule(ctx)
+    measured = [_measured(rule, w) if rule is not None else (w, ()) for w in stated]
     kept = [w for w, _ in measured if w is not None]
     damages = [w for w in kept if w.damage is not None]
     if not (ctx.installment_run.final or ctx.closes_employment):
-        damages = _within_the_month(ctx, rule, damages)
+        damages = _within_the_month(ctx, share, damages)
     others = [w for w in kept if w.damage is None]
     request = replace(ctx.request, personal_withholdings=(*others, *damages))
     posted = post_personal_withholdings(replace(ctx, request=request), entries)
