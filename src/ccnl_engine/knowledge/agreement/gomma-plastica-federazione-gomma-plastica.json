@@ -2801,6 +2801,38 @@
         "findings": [
           "Eight physical equipment and clothing supply clauses have no payroll cash formula; purchase costs remain outside payroll. The unread last OCR word of the protective-equipment sentence was not inferred."
         ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-pension-perimeter",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Signed 2020 text pp. 12-15 and signed 2025 renewal pp. 12, 21; pension shares, one-off charges, superseded health terms, assembly and probation service.",
+        "checked": [
+          "parameters.employer_funds[0]",
+          "parameters.health_funds[0]",
+          "coverage.notes.15",
+          "census.pension_contribution_aderenti",
+          "census.pension_contribution_enrolment_fee",
+          "census.seniority_biennial_levels"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "The worker's 1.56% pension share, chosen TFR transfer and proportional start were present in the fund terms but absent from the survey; the employer states delivery and the worker's cohort and election.",
+          "The EUR 3.62 joining charge was computed, but the EUR 3.62 firm charge for a non-member remains an employer settlement outside the enrolment calculation.",
+          "The EUR 8 health contributions were replaced in January 2024; the EUR 2.50 foundation fee and the 2019-2022 assembly hour are historical. The apprenticeship trial counts toward service; the stated hire date preserves the biennial increment."
+        ]
       }
     ]
   },
@@ -7233,7 +7265,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "effb3d434cf91a9c8df38e7de7dd6365fa6137c9a755cfc13d030f8602cc509b",
+    "source_hash": "f3b6860b27ecd13ae081935989f1d8b74800ca6f15a8a52e658b9ec04b57f2ae",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -664,12 +664,66 @@
       "id": "pension_contribution",
       "variant": "aderenti",
       "clause": "Titolo III, Contribuzioni, comma 4",
-      "text": 0,
-      "page": 8,
-      "quote": "- a carico dell'azienda, l'1,56 % della retribuzione annua utile per il T.F.R.;",
+      "text": 4,
+      "page": 12,
+      "quote": "a carico del lavoratore/della lavoratrice, l'1,56% della retribuzione annua",
       "requirement_ids": [
         "pension_contribution_aderenti"
       ]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "enrolment_fee",
+      "clause": "Titolo III Contribuzioni c. 8",
+      "text": 3,
+      "page": 13,
+      "quote": "€ 3,62 per ciascun dipendente in forza a carico delle aziende che applichino",
+      "requirement_ids": ["pension_contribution_enrolment_fee"]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "worker_enrolment_fee",
+      "clause": "Titolo III Contribuzioni c. 8",
+      "text": 3,
+      "page": 13,
+      "quote": "€3,62a carico di ciascun lavoratore che aderisca al Fondo, da versare al",
+      "requirement_ids": ["pension_contribution_enrolment_fee"]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "first_employment_tfr_share",
+      "clause": "Titolo III Contribuzioni c. 4",
+      "text": 4,
+      "page": 12,
+      "quote": "perillavoratore di prima occupazione successiva al 28.4.1993, il 100% della",
+      "requirement_ids": ["pension_contribution_aderenti"]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "worker_tfr_share_and_start",
+      "clause": "Titolo III Contribuzioni c. 4",
+      "text": 4,
+      "page": 12,
+      "quote": "per tutti gli altri lavoratori/lavoratrici, il 33%, 50%, 75% o 100% della quota",
+      "requirement_ids": ["pension_contribution_aderenti"]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "effective_date",
+      "clause": "Titolo III Contribuzioni c. 6",
+      "text": 3,
+      "page": 13,
+      "quote": "dal primo giorno del mese successivo alla consegna della",
+      "requirement_ids": ["pension_contribution_aderenti"]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "partial_year",
+      "clause": "Titolo III Contribuzioni c. 6",
+      "text": 3,
+      "page": 13,
+      "quote": "d'anno, i contributi verranno versati in misura proporzionale.",
+      "requirement_ids": ["pension_contribution_aderenti"]
     },
     {
       "id": "piecework",
@@ -725,6 +779,15 @@
       "requirement_ids": [
         "seniority_biennial_levels"
       ]
+    },
+    {
+      "id": "seniority",
+      "variant": "probation_service",
+      "clause": "Art. 2 A c. 3",
+      "text": 4,
+      "page": 21,
+      "quote": "Il periodo di prova verrà computato sia agli effetti della durata dell’apprendi-",
+      "requirement_ids": ["seniority_biennial_levels"]
     },
     {
       "id": "seniority",
@@ -1282,6 +1345,30 @@
       "page": 79,
       "quote": "Qualora l'azienda richieda che taluni lavoratori (ad es. uscieri, portieri, guardiani, autisti, ecc.) indossino abiti speciali o divise, dovrà provvedere a proprie spese alla loro fornitura.",
       "reason": "Employer buys uniforms in kind; no payroll payment is specified."
+    },
+    {
+      "institute": "healthcare_historical_rate",
+      "clause": "Titolo IV par. C c. 6",
+      "text": 3,
+      "page": 15,
+      "quote": "€ 8,00 mensili a carico del lavoratore aderente;",
+      "reason": "The later 2023 renewal replaces this EUR 8 per party membership rate with the mandatory EUR 14 employer scheme from January 2024; no current EUR 8 payroll charge."
+    },
+    {
+      "institute": "healthcare_foundation_fee",
+      "clause": "Titolo IV par. C c. 8",
+      "text": 3,
+      "page": 15,
+      "quote": "€2,50 per ciascun dipendente in forza a carico delle aziende che applichino il",
+      "reason": "The note on the same page dates the employer's foundation charge to workers in force on 1 January 2014; the worker's once-only joining charge belongs to that historical optional scheme, superseded in January 2024. No recurring payroll amount."
+    },
+    {
+      "institute": "healthcare_extra_assembly",
+      "clause": "Titolo IV note a verbale",
+      "text": 3,
+      "page": 15,
+      "quote": "1 ora di assemblea aggiuntiva retribuita una",
+      "reason": "The parties' campaign and this additional paid hour were limited to 1 July 2019 through 31 December 2022; closed before supported current payroll runs."
     }
   ],
   "perimeter_verified": false,

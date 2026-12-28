@@ -1039,7 +1039,26 @@
         "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_fondo_gomma_plastica_in_2027",
         "tests/knowledge/ccnl_engine/pension_fund/test_rubber_no_enrolment_text.py::test_no_pension_enrolment_still_pays_the_employer_health_fund"
       ],
-      "remediation": "Recheck Titolo III at the next renewal: 2.00% of the employer from January 2028. The TFR share of the first employed before 29 April 1993 is the one the enrolment states (tfr_share)."
+      "remediation": "Signed Titolo III, PDF pp. 12-13: 'a carico del lavoratore, l'1,56% della retribuzione annua utile per il TFR'; both parties contribute EUR 34.38 on EUR 2,204.08 monthly TFR pay. First employment after 28 April 1993 sends 100% of TFR; earlier first employment allows 33%, 50%, 75% or 100% by worker choice. On a EUR 152.25 monthly TFR quota the 33% share is EUR 50.24. Contributions begin the first day of the month after application delivery and are proportional for a partial year; the employer states delivery and supplies enrolment only in contribution months. The 2028 employer rate rises to 2.00%.",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_fondo_gomma_plastica",
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_fondo_gomma_plastica_in_2027",
+        "tests/knowledge/ccnl_engine/pension_fund/test_rubber_no_enrolment_text.py::test_no_pension_enrolment_still_pays_the_employer_health_fund",
+        "tests/knowledge/ccnl_engine/pension_fund/test_rubber_perimeter_text.py::test_worker_share_and_application_month",
+        "tests/knowledge/ccnl_engine/pension_fund/test_rubber_perimeter_text.py::test_worker_selected_tfr_share[0.33-50.24]"
+      ]
+    },
+    {
+      "id": "pension_contribution_enrolment_fee",
+      "institute": "pension_contribution",
+      "variant": "enrolment_fee",
+      "source": {"document_id": "cnel-b371-138012", "section": "Titolo III Contribuzioni c. 8"},
+      "discriminant": "worker enrolment and employer's prior settlement",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_fondo_gomma_plastica"],
+      "remediation": "Signed Titolo III, PDF p. 13: '€ 3,62 per ciascun dipendente in forza a carico delle aziende ... che non abbiano già provveduto' and '€ 3,62 a carico di ciascun lavoratore che aderisca al Fondo'. The enrolled worker pays EUR 3.62 once at joining; the employer states whether its EUR 3.62 per worker was already settled. For a joining D worker EUR 34.38 plus EUR 3.62 equals EUR 38.00 each; the employer's fee for a non-member remains an employer settlement outside this payroll run."
     },
     {
       "id": "piecework_adjustment_90_percent",
@@ -1159,7 +1178,11 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_rubber_seniority_function_text.py::test_five_biennia_and_signed_level_amounts"
       ],
-      "remediation": "Signed base Art. 23, PDF pp. 50-51: five biennia at most, payable from the month after completion. Base Art. 2 c. 14 p. 22 and 2025 renewal Art. 2 c. 12 p. 20 count the apprenticeship period as service on continuation; Art. 2 c. 9 / renewal c. 7 pays only the minimum during training, not scatti. On confirmation, do not restart the service clock: a D worker confirmed after 36 months has one D scatto of EUR 16.53 per month (not EUR 0), subject to the actual confirmation and start dates. Caller service facts remain necessary."
+      "remediation": "Signed Art. 23, PDF pp. 50-51: five biennia at most, payable from the month after completion. Renewal Art. 2 A c. 3 p. 21 says 'Il periodo di prova verrà computato sia agli effetti della durata dell’apprendistato sia agli effetti dell’anzianità di servizio.' The employer states hire and confirmation dates; a D worker hired 1 January 2024 with a two-month trial earns the EUR 16.53 biennial increment in February 2026, not EUR 0 by resetting service after trial. Apprenticeship service also continues on confirmation; no increments are paid during training.",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_seniority_function_text.py::test_five_biennia_and_signed_level_amounts",
+        "tests/knowledge/ccnl_engine/pension_fund/test_rubber_perimeter_text.py::test_trial_counts_toward_service_after_confirmation"
+      ]
     },
     {
       "id": "seniority_level_change_keeps_matured",
