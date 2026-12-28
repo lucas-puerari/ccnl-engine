@@ -3271,9 +3271,20 @@
         "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[five-final]",
         "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[three-first]",
         "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[three-second]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[two-second]"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[two-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[two-super-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[two-super-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[three-super-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[three-super-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[three-super-final]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[six-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[six-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[seven-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[seven-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[eight-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[eight-second]"
       ],
-      "remediation": "Art. 31 B p. 46: tested 9 boundary pays; optional initial under-classification and shorter programmes remain untested."
+      "remediation": "Art. 31 B p. 46: tested 20 boundary pays; optional initial under-classification and shorter programmes remain untested."
     },
     {
       "id": "worker_category_replacement_half_difference",

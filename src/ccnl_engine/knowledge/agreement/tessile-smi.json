@@ -3510,7 +3510,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "91db367fa0a9027b01e6fc30c6dfcad9828a258077eaca12dc49dd8922ecc322",
+    "source_hash": "d14a167572b019e76a604dda3a8a67866e36c0ad72621508bb65c0ba3f71b2dc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8867,7 +8867,7 @@
           }
         ],
         "findings": [
-          "The existing ladder indexes count the 2S and 3S pay differentiations; the seven tracks already map 2/1 classification levels down to the printed levels. Nine boundary cases pay the renewal ERN; shorter individual programmes and the optional initial level remain untested."
+          "The existing ladder indexes count the 2S and 3S pay differentiations; the seven tracks already map 2/1 classification levels down to the printed levels. Twenty boundary cases pay the renewal ERN; shorter individual programmes and the optional initial level remain untested."
         ],
         "outcome": "confirmed"
       }
