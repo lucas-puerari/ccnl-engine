@@ -15336,7 +15336,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "b41453a915b4387a02486c1d747d33cd5cb97b0caa01f0df5113676c905571ab",
+    "source_hash": "381979027ea74afe1d3b0ccae3e6cedc450ecea254fb66501609120451e09b13",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16625,6 +16625,59 @@
               "review_id": "2026-12-28-gpt-6-sol-annex-three-duties"
             }
           }
+        },
+        {
+          "code": "ABI_TOURIST_SATURDAY",
+          "description": "ABI annex 3: tourist-branch Saturday consultancy",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "18.42"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "service": "abi_tourist_saturday",
+          "levels": [
+            "1e2A",
+            "3A1",
+            "3A2",
+            "3A3",
+            "3A4",
+            "QD1",
+            "QD2",
+            "QD3",
+            "QD4"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "256, 298",
+              "section": "Art. 108 c. 8; annex 3",
+              "quote": "indennità agli addetti al sabato alla consulenza 18,42"
+            },
+            "transformation": "For a certified Saturday consultancy assignment in a tourist branch or shopping centre, pay EUR 18.42 per actual Saturday; the caller must not submit an overlapping shift allowance.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T17:15:30+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T17:15:30+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-tourist-saturday"
+            }
+          }
         }
       ],
       "annual_limits": {
@@ -17202,11 +17255,11 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "234, 306",
-              "section": "Art. 97 c. 4 n. 2(d); annex 7",
-              "quote": "più tante diarie - pari al 60% della misura prevista in allegato n. 7 - quante sono le persone di famiglia trasferite"
+              "page": "196, 306",
+              "section": "Art. 78 c. 7; annex 7",
+              "quote": "la diaria è ridotta del\n15% a partire dal 15° giorno successivo all'apposita co-\nmunicazione scritta"
             },
-            "transformation": "Each moving family member adds 60% of the quadro daily allowance for the employer-stated days needed to move. The employer states the settlement days and the moving-family days separately. A QD daily EUR 133.665 rounds half-up to EUR 133.67; a child day adds EUR 80.20.",
+            "transformation": "Each moving family member adds 60% of the quadro daily allowance for the employer-stated days needed to move. The employer states the settlement days and the moving-family days separately. A QD daily EUR 133.665 rounds half-up to EUR 133.67; a child day adds EUR 80.20. Certified extended mission after day 45 and the fifteenth day after written notice pays 85% of the daily allowance. TravelAllowanceEvent.mission_over_month supplies the caller-certified threshold and notice; the engine computes only the discount.",
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-28T16:26:36+01:00",
@@ -17215,7 +17268,8 @@
               "verified_at": "2026-12-28T16:26:36+01:00",
               "review_id": "2026-12-28-gpt-6-sol-quadro-move"
             }
-          }
+          },
+          "long_mission_discount": "0.15"
         }
       },
       "outside_municipality_only": false,
@@ -17230,20 +17284,20 @@
             "published_on": "2025-07-14",
             "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
           },
-          "page": "281, 306",
-          "section": "Art. 119 c. 5(1)-(2); annex 7",
-          "quote": "la diaria nella misura prevista nell’allegato n. 7 per il tempo strettamente necessario al trasloco con un minimo di 3 giorni. la diaria nella misura prevista nell’allegato n. 7 per il tempo strettamente necessario per la sistemazione nella nuova residenza con un minimo di 15 giorni ed un massimo normalmente di 30 giorni, più tante diarie — nella misura del 60% - quante sono le persone di famiglia trasferite 200.000 133,665 79,40 62,75"
+          "page": "196, 306",
+          "section": "Art. 78 cc. 6-7; annex 7",
+          "quote": "il trattamento di diaria è ridotto del\n15% a partire dal 31° giorno"
         },
-        "transformation": "Annex 7 p. 306: in towns up to 200,000 inhabitants the daily third-area allowance is EUR 79.40, unified-area EUR 62.75 and quadro EUR 133.665 (DECLARED READING: the table uses three decimal places, not a stated cents rounding mode; round the half-cent up to EUR 133.67 per day, EUR 0.01 more than half-even EUR 133.66, in the worker's favour). The caller must state the agreed daily amount for larger towns and conditions in art. 78; no unconditional payment is owed without a mission event. For a relocation, the employer states actual days (minimum three if alone, minimum fifteen and normally maximum thirty with family), the moving dependants and eligible residence change; each family member adds 60% of the daily annex 7 allowance. The caller must enforce the min/max since this daily rule cannot infer duration. For small-town 3A1, three days pay EUR 238.20, fifteen with one dependant pay EUR 1905.60.",
+        "transformation": "Annex 7 p. 306: in towns up to 200,000 inhabitants the daily third-area allowance is EUR 79.40, unified-area EUR 62.75 and quadro EUR 133.665 (DECLARED READING: the table uses three decimal places, not a stated cents rounding mode; round the half-cent up to EUR 133.67 per day, EUR 0.01 more than half-even EUR 133.66, in the worker's favour). The caller must state the agreed daily amount for larger towns and conditions in art. 78; no unconditional payment is owed without a mission event. For a relocation, the employer states actual days (minimum three if alone, minimum fifteen and normally maximum thirty with family), the moving dependants and eligible residence change; each family member adds 60% of the daily annex 7 allowance. The caller must enforce the min/max since this daily rule cannot infer duration. For small-town 3A1, three days pay EUR 238.20, fifteen with one dependant pay EUR 1905.60. Certified extended assignments pay 85% of the daily rate after the written notice: day 31 for areas, no earlier than day 46 and day 15 after notice for quadri. TravelAllowanceEvent.mission_over_month is the caller-certified eligibility flag; the engine computes the 15% discount but does not check the day or notice. At 3A1 EUR 79.40 becomes EUR 67.49, EUR 11.91 less; at QD1 EUR 133.67 becomes EUR 113.62, EUR 20.05 less.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-05T00:00:00Z",
+          "extraction_timestamp": "2026-12-28T17:20:00+01:00",
           "effective_from": "2023-07-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-05T00:00:00Z",
+          "verified_at": "2026-12-28T17:20:00+01:00",
           "verification_status": "verified",
-          "review_id": "2026-12-05-ai-bancari-abi-travel"
+          "review_id": "2026-12-28-gpt-6-sol-extended-missions"
         }
       },
       "by_level": {
@@ -17266,10 +17320,12 @@
           "tfr_base": "none",
           "categories": [
             "impiegato"
-          ]
+          ],
+          "long_mission_discount": "0.15"
         }
       },
-      "relocation_child_share": "0.6"
+      "relocation_child_share": "0.6",
+      "long_mission_discount": "0.15"
     },
     "notice": {
       "bands": [
@@ -21185,6 +21241,49 @@
           "The signed 36-hour full-time schedule is employer-stated. One weekday extra hour is EUR 16.73 above the EUR 2,742.34 stipendio; no schedule-specific allowance is due."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-tourist-saturday",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.saturday_work_tourist_branch"
+        ],
+        "scope": "Compared Saturday consultancy amount and non-cumulation to signed art. 108(8) and annex 3, pp. 256 and 298 at 2026-12-28T17:15:30+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "A qualifying Saturday adds EUR 18.42 for a 3A1 worker; the employer certifies the assignment and must not submit an overlapping shift event."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-extended-missions",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.travel_allowance_extended_areas",
+          "census.travel_allowance_extended_quadri"
+        ],
+        "scope": "Compared the 15% discount, 31st-day and written-notice restrictions to signed art. 78(6-7), p. 196 at 2026-12-28T17:20:00+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Certified extended missions pay EUR 67.49 rather than EUR 79.40 at 3A1 and EUR 113.62 rather than EUR 133.67 at QD1; the caller must certify dates and written notice."
+        ],
+        "outcome": "corrected"
       }
     ]
   }

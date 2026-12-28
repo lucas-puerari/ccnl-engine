@@ -2097,11 +2097,13 @@
         "section": "Art. 108 comma 8"
       },
       "discriminant": "tourist_branch",
-      "rule": "ccnl/bancari-abi:saturday_work",
-      "calculation": "saturday_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay Annex 3 Saturday premium for tourist/commercial branches. Add variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_tourist_saturday_text.py::test_a_tourist_branch_consultant_working_on_saturday"
+      ],
+      "remediation": "Art. 108(8): the employer certifies tourist-branch assignment; the EUR 18.42 scenario does not test the prohibition on stacking shift pay."
     },
     {
       "id": "scholarship_dependent_student",
@@ -3481,11 +3483,14 @@
         "section": "Art. 78 comma 6"
       },
       "discriminant": "extended_areas",
-      "rule": "ccnl/bancari-abi:travel_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.travel_allowance.long_mission_discount",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Reduce extended assignment per diem 15% from day 31 for area personnel. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_extended_mission_text.py::test_extended_mission_discounts_only_after_written_notice[1e2A-62.75-53.34]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_extended_mission_text.py::test_extended_mission_discounts_only_after_written_notice[3A1-79.40-67.49]"
+      ],
+      "remediation": "Art. 78(6-7): 15% computed; TravelAllowanceEvent.mission_over_month is caller-certified. Day 31/46 and written notice are not checked."
     },
     {
       "id": "travel_allowance_extended_quadri",
@@ -3496,11 +3501,13 @@
         "section": "Art. 78 comma 7"
       },
       "discriminant": "extended_quadri",
-      "rule": "ccnl/bancari-abi:travel_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.travel_allowance.long_mission_discount",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Reduce quadri per diem after long mission and required written notice. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_extended_mission_text.py::test_extended_mission_discounts_only_after_written_notice[QD1-133.67-113.62]"
+      ],
+      "remediation": "Art. 78(6-7): 15% computed; TravelAllowanceEvent.mission_over_month is caller-certified. Day 31/46 and written notice are not checked."
     },
     {
       "id": "travel_allowance_foreign",
