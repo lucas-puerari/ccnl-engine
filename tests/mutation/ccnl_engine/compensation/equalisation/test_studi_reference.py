@@ -11,7 +11,10 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.equalisation.reference.rules import reference_window
-from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
+from ccnl_engine.compensation.equalisation.rules import (
+    _second_level,
+    equalisation_outcome,
+)
 from ccnl_engine.compensation.equalisation.share import served
 from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours
 from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
@@ -119,3 +122,38 @@ def test_termination_in_the_reference_period() -> None:
         req = _request(date(2028, 6, 1), end, month=5)
         outcome = equalisation_outcome(req, _CCNL, RunKind.TERMINATION)
         assert [event.amount for event in outcome.events] == [expected]
+
+
+def _with_second_level(hired: date | None) -> PeriodCalculationRequest:
+    """Return June 2029 with EUR 5 a month of second-level pay at level 3.
+
+    Returns:
+        The request, without the employment period when ``hired`` is ``None``.
+    """
+    pay = SimpleNamespace(
+        monthly=Decimal(5), applies_to=lambda level, _day: level == "3"
+    )
+    employer = SimpleNamespace(second_level_premium=True, second_level_elements=(pay,))
+    facts = vars(_request(hired or date(2020, 1, 1))) | {"employer": employer}
+    if hired is None:
+        facts["employment_period"] = None
+    return cast("PeriodCalculationRequest", SimpleNamespace(**facts))
+
+
+@pytest.mark.parametrize(
+    ("hired", "paid"),
+    [
+        pytest.param(date(2020, 1, 1), "30.00", id="a-whole-year"),
+        pytest.param(date(2028, 12, 1), "15.00", id="hired-in-december"),
+    ],
+)
+def test_the_second_level_pay_of_the_months_comes_off(hired: date, paid: str) -> None:
+    """EUR 5 a month off 90: 90 - 60 for a year, 45 - 30 for six months."""
+    outcome = equalisation_outcome(_with_second_level(hired), _CCNL, RunKind.REGULAR)
+    assert [e.amount for e in outcome.events] == [Decimal(paid)]
+
+
+def test_without_the_dates_the_second_level_counts_the_whole_year() -> None:
+    """Twelve months of EUR 5."""
+    request = _with_second_level(None)
+    assert _second_level(_ELEMENT, request, RunKind.REGULAR) == Decimal(60)

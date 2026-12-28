@@ -1704,7 +1704,7 @@
       "calculation": "paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Arts. 102, 109 and 19 bis (p. 13), Annex C art. 10 (p. 19): three working days for a bereavement up to the third degree, within seven days, two events a calendar year; the days of the exams and the two working days before; 12 yearly hours of assembly in units above 15 employees and one more hour on violence. They leave the monthly pay whole: no line of their own. The caller checks the limits and states the pay of an assembly held outside the working hours.",
+      "remediation": "Arts. 102 and 109 (p. 13), art. 19 bis (pp. 6-7), Annex C art. 10 (p. 19): three working days for a bereavement up to the third degree, within seven days, two events a calendar year; for student workers the days of the exams and the two working days before; 12 yearly hours of assembly in units above 15 employees and one more hour on violence. They leave the monthly pay whole: no line of their own. The caller checks the limits and states the pay of an assembly held outside the working hours.",
       "links": {}
     },
     {
@@ -1953,7 +1953,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_studi_renewal_sickness_text.py::test_extra_illness_day_before_and_after_signature"
       ],
-      "remediation": "Add payroll boundary tests for serious illness.",
+      "remediation": "Arts. 120-121, pp. 14-15: the further 90 days of a serious illness are paid at 100% from 4 December 2026, 70% before (EUR 20.43 a day at level 3).",
       "links": {}
     },
     {

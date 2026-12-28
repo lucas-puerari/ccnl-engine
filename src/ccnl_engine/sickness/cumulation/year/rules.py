@@ -327,11 +327,9 @@ class YearTreatment:
         rule, window = self.rules.disability_extension, self.window
         if rule is None or not self._protected(day):
             return None
-        if window is None:
-            return rule.certified_share(count, self.limit)
-        return rule.certified_share(
-            self.window_days(window, day), self.limit_of(window)
-        )
+        counted = count if window is None else self.window_days(window, day)
+        ordinary = self.limit if window is None else self.limit_of(window)
+        return rule.certified_share(counted, ordinary)
 
     @cached_property
     def chain(self) -> tuple[SicknessEpisode, ...]:

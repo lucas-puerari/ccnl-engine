@@ -26,7 +26,7 @@ _CHANGE = date(2026, 12, 4)
 _FIRST = ApprenticeshipProgramme.FIRST_LEVEL
 
 
-def _choose(apprentice: Apprentice, hired: date | None) -> Apprentice:
+def _choose(apprentice: Apprentice, hired: date | None, level: str = "5") -> Apprentice:
     """Apply a generic dated percentage track to a level and cohort.
 
     Returns:
@@ -46,8 +46,14 @@ def _choose(apprentice: Apprentice, hired: date | None) -> Apprentice:
     contract = SimpleNamespace(
         apprenticeship=(track,), meta=SimpleNamespace(ccnl_id="example")
     )
-    level = SimpleNamespace(code="5")
-    return dual_cohort(cast("CCNL", contract), cast("Level", level), apprentice, hired)
+    chosen = cast("Level", SimpleNamespace(code=level))
+    return dual_cohort(cast("CCNL", contract), chosen, apprentice, hired)
+
+
+def test_a_level_without_an_old_track_asks_for_nothing() -> None:
+    """No old track for level 4: not even the start date is needed."""
+    ordinary = Apprentice(0, programme=_FIRST)
+    assert _choose(ordinary, None, level="4") is ordinary
 
 
 def test_day_before_selects_old_track_and_day_of_change_does_not() -> None:

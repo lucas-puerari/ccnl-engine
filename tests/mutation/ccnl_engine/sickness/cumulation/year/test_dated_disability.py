@@ -113,3 +113,15 @@ def test_a_plain_extension_keeps_the_old_optional_defaults() -> None:
     )
     assert rule.protected_days is None
     assert rule.paid_days is None
+
+
+def test_one_illness_alone_counts_its_own_days() -> None:
+    """Without a window the days of the illness meet the same limits."""
+    year = _year(True)
+    year.__dict__["window"] = None
+    first = int(year.limit) + 1
+    for number, rate, beyond in ((first, "1", False), (301, "0", False)):
+        got = year.day(number, _START + timedelta(days=number - 1))
+        assert (got.rate, got.beyond_comporto) == (Decimal(rate), beyond)
+        assert got.employer_unpaid is (rate == "0")
+    assert year.day(361, _START + timedelta(days=360)).beyond_comporto
