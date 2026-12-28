@@ -2325,6 +2325,27 @@
           "Third tranche is conditional on service on 30 May 2023 and September 2025; transfer early exits need pro-rata settlement not covered by the existing instalment field."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-132133-assiv-tfr",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 141 PDF p. 99, the closed annual TFR list and statutory IVS deduction",
+        "checked": [
+          "census.termination_tfr_post_1990"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "\"Per determinare la base annua utile per il calcolo del TFR si devono computare esclusivamente i seguenti elementi: stipendio o salario unico nazionale [...] Eventuali scatti di anzianità Tredicesima e quattordicesima [...] Eventuali superminimi ed assegni ad personam\"; \"Rimborsi spese, compensi per lavoro straordinario [...] non sono in ogni caso computabili\" (p. 99). The EUR 0.22 discrepancy comes from statutory 2026 IVS minimum EUR 1,511.00: 0.50% is EUR 7.56, not EUR 7.34 on monthly pay. Overtime raises the IVS deduction but not the gross TFR base."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -5074,7 +5095,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "da5ac446107eccc066a711fffad55a6a0af2e6059b476f1484468c68a4eb0422",
+    "source_hash": "9c0e49b5c6935c5de0ac8feabd7b5363e871474601795ee317374b5ecccb097c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

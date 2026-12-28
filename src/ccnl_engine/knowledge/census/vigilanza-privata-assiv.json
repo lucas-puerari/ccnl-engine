@@ -1996,11 +1996,14 @@
         "section": "Art. 141"
       },
       "discriminant": "post_1990",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement full GPG TFR eligible annual compensation (base, increments, 13th/14th, ad personam; excluding overtime and reimbursements). Art. 141, signed PDF p. 97: \"In ogni caso di cessazione del rapporto di lavoro subordinato, il prestatore di lavoro ha diritto al trattamento di fine rapporto.\" Death does not extinguish earned TFR; the text does not state a beneficiary or separate death indemnity. Resolve the EUR 0.21 test discrepancy before marking implemented.",
+      "rule": "src/ccnl_engine/contribution/tfr/services.py#tfr_accrual",
+      "calculation": "Monthly eligible pay / 13.5 less 0.5% IVS on its own statutory contribution base; overtime excluded from eligible pay.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_assiv_tfr_text.py::test_ivs_minimum_explains_the_tfr_difference",
+        "tests/knowledge/ccnl_engine/termination/test_assiv_tfr_text.py::test_the_personal_element_enters_and_overtime_stays_out"
+      ],
+      "remediation": "Death beneficiary and 1982-1989 opening balance need caller facts; April 2026 statutory IVS base EUR 1,511 produces EUR 101.25, not EUR 101.47.",
       "origin": "text",
       "links": {
         "limitations": [],
