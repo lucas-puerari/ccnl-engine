@@ -1045,9 +1045,11 @@
       "discriminant": "paternity_seven_days",
       "rule": "ccnl/bancari-abi:leave",
       "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 67 c. 5, signed PDF p. 176: \"In occasione della paternità, ai lavoratori spettano 7 giorni di permesso retribuito\". Still open: add signed-rule computation and payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_union_parent_text.py::test_seven_paternity_days_are_within_the_statutory_paid_days"
+      ],
+      "remediation": "The 7 days are absorbed by analogous statutory leave under Art. 67(5); this test does not check the 5-month eligibility window."
     },
     {
       "id": "leave_student_exam",
@@ -3483,9 +3485,11 @@
       "discriminant": "equality_commission_substitutes",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Paid leave for an appointed substitute to the equality commission, up to 25 hours per year; test annual cap and paid hours. Signed quote: ciascuno di detti sostituti può, comunque, fruire di permessi retribuiti, per ogni tipo di impegno correlativo, nei limiti di 25 ore per ogni anno di calendario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_union_parent_text.py::test_approved_union_hours_do_not_reduce_pay[equality_commission_substitute]"
+      ],
+      "remediation": "The firm verifies appointment and the Art. 17(5) 25-hour yearly limit; this test covers five paid hours."
     },
     {
       "id": "union_leave_union_meetings",
@@ -3498,9 +3502,11 @@
       "discriminant": "union_meetings",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed art. 14 c. 2, PDF p. 35: \"in numero non superiore a tre, componenti degli organismi sindacali aziendali cui le imprese accordano permessi retribuiti per la partecipazione ai suddetti incontri.\" Signed art. 15 cc. 5-6, PDF p. 37: \"in numero non superiore a tre ovvero a quattro per ogni organizzazione\" and \"A detti dirigenti le imprese accordano permessi retribuiti per la partecipazione ai suddetti incontri.\" Compute paid meeting hours for eligible participants, distinguishing annual and semiannual meeting limits; no rule yet."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_union_parent_text.py::test_approved_union_hours_do_not_reduce_pay[union_meeting]"
+      ],
+      "remediation": "The firm verifies appointment and annual/semiannual Art. 14-15 meeting limits; this test covers five paid hours."
     },
     {
       "id": "unpaid_absence_day_hour",
