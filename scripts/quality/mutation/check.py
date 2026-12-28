@@ -15,7 +15,9 @@ run.  The mutants are dealt in turn, one to each shard, because those of a
 few modules take a hundred times longer than the others.  ``--merge DIR``
 then puts the results of the shards together, one folder each, before the
 score; it refuses a mutant that ran in no shard or in two, so the score is
-that of a single run.
+that of a single run.  ``--narrow-config`` leaves in pyproject.toml only the
+modules of the pull request, so that a shard does not generate the mutants of
+all the others first; it is for the workflow, never to be committed.
 
 A local run of a few modules (``make mutation MODULE=GLOB``) passes the same
 mutmut patterns with ``--modules GLOB``: only the modules with a mutant
@@ -56,6 +58,8 @@ Usage::
         --print-shards
     uv run python scripts/quality/mutation/check.py [--changed-since REF] \
         --shard I/N (--print-globs | --print-meta)
+    uv run python scripts/quality/mutation/check.py --changed-since REF \
+        --narrow-config
 
 Exit codes:
     0   Every score meets its minimum, or no module of the perimeter
@@ -68,6 +72,7 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import json
+import re
 import subprocess  # noqa: S404
 import sys
 import tomllib
@@ -86,9 +91,10 @@ RECORD = Path(__file__).with_name("record.json")
 #: Surviving mutants that change nothing the module computes, with why.
 EQUIVALENT = Path(__file__).with_name("equivalent.json")
 _DEFAULT_MIN_SCORE = 93.0
+_SOURCE_PATHS = re.compile(r"^source_paths = \[\n.*?^\]", re.DOTALL | re.MULTILINE)
 #: The mutants a pull request shard is sized for, and the most shards it uses.
-_SHARD_MUTANTS = 200
-_MOST_SHARDS = 6
+_SHARD_MUTANTS = 100
+_MOST_SHARDS = 12
 #: Exit codes of a mutant run that kill it (mutmut ``status_by_exit_code``).
 _KILLED = frozenset({1, 3})
 #: Exit code of a mutant that survived.
@@ -132,6 +138,27 @@ def changed_modules(ref: str, perimeter: tuple[str, ...]) -> tuple[str, ...]:
         cwd=ROOT,
     ).stdout.split()
     return tuple(path for path in perimeter if path in diff)
+
+
+def narrow_config(
+    modules: tuple[str, ...], pyproject: Path = ROOT / "pyproject.toml"
+) -> None:
+    """Leave only ``modules`` in the ``source_paths`` of mutmut.
+
+    Args:
+        modules: The modules to keep, all of them in ``source_paths``.
+        pyproject: The file to rewrite.
+
+    Raises:
+        ValueError: When the file does not read back as ``modules``.
+    """
+    text = pyproject.read_text(encoding="utf-8")
+    listed = "".join(f'    "{module}",\n' for module in modules)
+    narrowed = _SOURCE_PATHS.sub(lambda _: f"source_paths = [\n{listed}]", text)
+    pyproject.write_text(narrowed, encoding="utf-8")
+    if source_paths(pyproject) != modules:
+        msg = f"source_paths of {pyproject} could not be narrowed"
+        raise ValueError(msg)
 
 
 def mutant_glob(module: str) -> str:
@@ -377,6 +404,11 @@ def _parser() -> argparse.ArgumentParser:
         help="With --changed-since or --shard, print the mutmut patterns and exit.",
     )
     parser.add_argument(
+        "--narrow-config",
+        action="store_true",
+        help="Leave only the changed modules in pyproject.toml (workflow only).",
+    )
+    parser.add_argument(
         "--print-meta",
         action="store_true",
         help="With --shard, print the result files of its modules and exit.",
@@ -408,6 +440,8 @@ def _print_selection(args: argparse.Namespace, modules: tuple[str, ...]) -> None
         index, count = (int(part) for part in args.shard.split("/"))
         names = tuple(name for m in modules for name in mutant_names(m))
         print(" ".join(dealt_mutants(names, index, count)))
+    elif args.narrow_config:
+        narrow_config(modules)
     elif args.print_meta:
         print(" ".join(f"{_MUTANTS / m}.meta" for m in modules))
     elif args.print_globs or args.shard:
