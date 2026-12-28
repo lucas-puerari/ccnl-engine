@@ -4191,7 +4191,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "9dd00b1baa98794bf0efaa3f2e1a9c2542226486797ffa3b064520574a49438e",
+    "source_hash": "c8f430b38091a5c407b02ebcdff2931d504546d5f3452047f4d00243aac67d1b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8220,8 +8220,7 @@
         "checked": [
           "census.renewal_first_third_apprentices",
           "coverage.notes.31",
-          "coverage.notes.34",
-          "work_rules.insured_absence.maternity"
+          "coverage.notes.34"
         ],
         "rechecks": [],
         "outcome": "flagged",
