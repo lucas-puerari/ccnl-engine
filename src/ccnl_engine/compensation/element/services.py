@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import rule_scope
-from ccnl_engine.apprenticeship.cohort.dual import dual_cohort
+from ccnl_engine.apprenticeship.cohort.rules import dual_cohort
 from ccnl_engine.apprenticeship.completion import completed_contract
 from ccnl_engine.apprenticeship.dual.rules import dual_chain
 from ccnl_engine.apprenticeship.rules import _apprentice_chain

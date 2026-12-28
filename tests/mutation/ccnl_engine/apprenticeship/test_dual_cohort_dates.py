@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.apprenticeship.cohort.dual import dual_cohort
+from ccnl_engine.apprenticeship.cohort.rules import dual_cohort
 from ccnl_engine.apprenticeship.dual.rules import _track
 from ccnl_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
