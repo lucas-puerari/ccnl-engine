@@ -152,6 +152,17 @@
     },
     {
       "id": "base_salary",
+      "variant": "stone_early_tranches",
+      "clause": "Nuovo art. 44, imprese artigiane lapidei",
+      "text": 1,
+      "page": 7,
+      "quote": "5 € 55 € 50 € 40 € 44 € 189",
+      "requirement_ids": [
+        "base_salary_stone_early_tranches"
+      ]
+    },
+    {
+      "id": "base_salary",
       "variant": "stone_level_five_2026",
       "clause": "Art. 44, terza e quarta tranche lapidei",
       "text": 2,
@@ -170,6 +181,17 @@
       "quote": "1 2278,27 54,29 2332,56",
       "requirement_ids": [
         "base_salary_stone_other_levels_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "stone_pmi_early_tranches",
+      "clause": "Nuovo art. 44, PMI lapidei",
+      "text": 1,
+      "page": 8,
+      "quote": "5 € 55 € 50 € 40 € 46 € 191",
+      "requirement_ids": [
+        "base_salary_stone_pmi_2024_2025"
       ]
     },
     {
@@ -214,6 +236,17 @@
       "quote": "A 2028,59 50,72 2079,31",
       "requirement_ids": [
         "base_salary_wood_other_levels_2026"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "wood_pmi_early_tranches",
+      "clause": "Nuovo art. 44, PMI legno",
+      "text": 1,
+      "page": 8,
+      "quote": "D € 55 € 50 € 40 € 36 € 181",
+      "requirement_ids": [
+        "base_salary_wood_pmi_2024_2025"
       ]
     },
     {
@@ -390,6 +423,17 @@
       "quote": "Con pari decorrenza è attivato un contributo a carico dell’azienda pari a 10,42 euro mensili per 12 mensilità.",
       "requirement_ids": [
         "health_fund_sanarti_employer"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "sanarti_initial_term_eligibility",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 18,
+      "quote": "A partire dal 1° marzo 2014 sono iscritti al Fondo anche i lavoratori a tempo determinato il cui rapporto ha una durata iniziale almeno pari a 12 mesi. Le iscrizioni non sono dovute nei casi di contratti a termine instaurati per durate inferiori, e successivamente prorogati o rinnovati fino a superare la soglia dei 12 mesi.",
+      "requirement_ids": [
+        "health_fund_sanarti_initial_term_eligibility"
       ]
     },
     {

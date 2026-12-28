@@ -317,6 +317,23 @@
       "remediation": "174 hourly divisor tested by exact collected test."
     },
     {
+      "id": "base_salary_stone_early_tranches",
+      "institute": "base_salary",
+      "variant": "stone_early_tranches",
+      "source": {
+        "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+        "section": "Nuovo art. 44, imprese artigiane lapidei, PDF p. 7"
+      },
+      "discriminant": "stone_early_tranches",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[5].base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_early_tranches_text.py::test_first_and_second_tranches[5-lapidei-1573.71-1628.71-1678.71]"
+      ],
+      "remediation": "Art. 44 p. 7: '5 € 55 € 50 € 40 € 44 € 189'; the later signed tables of 15 March 2024 pp. 5-6 give artisan stone grade 5 EUR 1,573.71 + EUR 55 = EUR 1,628.71 from March 2024, then + EUR 50 = EUR 1,678.71 from January 2025."
+    },
+    {
       "id": "base_salary_stone_level_five_2026",
       "institute": "base_salary",
       "variant": "stone_level_five_2026",
@@ -349,6 +366,23 @@
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_stone_other_levels_2026"
       ],
       "remediation": "At the next renewal compare Art. 44's stone artisan level 5 October 2026 minimum of EUR 1762.71, beyond the two tested tranche dates."
+    },
+    {
+      "id": "base_salary_stone_pmi_2024_2025",
+      "institute": "base_salary",
+      "variant": "stone_pmi_early_tranches",
+      "source": {
+        "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+        "section": "Nuovo art. 44, PMI lapidei, PDF p. 8"
+      },
+      "discriminant": "stone_pmi_early_tranches",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[5].base_salary_by_subsector.lapidei_pmi",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_early_tranches_text.py::test_first_and_second_tranches[5-lapidei_pmi-1584.71-1639.71-1689.71]"
+      ],
+      "remediation": "Art. 44 p. 8: '5 € 55 € 50 € 40 € 46 € 191'; the later signed tables of 15 March 2024 pp. 10-11 give PMI stone grade 5 EUR 1,584.71 + EUR 55 = EUR 1,639.71 from March 2024, then + EUR 50 = EUR 1,689.71 from January 2025."
     },
     {
       "id": "base_salary_stone_pmi_2026",
@@ -419,6 +453,23 @@
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_wood_artisan_october_2026_payroll"
       ],
       "remediation": "Art. 44, signed 15 March 2024 artisan wood table p. 4: level D rises EUR 1,639.71 + EUR 35 = EUR 1,674.71 in October 2026; the October payroll case pays EUR 1,674.71 and table checks cover all levels at both 2026 tranches."
+    },
+    {
+      "id": "base_salary_wood_pmi_2024_2025",
+      "institute": "base_salary",
+      "variant": "wood_pmi_early_tranches",
+      "source": {
+        "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+        "section": "Nuovo art. 44, PMI legno, PDF p. 8"
+      },
+      "discriminant": "wood_pmi_early_tranches",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[D].base_salary_by_subsector.legno_pmi",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_early_tranches_text.py::test_first_and_second_tranches[D-legno_pmi-1505.71-1560.71-1610.71]"
+      ],
+      "remediation": "Art. 44 p. 8: 'D € 55 € 50 € 40 € 36 € 181'; the later signed tables of 15 March 2024 pp. 8-9 give PMI wood D EUR 1,505.71 + EUR 55 = EUR 1,560.71 from March 2024, then + EUR 50 = EUR 1,610.71 from January 2025."
     },
     {
       "id": "base_salary_wood_pmi_2026",
@@ -896,6 +947,23 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Art. 18, 2014 CCNL PDF p. 18: \"Con pari decorrenza è attivato un contributo a carico dell'azienda pari a 10,42 euro mensili per 12 mensilità.\" This is an employer-to-fund payment, not a worker's gross wage. The separate EAR for non-enrolment is still open."
+    },
+    {
+      "id": "health_fund_sanarti_initial_term_eligibility",
+      "institute": "health_fund",
+      "variant": "sanarti_initial_term_eligibility",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 18 PDF p. 18"
+      },
+      "discriminant": "sanarti_initial_term_eligibility",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.health_funds",
+      "calculation": "health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_wood_stone_initial_enrollment_text.py::test_original_twelve_month_term_qualifies_but_extension_does_not"
+      ],
+      "remediation": "Art. 18 p. 18: 'durata iniziale almeno pari a 12 mesi' and 'successivamente prorogati o rinnovati' exclude a first eleven-month term later extended to twelve; the employer states the initial and extended end. Permanent employees including apprentices qualify from February 2013, originally twelve-month fixed terms from March 2014. An eligible non-enrolled worker gets EUR 25 monthly versus EUR 0 for an ineligible term; an enrolled eligible worker incurs an employer contribution of EUR 10.42."
     },
     {
       "id": "health_fund_sanarti_nonmember",
