@@ -181,7 +181,7 @@ jobs:
         with:
           name: coverage-xml
           path: coverage.xml
-          retention-days: 14
+          retention-days: 3
 
   # 3.12, the minimum supported, runs the whole suite too, in two groups.
   minimum-python-test:
@@ -311,7 +311,7 @@ jobs:
         with:
           name: bandit-report
           path: bandit-report.json
-          retention-days: 14
+          retention-days: 3
 
   check-provenance:
     name: Check payable rule and reference case provenance
@@ -378,7 +378,9 @@ jobs:
         with:
           name: dist
           path: dist/
-          retention-days: 7
+          # Only the smoke tests of this run need it; a release may have to
+          # publish it again after a failure.
+          retention-days: ${{ startsWith(github.ref, 'refs/tags/') && 7 || 1 }}
 
   wheel-smoke:
     name: Wheel smoke test (Python ${{ matrix.python }})
