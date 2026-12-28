@@ -114,6 +114,8 @@ def _ferie(
     )
     day = facts.last_day
     days = rules.annual_days(ferie_months(rules, facts), day, facts.roles)
+    if rules.vertical_week_prorated and facts.vertical_week_ratio is not None:
+        days *= facts.vertical_week_ratio
     known = facts.seniority_months is not None or not rules.days_depend_on_seniority(
         day
     )

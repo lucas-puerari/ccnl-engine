@@ -131,6 +131,8 @@ class CcnlTravelAllowance(BaseModel):
             one (Logistica art. 79); ``None`` without one.
         by_category: The allowance of a worker category in place of this
             one (Ceramica art. 42: operai and impiegati apart).
+        by_level: The allowance of a level in place of its category's amount
+            (ABI annex 7: unified area and third area have distinct diarie).
         by_subsector: The allowance of an employer sub-sector
             (``EmployerProfile.subsector``) in place of this one
             (Autoferrotranvieri: the rail and navigation services, the ANAV
@@ -211,6 +213,7 @@ class CcnlTravelAllowance(BaseModel):
     absorbing_roles: tuple[str, ...] = ()
     legacy_section: CcnlTravelAllowance | None = None
     by_category: dict[WorkerCategory, CcnlTravelAllowance] = Field(default_factory=dict)
+    by_level: dict[str, CcnlTravelAllowance] = Field(default_factory=dict)
     by_subsector: dict[str, CcnlTravelAllowance] = Field(default_factory=dict)
     by_role: dict[str, CcnlTravelAllowance] = Field(default_factory=dict)
     outside_municipality_only: bool = False

@@ -15,7 +15,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | artigianato | 8 | 1 280 694 | 0 | 126 | 819 | 1 | `metalmeccanico-artigianato` |
 | edilizia | 4 | 892 391 | 0 | 53 | 379 | 0 | `edilizia-ance` |
 | agricoltura | 8 | 749 675 | 0 | 83 | 315 | 5 | `operai-agricoli-florovivaisti` |
-| credito | 3 | 384 920 | 0 | 20 | 167 | 0 | `bancari-abi` |
+| credito | 3 | 384 920 | 0 | 20 | 508 | 0 | `bancari-abi` |
 | spettacolo | 4 | 40 347 | 0 | 10 | 248 | 1 | none |
 | enti-pubblici-economici | 1 | 4 000 | 0 | 9 | 61 | 0 | none |
 
@@ -187,7 +187,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 
 | CCNL | Workers | Readiness | Weak | Derived | Verified | Source | Owner | Next review |
 |---|---:|---|---:|---:|---:|---|---|---|
-| [`bancari-abi`](../contracts/bancari-abi.md) (anchor) | 291 295 | draft | 0 | 2 | 60 | party or official | maintainer | 2027-03-31 |
+| [`bancari-abi`](../contracts/bancari-abi.md) (anchor) | 291 295 | draft | 0 | 2 | 401 | party or official | maintainer | 2027-03-31 |
 | [`assicurazioni-ania`](../contracts/assicurazioni-ania.md) | 57 281 | draft | 0 | 9 | 64 | party or official | none | none |
 | [`bcc-credito-cooperativo`](../contracts/bcc-credito-cooperativo.md) | 36 344 | draft | 0 | 9 | 43 | party or official | maintainer | 2027-06-30 |
 

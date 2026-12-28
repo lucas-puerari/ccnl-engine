@@ -10,7 +10,7 @@
 | **Workers** | 291,295 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 54 of 233 |
+| **Clauses modelled** | 130 of 233 |
 
 [← Contracts index](index.md)
 
@@ -43,7 +43,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | Axis | Value | What it says |
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 60 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 401 verified / 2 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
 
 ## Freshness
@@ -51,7 +51,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2023-11-23 |
-| **Last review** | 2026-12-27 |
+| **Last review** | 2026-12-28 |
 | **Latest salary tranche** | 2026-03-01 |
 
 ## Review history
@@ -146,6 +146,36 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-27 | gpt-6-sol (ai) | confirmed |
 | 2026-12-27 | gpt-6-sol (ai) | confirmed |
 | 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
 
 ??? note "Review 2026-10-14: claude-opus-5-5"
     **Scope:** P1 audit: stipendio of the nine levels in the four tranches, scatti, number of monthly payments and term, against the renewal of 23 November 2023.
@@ -608,6 +638,157 @@ Derived from the capability registry. The scenario features and the ones outside
 
     - MonthSegment pays EUR 137.26 extra; the vesting threshold is not tested.
 
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared arts. 94, 103 and annex 2, and part-time art. 38 c. 2(c), against hand-priced March 2026 increments. Checked at 2026-12-28T13:07:47+01:00.
+
+    - The 1986 hire has 12 steps worth EUR 594.48, a 1995 hire has 8 worth EUR 396.32; four years yield EUR 49.54, halved to EUR 24.77 for 18.5h/week.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared annex 10 art. 6 ordinary permanent-worker contribution with 3A1 March 2026 pensionable pay. Checked at 2026-12-28T13:07:47+01:00.
+
+    - On EUR 2,742.34, the worker pays EUR 1.84 and employer EUR 3.65; benefit-based surcharge is a separate open row.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed arts. 38 and 60 to the existing leave and supplementary-pay scenarios. Checked at 2026-12-28T13:07:47+01:00.
+
+    - The test prices EUR 82.52 on half-time leave payout, 26 days of established quadro leave and EUR 26.76 on two extra hours; listed boundary gaps remain.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared arts. 69, 70, 77 with gross award tests at 2026-12-28T13:19:08+01:00.
+
+    - Four documented worker and dependent awards use the existing BonusEvent. The employer supplies eligibility and the netted second instalment.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared arts. 38 and 52 with bank award and induction scenarios at 2026-12-28T13:20:58.745517+01:00.
+
+    - Absence-adjusted EUR 1,200 pays EUR 1,000 after two absent months; three induction hours pay EUR 40.15. Eligibility and applicable limits remain employer-decided.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared arts. 47 and 60 expense provisions with the signed text at 2026-12-28T13:21:34.377826+01:00.
+
+    - Four expense or liability obligations are not salary or payroll wage elements; no contractual reimbursement amount is fixed. They remain payable as documented costs outside this engine.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed arts. 2, 91, 99 and 101 to the employer-classified levels and March 2026 renewal table at 2026-12-28T13:35:44+01:00.
+
+    - Caller level_code and MonthSegment pay the signed grade when the firm has classified the employee. The engine does not count branch staff or infer actual job duties; April 3A1 to 3A4 adds EUR 599.56.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed art. 35(30-31), p. 78, with regular-pay scenario at 2026-12-28T13:36:52+01:00.
+
+    - Scheduled training retains the ordinary EUR 2,742.34 monthly wage at 3A1; the EUR 90 per person-day subsidy goes to the firm, not the employee.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed post-exit expense, employer insurance and fund-payment provisions at 2026-12-28T13:38:08+01:00.
+
+    - Arts. 97 and 119 reimburse documented expenses after termination. Art. 72 sends EUR 100 to the insurer; annex 10 states the fund pays the elected lump sum, outside employer wage runs.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 41 c. 4, signed coordinated p. 112: employer probation dismissal wage to calendar month end. Checked at 2026-12-28T13:50:16+01:00.
+
+    - March 2026 3A1 pays EUR 2,742.34, not 22 hourly-divisor weekdays EUR 2,178.67.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared annex 7 p. 306 with three small-city level payments and nine larger-city employer-stated amounts at 2026-12-28T13:57:47.380359+01:00.
+
+    - Unified area EUR 62.75 per day rather than EUR 79.40; larger cities require TravelAllowanceEvent.daily_amount. QD table is EUR 133.665 but the stored two-decimal amount is EUR 133.66.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared art. 38 c. 2(a) PDF p. 93 to March three-day and horizontal-week entitlement and exit pay at 2026-12-28T14:00:13.901573+01:00.
+
+    - Three worked days of five produce 12 not 20 leave days, EUR 59.42 for one accrued March day with a 60% current salary.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared the monthly allowance and assignment against signed art. 53(4) p. 133 and annex 3 p. 298 at 2026-12-28T14:12:40.029056+01:00.
+
+    - Role sottosuolo adds EUR 45.99 monthly at each level, EUR 2837.87 at 3A1 with two EUR 24.77 seniority steps in March 2026.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared the night shift rate and two-hour boundary in signed arts. 96 and 110 pp. 231, 260 and annex 3 p. 298 at 2026-12-28T14:14:17.136234+01:00.
+
+    - Night shift EUR 30.68, short turn EUR 15.34. The employer must classify the duration using NightShiftEvent.service.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared annex 3 p. 298, art. 109 p. 257 and art. 110 p. 260 to the six duty rates at 2026-12-28T14:15:50.228485+01:00.
+
+    - Unified area: EUR 18.42 overnight, EUR 24.52 or EUR 14.71 night security, EUR 49.04 Saturday guarding; daytime shifts EUR 4.30, late exit EUR 3.68.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 60 area 3A4 annual leave versus other area personnel, signed p. 153. Compared at 2026-12-28T14:25:22+01:00; next-calendar-year threshold approximated by 12 service months.
+
+    - 3A4 gets 22 rather than 20 days after the hire year, a difference of two days worth EUR 198.06 at 3A1 pay (13 * 2742.34 / 360 per day).
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared maternity top-up and early interdiction with signed art. 67 cc. 1-2 pp. 176-177 at 2026-12-28T14:27:26+01:00.
+
+    - Full gross wage is due over the whole maternity period, including early interdiction after 23 November 2023; do not cap at five months.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared excluded dialysis dates against signed art. 66 c. 6 PDF p. 173 at 2026-12-28T14:29:29+01:00.
+
+    - Ten medically necessary dialysis days stated by the caller do not consume the 180 paid comporto days; EUR 1,000 remains due on the next ten days at EUR 100/day.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared Appendix 4 pp. 360-361 and the ordinary 7.5-hour daily equivalence at 2026-12-28T14:40:41+01:00.
+
+    - Five 1.5-hour periods form one 7.5-hour day, withholding EUR 100.37 at level 3A1. Complementary contracts use an eight-hour day, not supported as a second configured day_hours.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared approved unpaid family/personal leave art. 64(3) PDF p. 168 to passed deductions at 2026-12-28T14:41:09+01:00.
+
+    - Caller supplies an approved AbsenceEvent with no_pay_due. At 3A1 one day loses EUR 99.03, one hour EUR 13.38, full March EUR 2,742.34; the one-year cap remains unchecked.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared scheduled multiperiod pay in art. 113(1-3), PDF p. 267 at 2026-12-28T14:42:38+01:00.
+
+    - An eight-hour longer programme week adds EUR 0 to EUR 2,742.34 monthly 3A1 wage; the caller identifies programme hours. Roster and headcount caps are not validated.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed arts. 46(7), 47(2-3), 64(7),(9), pp. 119, 120, 168-169 at 2026-12-28T14:55:07+01:00.
+
+    - Approved paid days keep EUR 2,742.34 monthly salary; an unpaid 3A1 day instead deducts EUR 99.03. Eligibility and duration must be verified by the firm.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed arts. 14(2), 17(5), 67(5), pp. 35, 40, 176 at 2026-12-28T14:56:27+01:00.
+
+    - Approved union hours leave EUR 2,742.34 intact, unlike a five-hour unpaid deduction of EUR 66.91; the seven paid paternity days are absorbed by the statutory allowance, not added to it.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed arts. 38(2)(e), 69(2),(4-5), pp. 95, 180-181 at 2026-12-28T14:57:52+01:00.
+
+    - Unpaid study day deducts EUR 99.03; five approved study hours retain EUR 2,742.34; 24 paid training hours are not prorated for half-time workers, with EUR 1,371.17 month retained.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared arts. 38(2)(d), 69(3), 87(2), signed pp. 95, 180, 216 on 2026-12-28 at 15:10 local time.
+
+    - A qualifying approved exam day and two-hour job-search permission keep the EUR 2,742.34 month; half-time five-hour study permission keeps EUR 1,371.17. Approval and caps remain caller-certified.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared annex 4 on signed p. 299 and art. 53(5), p. 133 on 2026-12-28T15:12:13.389332+01:00.
+
+    - Eligible grades receive EUR 1.11 in Verona and EUR 2.92 in Milano for 12 months; QD3/QD4 excluded; employer supplies workplace-city role.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared annex 5 signed pp. 300-301, art. 53(1-2) p. 133 on 2026-12-28T15:13:26.911284+01:00.
+
+    - Profile a is EUR 126.62 or EUR 94.95; busy-centre >5h is EUR 151.94 and >6h EUR 169.67. Employer certifies one active cash role.
+    - Risk allowance ceases after more than a month without qualifying duties unless ferie or sickness; past absence is not inferred by the run.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed renewal art. 20 p. 41 on 2026-12-28T15:21:33+01:00.
+
+    - EUR 966.60 for 3A1 full paid service; actual paid-service share and payment date are caller facts. The signed article gives no settlement month; the explicit arrears event enters the TFR.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed coordinated art. 76 p. 190 on 2026-12-28T15:27:12.718981+01:00.
+
+    - EUR 7 per qualifying day on a five-day week, EUR 6 on a six-day week; role and qualifying days supplied by employer.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed coordinated art. 78(8) p. 197 and annex 7 p. 306 on 2026-12-28T15:27:56.956956+01:00.
+
+    - Foreign per diem starts only past day five of the calendar month. Caller counts qualifying days and supplies the actual rate: 3A1 small-city floor EUR 39.70 per eligible day.
+
 ## Salary table
 
 Latest effective values per level (monthly gross, EUR).
@@ -695,6 +876,24 @@ Inspect the [result](../trust/reading-a-result.md#model-limitations) for applica
     SICKNESS EXCEPTIONS (art. 66, testo coordinato of the CCNL of 23 November 2023, https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf, sha256 4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933, PDF pp. 101-103): c. 3 'per l'ultimo periodo, non può essere praticato un trattamento meno favorevole di quello stabilito dal R.D.L. 13 novembre 1924, n. 1825', which the Chiarimento a verbale refers to the comporto per sommatoria and to the pay 'per il periodo di aspettativa non retribuita': with the 48-month counting (EmployerProfile.sickness_window_counting) a day of the illness past the comporto is paid as R.D.L. 1825/1924 art. 6 (https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.versione=1&art.idGruppo=0&art.flagTipoArticolo=0&art.codiceRedazionale=024U1825&art.idArticolo=6&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1924-11-22&art.progressivo=0, sha256 c2778b2503a6b99e837737c27571499365221534d2effd6d460747894eeb7897: 'alla intera retribuzione per il primo mese e alla metà di essa per i successivi due mesi' up to 10 years, 'nei primi due mesi e alla metà di essa per i successivi' four above), counted from the first day of the illness and its relapses, as the two examples of the Chiarimento (sickness_rules.last_period_minimum: 30 days in full and 60 at half, 60 and 120 from 120 months of seniority). Maintainer decision of 2026-12-06 (general criterion: ask the caller as little as possible): the worker is taken to request the aspettativa of c. 12, the only way the guarantee is paid, so those days keep the job; past them the comporto ends as before. 'Oltre 10 anni' from 120 completed months (worker-favourable reading). c. 12-13: the aspettativa itself is unpaid, nothing to compute. c. 8, the end of the treatment six months after an over-sixty worker meets the old-age pension requirements, is a rare case the caller states through the end of the employment (EmploymentPeriod.ended_on), maintainer criterion of 2026-12-06 on rare cases. The comporto of c. 1 is that of each illness and the relapses it continues: c. 1 sums no separate illnesses and c. 2 offers the summed counting as the alternative (maintainer decision of 2026-12-06, general criterion: worker-favourable reading), so the engine limitation sickness_cumulation_window does not concern this CCNL (sickness_rules.comporto_per_illness).
     
     APPRENTICESHIP (art. 36 c. 1, testo coordinato of the CCNL of 23 November 2023, https://www.fabi.it/wp-content/uploads/2025/07/ccnl-23-nov-2023_fabi.pdf, sha256 4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933, PDF pp. 53-54): the apprentice of a 3a area profile is placed one level below the destination for the first 18 months; then 'viene attribuito il trattamento economico tabellare, da riconoscere con assegno temporaneo, corrispondente, al netto, a quello del livello retributivo al cui conseguimento è finalizzato il contratto stesso'; at most 3 years. Every 3a area level is a destination: an apprentice to 3A1 starts at the Area unificata (1e2A). Maintainer decision of 2026-12-06 ('al netto' is explicit): from the 19th month the apprentice is paid the gross whose net equals the net of a qualified worker of the destination level. With the same taxable pay the IRPEF is the same, so the gross is the destination tabellare times (1 - 9.19% - 0.067%) / (1 - 5.84% - 0.067%) = 0.964397: the worker IVS rate of the credito (contribution/2026/credito.json) and of the apprentice (INPS circ. 108/2018 par. 3.3, https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20108%20del%2014-11-2018.pdf, sha256 093ea76917b2898c8d464384db0521fec5f927009c38ad1ffc75676008372711: 'pari al 5,84%'), both with the 0.067% of the solidarity fund, which the apprentices owe as permanent workers (apprenticeship period percentage). Example, 3A1 from 1 March 2026: 2,742.34 x 0.964397 = 2,644.70, the Area unificata 2,479.45 plus an assegno of 165.25; taxable pay 2,488.48 for both. The share rests on the 2026 rates and must follow them.
+    
+    Art. 69(7-8), signed PDF p. 182: "un premio di € 133,51" "€ 136,35 al conseguimento della laurea;" "€ 85,22 al conseguimento della laurea magistrale." Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent; the first-year advance is deducted from the later award. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76).
+    
+    Art. 70(1-2), signed PDF p. 183: "€ 74,89 agli studenti" "€ 105,87 agli studenti" "€ 216,91 agli studenti universitari." Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent; the first-year advance is deducted from the later award. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76).
+    
+    Art. 70(6-7), signed PDF p. 184: "un importo pari a € 116,20." "un importo pari alla differenza tra quanto spettante" Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent; the first-year advance is deducted from the later award. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76).
+    
+    Art. 77(9-10), signed PDF p. 193: "corrisposta una provvidenza annuale di € 103,29." "non oltre il compimento del ventiseiesimo anno" Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent; the first-year advance is deducted from the later award. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76).
+    
+    Art. 52 c. 9, signed PDF p. 132: "il premio aziendale viene ridotto di tanti dodicesimi quanti sono i mesi interi di assenza"; "la riduzione non si applica per i primi tre mesi"; "non si applica peri periodi di assenza per ferie e per congedo di maternità". Transformation: the employer reports the prorated company-agreed award through BonusEvent; EUR 1,200 minus two monthly twelfths is EUR 1,000. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76).
+    
+    Art. 38 c. 2(b), signed PDF p. 94: "la parte eccedente verrà compensata con la paga oraria calcolata secondo i criteri stabiliti all’art. 114 del presente contratto e non si applicheranno i limiti stabiliti ai comma 15 e 16 che seguono." Transformation: submit actual induction hours above the individual schedule as supplementary hours without premium; three 3A1 hours cost 3 x 2,742.34 / 204.92 = EUR 40.15. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76).
+    
+    Art. 38 c. 2(a), signed coordinated CCNL PDF p. 93, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: "il computo delle ferie viene effettuato proporzionando previamente lo scaglione annuale dell’interessato al minor numero di giornate lavorative mediamente prestate nella settimana". Transformation: with a stated three-day WorkPattern of a five-day full-time week, scale the 20-day annual bracket to 12 days; a horizontal schedule keeps 20 days.
+    
+    Renewal art. 20, signed PDF p. 41, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022, sha256 144b070a9c43abad31923ad7932a6cf39dd5c1cd591138546b15b87059e096d2: '32 Area 1° Livello 966,60'; 'spetta alle lavoratrici/lavoratori in servizio alla data di sottoscrizione del presente Accordo'; 'è computato, pro quota, in relazione all’eventuale minor servizio retribuito'; 'è sterilizzato ai fini degli istituti contrattuali, tranne che per il trattamento di fine rapporto'. Transformation: caller supplies the one-off EUR 966.60 (or actual proportional amount) as ArrearsEvent at the employer's settlement date; the signed text does not specify a payment month. This pays once and enters TFR; it does not change the recurring monthly minimum.
+    
+    Art. 78(8), signed coordinated PDF p. 197, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: "AI personale inviato in missione all’estero, spetta, nel caso di superamento dei 5 giorni di missione nel mese [...] una diaria non inferiore alla metà di quella prevista dal presente contratto." Annex 7 signed PDF p. 306: "200.000 133,665 79,40 62,75". Transformation: after five foreign mission days in a calendar month, caller submits only eligible days in TravelAllowanceEvent.days, sets abroad=True and daily_amount no lower than half the eligible domestic rate. At 3A1 in a small city, EUR 79.40 / 2 = EUR 39.70 on the sixth day. The employer determines eligible day count, reimbursed costs and any higher contractual rate. No allowance is automatically due for the first five days.
     
 
 ## Raw data
