@@ -22,6 +22,7 @@ pytestmark = pytest.mark.census("tessile-smi")
 def test_super_is_an_economic_subdivision(grade: str, ern: str) -> None:
     """The signed subdivision, not the underlying grade, sets the monthly ERN."""
     month = regular_period(ccnl_id="tessile-smi", level_code=grade, year=2026, month=3)
-    assert [item.amount for item in month.pay_items if item.kind == "base_salary_earning"] == [
-        Decimal(ern)
+    earned = [
+        item.amount for item in month.pay_items if item.kind == "base_salary_earning"
     ]
+    assert earned == [Decimal(ern)]

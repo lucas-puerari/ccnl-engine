@@ -2809,7 +2809,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "e4808c3d7ab9c313bd815e5a0d9bea772b98ded67968a5aa11993e81c895c5f2",
+    "source_hash": "749066d071a8d0f671fc3360dc18e71a7cd00b43e581153f7da7243c554d623a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6196,7 +6196,7 @@
         "date": "2026-12-28",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "2026-12-28T16:43:00+01:00: protocol 5, signed 2022 PDF p. 183, retail normal week and first overtime hour.",
+        "scope": "2026-12-28T16:36:34+01:00: protocol 5, signed 2022 PDF p. 183, retail normal week and first overtime hour.",
         "independence": "same_process",
         "checked": [
           "census.working_time_retail_40_hours"
