@@ -6,10 +6,7 @@
   <title data-i18n="payslip.page_title">Busta paga · ccnl-engine</title>
   <meta name="description" content="Confronta i totali di un cedolino con quelli che il motore calcola per lo stesso mese, contratto e livello." />
   <link rel="icon" href="favicon.svg?build=WHEEL_BUILD" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.7.50/daisyui.css" integrity="sha384-UwBu1IAWgb8nYSKlFTAgsMdqElJVcwjO1O31z47tHuvyhJ4rgjfif927I0JH2zI1" crossorigin="anonymous" />
+  <link rel="stylesheet" href="vendor/daisyui/daisyui.css?build=WHEEL_BUILD" />
   <link rel="stylesheet" href="style.css?build=WHEEL_BUILD" />
 </head>
 <body>
@@ -56,8 +53,6 @@
     <h2><span class="step-num">1</span> <span data-i18n="payslip.choose.title">Scegli il PDF</span></h2>
     <div class="ps-choose-row">
       <input type="file" id="ps-file" accept="application/pdf" class="file-input file-input-bordered file-input-sm" data-i18n-aria="payslip.file" aria-label="PDF">
-      <span data-i18n="payslip.or">oppure</span>
-      <button type="button" id="ps-sample-btn" class="btn btn-sm" data-i18n="payslip.sample.button">Usa una busta paga d'esempio</button>
     </div>
     <p class="section-note" data-i18n="payslip.note">Il PDF viene letto in questa pagina: non viene caricato. Solo PDF di testo, come li esportano i software paghe.</p>
     <p id="ps-status" role="status"></p>
@@ -65,8 +60,8 @@
 
   <section class="app-card app-card-pad step" id="ps-review" hidden>
     <h2><span class="step-num">2</span> <span data-i18n="payslip.review.title">Controlla i dati letti</span></h2>
-    <p class="section-note" data-i18n="payslip.review.note">Correggi i campi sbagliati e completa quelli che non sono stati trovati. Accanto a ogni campo c'è il testo da cui è stato letto: resta in questa pagina.</p>
-    <div><table class="table table-sm stack-table"><tbody id="ps-fields"></tbody></table></div>
+    <p class="section-note" data-i18n="payslip.review.note">Correggi i campi sbagliati e completa quelli che non sono stati trovati. Il pallino accanto a un campo mostra il testo da cui è stato letto: resta in questa pagina.</p>
+    <div id="ps-fields" class="form-grid"></div>
     <p><strong data-i18n="payslip.review.elements">Voci</strong>: <span id="ps-elements"></span></p>
     <p><strong data-i18n="payslip.review.discarded">Dati personali scartati</strong>: <span id="ps-discarded"></span></p>
     <p><strong data-i18n="payslip.review.missing">Da completare a mano</strong>: <span id="ps-missing"></span></p>
@@ -84,7 +79,6 @@
     <p id="ps-compare-blockers"></p>
     <p><strong data-i18n="payslip.compare.assumptions">Dati usati dal motore</strong></p>
     <ul id="ps-compare-assumptions"></ul>
-    <p id="ps-sample-note" class="section-note" data-i18n="payslip.sample.note" hidden>Questa è la busta paga d'esempio, inventata.</p>
   </section>
 
   </fieldset>

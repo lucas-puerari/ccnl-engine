@@ -292,6 +292,11 @@ _NOT_EXERCISED: dict[str, str] = {
         "(Commercio art. 259), which the cases do not run; tests/mutation/"
         "ccnl_engine/fund/health/test_on_statement.py compares both"
     ),
+    "EmployerProfile.building_reduction": (
+        "read only on a full-time operaio of a building firm, which the cases do "
+        "not run; tests/mutation/ccnl_engine/contribution/building/"
+        "test_services.py shows the notice of the default and the stated cut"
+    ),
     "EmployerProfile.territorial_shares": (
         "read only on a run of an edilizia-industria province whose CCNL "
         "declares territorial_conditions, which the cases do not run; "

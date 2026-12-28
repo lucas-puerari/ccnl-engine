@@ -5,8 +5,6 @@
 
 const PDFJS = "./vendor/pdfjs/pdf.min.mjs?build=WHEEL_BUILD";
 const PDFJS_WORKER = "./vendor/pdfjs/pdf.worker.min.mjs?build=WHEEL_BUILD";
-// An invented payslip, for a visitor who has none at hand.
-const SAMPLE = "./sample-payslip.pdf?build=WHEEL_BUILD";
 // payslip.py runs as its own module, so its helpers never replace those
 // of app.py in the globals the simulator uses.
 const LOAD_PAYSLIP = [
@@ -128,15 +126,19 @@ function levelOf(ccnl) {
   return py("_payslip.match_level_json", _reading.level_read, JSON.stringify(codes)) ?? "";
 }
 
+// The line a field was read from, shown on the mark beside its name.
+function sourceMark(source) {
+  if (!source) return "";
+  return `<span class="tip" tabindex="0" role="note" aria-label="${esc(source)}" data-tip="${esc(source)}">i</span>`;
+}
+
 function renderReading() {
   const fields = _reading.fields;
   const names = ["ccnl", "level", "category", "contract", "competence", "region", ...NUMBER_FIELDS];
-  const rows = names.map(name => {
-    const source = _reading.sources[name];
-    return `<tr><th><label for="ps-${name}" data-i18n="payslip.field.${name}">${esc(t(`payslip.field.${name}`))}</label></th><td>${payslipInput(name, fields[name], fields.ccnl)}</td>` +
-      `<td class="ps-source">${source ? esc(source) : ""}</td></tr>`;
-  }).join("");
-  document.getElementById("ps-fields").innerHTML = rows;
+  document.getElementById("ps-fields").innerHTML = names.map(name =>
+    `<div${name === "ccnl" ? ' class="full"' : ""}><div class="label-row">` +
+    `<label for="ps-${name}" data-i18n="payslip.field.${name}">${esc(t(`payslip.field.${name}`))}</label>` +
+    `${sourceMark(_reading.sources[name])}</div>${payslipInput(name, fields[name], fields.ccnl)}</div>`).join("");
   renderReadingNotes();
   const ccnl = document.getElementById("ps-ccnl");
   ccnl.addEventListener("change", () => {
@@ -203,7 +205,6 @@ function comparePayslip() {
   renderComparison(result);
   show("ps-compare", true);
   document.getElementById("ps-compare").scrollIntoView({ behavior: "smooth", block: "start" });
-  show("ps-sample-note", Boolean(_reading.sample));
 }
 
 // The label shows on a narrow screen, where the table has no header.
@@ -227,8 +228,7 @@ function renderComparison(result) {
   showAssumptions(result.assumptions ?? []);
 }
 
-// ``file`` is a File, or anything with its arrayBuffer().
-async function readPayslip(file, sample = false) {
+async function readPayslip(file) {
   const id = ++_readId;
   const current = () => id === _readId;
   clearComparison();
@@ -244,23 +244,11 @@ async function readPayslip(file, sample = false) {
     }
     _reading = py("_payslip.read_payslip_json", JSON.stringify(words), JSON.stringify(_lists.ccnls));
     nameLevel(_reading);
-    _reading.sample = sample;
-    setStatus(sample ? "payslip.read_sample" : "payslip.read");
+    setStatus("payslip.read");
     renderReading();
   } catch (err) {
     if (current()) setStatus("payslip.failed", { detail: String(err) });
   }
-}
-
-function readSample() {
-  document.getElementById("ps-file").value = "";
-  return readPayslip({
-    arrayBuffer: async () => {
-      const resp = await fetch(SAMPLE);
-      if (!resp.ok) throw new Error(`sample-payslip.pdf: ${resp.status}`);
-      return resp.arrayBuffer();
-    },
-  }, true);
 }
 
 // Redraw what this script wrote; the fields keep what the visitor corrected.
@@ -275,7 +263,6 @@ function wirePayslip() {
     const file = e.target.files[0];
     if (file) readPayslip(file);
   });
-  document.getElementById("ps-sample-btn").addEventListener("click", readSample);
   document.getElementById("ps-compare-btn").addEventListener("click", comparePayslip);
   // Any edit of a field clears the comparison made before it.
   for (const kind of ["input", "change"]) {
