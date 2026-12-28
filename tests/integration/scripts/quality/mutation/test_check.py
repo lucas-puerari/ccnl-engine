@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import json
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
 
 from scripts.quality.mutation.check import (
     RECORD,
+    ROOT,
     changed_modules,
     compute_score,
     dealt_mutants,
@@ -22,6 +24,7 @@ from scripts.quality.mutation.check import (
     module_stats,
     mutant_glob,
     mutant_names,
+    narrow_config,
     record,
     shard_names,
     source_paths,
@@ -302,12 +305,12 @@ def test_the_versioned_record_covers_the_current_perimeter() -> None:
     [
         (0, []),
         (1, ["1/1"]),
-        (200, ["1/1"]),
-        (201, ["1/2", "2/2"]),
-        (5000, [f"{i}/6" for i in range(1, 7)]),
+        (100, ["1/1"]),
+        (101, ["1/2", "2/2"]),
+        (5000, [f"{i}/12" for i in range(1, 13)]),
     ],
 )
-def test_a_shard_takes_200_mutants_and_there_are_six_at_most(
+def test_a_shard_takes_100_mutants_and_there_are_twelve_at_most(
     mutants: int, shards: list[str]
 ) -> None:
     """No shard without a mutant, and none when nothing mutates."""
@@ -407,6 +410,45 @@ def test_the_command_merges_the_shards_before_the_score(
 
     assert stopped.value.code == 1
     assert "1 mutants did not run exactly once" in capsys.readouterr().err
+
+
+def test_a_narrowed_config_mutates_the_changed_modules_alone(tmp_path: Path) -> None:
+    """The rest of pyproject.toml stays as it is."""
+    original = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    pyproject = tmp_path / "pyproject.toml"
+    pyproject.write_text(original, encoding="utf-8")
+    kept = source_paths()[1:3]
+
+    narrow_config(kept, pyproject)
+
+    before = tomllib.loads(original)
+    before["tool"]["mutmut"]["source_paths"] = list(kept)
+    assert tomllib.loads(pyproject.read_text(encoding="utf-8")) == before
+
+
+def test_a_config_that_cannot_be_narrowed_is_refused(tmp_path: Path) -> None:
+    """A list written another way would mutate every module in silence."""
+    pyproject = tmp_path / "pyproject.toml"
+    pyproject.write_text(
+        '[tool.mutmut]\nsource_paths = ["a.py", "b.py"]\n', encoding="utf-8"
+    )
+
+    with pytest.raises(ValueError, match="could not be narrowed"):
+        narrow_config(("a.py",), pyproject)
+
+
+def test_the_command_narrows_to_the_changed_modules(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The workflow narrows the file just before the mutants run."""
+    narrowed: list[tuple[str, ...]] = []
+    monkeypatch.setattr(
+        "scripts.quality.mutation.check.changed_modules", lambda *_: ("m.py",)
+    )
+    monkeypatch.setattr("scripts.quality.mutation.check.narrow_config", narrowed.append)
+
+    assert not _printed(monkeypatch, capsys, "--changed-since", "x", "--narrow-config")
+    assert narrowed == [("m.py",)]
 
 
 def test_a_shard_is_never_scored_alone(monkeypatch: pytest.MonkeyPatch) -> None:
