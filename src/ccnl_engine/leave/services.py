@@ -27,6 +27,7 @@ from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.leave.accrual.ferie.rules import leave_year
 from ccnl_engine.leave.accrual.rules import accrue_month
 from ccnl_engine.leave.accrual.services import accrual_facts
+from ccnl_engine.leave.accrual.sickness.months.rules import sick_month_notice
 from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.leave.bank.services import accrue_banked, bank_payout, bank_premiums
 from ccnl_engine.leave.deadline.rules import (
@@ -195,6 +196,11 @@ def run_leave(
         facts = accrual_facts(ctx, rules)
         account = accrue_month(account, rules, facts)
         notices = operaio_service_notice(rules, facts)
+        if (
+            rules.ferie_accrual is not None
+            and rules.ferie_accrual.sickness_after_six_months is not None
+        ):
+            notices += sick_month_notice(ctx)
         bands = CCNLOvertimeBands.of(
             ctx.contract.ccnl,
             ctx.cp.year,

@@ -106,6 +106,7 @@ class AccrualFacts:
             those in the full-time week, ``None`` for horizontal schedules.
         worked_weeks: Weeks ending in this month with a served working day,
             from the employment period and the known whole-day absences.
+        sick_twelfths: Calendar-year sickness adjustment in monthly twelfths.
     """
 
     year: int
@@ -141,6 +142,7 @@ class AccrualFacts:
     hours_ratio: Decimal | None = None
     vertical_week_ratio: Decimal | None = None
     worked_weeks: int = 0
+    sick_twelfths: Decimal = Decimal(0)
 
     @property
     def last_day(self) -> date:

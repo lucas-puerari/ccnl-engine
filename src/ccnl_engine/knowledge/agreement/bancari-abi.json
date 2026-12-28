@@ -15849,7 +15849,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "f8dd276a91ff50bcafdb1a313f4821953ea627fe880fe1d6937a2c63dfcf71a7",
+    "source_hash": "37409c43d57041e7f11f5441d54a1289e2b39833f7a7883798292d1a241b0a52",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17558,6 +17558,31 @@
       },
       "ferie_accrual": {
         "month_credit": "whole_month",
+        "sickness_after_six_months": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "155",
+            "section": "Art. 60 c. 13",
+            "quote": "il periodo di ferie spettante viene ridotto di tanti dodicesimi quanti sono i mesi interi di assenza. Nel caso di assenza per malattia, la riduzione di cui sopra non si applica se l'assenza non supera i sei mesi; in caso di assenza superiore la riduzione non si applica per i primi sei mesi, salvo che l'assenza duri l'intero anno"
+          },
+          "transformation": "Count whole calendar months covered by sick episodes in the year. Credit the first six twelfths; remove the current twelfth from the seventh whole month onward. In December if all twelve months were wholly sick also reverse the first six twelfths. Count only known history and issue a nonblocking notice for missing earlier history.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:06:28+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:06:28+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-bank-sickness-leave"
+          }
+        },
         "provenance": {
           "status": "verified",
           "location": {
@@ -17825,6 +17850,31 @@
         },
         "ferie_accrual": {
           "month_credit": "whole_month",
+          "sickness_after_six_months": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "155",
+              "section": "Art. 60 c. 13",
+              "quote": "il periodo di ferie spettante viene ridotto di tanti dodicesimi quanti sono i mesi interi di assenza. Nel caso di assenza per malattia, la riduzione di cui sopra non si applica se l'assenza non supera i sei mesi; in caso di assenza superiore la riduzione non si applica per i primi sei mesi, salvo che l'assenza duri l'intero anno"
+            },
+            "transformation": "Count whole calendar months covered by sick episodes in the year. Credit the first six twelfths; remove the current twelfth from the seventh whole month onward. In December if all twelve months were wholly sick also reverse the first six twelfths. Count only known history and issue a nonblocking notice for missing earlier history.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T22:06:28+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:06:28+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-bank-sickness-leave"
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -21322,6 +21372,31 @@
         },
         "ferie_accrual": {
           "month_credit": "whole_month",
+          "sickness_after_six_months": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "155",
+              "section": "Art. 60 c. 13",
+              "quote": "il periodo di ferie spettante viene ridotto di tanti dodicesimi quanti sono i mesi interi di assenza. Nel caso di assenza per malattia, la riduzione di cui sopra non si applica se l'assenza non supera i sei mesi; in caso di assenza superiore la riduzione non si applica per i primi sei mesi, salvo che l'assenza duri l'intero anno"
+            },
+            "transformation": "Count whole calendar months covered by sick episodes in the year. Credit the first six twelfths; remove the current twelfth from the seventh whole month onward. In December if all twelve months were wholly sick also reverse the first six twelfths. Count only known history and issue a nonblocking notice for missing earlier history.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T22:06:28+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:06:28+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-bank-sickness-leave"
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -26511,6 +26586,31 @@
         ],
         "findings": [
           "A certified reassignment earns 2.5 hours for each week actually worked; ordinary annual ROL remains separate."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-bank-sickness-leave",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared the whole Art. 60 c. 13 on signed page 155 at 2026-12-28T22:06:28+01:00.",
+        "checked": [
+          "work_rules.leave_rules.ferie_accrual.sickness_after_six_months",
+          "work_rules.leave_rules_by_category.quadro.ferie_accrual.sickness_after_six_months",
+          "work_rules.leave_rules_by_level.3A4.ferie_accrual.sickness_after_six_months",
+          "census.annual_leave_sickness_absence"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "il periodo di ferie spettante viene ridotto di tanti dodicesimi quanti sono i mesi interi di assenza. Nel caso di assenza per malattia, la riduzione di cui sopra non si applica se l'assenza non supera i sei mesi; in caso di assenza superiore la riduzione non si applica per i primi sei mesi, salvo che l'assenza duri l'intero anno",
+          "Six whole sick months retain 20/12 days each at 3A1; the seventh loses 20/12 days, EUR 165.05 at 3A1; twelve full months yield zero days after the December clawback."
         ],
         "outcome": "confirmed"
       }

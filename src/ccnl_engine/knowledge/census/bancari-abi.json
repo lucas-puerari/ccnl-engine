@@ -111,11 +111,11 @@
         "section": "Art. 60 c. 13, signed PDF p. 155"
       },
       "discriminant": "sickness_absence",
-      "rule": "ccnl/bancari-abi:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.ferie_accrual.sickness_after_six_months",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 60(13), p. 155: six protected sick months then EUR 165.05 per full month at 3A1; full-year exception needs an annual sick-month counter."
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/leave/test_abi_sickness_accrual_text.py::test_sickness_six_months"],
+      "remediation": "Art. 60(13), p. 155: six protected whole sick months, then one twelfth removed each whole month; all twelve remove the first six in December. Missing past history is noticed, not guessed."
     },
     {
       "id": "annual_leave_termination_payout",

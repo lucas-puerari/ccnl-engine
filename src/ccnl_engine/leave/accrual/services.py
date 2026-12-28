@@ -21,6 +21,7 @@ from ccnl_engine.leave.accrual.absence.services import month_absences
 from ccnl_engine.leave.accrual.models import AccrualFacts
 from ccnl_engine.leave.accrual.patron import patron_permit_day
 from ccnl_engine.leave.accrual.rules import month_service, worked_weeks
+from ccnl_engine.leave.accrual.sickness.months.rules import sick_month_adjustment
 from ccnl_engine.leave.accrual.sickness.services import leave_cut
 from ccnl_engine.leave.hours.services import month_ratio
 from ccnl_engine.seniority.services import seniority_months_at
@@ -75,6 +76,18 @@ def _vertical_ratio(request: PeriodCalculationRequest) -> Decimal | None:
     full = request.full_time_week_days or 5
     worked = sum(hours > 0 for hours in pattern.weekday_hours)
     return Decimal(worked) / Decimal(full) if worked < full else None
+
+
+def _sick_twelfths(ctx: RunContext, rules: LeaveRules) -> Decimal:
+    """Return the optional annual sickness adjustment in twelfths.
+
+    Returns:
+        The twelfths removed this month, or zero without the clause.
+    """
+    accrual = rules.ferie_accrual
+    if accrual is None or accrual.sickness_after_six_months is None:
+        return Decimal(0)
+    return sick_month_adjustment(ctx)
 
 
 def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
@@ -141,6 +154,7 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         if cut.permits
         else None,
         week_days=5 if cut.fifths else request.full_time_week_days or 5,
+        sick_twelfths=_sick_twelfths(ctx, rules),
         festivities=festivities_served(competence, period, unpaid.whole | suspended),
         scheduled_festivities=festivities_served(
             competence,

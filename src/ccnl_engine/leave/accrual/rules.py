@@ -154,12 +154,13 @@ def _ferie(
     )
     own = facts.ferie_service
     if own is None:
-        return days * credited, exact and known, summed
+        return days * (credited + facts.sick_twelfths), exact and known, summed
     within, sure, _ = paid_month_credit(
         accrual.month_credit, facts.employment or facts.service, own, before
     )
     legal = min(days, Decimal(_LEGAL_WEEKS * facts.week_days))
     twelfths = legal * credited + (days - legal) * within
+    twelfths += days * facts.sick_twelfths
     return twelfths, exact and known and (sure or not own.served), summed
 
 

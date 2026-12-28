@@ -30,6 +30,9 @@ class FerieAccrual(BaseModel):
             anno", 9); 1 is the calendar year.
         operaio_service_share: Share of the service as an operaio before the
             passage to impiegato the days count (Chimica PMI art. 9); ``None`` all.
+        sickness_after_six_months: Source of the calendar-year rule that stops
+            a twelfth for each whole sick month after six and takes back the
+            first six twelfths when the entire year was sick; absent otherwise.
         provenance: Source of the twelfths and of the month rule.
     """
 
@@ -42,6 +45,7 @@ class FerieAccrual(BaseModel):
     )
     first_month: int = Field(default=1, ge=1, le=12)
     provenance: RuleProvenance | None = None
+    sickness_after_six_months: RuleProvenance | None = None
 
     def year_of(self, day: date) -> int:
         """Return the leave year of ``day``, named by the year it ends in.
