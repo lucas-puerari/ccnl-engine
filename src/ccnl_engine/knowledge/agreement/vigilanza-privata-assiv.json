@@ -2370,6 +2370,28 @@
           "The signed 2013 art. 34 requires at least the level minimum each month, and the annual commission average for ferie and extra months. The caller must state the fixed pay and annual average; other classifications at the same levels are not commission workers."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-assiv-commission-correction",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 34 annual-average minimum for additional months and ferie (checked at 2026-12-28T13:44:24.539658+01:00)",
+        "checked": [
+          "work_rules.commission_guarantee",
+          "census.base_salary_commission_producers"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Correction: art. 34 makes extra-month and ferie pay the greater of the average commissions alone and the level minimum, not the fixed part plus the average. Only the monthly floor is implemented; the census row is demoted to absent until a correct extra-month and ferie mechanism exists."
+        ],
+        "outcome": "demoted"
       }
     ]
   },
@@ -5119,7 +5141,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "dfbd74179b3cb92e9956fc4c5ac733337352a4bf1316e80063eff6983a47f5b6",
+    "source_hash": "5f86dc2aaee442f79ad827e1ddbf47bd1d67e5a0f989f1948f5839691df1028a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6744,73 +6766,7 @@
           "section": "Art. 34, subordinate producers and collectors",
           "quote": "Tale inquadramento non produce effetti economici salvo, che il trattamento economico di fatto mensile, non risulti inferiore a quello dei livelli indicati al precedente comma che costituisce una retribuzione minima garantita. Il trattamento economico spettante a titolo di 13.ma e 14.ma mensilità o per il periodo di ferie, si determina dividendo l’ammontare delle provvigioni percepite nell’anno."
         },
-        "transformation": "The fixed part stated in CommissionFacts replaces the table minimum; commissions plus the fixed part cannot fall below 100% of the level table. The caller states the annual average for both supplementary months and the leave amount for the actual ferie; the guaranteed minimum also applies to the supplementary months.",
-        "extraction": {
-          "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-28T13:32:21.635684+01:00",
-          "verified_by": "gpt-6-sol",
-          "verified_at": "2026-12-28T13:32:21.635684+01:00",
-          "verification_status": "verified",
-          "review_id": "2026-12-28-assiv-commission"
-        }
-      }
-    },
-    "commission_levels": {
-      "levels": [
-        "1",
-        "2",
-        "3",
-        "4"
-      ],
-      "role": "produttore_esattore",
-      "runs": [
-        "thirteenth",
-        "fourteenth",
-        "leave"
-      ],
-      "provenance": {
-        "status": "verified",
-        "location": {
-          "source_document": {
-            "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-            "title": "CCNL Vigilanza privata 8 aprile 2013",
-            "kind": "altro",
-            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
-            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
-          },
-          "page": "44",
-          "section": "Art. 34, subordinate producers and collectors",
-          "quote": "Tale inquadramento non produce effetti economici salvo, che il trattamento economico di fatto mensile, non risulti inferiore a quello dei livelli indicati al precedente comma che costituisce una retribuzione minima garantita. Il trattamento economico spettante a titolo di 13.ma e 14.ma mensilità o per il periodo di ferie, si determina dividendo l’ammontare delle provvigioni percepite nell’anno."
-        },
-        "transformation": "The fixed part stated in CommissionFacts replaces the table minimum; commissions plus the fixed part cannot fall below 100% of the level table. The caller states the annual average for both supplementary months and the leave amount for the actual ferie; the guaranteed minimum also applies to the supplementary months.",
-        "extraction": {
-          "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-28T13:32:21.635684+01:00",
-          "verified_by": "gpt-6-sol",
-          "verified_at": "2026-12-28T13:32:21.635684+01:00",
-          "verification_status": "verified",
-          "review_id": "2026-12-28-assiv-commission"
-        }
-      }
-    },
-    "commission_pay": {
-      "provenance": {
-        "status": "verified",
-        "location": {
-          "source_document": {
-            "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-            "title": "CCNL Vigilanza privata 8 aprile 2013",
-            "kind": "altro",
-            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
-            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
-          },
-          "page": "44",
-          "section": "Art. 34, subordinate producers and collectors",
-          "quote": "Tale inquadramento non produce effetti economici salvo, che il trattamento economico di fatto mensile, non risulti inferiore a quello dei livelli indicati al precedente comma che costituisce una retribuzione minima garantita. Il trattamento economico spettante a titolo di 13.ma e 14.ma mensilità o per il periodo di ferie, si determina dividendo l’ammontare delle provvigioni percepite nell’anno."
-        },
-        "transformation": "The fixed part stated in CommissionFacts replaces the table minimum; commissions plus the fixed part cannot fall below 100% of the level table. The caller states the annual average for both supplementary months and the leave amount for the actual ferie; the guaranteed minimum also applies to the supplementary months.",
+        "transformation": "A producer/collector whose agreed fixed monthly part and current commissions total less than the level table minimum receives the difference up to 100%; CommissionFacts.fixed_part names the agreed fixed amount. Extra months and ferie are not the sum of the fixed part and the commissions; art. 34 caps their base from below at the level minimum, a distinct rule still missing.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
