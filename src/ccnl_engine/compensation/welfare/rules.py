@@ -43,6 +43,8 @@ def _named_in(request: PeriodCalculationRequest, clause: WelfareCredit) -> bool:
         and in the month a worker leaves in from September.
     """
     period_id, period = request.period_id, request.employment_period
+    if clause.eligibility_month is not None:
+        return period_id.month == clause.eligibility_month % 12 + 1
     if not clause.year_end:
         return period_id.month == _JANUARY
     ended = None if period is None else period.ended_on
@@ -69,8 +71,12 @@ def _too_short(
     end = period.ended_on or contract.term_ends_on
     if end is None and contract.planned_months is not None:
         end = months_after(period.started_on, contract.planned_months) - _DAY
-    if clause.year_end:
-        last = date(first.year, 12, 31)
+    if clause.year_end or clause.eligibility_month is not None:
+        last = (
+            date(first.year, clause.eligibility_month, clause.eligibility_day or 1)
+            if clause.eligibility_month is not None
+            else date(first.year, 12, 31)
+        )
         first, end = max(first, period.started_on), min(end or last, last)
     served = months_after(first, clause.fixed_term_months) - _DAY
     return end is not None and end < served
@@ -94,8 +100,21 @@ def welfare_issue(ctx: RunContext) -> CalculationIssue | None:
     first = date(request.period_id.year, 1, 1)
     period, credit = request.employment_period, clause.yearly.period_at(first)
     value = None if credit is None else credit.value
-    late = period is not None and period.started_on > first and not clause.year_end
-    if value is None or late:
+    check = (
+        date(first.year, clause.eligibility_month, clause.eligibility_day or 1)
+        if clause.eligibility_month is not None
+        else first
+    )
+    late = period is not None and period.started_on > check
+    left = (
+        period is not None and period.ended_on is not None and period.ended_on < check
+    )
+    probation = (
+        period is not None
+        and period.probation_until is not None
+        and period.probation_until >= check
+    )
+    if value is None or (late and not clause.year_end) or left or probation:
         return None
     if clause.part_time_proportional:
         value = money(value * (part_time_ratio(request) or 1))
@@ -112,6 +131,13 @@ def welfare_issue(ctx: RunContext) -> CalculationIssue | None:
             f"available for {first.year}, once the probation is over: it is no "
             "sum of the payslip and the run posts nothing; state the benefits "
             "given as WelfareEvent"
+            + (
+                f"; only if not on unpaid, unindemnified leave on {check}; "
+                "if that past-day fact is not available, confirm eligibility "
+                "outside this run"
+                if clause.eligibility_month is not None
+                else ""
+            )
         ),
         status=CalculationStatus.FINAL,
         source=clause.provenance.location,
