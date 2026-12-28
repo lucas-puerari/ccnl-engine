@@ -15845,7 +15845,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "e7487af210dc2ceb757fdfef2f500407b7a0d892bff26d3d86e28d9e47b996c1",
+    "source_hash": "2aa1bfa93ae7aaea3fd5005839465a7e79cc630340f8a1c87f21d33aae07b4b9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17448,7 +17448,9 @@
           "verified_at": "2026-12-28T20:43:36+01:00",
           "review_id": "2026-12-28-gpt-6-sol-time-bank-choice"
         }
-      }
+      },
+      "overtime_flex_hours": "50",
+      "overtime_cash_after_hours": "100"
     },
     "absence_rules": {
       "daily_divisor_method": "by_hourly",
@@ -26310,6 +26312,52 @@
           "EUR 100 company pension funding, passed as an employer-only fund event, leaves the 3A1 TFR at EUR 189.43; adding EUR 7.41 would contradict \"escludere dalla base di calcolo del TFR i contributi versati dalle imprese\". Company rate not inferred."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-bank-yearly-overtime-bank",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 114, signed pp. 269; compared 2026-12-28T21:22:56+01:00.",
+        "checked": [
+          "work_rules.time_supplements.overtime_flex_hours",
+          "work_rules.time_supplements.overtime_cash_after_hours",
+          "census.overtime_bank_first_50",
+          "census.overtime_final_50_paid"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Art. 114(2-5), p. 269: first 50 weekday hours take obligatory rest; 51-100 can be banked or paid; 101-150 paid only. The caller supplies earlier annual hours. At 3A1, 50 banked hours defer EUR 669.12, and 50 paid weekday hours earn EUR 836.41."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-bank-yearly-promotion-minimum",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 94, signed pp. 227; compared 2026-12-28T21:22:56+01:00.",
+        "checked": [
+          "census.promotion_minimum_qd3_annual_3000",
+          "census.role_allowance_qd3_promotion"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Art. 94(3), p. 227: after 31 December 2007 a promotion to QD3 guarantees an annual increase of EUR 3,000, not EUR 250 in each of thirteen months. Previous pay and the absorbable differential are not modelled."
+        ],
+        "outcome": "flagged"
       }
     ]
   }

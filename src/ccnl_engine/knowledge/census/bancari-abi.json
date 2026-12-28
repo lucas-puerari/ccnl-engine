@@ -1438,11 +1438,13 @@
         "section": "Art. 114 cc. 2-3, signed PDF p. 269"
       },
       "discriminant": "bank_first_50",
-      "rule": "ccnl/bancari-abi:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.overtime_flex_hours",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 114(2-3), p. 269: 50 hours at 3A1 are about EUR 617.64 base; no mandatory banking or optional premium election for the first 50."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_overtime_yearly_bank_text.py::test_first_fifty_hours_go_to_rest_without_cash"
+      ],
+      "remediation": "Art. 114(2-3), p. 269: first 50 weekday hours banked without cash; worker states yearly preceding hours, EUR 669.12 base for 50 at 3A1."
     },
     {
       "id": "overtime_final_50_paid",
@@ -1453,11 +1455,13 @@
         "section": "Art. 114 cc. 4-5, signed PDF p. 269"
       },
       "discriminant": "final_50_paid",
-      "rule": "ccnl/bancari-abi:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.overtime_cash_after_hours",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 114(5), p. 269: 50 hours at 3A1 and 25% are about EUR 772.06; no enforced 100-hour boundary or final-50 cash-only rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_overtime_yearly_bank_text.py::test_final_fifty_hours_are_paid_and_cannot_be_banked"
+      ],
+      "remediation": "Art. 114(4-5), p. 269: hours 101-150 paid, not banked; 50 weekday hours at 3A1 earn EUR 836.41 at 25%."
     },
     {
       "id": "overtime_night_55",
@@ -1712,7 +1716,7 @@
       "calculation": "promotion_minimum",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 94(3), p. 227: EUR 250/month minimum promotion rise lacks a previous-pay comparison and absorbable differential."
+      "remediation": "Art. 94(3), p. 227: EUR 3,000/year (EUR 230.77 per 13th) lacks previous-pay comparison and absorbable promotion differential."
     },
     {
       "id": "relocation_allowance_area_family",
@@ -2090,7 +2094,7 @@
       "calculation": "role_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 94(3), p. 227: EUR 250/month minimum QD2 to QD3 promotion rise lacks previous-pay comparison and absorption."
+      "remediation": "Art. 94(3), p. 227: EUR 3,000/year (EUR 230.77 per 13th) lacks previous-pay comparison and absorbable promotion differential."
     },
     {
       "id": "role_allowance_retained_quadri",
