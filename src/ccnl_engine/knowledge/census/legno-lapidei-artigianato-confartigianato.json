@@ -866,6 +866,23 @@
       "remediation": "Art. 30 bis caps flexible hours at 88 yearly and 48 weekly, with compensatory rest normally within six months; the test checks one 10% hour."
     },
     {
+      "id": "flexibility_stone_constant_base",
+      "institute": "flexibility",
+      "variant": "stone_constant_base",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 30 bis"
+      },
+      "discriminant": "stone_constant_base",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements",
+      "calculation": "flexibility",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_daily_combined_text.py::test_stone_flexible_peak_and_recovery_keep_the_base"
+      ],
+      "remediation": "Art. 30 bis p. 33: 'sia nei periodi di superamento che in quelli di corrispondente riduzione'; the employer records the flexible schedule. Level 5 keeps the same monthly base during both periods; eight peak hours add only EUR 7.90."
+    },
+    {
       "id": "flexibility_wood_81_to_104_hours",
       "institute": "flexibility",
       "variant": "wood_81_to_104_hours",
@@ -1230,6 +1247,60 @@
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_sunday_rest_fact_changes_festive_pay"
       ],
       "remediation": "Art. 29 p. 32: 'Non si considera festivo' Sunday work where weekly rest falls on another day. The caller identifies ordinary Sunday versus festive work; the engine pays zero festive supplement for the former and the festive hour plus 40% for the latter."
+    },
+    {
+      "id": "overtime_stone_combined",
+      "institute": "overtime",
+      "variant": "stone_combined",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 29 bis"
+      },
+      "discriminant": "stone_combined",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_daily_combined_text.py::test_combined_stone_overtime_is_fifty_percent[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_daily_combined_text.py::test_combined_stone_overtime_is_fifty_percent[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_daily_combined_text.py::test_combined_stone_overtime_is_fifty_percent[night_holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_sixth_day_two_hour_boundary"
+      ],
+      "remediation": "Art. 29 bis p. 32: 'lavoro straordinario festivo: 50%' and 'lavoro straordinario notturno: 50%'; an employer-stated hour of either combination pays EUR 14.82 at level 5, while the first two sixth-day hours earn 28% and later hours 50%."
+    },
+    {
+      "id": "overtime_stone_daily_six_day_threshold",
+      "institute": "overtime",
+      "variant": "stone_daily_six_day_threshold",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 29 bis"
+      },
+      "discriminant": "stone_daily_six_day_threshold",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_daily_combined_text.py::test_daily_six_day_and_weekly_overtime_are_stated"
+      ],
+      "remediation": "Art. 29 bis p. 32: 'oltre le 8 ore giornaliere (6 ore e 40 minuti se il lavoro è svolto nell'arco di 6 giorni nella settimana) o le 40 ore settimanali'; the employer states the qualifying hour in an overtime event, which adds EUR 12.64 at level 5."
+    },
+    {
+      "id": "overtime_stone_premiums_non_cumulative",
+      "institute": "overtime",
+      "variant": "stone_premiums_non_cumulative",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 29 bis"
+      },
+      "discriminant": "stone_premiums_non_cumulative",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_daily_combined_text.py::test_combined_stone_overtime_is_fifty_percent[night_holiday]"
+      ],
+      "remediation": "Art. 29 bis p. 32: 'la maggiore assorbe la minore'; one employer-stated night-holiday overtime hour at level 5 earns EUR 14.82 with one 50% premium rather than EUR 17.58 at 78%."
     },
     {
       "id": "overtime_stone_sixth_day",

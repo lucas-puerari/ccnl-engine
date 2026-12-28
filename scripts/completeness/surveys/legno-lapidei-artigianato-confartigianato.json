@@ -1799,6 +1799,50 @@
       "requirement_ids": [
         "probation_exit_legno_impiegato_early_service"
       ]
+    },
+    {
+      "id": "flexibility",
+      "variant": "stone_constant_base",
+      "clause": "Art. 30 bis",
+      "text": 0,
+      "page": 33,
+      "quote": "I lavoratori interessati percepiranno la retribuzione relativa all'orario contrattuale settimanale sia nei periodi di superamento che in quelli di corrispondente riduzione dell'orario contrattuale.",
+      "requirement_ids": [
+        "flexibility_stone_constant_base"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "stone_combined",
+      "clause": "Art. 29 bis",
+      "text": 0,
+      "page": 32,
+      "quote": "Per il lavoro straordinario, notturno e festivo sono corrisposte le seguenti maggiorazioni percentuali da calcolarsi sulla retribuzione oraria normale di fatto: - lavoro straordinario: 28% - lavoro notturno in turni avvicendati: 18% - lavoro notturno non compreso in turni avvicendati: 50% - lavoro festivo: 50% - lavoro festivo con riposo compensativo: 12% - lavoro straordinario festivo: 50% - lavoro straordinario notturno: 50% - lavoro straordinario effettuato nel sesto giorno: prime due ore : 28% ore successive: 50%.",
+      "requirement_ids": [
+        "overtime_stone_combined"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "stone_daily_six_day_threshold",
+      "clause": "Art. 29 bis",
+      "text": 0,
+      "page": 32,
+      "quote": "E' considerato straordinario, ai soli fini contrattuali, il lavoro eseguito oltre le 8 ore giornaliere (6 ore e 40 minuti se il lavoro è svolto nell'arco di 6 giorni nella settimana) o le 40 ore settimanali.",
+      "requirement_ids": [
+        "overtime_stone_daily_six_day_threshold"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "stone_premiums_non_cumulative",
+      "clause": "Art. 29 bis",
+      "text": 0,
+      "page": 32,
+      "quote": "Le percentuali di cui sopra non sono cumulabili, intendendosi che la maggiore assorbe la minore.",
+      "requirement_ids": [
+        "overtime_stone_premiums_non_cumulative"
+      ]
     }
   ],
   "exclusions": [

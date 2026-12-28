@@ -2771,6 +2771,31 @@
           "Early probation service pay, weekday-holiday threshold, stone ROL January cash and the three combined wood premiums now have worked amounts and dedicated rows.",
           "The 2014 probation TFR waiver is not applied against the mandatory TFR entitlement."
         ]
+      },
+      {
+        "id": "2026-12-28-ai-wood-stone-daily-premiums",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 signed CCNL art. 29 bis p. 32 and art. 30 bis p. 33; existing stone overtime and flexibility bands",
+        "checked": [
+          "census.flexibility_stone_constant_base",
+          "census.overtime_stone_combined",
+          "census.overtime_stone_daily_six_day_threshold",
+          "census.overtime_stone_premiums_non_cumulative"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/cannata/LAPIDEI/2014_CcnlLegnoLapideiArtigiani.pdf",
+            "sha256": "d5b66672860a63bf6e51adacccf6030ea09ddabaa88fc036f08bbb3bfcbbd6ef"
+          }
+        ],
+        "findings": [
+          "The employer states qualifying daily or weekly overtime hours; level 5 pays EUR 12.64 per 28% hour. Holiday and night overtime use a single 50% premium; a flexible stone week retains monthly base and adds EUR 7.90 for eight peak hours.",
+          "Compulsory wood semestral rest and month-exact individual bank expiry require separate handling; no claim that the existing annual bank settles at the twelfth month."
+        ]
       }
     ]
   },
@@ -10075,7 +10100,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "2aa1bb858bcbf9fa2e6c1755737cfdc07189cdd8dc580ee0c1ff869a3e794152",
+    "source_hash": "1a56005cf352b98c684f183eb2499c72b303c09348fcf16e01b1219b36422edf",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
