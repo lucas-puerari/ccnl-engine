@@ -23,6 +23,7 @@ worker the indemnity.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -172,7 +173,11 @@ def test_the_end_of_an_apprenticeship_takes_fifteen_days() -> None:
     """Fifteen days from the end of the training, 1 to 15 April."""
     end = date(2026, 3, 31)
     worker = Leaver(
-        _ID, "4", date(2023, 4, 1), WorkerCategory.OPERAIO, apprentice_until(end)
+        _ID,
+        "4",
+        date(2023, 4, 1),
+        WorkerCategory.OPERAIO,
+        replace(apprentice_until(end), track="prof_L4"),
     )
 
     due = decision(terminate(worker, _ACT, ended=end), "notice_indemnity_due")

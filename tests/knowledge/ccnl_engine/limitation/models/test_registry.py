@@ -192,6 +192,9 @@ def _has_undeclared_reduction_flag(ccnl: CCNL) -> bool:
         track.reference_level or code
         for track in ccnl.apprenticeship
         if isinstance(track, ApprenticeshipPercentage)
+        and track.name not in {
+            dual.name.removesuffix("_hours") for dual in ccnl.dual_apprenticeship
+        }
         for code in track.destination_levels
     }
     return any(
