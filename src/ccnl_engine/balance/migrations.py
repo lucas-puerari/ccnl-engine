@@ -278,6 +278,23 @@ def _leave_hours_unknown(tree: object) -> object:
     return migrated
 
 
+def _no_bank_premiums(tree: object) -> object:
+    """Add the premiums of the banked hours of schema 30 to a schema 29 state.
+
+    Returns:
+        A copy of ``tree`` whose balances hold no premium by kind of overtime,
+        and whose episodes hold no certificate that they are one illness.
+    """
+    migrated: Any = copy.deepcopy(tree)
+    accrual = migrated["fields"]["accrual"]["fields"]
+    for balance in accrual["leave"]["fields"]["balances"]["$tuple"]:
+        balance["fields"]["premium_twelfths"] = None
+        balance["fields"]["premium_lots"] = {"$tuple": []}
+    for episode in accrual["sickness_episodes"]["$tuple"]:
+        episode["fields"]["same_episode_certified_on"] = None
+    return migrated
+
+
 #: The step from each schema version to the next, keyed by the version it reads.
 #: A bump of :attr:`PeriodState.SCHEMA_VERSION` comes with the step from the previous
 #: one, so a stored state stays readable (a test holds every version from the first).
@@ -297,4 +314,5 @@ STATE_MIGRATIONS: Mapping[int, StateMigration] = MappingProxyType({
     26: _insurer_parts_unknown,
     27: _no_renewal_taxed,
     28: _leave_hours_unknown,
+    29: _no_bank_premiums,
 })
