@@ -3047,15 +3047,18 @@
       "institute": "termination_notice",
       "variant": "employer_pension",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Allegato 6 comma 1"
+        "document_id": "cnel-221747",
+        "section": "Art. 86(b) p. 215; annex 6(2) p. 303"
       },
       "discriminant": "employer_pension",
-      "rule": "ccnl/bancari-abi:termination_notice",
-      "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute notice for pension-eligible termination by level, improved pension provision and tenure."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice",
+      "calculation": "notice band by retirement dismissal_ground and improved_company_pension role",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_pension_notice_text.py::test_retirement_notice_depends_on_area_tenure_and_improved_pension[QD3-12-False-6]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_pension_notice_text.py::test_retirement_without_improved_pension_pays_four_months"
+      ],
+      "remediation": "Annex 6(2): retirement eligibility and improved company pension are certified by employer; revisit the 5/10-year boundaries on renewal."
     },
     {
       "id": "termination_notice_esodo_difference",

@@ -15336,7 +15336,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "09ddd5b2dd00c34d5171b6cfb0e89ac31a759e654c17068a5ab8f325b5d94df9",
+    "source_hash": "0f85e45e17f528dec60c62e3d17b5dd6368fbc50a6f014dc72e7a9768187c2c4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17431,6 +17431,201 @@
       "bands": [
         {
           "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "retirement"
+          ],
+          "months": 1,
+          "indemnity_months": "1.5",
+          "roles": [
+            "improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "retirement"
+          ],
+          "months": 2,
+          "indemnity_months": "2",
+          "roles": [
+            "improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "retirement"
+          ],
+          "months": 4,
+          "indemnity_months": "4",
+          "roles": [
+            "improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "retirement"
+          ],
+          "months": 4,
+          "indemnity_months": "4",
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "retirement"
+          ],
+          "months": 5,
+          "indemnity_months": "5",
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "retirement"
+          ],
+          "months": 6,
+          "indemnity_months": "6"
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "retirement"
+          ],
+          "months": 2,
+          "indemnity_months": "2",
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "retirement"
+          ],
+          "months": 3,
+          "indemnity_months": "3",
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "retirement"
+          ],
+          "months": 4,
+          "indemnity_months": "4"
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "retirement"
+          ],
+          "months": 1,
+          "indemnity_months": "1",
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "retirement"
+          ],
+          "months": 2,
+          "indemnity_months": "2",
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "retirement"
+          ],
+          "months": 3,
+          "indemnity_months": "3"
+        },
+        {
+          "levels": [
             "QD4",
             "QD3",
             "QD2",
@@ -17920,11 +18115,11 @@
             "published_on": "2025-07-14",
             "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
           },
-          "page": "216, 305",
-          "section": "Art. 87 c. 5; annex 6 point 4",
-          "quote": "In caso di risoluzione del rapporto di lavoro per morte della lavoratrice/lavoratore (art. 86, lett. g), oltre al trattamento economico fino al termine del mese in corso, l'indennità di mancato preavviso compete agli aventi causa nelle misure riportate nel medesimo allegato n. 6.\n4. In caso di risoluzione del rapporto di lavoro ai sensi della lett. g) dell'art. 86, l'indennità di mancato preavviso compete nelle seguenti misure: [quadri direttivi] 5 mesi; [3a area professionale] 3 mesi; [area unificata] 2 mesi e 1/2."
+          "page": "216-217, 303, 305",
+          "section": "Art. 87 cc. 4-5; annex 6 points 2-4",
+          "quote": "In caso di risoluzione del rapporto di lavoro per morte della lavoratrice/lavoratore (art. 86, lett. g), oltre al trattamento economico fino al termine del mese in corso, l'indennità di mancato preavviso compete agli aventi causa nelle misure riportate nel medesimo allegato n. 6.\n4. In caso di risoluzione del rapporto di lavoro ai sensi della lett. g) dell'art. 86, l'indennità di mancato preavviso compete nelle seguenti misure: [quadri direttivi] 5 mesi; [3a area professionale] 3 mesi; [area unificata] 2 mesi e 1/2.\n2. In caso di risoluzione del rapporto di lavoro ai sensi della lett. b) dell'art. 86, il preavviso - o in difetto la corrispondente indennità - compete nelle seguenti misure: [quadri direttivi] 4 mesi; [3a area] 2 mesi; [area unificata] 45 giorni [con trattamento di previdenza migliorativo]."
         },
-        "transformation": "For employer dismissal on justified grounds, apply annex 6 point 3 by area and service: quadro 5/6/7/8 months, third area 3/4/5/6 months, unified area 2 months/2 months and 8 days/3/4 months. Calendar months, not thirty-day periods. Other causes are separate. Ordinary written resignation requires one calendar month of notice. If the employer releases the worker earlier, pay the whole compensation until its expiry (art. 88 cc. 1-2); this does not change just-cause resignation. When the employer ends resignation notice early, pay the full remuneration of the remaining period. At death, annex 6 point 4 grants survivors the stated area-specific notice in addition to pay through month-end. The employer states improved_company_pension only if the company pension exceeds compulsory social insurance; otherwise use the longer service-dependent column (QD 5 to 10, area 3 2 to 4, unified 1 to 3 monthly pays). For QD after six years each completed extra year adds half a month.",
+        "transformation": "For employer dismissal on justified grounds, apply annex 6 point 3 by area and service: quadro 5/6/7/8 months, third area 3/4/5/6 months, unified area 2 months/2 months and 8 days/3/4 months. Calendar months, not thirty-day periods. Other causes are separate. Ordinary written resignation requires one calendar month of notice. If the employer releases the worker earlier, pay the whole compensation until its expiry (art. 88 cc. 1-2); this does not change just-cause resignation. When the employer ends resignation notice early, pay the full remuneration of the remaining period. At death, annex 6 point 4 grants survivors the stated area-specific notice in addition to pay through month-end. The employer states improved_company_pension only if the company pension exceeds compulsory social insurance; otherwise use the longer service-dependent column (QD 5 to 10, area 3 2 to 4, unified 1 to 3 monthly pays). For QD after six years each completed extra year adds half a month. For employer-certified retirement under art. 86(b), annex 6 point 2 selects the improved-company-pension column: four, two, or one and a half monthly pays; without it, select the three tenure bands (QD four/five/six, third area two/three/four, unified one/two/three). This is not the justified-reason dismissal table.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -21763,6 +21958,27 @@
         ],
         "findings": [
           "Death needs a distinct band; without improved company pension QD notice grows by half a month per completed year after six, capped at ten months."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-retirement-notice",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.termination_notice_employer_pension"
+        ],
+        "scope": "Compared retirement notice by area, tenure and company pension with signed annex 6(2) at 2026-12-28T17:53:57+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Retirement under art. 86(b) has its own table, distinct from justified-reason dismissal; improved pension is a certified role, not inferred from fund enrolment."
         ],
         "outcome": "corrected"
       }
