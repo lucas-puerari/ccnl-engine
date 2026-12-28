@@ -1933,7 +1933,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "e658a0217384704b5a7e8a392f8ec65e56bd9fa34cf56add4b2b1dd00f6d354f",
+    "source_hash": "0f0eaee88e80c525ed9bd7fe3122d4192379602736d993aac2bfc3df7e92b15f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5801,6 +5801,30 @@
         ],
         "findings": [
           "Absence-adjusted EUR 1,200 pays EUR 1,000 after two absent months; three induction hours pay EUR 40.15. Eligibility and applicable limits remain employer-decided."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-expense-perimeter",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.annual_leave_employer_recall_expenses",
+          "census.legal_costs_work_related_advance",
+          "census.legal_costs_work_related_prosecution",
+          "census.legal_expenses_work_related"
+        ],
+        "scope": "Compared arts. 47 and 60 expense provisions with the signed text at 2026-12-28T13:21:34.377826+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Four expense or liability obligations are not salary or payroll wage elements; no contractual reimbursement amount is fixed. They remain payable as documented costs outside this engine."
         ],
         "outcome": "confirmed"
       }

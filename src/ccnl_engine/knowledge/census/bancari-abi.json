@@ -22,15 +22,15 @@
       "institute": "annual_leave",
       "variant": "employer_recall_expenses",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 58 commi 7–9, vacation recall and rescheduling expenses"
+        "document_id": "cnel-221747",
+        "section": "Art. 60 cc. 7-9, signed PDF p. 154"
       },
       "discriminant": "employer_recall_expenses",
       "rule": "ccnl/bancari-abi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Reimburse evidenced expenses from employer-initiated vacation recall or rescheduling, including return travel, meals and lodging; test claim and documentation."
+      "remediation": "Art. 60(7), PDF p. 154: \"con diritto al rimborso delle spese derivanti dall‘interruzione\". Proven costs, not wage payroll."
     },
     {
       "id": "annual_leave_first_year_disabled",
@@ -1070,39 +1070,39 @@
       "discriminant": "work_related_advance",
       "rule": "ccnl/bancari-abi:legal_costs",
       "calculation": "legal_costs",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Signed Art. 47 c. 9, signed PDF p. 121: \"tutte le spese legali saranno anticipate dalle imprese nelle situazioni caratterizzate da significativi elementi oggettivi di riscontro\". Advance legal defence costs for qualifying work-related proceedings on objective evidence at every stage (do not wait for final outcome); test eligibility, advance and recovery."
+      "remediation": "Art. 47(9), PDF p. 121: \"tutte le spese legali saranno anticipate\". Defence expense advances, not wage payroll."
     },
     {
       "id": "legal_costs_work_related_prosecution",
       "institute": "legal_costs",
       "variant": "work_related_prosecution",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "Art. 46 comma 1"
+        "document_id": "cnel-221747",
+        "section": "Art. 47 cc. 1-2, signed PDF p. 120"
       },
       "discriminant": "work_related_prosecution",
       "rule": "ccnl/bancari-abi:legal_costs",
       "calculation": "legal_costs",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement expense reimbursement for qualifying work-related legal proceedings with exclusions for contrary company instructions and test."
+      "remediation": "Art. 47(1), PDF p. 120: \"le eventuali sanzioni pecuniarie e le spese giudiziali\". Employer costs, not wages."
     },
     {
       "id": "legal_expenses_work_related",
       "institute": "legal_expenses",
       "variant": "work_related",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 47 comma 1"
+        "document_id": "cnel-221747",
+        "section": "Art. 47 cc. 1-2, signed PDF p. 120"
       },
       "discriminant": "work_related",
       "rule": "ccnl/bancari-abi:legal_expenses",
       "calculation": "legal_expenses",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Reimburse eligible legal costs and fines in work-related proceedings. Add variant-specific test."
+      "remediation": "Art. 47(1), PDF p. 120: \"comprese quelle di assistenza legale, sono a carico\". Employer legal expense, not wage payroll."
     },
     {
       "id": "long_term_care_all",
