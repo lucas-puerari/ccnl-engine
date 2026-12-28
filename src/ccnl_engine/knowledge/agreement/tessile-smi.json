@@ -3264,7 +3264,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "8adcdfc956ac74882c08eb22e54f860d9a4f27845e4d02e0f1b95feb64d92506",
+    "source_hash": "e099ff592c3f15abca60530546b72180c8b6a4645981aef578c9cbabdec65836",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3874,6 +3874,136 @@
               "verified_at": "2026-12-28T17:12:21.981554+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-half-hour"
+            }
+          }
+        },
+        {
+          "code": "OT_FLEX_12",
+          "description": "Pay the 12% premium alone on the first 48 annual programme hours; ordinary pay stays monthly and hours are later rested.",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0.12"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "53",
+              "section": "Art. 34 - Flessibilità dell’orario contrattuale di lavoro",
+              "quote": "Per le ore prestate oltre l’orario contrattuale verrà corrisposta la maggiorazione del 12% per le prime 48 ore di supero e del 15% per le successive, da liquidare nei periodi di superamento medesimi."
+            },
+            "transformation": "Pay the 12% premium alone on the first 48 annual programme hours; ordinary pay stays monthly and hours are later rested.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T17:15:00.958412+00:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T17:15:00.958412+00:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-flex-ordinary"
+            }
+          }
+        },
+        {
+          "code": "OT_FLEX_15",
+          "description": "Pay the 15% premium alone on hours after the 48th, crossing the boundary within one event.",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "hour_threshold_per_year": 48,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "53",
+              "section": "Art. 34 - Flessibilità dell’orario contrattuale di lavoro",
+              "quote": "Per le ore prestate oltre l’orario contrattuale verrà corrisposta la maggiorazione del 12% per le prime 48 ore di supero e del 15% per le successive, da liquidare nei periodi di superamento medesimi."
+            },
+            "transformation": "Pay the 15% premium alone on hours after the 48th, crossing the boundary within one event.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T17:15:00.958412+00:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T17:15:00.958412+00:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-flex-ordinary"
+            }
+          }
+        },
+        {
+          "code": "OT_FLEX_21",
+          "description": "Pay only the 21% premium for urgent flexibility; the ordinary wage stays in monthly pay and the hours are rested within twelve months.",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0.21"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale_improvviso"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "55",
+              "section": "Art. 35 - Flessibilità tempestiva",
+              "quote": "Per le ore prestate oltre il normale orario contrattuale settimanale verrà corrisposta la maggiorazione del 21%. Tale maggiorazione è da liquidare con la retribuzione relativa al periodo di superamento."
+            },
+            "transformation": "Pay only the 21% premium for urgent flexibility; the ordinary wage stays in monthly pay and the hours are rested within twelve months.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T17:15:00.958412+00:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T17:15:00.958412+00:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-flex-urgent"
             }
           }
         }
@@ -8088,6 +8218,52 @@
         "findings": [
           "Art. 31 B: \"L’intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell’anzianità aziendale, anche ai fini degli aumenti periodici di anzianità; tali aumenti saranno corrisposti nelle misure previste dal livello di appartenenza.\" At 24 months a level 3 destination apprentice in the level 2 second period receives EUR 7.23, not the destination level 3 step of EUR 7.75."
         ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-flex-ordinary",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T18:14:35.983442+01:00 Art. 34, signed 2022 PDF p. 53, flexibility premium.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "census.working_time_flex_ordinary_12_15"
+        ],
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Per le ore prestate oltre l’orario contrattuale verrà corrisposta la maggiorazione del 12% per le prime 48 ore di supero e del 15% per le successive, da liquidare nei periodi di superamento medesimi.",
+          "The first 48 hours earn 12%, later hours 15%; at level 3 eight hours crossing the threshold earn EUR 11.57."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-flex-urgent",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T18:14:35.983442+01:00 Art. 35, signed 2022 PDF p. 55, flexibility premium.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "census.working_time_flex_urgent_21"
+        ],
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Per le ore prestate oltre il normale orario contrattuale settimanale verrà corrisposta la maggiorazione del 21%.",
+          "Eight urgent hours earn EUR 18.00 premium at level 3."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

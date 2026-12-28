@@ -3379,11 +3379,13 @@
         "section": "Art. 34"
       },
       "discriminant": "flex_ordinary_12_15",
-      "rule": "ccnl/tessile-smi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.overtime_bands",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 12 then 15 percent flexibility premium with hour bank and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_flexibility_text.py::test_the_first_48_hours_and_the_next_hours"
+      ],
+      "remediation": "Art. 34: test crosses the 48th hour; 104-hour annual limit and twelve-month rest are not enforced."
     },
     {
       "id": "working_time_flex_urgent_21",
@@ -3394,11 +3396,13 @@
         "section": "Art. 35"
       },
       "discriminant": "flex_urgent_21",
-      "rule": "ccnl/tessile-smi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.overtime_bands",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 21 percent urgent flexibility premium and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_flexibility_text.py::test_urgent_flexibility_pays_the_premium_alone"
+      ],
+      "remediation": "Art. 35: test pays eight urgent hours; five-day notice and twelve-month rest remain caller-controlled."
     },
     {
       "id": "working_time_hourly_divisors_173_156",
