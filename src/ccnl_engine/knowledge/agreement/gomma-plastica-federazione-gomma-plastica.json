@@ -2779,6 +2779,28 @@
         "findings": [
           "Corrected one-off contributions, qualification-service wording and nine census conditions without changing computed amounts; level A was already correctly classified in coverage.notes.17."
         ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-in-kind-perimeter",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28 21:50:35 +0100; signed base text pp. 73, 78-79, compared with agreement and rubber tests by article and keyword.",
+        "checked": [
+          "verification.reviews[-1]",
+          "scripts/completeness/surveys/gomma-plastica-federazione-gomma-plastica.json#exclusions"
+        ],
+        "outcome": "excluded",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Eight physical equipment and clothing supply clauses have no payroll cash formula; purchase costs remain outside payroll. The unread last OCR word of the protective-equipment sentence was not inferred."
+        ]
       }
     ]
   },
@@ -7211,7 +7233,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "9f3563047062d37e9969dbf9f882698d5376f98550654ef7a6d059852cdb5526",
+    "source_hash": "c9ab013ec239a56edfa4034a4dcd0ac3b9c7ef54ab9ba8c4b933cd96a0e3d675",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

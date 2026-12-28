@@ -1218,6 +1218,70 @@
       "page": 70,
       "quote": "ogni atto o comportamento che si configuri come molestie o violenza nei luoghi di lavoro",
       "reason": "Prevention and grievance procedure, no payroll formula."
+    },
+    {
+      "institute": "protective_equipment_supply",
+      "clause": "Art. 42 lett. d, safety equipment",
+      "text": 3,
+      "page": 73,
+      "quote": "è tenuta a dotare i lavoratori dei mezzi di difesa necessari contro l’azione di agenti che, per la loro specifica natura possono riuscire nocivi alla salute del lavoratore nell'esercizio delle sue mansioni.",
+      "reason": "Physical safety equipment is supplied by the employer, not valued or paid through payroll. Its purchase cost is outside a payroll run."
+    },
+    {
+      "institute": "protective_equipment_supply",
+      "clause": "Art. 42 lett. d, personal protective equipment",
+      "text": 3,
+      "page": 73,
+      "quote": "Tali mezzi protettivi di uso personale, come: zoccoli, maschere, guanti, occhiali, stivali di gomma, ecc., sono forniti a cura e carico dell'azienda, sono assegnati in dotazione per tutta la durata del lavoro",
+      "reason": "Physical provision and maintenance, not a payroll entitlement; no price is specified. The last OCR word cannot be read."
+    },
+    {
+      "institute": "work_clothing_supply",
+      "clause": "Art. 44 c. 1",
+      "text": 3,
+      "page": 78,
+      "quote": "Ai lavoratori di nuova assunzione di cui ai Gruppi 2) e 3) dell'art. 4 le aziende forniranno gratuitamente, in uso, un abito da lavoro all'atto della conferma in servizio, provvedendo pure gratuitamente di anno in anno alla sostituzione dello stesso.",
+      "reason": "Employer supplies clothing in kind; no cash payment or payroll valuation is stipulated."
+    },
+    {
+      "institute": "work_clothing_supply",
+      "clause": "Art. 44 c. 2",
+      "text": 3,
+      "page": 78,
+      "quote": "Per quanto concerne i lavoratori di cui al Gruppo 0) dell'art. 4 l'abito da lavoro verrà fornito ai soli tecnici di stabilimento o laboratorio.",
+      "reason": "Eligibility for in-kind work clothing, not payroll."
+    },
+    {
+      "institute": "work_clothing_supply",
+      "clause": "Art. 44 c. 3",
+      "text": 3,
+      "page": 78,
+      "quote": "Per i lavoratori addetti a lavorazioni che arrechino facile deterioramento al vestiario, o che ne richiedano uno speciale, l'azienda provvederà a quanto sopra fornendo uno o più abiti all'anno nella misura resa necessaria dal grado di usura determinato dalle lavorazioni stesse, tenendo presente anche la necessità di assicurare l'efficienza degli abiti agli effetti della sicurezza e dell'igiene sul lavoro.",
+      "reason": "In-kind clothing quantity depends on wear; no payroll cash amount is given."
+    },
+    {
+      "institute": "work_clothing_supply",
+      "clause": "Art. 44 c. 5",
+      "text": 3,
+      "page": 79,
+      "quote": "Ai lavoratori addetti ai servizi ausiliari, e che per le mansioni loro attribuite si trovino saltuariamente nelle condizioni suaccennate, dovrà pure essere fornito gratuitamente l'abito da lavoro, tenendo conto, agli effetti del numero di ricambi, del grado di esposizione agli agenti deterioranti.",
+      "reason": "In-kind work clothing, not a payroll amount."
+    },
+    {
+      "institute": "work_clothing_supply",
+      "clause": "Art. 44 c. 6",
+      "text": 3,
+      "page": 79,
+      "quote": "Ai lavoratori che esplicano continuamente la loro attività in condizioni del tutto particolari od esposti alle intemperie, dovranno essere singolarmente forniti quegli indumenti speciali che saranno più appropriati alle specifiche condizioni di lavoro.",
+      "reason": "In-kind special clothing, not a payroll amount."
+    },
+    {
+      "institute": "work_clothing_supply",
+      "clause": "Art. 44 c. 9",
+      "text": 3,
+      "page": 79,
+      "quote": "Qualora l'azienda richieda che taluni lavoratori (ad es. uscieri, portieri, guardiani, autisti, ecc.) indossino abiti speciali o divise, dovrà provvedere a proprie spese alla loro fornitura.",
+      "reason": "Employer buys uniforms in kind; no payroll payment is specified."
     }
   ],
   "perimeter_verified": false,
