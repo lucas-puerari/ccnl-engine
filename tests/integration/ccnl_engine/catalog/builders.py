@@ -4,8 +4,8 @@
 tests can check that a run and the catalog fail closed without one.
 :class:`SyntheticCcnlRepository` holds one CCNL the bundle does not, so
 tests can check that the engine reads the injected repository only.
-:class:`PromotedRepository` reads the named CCNLs as ``production``: no
-bundled CCNL is production until it is complete, so the tests of the paying
+:class:`PromotedRepository` reads the named CCNLs as ``ai_verified``: no
+bundled CCNL is verified until it is complete, so the tests of the paying
 path of ``operational`` mode promote one.
 """
 
@@ -53,15 +53,15 @@ class AnonymousCcnlRepository(BundledKnowledgeRepository):
 
 
 class PromotedRepository(BundledKnowledgeRepository):
-    """Bundled rules whose named CCNLs read as ``production``."""
+    """Bundled rules whose named CCNLs read as ``ai_verified``."""
 
     def __init__(self, *ccnl_ids: str) -> None:
-        """Read the bundle, the CCNLs ``ccnl_ids`` as production."""
+        """Read the bundle, the named CCNLs as AI-verified."""
         super().__init__()
         self._promoted = frozenset(ccnl_ids)
 
     def load_ccnl(self, ccnl_id: str) -> CCNL:
-        """Return the bundled CCNL, ``production`` when it is named.
+        """Return the bundled CCNL, ``ai_verified`` when it is named.
 
         Returns:
             The CCNL.
@@ -70,7 +70,7 @@ class PromotedRepository(BundledKnowledgeRepository):
         if ccnl_id not in self._promoted:
             return ccnl
         verification = ccnl.verification.model_copy(
-            update={"readiness": RulesetReadiness.PRODUCTION}
+            update={"readiness": RulesetReadiness.AI_VERIFIED}
         )
         return ccnl.model_copy(update={"verification": verification})
 
