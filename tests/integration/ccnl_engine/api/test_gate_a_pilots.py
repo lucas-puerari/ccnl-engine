@@ -135,8 +135,8 @@ def _owed(ccnl_id: str, feature: str, limitation: str) -> Blocker:
 _FARM = "operai-agricoli-florovivaisti"
 _FARM_OFFICE = "impiegati-tecnici-agricoli"
 #: Blockers of each pilot that no fact of the base case clears.  A pilot that
-#: is not complete in the completeness report is ``reviewed``, not
-#: production, so operational mode does not pay it.
+#: is not complete in the completeness report is a
+#: ``draft``, so operational mode does not pay it.
 _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "autoscuole-unasca": frozenset(),
     "aziende-termali-federterme": frozenset(),

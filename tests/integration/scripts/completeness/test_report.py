@@ -29,7 +29,7 @@ _TEST = "tests/integration/scripts/completeness/test_report.py"
 _COMPLETE = report.CcnlCompleteness(
     ccnl_id="x",
     family="commercio",
-    readiness="exploratory",
+    readiness="draft",
     census_rows=3,
     open_rows=(),
     census_errors=(),
@@ -777,26 +777,28 @@ def test_a_limitation_before_the_window_is_not_open_work() -> None:
 
 
 @pytest.mark.parametrize(
-    ("readiness", "change", "errors"),
+    ("readiness", "weak_rules", "residuals", "errors"),
     [
-        ("production", {"weak_rules": 1}, ["x: production while not complete"]),
-        ("production", {}, []),
-        ("production", {"residuals": ("x/a",)}, []),
-        ("reviewed", {"weak_rules": 1}, []),
+        ("ai_verified", 1, (), ["x: ai_verified while not complete"]),
+        ("ai_verified", 0, (), []),
+        ("human_verified", 0, ("x/a",), []),
+        ("draft", 1, (), []),
     ],
-    ids=["production-open", "production-complete", "residuals-only", "reviewed"],
+    ids=["verified-open", "verified-complete", "residuals-only", "draft"],
 )
-def test_a_production_ccnl_must_be_complete(
-    readiness: str, change: dict[str, object], errors: list[str]
+def test_a_verified_ccnl_must_be_complete(
+    readiness: str, weak_rules: int, residuals: tuple[str, ...], errors: list[str]
 ) -> None:
-    """Only a complete CCNL, declared residuals aside, may be production."""
-    row = replace(_COMPLETE, readiness=readiness, **change)  # type: ignore[arg-type]
+    """A verified CCNL must be complete, apart from declared residuals."""
+    row = replace(
+        _COMPLETE, readiness=readiness, weak_rules=weak_rules, residuals=residuals
+    )
     found = report.Report(
         rows=(row,),
         weak_rules=0,
         open_limitations=0,
         monetary_limitations=0,
         window=report.Window.of((2026,)),
-    ).unready_production
+    ).unready_verified
 
     assert [e.split(" (")[0] for e in found] == errors

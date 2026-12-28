@@ -30,6 +30,7 @@ __all__ = [
     "holds_shift_premiums",
     "monthly_shift_average",
     "shift_average_outside_tfr",
+    "thirteenth_presence_average",
     "thirteenth_shift_average",
     "with_shift_average",
 ]
@@ -90,6 +91,32 @@ def thirteenth_shift_average(
         its twelfths; zero in another month.
     """
     average = monthly_shift_average(ccnl, request)
+    return average if kind == _THIRTEENTH else _ZERO
+
+
+def thirteenth_presence_average(
+    ccnl: CCNL, request: PeriodCalculationRequest, kind: str
+) -> Decimal:
+    """Return the stated yearly average of actual daily GPG allowances.
+
+    Returns:
+        The average for the thirteenth only; zero in another run or when
+        unstated. A stated amount without the signed clause is rejected.
+
+    Raises:
+        InvalidInputError: When the CCNL has no such clause.
+    """
+    average = request.thirteenth_presence_average
+    if average is None:
+        return _ZERO
+    rules = ccnl.work_rules
+    if rules is None or rules.thirteenth_presence_allowances is None:
+        msg = "no clause puts daily presence allowances in the thirteenth"
+        raise InvalidInputError(
+            msg,
+            field="PeriodFacts.thirteenth_presence_average",
+            feature="extra_month",
+        )
     return average if kind == _THIRTEENTH else _ZERO
 
 

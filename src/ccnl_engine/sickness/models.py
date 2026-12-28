@@ -37,6 +37,10 @@ class SicknessEpisode:
         started_on: First day of illness.
         ended_on: Last day of illness on the certificates known so far.  A
             later run may pass a later day when the illness is extended.
+        same_episode_certified_on: Date the same-illness classification was
+            certified, for an extended single-episode comporto. ``None`` keeps
+            the ordinary limit; a certificate after the ordinary limit does not
+            qualify.
         certified_until: Last day known when the episode was recorded; ``None``
             for legacy states or caller events. May exceed ``ended_on`` when
             the recorded episode was cut at the end of a run.
@@ -179,6 +183,7 @@ class SicknessEpisode:
     inps_recognized: bool | None = None
     contractual_daily_wage_by_year: dict[int, Decimal] | None = None
     certified_until: date | None = None
+    same_episode_certified_on: date | None = None
     unjustified_absence_hours_before: Decimal | None = None
     thermal_cure: bool = False
     missed_check_on: date | None = None

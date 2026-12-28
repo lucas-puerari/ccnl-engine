@@ -19,7 +19,6 @@ from ccnl_engine.assurance.models import (
 from ccnl_engine.assurance.policies import EngineMode
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.limitation.types import ResultTotal
-from ccnl_engine.provenance.ruleset.models import VerificationStatus
 from tests.unit.ccnl_engine.provenance.ruleset.builders import tax_ruleset
 
 if TYPE_CHECKING:
@@ -82,15 +81,13 @@ class TestCombine:
         rehashed = replace(
             tax, identity=tax.identity.model_copy(update={"source_hash": "1" * 64})
         )
-        relabelled = replace(tax, confidence=VerificationStatus.VERIFIED)
-
         year = ResultAssurance.combine((
             _assurance(rulesets=(tax,)),
-            _assurance(rulesets=(rehashed, relabelled)),
+            _assurance(rulesets=(rehashed,)),
             _assurance(rulesets=(tax,)),
         ))
 
-        assert year.rulesets == (tax, rehashed, relabelled)
+        assert year.rulesets == (tax, rehashed)
         assert [(b.code, b.detail) for b in year.blockers] == [
             (BlockerCode.RULESET_CONFLICT, "tax/2026@2026.1")
         ]

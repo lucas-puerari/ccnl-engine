@@ -8,7 +8,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 
 | Group | CCNLs | Workers | Weak | Derived | Verified | Aggregator | Anchor |
 |---|---:|---:|---:|---:|---:|---:|---|
-| terziario | 45 | 7 956 610 | 0 | 665 | 2969 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
+| terziario | 45 | 7 956 610 | 0 | 665 | 2976 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | pubblica-amministrazione | 14 | 7 809 255 | 0 | 326 | 424 | 0 | `funzioni-centrali-aran` |
 | industria | 47 | 5 358 485 | 0 | 1264 | 4581 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
@@ -41,7 +41,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`distribuzione-cooperativa-ancc`](../contracts/distribuzione-cooperativa-ancc.md) | 72 740 | draft | 0 | 48 | 27 | aggregator | none | none |
 | [`terziario-confesercenti`](../contracts/terziario-confesercenti.md) | 65 227 | ai_verified | 0 | 7 | 129 | party or official | maintainer | 2027-03-31 |
 | [`scuole-private-laiche-aninsei`](../contracts/scuole-private-laiche-aninsei.md) | 63 999 | draft | 0 | 67 | 45 | party or official | none | none |
-| [`vigilanza-privata-assiv`](../contracts/vigilanza-privata-assiv.md) | 55 327 | draft | 0 | 2 | 60 | party or official | none | none |
+| [`vigilanza-privata-assiv`](../contracts/vigilanza-privata-assiv.md) | 55 327 | draft | 0 | 2 | 67 | party or official | none | none |
 | [`vigilanza-privata-assiv-sf`](../contracts/vigilanza-privata-assiv-sf.md) | 55 327 | draft | 0 | 0 | 66 | party or official | none | none |
 | [`turismo-confesercenti`](../contracts/turismo-confesercenti.md) | 52 092 | draft | 0 | 7 | 63 | aggregator | none | none |
 | [`scuole-materne-fism`](../contracts/scuole-materne-fism.md) | 39 233 | ai_verified | 0 | 1 | 106 | party or official | maintainer | 2027-01-31 |
