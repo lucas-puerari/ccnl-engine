@@ -2297,7 +2297,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "d8ddd0e291cb281930333b04f2380d01dc957bb76bc458cfa3df62281c68f530",
+    "source_hash": "f166cec9123f45920084a2532117d37f32ee8561e01c4074a6a425ac184dc8a1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2839,7 +2839,8 @@
               "extraction_timestamp": "2026-12-28T14:42:38+01:00",
               "verification_status": "verified",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T14:42:38+01:00"
+              "verified_at": "2026-12-28T14:42:38+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-multiperiod"
             }
           }
         }
@@ -4056,7 +4057,8 @@
           "extraction_timestamp": "2026-12-28T14:40:41+01:00",
           "verification_status": "verified",
           "verified_by": "gpt-6-sol",
-          "verified_at": "2026-12-28T14:40:41+01:00"
+          "verified_at": "2026-12-28T14:40:41+01:00",
+          "review_id": "2026-12-28-gpt-6-sol-parental-hours"
         }
       }
     },
