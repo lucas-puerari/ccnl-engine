@@ -1996,6 +1996,36 @@
               "verification_status": "verified"
             }
           }
+        },
+        {
+          "role": "medical_material_packaging",
+          "to": "2",
+          "from_day": "2022-01-31",
+          "after_months": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "162-163",
+              "section": "Capitolo VII, classificazione per comparto",
+              "quote": "Addetto alla confezione, imballo, etichettatura (per i primi 12 mesi); (dopo i primi 12 mesi di permanenza al primo livello)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:55:43.009729+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:55:43.009729+01:00",
+              "verification_status": "verified"
+            }
+          }
         }
       ]
     },
@@ -3006,6 +3036,96 @@
               "effective_from": "2024-11-11",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "knitwear_circular_or_flat_machine",
+          "to": "3",
+          "from_day": "2022-01-31",
+          "after_months": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "128-130",
+              "section": "Capitolo VII, classificazione per comparto",
+              "quote": "Addetto alle macchine circolari o rettilinee (per i primi 18 mesi); (dopo 18 mesi di permanenza al secondo livello)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:55:43.009729+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:55:43.009729+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "hosiery_circular_tube_machine",
+          "to": "3",
+          "from_day": "2022-01-31",
+          "after_months": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "128-130",
+              "section": "Capitolo VII, classificazione per comparto",
+              "quote": "Conduttori di macchine circolari con tessuto a tubo ad uso calza-mutanda (per i primi 18 mesi); (dopo 18 mesi di permanenza al secondo livello)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:55:43.009729+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:55:43.009729+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "hosiery_circular_machine_operation",
+          "to": "3",
+          "from_day": "2022-01-31",
+          "after_months": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "128-130",
+              "section": "Capitolo VII, classificazione per comparto",
+              "quote": "Addetto al funzionamento ed alla movimentazione delle macchine circolari (per i primi 18 mesi); (dopo 18 mesi di permanenza al secondo livello)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:55:43.009729+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:55:43.009729+01:00",
               "verification_status": "verified"
             }
           }
@@ -4489,6 +4609,36 @@
               "verification_status": "verified"
             }
           }
+        },
+        {
+          "role": "cotton_inkjet_training",
+          "to": "3S",
+          "from_day": "2022-01-31",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "156",
+              "section": "Capitolo VII, classificazione per comparto",
+              "quote": "Conduttore macchine InkJet in fase di formazione (3- 12 mesi) senza conoscenza dei tessuti e/o senza autonomia operativa"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:55:43.009729+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:55:43.009729+01:00",
+              "verification_status": "verified"
+            }
+          }
         }
       ]
     },
@@ -4844,6 +4994,36 @@
               "effective_from": "2024-11-11",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "cotton_inkjet_qualified",
+          "to": "4",
+          "from_day": "2022-01-31",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "154",
+              "section": "Capitolo VII, classificazione per comparto",
+              "quote": "Conduttore di macchine InkJet con conoscenza base dei tessuti ed autonomia operativa."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:55:43.009729+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:55:43.009729+01:00",
               "verification_status": "verified"
             }
           }
@@ -9860,7 +10040,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "03ee6879ad8de29f5261f9e7fdce03e6be307fceb8f6e7fba0447ad4c21edabc",
+    "source_hash": "0f94c036082d90267e44ec1ccbeb8f22921f8be9d9bca404a065968c9ee93cd3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17775,6 +17955,112 @@
         ],
         "checked": [
           "census.worker_category_graduate_floor"
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-textile-category-hunting",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "hunting classification, signed 2022 PDF, checked at 2026-12-28T22:55:43.009729+01:00.",
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "2022 p. 144: EUR 290.34/month level 1-to-2 spread; table-note wage not legible in supplied texts; no priced hunting entry wage."
+        ],
+        "checked": [
+          "census.worker_category_hunting_12_month"
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-textile-category-inkjet",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "inkjet classification, signed 2022 PDF, checked at 2026-12-28T22:55:43.009729+01:00.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "2022 pp. 154, 156: \"in fase di formazione (3- 12 mesi)\" pays 3S; \"conoscenza base dei tessuti ed autonomia operativa\" pays 4."
+        ],
+        "checked": [
+          "census.worker_category_inkjet_training_3_to_12"
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-textile-category-knitwear",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "knitwear classification, signed 2022 PDF, checked at 2026-12-28T22:55:43.009729+01:00.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "2022 pp. 128-130: \"per i primi 18 mesi\" pays level 2 for stated knitwear and circular machine duties."
+        ],
+        "checked": [
+          "census.worker_category_knitwear_level2_18_month",
+          "census.worker_category_knitwear_level3_18_month"
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-textile-category-medical",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "medical classification, signed 2022 PDF, checked at 2026-12-28T22:55:43.009729+01:00.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "2022 pp. 162-163: \"dopo i primi 12 mesi di permanenza al primo livello\" moves stated medical packaging to level 2."
+        ],
+        "checked": [
+          "census.worker_category_medical_material_packaging_12_month"
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-textile-category-replacement",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "replacement classification, signed 2022 PDF, checked at 2026-12-28T22:55:43.009729+01:00.",
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "2022 p. 70: EUR 42.89/month for level 3 replacing level 4, then returning; no retained 50% difference after six months event."
+        ],
+        "checked": [
+          "census.worker_category_replacement_half_difference"
         ]
       }
     ]

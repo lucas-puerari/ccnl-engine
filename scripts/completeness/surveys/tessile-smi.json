@@ -2012,7 +2012,7 @@
       "clause": "Capitolo VII Cotone L3 super",
       "text": 0,
       "page": 156,
-      "quote": "Conduttore macchine InkJet in fase di formazione",
+      "quote": "Conduttore macchine InkJet in fase di formazione (3- 12 mesi) senza conoscenza dei tessuti e/o senza autonomia operativa",
       "requirement_ids": [
         "worker_category_inkjet_training_3_to_12"
       ]
@@ -2033,8 +2033,8 @@
       "variant": "knitwear_level2_18_month",
       "clause": "Capitolo VII Maglieria L2",
       "text": 0,
-      "page": 130,
-      "quote": "per i primi 18 mesi",
+      "page": 129,
+      "quote": "Addetto alle macchine circolari o rettilinee (per i primi 18 mesi)",
       "requirement_ids": [
         "worker_category_knitwear_level2_18_month"
       ]
@@ -2045,7 +2045,7 @@
       "clause": "Capitolo VII Maglieria L3",
       "text": 0,
       "page": 128,
-      "quote": "dopo 18 mesi di permanenza al secondo livello",
+      "quote": "Addetto alle macchine circolari o rettilinee (dopo 18 mesi di permanenza al secondo livello)",
       "requirement_ids": [
         "worker_category_knitwear_level3_18_month"
       ]

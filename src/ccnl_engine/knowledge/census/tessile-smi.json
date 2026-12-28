@@ -3123,7 +3123,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "2022 p. 144: first 12 months hunting-goods staff have the table-note wage; add the note amount and a 12-month boundary test."
+      "remediation": "2022 p. 144: EUR 290.34/month level 1-to-2 spread; table-note wage not legible in supplied texts; no priced hunting entry wage."
     },
     {
       "id": "worker_category_inkjet_training_3_to_12",
@@ -3136,9 +3136,11 @@
       "discriminant": "inkjet_training_3_to_12",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2022 p. 156: inkjet trainees remain 3S for 3 to 12 months; test both training boundaries and qualified grade."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_category_rows_text.py::test_inkjet_training_and_qualified_duty"
+      ],
+      "remediation": "2022 pp. 154, 156: \"in fase di formazione (3- 12 mesi)\" pays 3S; \"conoscenza base dei tessuti ed autonomia operativa\" pays 4."
     },
     {
       "id": "worker_category_jolly",
@@ -3166,9 +3168,12 @@
       "discriminant": "knitwear_level2_18_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement knitwear/circular machine first 18 months L2 and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_category_rows_text.py::test_knitwear_first_eighteen_months",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_category_rows_text.py::test_knitwear_circular_machine_transition"
+      ],
+      "remediation": "2022 pp. 128-130: \"per i primi 18 mesi\" pays level 2 for stated knitwear and circular machine duties."
     },
     {
       "id": "worker_category_knitwear_level3_18_month",
@@ -3181,9 +3186,11 @@
       "discriminant": "knitwear_level3_18_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement knitwear/circular-machine promotion after 18 months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_category_rows_text.py::test_knitwear_circular_machine_transition"
+      ],
+      "remediation": "2022 pp. 128-130: \"dopo 18 mesi di permanenza al secondo livello\" pays level 3 for stated duties."
     },
     {
       "id": "worker_category_level_2s_3s",
@@ -3366,9 +3373,11 @@
       "discriminant": "medical_material_packaging_12_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement medical material packaging L1 to L2 after 12 months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_category_rows_text.py::test_medical_material_packaging_twelve_months"
+      ],
+      "remediation": "2022 pp. 162-163: \"dopo i primi 12 mesi di permanenza al primo livello\" moves stated medical packaging to level 2."
     },
     {
       "id": "worker_category_photogravure_cad_2_years",
@@ -3449,7 +3458,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement 50 percent retained pay after six months replacement and collect a variant-specific test."
+      "remediation": "2022 p. 70: EUR 42.89/month for level 3 replacing level 4, then returning; no retained 50% difference after six months event."
     },
     {
       "id": "worker_category_retail_store_roles",
