@@ -73,13 +73,13 @@ def _step(level: Level) -> tuple[str, int] | None:
         ``(target, months)``, ``None`` for a level without such a step.
     """
     target, wait = level.transition_to, level.transition_after_months
-    if (
-        target is None
-        or wait is None
-        or level.transition_hire_bands
-        or level.transition_service_months is not None
-        or level.transition_by is not None
+    if target is None or wait is None:
+        return None
+    if level.transition_hire_bands and any(
+        band.after_months != wait for band in level.transition_hire_bands
     ):
+        return None
+    if level.transition_service_months is not None or level.transition_by is not None:
         return None
     return target, wait
 

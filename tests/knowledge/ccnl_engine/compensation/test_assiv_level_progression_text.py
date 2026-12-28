@@ -23,6 +23,7 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -51,7 +52,7 @@ def _base(level: str, started: date, year: int, month: int) -> Decimal:
                         SeniorityFact.since(started, SenioritySource.EMPLOYER_RECORDS),
                         earned=EarnedIncrements(1, Decimal("19.66")),
                     )
-                    if started.year == 2023
+                    if started.year in {2013, 2023}
                     else SeniorityFact.since(started, SenioritySource.EMPLOYER_RECORDS)
                 ),
                 pension_fund=NoPensionFund(),
@@ -91,3 +92,19 @@ def test_the_guard_advances_after_eighteen_months(
 ) -> None:
     """The signed minimum changes at the first day after the completed term."""
     assert _base(level, started, year, month) == Decimal(expected)
+
+
+def test_protected_pre_2013_junior_cohort_cannot_be_advanced_by_new_rule() -> None:
+    """Art. 31 p. 39 preserves earlier progression terms, not supplied here.
+
+    A 2012 hire reported at level 5 must not silently receive the 2023
+    18-month advancement. The caller must determine the correct level from
+    the old personnel record; a stated level 4 pays EUR 1,468.88 in April.
+    """
+    for hire in (date(2012, 1, 1), date(2013, 4, 7)):
+        with pytest.raises(
+            InvalidInputError, match="requires verified 2017 level history"
+        ):
+            _base("5", hire, 2026, 4)
+    assert _base("5", date(2013, 4, 8), 2026, 4) == Decimal("1468.88")
+    assert _base("4", date(2012, 1, 1), 2026, 4) == Decimal("1468.88")
