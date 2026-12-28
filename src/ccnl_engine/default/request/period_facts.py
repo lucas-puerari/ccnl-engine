@@ -73,6 +73,10 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "art. 221) raises MissingRequiredFactError without it; a CCNL without "
         "one rejects it",
     ),
+    "CommissionFacts.flat_mission_monthly": absence_is_fact(
+        "no flat mission payment, which the thirteenth counts in part for the "
+        "bank staff in service in November 1999 (ABI art. 51 c. 4)"
+    ),
     "CommissionFacts.twelve_month_average": requires_fact(
         "base_salary",
         "twelve_month_average",

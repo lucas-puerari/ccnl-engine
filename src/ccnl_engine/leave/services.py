@@ -322,7 +322,7 @@ def _deadline_payout(
     )
     lapsed = LeaveAccount(lapsing, account.known)
     base = replace(_settlement_terms(ctx, terms, lapsed), deadline=deadline)
-    if deadline.year_end_pay and year < period.year:
+    if lapsing and deadline.year_end_pay and year < period.year:
         base = replace(
             base,
             monthly_pay=money(base.monthly_pay + year_end_change(year)),

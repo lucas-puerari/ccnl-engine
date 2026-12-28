@@ -47,7 +47,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_abi_rows_text.py::test_disabled_first_year_minimum_by_hire_semester"
+        "tests/knowledge/ccnl_engine/leave/test_abi_rows_text.py::test_disabled_first_year_minimum_by_hire_semester[3A1-hired0-months0-minimum0]"
       ],
       "remediation": "Art. 60(2-3), pp. 153-154: first-year disabled role ensures area 12/6 or quadro 20/12 days by hire semester."
     },
@@ -114,7 +114,9 @@
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.ferie_accrual.sickness_after_six_months",
       "calculation": "annual_leave",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/leave/test_abi_sickness_accrual_text.py::test_sickness_six_months"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_sickness_accrual_text.py::test_sickness_six_months"
+      ],
       "remediation": "Art. 60(13), p. 155: six protected whole sick months, then one twelfth removed each whole month; all twelve remove the first six in December. Missing past history is noticed, not guessed."
     },
     {

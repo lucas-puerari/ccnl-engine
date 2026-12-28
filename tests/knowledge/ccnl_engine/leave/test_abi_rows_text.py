@@ -133,3 +133,14 @@ def test_protected_violence_days_keep_ferie_and_tfr() -> None:
         employment_period=EmploymentPeriod(date(2026, 1, 1)),
     )
     assert any(i.amount == Decimal(1200) for i in awarded.pay_items)
+
+
+def test_who_carried_no_permit_needs_no_pay_of_the_year_before() -> None:
+    """Hired on 15 January 2026: nothing of 2025 is priced, no pay item."""
+    result = commercio_run(
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        month=2,
+        employment_period=EmploymentPeriod(date(2026, 1, 15)),
+    )
+    assert amounts(result, "leave_") == []
