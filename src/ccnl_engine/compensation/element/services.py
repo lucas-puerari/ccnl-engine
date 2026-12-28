@@ -8,8 +8,8 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.apprenticeship.completion import completed_contract
-from ccnl_engine.apprenticeship.models import ApprenticeshipPercentage
 from ccnl_engine.apprenticeship.dual.rules import dual_chain
+from ccnl_engine.apprenticeship.models import ApprenticeshipPercentage
 from ccnl_engine.apprenticeship.rules import _apprentice_chain
 from ccnl_engine.compensation.element.rules import _level_chain
 from ccnl_engine.compensation.element.seniority_helpers import (

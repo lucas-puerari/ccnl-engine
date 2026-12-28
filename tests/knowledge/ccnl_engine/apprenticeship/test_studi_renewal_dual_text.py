@@ -71,6 +71,31 @@ def test_third_level_old_and_new_cohorts() -> None:
     ) == Decimal("605.74")
 
 
+@pytest.mark.parametrize(
+    ("programme", "level", "elapsed", "expected"),
+    [
+        (ApprenticeshipProgramme.FIRST_LEVEL, "5", 12, "558.99"),
+        (ApprenticeshipProgramme.FIRST_LEVEL, "5", 24, "596.25"),
+        (ApprenticeshipProgramme.THIRD_LEVEL, "2", 12, "745.52"),
+        (ApprenticeshipProgramme.THIRD_LEVEL, "2", 24, "838.72"),
+    ],
+)
+def test_renewal_phase_boundaries(
+    programme: ApprenticeshipProgramme, level: str, elapsed: int, expected: str
+) -> None:
+    """Tables 1 and 4: from month 13 and 25 the work rate rises.
+
+    At level 5, EUR 1,502.19 * .5375 * .75 or .80 * 24/26 gives
+    EUR 558.99 or 596.25; at level 2, EUR 1,878.26 * .5375 * .80
+    or .90 * 24/26 gives EUR 745.52 or 838.72.
+    """
+    assert _pay(
+        level,
+        date(2026, 12, 4),
+        Apprentice(elapsed, programme=programme, hours=_HOURS),
+    ) == Decimal(expected)
+
+
 def test_short_practical_placement_halves() -> None:
     """Table 5: 16 months split at month 8, not at month 12."""
     assert _pay(
