@@ -116,17 +116,6 @@
     },
     {
       "id": "annual_leave",
-      "variant": "operai_four_weeks",
-      "clause": "Art. 92",
-      "text": 0,
-      "page": 96,
-      "quote": "il lavoratore ha diritto a un periodo di riposo di 4 settimane",
-      "requirement_ids": [
-        "annual_leave_operai_four_weeks"
-      ]
-    },
-    {
-      "id": "annual_leave",
       "variant": "operai_end_unused",
       "clause": "Art. 92",
       "text": 0,
@@ -134,6 +123,17 @@
       "quote": "Il periodo minimo di ferie di quattro settimane non può essere sostituito dalla relativa indennità per ferie non godute, salvo il caso di risoluzione del rapporto di lavoro.",
       "requirement_ids": [
         "annual_leave_operai_end_unused"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "operai_four_weeks",
+      "clause": "Art. 92",
+      "text": 0,
+      "page": 96,
+      "quote": "il lavoratore ha diritto a un periodo di riposo di 4 settimane",
+      "requirement_ids": [
+        "annual_leave_operai_four_weeks"
       ]
     },
     {
@@ -420,6 +420,17 @@
       "quote": "una multa, fino ad un importo equivalente a due ore",
       "requirement_ids": [
         "disciplinary_fine_two_hours"
+      ]
+    },
+    {
+      "id": "disciplinary_suspension",
+      "variant": "three_days",
+      "clause": "Art. 73",
+      "text": 0,
+      "page": 85,
+      "quote": "la sospensione dal lavoro per un massimo di tre giorni",
+      "requirement_ids": [
+        "disciplinary_suspension_three_days"
       ]
     },
     {
@@ -1557,6 +1568,17 @@
     },
     {
       "id": "termination_notice",
+      "variant": "probation_zero",
+      "clause": "Art. 30",
+      "text": 0,
+      "page": 44,
+      "quote": "Durante il periodo di prova la risoluzione del rapporto di lavoro potrà essere richiesta, da ciascuna delle due parti, in qualsiasi momento, senza preavviso nè indennità sostitutiva.",
+      "requirement_ids": [
+        "termination_notice_probation_zero"
+      ]
+    },
+    {
+      "id": "termination_notice",
       "variant": "sales_reps_by_category_tenure",
       "clause": "Allegati A–C",
       "text": 0,
@@ -2411,17 +2433,6 @@
       "quote": "In caso di assenza dovuta a malattia e infortunio, sarà corrisposta un’integrazione",
       "requirement_ids": [
         "workplace_injury_silk_finishing_superspecialists"
-      ]
-    },
-    {
-      "id": "termination_notice",
-      "variant": "probation_zero",
-      "clause": "Art. 30",
-      "text": 0,
-      "page": 44,
-      "quote": "Durante il periodo di prova la risoluzione del rapporto di lavoro potrà essere richiesta, da ciascuna delle due parti, in qualsiasi momento, senza preavviso nè indennità sostitutiva.",
-      "requirement_ids": [
-        "termination_notice_probation_zero"
       ]
     }
   ],

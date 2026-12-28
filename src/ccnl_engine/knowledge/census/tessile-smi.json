@@ -567,7 +567,24 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_two_hours_of_ern_cap_the_fine"
       ],
-      "remediation": "Art. 73: test caps EUR 100 at EUR 21.42; three-day suspension has no scenario yet."
+      "remediation": "Art. 73: EUR 100 fine is capped at EUR 21.42 in March 2026; the sanction remains subject to employer due process."
+    },
+    {
+      "id": "disciplinary_suspension_three_days",
+      "institute": "disciplinary_suspension",
+      "variant": "three_days",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 73"
+      },
+      "discriminant": "three_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.absence_rules",
+      "calculation": "absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_suspension_text.py::test_three_days_of_disciplinary_suspension_are_unpaid"
+      ],
+      "remediation": "Art. 73: 3 days cost EUR 252.71 in March 2026; no engine cap rejects a caller-stated 4-day sanction."
     },
     {
       "id": "equalisation_element_company",

@@ -104,6 +104,11 @@
         "kind": "info",
         "capability": "board_lodging",
         "text": "OPEN PAY GAP. Signed 2022 art. 64, PDF p. 80: \"L’indennità stessa verrà corrisposta ai lavoratori, nella misura mensile di 0,34 Euro ferme restando le misure più elevate che fossero in atto aziendalmente o territorialmente per le aziende della categoria.\" EUR 0.34 per month with no canteen or unable to use it for service reasons is not computed. Higher local rates not read. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1."
+      },
+      {
+        "kind": "info",
+        "capability": "disciplinary_suspension",
+        "text": "Signed 2022 art. 73, PDF p. 85: \"oppure, nei casi di maggiore gravità o di recidiva, la sospensione dal lavoro per un massimo di tre giorni.\" The existing absence deduction deducts a caller-stated three-day suspension, EUR 252.71 at level 3 in March 2026, using art. 45 monthly working hours. No engine cap rejects four or more caller-stated days; this remains OPEN. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1. Transformation: withhold 24 of the 176 working hours of March, only when the caller identifies the sanction."
       }
     ]
   },
@@ -2121,7 +2126,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "d299805844d8ca78e3f479124326d671ed51468c1d26b26c24506203645d8a0a",
+    "source_hash": "6a0236f4fe743365196ebc196455fc4e42a77705882436690abd954c6ca17181",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4530,6 +4535,33 @@
         ],
         "findings": [
           "Art. 61: \"a partire dal primo giorno di assenza e fino a guarigione clinica ... fino a raggiungere il 100% della retribuzione netta\"; three days pay EUR 213.83; INAIL pays EUR 278.51 and employer makes a positive net top-up."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-suspension",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "15:04 CET. Checked the three-day sanction and the monthly deduction against signed 2022 arts. 73 and 45, pp. 85 and 67, and the level 3 renewal p. 37.",
+        "independence": "same_process",
+        "checked": [
+          "census.disciplinary_suspension_three_days",
+          "census.disciplinary_fine_two_hours"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "Art. 73: \"la sospensione dal lavoro per un massimo di tre giorni\". For three caller-stated days, art. 45 monthly hours give EUR 252.71; the engine does not enforce the three-day ceiling.",
+          "The previously verified two-hour fine test remains unchanged; its remediation no longer says suspension has no scenario."
         ]
       }
     ]
