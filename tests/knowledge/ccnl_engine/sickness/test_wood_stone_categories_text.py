@@ -80,6 +80,22 @@ def test_manual_sickness_waiting_and_late_days(
     assert _treatment(subsector, category, 190, 181)[1:] == (Decimal(late), False, True)
 
 
+@pytest.mark.parametrize(
+    ("subsector", "late"), [("legno", "0.34"), ("lapidei", "0.45")]
+)
+def test_office_sickness_late_indemnity_ends_after_90_days(
+    subsector: str, late: str
+) -> None:
+    """2014 art. 49 pp. 48-49: net share on day 270, none on day 271.
+
+    At EUR 100 net per day that is EUR 34 in wood or EUR 45 in stone,
+    falling to EUR 0 after the ninetieth late day.
+    """
+    category = WorkerCategory.IMPIEGATO
+    assert _treatment(subsector, category, 271, 270)[1] == Decimal(late)
+    assert _treatment(subsector, category, 271, 271)[1] == Decimal(0)
+
+
 @pytest.mark.parametrize("subsector", ["legno", "lapidei"])
 def test_insurers_christmas_rateo_counts_now_but_thirteenth_stays_whole(
     subsector: str,

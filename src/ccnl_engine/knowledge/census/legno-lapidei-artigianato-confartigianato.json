@@ -1545,9 +1545,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_office_sickness_changes_from_gross_to_net[lapidei-0.45]"
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_office_sickness_changes_from_gross_to_net[lapidei-0.45]",
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_office_sickness_late_indemnity_ends_after_90_days[lapidei-0.45]"
       ],
-      "remediation": "Art. 49 pays stone clerks full gross for six months and 45% of net for at most 90 later days; the test checks the day 180 to 181 switch only."
+      "remediation": "2014 art. 49 PDF p. 49: stone clerks receive full gross pay through day 180, then 45% net for at most 90 days; with EUR 100 net daily pay, tested day 270 pays EUR 45 and day 271 EUR 0."
     },
     {
       "id": "sickness_stone_operai",
@@ -1579,9 +1580,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_office_sickness_changes_from_gross_to_net[legno-0.34]"
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_office_sickness_changes_from_gross_to_net[legno-0.34]",
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_office_sickness_late_indemnity_ends_after_90_days[legno-0.34]"
       ],
-      "remediation": "Art. 49 sets wood office pay to 34% net after day 180 for at most 90 days; the test does not exercise day 271."
+      "remediation": "2014 art. 49 PDF p. 48: wood clerks receive full gross pay through day 180, then 34% net for at most 90 days; with EUR 100 net daily pay, tested day 270 pays EUR 34 and day 271 EUR 0."
     },
     {
       "id": "sickness_wood_operai",

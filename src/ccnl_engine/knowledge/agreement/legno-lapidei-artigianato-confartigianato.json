@@ -2392,17 +2392,19 @@
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
         "independence": "same_process",
-        "scope": "At 2026-12-28 20:25:40 CET compared the complete changed census rows against the signed 15 March 2024 tables pp. 4, 12 and 2014 art. 48 and art. 48 bis pp. 46-47.",
+        "scope": "At 2026-12-28 20:25:40 to 20:31:44 CET compared the complete changed census rows against signed 15 March 2024 tables pp. 4, 12 and 2014 arts. 48, 48 bis and 49 pp. 46-49.",
         "outcome": "corrected",
         "sources": [],
         "findings": [
-          "October 2026 payroll pays the signed wood artisan and stone PMI minima; stone travel at exactly 24 hours pays no discomfort allowance, and wood long assignments use the already tested 15% rate."
+          "October 2026 payroll pays the signed wood artisan and stone PMI minima; stone travel at exactly 24 hours pays no discomfort allowance, wood long assignments use 15%, and clerks' late sickness indemnity ends after day 270 in both sectors."
         ],
         "checked": [
           "census.base_salary_stone_pmi_2026",
           "census.base_salary_wood_other_levels_2026",
           "census.travel_allowance_stone_overnight",
-          "census.travel_allowance_wood_overnight"
+          "census.travel_allowance_wood_overnight",
+          "census.sickness_wood_impiegati",
+          "census.sickness_stone_impiegati"
         ]
       }
     ]
@@ -9682,7 +9684,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "b8530a56744fbd5974cafbd34af60e984fe0f507241b941789d21e4b5138c7f5",
+    "source_hash": "7423204dc96902f857112e6a652a438685cbe2048b591d0d1b468b169cca1fe8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
