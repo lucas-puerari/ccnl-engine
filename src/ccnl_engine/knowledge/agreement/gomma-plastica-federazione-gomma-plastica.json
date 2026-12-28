@@ -2180,7 +2180,7 @@
         ],
         "sources": [],
         "findings": [
-          "The firm pays EUR 3.62 per employee in force unless already paid, in addition to the worker's EUR 3.62 at enrolment. Contributions start in the month after delivery of the application, not necessarily the month after joining; first employed after 28 April 1993 remit all TFR, whereas earlier workers select 33/50/75/100%. The payroll fee is placed in the joining month."
+          "The firm pays EUR 3.62 per employee in force unless already paid, in addition to the worker's EUR 3.62 at enrolment. Contributions start in the month after delivery of the application, not necessarily the month after joining; first employed after 28 April 1993 remit all TFR, whereas earlier workers select 33/50/75/100%. Only the worker's EUR 3.62 is tied to enrolment; the employer's EUR 3.62 is due once for each employee in force at a firm that has not already paid, whether the employee joins the fund or not. The current pension-fund fee mechanism posts the employer portion only in a member's joining month and cannot yet charge a non-member from EmployerProfile.funds_joined_on."
         ],
         "outcome": "corrected"
       },
@@ -2625,6 +2625,27 @@
           "Art. 10 c. 11 already has a 50% supplementary rate beyond the 30% annual limit; Art. 8 c. 2 absorbs rest and ROL hours in a 39-hour regime. Previously implemented sickness treatment is described as a condition, not an instruction to test."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-rubber-injury-piecework-fund-settlement",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T20:06:14+0100: compared changed injury, fund and piecework rows against signed Arts. 12, 14, 22, 38-40 and fund Arts. 4-5, pp. 12-13, 39-40, 47-50 and 64-68.",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "parameters.employer_funds",
+          "census.piecework_minimum_8_percent",
+          "census.piecework_paced_by_pieceworkers",
+          "census.shift_work_average_for_leave"
+        ],
+        "sources": [],
+        "findings": [
+          "Injury top-up now selects Gruppi 1-2 category-specific two-thirds and half targets, while Gruppo 3 retains no later employer top-up during INAIL coverage.",
+          "The historical piecework amount is employer-stated; the transitory 2021/2022 minimum re-proportioning remains uncalculated. The employer's fund fee for non-members remains unposted by the enrolment mechanism."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -2984,7 +3005,7 @@
               "section": "Titolo III - Previdenza complementare, Contribuzioni c. 8",
               "quote": "€ 3,62 per ciascun dipendente in forza a carico delle aziende che applichino il presente contratto e che non abbiano già provveduto a tale versamento; € 3,62 a carico di ciascun lavoratore che aderisca al Fondo, da versare al momento dell’iscrizione."
             },
-            "transformation": "EUR 3.62 once on the employer for each employee in force unless already paid; EUR 3.62 once on the joining worker at enrolment. Payroll posts both in the joining month. The existing fund-membership input means the caller must not restate a previously paid enrolment as a new one.",
+            "transformation": "EUR 3.62 once on the employer for each employee in force unless already paid; EUR 3.62 once on the joining worker at enrolment. The worker fee is due only at enrolment. The employer fee is due once for every employee in force when the firm has not already paid, including non-members; the current pension-fund enrolment mechanism cannot charge non-members and must not be taken as proof of this employer cost. A member previously enrolled must not be charged a second time.",
             "note": "The signed text does not date the employer's once-only fee to the fund's founding: it says 'che non abbiano già provveduto'. Payroll cannot independently know whether a previous employer has paid it. The joining-month booking follows 'al momento dell’iscrizione'; the first contribution is separately due the month after delivery of the application.",
             "extraction": {
               "method": "ai",
@@ -7039,7 +7060,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "85a8d3de944b6a1b6f550b46eddf4b301e6035b95c38cdfca84c28b06918dd7d",
+    "source_hash": "b99ba421e8e974493be5eea25c8c88e2772a7395ccc717eaa899d089da3754fb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10692,6 +10713,9 @@
         "seniority_bands": [
           {
             "seniority_months_from": 0,
+            "categories": [
+              "operaio"
+            ],
             "bands": [
               {
                 "day_from": 1,
@@ -10704,7 +10728,31 @@
             ]
           },
           {
+            "seniority_months_from": 0,
+            "categories": [
+              "impiegato",
+              "quadro"
+            ],
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 3,
+                "rate": "0.6667"
+              },
+              {
+                "month_from": 6,
+                "rate": "0.50"
+              }
+            ]
+          },
+          {
             "seniority_months_from": 37,
+            "categories": [
+              "operaio"
+            ],
             "bands": [
               {
                 "day_from": 1,
@@ -10717,7 +10765,31 @@
             ]
           },
           {
+            "seniority_months_from": 37,
+            "categories": [
+              "impiegato",
+              "quadro"
+            ],
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 4,
+                "rate": "0.6667"
+              },
+              {
+                "month_from": 9,
+                "rate": "0.50"
+              }
+            ]
+          },
+          {
             "seniority_months_from": 73,
+            "categories": [
+              "operaio"
+            ],
             "bands": [
               {
                 "day_from": 1,
@@ -10726,6 +10798,27 @@
               {
                 "month_from": 5,
                 "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 73,
+            "categories": [
+              "impiegato",
+              "quadro"
+            ],
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 5,
+                "rate": "0.6667"
+              },
+              {
+                "month_from": 12,
+                "rate": "0.50"
               }
             ]
           }
@@ -10748,7 +10841,7 @@
             "section": "Art. 38 c. 4; art. 39 cc. 8-9 e chiarimento a verbale n. 1",
             "quote": "Nel caso di malattia o di infortunio professionali, il lavoratore dovrà attenersi alle istruzioni previste dall'art. 39 [...] mentre a lui compete il trattamento dallo stesso articolo stabilito [...] corresponsione di un'integrazione della predetta indennità sino a raggiungere complessivamente l'importo netto dell'intera retribuzione [...] nei primi 3, 4 o 5 mesi [...] L'azienda anticiperà ai lavoratori, anche se in prova, le indennità a carico dell'Inail"
           },
-          "transformation": "Art. 38 c. 4 gives a work injury the treatment of art. 39 c. 9: the INAIL indemnity topped up to the net of the whole pay for the first 3 months through exactly 36 completed months of seniority, 4 through exactly 72 months, 5 after 72 months, a worker in the probation left out. The waiting days are in the 3, 4 or 5 months, so they are paid in full too. Art. 38 c. 5 keeps the job \"fino alla guarigione clinica o stabilizzazione\" independently of the 6/9/12-month sickness comporto. Art. 38 c. 4 imports art. 39 c. 9 pay only within the pay/retention periods stated there. After the first 3/4/5 months Gruppo 3 has half pay only if the insurer ceases to pay exclusively due to its time limit; Gruppi 1 and 2 have two thirds subject to the insurer time-limit proviso, otherwise half where the earlier bands do not apply. DPR 30 June 1965 no. 1124 arts. 66 and 68 set INAIL temporary indemnity at 60% through day 90 and 75% thereafter until recovery; the latter can exhaust a two-thirds or half-pay contractual target, but does not extinguish the entitlement to a comparison against the actual insurer amount. The current zero post-full-pay band cannot express the category-specific two-thirds target with INAIL set off, and is only an approximation because at the day-90 edge 60% INAIL can leave a Gruppi 1 and 2 balance; where INAIL pays 75% from day 91 a two-thirds or half-pay target adds zero. The company advances the INAIL indemnity (chiarimento 1). Each injury is counted alone: the restart after 4 months without sickness (c. 10) is of the sickness. The INAIL advance of chiarimento 1 p. 67 is conditional on no contributions being owed on the advance and on guaranteed reimbursement through offset or similar means; it also covers probation. It does not extend the contractual employer top-up until recovery.",
+          "transformation": "Art. 38 c. 4 gives a work injury the treatment of art. 39 c. 9: the INAIL indemnity topped up to the net of the whole pay for the first 3 months through exactly 36 completed months of seniority, 4 through exactly 72 months, 5 after 72 months, a worker in the probation left out. The waiting days are in the 3, 4 or 5 months, so they are paid in full too. Art. 38 c. 5 keeps the job \"fino alla guarigione clinica o stabilizzazione\" independently of the 6/9/12-month sickness comporto. Art. 38 c. 4 imports art. 39 c. 9 pay only within the pay/retention periods stated there. After the first 3/4/5 months Gruppo 3 has half pay only if the insurer ceases to pay exclusively due to its time limit; Gruppi 1 and 2 have two thirds subject to the insurer time-limit proviso, otherwise half where the earlier bands do not apply. DPR 30 June 1965 no. 1124 arts. 66 and 68 set INAIL temporary indemnity at 60% through day 90 and 75% thereafter until recovery; the latter can exhaust a two-thirds or half-pay contractual target, but does not extinguish the entitlement to a comparison against the actual insurer amount. Category-specific bands now set the Gruppi 1 and 2 two-thirds target through the following 3/5/7 months, then one half; the Gruppo 3 post-full-pay band remains zero while INAIL pays. The engine offsets INAIL against the target: at the day-90 edge a 60% indemnity may leave a balance (level D: EUR 83.16 times 0.0667, about EUR 5.55 before net adjustments), whereas INAIL at 75% from day 91 exceeds both later targets. The company advances the INAIL indemnity (chiarimento 1). Each injury is counted alone: the restart after 4 months without sickness (c. 10) is of the sickness. The INAIL advance of chiarimento 1 p. 67 is conditional on no contributions being owed on the advance and on guaranteed reimbursement through offset or similar means; it also covers probation. It does not extend the contractual employer top-up until recovery.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",

@@ -783,7 +783,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_rubber_leave_maternity_text.py::test_four_abolished_holidays_and_shift_rol"
       ],
-      "remediation": "Test Art. 9 c. 3 proration of the four replacement days for unpaid absence or wage-support suspension, not just a full year's 32 hours."
+      "remediation": "Art. 9 c. 3 prorates the four replacement days for unpaid absence or wage-support suspension; a full year supplies 32 hours."
     },
     {
       "id": "paid_leave_donated_hours",
@@ -845,7 +845,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_rubber_rol_insured_text.py::test_paternity_and_law_104_days_keep_rol_entitlement"
       ],
-      "remediation": "Test the 1 February 2023 boundary: Art. 9's new ROL credit for compulsory paternity and monthly law 104 permits starts on that date."
+      "remediation": "Art. 9's new ROL credit for compulsory paternity and monthly law 104 permits starts on 1 February 2023."
     },
     {
       "id": "paid_leave_rol_profiles",
@@ -1074,7 +1074,7 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_rubber_piecework_text.py::test_the_monthly_minimum_with_the_fixed_addition",
         "tests/knowledge/ccnl_engine/variable_pay/test_rubber_piecework_text.py::test_a_short_month_scales_the_addition"
       ],
-      "remediation": "Signed base Art. 22 cc. 2-4, PDF p. 47: 8% of the level minimum plus EUR 0.52 per full month; the shortfall is topped up on worker-stated hours."
+      "remediation": "Signed base Art. 22 cc. 2-4, PDF p. 47: 8% of the level minimum plus EUR 0.52 per full month; the shortfall is topped up on worker-stated hours, excluding apprentices, who receive minimum pay only. Under the transitory clause on p. 50 the minimum piecework profit is re-proportioned without cost or gain at the 1 January 2021 and 2022 pay increases; 8% of the later minimum is not automatically the historical guaranteed floor."
     },
     {
       "id": "piecework_paced_by_pieceworkers",
@@ -1091,7 +1091,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_rubber_piecework_text.py::test_worker_paced_by_pieceworkers_receives_the_minimum"
       ],
-      "remediation": "Art. 22 c. 30 p. 50 grants the minimum piecework percentage in addition to base pay also to workers paced by pieceworkers. Caller records their paced hours as PieceworkEvent with no independent piece earnings. Read the c. 2 EUR 0.52 addition as part of the minimum, in the worker's favour: EUR 29.99 for 40 hours at I; percentage-only alternative EUR 29.87, difference EUR 0.12."
+      "remediation": "Art. 22 cc. 30-31 p. 50 grant the minimum piecework percentage in addition to base pay to workers paced by pieceworkers and extend the same provisions to work at a predetermined rhythm. Caller records their paced hours as PieceworkEvent with no independent piece earnings; apprentices cannot be paid by piecework. DECLARED READING: c. 2 adds EUR 0.52 to this minimum, giving EUR 29.99 for 40 hours at I; the percentage-only alternative gives EUR 29.87, a EUR 0.12 difference. The transitory clause re-proportions the minimum at the 2021 and 2022 pay steps without cost or gain."
     },
     {
       "id": "piecework_pre_2000_cohort",
@@ -1109,7 +1109,7 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_rubber_pre_2000_text.py::test_the_historical_amount_is_stated_net_of_the_substitute_reduction[historical-alone]",
         "tests/knowledge/ccnl_engine/variable_pay/test_rubber_pre_2000_text.py::test_the_historical_amount_is_stated_net_of_the_substitute_reduction[with-result-substitute]"
       ],
-      "remediation": "Signed base Art. 22 Norme transitorie c. 2, PDF p. 50: 'continuerà ad essere erogato “ad personam” ai soli lavoratori in forza alla data del 30 aprile 2000'; 'Gli importi di cui sopra saranno corrisposti diminuiti di una cifra pari a € 4,13 nel caso in cui il lavoratore interessato usufruisca anche dell’indennità sostitutiva del premio di risultato'. Historical amount and cohort are caller-stated as an IndividualElement: EUR 30 or EUR 25.87 if also receiving result substitute; never infer a historic amount from current minima."
+      "remediation": "Signed base Art. 22 Norme transitorie c. 2, PDF p. 50: 'continuerà ad essere erogato “ad personam” ai soli lavoratori in forza alla data del 30 aprile 2000'; 'Gli importi di cui sopra saranno corrisposti diminuiti di una cifra pari a € 4,13 nel caso in cui il lavoratore interessato usufruisca anche dell’indennità sostitutiva del premio di risultato'. Historical amount and cohort are caller-stated as an IndividualElement: for an illustrative caller-stated EUR 30, EUR 25.87 remains if also receiving the result substitute; neither EUR 30 nor any other historical amount is prescribed on these pages, so never infer one from current minima."
     },
     {
       "id": "piecework_retained_80_percent",
@@ -1213,7 +1213,7 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_rubber_shift_average_text.py::test_five_days_of_ferie_hold_the_shift_average",
         "tests/knowledge/ccnl_engine/variable_pay/test_rubber_shift_average_text.py::test_a_month_without_ferie_gets_no_leave_average"
       ],
-      "remediation": "Signed base Art. 14 PDF p. 40: 'agli effetti delle festività, delle ferie, della tredicesima mensilità' expressly includes festivities as well as leave. Caller-stated last-twelve-month average EUR 100 enters one Art. 15 c. 2 holiday extra quota at EUR 100 / 25 = EUR 4.00; five ferie days at EUR 100 / 21.625 pay EUR 23.12, five additional-rest hours at EUR 100 / 173 pay EUR 2.89. DECLARED worker-favourable conversion: a month of shift average is spread over 21.625 working leave days and 173 hours of additional rest; Art. 14 prescribes inclusion but neither divisor. The alternative spreads the same EUR 100 over 25 days (five ferie days EUR 20.00 rather than EUR 23.12) and 180 hours (five ROL hours EUR 2.78 rather than EUR 2.89); actual calendar and schedules remain caller facts. Not limited to the 13th and sickness."
+      "remediation": "Signed base Art. 14 PDF p. 40: 'agli effetti delle festività, delle ferie, della tredicesima mensilità' expressly includes festivities as well as leave. Caller-stated last-twelve-month average EUR 100 enters one Art. 15 c. 2 holiday extra quota at EUR 100 / 25 = EUR 4.00; five ferie days at EUR 100 / 21.625 pay EUR 23.12, five additional-rest hours at EUR 100 / 173 pay EUR 2.89. DECLARED worker-favourable conversion: a month of shift average is spread over 21.625 working leave days and 173 hours of additional rest; Art. 14 prescribes inclusion but neither divisor. The alternative spreads the same EUR 100 over 25 days (five ferie days EUR 20.00 rather than EUR 23.12) and 180 hours (five ROL hours EUR 2.78 rather than EUR 2.89); actual calendar and schedules remain caller facts. Art. 14 averages the percentage premiums under Art. 12 c. 4 point 7 and Art. 13, not the fixed night amount under Art. 12 c. 5; Art. 40 maternity also includes this average through Art. 19 c. 2, rather than silently excluding maternity."
     },
     {
       "id": "shift_work_cumulation",
@@ -1317,7 +1317,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_rubber_apprentice_sickness_text.py::test_apprentice_sickness_top_up_and_comporto"
       ],
-      "remediation": "The 2025 renewal Art. 2 c. 10 grants the 75% net sickness top-up only to apprentices out of probation and not in CIG; the employer must record CIG and probation, and neither condition should block an ordinary run without those facts. Distinguish apprentices already employed on 1 January 2026: the renewal retains their prior sickness rules despite the new eight-month disability comporto."
+      "remediation": "The 2025 renewal Art. 2 c. 10 grants the 75% net sickness top-up only to apprentices out of probation and not in CIG; the employer must record CIG and probation, and neither condition should block an ordinary run without those facts. Apprentices already employed on 1 January 2026 retain their prior sickness rules under the transitory provision, rather than receiving the new eight-month disability comporto."
     },
     {
       "id": "sickness_comporto_bands",
@@ -1334,7 +1334,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_extension_text.py::test_disability_and_certified_lifesaving_therapy"
       ],
-      "remediation": "Test Art. 39's 36-month window over separate sickness episodes; the cited test checks band lengths but not their cumulative consumption."
+      "remediation": "Art. 39 counts sickness episodes cumulatively over a rolling 36-month window, rather than restarting bands for each episode."
     },
     {
       "id": "sickness_fixed_term_comporto",
@@ -1486,7 +1486,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_rubber_sunday_rest_text.py::test_ordinary_sunday_with_a_different_weekly_rest"
       ],
-      "remediation": "Test a Sunday that is also the designated weekly rest day; Art. 12's 25% ordinary Sunday rate here assumes compensatory rest on Tuesday."
+      "remediation": "Art. 12's 25% ordinary Sunday rate assumes compensatory rest on another day; coincident weekly rest is a separate condition."
     },
     {
       "id": "termination_notice_death_indemnity",
@@ -1503,7 +1503,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_rubber_death_text.py::test_death_pays_full_notice_indemnity_and_separate_tfr"
       ],
-      "remediation": "Test Art. 58's allocation when there are eligible dependants; the F-level test checks EUR 2,229.63 notice and TFR, not their recipients."
+      "remediation": "Art. 58 assigns notice indemnity and TFR to eligible dependants when the worker dies; the illustrative F-level amount is EUR 2,229.63 before allocation."
     },
     {
       "id": "termination_notice_e_over_10_dismissal",
@@ -1537,7 +1537,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_rubber_probation_cause_text.py::test_just_cause_dismissal_owes_no_notice"
       ],
-      "remediation": "Distinguish Art. 54's grave misconduct from an ordinary dismissal; the no-notice test supplies just_cause=True rather than establishing misconduct."
+      "remediation": "Art. 54 removes notice only for grave misconduct qualifying as just cause; ordinary dismissal retains notice."
     },
     {
       "id": "termination_notice_other_bands",

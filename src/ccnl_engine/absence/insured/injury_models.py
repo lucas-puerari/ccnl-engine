@@ -12,6 +12,7 @@ from ccnl_engine.absence.insured.injury_hourly import HourlyInjuryIntegration
 from ccnl_engine.absence.insured.insurer.models import InsurerBand, check_bands
 from ccnl_engine.absence.insured.payer.models import InjuryAdvanceShare
 from ccnl_engine.absence.insured.term.models import FixedTermInjury
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
 from ccnl_engine.sickness.window.rules import day_after_months
@@ -64,12 +65,14 @@ class InjurySeniorityBands(BaseModel):
         seniority_months_from: Completed months of seniority from which the
             bands apply; ``0`` for the first.
         bands: The top-up by day of the injury, the last ``0`` ending it.
+        categories: Legal worker categories covered, ``None`` for everybody.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     seniority_months_from: int = Field(ge=0)
     bands: tuple[InjuryIntegrationBand, ...] = Field(min_length=1)
+    categories: frozenset[WorkerCategory] | None = Field(default=None, min_length=1)
 
 
 class InjuryExtraMonthBand(BaseModel):
@@ -89,14 +92,20 @@ class InjuryExtraMonthBand(BaseModel):
 
 
 def seniority_band(
-    bands: tuple[InjurySeniorityBands, ...], months: int | None
+    bands: tuple[InjurySeniorityBands, ...],
+    months: int | None,
+    category: WorkerCategory | None = None,
 ) -> InjurySeniorityBands:
-    """Return the band of a seniority of ``months``, the first when unknown.
+    """Return the latest applicable seniority band for the worker.
 
     Returns:
-        The last band whose start is at most ``months``.
+        The last band whose start is at most ``months`` for ``category``.
     """
-    return [b for b in bands if b.seniority_months_from <= (months or 0)][-1]
+    selected_category = category or WorkerCategory.OPERAIO
+    matching = [
+        b for b in bands if b.categories is None or selected_category in b.categories
+    ]
+    return [b for b in matching if b.seniority_months_from <= (months or 0)][-1]
 
 
 class InjuryRules(BaseModel):
@@ -207,17 +216,26 @@ class InjuryRules(BaseModel):
             msg = "apprentice injury bands replace integration bands"
             raise ValueError(msg)
         starts = [b.seniority_months_from for b in self.seniority_bands]
-        if starts and (
-            self.integration_rate is not None
-            or self.integration_bands
-            or starts != sorted(set(starts))
-            or starts[0] != 0
-        ):
-            msg = (
-                "injury seniority bands replace the top-up, from 0 months up; "
-                f"got {starts}"
-            )
+        if starts and (self.integration_rate is not None or self.integration_bands):
+            msg = "injury seniority bands replace the top-up"
             raise ValueError(msg)
+        for category in WorkerCategory:
+            applicable = [
+                b
+                for b in self.seniority_bands
+                if b.categories is None or category in b.categories
+            ]
+            selected = [b.seniority_months_from for b in applicable]
+            if selected and (selected != sorted(set(selected)) or selected[0] != 0):
+                msg = f"injury seniority bands overlap or lack month 0 for {category}"
+                raise ValueError(msg)
+            if (
+                applicable
+                and any(b.categories is None for b in applicable)
+                and any(b.categories is not None for b in applicable)
+            ):
+                msg = f"injury seniority bands mix general and category for {category}"
+                raise ValueError(msg)
         if self.waiting_shares and self.carenza_rate is not None:
             msg = "the waiting days have a carenza_rate or waiting_shares, not both"
             raise ValueError(msg)
@@ -282,7 +300,11 @@ class InjuryRules(BaseModel):
             raise ValueError(msg)
 
     def for_worker(
-        self, *, apprentice: bool, seniority_months: int | None = None
+        self,
+        *,
+        apprentice: bool,
+        seniority_months: int | None = None,
+        category: WorkerCategory | None = None,
     ) -> InjuryRules:
         """Return the rules of the worker, with the apprentice bands if any.
 
@@ -292,7 +314,9 @@ class InjuryRules(BaseModel):
             first when unknown).
         """
         if self.seniority_bands:
-            bands = seniority_band(self.seniority_bands, seniority_months).bands
+            bands = seniority_band(
+                self.seniority_bands, seniority_months, category
+            ).bands
             update = {"integration_bands": bands, "seniority_bands": ()}
             return self.model_copy(update=update)
         if not (apprentice and self.apprentice_bands):
