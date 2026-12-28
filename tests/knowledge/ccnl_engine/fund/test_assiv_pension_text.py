@@ -18,8 +18,14 @@ from tests.knowledge.ccnl_engine.employment.builders import commercio_run
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 
 
-def _contributions(enrolled_on: date | None, code: str = "FONTE") -> tuple[Decimal, Decimal]:
-    """Return the two pension contribution accounts of an April GPG payslip."""
+def _contributions(
+    enrolled_on: date | None, code: str = "FONTE"
+) -> tuple[Decimal, Decimal]:
+    """Return the pension contribution accounts of an April GPG payslip.
+
+    Returns:
+        Employer and employee sums, respectively.
+    """
     result = commercio_run(
         month=4,
         ccnl_id="vigilanza-privata-assiv",

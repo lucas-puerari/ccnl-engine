@@ -52,12 +52,10 @@ def test_one_month_of_permits_on_exit(
 def test_last_years_days_are_paid_with_january() -> None:
     """Each unspent eight-hour day pays January's 1,418.88 / 26 = EUR 54.57."""
     opening = PeriodState.zero()
-    account = LeaveAccount(
-        (
-            LeaveBalance(LeaveBucket.ROL, 2025, Decimal(96), Decimal(0)),
-            LeaveBalance(LeaveBucket.EX_FESTIVITA, 2025, Decimal(96), Decimal(0)),
-        )
-    )
+    account = LeaveAccount((
+        LeaveBalance(LeaveBucket.ROL, 2025, Decimal(96), Decimal(0)),
+        LeaveBalance(LeaveBucket.EX_FESTIVITA, 2025, Decimal(96), Decimal(0)),
+    ))
     opening = replace(opening, accrual=replace(opening.accrual, leave=account))
     result = commercio_run(
         ccnl_id="vigilanza-privata-assiv",

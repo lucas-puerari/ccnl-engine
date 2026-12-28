@@ -23,7 +23,11 @@ pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 
 
 def _tfr(*events: OvertimeEvent, personal: bool = False) -> Decimal:
-    """Return April's TFR at the 2026 level-4 rate."""
+    """Return April's TFR at the 2026 level-4 rate.
+
+    Returns:
+        The net-of-IVS TFR quota for the month.
+    """
     result = commercio_run(
         *events,
         ccnl_id="vigilanza-privata-assiv",

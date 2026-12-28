@@ -16,7 +16,12 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.una_tantum.rules import una_tantum_events
-from ccnl_engine.inputs import EmploymentPeriod, Permanent, PriorYearTaxFacts, WeeklyHours
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    Permanent,
+    PriorYearTaxFacts,
+    WeeklyHours,
+)
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.run.types import PeriodId
 
@@ -26,8 +31,14 @@ if TYPE_CHECKING:
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
 
 
-def _paid(hired: date, *, level: str = "4", weekly: int = 40, month: int = 9) -> Decimal:
-    """Return the one-off of the third tranche, independently of other pay."""
+def _paid(
+    hired: date, *, level: str = "4", weekly: int = 40, month: int = 9
+) -> Decimal:
+    """Return the third tranche independently of other pay.
+
+    Returns:
+        The signed tranche due in the requested month, or zero.
+    """
     request = SimpleNamespace(
         period_id=PeriodId(year=2025, month=month),
         payment_date=date(2025, month, 27),
