@@ -65,7 +65,7 @@ function scenario() {
       }
       if (call === "_payslip.read_payslip_json") {
         const ccnl = JSON.parse(args[0])[0].at(-1)[0];
-        return { fields: { ccnl }, sources: {}, elements: [], discarded: [], missing: [] };
+        return { fields: { ccnl }, sources: { ccnl: `CCNL: ${ccnl}` }, elements: [], discarded: [], missing: [] };
       }
       if (call === "load_ccnl_levels") {
         return { A: [{ code: "ALV" }], B: [{ code: "BLV" }] }[args[0]] ?? [];
@@ -158,6 +158,7 @@ for (const outcome of ["success", "error", "scan"]) {
   page.element("ps-ccnl").value = "A";
   await read({ arrayBuffer: async () => ({ name: "B" }) });
   const levels = page.element("ps-fields").innerHTML;
+  results.sources = { marks: levels.split('class="tip"').length - 1, text: levels.includes('data-tip="CCNL: B"') };
   page.element("ps-ccnl").value = "A";
   await page.element("ps-ccnl").fire("change");
   results.levels = {

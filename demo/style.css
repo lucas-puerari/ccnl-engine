@@ -21,19 +21,21 @@
 body { margin: 0; }
 
 /* ── daisyUI 5 custom themes ───────────────────────────────────────────────── */
-/* Palette: Zinc Pro, neutral zinc base, indigo primary (Linear/Vercel feel)   */
+/* Palette: Zinc Pro, neutral zinc base, graphite primary: the only colours   */
+/* are those with a meaning (net, notices, errors).                            */
 
 [data-theme="ccnl-light"] {
+  color-scheme: light;
   /* daisyUI semantic tokens */
   --color-base-100:         #FAFAFA;   /* zinc-50 , card */
   --color-base-200:         #F4F4F5;   /* zinc-100, page bg */
   --color-base-300:         #D4D4D8;   /* zinc-300, borders */
   --color-base-content:     #18181B;   /* zinc-900, text */
-  --color-primary:          #4F46E5;   /* indigo-600 */
+  --color-primary:          #27272A;   /* zinc-800 */
   --color-primary-content:  #FFFFFF;
   --color-secondary:        #71717A;   /* zinc-500 */
   --color-secondary-content:#FFFFFF;
-  --color-accent:           #6366F1;   /* indigo-500 */
+  --color-accent:           #52525B;   /* zinc-600 */
   --color-accent-content:   #FFFFFF;
   --color-neutral:          #3F3F46;   /* zinc-700 */
   --color-neutral-content:  #FFFFFF;
@@ -54,27 +56,31 @@ body { margin: 0; }
   --c-surface-alt:    #EFEFEF;
   --c-input-border:   #D4D4D8;         /* zinc-300 = base-300, explicit for overrides */
   --c-trace:          #E4E4E7;         /* zinc-200, row rules */
-  --c-primary-hover:  #4338CA;         /* indigo-700 */
-  --c-primary-bg:     #EEF2FF;         /* indigo-50 */
+  --c-primary-hover:  #09090B;         /* zinc-950 */
+  --c-primary-bg:     #E4E4E7;         /* zinc-200 */
   --c-success-bg:     #ECFDF5;
   --c-warning-bg:     #FFFBEB;
   --c-error-bg:       #FEF2F2;
+  --c-tip-bg:         #27272A;         /* zinc-800 */
+  --c-warning-border: color-mix(in oklch, var(--color-warning) 40%, transparent);
+  --c-error-border:   color-mix(in oklch, var(--color-error) 40%, transparent);
   --shadow-sm:        0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
   --shadow:           0 2px 8px rgba(0,0,0,.08), 0 1px 3px rgba(0,0,0,.05);
 }
 
 [data-theme="ccnl-dark"] {
+  color-scheme: dark;
   /* daisyUI semantic tokens */
   --color-base-100:         #18181B;   /* zinc-900, card */
   --color-base-200:         #09090B;   /* zinc-950, page bg */
   --color-base-300:         #27272A;   /* zinc-800, borders */
   --color-base-content:     #F4F4F5;   /* zinc-100, text */
-  --color-primary:          #818CF8;   /* indigo-400 */
-  --color-primary-content:  #1E1B4B;   /* indigo-950 */
+  --color-primary:          #E4E4E7;   /* zinc-200 */
+  --color-primary-content:  #18181B;   /* zinc-900 */
   --color-secondary:        #A1A1AA;   /* zinc-400 */
   --color-secondary-content:#09090B;
-  --color-accent:           #A5B4FC;   /* indigo-300 */
-  --color-accent-content:   #1E1B4B;
+  --color-accent:           #D4D4D8;   /* zinc-300 */
+  --color-accent-content:   #18181B;
   --color-neutral:          #3F3F46;   /* zinc-700 */
   --color-neutral-content:  #F4F4F5;
   --color-success:          #34D399;   /* emerald-400 */
@@ -94,11 +100,14 @@ body { margin: 0; }
   --c-surface-alt:    #222225;         /* slightly lighter than card, visible in dark */
   --c-input-border:   #3F3F46;         /* zinc-700, more visible than base-300 in dark */
   --c-trace:          #26262B;         /* row rules, between card and border */
-  --c-primary-hover:  #A5B4FC;         /* indigo-300 */
-  --c-primary-bg:     #818CF826;       /* indigo-400 at 15% */
+  --c-primary-hover:  #FFFFFF;
+  --c-primary-bg:     #E4E4E726;       /* zinc-200 at 15% */
   --c-success-bg:     #34D39914;
   --c-warning-bg:     #FCD34D14;
-  --c-error-bg:       #20080844;
+  --c-error-bg:       #F8717114;
+  --c-tip-bg:         #3F3F46;         /* zinc-700, above the card */
+  --c-warning-border: color-mix(in oklch, var(--color-warning) 40%, transparent);
+  --c-error-border:   color-mix(in oklch, var(--color-error) 40%, transparent);
   --shadow-sm:        0 1px 3px rgba(0,0,0,.30);
   --shadow:           0 2px 8px rgba(0,0,0,.50);
 }
@@ -115,6 +124,8 @@ body {
 
 a { color: var(--color-primary); text-decoration: none; }
 a:hover { color: var(--c-primary-hover); text-decoration: underline; }
+/* With no accent colour, the line tells a link from the text. */
+main a:not(.btn, .tool-card, .case-card) { text-decoration: underline; text-underline-offset: 2px; }
 :is(a, button, summary):focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 
@@ -137,7 +148,7 @@ header {
 }
 .header-nav a:hover { color: var(--color-base-content); text-decoration: none; }
 .header-nav a[aria-current] { color: var(--color-primary); background: var(--c-primary-bg); }
-.lang-sep { color: var(--color-base-300); font-size: 12px; }
+.lang-sep { color: var(--c-border-strong); font-size: 12px; }
 @media (max-width: 520px) {
   header { padding: 0 10px; gap: 6px; }
   .header-logo { font-size: 13px; }
@@ -219,13 +230,17 @@ fieldset.tool:disabled { opacity: .6; }
   border-radius: 50%; font-size: 13px; color: var(--color-primary); background: var(--c-primary-bg);
 }
 .step > p { margin: 10px 0; }
+.step > p:empty { margin: 0; }
 .ps-choose-row { margin-bottom: 10px; }
-#ps-fields th { font-weight: 500; }
-#ps-fields th label { margin: 0; font-size: 13px; }
-#ps-fields .input, #ps-fields .select { min-width: 150px; }
-.ps-source { font-size: 12px; color: var(--c-muted); }
+#ps-fields { margin: 16px 0; }
+/* The marks sit at the left of the card: their text opens to the right. */
+@media (min-width: 541px) { #ps-fields .tip::after { left: -10px; transform: none; overflow-wrap: anywhere; } }
 #ps-compare td:first-child::first-letter { text-transform: uppercase; }
 #ps-compare :is(th, td):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+@media (min-width: 641px) {
+  #ps-compare th { padding: 0 0 8px; font-size: 12px; font-weight: 500; color: var(--c-muted); border-bottom: 1px solid var(--color-base-300); }
+  #ps-compare td { padding: 9px 0; font-size: 14px; border-bottom: 1px solid var(--c-trace); }
+}
 .is-equal { color: var(--color-success); }
 .is-different { font-weight: 600; }
 /* A narrow screen shows each row as a block, with nothing cut on the right. */
@@ -238,7 +253,7 @@ fieldset.tool:disabled { opacity: .6; }
   #ps-compare td:not(:first-child) { display: flex; justify-content: space-between; }
   .stack-table td[data-label]::before { content: attr(data-label); font-weight: 400; color: var(--c-muted); }
 }
-#ps-compare-assumptions { margin: 0; padding-left: 18px; font-size: 13px; }
+#ps-compare-assumptions { margin: 0; padding-left: 18px; font-size: 13px; list-style: disc; }
 
 /* Lang selector */
 .lang-selector { display: flex; align-items: center; gap: 4px; }
@@ -302,6 +317,16 @@ fieldset.tool:disabled { opacity: .6; }
 }
 .input:disabled, .select:disabled { opacity: .45; cursor: not-allowed; }
 .input::placeholder { color: var(--c-faint); }
+/* No arrows in a number field: an amount is typed. */
+.input[type="number"] { appearance: textfield; }
+.input[type="number"]::-webkit-inner-spin-button,
+.input[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0; }
+
+/* The buttons that are neither primary nor ghost, and the one of a file
+   field: the surface of the fields, not the darker one of the page. */
+.btn:not(.btn-primary, .btn-ghost), .file-input { --btn-color: var(--c-surface-alt); --btn-border: var(--c-input-border); }
+.file-input { height: 38px; background: var(--c-surface-alt); border-color: var(--c-input-border); border-radius: var(--radius-btn); }
+.checkbox:not(:checked) { border-color: var(--c-border-strong); }
 
 /* Form labels */
 label {
@@ -337,7 +362,7 @@ label {
   content: attr(data-tip);
   position: absolute; bottom: calc(100% + 8px); left: 50%;
   transform: translateX(-50%);
-  background: #1a1d23; color: #e8eaf0;
+  background: var(--c-tip-bg); color: #F4F4F5;
   font-size: 12px; font-weight: 400; line-height: 1.45;
   padding: 8px 11px; border-radius: 6px;
   width: max-content; max-width: 240px;
@@ -348,7 +373,7 @@ label {
 .tip::before {
   content: ""; position: absolute; bottom: calc(100% + 2px); left: 50%;
   transform: translateX(-50%);
-  border: 4px solid transparent; border-top-color: #1a1d23;
+  border: 4px solid transparent; border-top-color: var(--c-tip-bg);
   pointer-events: none; opacity: 0; transition: opacity .15s; z-index: 300;
 }
 .tip:hover::after, .tip:focus::after,
@@ -367,13 +392,14 @@ label {
 #calc-btn { margin-top: 12px; width: 100%; font-size: 14px; font-weight: 600; }
 
 /* ── Error box ─────────────────────────────────────────────────────────────── */
-#error-box    { border-radius: var(--radius-box); }
+/* A notice has the tint of the box on what the estimate leaves out. */
+.alert { color: var(--color-base-content); box-shadow: none; }
+.alert-warning { background: var(--c-warning-bg); border-color: var(--c-warning-border); }
+.alert-error { background: var(--c-error-bg); border-color: var(--c-error-border); }
 [hidden] { display: none !important; }
 
 /* ── Results wrapper ───────────────────────────────────────────────────────── */
 #results { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 68px; }
-
-#stale-banner { border-radius: var(--radius-box); }
 
 /* ── Results card, single unified block ──────────────────────────────────── */
 .results-card {
@@ -399,8 +425,8 @@ label {
 #scenario-strip { display: flex; flex-wrap: wrap; gap: 6px; }
 .s-chip {
   display: inline-flex; align-items: stretch;
-  font-size: 12px; background: var(--color-base-200);
-  border: 1px solid var(--color-base-300); border-radius: 6px;
+  font-size: 12px; background: var(--c-surface-alt);
+  border: 1px solid var(--c-input-border); border-radius: 6px;
   overflow: hidden; line-height: 1.5;
 }
 
@@ -556,8 +582,8 @@ footer a:hover { color: var(--color-primary); }
 .check-row label { margin: 0; }
 
 /* ── Trust summary ────────────────────────────────────────────────────────── */
-.trust { padding: 14px 18px; border-radius: var(--radius-box); background: var(--c-warning-bg); font-size: 13px; line-height: 1.5; }
-.trust-payable { background: var(--c-success-bg); }
+.trust { padding: 14px 18px; border: 1px solid var(--c-warning-border); border-radius: var(--radius-box); background: var(--c-warning-bg); font-size: 13px; line-height: 1.5; }
+.trust-payable { background: var(--c-success-bg); border-color: color-mix(in oklch, var(--color-success) 40%, transparent); }
 .trust h3 { font-size: 15px; font-weight: 600; margin: 0 0 8px; }
 .trust p { margin: 6px 0; }
 .trust details { margin: 6px 0; }

@@ -126,15 +126,19 @@ function levelOf(ccnl) {
   return py("_payslip.match_level_json", _reading.level_read, JSON.stringify(codes)) ?? "";
 }
 
+// The line a field was read from, shown on the mark beside its name.
+function sourceMark(source) {
+  if (!source) return "";
+  return `<span class="tip" tabindex="0" role="note" aria-label="${esc(source)}" data-tip="${esc(source)}">i</span>`;
+}
+
 function renderReading() {
   const fields = _reading.fields;
   const names = ["ccnl", "level", "category", "contract", "competence", "region", ...NUMBER_FIELDS];
-  const rows = names.map(name => {
-    const source = _reading.sources[name];
-    return `<tr><th><label for="ps-${name}" data-i18n="payslip.field.${name}">${esc(t(`payslip.field.${name}`))}</label></th><td>${payslipInput(name, fields[name], fields.ccnl)}</td>` +
-      `<td class="ps-source">${source ? esc(source) : ""}</td></tr>`;
-  }).join("");
-  document.getElementById("ps-fields").innerHTML = rows;
+  document.getElementById("ps-fields").innerHTML = names.map(name =>
+    `<div${name === "ccnl" ? ' class="full"' : ""}><div class="label-row">` +
+    `<label for="ps-${name}" data-i18n="payslip.field.${name}">${esc(t(`payslip.field.${name}`))}</label>` +
+    `${sourceMark(_reading.sources[name])}</div>${payslipInput(name, fields[name], fields.ccnl)}</div>`).join("");
   renderReadingNotes();
   const ccnl = document.getElementById("ps-ccnl");
   ccnl.addEventListener("change", () => {
