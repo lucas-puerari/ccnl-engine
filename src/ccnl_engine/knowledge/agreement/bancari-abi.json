@@ -15323,7 +15323,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "49750baf2c94e9e31cb573fc7938f4591ac896db382d14cf394aad22db022c91",
+    "source_hash": "9f68ec0b93831543bdd2de79527bbbfa570e1c8f0b7992726c59b2a4e62f4e40",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20463,6 +20463,36 @@
         ],
         "findings": [
           "Older agreements of 1994, 1995 and 2005 are referenced but not reproduced in either signed supplied text. Grandfathered claims remain payable; their amount and eligibility must be verified by employer, not assumed zero or replaced by ordinary 2026 tables."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-legacy-inputs",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.meal_voucher_legacy_mensa",
+          "census.seniority_abi_1994_automatismi",
+          "census.seniority_abi_1994_lire_allowance",
+          "census.seniority_abi_1994_pre_cohort",
+          "census.seniority_abi_1994_rating_requirement",
+          "census.seniority_abi_1994_ten_year_allowance",
+          "census.seniority_acri_annual_differences",
+          "census.seniority_acri_ausiliari_legacy",
+          "census.seniority_acri_impiegati_legacy",
+          "census.seniority_acri_subalterni_legacy"
+        ],
+        "scope": "Compared signed coordinated art. 118 p. 279 and annex 2 p. 297 on 2026-12-28T15:54:49+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Art. 118 preserves 1994 ABI/ACRI automatic entitlements but does not print their historical amounts: IndividualElement.monthly must be certified by the employer. Annex 2 p. 297 prints annual EUR 154.10, 149.70, 61.64, 70.44 and ex-mensa EUR 9.92, paid once by an employer-stated BonusEvent. No automatic 1994 entitlement or qualifying cohort is inferred."
         ],
         "outcome": "flagged"
       }

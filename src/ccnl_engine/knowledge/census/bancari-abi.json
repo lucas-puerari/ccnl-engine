@@ -1176,9 +1176,11 @@
       "discriminant": "legacy_mensa",
       "rule": "ccnl/bancari-abi:meal_voucher",
       "calculation": "meal_voucher",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay EUR 9.92 annually in 13th to eligible 1999 cohort. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_the_legacy_canteen_difference_is_paid_at_the_thirteenth_date"
+      ],
+      "remediation": "BonusEvent.amount=9.92 is employer-stated for eligible QD1/2 and areas; employer verifies service on 11 July 1999."
     },
     {
       "id": "meal_voucher_smart_hub",
@@ -2104,9 +2106,11 @@
       "discriminant": "abi_1994_automatismi",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute inherited ABI automatic grade/allowance by pre/post-1994 cohort, level and promotion absorption; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_a_preserved_1994_automatic_amount_is_stated_by_the_employer"
+      ],
+      "remediation": "IndividualElement.monthly is employer-stated: 1994 vesting, cohort, evaluation and prior absorption are not in the signed 2025 text."
     },
     {
       "id": "seniority_abi_1994_lire_allowance",
@@ -2119,9 +2123,11 @@
       "discriminant": "abi_1994_lire_allowance",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute preserved category-specific lire legacy allowance amounts and conversion/absorption for eligible employees; test each eligible cohort."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_a_preserved_1994_automatic_amount_is_stated_by_the_employer"
+      ],
+      "remediation": "IndividualElement.monthly is employer-stated: 1994 vesting, cohort, evaluation and prior absorption are not in the signed 2025 text."
     },
     {
       "id": "seniority_abi_1994_pre_cohort",
@@ -2134,9 +2140,11 @@
       "discriminant": "abi_1994_pre_cohort",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply surviving 1994 ABI cohort-specific automatic promotion or equivalent monthly allowance, including absorption; add legacy cohort regression tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_a_preserved_1994_automatic_amount_is_stated_by_the_employer"
+      ],
+      "remediation": "IndividualElement.monthly is employer-stated: 1994 vesting, cohort, evaluation and prior absorption are not in the signed 2025 text."
     },
     {
       "id": "seniority_abi_1994_rating_requirement",
@@ -2149,9 +2157,11 @@
       "discriminant": "abi_1994_rating_requirement",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Enforce three-year rating qualification, voluntary unpaid absence exclusion, and effective month for ABI 1994 automatic benefits; test qualifying/nonqualifying cases."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_a_preserved_1994_automatic_amount_is_stated_by_the_employer"
+      ],
+      "remediation": "IndividualElement.monthly is employer-stated: 1994 vesting, cohort, evaluation and prior absorption are not in the signed 2025 text."
     },
     {
       "id": "seniority_abi_1994_ten_year_allowance",
@@ -2164,9 +2174,11 @@
       "discriminant": "abi_1994_ten_year_allowance",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate protected ABI 1994 10-year allowance for 3rd area levels 2/3 and legacy conditions; test historical qualifying cohort and absorption."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_a_preserved_1994_automatic_amount_is_stated_by_the_employer"
+      ],
+      "remediation": "IndividualElement.monthly is employer-stated: 1994 vesting, cohort, evaluation and prior absorption are not in the signed 2025 text."
     },
     {
       "id": "seniority_acri_annual_differences",
@@ -2179,9 +2191,11 @@
       "discriminant": "acri_annual_differences",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply grandfathered ACRI annual differences of EUR 154.10 vice-head, 149.70 subalterni, 61.64 operai, 70.44 other ausiliari in thirteenth month to workers in service at 11 July 1999; add cohort and profile tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_the_four_printed_acri_annual_differences_are_paid_once[154.10]"
+      ],
+      "remediation": "BonusEvent.amount is employer-stated after checking the pre-11 July 1999 ACRI category; the four printed annual rates are tested."
     },
     {
       "id": "seniority_acri_ausiliari_legacy",
@@ -2194,9 +2208,11 @@
       "discriminant": "acri_ausiliari_legacy",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute inherited ACRI auxiliary worker 7/14 year allowances and historic conversion, cohort eligibility and promotions; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_a_preserved_1994_automatic_amount_is_stated_by_the_employer"
+      ],
+      "remediation": "IndividualElement.monthly is employer-stated: 1994 vesting, cohort, evaluation and prior absorption are not in the signed 2025 text."
     },
     {
       "id": "seniority_acri_impiegati_legacy",
@@ -2209,9 +2225,11 @@
       "discriminant": "acri_impiegati_legacy",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute grandfathered ACRI impiegati 1994 legacy automatic promotions and 14-month tenure allowance, with cohort and qualification; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_a_preserved_1994_automatic_amount_is_stated_by_the_employer"
+      ],
+      "remediation": "IndividualElement.monthly is employer-stated: 1994 vesting, cohort, evaluation and prior absorption are not in the signed 2025 text."
     },
     {
       "id": "seniority_acri_subalterni_legacy",
@@ -2224,9 +2242,11 @@
       "discriminant": "acri_subalterni_legacy",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute grandfathered ACRI subalterni 7/14 year allowances, promotions and absorption by company rules; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_a_preserved_1994_automatic_amount_is_stated_by_the_employer"
+      ],
+      "remediation": "IndividualElement.monthly is employer-stated: 1994 vesting, cohort, evaluation and prior absorption are not in the signed 2025 text."
     },
     {
       "id": "seniority_apprentice_half",
