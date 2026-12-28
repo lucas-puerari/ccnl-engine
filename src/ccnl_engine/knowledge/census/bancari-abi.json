@@ -3517,75 +3517,75 @@
       "institute": "worker_category",
       "variant": "complementary_post_1999",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 2 comma 3, complementary administrative/technical staff"
+        "document_id": "cnel-221747",
+        "section": "Art. 2 c. 3, signed PDF p. 10"
       },
       "discriminant": "complementary_post_1999",
-      "rule": "ccnl/bancari-abi:worker_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Classify post-1 November 1999 complementary administrative/technical personnel in the unified area when duties fit the stated profile; test resulting salary group against the general category."
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[complementary-area]"],
+      "remediation": "Art. 2(3), p. 10: employer supplies level_code=1e2A after checking duties and hire date; test does not infer either fact."
     },
     {
       "id": "worker_category_higher_area_prevalence",
       "institute": "worker_category",
       "variant": "higher_area_prevalence",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 99 commi 6–7"
+        "document_id": "cnel-221747",
+        "section": "Art. 99 cc. 6-7, signed PDF pp. 241-242"
       },
       "discriminant": "higher_area_prevalence",
-      "rule": "ccnl/bancari-abi:worker_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Promote permanent classification when higher-level duties meet three hours daily and ten days monthly; compute salary difference and test threshold."
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_a_stably_assigned_higher_level_pays_the_new_grade"],
+      "remediation": "Art. 99(7), p. 242: employer supplies assigned level_code or MonthSegment; test pays grade, not the 3h/day and 10-day threshold."
     },
     {
       "id": "worker_category_quadri_branch_staffing",
       "institute": "worker_category",
       "variant": "quadri_branch_staffing",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 91 comma 4"
+        "document_id": "cnel-221747",
+        "section": "Art. 91 c. 4, signed PDF p. 223"
       },
       "discriminant": "quadri_branch_staffing",
-      "rule": "ccnl/bancari-abi:worker_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Assign branch director level from staffed headcount and job responsibilities. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[branch-5]", "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[branch-7]", "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[branch-8]", "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[branch-10]"],
+      "remediation": "Art. 91(4), p. 223: employer supplies level_code after staffing and duty assessment; test does not count part-timers or assess duties."
     },
     {
       "id": "worker_category_small_branch_manager",
       "institute": "worker_category",
       "variant": "small_branch_manager",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 101 comma 5"
+        "document_id": "cnel-221747",
+        "section": "Art. 101 c. 5, signed PDF p. 247"
       },
       "discriminant": "small_branch_manager",
-      "rule": "ccnl/bancari-abi:worker_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply third-area manager grades by ordinary versus reduced-operation branch and staffing thresholds, with part-time headcount under law; test each table cell."
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[small-branch-1]", "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[small-branch-2]", "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[small-branch-4]"],
+      "remediation": "Art. 101(5), p. 247: employer supplies level_code after headcount and reduced-operation classification; test does not validate staffing."
     },
     {
       "id": "worker_category_third_area_profiles",
       "institute": "worker_category",
       "variant": "third_area_profiles",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 97, third-area cashier/operations grade profiles"
+        "document_id": "cnel-221747",
+        "section": "Art. 101 c. 4, signed PDF p. 246"
       },
       "discriminant": "third_area_profiles",
-      "rule": "ccnl/bancari-abi:worker_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Classify third-area professional cashier and operations profiles according to the contractual grade matrix, then pay the grade salary; test role-to-grade classification against 2026 salary table."
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[cashier]"],
+      "remediation": "Art. 101(4), p. 246: employer supplies level_code=3A1 for cashier; test does not infer job profile from an unverified role."
     },
     {
       "id": "working_time_complementary_post_2012",
