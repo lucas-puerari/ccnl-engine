@@ -34,9 +34,10 @@ pytestmark = pytest.mark.census("bancari-abi")
 def test_survivors_notice_by_area_service_and_improved_pension(
     level: str, years: int, improved: bool, months: str
 ) -> None:
-    """Annex 6(4): monthly payments differ when company pension improves social insurance."""
+    """Annex 6(4): monthly payments depend on improved company pension."""
     work = load_ccnl("bancari-abi").work_rules
-    assert work is not None and work.notice is not None
+    assert work is not None
+    assert work.notice is not None
     band = work.notice.band(
         level,
         TerminationCause.DEATH,
@@ -51,7 +52,7 @@ def test_survivors_notice_by_area_service_and_improved_pension(
 
 
 def test_a_death_pays_survivors_three_months_in_addition_to_monthly_salary() -> None:
-    """3A1 with improved pension: 3 x 2742.34 x 13/12 = EUR 8912.605, EUR 8912.60 half-even.
+    """3A1: 3 x 2742.34 x 13/12 = EUR 8912.605, EUR 8912.60 half-even.
 
     The salary of March itself remains EUR 2742.34 under art. 87(5).
     """

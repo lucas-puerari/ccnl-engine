@@ -35,9 +35,10 @@ pytestmark = pytest.mark.census("bancari-abi")
 def test_retirement_notice_depends_on_area_tenure_and_improved_pension(
     level: str, years: int, improved: bool, months: str
 ) -> None:
-    """The employer states retirement eligibility and improved company pension separately."""
+    """Employer states retirement eligibility and improved pension separately."""
     work = load_ccnl("bancari-abi").work_rules
-    assert work is not None and work.notice is not None
+    assert work is not None
+    assert work.notice is not None
     band = work.notice.band(
         level,
         TerminationCause.DISMISSAL,
@@ -53,9 +54,9 @@ def test_retirement_notice_depends_on_area_tenure_and_improved_pension(
 
 
 def test_retirement_without_improved_pension_pays_four_months() -> None:
-    """Annex 6(2): 3A1 after 11 years owes 4 x 2742.34 x 13/12,
-    EUR 11883.47, before any individual increments; this example deliberately
-    tests the band at four years instead: 2 x 2742.34 x 13/12 = EUR 5941.74.
+    """Annex 6(2) pays two monthly wages at this tenure.
+
+    At 3A1, 2 x 2742.34 x 13/12 = EUR 5941.74.
     """
     result = terminate(
         Leaver("bancari-abi", "3A1", date(2024, 1, 1), WorkerCategory.IMPIEGATO),
