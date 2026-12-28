@@ -13,16 +13,19 @@ says so the average shift premiums of its year.
 from __future__ import annotations
 
 from dataclasses import replace
+from itertools import starmap
 from typing import TYPE_CHECKING
 
 from ccnl_engine.period.context.request.chain import base_chain
 from ccnl_engine.seniority.promotion.rules import before_promotion
 from ccnl_engine.variable_pay.commission.rules import (
+    extra_month_chain,
     extra_month_commission,
     with_commission,
 )
 from ccnl_engine.variable_pay.shift_average.rules import extra_month_average
 from ccnl_engine.variable_pay.shift_premium.rules import (
+    thirteenth_presence_average,
     thirteenth_shift_average,
     with_shift_average,
 )
@@ -51,16 +54,26 @@ def window_chains(ctx: RunContext) -> tuple[MonthlyPayChain, ...]:
     ]
     whole = chains or (ctx.ratei_chain,) * len(paid)
     held = tuple(
-        with_shift_average(
-            extra_month_average(chain, ccnl, request, s.kind.value, s.fraction),
-            thirteenth_shift_average(ccnl, request, s.kind.value),
-            ccnl,
+        with_commission(
+            with_shift_average(
+                extra_month_average(chain, ccnl, request, s.kind.value, s.fraction),
+                thirteenth_shift_average(ccnl, request, s.kind.value),
+                ccnl,
+            ),
+            thirteenth_presence_average(ccnl, request, s.kind.value),
+            code="thirteenth_presence_average",
+            description="annual average of GPG night and risk allowances",
+            tfr=False,
         )
         for chain, s in zip(whole, ctx.settlements, strict=True)
     )
-    if not any(paid) and held == whole:
+    floored = tuple(
+        extra_month_chain(chain, ccnl, request, settlement.kind.value)
+        for chain, settlement in zip(held, ctx.settlements, strict=True)
+    )
+    if not any(paid) and floored == whole:
         return chains
-    return tuple(map(with_commission, held, paid))
+    return tuple(starmap(with_commission, zip(floored, paid, strict=True)))
 
 
 def _level_chains(ctx: RunContext) -> tuple[MonthlyPayChain, ...]:

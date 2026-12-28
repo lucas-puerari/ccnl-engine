@@ -28,7 +28,7 @@ from ccnl_engine.leave.accrual.ferie.rules import leave_year
 from ccnl_engine.leave.accrual.rules import accrue_month
 from ccnl_engine.leave.accrual.services import accrual_facts
 from ccnl_engine.leave.balance.models import LeaveAccount
-from ccnl_engine.leave.bank.services import accrue_banked, bank_payout
+from ccnl_engine.leave.bank.services import accrue_banked, bank_payout, bank_premiums
 from ccnl_engine.leave.deadline.rules import (
     PERMIT_CARRYOVER_UNKNOWN,
     carries_permits,
@@ -140,7 +140,12 @@ def _settlement_terms(
         tag=ctx.run_id,
         resolver=ctx.resolver,
         context=ctx.policy_context,
-        premiums=flexibility_premiums(ccnl, terms.rules, competence),
+        premiums=(
+            flexibility_premiums(ccnl, terms.rules, competence)
+            | bank_premiums(
+                kept, None if terms.rules is None else terms.rules.banked_overtime
+            )
+        ),
         ferie_day_extra=ferie_day_extra(ctx),
         recover_excess=None if period is None else period.recover_excess_ferie,
         outside_tfr=outside_tfr(chains.closing)

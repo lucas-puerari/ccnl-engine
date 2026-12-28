@@ -150,6 +150,15 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "shift_premium_average blocker for a worker whose shifts are known not to "
         "be occasional; zero is none; a CCNL without the clause rejects an average",
     ),
+    "PeriodFacts.thirteenth_presence_average": requires_fact(
+        "base_salary",
+        "facts.thirteenth_presence_average",
+        _PERIOD_REPORTED,
+        "unknown monthly average of actual GPG night and risk allowances: a "
+        "thirteenth or its termination twelfths pays none with a missing_fact "
+        "thirteenth_presence_average blocker; zero states none; administrative "
+        "staff do not qualify; state Employment.roles when unknown",
+    ),
     "PeriodFacts.piecework_hourly_average": requires_fact(
         "piecework",
         "facts.piecework_hourly_average",

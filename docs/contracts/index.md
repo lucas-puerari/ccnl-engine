@@ -196,7 +196,7 @@ draft whose values nobody checked again.
 | 64 | J121 | [CCNL per il personale dipendente non dirigente delle imprese di assicurazione (ANIA)](assicurazioni-ania.md) | assicurazioni | 57,281 | 2026 | ✅ | — | 64 / 9 / 0 / 0 | 11 of 192 | 📝 |
 | 65 | G022 | [CCNL Carta e Cartone — Aziende Industriali (Assocarta)](carta-cartone-assocarta.md) | carta-cartone | 56,049 | 2026 | ✅ | — | 26 / 59 / 0 / 0 | 10 of 166 | 📝 |
 | 66 | K321 | [CCNL Gas e Acqua — Utilitalia/Proxigas/Anfida/Assogas](gas-acqua-utilitalia.md) | gas e acqua | 55,914 | 2025 | ✅ | — | 60 / 15 / 0 / 0 | 6 of 105 | 📝 |
-| 67 | HV17 | [CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (GPG)](vigilanza-privata-assiv.md) | vigilanza-privata | 55,327 | 2023 | ✅ | — | 60 / 2 / 0 / 0 | 93 of 104 | 📝 |
+| 67 | HV17 | [CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (GPG)](vigilanza-privata-assiv.md) | vigilanza-privata | 55,327 | 2023 | ✅ | — | 67 / 2 / 0 / 0 | 116 of 117 | 📝 |
 | 68 | HV17 | [CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (Servizi fiduciari)](vigilanza-privata-assiv-sf.md) | vigilanza privata — servizi fiduciari (SF) | 55,327 | 2023 | ✅ | — | 66 / 0 / 0 / 0 | 24 of 101 | 📝 |
 | 69 | D018 | [CCNL Tessile-Abbigliamento-Moda PMI (Uniontessile-Confapi)](tessile-pmi-uniontessile.md) | tessile abbigliamento moda PMI | 53,767 | 2025 | ✅ | — | 62 / 0 / 0 / 0 | 18 of 186 | 📝 |
 | 70 | H058 | [CCNL Turismo (Assoturismo-Confesercenti)](turismo-confesercenti.md) | turismo — alberghi, campeggi, pubblici esercizi, agenzie di viaggi | 52,092 | 2024 | ✅ | — | 63 / 7 / 0 / 0 | 32 of 279 | 📝 |

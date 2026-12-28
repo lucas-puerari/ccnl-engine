@@ -145,7 +145,7 @@ def test_hire_cohorts_and_unsupported_history() -> None:
             ).code
             == expected
         )
-    with pytest.raises(InvalidInputError, match="2017 level history"):
+    with pytest.raises(InvalidInputError, match="does not cover a hire before"):
         transitioned_level(
             ccnl,
             junior,
@@ -156,6 +156,8 @@ def test_hire_cohorts_and_unsupported_history() -> None:
         )
     with pytest.raises(InvalidInputError, match="hire date"):
         transitioned_level(ccnl, junior, Permanent(), date(2025, 7, 1), start)
+    unknown = transitioned_level(ccnl, junior, Permanent(), date(2025, 7, 1), None)
+    assert unknown is junior
     target_periods = ccnl.level_by_code("6").base_salary.periods
     for fallback, target in zip(
         junior.base_salary.periods[1:], target_periods[1:], strict=True

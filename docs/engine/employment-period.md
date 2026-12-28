@@ -180,6 +180,12 @@ employment dates and never from the runs already closed:
   the TFR of those days and of a paternity leave, in the notice, in a holiday on a Sunday and in the leave
   left at the end. Unstated for a worker on shifts, a run that pays one of these
   reports a `missing_fact` blocker `shift_premium_average_unknown`;
+
+For ASSIV art. 108, the GPG night and risk daily allowances enter only the
+thirteenth, including termination twelfths. State the year's monthly average in
+`PeriodFacts.thirteenth_presence_average` (zero for none); an unstated average
+blocks a thirteenth run, while an unstated worker role is reported rather than
+assumed to be GPG. Administrative presence does not qualify.
 - when the employment ends before an extra month's payment month, the ratei
   accrued up to the termination are paid on the last regular run as
   `extra_month_earning` items (ordinary IRPEF, INPS and TFR base). A
