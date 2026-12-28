@@ -3384,11 +3384,13 @@
         "section": "Art. 83"
       },
       "discriminant": "operai_interruption_80",
-      "rule": "ccnl/tessile-smi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.absence_rules.reasons",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 80 percent for first unannounced lost work day and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_interruption_text.py::test_first_day_sent_home_unwarned_keeps_eighty_percent"
+      ],
+      "remediation": "One first day in March 2026 deducts EUR 16.85; later days and the 60-day recovery option are not exercised."
     },
     {
       "id": "working_time_retail_40_hours",

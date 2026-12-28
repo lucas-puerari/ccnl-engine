@@ -3249,7 +3249,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "aa31d5af4eb55bbc5b13cfffc7575e60aa13ac2ccc26af26b220474ae62f8179",
+    "source_hash": "bb2f792caee5309eaed8fa8d44c5ea46e653bd911a7f3ff3cfc57720defc0367",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4135,7 +4135,48 @@
           "review_id": "2026-12-23-ai-tessile-smi-month-hours"
         },
         "transformation": "An unworked hour is the monthly pay over the working hours of the month: by_month_hours. The clause counts the hours of the whole schedule 'come se non ci fossero assenze di alcun genere (malattia, ferie, festività, ecc.)', weekday holidays included. A day is one of the Mondays to Fridays of the month: July 2026 has 23, February 20. Art. 81 lett. b) repeats it for the operai (PDF p. 90), for a period shorter than a month too; the renewal of 11 November 2024 (p. 27) writes that clause for every worker. It replaces a daily divisor of 26 no clause stated. The hours of the month are its Mondays to Fridays at 8 hours a day: Art. 33 (PDF p. 50), \"L’orario di lavoro normalmente è di 40 ore settimanali e normalmente di 8 ore giornaliere\" An absence of less than a day deducts its hours over them; a stated full-time week takes the place of this one."
-      }
+      },
+      "reasons": [
+        {
+          "reason": "work_interruption_unannounced",
+          "shares": [
+            {
+              "valid_from": "2022-01-31",
+              "share": "0.80"
+            }
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "longest_days": 1,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "90",
+              "section": "Art. 83 - Interruzione del lavoro",
+              "quote": "Nel caso in cui il recupero non venga disposto, per la prima giornata di sospensione sarà corrisposto l’80% della retribuzione;"
+            },
+            "transformation": "For the first unwarned day sent home, with no recovery ordered, deduct only 20% of the lost hours at the art. 45 monthly-hours rate; eight of 176 March hours at level 3 cost EUR 16.85. Hours kept at the plant remain paid and timely warned hours are unpaid unless recovered. Caller states the warning and recovery facts.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T17:01:39+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T17:01:39+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-interruption-operai"
+            }
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "20",
@@ -7084,6 +7125,28 @@
         ],
         "findings": [
           "Staggered shifts retain a separate 1.64% national-pay premium; other squad shifts stay at 1.38%."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-interruption-operai",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T17:01:39+01:00: art. 83 unannounced first-day interruption compared with signed 2022 p. 90.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules",
+          "census.working_time_operai_interruption_80"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "First unwarned day not recovered retains 80% of the ordinary pay of its lost hours."
         ]
       }
     ]
