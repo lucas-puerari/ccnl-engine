@@ -962,11 +962,13 @@
         "section": "Art. 87"
       },
       "discriminant": "machine_cleaning",
-      "rule": "ccnl/tessile-smi:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime for after-hours machine cleaning and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_machine_cleaning_text.py::test_machine_cleaning_after_ordinary_hours_is_overtime"
+      ],
+      "remediation": "Art. 87 PDF p. 92: test covers one cleaning hour beyond the shift, not cleaning inside the ordinary shift."
     },
     {
       "id": "overtime_night_holiday",

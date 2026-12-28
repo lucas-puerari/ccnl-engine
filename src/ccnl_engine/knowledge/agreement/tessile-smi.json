@@ -3264,7 +3264,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "b9983f2131b18d5dd4ac54b1a40207f9687904b73d8747201872e06eef44e730",
+    "source_hash": "e53245363659f32b6c83f2af6b9bae1ac1b05a5d8df535999009b97caf96ffe8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7782,6 +7782,28 @@
         ],
         "findings": [
           "Level 3 full-month minimum EUR 76.54; 40 hours EUR 17.70. Forty hours at EUR 1.50 prior profit guarantee EUR 60. The caller must attest the prior four-month hourly average, 15-day loss and the unfinished-batch accrued profit."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-machine-cleaning",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T17:36:56.554169+01:00: art. 87 machine cleaning past the contractual hours, signed 2022 PDF p. 92.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "census.overtime_machine_cleaning"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Art. 87 PDF p. 92: \"Ove sia effettuata oltre i limiti dell’orario contrattuale di lavoro è considerata come prestazione straordinaria ai fini retributivi.\" An after-hours cleaning hour at level 3 earns EUR 14.46 at the 35% overtime rate."
         ]
       }
     ]
