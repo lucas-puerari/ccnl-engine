@@ -642,10 +642,10 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-28T15:46:00+01:00",
+              "extraction_timestamp": "2026-12-28T15:42:07+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T15:46:00+01:00",
+              "verified_at": "2026-12-28T15:42:07+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-canteen"
             }
@@ -836,10 +836,10 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-28T15:43:00+01:00",
+              "extraction_timestamp": "2026-12-28T15:42:07+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T15:43:00+01:00",
+              "verified_at": "2026-12-28T15:42:07+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-utilitari"
             }
@@ -877,10 +877,10 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-28T15:46:00+01:00",
+              "extraction_timestamp": "2026-12-28T15:42:07+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T15:46:00+01:00",
+              "verified_at": "2026-12-28T15:42:07+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-canteen"
             }
@@ -1068,10 +1068,10 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-28T15:46:00+01:00",
+              "extraction_timestamp": "2026-12-28T15:42:07+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T15:46:00+01:00",
+              "verified_at": "2026-12-28T15:42:07+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-canteen"
             }
@@ -1262,10 +1262,10 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-28T15:43:00+01:00",
+              "extraction_timestamp": "2026-12-28T15:42:07+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T15:43:00+01:00",
+              "verified_at": "2026-12-28T15:42:07+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-utilitari"
             }
@@ -1303,10 +1303,10 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-28T15:46:00+01:00",
+              "extraction_timestamp": "2026-12-28T15:42:07+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T15:46:00+01:00",
+              "verified_at": "2026-12-28T15:42:07+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-canteen"
             }
@@ -1494,10 +1494,10 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-28T15:46:00+01:00",
+              "extraction_timestamp": "2026-12-28T15:42:07+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T15:46:00+01:00",
+              "verified_at": "2026-12-28T15:42:07+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-canteen"
             }
@@ -1685,10 +1685,10 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-28T15:46:00+01:00",
+              "extraction_timestamp": "2026-12-28T15:42:07+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T15:46:00+01:00",
+              "verified_at": "2026-12-28T15:42:07+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-canteen"
             }
@@ -1876,10 +1876,10 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-28T15:46:00+01:00",
+              "extraction_timestamp": "2026-12-28T15:42:07+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T15:46:00+01:00",
+              "verified_at": "2026-12-28T15:42:07+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-canteen"
             }
@@ -2067,10 +2067,10 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-28T15:46:00+01:00",
+              "extraction_timestamp": "2026-12-28T15:42:07+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T15:46:00+01:00",
+              "verified_at": "2026-12-28T15:42:07+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-canteen"
             }
@@ -2258,10 +2258,10 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-28T15:46:00+01:00",
+              "extraction_timestamp": "2026-12-28T15:42:07+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T15:46:00+01:00",
+              "verified_at": "2026-12-28T15:42:07+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-canteen"
             }
@@ -2505,10 +2505,10 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-28T15:46:00+01:00",
+              "extraction_timestamp": "2026-12-28T15:42:07+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T15:46:00+01:00",
+              "verified_at": "2026-12-28T15:42:07+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-canteen"
             }
@@ -2704,7 +2704,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "9356faf05f3ebfb67f747a0379394cdd86d255c6a07eff4b43d589ee2938a0c6",
+    "source_hash": "e8e81ba4d31a1f553b4c39b65ec258c56b418840d7df693e99dd6db3cad7a725",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5458,7 +5458,7 @@
         "date": "2026-12-28",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "15:43 CET: clothing special duties in signed 2022 pp. 121 and 123.",
+        "scope": "15:42 CET: clothing special duties in signed 2022 pp. 121 and 123.",
         "independence": "same_process",
         "checked": [
           "levels[*].fixed_allowances[SMI_ABBIGLIAMENTO_UTILITARI]",
@@ -5480,7 +5480,7 @@
         "date": "2026-12-28",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "15:46 CET: signed 2022 art. 64 p. 80, canteen substitute.",
+        "scope": "15:42 CET: signed 2022 art. 64 p. 80, canteen substitute.",
         "independence": "same_process",
         "checked": [
           "levels[*].fixed_allowances[SMI_NO_CANTEEN]",
