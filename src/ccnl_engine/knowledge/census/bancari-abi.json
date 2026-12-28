@@ -1462,15 +1462,17 @@
       "institute": "overtime",
       "variant": "on_call_intervention",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 44"
+        "document_id": "cnel-221747",
+        "section": "Art. 44 c. 2, signed PDF p. 116"
       },
       "discriminant": "on_call_intervention",
-      "rule": "ccnl/bancari-abi:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay area-staff on-call intervention at overtime rate with EUR 18.42 floor; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_standby_text.py::test_two_hours_of_recalled_work_are_paid_apart_from_availability"
+      ],
+      "remediation": "Only two hours above the EUR 18.42 intervention floor are tested; the floor on shorter calls and transport reimbursement are not enforced."
     },
     {
       "id": "overtime_quadri_self_managed",
