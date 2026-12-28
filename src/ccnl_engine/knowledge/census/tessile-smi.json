@@ -1022,7 +1022,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[tessile-smi]"
       ],
-      "remediation": "Recheck 61% and 66%, the rates of the festive overtime. The half hour of the workers in teams (67%, 72%) and the 38% of the workers of discontinuous work are not modelled."
+      "remediation": "Art. 36: test excludes team half-hours at 67%/72% and the discontinuous-worker Sunday rate of 38%; recheck the 61%/66% festive overtime."
     },
     {
       "id": "overtime_teleworker_unmeasured_zero",
@@ -1724,7 +1724,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_the_comporto_over_909_days_and_with_a_disability"
       ],
-      "remediation": "The 15 months (456 days) apply to a disability certified under L. 68/1999 (disabled_comporto_days); the sentence on serious degenerative illnesses is struck out in the signed copy. Art. 62 (renewal of 11 November 2024, from 1 January 2025). Recheck at the next renewal."
+      "remediation": "Art. 62, renewal p. 18: 456 days for certified disability under L. 68/1999, not for the struck-out degenerative-illness clause; recheck after renewal."
     },
     {
       "id": "sickness_cotton_finishing_printers",
@@ -1832,7 +1832,7 @@
         "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_impiegati_four_months_of_each_illness[day-122]",
         "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_impiegati_four_months_of_each_illness[day-123]"
       ],
-      "remediation": "Impiegati and quadri by category; an intermedio has no category of its own and takes these rules only when stated impiegato. Art. 62 (renewal of 11 November 2024, from 1 January 2025). Recheck at the next renewal."
+      "remediation": "Art. 62, renewal pp. 18-20: no separate intermedio category is modelled; test covers impiegati/quadri, not an intermedio independently."
     },
     {
       "id": "sickness_operai_long",
@@ -1872,7 +1872,7 @@
         "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_the_carenza_of_short_events_by_rank[fourth]",
         "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_an_illness_of_more_than_five_days_pays_the_carenza_in_full"
       ],
-      "remediation": "The rank counts the earlier events the caller states not exempt (SicknessEpisode.short_absence_exempt False); an unstated one keeps the higher rate with an issue, as Commercio art. 187. Art. 62 (renewal of 11 November 2024, from 1 January 2025). Recheck at the next renewal."
+      "remediation": "Art. 62, renewal p. 18: caller must state prior non-exempt events; an unstated exempt status raises an issue. Recheck the event rank after renewal."
     },
     {
       "id": "sickness_part_time_vertical_comporto",
@@ -2221,7 +2221,7 @@
       "calculation": "",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Superseded: the clause in force is the row pension_fund_premorienza (renewal of 11 November 2024, p. 26: 'Con decorrenza dal 1° aprile 2025 il suddetto contributo sarà elevato allo 0,24% dell’ERN.')"
+      "remediation": "Renewal p. 26: 'Con decorrenza dal 1° aprile 2025 il suddetto contributo sarà elevato allo 0,24% dell’ERN.' Old 0.20% superseded by pension_fund_premorienza."
     },
     {
       "id": "supplementary_pension_maternity_five_months",
@@ -2300,7 +2300,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "The notice counts the recognised service the caller states (Employment.seniority), the same fact the increments read. Still to model: the service as operaio or intermedio counted for the notice alone when the increments restart at the change of category."
+      "remediation": "Art. 53: notice uses stated recognised service; service as operaio/intermedio counted only for notice after category change remains unmodelled."
     },
     {
       "id": "termination_notice_cotton_spinning_assistants_month",
@@ -2643,7 +2643,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[tessile-smi]"
       ],
-      "remediation": "Recheck work_rules.union_dues against art. 21 (p. 26: 1% of the ERN of each month; 13 payments on the form of p. 27) at the next renewal; at level 8 the function allowance in the ERN is not in the base"
+      "remediation": "Art. 21, 2022 pp. 26-27: 1% of the ERN for 13 months. Test excludes the level 8 function allowance from the ERN base; recheck at renewal."
     },
     {
       "id": "union_leave_home_worker_16_hours",
