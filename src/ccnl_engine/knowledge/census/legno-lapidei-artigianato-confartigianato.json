@@ -1386,6 +1386,23 @@
       "remediation": "Art. 29 p. 32: 'Non si considera festivo' Sunday work where weekly rest falls on another day. The caller identifies ordinary Sunday versus festive work; the engine pays zero festive supplement for the former and the festive hour plus 40% for the latter."
     },
     {
+      "id": "overtime_recovery_wood_unpaid_rest",
+      "institute": "overtime_recovery",
+      "variant": "wood_unpaid_rest",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 29, last paragraph"
+      },
+      "discriminant": "wood_unpaid_rest",
+      "rule": "src/ccnl_engine/absence/paid.py",
+      "calculation": "unpaid_absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_overtime_recovery_text.py::test_wood_overtime_recovery_eight_unpaid_hours"
+      ],
+      "remediation": "Art. 29 p. 32: one third of overtime including supplementary hours is recovered in unpaid eight-hour rest blocks, counted by semester and taken in the next. Employer states the absence: eight unpaid hours at wood D, EUR 1,639.71 / 174, deduct EUR 75.39. The engine does not infer scheduling from overtime."
+    },
+    {
       "id": "overtime_stone_combined",
       "institute": "overtime",
       "variant": "stone_combined",
@@ -2602,24 +2619,34 @@
       "id": "termination_notice_wood_manual_just_cause",
       "institute": "termination_notice",
       "variant": "wood_manual_just_cause",
-      "source": {"document_id": "cnel-83-legno-lapidei-2014", "section": "Art. 90, PDF pp. 70-71"},
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 90, PDF pp. 70-71"
+      },
       "discriminant": "employer-attested just cause on immediate dismissal",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
       "calculation": "termination_notice",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/termination/test_wood_stone_exit_clauses_text.py::test_manual_dismissal_for_just_cause_has_no_notice_indemnity"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_exit_clauses_text.py::test_manual_dismissal_for_just_cause_has_no_notice_indemnity"
+      ],
       "remediation": "Art. 90 pp. 70-71: 'con la perdita dell'indennità di preavviso' for grave misconduct. The employer attests just cause; immediate dismissal at wood D yields EUR 0 instead of EUR 1776.35 notice."
     },
     {
       "id": "termination_notice_wood_office_recipient_waiver",
       "institute": "termination_notice",
       "variant": "wood_office_recipient_waiver",
-      "source": {"document_id": "cnel-83-legno-lapidei-2014", "section": "Art. 86(3), PDF p. 69"},
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 86(3), PDF p. 69"
+      },
       "discriminant": "employer attests ending the notice received from an office worker",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice.early_end_indemnity",
       "calculation": "termination_notice",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/termination/test_wood_stone_exit_clauses_text.py::test_wood_office_notice_recipient_can_end_notice_without_indemnity"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_exit_clauses_text.py::test_wood_office_notice_recipient_can_end_notice_without_indemnity"
+      ],
       "remediation": "Art. 86(3) p. 69: 'senza che da ciò derivi alcun obbligo di indennizzo per il periodo di preavviso non compiuto.' The employer states it ended notice received from the office worker; EUR 0 is due instead of EUR 1776.35."
     },
     {
@@ -2693,24 +2720,34 @@
       "id": "termination_tfr_wood_office_earned_pay",
       "institute": "termination_tfr",
       "variant": "wood_office_earned_pay",
-      "source": {"document_id": "cnel-83-legno-lapidei-2014", "section": "Art. 87(3)-(4), PDF p. 69"},
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 87(3)-(4), PDF p. 69"
+      },
       "discriminant": "employer attests concluded successful orders, completed production and closed profit years",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "termination_tfr",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/termination/test_wood_stone_exit_clauses_text.py::test_earned_variable_pay_enters_office_tfr"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_exit_clauses_text.py::test_earned_variable_pay_enters_office_tfr"
+      ],
       "remediation": "Art. 87(3)-(4) p. 69: 'affari andati a buon fine, conclusi prima della risoluzione' and 'produzione già effettuata' and 'esercizi già chiusi'. The employer attests earned individual pay: EUR 135 increases the monthly TFR quota from EUR 121.46 to EUR 131.46."
     },
     {
       "id": "termination_tfr_wood_office_paid_notice",
       "institute": "termination_tfr",
       "variant": "wood_office_paid_notice",
-      "source": {"document_id": "cnel-83-legno-lapidei-2014", "section": "Art. 86(6), PDF p. 69"},
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 86(6), PDF p. 69"
+      },
       "discriminant": "employer states an immediate office dismissal with indemnity in place of notice",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
       "calculation": "termination_tfr",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/termination/test_wood_stone_exit_clauses_text.py::test_wood_paid_notice_does_not_extend_tfr_service"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_exit_clauses_text.py::test_wood_paid_notice_does_not_extend_tfr_service"
+      ],
       "remediation": "Art. 86(6) p. 69: 'Il periodo di preavviso se sostituito dalla corrispondente indennità, non è comp tabile nell'anzianità agli effetti del trattamento di fine rapporto.' The employer states immediate dismissal: EUR 1776.35 notice covers April, but only EUR 163.92 March TFR quota accrues, with no April service."
     },
     {
@@ -2828,7 +2865,7 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_articles_45_47_text.py::test_wood_hire_fraction_strictly_more_than_fifteen_days",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_articles_45_47_text.py::test_wood_hire_fraction_strictly_more_than_fifteen_days[16-136.64]",
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_articles_45_47_text.py::test_wood_exit_pays_served_twelfths",
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_articles_45_47_text.py::test_confirmed_probation_counts_in_christmas_twelfths"
       ],
@@ -3061,6 +3098,57 @@
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2024_advance_offsets_one_off_and_exit_keeps_entitlement"
       ],
       "remediation": "2024 renewal art. 44 PDF p. 7: \"L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024.\" EUR 65 each, apprentice EUR 45.50. Engine excludes the EUR 130 from TFR; hypothetical EUR 9.63 if included. 2024 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" Signed 15 March 2024 tables p. 2 repeat the instruction to deduct previously paid advances from the one-off up to the amount owed. The employer states EUR 25 already advanced through Employment.una_tantum_advance: April EUR 65 becomes EUR 40, while an April exit accelerates both installments, EUR 130 becoming EUR 105. The advances stop being paid in March 2024; no advance is inferred when none is stated. 2024 art. 44 p. 7: \"L'importo di \"una tantum\" sarà inoltre ridotto proporzionalmente per i casi di servizio militare, part-time, sospensioni per mancanza di lavoro concordate.\" The employer states covered months lost to these causes: seven of fourteen months lost reduce a EUR 65 installment to EUR 32.50."
+    },
+    {
+      "id": "una_tantum_2024_advance",
+      "institute": "una_tantum",
+      "variant": "year_2024_advance",
+      "source": {
+        "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+        "section": "Nuovo art. 44, PDF p. 7"
+      },
+      "discriminant": "year_2024_advance",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.una_tantum",
+      "calculation": "una_tantum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2024_advance_offsets_one_off_and_exit_keeps_entitlement"
+      ],
+      "remediation": "Art. 44 and signed 15 March tables p. 2: EUR 25 of employer-confirmed advance reduces an April EUR 65 installment to EUR 40; advances cease with March 2024 pay."
+    },
+    {
+      "id": "una_tantum_2024_exit",
+      "institute": "una_tantum",
+      "variant": "year_2024_exit",
+      "source": {
+        "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+        "section": "Nuovo art. 44, PDF p. 7"
+      },
+      "discriminant": "year_2024_exit",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.una_tantum",
+      "calculation": "una_tantum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2024_advance_offsets_one_off_and_exit_keeps_entitlement"
+      ],
+      "remediation": "Signed 15 March 2024 tables p. 2: dismissal or resignation accelerates both EUR 65 installments; with EUR 25 advanced the exit payment is EUR 105."
+    },
+    {
+      "id": "una_tantum_2024_tfr_exclusion",
+      "institute": "una_tantum",
+      "variant": "year_2024_tfr_exclusion",
+      "source": {
+        "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+        "section": "Nuovo art. 44, PDF p. 7"
+      },
+      "discriminant": "year_2024_tfr_exclusion",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.una_tantum",
+      "calculation": "una_tantum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2024_one_off_wood_and_stone"
+      ],
+      "remediation": "Signed 15 March 2024 tables p. 2: the one-off is excluded from TFR; EUR 130 would yield EUR 9.63 of TFR if included."
     },
     {
       "id": "union_dues_delegated_2022",
