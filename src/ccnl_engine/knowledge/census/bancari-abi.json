@@ -2792,11 +2792,13 @@
         "section": "Art. 117 comma 12"
       },
       "discriminant": "guard_rest_30",
-      "rule": "ccnl/bancari-abi:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 30% hourly premium plus compensatory rest for eligible day guards on their weekly rest day; test separate from ordinary rest-day premiums."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_guard_rest_semiholiday_text.py::test_day_guard_rest_day_receives_thirty_percent_and_compensatory_rest"
+      ],
+      "remediation": "Art. 117(12): the employer certifies daytime-guardian duty and actually granted compensatory rest; these facts are not checked."
     },
     {
       "id": "sunday_holiday_holiday_30",
@@ -2841,11 +2843,13 @@
         "section": "Art. 115 comma 6"
       },
       "discriminant": "semiholiday_extra_30",
-      "rule": "ccnl/bancari-abi:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay extra semiholiday work beyond 5 hours at hourly +30% for guardians/shift staff. Add variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_guard_rest_semiholiday_text.py::test_guard_extra_semiholiday_hours_are_paid_at_thirty_percent"
+      ],
+      "remediation": "Art. 115(6): employer certifies semiholiday and guardian or shift role; hours before the event must be stated and five-hour limit is not validated."
     },
     {
       "id": "sunday_holiday_sunday_nonrest_20",
