@@ -23,12 +23,22 @@ def test_two_unrested_hours_are_paid_in_the_following_december() -> None:
     """The ordinary hours cannot be monetised a year too early."""
     previous = LeaveBalance(LeaveBucket.BANCA_ORE, 2026, Decimal(24), Decimal(0))
     november = regular_period(
-        ccnl_id="tessile-smi", level_code="3", year=2027, month=11,
+        ccnl_id="tessile-smi",
+        level_code="3",
+        year=2027,
+        month=11,
         opening_state=fresh_tax_year(2027, leave_balances=(previous,)),
     )
     december = regular_period(
-        ccnl_id="tessile-smi", level_code="3", year=2027, month=12,
+        ccnl_id="tessile-smi",
+        level_code="3",
+        year=2027,
+        month=12,
         opening_state=fresh_tax_year(2027, leave_balances=(previous,)),
     )
-    assert [i.amount for i in november.pay_items if "leave_banca_ore" in i.item_id] == []
-    assert [i.amount for i in december.pay_items if "leave_banca_ore" in i.item_id] == [Decimal("21.96")]
+    assert [
+        i.amount for i in november.pay_items if "leave_banca_ore" in i.item_id
+    ] == []
+    assert [i.amount for i in december.pay_items if "leave_banca_ore" in i.item_id] == [
+        Decimal("21.96")
+    ]

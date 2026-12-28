@@ -30,17 +30,22 @@ def test_two_tiers_keep_their_own_premium_when_banked() -> None:
         month=3,
         events=(
             OvertimeEvent(
-                date(2026, 3, 10), Decimal(4), banked=True,
+                date(2026, 3, 10),
+                Decimal(4),
+                banked=True,
                 weekly_hours_before=Decimal(40),
             ),
             OvertimeEvent(
-                date(2026, 3, 11), Decimal(2), banked=True,
+                date(2026, 3, 11),
+                Decimal(2),
+                banked=True,
                 weekly_hours_before=Decimal(45),
             ),
         ),
     )
-    assert [
-        item.amount for item in result.pay_items if "_evt" in item.item_id
-    ] == [Decimal("15.00"), Decimal("9.64")]
+    assert [item.amount for item in result.pay_items if "_evt" in item.item_id] == [
+        Decimal("15.00"),
+        Decimal("9.64"),
+    ]
     (bank,) = (b for b in result.leave_balances if b.bucket is LeaveBucket.BANCA_ORE)
     assert bank.accrued == Decimal(6)
