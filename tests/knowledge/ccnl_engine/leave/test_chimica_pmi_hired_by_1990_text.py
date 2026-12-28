@@ -45,6 +45,7 @@ def _request(
             work_province=None,
             level_code=level,
             category=category,
+            full_time_week_days=None,
         ),
     )
 
