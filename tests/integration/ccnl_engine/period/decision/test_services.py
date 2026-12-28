@@ -208,7 +208,7 @@ class TestPermanentWorker:
         assert decision.inputs["irpef_gross"] == components["irpef_gross"]
         assert decision.inputs["work_deduction"] == components["work_deduction"]
         assert decision.inputs["decisions"] == (
-            "ulteriore_detrazione_lavoro,trattamento_integrativo"
+            "family_deductions,ulteriore_detrazione_lavoro,trattamento_integrativo"
         )
 
 

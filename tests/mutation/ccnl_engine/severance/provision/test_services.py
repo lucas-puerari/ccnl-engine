@@ -22,6 +22,7 @@ from ccnl_engine.employment.fact.inputs import (
 )
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.ledger.models import AccountKind
+from ccnl_engine.limitation.types import ResultTotal
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.services import (
@@ -122,14 +123,17 @@ def test_treasury_fund_takes_the_quota_net_of_the_deduction() -> None:
 
 
 def test_unknown_destination_posts_to_the_company_with_a_missing_fact() -> None:
-    """Not stated: the TFR stays in the company account, with a blocker."""
+    """Not stated: the TFR stays in the company account, with a blocker.
+
+    Only the cost of the employer depends on it, never the net pay.
+    """
     result = _run(_METALMECCANICO)
     assert _tfr(result).inputs["treasury_fund"] == "unknown"
     assert _tfr(result).inputs["account"] == AccountKind.TFR_ACCRUAL.value
     assert "tfr_treasury_fund_unknown" in _codes(result)
-    assert ("missing_fact", "tfr_treasury_fund") in {
-        (b.code.value, b.detail) for b in result.blockers
-    }
+    (blocker,) = (b for b in result.blockers if b.detail == "tfr_treasury_fund")
+    assert blocker.code.value == "missing_fact"
+    assert blocker.totals == {ResultTotal.EMPLOYER_COST}
 
 
 @pytest.mark.parametrize("contract", [_DOMESTIC, _PUBLIC])

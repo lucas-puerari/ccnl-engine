@@ -45,25 +45,27 @@ class _Irpef:
 
 #: Other income can only raise the reddito complessivo of L. 207/2024 art. 1
 #: c. 6, so it matters only while the ulteriore detrazione is due.
-ULTERIORE_INCOME_UNKNOWN = CalculationIssue(
-    code="ulteriore_income_unknown",
+#: The employer counts it only when the worker declares it.
+ULTERIORE_INCOME_UNDECLARED = CalculationIssue(
+    code="ulteriore_income_undeclared",
     capability="ulteriore_detrazione_lavoro",
     message=(
         "ulteriore_detrazione: the reddito complessivo of L. 207/2024 art. 1 "
-        "c. 6 includes the income beyond this employment, which the run does "
-        "not know: state it in PeriodInput.current_year (zero included); the "
-        "amount shown is computed on this employment alone"
+        "c. 6 includes the income beyond this employment and the worker "
+        "declared none: it is taken as zero (art. 23 cc. 2 and 4 DPR "
+        "600/1973); state it in PeriodInput.current_year once declared"
     ),
-    status=CalculationStatus.INCOMPLETE,
+    status=CalculationStatus.FINAL,
     fact="current_year",
+    blocks=False,
 )
 
 
 def ulteriore_issues(inp: _AmountsInput, irpef: _Irpef) -> tuple[CalculationIssue, ...]:
-    """Return the missing income beyond this employment of a due ulteriore.
+    """Return the notice of a due ulteriore on this employment alone.
 
     Returns:
-        :data:`ULTERIORE_INCOME_UNKNOWN` while the ulteriore detrazione is
+        :data:`ULTERIORE_INCOME_UNDECLARED` while the ulteriore detrazione is
         due and ``current_year`` of the tax year is not stated, else nothing.
     """
     due = any(
@@ -73,7 +75,7 @@ def ulteriore_issues(inp: _AmountsInput, irpef: _Irpef) -> tuple[CalculationIssu
     facts = inp.position.current_year
     if not due or (facts is not None and facts.tax_year == inp.rules.year):
         return ()
-    return (ULTERIORE_INCOME_UNKNOWN,)
+    return (ULTERIORE_INCOME_UNDECLARED,)
 
 
 #: D.L. 3/2020 art. 1 c. 1 names "articoli 12, 13, comma 1": whether the

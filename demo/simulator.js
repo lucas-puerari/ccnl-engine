@@ -545,7 +545,8 @@ const GAPS = [
   [b => b.feature === "family_deductions", "family"],
   [b => b.code === "requirement_unresolved" && b.feature?.startsWith("addizionale"), "residence"],
   [b => b.feature?.startsWith("addizionale"), "municipal_rates"],
-  [b => ["tfr_treasury_fund", "tfr_fund", "pension_fund"].includes(b.detail), "funds"],
+  [b => b.detail === "tfr_treasury_fund", "treasury"],
+  [b => ["tfr_fund", "pension_fund"].includes(b.detail), "funds"],
   [b => ["opening_state", "other_employers", "current_year", "employment_income"].includes(b.detail), "income"],
   [b => b.detail === "category", "category"],
   [b => ["seniority", "apprenticeship_months"].includes(b.detail), "seniority"],
@@ -567,7 +568,8 @@ function gapsOf(blockers) {
 function renderTrust(r) {
   document.getElementById("trust").classList.toggle("trust-payable", r.payability === "payable");
   document.getElementById("trust-payability").textContent = t(
-    r.payability === "payable" ? "trust.payable" : "trust.not_payable",
+    r.payability === "payable" ? "trust.payable"
+      : r.net_payable ? "trust.net_payable" : "trust.not_payable",
   );
   document.getElementById("trust-gaps").innerHTML =
     gapsOf(r.blockers).map(gap => `<li>${esc(t(`trust.gap.${gap}`))}</li>`).join("");

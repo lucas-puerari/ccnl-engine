@@ -286,6 +286,16 @@ at the weighted multiplier (`hour_tiers` in the decision):
   `SUNDAY` when Sunday is the rest day) can leave it out: the holiday work and
   the earlier overtime of the date are the whole day. The two are different
   hours: an hour stated in both events is paid its premium twice;
+- a yearly threshold (igiene ambientale: 13% on the first 75 hours of weekday
+  overtime, 20% up to 150, 33% beyond), a rate past a share of the annual
+  part-time hours and the yearly limits count the hours of the calendar year.
+  The engine keeps them for the months it closed (`ClosedMonth.extra_hours`) and
+  adds the earlier events of the run, so `yearly_overtime_hours_before`,
+  `supplementary_hours_before` and `annual_overtime_hours_before` can be left
+  out; the decision `year_hours_from_closed_months` gives the totals. State them
+  when a month of the year since the hire was closed elsewhere: a stated count
+  wins, and the next events of the run go on from it. The hours of a multi-week
+  programme and those of the 'quote esenti' are not counted: state them;
 - with both, an hour takes the higher of the two tiers it reached; a single
   band with a daily and a weekly threshold needs both.
 

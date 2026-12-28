@@ -64,7 +64,9 @@ class PeriodFacts:
             an operaio of the building CCNLs hired from 1 October 2025: in
             the fourth month, which pays the Prevedi contribution of the
             first three, and in the last month of an employment of up to
-            three.  ``None`` is unknown: a ``missing_fact`` blocker there.
+            three.  ``None`` reads the runs the engine closed, whose state
+            keeps their hours: a month it does not hold is a ``missing_fact``
+            blocker there.
         commission: Fixed part and averages of a worker paid by commission;
             ``None`` for any other.  State it in every run of whoever is
             paid by commission, zero included: a commission of an earlier

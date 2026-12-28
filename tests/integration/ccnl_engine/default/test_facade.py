@@ -83,10 +83,14 @@ _NAMING = [
 
 @pytest.mark.parametrize("case", _NAMING)
 def test_the_fact_a_default_blocks_on_is_required(case: object) -> None:
-    """The fact the default's blocker names is among the missing facts."""
+    """The fact the default's issue names is among the facts to state.
+
+    Missing when the issue blocks the run, assumed when it is a notice.
+    """
     engine = _ENGINE if case.engine is None else case.engine  # type: ignore[attr-defined]
     found = engine.required_facts(case.default)  # type: ignore[attr-defined]
-    assert case.names in _named(found)  # type: ignore[attr-defined]
+    noticed = {f.fact for f in found if f.enforcement is FactEnforcement.NOTICED}
+    assert case.names in _named(found) | noticed  # type: ignore[attr-defined]
 
 
 def test_a_period_asks_its_own_opening_state_once() -> None:
@@ -111,15 +115,12 @@ def test_filling_the_path_removes_the_fact() -> None:
     assert not [f for f in _ENGINE.required_facts(request) if f.status == "missing"]
 
 
-def test_a_period_asks_its_own_current_year_once() -> None:
-    """January without the current-year facts: the period's path, once.
-
-    The base of other employers (``InpsBaseYtd.other_employers``) is the
-    detail the current-year facts carry, asked beside them.
-    """
+def test_a_worker_who_declared_nothing_is_asked_nothing() -> None:
+    """January without the current-year facts is payable, with notices."""
     request = replace(period(commercio_l4(), 1), current_year=None)
-    missing = [
-        f.field for f in _ENGINE.required_facts(request) if f.status == "missing"
-    ]
+    facts = {f.field: f.status for f in _ENGINE.required_facts(request)}
 
-    assert missing == ["PeriodInput.current_year", "InpsBaseYtd.other_employers"]
+    assert facts["PeriodInput.current_year"] == "assumed"
+    assert facts["InpsBaseYtd.other_employers"] == "assumed"
+    assert "missing" not in facts.values()
+    assert _ENGINE.calculate_period(request).is_payable

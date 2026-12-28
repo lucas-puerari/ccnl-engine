@@ -24,9 +24,9 @@ class FiscalPosition:
     Attributes:
         regione: Region code of the domicilio fiscale, ``None`` when unknown.
         comune_belfiore: Belfiore code of the comune, ``None`` when unknown.
-        family_composition: Dependents, ``None`` when not stated.
+        family_composition: Dependents, ``None`` when the worker declared none.
         current_year: Income of the tax year beyond this employment, ``None``
-            when not known.
+            when the worker declared none.
     """
 
     regione: str | None = None

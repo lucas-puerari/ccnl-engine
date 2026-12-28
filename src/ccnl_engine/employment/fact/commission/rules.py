@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from itertools import starmap
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
@@ -16,6 +15,7 @@ from ccnl_engine.event.facade import LeaveTakenEvent, NightShiftEvent, OvertimeE
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
+from ccnl_engine.variable_pay.commission.history.rules import unknown_months
 from ccnl_engine.variable_pay.commission.window.rules import (
     Window,
     commission_worker,
@@ -26,10 +26,11 @@ from ccnl_engine.variable_pay.commission.window.rules import (
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
+    from datetime import date
 
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["commission_issues"]
+__all__ = ["averages_read", "commission_issues"]
 
 #: Each window, the capability of its institute and how a message names it.
 _INSTITUTES = {
@@ -88,20 +89,39 @@ def _windows(ctx: RunContext) -> Iterator[Window]:
         yield Window.OTHER
 
 
+def averages_read(ctx: RunContext) -> dict[str, list[Window]]:
+    """Return the averages the institutes of the run read.
+
+    Returns:
+        By field of ``CommissionFacts``, the windows that read it; empty for a
+        worker without commissions.
+    """
+    read: dict[str, list[Window]] = {}
+    for window in dict.fromkeys(_windows(ctx)):
+        name = field_of(ctx.contract.ccnl, ctx.request, window)
+        if name is not None:
+            read.setdefault(name, []).append(window)
+    return read
+
+
 def commission_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
     """Return the missing averages of a worker paid by commission.
 
     Returns:
-        One blocker per field the institutes of the run read and the caller
-        does not state, naming them; empty for a worker without commissions.
+        One blocker per field the institutes of the run read that neither the
+        caller nor the closed months give, naming them; empty for a worker
+        without commissions.
     """
     ccnl, request = ctx.contract.ccnl, ctx.request
-    missing: dict[str, list[Window]] = {}
-    for window in dict.fromkeys(_windows(ctx)):
-        name = field_of(ccnl, request, window)
-        if name is not None and window_amount(ccnl, request, window) is None:
-            missing.setdefault(name, []).append(window)
-    issues = tuple(starmap(_issue, missing.items()))
+    missing = {
+        name: windows
+        for name, windows in averages_read(ctx).items()
+        if window_amount(ccnl, request, windows[0]) is None
+    }
+    issues = tuple(
+        _issue(name, windows, unknown_months(request, name))
+        for name, windows in missing.items()
+    )
     if Window.OTHER.value not in missing and _tfr_unknown(ctx):
         return (*issues, _tfr_issue())
     return issues
@@ -138,13 +158,18 @@ def _tfr_issue() -> CalculationIssue:
     )
 
 
-def _issue(name: str, windows: list[Window]) -> CalculationIssue:
+def _issue(
+    name: str, windows: list[Window], unknown: tuple[date, ...]
+) -> CalculationIssue:
     """Return the blocker of the unstated ``name`` the ``windows`` read.
+
+    ``unknown`` are the months of the average the state does not hold.
 
     Returns:
         A missing-fact issue: the run pays the institutes without commissions.
     """
     institutes = ", ".join(_INSTITUTES[w][1] for w in windows)
+    months = ", ".join(f"{month:%Y-%m}" for month in unknown)
     return CalculationIssue(
         code=f"commission_{name}_unknown",
         capability=_INSTITUTES[windows[0]][0],
@@ -152,6 +177,7 @@ def _issue(name: str, windows: list[Window]) -> CalculationIssue:
             f"the worker is paid by commission and the {institutes} hold their "
             "average, which is not stated: the run pays the fixed part only; state "
             f"CommissionFacts.{name}, zero for none"
+            f"{f' (months not closed here: {months})' if months else ''}"
         ),
         status=CalculationStatus.INCOMPLETE,
         fact=name,

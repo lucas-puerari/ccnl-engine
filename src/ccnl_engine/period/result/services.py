@@ -13,6 +13,7 @@ from ccnl_engine.assurance.rule_source.services import (
 )
 from ccnl_engine.assurance.ruleset.services import run_rulesets
 from ccnl_engine.balance.closing.services import RunOutcome, closing_state
+from ccnl_engine.balance.competence.month.rules import joined_months
 from ccnl_engine.capability.registry.services import capability_report, case_facts
 from ccnl_engine.compensation.entry.absences import entry_absences
 from ccnl_engine.compensation.home_work.validators import home_work_issues
@@ -46,6 +47,7 @@ from ccnl_engine.extra_month.insurer.services import recorded_ratei
 from ccnl_engine.extra_month.liquidation.services import settlement_issues
 from ccnl_engine.extra_month.progress.services import run_extra_month_progress
 from ccnl_engine.fund.contractual.deferral.rules import deferral_issue
+from ccnl_engine.fund.contractual.deferral.services import waiting_months
 from ccnl_engine.fund.health.run import run_funds
 from ccnl_engine.fund.solidarity.coverage import solidarity_coverage_issue
 from ccnl_engine.ledger.models import AccountKind
@@ -59,7 +61,9 @@ from ccnl_engine.seniority.promotion.services import seniority_issues
 from ccnl_engine.severance.revaluation.services import tfr_revaluation_issues
 from ccnl_engine.termination.notice.deferral.rules import notice_spans
 from ccnl_engine.variable_pay.benefit.results import BenefitBreakdown
+from ccnl_engine.variable_pay.commission.history.services import commission_months
 from ccnl_engine.withholding.cap.services import run_net
+from ccnl_engine.working_time.overtime.year.services import extra_hour_months
 
 if TYPE_CHECKING:
     from ccnl_engine.balance.models import PeriodState
@@ -118,6 +122,9 @@ def _closing(
             windows=recorded_ratei(ctx, run_windows(ctx), events.totals.insurer_ratei),
             notice_spans=notice_spans(ctx),
             tfr_advances=events.totals.tfr_advances,
+            closed_months=joined_months(
+                waiting_months(ctx), commission_months(ctx), extra_hour_months(ctx)
+            ),
         ),
     )
 

@@ -11,6 +11,7 @@ import pytest
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.facade import AbsenceEvent, BonusEvent, WorkEvent
+from ccnl_engine.inputs import FamilyComposition
 from ccnl_engine.period.inputs import PeriodFacts
 from ccnl_engine.period.services import bundled_policies, bundled_repository
 from ccnl_engine.year.competence.services import (
@@ -187,7 +188,9 @@ class TestSurtaxStatus:
                 _CCNL,
                 _LEVEL,
                 employer=replace(EMPLOYER_50, contractual_funds=frozenset()),
-                facts=PeriodFacts(comune_belfiore="Z999"),
+                facts=PeriodFacts(
+                    comune_belfiore="Z999", family_composition=FamilyComposition()
+                ),
                 opening_state=fresh_tax_year(_YEAR, leave_balances=()),
                 current_year=employment_only(_YEAR),
             ),

@@ -17,14 +17,19 @@ class CommissionFacts:
     """What a run of a worker paid by commission needs beyond the month's sales.
 
     State the object in every run of a worker paid by commission, with zero
-    for an average there is not: a commission of an earlier month is not seen,
-    and a run without the object and without commissions of its own pays the
-    institutes on the fixed pay alone, with no warning.  Stating it says the
-    worker is paid by commission.  Each average is
-    a monthly amount named by the window its clause counts on, and one never
-    stands in for another: a run that needs an average not stated pays the
-    fixed part only and has a ``missing_fact`` blocker naming the field.  Zero
-    states that there is none.
+    for an average there is not: a run without the object and without commissions
+    of its own pays the institutes on the fixed pay alone, with no warning.
+    Stating it says the worker is paid by commission.  Each average is a
+    monthly amount named by the window its clause counts on, and one never
+    stands in for another.
+
+    Left ``None``, the averages of the twelve months, of the half-year and of
+    the year of a tredicesima are those of the months the engine closed, on a
+    CCNL whose ``commission_pay`` names them, with an
+    ``averaged_on_closed_months`` decision.  A run that needs an average
+    neither stated nor known pays the fixed part only and has a
+    ``missing_fact`` blocker naming the field and the months not closed here.
+    Zero states that there is none.
 
     Attributes:
         fixed_part: Monthly fixed part, full time, agreed in writing

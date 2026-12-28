@@ -141,10 +141,9 @@ FACT_DEFAULTS: Mapping[str, FieldDefault] = {
     "InpsBaseYtd.other_employers": requires_fact(
         "inps_employee",
         "other_employers",
-        _REPORTED,
-        "unknown base of other employments: a run whose INPS rules carry a "
-        "massimale the worker may be subject to or a 1% threshold has a "
-        "missing_fact other_employers blocker; 0 states none",
+        FactEnforcement.NOTICED,
+        "the worker declared no other employment of the year (INPS circ. "
+        "48/2024): its base is taken as zero, with a notice where it counts",
     ),
     "InpsBaseYtd.additional_ivs": absence_is_fact(
         "this employment withheld no additional 1% IVS in the competence year"

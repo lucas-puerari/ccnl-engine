@@ -22,9 +22,15 @@ from ccnl_engine import (
     PeriodResult,
 )
 from ccnl_engine.events import FringeEvent, WelfareEvent
-from ccnl_engine.inputs import FamilyComposition, PeriodState, Permanent
+from ccnl_engine.inputs import (
+    DependentRelationship,
+    FamilyComposition,
+    PeriodState,
+    Permanent,
+)
 from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.pay_item.facade import FringeBenefitItem
+from tests.integration.ccnl_engine.family.builders import declared_dependent
 
 _ENGINE = PayrollEngine.bundled()
 
@@ -81,10 +87,28 @@ def test_a_fringe_above_the_threshold_taxes_the_year() -> None:
     assert (fringe.value, fringe.taxed) == (Decimal(1200), Decimal(1200))
 
 
-def test_a_fringe_without_the_family_names_the_fact() -> None:
-    """Children unknown: the threshold is undetermined, an issue says so."""
+def test_a_fringe_with_a_child_of_unknown_income_names_the_fact() -> None:
+    """1,500.00, a child whose income is not stated: the issue names it."""
+    child = declared_dependent(
+        DependentRelationship.CHILD, birth_date=date(2010, 5, 1), own_income=None
+    )
+    march = _run(
+        3, _fringe(3, "1500.00"), family=FamilyComposition(dependents=(child,))
+    )
+    (issue,) = (i for i in march.issues if i.capability == "fringe_benefit")
+    assert (issue.code, issue.fact) == ("fringe_threshold_undetermined", "own_income")
+    assert issue.blocks
+
+
+def test_a_fringe_without_a_declared_family_takes_the_ordinary_threshold() -> None:
+    """1,500.00 against 1,000: taxed whole, no issue of the fringe."""
     march = _run(3, _fringe(3, "1500.00"))
-    assert any(i.capability == "fringe_benefit" for i in march.issues)
+    (item,) = (i for i in march.pay_items if isinstance(i, FringeBenefitItem))
+    assert (item.threshold_annual, item.taxable_amount) == (
+        Decimal(1000),
+        Decimal(1500),
+    )
+    assert not [i for i in march.issues if i.capability == "fringe_benefit"]
 
 
 def test_a_welfare_benefit_is_one_item_and_its_entry() -> None:

@@ -39,7 +39,9 @@ trattamento integrativo in [Tax credits](tax-credits.md).
    is the reddito complessivo: this employment plus what `current_year`
    states beyond it, with the exempt share of the impatriati and researcher
    regimes (c. 9). While it is due, a run without `current_year` of its tax
-   year has the issue `ulteriore_income_unknown` (`fact="current_year"`).
+   year takes the other income as zero, with the notice
+   `ulteriore_income_undeclared` (see
+   [What the worker did not declare](fiscal-adjustments.md#what-the-worker-did-not-declare)).
 5. **IRPEF net** = IRPEF gross − work income deduction − ulteriore detrazione
    − family deductions + clawback sterilisation (floored at 0). Art. 15
    deductions supplied for the conguaglio are applied there. See
