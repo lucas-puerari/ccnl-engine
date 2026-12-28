@@ -1,0 +1,39 @@
+"""2024 renewal, new violence-leave article, PDF p. 3.
+
+The 2022 renewal left two months unpaid. The signed 2024 wording pays both
+additional months at 30% of the contractual minimum, with no deferred accrual.
+For wood D in October 2026: 1674.71 x 30% = EUR 502.41.
+"""
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.events import GenderViolenceLeaveEvent
+from ccnl_engine.inputs import WorkerCategory
+from tests.knowledge.ccnl_engine.turismo_cases import run
+
+pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
+
+
+@pytest.mark.parametrize("month", [10, 11])
+def test_two_additional_months_pay_thirty_percent_of_the_table(month: int) -> None:
+    """Both added months are at 30%, not the unpaid 2022 wording."""
+    days = tuple(
+        date(2026, m, day)
+        for m in range(10, month + 1)
+        for day in range(1, 32 if m == 10 else 31)
+        if date(2026, m, day).weekday() < 5
+    )
+    result = run(
+        "regular",
+        month,
+        ccnl="legno-lapidei-artigianato-confartigianato",
+        events=(GenderViolenceLeaveEvent(days=days, days_taken_before=Decimal(90)),),
+        employment={"level_code": "D", "category": WorkerCategory.IMPIEGATO},
+    )
+    paid = [
+        item.amount for item in result.pay_items if item.item_id.endswith("_evt0_own")
+    ]
+    assert paid == [Decimal("502.41")]

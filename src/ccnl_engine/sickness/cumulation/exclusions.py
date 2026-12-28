@@ -26,6 +26,7 @@ the months of full pay and past the comporto (``therapy_in_full``).
 from __future__ import annotations
 
 from datetime import date, timedelta
+from itertools import islice
 from typing import TYPE_CHECKING, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -33,7 +34,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable
+    from collections.abc import Callable, Iterable, Iterator
 
     from ccnl_engine.sickness.models import SicknessEpisode
 
@@ -120,8 +121,10 @@ def excluded_days(
             for d in episode.excluded_comporto_days or ()
             if first <= d <= last
         )
-    serious = [d for d in _serious_days(ordered, first, last, other) if d not in left]
-    left.update(serious[: other.serious_max_days])
+    # Only the days up to the maximum are read: a long illness counts its
+    # window again for every day of every month.
+    serious = (d for d in _serious_days(ordered, first, last, other) if d not in left)
+    left.update(list(islice(serious, other.serious_max_days)))
     return _counted(left, days)
 
 
@@ -140,18 +143,18 @@ def _stay_days(episodes: list[SicknessEpisode], first: date, last: date) -> list
 
 def _serious_days(
     episodes: list[SicknessEpisode], first: date, last: date, other: CountExclusions
-) -> list[date]:
+) -> Iterator[date]:
     after = other.serious_after_days
     if after is None:
-        return []
-    return [
+        return iter(())
+    return (
         d
         for episode in episodes
         if (other.any_illness or episode.serious_illness)
         and (episode.ended_on - episode.started_on).days + 1 > after
         for d in _days(max(episode.started_on, first), min(episode.ended_on, last))
-    ]
+    )
 
 
-def _days(start: date, end: date) -> list[date]:
-    return [start + timedelta(days=i) for i in range((end - start).days + 1)]
+def _days(start: date, end: date) -> Iterator[date]:
+    return (start + timedelta(days=i) for i in range((end - start).days + 1))

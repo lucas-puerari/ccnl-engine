@@ -16,6 +16,8 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.presence.rules import ferie_day_rate
+from ccnl_engine.leave.inputs import LeaveTakenEvent
+from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.variable_pay.commission.rules import (
     extra_month_commission,
@@ -116,6 +118,19 @@ def absence_pay(
     paid = diaria.absence_pay(chain, ccnl, request, competence)
     holidays = repo.load_national_holidays().in_year(competence.year)
     paid = with_days_off(paid, ccnl, request, competence, month, holidays)
+    rest = (
+        event
+        for event in request.events
+        if isinstance(event, LeaveTakenEvent)
+        and event.bucket in {LeaveBucket.FERIE, LeaveBucket.ROL}
+    )
+    rules = ccnl.work_rules
+    if rules is not None and rules.shift_premiums_on_leave is not None:
+        average = monthly_shift_average(ccnl, request)
+        if average:
+            paid = with_shift_average(
+                paid, day_off_pay(ccnl, request, competence, average, rest), ccnl
+            )
     return with_commission(paid, leave_commission(ccnl, request, competence))
 
 

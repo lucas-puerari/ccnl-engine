@@ -72,9 +72,22 @@ def own_parameters(
         "additional_months": rules.additional_months,
         "accrual_rule": rules.accrual_rule,
         "holiday_bonus": rules.holiday_bonus,
+        "home_work": rules.home_work,
+        "hardship": rules.hardship,
     }
+    seniority = (
+        {
+            "seniority_increments": parameters.seniority_increments.model_copy(
+                update={"on_promotion": rules.seniority_on_promotion}
+            )
+        }
+        if rules.seniority_on_promotion is not None
+        and parameters.seniority_increments is not None
+        else {}
+    )
     return {
         **{k: v for k, v in own.items() if v is not None},
+        **seniority,
         **ratei_update(
             rules.accrual_rule or parameters.accrual_rule, rules.accrual_by_hour
         ),
@@ -102,6 +115,9 @@ def own_work_rules(
     own = {
         "sickness_rules": rules.sickness_rules,
         "sickness_rules_by_category": rules.sickness_rules_by_category or None,
+        "apprentice_sickness_rules_by_category": (
+            rules.apprentice_sickness_rules_by_category or None
+        ),
         "injury_rules_by_category": rules.injury_rules_by_category or None,
         "sunday_holidays": rules.sunday_holidays,
         "travel_allowance": rules.travel_allowance,

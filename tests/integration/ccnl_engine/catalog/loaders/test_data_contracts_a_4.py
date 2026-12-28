@@ -85,13 +85,13 @@ class TestLoadLegnoLapideiArtigianatoConfartigianato:
         ccnl = load_ccnl("legno-lapidei-artigianato-confartigianato")
         assert ccnl.parameters.hourly_divisor.periods[0].value == Decimal(174)
 
-    def test_legno_lapidei_artigianato_confartigianato_no_fixed_allowances(
+    def test_legno_lapidei_artigianato_confartigianato_only_cash_allowance(
         self,
     ) -> None:
-        """All levels have no fixed allowances (conglobated model)."""
+        """The only allowance is the one of who handles cash (conglobated model)."""
         ccnl = load_ccnl("legno-lapidei-artigianato-confartigianato")
-        for lv in ccnl.levels:
-            assert lv.fixed_allowances == ()
+        codes = {a.code for lv in ccnl.levels for a in lv.fixed_allowances}
+        assert codes == {"maneggio_denaro"}
 
     def test_legno_lapidei_artigianato_confartigianato_tax_sector(self) -> None:
         """Contract declares ARTIGIANATO tax sector."""

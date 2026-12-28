@@ -13,9 +13,13 @@ of the employer part.
   1.30% of the TFR pay; 10.33 EUR of the worker.  Level AE1, 1230.69 + 512.16
   + 10.33 = 1753.18: 40.32, 22.79, 4.03; with the fee 33.12 of the worker.
   2027, 1853.18: 44.48, 24.09, 4.45.
-- Gomma plastica, Titolo III (renewal 2026-2028, p. 12): 1.56% each, 1.78% of
-  the employer from 2027; 3.62 EUR of the worker.  Level D, 2162.08: 33.73,
-  33.73, 3.37; with the fee 37.35 of the worker; 2027 38.49, 33.73, 3.85.
+- Gomma plastica, 2020 Titolo III p. 13: «€ 3,62 per ciascun dipendente in
+  forza a carico delle aziende ... che non abbiano già provveduto» and «€ 3,62
+  a carico di ciascun lavoratore ... al momento dell'iscrizione». Renewal
+  2026-2028 p. 12: 1.56% each, employer 1.78% from 2027. Level D, 2162.08:
+  minimum 2162.08 plus 42 substitute = 2204.08: 34.38 each and 3.44
+  solidarity; with the fee 38.00 each, 3.80 solidarity. 2027 includes
+  the same substitute in the contribution base.
 - Autoferrotranvieri: 2% each, 5.16 EUR each to Priamo (nota informativa,
   p. 9), and 81.60 / 12 = 6.80 a month of the contractual contribution.
   Parameter 158, 1735.35: 34.71 + 6.80 = 41.51, 34.71, 4.15; with the fee
@@ -109,17 +113,18 @@ def test_arco_on_the_wood_industry_in_2027() -> None:
 
 @pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 def test_fondo_gomma_plastica() -> None:
-    """Joined in April: 3.62 EUR of the worker in May, none in July."""
-    joined = date(2026, 4, 10)
-    assert posted(member_run(*_GOMMA, 5, joined)) == shares("33.73", "37.35", "3.37")
-    assert posted(member_run(*_GOMMA, 7, joined)) == shares("33.73", "33.73", "3.37")
+    """Joined in March: 3.62 EUR from each party then, not in May or July."""
+    joined = date(2026, 3, 10)
+    assert posted(member_run(*_GOMMA, 3, joined)) == shares("38.00", "38.00", "3.80")
+    assert posted(member_run(*_GOMMA, 5, joined)) == shares("34.38", "34.38", "3.44")
+    assert posted(member_run(*_GOMMA, 7, joined)) == shares("34.38", "34.38", "3.44")
 
 
 @pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 def test_fondo_gomma_plastica_in_2027() -> None:
     """1.78% of the employer on the pay of February 2027."""
     february = member_run(*_GOMMA, 2, _JOINED, year=2027)
-    assert posted(february) == shares("38.49", "33.73", "3.85")
+    assert posted(february) == shares("39.23", "34.38", "3.92")
 
 
 @pytest.mark.census("autoferrotranvieri-internavigatori")

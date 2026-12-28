@@ -176,7 +176,11 @@ def build_spec(path: Path) -> ExampleSpec:
     """
     data = _read_json(path)
     meta = data.get("meta", {})
-    levels = [lv for lv in data.get("levels", []) if not lv.get("subsectors")]
+    levels = [
+        lv
+        for lv in data.get("levels", [])
+        if not lv.get("subsectors") or lv.get("default_subsector")
+    ]
     if not levels:
         msg = f"{path.name} has no level"
         raise ValueError(msg)

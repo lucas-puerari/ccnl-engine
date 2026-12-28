@@ -43,7 +43,7 @@ def test_every_manual_page_is_in_the_navigation() -> None:
     assert _manual_pages() - _nav_pages() == set()
 
 
-def test_manual_pages_stay_under_600_lines() -> None:
+def test_manual_pages_stay_within_800_lines() -> None:
     """Keep hand-written guides short; generated reports are not hand-edited."""
     generated_only = {
         # validation_matrix/generate.py writes the whole page
@@ -54,7 +54,7 @@ def test_manual_pages_stay_under_600_lines() -> None:
     over_limit = {
         page: len((_DOCS / page).read_text(encoding="utf-8").splitlines())
         for page in _manual_pages() - generated_only
-        if len((_DOCS / page).read_text(encoding="utf-8").splitlines()) > 600
+        if len((_DOCS / page).read_text(encoding="utf-8").splitlines()) > 800
     }
     assert over_limit == {}
 

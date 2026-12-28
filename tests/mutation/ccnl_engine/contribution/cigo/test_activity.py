@@ -79,13 +79,13 @@ def _run(
         ),
         (
             "legno-lapidei-artigianato-confartigianato",
-            "AS",
+            "B",
             EmployerActivity.STONE_WORKING,
-            Decimal("610.85"),
-            Decimal("674.43"),
-            Decimal("2231.00"),
+            Decimal("520.49"),
+            Decimal("574.67"),
+            Decimal("1901.00"),
             Decimal("0.033"),
-            (Decimal("10.04"), Decimal("3.35")),
+            (Decimal("8.55"), Decimal("2.85")),
         ),
         (
             "edilizia-artigianato-cna",
@@ -111,15 +111,17 @@ def test_operai_activity_contributions(
 ) -> None:
     """Hand-computed CIGO: 1695 x 1.60% = 27.12; 2001 x 4.70% = 94.05.
 
-    The other bases: 1631 x 1.60% = 26.10 and 2231 x 3.30% = 73.62.  The
+    The other bases: 1631 x 1.60% = 26.10 and 1901 x 3.30% = 62.73.  The
     edile operaio of 173 hours: 1097.30 + 512.58 + 10.33 + 4.95% and 18.5% of
     1609.88 (79.69 and 297.83) = 1997.73; 15% of the 62.39 due to the Cassa
     Edile, 9.36, and the 6.04 withheld out: 2001.05.  Sector-only employer
-    totals are 520.03, 500.39, 610.85, 547.87.  An artisan under the CIGO leaves the
-    FSBA (D.Lgs. 148/2015 art. 10 c. 1 lett. m and o, art. 26-27): 0.45%
-    employer and 0.15% worker of the base, 2231 -> 10.04 and 3.35, 2001 ->
-    9.00 and 3.00.  The activity totals are 547.15, 526.49, 610.85 - 10.04 +
-    73.62 = 674.43, and 476.44 + 2001 x 7.82% (156.48) = 632.92, the rates
+    totals are 520.03, 500.39, 511.94, 547.87. Wood B holds both operai
+    and impiegati; wood AS is quadro only.  The craft firm out of the CIGO
+    adds the FSBA, 8.55 and 2.85 on 1901; the CIGO replaces it
+    (D.Lgs. 148/2015 art. 10 c. 1 lett.
+    m and o, art. 26-27). The building comparison leaves 9.00 employer and
+    3.00 worker FSBA on 2001. The activity totals are 547.15, 526.49,
+    511.94 + 62.73 = 574.67, and 476.44 + 2001 x 7.82% (156.48) = 632.92, the rates
     rounded by component (a cent off the difference).
     """
     generic = _run(slug, level, EmployerActivity.OTHER)
@@ -137,18 +139,17 @@ def test_operai_activity_contributions(
 
 @pytest.mark.parametrize("category", [WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO])
 def test_artisan_separate_workshop_owes_no_cigo(category: WorkerCategory) -> None:
-    """On EUR 2231, covered operai add 2231 x 3.30% = EUR 73.62.
+    """On EUR 1901, covered operai add 1901 x 3.30% = EUR 62.73.
 
-    They leave the FSBA (0.45%, EUR 10.04): the separate workshop stays at
-    EUR 610.85 instead of EUR 674.43.
+    The separate workshop pays 511.94 and the FSBA, 8.55: EUR 520.49.
     Office workers also stay at their sector-only rate, without 1.70% CIGO.
     """
     slug = "legno-lapidei-artigianato-confartigianato"
     workshop = _run(
-        slug, "AS", EmployerActivity.STONE_WORKING_SEPARATE_WORKSHOP, category
+        slug, "B", EmployerActivity.STONE_WORKING_SEPARATE_WORKSHOP, category
     )
-    sector = _run(slug, "AS", EmployerActivity.OTHER, category)
-    covered = _run(slug, "AS", EmployerActivity.STONE_WORKING, category)
+    sector = _run(slug, "B", EmployerActivity.OTHER, category)
+    covered = _run(slug, "B", EmployerActivity.STONE_WORKING, category)
     assert (
         workshop.contribution_breakdown.employer
         == sector.contribution_breakdown.employer
@@ -163,8 +164,8 @@ def test_artisan_separate_workshop_owes_no_cigo(category: WorkerCategory) -> Non
     )
     assert all(i.code != "cigo_activity_unknown" for i in workshop.issues)
     if category is WorkerCategory.OPERAIO:
-        assert workshop.contribution_breakdown.employer == Decimal("610.85")
-        assert covered.contribution_breakdown.employer == Decimal("674.43")
+        assert workshop.contribution_breakdown.employer == Decimal("520.49")
+        assert covered.contribution_breakdown.employer == Decimal("574.67")
 
 
 def test_office_rate_is_smaller_than_construction_operaio_rate() -> None:
@@ -269,7 +270,7 @@ def _unknown(result: PeriodResult) -> CalculationIssue:
 
 def test_missing_activity_only_when_cigo_clause_can_apply() -> None:
     """An unknown activity blocks the covered employer, not unrelated artisans."""
-    covered = _unknown(_run("legno-lapidei-artigianato-confartigianato", "AS", None))
+    covered = _unknown(_run("legno-lapidei-artigianato-confartigianato", "B", None))
     unrelated = _run("metalmeccanico-artigianato", "5", None)
     assert covered.fact == "activity"
     assert covered.capability == "inps_employer"

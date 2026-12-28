@@ -30,9 +30,16 @@ def levels_for(levels: Iterable[Level], subsector: str | None) -> tuple[Level, .
 
     Returns:
         The levels of every sub-sector and, when ``subsector`` is stated,
-        those that exist only for it, in their original order.
+        those that exist only for it, in their original order; with none
+        stated, also those that name their own (``Level.default_subsector``).
     """
-    return tuple(lv for lv in levels if not lv.subsectors or subsector in lv.subsectors)
+    return tuple(
+        lv
+        for lv in levels
+        if not lv.subsectors
+        or subsector in lv.subsectors
+        or (subsector is None and lv.default_subsector is not None)
+    )
 
 
 def level_below(

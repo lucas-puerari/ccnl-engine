@@ -1,7 +1,6 @@
 """Resolution of the context of one run from its request.
 
-The loads and resolutions run in a fixed order, so that when several inputs
-are invalid the same error is raised first on every call.
+Loads run in a fixed order for deterministic input errors.
 """
 
 from __future__ import annotations
@@ -42,6 +41,7 @@ from ccnl_engine.period.context.request.duties.services import (
     pay_stated_hours,
     with_level_hours,
 )
+from ccnl_engine.period.context.request.material.services import with_level_material
 from ccnl_engine.period.context.request.month.services import month_chains
 from ccnl_engine.period.context.request.net_cap.services import net_capped
 from ccnl_engine.period.context.request.qualified.services import qualified_chain
@@ -70,7 +70,7 @@ __all__ = ["build_context"]
 def _completed_request(
     request: PeriodCalculationRequest, contract: RunContract
 ) -> tuple[PeriodCalculationRequest, RunContract, Apprentice | None]:
-    """Convert completed training to qualified employment for all run stages.
+    """Convert completed training to qualified employment.
 
     Returns:
         The effective request, the contract whose increments leave out the
@@ -93,7 +93,7 @@ def _completed_request(
 def _with_training_frozen(
     contract: RunContract, hired_on: date | None, end: date | None
 ) -> RunContract:
-    """Leave the months of training that mature no increment out of them.
+    """Freeze training months outside increment accrual.
 
     Returns:
         ``contract`` with the rules of :func:`frozen_training`, or itself.
@@ -108,10 +108,7 @@ def _with_training_frozen(
 
 
 def _remember_completion(ctx: RunContext, completed: Apprentice | None) -> RunContext:
-    """Keep the original contract for the decision and the contributions.
-
-    The apprentice rates continue for twelve months after the training
-    (:func:`~ccnl_engine.apprenticeship.completion.contribution_contract`).
+    """Keep apprentice decisions and twelve months of post-training rates.
 
     Returns:
         The context with the original apprentice when training has ended.
@@ -160,6 +157,7 @@ def build_context(
         The run context.
     """
     request = on_term_level(request, resolve_ccnl(repo, request.ccnl_id))
+    request, defaulted_subsector = with_level_material(request, repo)
     contract = with_premiums(load_contract(request, repo), request, repo)
     worker_category = resolve_worker_category(
         contract.ccnl, contract.level, request.category
@@ -265,6 +263,7 @@ def build_context(
         _remember_completion(
             RunContext(
                 request=request,
+                defaulted_subsector=defaulted_subsector,
                 repo=repo,
                 resolver=resolver,
                 contract=contract,

@@ -38,6 +38,8 @@ class OvertimeBank(BaseModel):
             retribuzione al 31 dicembre dell'anno di maturazione").
         in_tfr: Whether the hours paid enter the TFR base, as the overtime
             of the CCNL does; ``None`` follows the policy of the pay item.
+        tier_bonus: When present, credit each hour at its paid overtime tier
+            times (1 + tier_bonus), instead of the flat kind credit.
         hours_credited: Hours one banked hour adds to the account, by kind of
             overtime, for a CCNL that turns the premium into rest too (Pulizia
             artigianato art. 28: "la traduzione in termini di quantità oraria
@@ -53,6 +55,7 @@ class OvertimeBank(BaseModel):
     carry_years: int = Field(default=0, ge=0, le=1)
     year_end_pay: bool = False
     in_tfr: bool | None = None
+    tier_bonus: Annotated[Decimal, Field(ge=0)] | None = None
     hours_credited: dict[OvertimeKind, Annotated[Decimal, Field(ge=1)]] = Field(
         default_factory=dict
     )

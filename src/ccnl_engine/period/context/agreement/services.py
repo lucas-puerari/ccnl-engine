@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date
 from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.cohort.rules import with_cohorts
@@ -10,6 +11,7 @@ from ccnl_engine.catalog.level.rules import level_in_force
 from ccnl_engine.catalog.services import resolve_ccnl
 from ccnl_engine.compensation.category_months.rules import with_category_months
 from ccnl_engine.compensation.entry.absences import known_absences
+from ccnl_engine.compensation.entry.role.rules import with_role_transitions
 from ccnl_engine.compensation.entry.step.rules import category_step
 from ccnl_engine.compensation.entry.term.comporto.rules import with_term_comporto
 from ccnl_engine.compensation.entry.transition import require_effective_salary
@@ -151,7 +153,11 @@ def load_contract(
     ccnl = with_term_comporto(
         with_cohorts(ccnl, request, period_id), request.contract_type
     )
-    ccnl = with_worker_pay(ccnl, request, _category(ccnl, request))
+    ccnl = with_role_transitions(
+        with_worker_pay(ccnl, request, _category(ccnl, request)),
+        request,
+        date(period_id.year, period_id.month, 1),
+    )
     try:
         selected_level = ccnl.level_by_code(request.level_code)
     except ValueError:

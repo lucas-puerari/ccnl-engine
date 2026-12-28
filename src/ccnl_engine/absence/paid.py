@@ -65,6 +65,8 @@ class AbsenceReason(BaseModel):
             institute, the ratei and the ferie among them.
         tfr_accrues: Whether the TFR accrues all the same, on the pay the
             days deduct.
+        retains_seniority: Whether unpaid leave excludes the extra-month and
+            ferie accrual but preserves seniority for the other institutes.
         categories: The worker categories the shares are for; empty for all.
         longest_days: Calendar days of one absence the shares cover, when the
             clause pays the first ones alone.
@@ -79,6 +81,7 @@ class AbsenceReason(BaseModel):
     shares: tuple[PaidShare, ...] = ()
     suspends_accrual: bool = False
     tfr_accrues: bool = False
+    retains_seniority: bool = False
     categories: tuple[WorkerCategory, ...] = ()
     longest_days: int | None = Field(default=None, ge=1)
     hourly_base: bool = False
@@ -86,6 +89,9 @@ class AbsenceReason(BaseModel):
 
     @model_validator(mode="after")
     def _one_effect(self) -> Self:
+        if self.retains_seniority and (not self.suspends_accrual or self.tfr_accrues):
+            msg = "retained seniority needs suspended accrual without TFR pay"
+            raise ValueError(msg)
         effects = (bool(self.shares), self.suspends_accrual, self.hourly_base)
         if sum(effects) != 1:
             msg = (

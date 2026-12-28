@@ -53,6 +53,7 @@ class RunContext:
 
     Attributes:
         request: The period calculation request.
+        defaulted_subsector: Whether the level supplied an unstated material.
         repo: Knowledge repository the rules are loaded from.
         resolver: Policy resolver of the pay-item kinds.
         contract: CCNL, level, dates and yearly rules.
@@ -112,6 +113,7 @@ class RunContext:
     renewal: RenewalMinimumAssessment | None = None
     substitute_room: SubstituteRoom | None = None
     inps_pay: Decimal = Decimal(0)
+    defaulted_subsector: bool = False
 
     @property
     def fiscal_year(self) -> int:
