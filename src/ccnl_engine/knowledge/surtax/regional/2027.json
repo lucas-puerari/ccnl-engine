@@ -2,6 +2,7 @@
   "year": 2027,
   "notes": [
     "PROVISIONAL 2027: the rates are those of the 2026 file. A region or comune that does not resolve new rates keeps those in force: the rates of local taxes not resolved by the deadline 'si intendono prorogate di anno in anno' (L. 296/2006 art. 1 c. 169); the 2027 resolutions are not read yet.",
+    "Read on the published laws for 2027: Emilia-Romagna, Lazio and Piemonte. Every other region keeps its 2026 rates.",
     "Fonte: MEF, Dipartimento delle Finanze, addizionale regionale all'IRPEF, aliquote applicabili per l'anno d'imposta 2026 (una pagina per regione o provincia autonoma, consultate il 27 settembre 2026).",
     "Rate in forma decimale (es. 0.0123 = 1.23%). Aliquote marginali per scaglione di reddito.",
     "Chiave: nome regione/provincia autonoma in italiano, come in payroll/taxation/types_jurisdiction.py.",
@@ -202,7 +203,7 @@
         },
         {
           "up_to": "50000.00",
-          "rate": "0.0278"
+          "rate": "0.0263"
         },
         {
           "up_to": null,
@@ -213,21 +214,24 @@
         "status": "assumed",
         "location": {
           "source_document": {
-            "document_id": "mef-addregirpef-2026-06",
-            "title": "MEF, Dipartimento delle Finanze: addizionale regionale all'IRPEF 2026, Emilia-Romagna",
-            "kind": "amministrazione",
-            "url": "https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/addregirpef/addregirpef.php?reg=06&anno=2026",
-            "published_on": "2026-01-19"
+            "document_id": "gu-3s-2025-33-25R00127",
+            "title": "L.R. Emilia-Romagna 31 marzo 2025, n. 1, art. 2 (new text of art. 2 L.R. 19/2006)",
+            "kind": "legge",
+            "url": "https://www.gazzettaufficiale.it/eli/id/2025/08/16/25R00127/s3",
+            "sha256": "7bbb2fca1d477d223202da0429d942991220242048f013a04fd74576e42ae1c6",
+            "published_on": "2025-08-16"
           },
-          "section": "L.R. Emilia-Romagna 19/2006 art. 2 as amended by L.R. 1/2025 and L.R. 9/2025"
+          "section": "art. 2 c. 3"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-27T11:55:00Z",
-          "effective_from": "2026-01-01",
-          "effective_until": "2026-12-31"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-28T18:02:04Z",
+          "effective_from": "2027-01-01",
+          "effective_until": "2027-12-31"
         },
-        "note": "Provisional 2027: carried over from the 2026 ruleset until the 2027 sources are published; assumed, not derived. 2026 record: Retrieved on 2026-09-27 from https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/addregirpef/addregirpef.php?reg=06&anno=2026."
+        "transformation": "\"A decorrere dall'anno d'imposta 2027 [...] rispetto all'aliquota di base, le seguenti maggiorazioni: a) di 0,10 punti [...]; b) di 0,70 punti [...]; c) di 1,40 punti percentuali per i redditi oltre 28.000,00 euro e fino a 50.000,00 euro; d) di 2,10 punti\": each is added to the base rate of 1.23% (D.Lgs. 68/2011 art. 6). The third is 1.55 points in 2026.",
+        "note": "Read on the published law. Assumed only because the ruleset of 2027 is provisional as a whole until the MEF table of 2027 is out."
       }
     },
     "Friuli-Venezia Giulia": {
@@ -282,37 +286,28 @@
           "rate": "0.0333"
         }
       ],
-      "whole_income_rate": {
-        "income_up_to": "28000.00",
-        "rate": "0.0173"
-      },
-      "deductions": [
-        {
-          "amount": "60.00",
-          "income_above": "28000.00",
-          "income_up_to": "30000.00"
-        }
-      ],
       "provenance": {
         "status": "assumed",
         "location": {
           "source_document": {
-            "document_id": "mef-addregirpef-2026-08",
-            "title": "MEF, Dipartimento delle Finanze: addizionale regionale all'IRPEF 2026, Lazio",
-            "kind": "amministrazione",
-            "url": "https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/addregirpef/addregirpef.php?reg=08&anno=2026",
-            "published_on": "2026-01-22"
+            "document_id": "gu-3s-2026-35-26R00059",
+            "title": "L.R. Lazio 31 dicembre 2025, n. 20, art. 2",
+            "kind": "legge",
+            "url": "https://www.gazzettaufficiale.it/eli/id/2026/09/12/26R00059/s3",
+            "sha256": "6cc2235193ee4fc1905e7405b88c25d5e93b4b20298a44459193a67d688674da",
+            "published_on": "2026-09-12"
           },
-          "section": "L.R. Lazio 20/2025 art. 2 cc. 2-3"
+          "section": "art. 2 cc. 1-3"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-27T11:55:00Z",
-          "effective_from": "2026-01-01",
-          "effective_until": "2026-12-31"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-28T18:02:04Z",
+          "effective_from": "2027-01-01",
+          "effective_until": "2027-12-31"
         },
-        "transformation": "The 1.73% rate for taxable income up to 28,000 euro is stored as a whole-income rate; the detrazione for income from 28,001 to 30,000 euro starts above 28,000 euro.",
-        "note": "Provisional 2027: carried over from the 2026 ruleset until the 2027 sources are published; assumed, not derived. 2026 record: Retrieved on 2026-09-27 from https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/addregirpef/addregirpef.php?reg=08&anno=2026."
+        "transformation": "\"con riferimento agli anni di imposta 2026-2028\" the table gives 1,73% up to 15.000 euro and 3,33% above. The 1.73% on the whole income up to 28,000 euro (c. 2, \"Con riferimento all'anno d'imposta 2026\") and the detrazione of 60 euro (c. 3, \"Per l'anno di imposta 2026\") are of 2026 alone: not carried to 2027.",
+        "note": "Read on the published law. Assumed only because the ruleset of 2027 is provisional as a whole until the MEF table of 2027 is out."
       }
     },
     "Liguria": {
@@ -496,21 +491,24 @@
         "status": "assumed",
         "location": {
           "source_document": {
-            "document_id": "mef-addregirpef-2026-13",
-            "title": "MEF, Dipartimento delle Finanze: addizionale regionale all'IRPEF 2026, Piemonte",
-            "kind": "amministrazione",
-            "url": "https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/addregirpef/addregirpef.php?reg=13&anno=2026",
-            "published_on": "2026-01-29"
+            "document_id": "gu-3s-2026-9-25R00343",
+            "title": "L.R. Piemonte 6 agosto 2025, n. 16, art. 11 (amends art. 1 L.R. 4/2022)",
+            "kind": "legge",
+            "url": "https://www.gazzettaufficiale.it/eli/id/2026/02/28/25R00343/s3",
+            "sha256": "be4196cf1d53423e91b5dd080d6a141ebf9c34824b5b096778af3111c5a1991d",
+            "published_on": "2026-02-28"
           },
-          "section": "L.R. Piemonte 4/2022; L.R. 16/2025"
+          "section": "art. 11 cc. 1-2"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-27T11:55:00Z",
-          "effective_from": "2026-01-01",
-          "effective_until": "2026-12-31"
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-28T18:02:04Z",
+          "effective_from": "2027-01-01",
+          "effective_until": "2027-12-31"
         },
-        "note": "Provisional 2027: carried over from the 2026 ruleset until the 2027 sources are published; assumed, not derived. 2026 record: Retrieved on 2026-09-27 from https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/addregirpef/addregirpef.php?reg=13&anno=2026."
+        "transformation": "The rates of L.R. 4/2022 run \"fino al periodo d'imposta 2027\", and \"Dal periodo di imposta 2026 e fino al periodo di imposta 2027\" 0,55 points are added from 15.000 to 28.000 euro and 0,56 from 28.000 to 50.000: the same rates as 2026, which the MEF page of 2026 gives as 1.62%, 2.68%, 3.31% and 3.33%.",
+        "note": "Read on the published law. Assumed only because the ruleset of 2027 is provisional as a whole until the MEF table of 2027 is out."
       }
     },
     "Puglia": {
@@ -816,7 +814,7 @@
     "effective_until": "2027-12-31",
     "published_at": "2026-10-09",
     "source": "https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/addregirpef/sceltaregione.htm",
-    "source_hash": "ea625f48575740961e9444e0e4285020076960aa728308610c15459c5c2a7cec",
+    "source_hash": "627b85d568e44a93e2cc0fd274df85b8ff6b076d0fc7d533e5f0b8a1fbc94983",
     "source_type": "estimated",
     "provisional": true
   },
