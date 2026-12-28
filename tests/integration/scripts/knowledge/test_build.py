@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
@@ -384,6 +385,39 @@ def test_new_municipality_without_a_delibera_is_left_out() -> None:
     assert result.payload["rates"] == {}
     assert result.tally.unresolved == ("M439 Castegnero Nanto",)
     assert any("M439 Castegnero Nanto" in note for note in result.payload["notes"])
+
+
+def test_rates_by_former_municipality_are_left_out() -> None:
+    """M439 Castegnero Nanto: one rate for each municipality it joined.
+
+    The code alone does not tell where the resident lives, so neither rate is
+    taken; the row is named in the notes.
+    """
+    text = "Applicabile a contribuenti residenti nel territorio dell'ex comune di "
+    row = _row(
+        "M439",
+        "CASTEGNERO NANTO",
+        [("0,65", f"{text}Castegnero"), ("0,75", f"{text}Nanto")],
+    )
+
+    result = build(2026, [{"M439": row}, {}], _OPTIONS)
+
+    assert result.errors == []
+    assert result.payload["rates"] == {}
+    assert result.tally.unresolved == ("M439 Castegnero Nanto",)
+
+
+def test_the_notes_of_a_closed_list_call_nothing_provisional() -> None:
+    """After 20 December the counts name final rates only."""
+    current, previous = _lists()
+    closed = replace(_OPTIONS, retrieved="2026-12-28")
+
+    still_open = build(2026, [current, previous], _OPTIONS).payload["notes"][2]
+    final = build(2026, [current, previous], closed).payload["notes"][2]
+
+    assert "come provvisorie" in still_open
+    assert "provvisorie" not in final
+    assert "chiuso il 20 dicembre" in final
 
 
 def test_build_reports_unreadable_rows() -> None:

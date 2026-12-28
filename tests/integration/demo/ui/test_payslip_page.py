@@ -68,12 +68,8 @@ def test_the_page_loads_the_script_after_the_engine() -> None:
 
 
 def test_nothing_leaves_the_page() -> None:
-    """The script fetches two files of the demo and sends nothing."""
-    assert re.findall(r"fetch\(([^,)]+)", _JS) == [
-        '"./payslip.py?build=WHEEL_BUILD"',
-        "SAMPLE",
-    ]
-    assert 'const SAMPLE = "./sample-payslip.pdf?' in _JS
+    """The script fetches one file of the demo and sends nothing."""
+    assert re.findall(r"fetch\(([^,)]+)", _JS) == ['"./payslip.py?build=WHEEL_BUILD"']
     for name in ("http", "POST", "sendBeacon", "XMLHttpRequest", "WebSocket", "<form"):
         assert name not in _JS
     assert "<form" not in _HTML
