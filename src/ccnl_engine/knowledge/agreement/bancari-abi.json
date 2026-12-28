@@ -15382,7 +15382,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "f292447726a3e0376fde9e2c7d65b9b2238f6f967d139569350c0b22c9fb75c4",
+    "source_hash": "87bd25f1433a7e1ba325656c430421424ebaee4557c7021c59846e41e43a5a6b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -24649,6 +24649,27 @@
           "A nine-hour guard shift is not eligible for the EUR 18.42 overnight or EUR 49.04 Saturday turn allowance; eight and a half hours is eligible."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-ex-holiday-eligibility",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Compared ex-holiday eligibility and quadro reduction with signed art. 61(1,5), PDF pp. 156-157. Checked at 2026-12-28T19:36:00+01:00.",
+        "checked": [
+          "census.leave_ex_holidays"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Demoted the credit: quadri still receive a fourth day through 2026, EUR 99.03 too much at the illustrative 3A1 daily base; unpaid or nonworking former holidays also earn credit incorrectly."
+        ],
+        "outcome": "demoted"
       }
     ]
   }

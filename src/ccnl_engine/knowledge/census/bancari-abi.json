@@ -958,13 +958,9 @@
       "discriminant": "ex_holidays",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.permits",
       "calculation": "ex_festivita paid-day accrual",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_qualifying_ex_holiday_credits_one_paid_day",
-        "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_ex_holiday_taken_preserves_monthly_pay",
-        "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_higher_area_level_keeps_its_ex_holiday_credit"
-      ],
-      "remediation": "Art. 61(1),(5): Quadri lose one 2026 day; nonworking dates and unpaid days still need filtering (7.4 hours each)."
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 61(1),(5), pp. 156-157: 2026 quadri lose one 7.4h day (EUR 99.03 at 3A1); nonworking or unpaid dates must earn zero."
     },
     {
       "id": "leave_ex_holidays_unused",
