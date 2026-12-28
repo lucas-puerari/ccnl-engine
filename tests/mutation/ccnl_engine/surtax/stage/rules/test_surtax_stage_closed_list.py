@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from functools import cache
 from typing import TYPE_CHECKING
 
 import pytest
@@ -93,6 +94,23 @@ _CLOSED = RuleProvenance(
 )
 
 
+@cache
+def _closed(year: int) -> SurtaxRules:
+    """Return the list of ``year`` with its carried rates as if final.
+
+    Returns:
+        The rules, the same object at every load as the bundle gives.
+    """
+    rules = BundledKnowledgeRepository().load_surtax_rules(year)
+    comunale = {
+        code: entry.model_copy(update={"provenance": _CLOSED})
+        if entry.rates_year is not None and entry.rates_year < year
+        else entry
+        for code, entry in rules.comunale.items()
+    }
+    return rules.model_copy(update={"comunale": comunale})
+
+
 class _ClosedListRepository(BundledKnowledgeRepository):
     """The bundle, with the 2026 municipal list as if closed.
 
@@ -108,14 +126,7 @@ class _ClosedListRepository(BundledKnowledgeRepository):
         return ccnl.model_copy(update={"verification": verification})
 
     def load_surtax_rules(self, year: int) -> SurtaxRules:
-        rules = super().load_surtax_rules(year)
-        comunale = {
-            code: entry.model_copy(update={"provenance": _CLOSED})
-            if entry.rates_year is not None and entry.rates_year < year
-            else entry
-            for code, entry in rules.comunale.items()
-        }
-        return rules.model_copy(update={"comunale": comunale})
+        return _closed(year)
 
 
 @pytest.fixture(scope="module")
