@@ -157,7 +157,8 @@ class SicknessEpisode:
 
     Raises:
         InvalidInputError: When the identifier is blank, a day is not a
-            date, ``short_absence_exempt`` or ``in_wage_guarantee`` is not a bool,
+            date, ``short_absence_exempt``, ``in_wage_guarantee`` or
+            ``intensive_support_disability_illness`` is not a bool,
             ``prior_worked_days`` is not an int in [0, 366], ``inps_base``
             is not an :class:`InpsSicknessBase` or a
             :class:`SpettacoloSicknessBase`, ``agricultural_days`` is not an

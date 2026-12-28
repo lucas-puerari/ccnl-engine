@@ -2,11 +2,13 @@
 
 from datetime import date, timedelta
 from decimal import Decimal
+from typing import cast
 
 import pytest
 from pydantic import ValidationError
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.sickness.comporto.disability import (
     DisabilityBand,
     DisabilityExtension,
@@ -67,6 +69,18 @@ def test_a_status_without_attribution_does_not_extend(fact: bool | None) -> None
     """Neither a negative nor unstated episode fact extends day 271."""
     got = _year(fact).day(271, _START + timedelta(days=270))
     assert got.beyond_comporto
+
+
+@pytest.mark.parametrize("bad", [1, "yes"])
+def test_certification_flag_must_be_boolean(bad: object) -> None:
+    """Neither a number nor text is documentary certification."""
+    with pytest.raises(InvalidInputError, match="intensive_support_disability_illness"):
+        SicknessEpisode(
+            "bad",
+            _START,
+            _START,
+            intensive_support_disability_illness=cast("bool", bad),
+        )
 
 
 def test_the_optional_extension_defaults_to_no_change() -> None:
