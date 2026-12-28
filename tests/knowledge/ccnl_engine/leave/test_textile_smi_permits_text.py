@@ -68,9 +68,7 @@ def test_six_by_six_has_twenty_four_rol_hours() -> None:
 
 def test_no_national_rol_cashout_without_a_company_agreement() -> None:
     """Art. 33 p. 52: company-defined modalities, not automatic cash in December."""
-    result = regular_period(
-        ccnl_id="tessile-smi", level_code="3", year=2026, month=12
-    )
+    result = regular_period(ccnl_id="tessile-smi", level_code="3", year=2026, month=12)
     assert all("permit_monetised" not in i.item_id for i in result.pay_items)
     assert all(
         not (i.kind == "leave_settlement_item" and "rol" in i.item_id)
