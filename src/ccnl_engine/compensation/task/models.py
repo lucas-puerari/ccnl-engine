@@ -71,6 +71,7 @@ class TaskAllowance(BaseModel):
         extra_months: Whether the extra months pay it.
         part_time_proportionable: Whether a part time reduces it.
         absence_relevant: Whether the days of absence reduce it.
+        tfr_relevant: Whether the task enters the TFR base.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -88,6 +89,7 @@ class TaskAllowance(BaseModel):
     extra_months: bool = True
     part_time_proportionable: bool = True
     absence_relevant: bool = True
+    tfr_relevant: bool = True
 
     @model_validator(mode="after")
     def _one_price_a_level(self) -> Self:
