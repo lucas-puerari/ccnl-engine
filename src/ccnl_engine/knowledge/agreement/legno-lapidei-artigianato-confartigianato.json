@@ -145,16 +145,16 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP: three groups for each sector, with tracks of their own for operai and impiegati (art. 55 of the signed 2014 CCNL pp. 55–56; art. 56 of the 2018 renewal pp. 4–7, NOT a base 2022 CCNL rule). Both sectors' administrative impiegati have three-year tracks under 2018 art. 56(6). Level F has no track. Under 2018 art. 56(5), document at hiring prior apprenticeship in the same duties with a gap of at most 12 months; caller includes that service in Apprentice.months_elapsed, starting at the interrupted semester. Art. 56(6): a relevant post-compulsory title or vocational certificate cuts six months from the agreed end; in a small/medium industrial firm the maximum is three years including pay. These are end dates, NOT six months of extra credited service: keep actual elapsed months in Apprentice.months_elapsed and switch to Permanent at the earlier agreed completion; do not extend the last percentage beyond completion. Caller selects legno_pmi or lapidei_pmi for the applicable PMI table. At wood E in March 2026, the final group-3 semester pays EUR 1475.18 (95% of EUR 1552.82); after a qualified six-month early completion it pays EUR 1552.82, +EUR 77.64. A PMI group-2 wood D worker completing at 36 rather than 60 months similarly moves from 90% to 100% of the applicable PMI tabellare (EUR 163.97 difference on the artisan D EUR 1639.71 comparison base); use the PMI table for actual pay. The 2018 art. 56(8) net-pay ceiling against a similarly classified non-apprentice after contribution relief must be reconciled with actual net pay, which these gross tracks cannot determine."
+        "text": "APPRENTICESHIP: three groups for each sector, with tracks of their own for operai and impiegati (art. 55 of the signed 2014 CCNL pp. 55–56; art. 56 of the 2018 renewal pp. 4–7, NOT a base 2022 CCNL rule). Both sectors' administrative impiegati have three-year tracks under 2018 art. 56(6); other impiegati cannot be assigned a three-year term solely on their category. Wood F and stone 7 are excluded from apprenticeship under 2018 art. 56(2), so the caller must not assign either level to an apprentice. Under 2018 art. 56(5), document at hiring prior apprenticeship in the same duties with a gap of at most 12 months; caller includes that service in Apprentice.months_elapsed, starting at the interrupted semester. Art. 56(6): a relevant post-compulsory title or vocational certificate cuts six months from the agreed end; in a small/medium industrial firm the maximum is three years including pay. These are end dates, NOT six months of extra credited service: keep actual elapsed months in Apprentice.months_elapsed and switch to Permanent at the earlier agreed completion; do not extend the last percentage beyond completion. Caller selects legno_pmi or lapidei_pmi for the applicable PMI table. At wood E in March 2026, the final group-3 semester pays EUR 1475.18 (95% of EUR 1552.82); after a qualified six-month early completion it pays EUR 1552.82, +EUR 77.64. A PMI group-2 wood D worker completing at 36 rather than 60 months similarly moves from 90% to 100% of the applicable PMI tabellare (EUR 163.97 difference on the artisan D EUR 1639.71 comparison base); use the PMI table for actual pay. The 2018 art. 56(8) net-pay ceiling against a similarly classified non-apprentice after contribution relief must be reconciled with actual net pay, which these gross tracks cannot determine."
       },
       {
         "kind": "info",
-        "text": "LAPIDEI (Settore Lapidei, Escavazione, Marmo, imprese artigiane): seven levels 1-7 on a ladder of their own ('lapidei'), retribuzione tabellare of the signed integrative agreement of 15 March 2024 (CNA, pp. 5-7): from 1 March 2024, 1 January 2025, 1 January 2026 and 1 October 2026, e.g. level 5 1628,71, 1678,71, 1718,71, 1762,71. The October 2026 table runs on until the next renewal ('continuerà a produrre i suoi effetti', renewal of 5 March 2024 p. 2). Seniority (2014 art. 45 bis p. 44; signed renewal 5 March 2024 art. 45 bis p. 5): every two years up to five, 12,39 (level 1) to 6,20 (level 7), steps maturing from 1 January 2025 at 17,39 to 11,20. The 17 February 2025 integrative accord is not among the signed pages used here. On a promotion the old steps are revalued at the new level's current amount; without promotion old steps keep their pre-2025 amounts. State frozen pre-1995 amounts explicitly. The Piccole e Medie Imprese tables (pp. 7-12) are not this ruleset's.",
+        "text": "LAPIDEI (Settore Lapidei, Escavazione, Marmo, imprese artigiane): seven levels 1-7 on a ladder of their own ('lapidei'), retribuzione tabellare of the signed integrative agreement of 15 March 2024 (CNA, pp. 5-7): from 1 March 2024, 1 January 2025, 1 January 2026 and 1 October 2026, e.g. level 5 1628,71, 1678,71, 1718,71, 1762,71. The October 2026 table runs on until the next renewal ('continuerà a produrre i suoi effetti', renewal of 5 March 2024 p. 2). Seniority (2014 art. 45 bis p. 44; signed renewal 5 March 2024 art. 45 bis p. 5): every two years up to five, 12,39 (level 1) to 6,20 (level 7), steps maturing from 1 January 2025 at 17,39 to 11,20. The 17 February 2025 integrative accord is not among the signed pages used here. On a promotion the old steps are revalued at the new level's current amount; without promotion old steps keep their pre-2025 amounts. State frozen pre-1995 amounts explicitly. The Piccole e Medie Imprese tables (pp. 7-12) apply through the separate lapidei_pmi subsector, not through the artisan lapidei table. Under 2014 art. 24 bis p. 29 a stone first hire without trade practice at level 7 moves to level 6 after twelve months of training; the caller must set level 6 at that point, since elapsed service alone does not change the stated level.",
         "capability": "base_salary"
       },
       {
         "kind": "info",
-        "text": "LAPIDEI APPRENTICES: nuovo art. 56 of the accordo of 13 March 2018 (CNEL, PDF p. 4-7): groups 1st (levels 1-3) and 2nd (4-5) of 5 years, 3rd (level 6) of 2 years 6 months, impiegati 3 years; the semester percentages equal the Legno ones (tracks gruppo_*_lapidei on the lapidei ladder). Apply to contracts signed from 13 March 2018. These are maximum terms: art. 56(6) reduces the term by six months for a relevant post-compulsory title or vocational certificate and caps a PMI term at three years including pay. The caller states actual credited prior training, agreed completion and documented qualifying extensions as in coverage.notes.9; neither 30 nor 60 elapsed months automatically changes an apprentice into a qualified worker."
+        "text": "LAPIDEI APPRENTICES: nuovo art. 56 of the accordo of 13 March 2018 (CNEL, PDF p. 4-7): groups 1st (levels 1-3) and 2nd (4-5) of 5 years, 3rd (level 6) of 2 years 6 months, administrative impiegati 3 years; the semester percentages equal the Legno ones (tracks gruppo_*_lapidei on the lapidei ladder). Apply to contracts signed from 13 March 2018. These are maximum terms: art. 56(6) reduces the term by six months for a relevant post-compulsory title or vocational certificate and caps a PMI term at three years including pay. The caller states actual credited prior training, agreed completion and documented qualifying extensions as in coverage.notes.9; neither 30 nor 60 elapsed months automatically changes an apprentice into a qualified worker."
       },
       {
         "kind": "info",
@@ -2346,6 +2346,22 @@
           "census.marriage_leave_all",
           "census.overtime_wood_weekday",
           "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py"
+        ]
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-entry-apprentice-levels",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "At 2026-12-28 19:58:34 +01:00 compared the complete changed coverage notes on apprentices and first-hire stone classification with 2014 art. 24 bis and 2018 art. 56.",
+        "outcome": "corrected",
+        "sources": [],
+        "findings": [
+          "Stone level 7 is excluded from apprenticeship and first hires without trade practice pass to level 6 after twelve months of training; three-year office training is specific to administrative staff; PMI stone uses its own table."
+        ],
+        "checked": [
+          "coverage.notes"
         ]
       }
     ]
@@ -9580,7 +9596,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "06507a37bdb667530883848ed3dd8b68f236f9ef0d7e5bc024aae3cc28468c2b",
+    "source_hash": "0d4df0dffe6902d3824c76f5532e17d92b7174b3230c419641e38d15764c19d1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
