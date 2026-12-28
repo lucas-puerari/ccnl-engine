@@ -114,6 +114,11 @@
         "kind": "info",
         "capability": "sunday_holiday_discontinuous_no_lodging_38",
         "text": "Art. 84, signed 2022 PDF p. 91: \"Agli addetti a lavori discontinui o di semplice attesa o custodia non fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, chiamati a prestare servizio in giorni di domenica con riposo compensativo, verrà corrisposta la percentuale di maggiorazione del 38%.\" Transformation: use the existing 38% ordinary Sunday band for eight hours of a caller-identified discontinuous worker without lodging with weekday rest: EUR 32.56 at level 3 (March 2026). This does not model the 50/72-hour ordinary week. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1."
+      },
+      {
+        "kind": "info",
+        "capability": "expense_reimbursement_sales_reps_car_damage",
+        "text": "Art. 12 (Viaggiatori e Piazzisti), signed 2022 PDF p. 206: \"Le spese di riparazione automezzo per danni provocati - senza dolo - da Viaggiatori o Piazzisti durante lo svolgimento delle prestazioni lavorative, saranno sostenute dalle aziende nella misura dell’80% e comunque con un massimale di Euro 1.549,37 per sinistro anche con forme assicurative o altre equivalenti convenzionalmente pattuite fra le parti interessate, fermo il diritto di controllo sull’effettività del danno e della rispondenza della fattura.\" Transformation: 80% of an authorized repair invoice, at most EUR 1,549.37, is a third-party repair cost or insurance claim, not earnings or a regular payroll reimbursement. No worker wage is generated; payment belongs to the invoice settlement. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1."
       }
     ]
   },
@@ -3510,7 +3515,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "d14a167572b019e76a604dda3a8a67866e36c0ad72621508bb65c0ba3f71b2dc",
+    "source_hash": "3985540cec37bdc7b37a16b0732f16e1cb58790765da0031ff7aa464176adb53",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8868,6 +8873,28 @@
         ],
         "findings": [
           "The existing ladder indexes count the 2S and 3S pay differentiations; the seven tracks already map 2/1 classification levels down to the printed levels. Twenty boundary cases pay the renewal ERN; shorter individual programmes and the optional initial level remain untested."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-car-repair",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T19:12:18+01:00 Art. 12 travel salesperson vehicle repair, signed 2022 PDF p. 206.",
+        "checked": [
+          "coverage.notes.14",
+          "census.expense_reimbursement_sales_reps_car_damage"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "An invoice or insurer pays for vehicle repair after authorization and validation; this is not a payroll entitlement. 80% of EUR 1,000 is EUR 800 of costs outside earnings."
         ],
         "outcome": "confirmed"
       }

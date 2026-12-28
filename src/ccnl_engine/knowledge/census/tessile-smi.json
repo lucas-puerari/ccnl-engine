@@ -680,9 +680,9 @@
       "discriminant": "sales_reps_car_damage",
       "rule": "ccnl/tessile-smi:expense_reimbursement",
       "calculation": "expense_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 80% approved vehicle repair up to EUR 1549.37; collect variant-specific test."
+      "remediation": "Art. 12, 2022 PDF p. 206: \"Le spese di riparazione automezzo ... saranno sostenute dalle aziende nella misura dell’80%\"; invoice/insurance claim, not wages."
     },
     {
       "id": "health_fund_ltc",
