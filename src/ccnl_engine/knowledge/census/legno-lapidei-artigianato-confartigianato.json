@@ -809,7 +809,7 @@
       "calculation": "marriage_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 50, 2014 CCNL PDF p. 50: \"un congedo matrimoniale di 15 giorni consecutivi di calendario remunerati con la retribuzione di fatto (pari ad 80 ore) comprensiva di quanto corrisposto dall'INPS\": paid leave of a monthly-paid worker, with the INPS share included rather than added; the monthly wage and accruals continue without a separate additional wage item. Eligibility is expressly limited to a worker NOT in probation (\"non in prova\"); caller must not attribute the contractual 80 paid hours during probation. No contractual marriage-leave payment is due in probation; wages for time actually worked are unaffected."
+      "remediation": "Art. 50, 2014 CCNL PDF p. 50: \"un congedo matrimoniale di 15 giorni consecutivi di calendario remunerati con la retribuzione di fatto (pari ad 80 ore) comprensiva di quanto corrisposto dall'INPS\": paid leave of a monthly-paid worker, with the INPS share included rather than added; the monthly wage and accruals continue without a separate additional wage item. Eligibility is expressly limited to a worker NOT in probation (\"non in prova\"); caller must not attribute the contractual 80 paid hours during probation. The 2022 renewal art. 50 extends this same paid leave to either party to a civil union; no contractual marriage-leave payment is due in probation, and wages for time actually worked are unaffected."
     },
     {
       "id": "maternity_supplement_100_net",
@@ -1000,7 +1000,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_after_forty_four_weekday_hours",
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_ordinary_overtime_does_not_take_wood_tier"
       ],
-      "remediation": "Art. 29 caps exceptional overtime at 250 hours yearly and requires recovery of one third in unpaid eight-hour rest blocks; tests check pay only."
+      "remediation": "Art. 29 requires recovery of one third of wood overtime and supplementary hours in unpaid eight-hour rest blocks counted each semester and taken in the next; the pay test exercises the overtime premium, while the employer schedules the unpaid rest."
     },
     {
       "id": "paid_break_wood_shift",

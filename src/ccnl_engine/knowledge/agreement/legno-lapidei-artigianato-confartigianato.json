@@ -2326,6 +2326,27 @@
           "Stone art. 99 in 2024 omits the former receiving-party early release; wood art. 86 retains it. At exactly ten years wood D impiegato has 1.5 months, not two. AS quadro over ten years takes the worker-favourable 2.5 month art. 86 reading; A impiegato with under five years takes the longer two months printed in art. 91. Art. 81 death is wood only; stone death notice is an external-law assumption. Stone bank art. 34 bis references flexibility art. 30 bis but describes overtime: worker-favourable art. 29 bis rates apply. Wood promotion alone preserves step money."
         ],
         "sources": []
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-stone-premium-final",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared the complete changed agreement overtime rule, census leave and rest notes, and premium test to the supplied 2014 and 2022 signed clauses.",
+        "outcome": "corrected",
+        "sources": [],
+        "findings": [
+          "Stone holiday night overtime takes a single 50% premium; wood supplementary and overtime hours generate unpaid rest in the next semester; the 2022 renewal extends marriage leave to civil unions."
+        ],
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.subsector_rules.lapidei.time_supplements.overtime_bands",
+          "work_rules.subsector_rules.lapidei_pmi.time_supplements.overtime_bands",
+          "census.marriage_leave_all",
+          "census.overtime_wood_weekday",
+          "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py"
+        ]
       }
     ]
   },
@@ -9559,7 +9580,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "2a5abb20b391adf0e5ab4fe7495d3414f93f7fecd2fdee79ea46b978d9389730",
+    "source_hash": "06507a37bdb667530883848ed3dd8b68f236f9ef0d7e5bc024aae3cc28468c2b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9852,7 +9873,7 @@
               "section": "Art. 29, settore Legno",
               "quote": "- lavoro straordinario festivo 50%; - lavoro straordinario festivo notturno 60%."
             },
-            "transformation": "Wood only: pay the night-holiday overtime hour plus 60% of hourly pay; stone has no corresponding combined band and retains its separate 50% lines.",
+            "transformation": "Wood only: pay the night-holiday overtime hour plus 60% of hourly pay; stone takes one 50% premium under art. 29 bis.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -9862,6 +9883,52 @@
               "verified_at": "2026-12-27T15:28:03Z",
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-night-holiday-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_LAPIDEI_FESTIVO_NOTTURNO",
+          "description": "Stone: holiday night overtime takes the single higher 50% premium",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2014-03-25",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday"
+          ],
+          "subsectors": [
+            "lapidei",
+            "lapidei_pmi"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-f060-83",
+                "title": "CCNL Legno, arredamento, mobili, escavazione e lavorazione lapidei artigianato, testo definitivo 25 marzo 2014 (CNEL 83), scansione firmata",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+              },
+              "page": "32",
+              "section": "Art. 29 bis, holiday and night overtime",
+              "quote": "- lavoro straordinario festivo: 50% - lavoro straordinario notturno: 50% Le percentuali di cui sopra non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+            },
+            "transformation": "For a stone holiday night overtime hour use one 50% premium, not the sum of the holiday, night and overtime rates.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T19:48:42+01:00",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T19:48:42+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-gpt-6-sol-stone-premium-final"
             }
           }
         },
@@ -12288,7 +12355,7 @@
                   "section": "Art. 29, settore Legno",
                   "quote": "- lavoro straordinario festivo 50%; - lavoro straordinario festivo notturno 60%."
                 },
-                "transformation": "Wood only: pay the night-holiday overtime hour plus 60% of hourly pay; stone has no corresponding combined band and retains its separate 50% lines.",
+                "transformation": "Wood only: pay the night-holiday overtime hour plus 60% of hourly pay; stone takes one 50% premium under art. 29 bis.",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -12298,6 +12365,52 @@
                   "verified_at": "2026-12-27T15:28:03Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-27-ai-wood-stone-night-holiday-overtime"
+                }
+              }
+            },
+            {
+              "code": "OT_LAPIDEI_FESTIVO_NOTTURNO",
+              "description": "Stone: holiday night overtime takes one 50% premium",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2014-03-25",
+                    "valid_until": null,
+                    "value": "0.50"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "night_holiday"
+              ],
+              "subsectors": [
+                "lapidei",
+                "lapidei_pmi"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno e Lapidei artigianato 25 marzo 2014",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "32",
+                  "section": "Art. 29 bis, holiday and night overtime",
+                  "quote": "- lavoro straordinario festivo: 50% - lavoro straordinario notturno: 50% Le percentuali di cui sopra non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+                },
+                "transformation": "For a stone holiday night overtime hour use one 50% premium, not the sum of the holiday, night and overtime rates.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-28T19:48:42+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-28T19:48:42+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-28-gpt-6-sol-stone-premium-final"
                 }
               }
             },
@@ -14910,7 +15023,7 @@
                   "section": "Art. 29, settore Legno",
                   "quote": "- lavoro straordinario festivo 50%; - lavoro straordinario festivo notturno 60%."
                 },
-                "transformation": "Wood only: pay the night-holiday overtime hour plus 60% of hourly pay; stone has no corresponding combined band and retains its separate 50% lines.",
+                "transformation": "Wood only: pay the night-holiday overtime hour plus 60% of hourly pay; stone takes one 50% premium under art. 29 bis.",
                 "extraction": {
                   "method": "ai",
                   "model": "gpt-6-sol",
@@ -14920,6 +15033,52 @@
                   "verified_at": "2026-12-27T15:28:03Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-27-ai-wood-stone-night-holiday-overtime"
+                }
+              }
+            },
+            {
+              "code": "OT_LAPIDEI_FESTIVO_NOTTURNO",
+              "description": "Stone: holiday night overtime takes one 50% premium",
+              "kind": "percentage",
+              "rate": {
+                "periods": [
+                  {
+                    "valid_from": "2014-03-25",
+                    "valid_until": null,
+                    "value": "0.50"
+                  }
+                ]
+              },
+              "applies_to_kinds": [
+                "night_holiday"
+              ],
+              "subsectors": [
+                "lapidei",
+                "lapidei_pmi"
+              ],
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-f060-83",
+                    "title": "CCNL Legno e Lapidei artigianato 25 marzo 2014",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                    "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                  },
+                  "page": "32",
+                  "section": "Art. 29 bis, holiday and night overtime",
+                  "quote": "- lavoro straordinario festivo: 50% - lavoro straordinario notturno: 50% Le percentuali di cui sopra non sono cumulabili, intendendosi che la maggiore assorbe la minore."
+                },
+                "transformation": "For a stone holiday night overtime hour use one 50% premium, not the sum of the holiday, night and overtime rates.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-28T19:48:42+01:00",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-28T19:48:42+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-28-gpt-6-sol-stone-premium-final"
                 }
               }
             },
