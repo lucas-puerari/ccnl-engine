@@ -8473,8 +8473,7 @@
     "effective_from": "2022-01-01",
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
-    "verification_status": "unverified",
-    "source_hash": "b62feb8e883e3385111a546f9cb7d88f1cbfe8197f4f52c606b4558ccce482e6",
+    "source_hash": "dad314d52680fa1eb2763534d7369b43a3db52452d38b4ab955efedeb65a21c8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17751,8 +17750,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "reviews": [
       {

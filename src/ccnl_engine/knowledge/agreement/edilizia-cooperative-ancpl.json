@@ -230,8 +230,7 @@
     ]
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "generated_cases": 1,
     "owner": "maintainer",
@@ -6856,8 +6855,7 @@
     "effective_from": "2025-02-01",
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/212523",
-    "verification_status": "unverified",
-    "source_hash": "d86f015b052b2acf59623ed3ac259c88ecc87563f8b585de4f08da3b2200b6c1",
+    "source_hash": "94a8d5626e9f5e8fe30934d82d1e7db62e796f4562437e3d17bc1c00bb10cd19",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

@@ -530,20 +530,18 @@ def _trace(month: PeriodResult) -> list[dict[str, Any]]:
 
 
 def _ruleset(year: CompetenceYearResult) -> dict[str, Any]:
-    """Return readiness and confidence of the CCNL ruleset the year read.
+    """Return the readiness of the CCNL ruleset the year read.
 
     Returns:
-        ``{readiness, confidence, production}``; ``readiness`` is ``None``
+        ``{readiness}``, ``None``
         when the CCNL has no ruleset identity.
     """
     for ruleset in year.rulesets:
         if ruleset.kind is RulesetKind.CCNL:
             return {
-                "readiness": str(ruleset.readiness) if ruleset.readiness else None,
-                "confidence": str(ruleset.confidence),
-                "production": ruleset.is_production,
+                "readiness": str(ruleset.readiness) if ruleset.readiness else None
             }
-    return {"readiness": None, "confidence": None, "production": False}
+    return {"readiness": None}
 
 
 def _sources(ccnl_id: str) -> list[dict[str, Any]]:
@@ -713,7 +711,6 @@ def _payload(
                 "id": r.identity.id,
                 "version": r.identity.version,
                 "readiness": str(r.readiness) if r.readiness else None,
-                "confidence": str(r.confidence),
             }
             for r in year.rulesets
         ],

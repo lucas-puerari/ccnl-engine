@@ -11,12 +11,11 @@ Every CCNL ruleset is classified by two orthogonal signals:
 
 | Signal | Field | Values | Meaning |
 |---|---|---|---|
-| Readiness | `verification.readiness` | `exploratory` / `reviewed` / `production` | The use context a recorded review clears the ruleset for (the reviews are AI reviews today); public as `RulesetAssurance.readiness`, enforced in `operational` mode |
-| Verification | `verification.confidence` | `unverified` / `verified` / `needs_review` | File-level review state; public as `RulesetAssurance.confidence`, which flags a `reviewed` or `production` tier without `verified` confidence |
+| Readiness | `verification.readiness` | `draft` / `ai_verified` / `human_verified` | Who checked the values; public as `RulesetAssurance.readiness`, enforced in `operational` mode |
 | Rule provenance | `provenance.status` on each payable rule | `verified` / `derived` / `assumed` / `missing` | How far each value is backed by its source; `assumed` or `missing` makes a result that reads it not payable, `missing` also `incomplete` (see [Provenance](what-is-verified.md)) |
 
-See [Readiness](what-is-verified.md) for promotion criteria between tiers and the
-current classification of each contract.
+See [the three levels](what-is-verified.md#the-three-levels) and the
+[promotion criteria](../contributing/quality-and-review.md#promotion-criteria).
 
 ---
 
@@ -37,7 +36,7 @@ affected salary table values.
 
 ### Owners and next reviews
 
-Each `reviewed` or `production` CCNL names an owner (`verification.owner`),
+Each verified CCNL names an owner (`verification.owner`),
 who monitors its renewals and the INPS and tax rules of its sector within
 the windows above, and the date of its next review
 (`verification.review_due`), after its last review: the evidence gate of

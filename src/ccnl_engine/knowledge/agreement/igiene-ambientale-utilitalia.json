@@ -6232,8 +6232,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=551",
-    "verification_status": "unverified",
-    "source_hash": "87922a14720429d21f4dd96421fe9186af6b9ce057a6de5e9dd9722fc1a5e19d",
+    "source_hash": "bfa835e55285b08fe1e03001924b17d828aff4b9390807ebc3da0e3ece6a5ffd",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

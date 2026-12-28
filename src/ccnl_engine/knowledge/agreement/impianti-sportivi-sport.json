@@ -2165,9 +2165,8 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=13",
-    "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "f8ec4a2eb370991a3f2a2199bb89ee190df12177e5c7701fab3738daefaedc21",
+    "source_hash": "09ee4ec0fd245826aea11b629c4435fafa6aec62dd3355d7dc4ec7bf7f9bcf10",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

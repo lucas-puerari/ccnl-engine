@@ -126,8 +126,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -2702,8 +2701,7 @@
     "version": "2026.2",
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-    "verification_status": "unverified",
-    "source_hash": "431ad53269dec68cdf54ef9f51b7f850795be30d8d0624ac035629b1460145fc",
+    "source_hash": "623da073fb8ae093a8d31b808f1fa24b53a17622066bd06d4606dfb1cca46192",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

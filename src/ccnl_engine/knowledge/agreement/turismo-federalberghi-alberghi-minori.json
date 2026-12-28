@@ -5050,8 +5050,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
-    "verification_status": "unverified",
-    "source_hash": "9276892716fa595dad945924d77fe15e1efafefb91f5a585feec634fc760fef3",
+    "source_hash": "e821c79c893b7a1b8429a314cec66d0639797c5dc97cff5287336674ae75259d",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -7102,8 +7101,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "owner": "maintainer",
     "review_due": "2027-04-30",

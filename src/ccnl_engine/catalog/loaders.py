@@ -97,8 +97,8 @@ class ContractSummary:
         cnel_code: Official CNEL classification code (e.g. ``"E042"``).
         family: Id of the contract family of the CCNL (e.g.
             ``"metalmeccanica"``), from :func:`list_families`.
-        readiness: Readiness tier of the CCNL ruleset; only ``production``
-            is payable in ``operational`` mode.
+        readiness: Readiness tier of the CCNL ruleset; a ``draft``
+            is not payable in ``operational`` mode.
         validity: Dates on which every rule of the CCNL has a value in the
             bundle (pay tables, parameters, work rules), both ends included.
             A run inside it never raises

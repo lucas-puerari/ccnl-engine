@@ -9181,8 +9181,7 @@
     "effective_from": "2025-06-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234754",
-    "verification_status": "unverified",
-    "source_hash": "95d610b08627f28fe23366c2abfa51f94ec3890334f3de7c2c133babd7ee11d0",
+    "source_hash": "b115d78ac935cd2f97285fbea76ce6b136410194134dab1c9939acdc555c0117",
     "published_at": "2026-12-23",
     "source_type": "official_primary"
   },
@@ -11521,8 +11520,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "reviews": [
       {

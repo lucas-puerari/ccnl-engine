@@ -19555,7 +19555,6 @@
     ]
   },
   "verification": {
-    "confidence": "needs_review",
     "verified_cases": 0,
     "reviews": [
       {
@@ -20044,8 +20043,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
-    "verification_status": "unverified",
-    "source_hash": "c9a4b6735a932b610ac47a509ae4b73563e2eeb6ce161402669b47fe852fbc91"
+    "source_hash": "f116cc269d2667398d76100178132e0193de3c42bdd1f9bc4ed1b0311d5cb29d"
   },
   "work_rules": {
     "parental_hourly": {

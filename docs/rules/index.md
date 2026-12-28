@@ -64,7 +64,7 @@ Each CCNL file follows schema version `0.6`. The top-level keys:
 | `parameters` | object | Contract-wide parameters: hourly divisor, additional months, seniority |
 | `levels` | array | One object per classification level: code, base salary time-series, allowances |
 | `apprenticeship` | array | Apprenticeship tracks (under-classification or percentage) |
-| `ruleset` | object | Identity for integrity verification: `id`, `version`, `source_hash`, `verification_status` |
+| `ruleset` | object | Identity for integrity verification: `id`, `version`, `source_hash` |
 | `work_rules` | object | Time supplements, absence, leave, and sickness rules |
 
 ### `meta.family`

@@ -19,7 +19,7 @@ from pydantic import BaseModel, ConfigDict
 
 
 class VerificationStatus(StrEnum):
-    """How confident we are in the data behind a ruleset.
+    """Whether the record of one rule was checked against its source.
 
     Attributes:
         VERIFIED: A named reviewer, a person or an AI model, checked the
@@ -61,40 +61,27 @@ class SourceType(StrEnum):
 
 
 class RulesetReadiness(StrEnum):
-    """Production readiness of a CCNL ruleset.
+    """Who checked the values of a CCNL ruleset, on one ladder.
 
-    Separate from :class:`VerificationStatus` (which measures data confidence
-    at the value level). Readiness classifies whether the ruleset as a whole
-    is cleared for a given use context.
+    It says who checked, not how much is modelled: that is completeness, and
+    a ruleset must be complete before it climbs above ``draft``.
 
     Values:
-        exploratory: Extracted and traced; key values not cleared by a
-            recorded review. Safe for demos, research, and prototyping.
-        reviewed: Key salary table values checked against the primary
-            source by a recorded review, which may be an AI review. Suitable
-            for product simulations with an explicit disclaimer and
-            ruleset-level scope.
-        production: Full review, at least one ``verified`` reference case
-            checked against an output the engine did not produce, an owner
-            role, and a review date. Suitable for operational flows where
-            figures are shown to end users or used in decisions.
-
-    ``verified`` means checked by the review process of the project, whose
-    entries record their reviewer kind: today they are AI reviews, not an
-    independent human sign-off.
-
-    Promotion criteria:
-        exploratory → reviewed: a recorded review has cross-checked at least
-            L1 values (base salary, seniority table, additional months)
-            against the primary CCNL source, and the source URL is recorded.
-        reviewed → production: all L1+L2 values verified, at least one
-            ``verified`` reference case from an official source or real
-            payslip (anonymised), an owner assigned, and a review date.
+        draft: Read from its sources and traced.  Nobody checked the values
+            again, or part of the contract is still to be modelled.  Good
+            for estimates and for trying the engine.
+        ai_verified: The model of the contract is complete, an AI review apart
+            from the extraction checked the values on the signed text, and
+            at least one payslip was compared with an output the engine did
+            not produce.  Payable in ``operational`` mode.
+        human_verified: As ``ai_verified``, and a person checked again on the
+            signed text every value the AI reviews list.  The review log
+            records the role, the day and the values, never the name.
     """
 
-    EXPLORATORY = "exploratory"
-    REVIEWED = "reviewed"
-    PRODUCTION = "production"
+    DRAFT = "draft"
+    AI_VERIFIED = "ai_verified"
+    HUMAN_VERIFIED = "human_verified"
 
 
 def source_hash(payload: object) -> str:
@@ -157,11 +144,6 @@ class RulesetIdentity(BaseModel):
         source_type: Origin classification of the underlying data.
         source_hash: sha256 hex digest of the underlying data file, used by
             the loaders for fail-hard integrity verification.
-        verification_status: Confidence level in the recorded data.
-        verified_by: Identifier of the person who verified this ruleset;
-            required when ``verification_status`` is ``"verified"``.
-        verified_at: Date the ruleset was verified; required when
-            ``verification_status`` is ``"verified"``.
         provisional: The sources of the year are not published yet: the
             values are carried over from the year before, pending them.  A
             run that reads a provisional tax or INPS ruleset traverses the
@@ -178,9 +160,6 @@ class RulesetIdentity(BaseModel):
     source: str
     source_type: SourceType
     source_hash: str
-    verification_status: VerificationStatus
-    verified_by: str | None = None
-    verified_at: date | None = None
     provisional: bool = False
 
     def __str__(self) -> str:

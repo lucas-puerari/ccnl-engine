@@ -2151,8 +2151,7 @@
     "effective_from": "1996-01-01",
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-    "verification_status": "unverified",
-    "source_hash": "348f8a400178c6c1cb10768fc10487b7203516b06d570b4dcebd3f1a1e4c5f99",
+    "source_hash": "edc5cc5935cd4b3781bc3fa0c601b63c688399a0e41936f9067acd76fc55c9b0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3201,8 +3200,7 @@
     }
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "owner": "maintainer",
     "reviews": [

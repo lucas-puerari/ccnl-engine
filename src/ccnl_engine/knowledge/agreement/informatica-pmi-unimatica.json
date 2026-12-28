@@ -151,8 +151,7 @@
     ]
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "owner": "maintainer",
     "review_due": "2027-05-01",
@@ -3908,8 +3907,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
-    "verification_status": "unverified",
-    "source_hash": "06d76248547525933f84ae407fc679b9f1352136b300a179023425239213d0b1",
+    "source_hash": "ac857251530d481fd1ba2af23953c4098178a5e6854e9060272677c5df1a6bd1",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

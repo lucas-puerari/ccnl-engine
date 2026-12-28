@@ -5910,8 +5910,7 @@
     "effective_from": "2023-04-01",
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
-    "verification_status": "unverified",
-    "source_hash": "c8df87df5ad0f719d331b012f449e7af89f7703b2f97b684a43a39ac054eedee",
+    "source_hash": "81fd3c8892e31f389bbf78d96282f7fcb1b3809682285e2f810aa4547c28b435",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11036,8 +11035,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "generated_cases": 1,
     "owner": "maintainer",
     "review_due": "2027-03-31",

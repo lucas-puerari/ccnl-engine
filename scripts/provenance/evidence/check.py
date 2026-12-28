@@ -9,12 +9,13 @@ Two checks back the two gates of :mod:`scripts.provenance.check`:
   the cited document (``location.source_document.sha256``); in a CCNL file
   it also names the entry of the review log that records the check
   (``extraction.review_id`` in ``verification.reviews``).  A
-  ``reviewed`` or ``production`` CCNL, a candidate for production or
-  one in it, names its owner and the date its next review is due, after
-  the last review; a ``production`` CCNL also holds at least one review,
-  with ``confidence`` ``verified``.  A CCNL ruleset id is ``ccnl/<ccnl_id>``.
+  ``ai_verified`` or ``human_verified`` CCNL names its owner and the date
+  its next review is due, after the last review, and holds at least one
+  review; a ``human_verified`` one holds a review by a person that checked
+  every value the other entries list.  A CCNL ruleset id is
+  ``ccnl/<ccnl_id>``.
   Labels that outrun their evidence, an estimated or uncited rule labelled
-  ``derived`` and a ``reviewed`` CCNL with weak rules, are checked by
+  ``derived`` and a verified CCNL with weak rules, are checked by
   :mod:`scripts.provenance.label.check` and have no baseline.
 - :func:`compare`: the evidence ratchet.  The weak evidence of the bundle,
   every ``assumed`` or ``missing`` payable rule and every open model
@@ -381,7 +382,7 @@ def _review_ids(data: Json) -> frozenset[str]:
 
 
 def _owner_errors(tier: str, verification: Json) -> Iterator[str]:
-    """Yield the owner and next review a ``reviewed`` or ``production`` CCNL lacks.
+    """Yield the owner and next review a verified CCNL lacks.
 
     Yields:
         One reason per missing or inconsistent field.
@@ -429,7 +430,9 @@ def _recheck_error(review: Json, earlier: Json | None, target: str) -> str | Non
     return None
 
 
-def _rechecked(reviews: list[Json]) -> tuple[frozenset[str], list[str]]:
+def _rechecked(
+    reviews: list[Json], by: frozenset[str] = RECHECK_INDEPENDENCE
+) -> tuple[frozenset[str], list[str]]:
     """Return the entries a later independent entry rechecked, and the errors.
 
     An entry lists in ``rechecks`` the ids of earlier entries whose values
@@ -445,7 +448,7 @@ def _rechecked(reviews: list[Json]) -> tuple[frozenset[str], list[str]]:
     errors: list[str] = []
     for review in reviews:
         targets = sorted(_ids(review.get("rechecks")))
-        if targets and review.get("independence") not in RECHECK_INDEPENDENCE:
+        if targets and review.get("independence") not in by:
             entry = f"review {review.get('id')}"
             errors.append(f"{entry}: rechecks need a separate_model or human review")
             continue
@@ -458,47 +461,77 @@ def _rechecked(reviews: list[Json]) -> tuple[frozenset[str], list[str]]:
     return frozenset(cleared), errors
 
 
-def _review_errors(tier: str, verification: Json) -> Iterator[str]:
+def _reviews(verification: Json) -> list[Json]:
+    raw = verification.get("reviews")
+    return list(map(_as_dict, raw if isinstance(raw, list) else []))
+
+
+def _records_values(review: Json) -> bool:
+    """Return whether the entry is of the days that list the values checked.
+
+    Returns:
+        ``True`` from :data:`REVIEW_RECORD_SINCE` on.
+    """
+    day = _date(review.get("date"))
+    return day is not None and day >= REVIEW_RECORD_SINCE
+
+
+def _review_errors(verification: Json) -> Iterator[str]:
     """Yield what a review entry of a cleared CCNL fails to record.
 
     From :data:`REVIEW_RECORD_SINCE`, an entry records the sources it read,
-    the fields or values it checked and its ``independence``; for a
-    ``production`` CCNL it must not be the run that extracted the values,
-    unless a later independent entry rechecked it (:func:`_rechecked`).
+    the fields or values it checked and its ``independence``; it must not be
+    the run that extracted the values, unless a later independent entry
+    rechecked it (:func:`_rechecked`).
 
     Yields:
         One reason per incomplete entry.
     """
-    raw = verification.get("reviews")
-    reviews = list(map(_as_dict, raw if isinstance(raw, list) else []))
+    reviews = _reviews(verification)
     cleared, errors = _rechecked(reviews)
     yield from errors
     for review in reviews:
-        day = _date(review.get("date"))
-        if day is None or day < REVIEW_RECORD_SINCE:
+        if not _records_values(review):
             continue
         entry = f"review {review.get('id')}"
         for key in ("sources", "checked", "independence"):
             if not review.get(key):
                 yield f"{entry} without {key}"
         if (
-            tier == "production"
-            and review.get("independence") == "same_process"
+            review.get("independence") == "same_process"
             and str(review.get("id")) not in cleared
         ):
-            yield f"{entry}: production reviewed by the process that extracted it"
+            yield f"{entry}: reviewed by the process that extracted the values"
 
 
-def _production_errors(verification: Json) -> Iterator[str]:
-    """Yield the evidence a ``production`` CCNL lacks beyond its owner.
+def _human_errors(verification: Json) -> Iterator[str]:
+    """Yield what keeps a ``human_verified`` CCNL from the claim.
+
+    A person (``independence`` and ``reviewer_kind`` ``human``) must have
+    checked again every value the other entries list.
 
     Yields:
-        One reason per missing or inconsistent field.
+        One reason per missing or unchecked entry.
     """
-    if not verification.get("reviews"):
-        yield "production without verification.reviews"
-    if verification.get("confidence") != "verified":
-        yield "production without confidence 'verified'"
+    reviews = _reviews(verification)
+    people = {
+        str(r.get("id"))
+        for r in reviews
+        if r.get("independence") == "human" and r.get("reviewer_kind") == "human"
+    }
+    if not people:
+        yield "human_verified without a review by a person"
+        return
+    trusted = [
+        r
+        for r in reviews
+        if r.get("independence") != "human" or str(r.get("id")) in people
+    ]
+    cleared, _ = _rechecked(trusted, frozenset({"human"}))
+    for review in reviews:
+        name = str(review.get("id"))
+        if name not in people | cleared and _records_values(review):
+            yield f"review {name}: values not checked by a person"
 
 
 def readiness_by_ccnl(root: Path = payable_rules.KNOWLEDGE_DIR) -> dict[str, str]:
@@ -522,11 +555,11 @@ def _ccnl_errors(file: str, data: Json) -> Iterator[str]:
         yield f"{file}: ruleset.id {ruleset_id!r} is not {expected!r}"
     verification = _as_dict(data.get("verification"))
     tier = verification.get("readiness")
-    if tier in {"reviewed", "production"}:
+    if tier in payable_rules.CLEARED:
         errors = list(_owner_errors(str(tier), verification))
-        errors += _review_errors(str(tier), verification)
-        if tier == "production":
-            errors += _production_errors(verification)
+        errors += _review_errors(verification)
+        if tier == "human_verified":
+            errors += _human_errors(verification)
         yield from (f"{file}: {e}" for e in errors)
 
 

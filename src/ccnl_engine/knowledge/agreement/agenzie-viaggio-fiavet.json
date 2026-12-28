@@ -2826,8 +2826,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "verification_status": "unverified",
-    "source_hash": "6d647378c2efd3125c74b5d546ca9920112a4446eb5c8b73dee94fb203cc70c2",
+    "source_hash": "416040ccc3195c1e94a933fe4bcb62dfaceb21624837132c5d790439bf9cc4a8",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

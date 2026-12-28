@@ -7387,8 +7387,7 @@
     "effective_from": "2024-02-01",
     "effective_until": null,
     "source": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
-    "verification_status": "unverified",
-    "source_hash": "896c4858f8ccca692fd2d682c9941afa0ca6e4a0b4da76f4897b5045be626906",
+    "source_hash": "babf6614177db648018470d66e50a41310adc90eec389cbdade52bb4034c2c7c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9042,8 +9041,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "owner": "maintainer",
     "verified_cases": 2,
     "reviews": [

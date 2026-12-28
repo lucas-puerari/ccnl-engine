@@ -24,6 +24,7 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.agreement.validity.rules import ValidityPeriod
     from ccnl_engine.comparison.ruleset.rules import DatedRule
+    from ccnl_engine.provenance.ruleset.models import RulesetReadiness
     from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 RegressionStatus = Literal["passed", "failed", "not_run"]
@@ -53,7 +54,7 @@ class RulesDiff:
     affected_rules: int
     affected_scenarios: int
     regression_status: RegressionStatus
-    verification_status: str
+    readiness: RulesetReadiness
     generated_at: _datetime
 
 
@@ -95,9 +96,6 @@ def diff_ccnl(ccnl: CCNL, from_date: date, to_date: date) -> RulesDiff:
         if (change := _change(rule, from_date, to_date)) is not None
     ]
     ccnl_id = ccnl.meta.ccnl_id
-    verification_status = (
-        ccnl.ruleset.verification_status if ccnl.ruleset is not None else "unverified"
-    )
     return RulesDiff(
         ccnl_id=ccnl_id,
         from_date=from_date,
@@ -106,7 +104,7 @@ def diff_ccnl(ccnl: CCNL, from_date: date, to_date: date) -> RulesDiff:
         affected_rules=len(changes),
         affected_scenarios=0,
         regression_status="not_run",
-        verification_status=verification_status,
+        readiness=ccnl.verification.readiness,
         generated_at=datetime.now(tz=UTC),
     )
 

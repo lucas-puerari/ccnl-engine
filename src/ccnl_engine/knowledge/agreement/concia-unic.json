@@ -7,8 +7,7 @@
     "effective_until": null,
     "published_at": "2026-09-11",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/concia/240307_CONCIA_RINNOVO%20CCNL%202023-2026.pdf",
-    "source_hash": "d106bfd92e17e3bb16f58c3a5b33c31b55cda3b9fafd63a0ad2542f165e620a7",
-    "verification_status": "verified",
+    "source_hash": "450fb34e6f1c90cf171fb55a9d8a819d96d90a52064e853d49410c254157ad25",
     "source_type": "contracting_party"
   },
   "meta": {
@@ -4425,8 +4424,7 @@
     ]
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
