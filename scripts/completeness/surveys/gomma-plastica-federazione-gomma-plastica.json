@@ -189,6 +189,15 @@
     },
     {
       "id": "base_salary",
+      "variant": "child_illness_extra_day",
+      "clause": "Art. 34 B c. 5-ter",
+      "text": 1,
+      "page": 17,
+      "quote": "una ulteriore giornata di permesso non retribuito all'anno per le malattie del figlio di età compresa fra i tre e i dieci anni.",
+      "requirement_ids": ["base_salary_child_illness_extra_day"]
+    },
+    {
+      "id": "base_salary",
       "variant": "unpaid_absence",
       "clause": "Art. 50 c. 2",
       "text": 0,
@@ -307,6 +316,15 @@
       "requirement_ids": [
         "hardship_location_group_1"
       ]
+    },
+    {
+      "id": "healthcare_contribution",
+      "variant": "violence_leave",
+      "clause": "Titolo I E, contributo FasG&P",
+      "text": 4,
+      "page": 10,
+      "quote": "il mantenimento della contribuzione mensile a carico dell’azienda al FasG&P per le lavoratrici iscritte durante il periodo di congedo di cui al comma 4 dell’art. 24 del D.Lgs. n. 80/2015, per un massimo di quattro trimestri successivi alla concessione dello stesso;",
+      "requirement_ids": ["healthcare_contribution_violence_leave"]
     },
     {
       "id": "healthcare_contribution",
@@ -681,6 +699,15 @@
       "requirement_ids": [
         "pension_contribution_aderenti"
       ]
+    },
+    {
+      "id": "pension_contribution",
+      "variant": "employer_new_rates",
+      "clause": "Titolo III Contribuzioni, nuove aliquote",
+      "text": 4,
+      "page": 12,
+      "quote": "Fermo restando il contributo a carico del lavoratore/della lavoratrice pari all’1,56% della retribuzione annua utile per il TFR, il contributo a carico azienda è stabilito come segue: - con decorrenza dal 1° gennaio 2027 al 1,78%; - con decorrenza dal 1° gennaio 2028 al 2,00%.",
+      "requirement_ids": ["pension_contribution_aderenti"]
     },
     {
       "id": "pension_contribution",
@@ -1213,10 +1240,10 @@
     {
       "id": "worker_category",
       "variant": "apprentice",
-      "clause": "Art. 2 cc. 8-9",
-      "text": 0,
-      "page": 13,
-      "quote": "Durante il rapporto di apprendistato, la retribuzione spettante è composta dal minimo contrattuale del livello",
+      "clause": "Art. 2 A cc. 8-9",
+      "text": 4,
+      "page": 19,
+      "quote": "L'inquadramento dell'apprendista non potrà essere inferiore per più di due livelli a quello spettante in base alla qualificazione da conseguire al termine del periodo di apprendistato.",
       "requirement_ids": [
         "worker_category_apprentice"
       ]
@@ -1782,11 +1809,11 @@
     },
     {
       "institute": "healthcare_extra_assembly",
-      "clause": "Titolo IV note a verbale",
-      "text": 3,
-      "page": 15,
-      "quote": "1 ora di assemblea aggiuntiva retribuita una",
-      "reason": "The parties' campaign and this additional paid hour were limited to 1 July 2019 through 31 December 2022; closed before supported current payroll runs."
+      "clause": "Titolo IV dopo par. C c. 2",
+      "text": 1,
+      "page": 7,
+      "quote": "stabiliscono 1 ora di assemblea aggiuntiva retribuita una tantum, da effettuarsi nell'arco della vigenza contrattuale 1° gennaio 2023 - 31 dicembre 2025",
+      "reason": "The later renewal's 2023-2025 campaign has expired by the 2026 payroll run. The older 2019-2022 dates are struck-through OCR residue; neither period creates a current entitlement."
     },
     {
       "institute": "mission_documented_expenses",

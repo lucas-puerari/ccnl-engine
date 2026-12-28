@@ -152,6 +152,18 @@
       "remediation": "Art. 16 c. 9 and Norma transitoria (signed base PDF pp. 42-43): the pre-31 March 1996 group 1/2 cohort earns 27.5 working days annually, including pro-rata cash at exit; a hire on 31 March does not. The caller must state the group role, as the level alone does not distinguish it. The other tiers are in annual_leave_category_seniority."
     },
     {
+      "id": "base_salary_child_illness_extra_day",
+      "institute": "base_salary",
+      "variant": "child_illness_extra_day",
+      "source": {"document_id": "filctem-gomma-plastica-rinnovo-2023-2025", "section": "Art. 34 B c. 5-ter"},
+      "discriminant": "employer-approved alternate parent's extra child illness day",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.absence_rules",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_rubber_eight_clauses_text.py::test_extra_child_illness_day_is_unpaid"],
+      "remediation": "Renewal Art. 34 B c. 5-ter p. 17: 'una ulteriore giornata di permesso non retribuito all'anno per le malattie del figlio di età compresa fra i tre e i dieci anni'. Employer confirms illness, age, parent alternation and annual use, and reports eight unpaid hours: F EUR 2,021.12 / 176 x 8 = EUR 91.87 withheld instead of EUR 0."
+    },
+    {
       "id": "base_salary_damage_deduction_limit",
       "institute": "base_salary",
       "variant": "damage_deduction_limit",
@@ -675,6 +687,18 @@
         "tests/knowledge/ccnl_engine/compensation/test_rubber_health_fund_text.py::test_company_scheme_and_optional_upgraded_plan"
       ],
       "remediation": "Payroll withholds only after explicit opt-in: Title IV C.7 charges the enrolled worker EUR 7 monthly, not the employer."
+    },
+    {
+      "id": "healthcare_contribution_violence_leave",
+      "institute": "healthcare_contribution",
+      "variant": "violence_leave",
+      "source": {"document_id": "filctem-gomma-plastica-rinnovo-2026-2028", "section": "Titolo I E, contributo FasG&P"},
+      "discriminant": "employer-approved violence leave and enrolled worker",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.health_funds",
+      "calculation": "healthcare_contribution",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_rubber_eight_clauses_text.py::test_health_contribution_continues_during_approved_leave"],
+      "remediation": "Renewal Titolo I E p. 10: 'il mantenimento della contribuzione mensile a carico dell’azienda al FasG&P per le lavoratrici iscritte durante il periodo di congedo'. Employer establishes approval, membership and the maximum four quarters after grant; an enrolled F worker with a stated unpaid leave day retains EUR 14 of employer fund contribution rather than EUR 0."
     },
     {
       "id": "late_pay_interest_employer_delay",
@@ -1283,9 +1307,10 @@
         "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_fondo_gomma_plastica_in_2027",
         "tests/knowledge/ccnl_engine/pension_fund/test_rubber_no_enrolment_text.py::test_no_pension_enrolment_still_pays_the_employer_health_fund",
         "tests/knowledge/ccnl_engine/pension_fund/test_rubber_perimeter_text.py::test_worker_share_and_application_month",
-        "tests/knowledge/ccnl_engine/pension_fund/test_rubber_perimeter_text.py::test_worker_selected_tfr_share[0.33-50.24]"
+        "tests/knowledge/ccnl_engine/pension_fund/test_rubber_perimeter_text.py::test_worker_selected_tfr_share[0.33-50.24]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_eight_clauses_text.py::test_new_pension_employer_rates"
       ],
-      "remediation": "Signed Titolo III, PDF pp. 12-13: 'a carico del lavoratore, l'1,56% della retribuzione annua utile per il TFR'; both parties contribute EUR 34.38 on EUR 2,204.08 monthly TFR pay. First employment after 28 April 1993 sends 100% of TFR; earlier first employment allows 33%, 50%, 75% or 100% by worker choice. On a EUR 152.25 monthly TFR quota the 33% share is EUR 50.24. Contributions begin the first day of the month after application delivery and are proportional for a partial year; the employer states delivery and supplies enrolment only in contribution months. The 2028 employer rate rises to 2.00%."
+      "remediation": "Signed Titolo III, PDF pp. 12-13: 'a carico del lavoratore, l'1,56% della retribuzione annua utile per il TFR'; both parties contribute EUR 34.38 on EUR 2,204.08 monthly TFR pay. First employment after 28 April 1993 sends 100% of TFR; earlier first employment allows 33%, 50%, 75% or 100% by worker choice. On a EUR 152.25 monthly TFR quota the 33% share is EUR 50.24. Contributions begin the first day of the month after application delivery and are proportional for a partial year; the employer states delivery and supplies enrolment only in contribution months. The 2027 employer rate rises to 1.78%, EUR 40.38 on the 2027 D base, and the 2028 employer rate rises to 2.00%, EUR 44.08 on the earlier EUR 2,204.08 base (no 2028 tax tables)."
     },
     {
       "id": "pension_contribution_enrolment_fee",
@@ -2342,9 +2367,9 @@
       "discriminant": "apprentice",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#apprenticeship",
       "calculation": "src/ccnl_engine: worker_category",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Signed 2025 renewal Art. 2 cc. 6-7, 18-19 pp. 19, 21-22 and Art. 70 p. 38: at most two levels below destination; minimum alone during training; no professionalising destination at level I. New 2026 professionalising contracts last at most 36 months, reduced by 6 for relevant EQF 4/5 or 12 for relevant EQF 6/7; up to 6 documented months of prior same-qualification apprenticeship at another CCNL employer may instead reduce the term, but reductions do NOT add: take the greater. Apprentices already in force on 2026-01-01 retain the 26 January 2023 rules (the old three-year maximum without these reductions). At a stated D destination on the January 2026 minimum, six months earlier at the D minimum EUR 2162.08 rather than the F minimum EUR 2021.12 is a conditional EUR 140.96 per month; no automatic promotion from an unstated diploma, certification, cohort or training-end date. For apprentices headed to H or G who start at I, Art. 2 c. 6 of the 2025 renewal requires H after 12 months at I; January 2026 minimum I EUR 1,614.73 becomes H EUR 1,796.11, a conditional EUR 181.38 monthly increase, already encoded by the H/G apprenticeship stages. Previous apprenticeship counts toward the reduced term only when documented for the same qualification with another employer applying this CCNL. Hiring level and completion are employer facts, not inferred by payroll. The earlier apprenticeship must have ended before its learning phase ended."
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_rubber_eight_clauses_text.py::test_apprentice_initial_classification_floor"],
+      "remediation": "Signed 2025 renewal Art. 2 A p. 19: 'L'inquadramento dell'apprendista non potrà essere inferiore per più di due livelli'; Art. 2 cc. 6-7, 18-19 pp. 19, 21-22 and Art. 70 p. 38: at most two levels below destination; minimum alone during training; no professionalising destination at level I. New 2026 professionalising contracts last at most 36 months, reduced by 6 for relevant EQF 4/5 or 12 for relevant EQF 6/7; up to 6 documented months of prior same-qualification apprenticeship at another CCNL employer may instead reduce the term, but reductions do NOT add: take the greater. Apprentices already in force on 2026-01-01 retain the 26 January 2023 rules (the old three-year maximum without these reductions). At a stated D destination on the January 2026 minimum, six months earlier at the D minimum EUR 2162.08 rather than the F minimum EUR 2021.12 is a conditional EUR 140.96 per month; no automatic promotion from an unstated diploma, certification, cohort or training-end date. For apprentices headed to H or G who start at I, Art. 2 c. 6 of the 2025 renewal requires H after 12 months at I; January 2026 minimum I EUR 1,614.73 becomes H EUR 1,796.11, a conditional EUR 181.38 monthly increase, already encoded by the H/G apprenticeship stages. Previous apprenticeship counts toward the reduced term only when documented for the same qualification with another employer applying this CCNL. Hiring level and completion are employer facts, not inferred by payroll. Only an earlier apprenticeship ending before completion of its learning phase counts."
     },
     {
       "id": "worker_category_group_qualifications",

@@ -3063,6 +3063,40 @@
           "Art. 44 c. 9 was already listed as an in-kind exclusion; Art. 48 property recoveries now have separate employer-stated scenarios.",
           "Art. 57 second TFR advance now declares the 70% share; Art. 63 nomination arithmetic and Art. 69 copy distribution are not separate payroll amounts."
         ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-eight-decisions",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed 2023 renewal pp. 7 and 17 and later 2025 renewal pp. 10, 12 and 19; the earlier assembly period is closed.",
+        "checked": [
+          "census.base_salary_child_illness_extra_day",
+          "census.healthcare_contribution_violence_leave",
+          "census.pension_contribution_aderenti",
+          "census.worker_category_apprentice",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "apprenticeship"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+            "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "The additional assembly hour expired in 2025; the older OCR dates refer to a superseded period.",
+          "Approved unpaid child illness deducts EUR 91.87; enrolled health coverage retains EUR 14 during an employer-stated leave day.",
+          "The worker pension share and both TFR destinations were already listed; the 2027 employer increase computes EUR 40.38 and the 2028 rate is recorded but full 2028 payroll lacks tax tables.",
+          "A destination D apprentice classified two levels below receives the F minimum EUR 2,021.12."
+        ]
       }
     ]
   },
@@ -7495,7 +7529,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "a44de6bd463d04861eb1bff01a80909b568f5e6ba586bb8550c58039fe2aa083",
+    "source_hash": "7b0fafd24a542661aba02b372f31a16ace9d6c850537becb74d9fecac04c0e7a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
