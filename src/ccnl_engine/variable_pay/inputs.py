@@ -173,6 +173,9 @@ class BilateralFundEvent:
             worker for IRPEF, as that of a provincial Cassa extra legem is
             (operai agricoli, Allegato 7: "concorre a formare il reddito del
             lavoratore").
+        lost_wages: Caller-certified wage loss under a qualifying solidarity
+            fund suspension. With the fund's ``_additional`` code, the run
+            computes the employer rate; both supplied amounts must be zero.
     """
 
     event_date: date
@@ -181,9 +184,27 @@ class BilateralFundEvent:
     in_cassa_edile_share: bool = True
     fund: str | None = None
     employer_amount_taxable: bool = False
+    lost_wages: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "bilateral_fund"
+        if self.lost_wages is not None:
+            require_decimal(
+                self.lost_wages,
+                "BilateralFundEvent.lost_wages",
+                feature=feature,
+                minimum=_ZERO,
+            )
+            if self.employer_amount != _ZERO or self.employee_amount != _ZERO:
+                msg = (
+                    "A lost-wages contribution is computed from its base, "
+                    "not supplied twice"
+                )
+                raise InvalidInputError(
+                    msg,
+                    field="BilateralFundEvent.employer_amount",
+                    feature=feature,
+                )
         require_date(self.event_date, "BilateralFundEvent.event_date", feature=feature)
         for name in ("employee_amount", "employer_amount"):
             require_decimal(

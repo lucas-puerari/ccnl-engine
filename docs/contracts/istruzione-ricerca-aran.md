@@ -10,7 +10,7 @@
 | **Workers** | 1,254,737 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 8 of 353 |
+| **Clauses modelled** | 9 of 354 |
 
 [← Contracts index](index.md)
 
@@ -52,7 +52,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-07-01 |
-| **Last review** | 2026-12-24 |
+| **Last review** | 2026-12-28 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -69,6 +69,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-11-15 | claude-opus-5-5 (ai) | corrected |
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
 
 ??? note "Review 2026-09-18: maintainer"
     **Scope:** Whole file. The values checked were not recorded.
@@ -130,6 +131,11 @@ Derived from the capability registry. The scenario features and the ones outside
     **Scope:** Marriage leave and the ten hours a year of L. 106/2025 art. 2 the administration pays itself: CCNL Comparto Scuola 2006-2009, 29 novembre 2007, Art. 15 cc. 3 and 5 (permessi retribuiti); L. 18 luglio 2025 n. 106, art. 2 (Normattiva), Art. 2 cc. 1-2 L. 106/2025.
 
     - Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** The quoted festive rates against the overtime bands of a Sunday worked with the weekly rest on another day.
+
+    - The festive band also covers a Sunday worked with the weekly rest on another day. For an assistente: 2.20 euro an hour more by day, 2.75 at night.
 
 ## Salary table
 

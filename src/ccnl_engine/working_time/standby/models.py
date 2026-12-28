@@ -88,6 +88,7 @@ class StandbyRules(BaseModel):
             specifies turns rather than separate day and week rates.
         turn_hours: Duration of a complete turn in hours.
         minimum_turn_hours: Minimum allowed shorter turn in hours.
+        minimum_turn_pay: Minimum amount for any permitted turn.
         short_turn_premium: Extra share paid on shorter turns pro rata.
         short_turn_premium_from: First day of a turn the premium applies
             to; ``None`` for every turn (RSA AIOP art. 58: "maggiorata del
@@ -124,6 +125,7 @@ class StandbyRules(BaseModel):
     turn_rate: TimeSeries | None = None
     turn_hours: Decimal | None = Field(default=None, gt=Decimal(0))
     minimum_turn_hours: Decimal | None = Field(default=None, gt=Decimal(0))
+    minimum_turn_pay: Decimal | None = Field(default=None, gt=Decimal(0))
     short_turn_premium: Decimal = Field(default=Decimal(0), ge=Decimal(0))
     short_turn_premium_from: date | None = None
     night_rate: TimeSeries | None = None

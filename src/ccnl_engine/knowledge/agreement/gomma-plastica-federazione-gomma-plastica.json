@@ -157,7 +157,7 @@
       },
       {
         "kind": "info",
-        "text": "Art. 32, base PDF pp. 60-61: at most 60 minutes of force-majeure interruption stays paid ONLY for Gruppo 3; if kept at the plant during an interruption longer than 60 minutes all presence hours are paid without a group restriction; caller omits unpaid absence events only for eligible hours. Recoverable hours within 30 days are stated as OvertimeEvent with multiplier 1. EUR 9.33 per recovered hour at level I in January 2026. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4. Transformation: normal hourly pay (EUR 1,614.73 / 173); no overtime premium.",
+        "text": "Art. 32, base PDF pp. 60-61: at most 60 minutes of force-majeure interruption stays paid ONLY for Gruppo 3; if kept at the plant during an interruption longer than 60 minutes all presence hours are paid without a group restriction; caller omits unpaid absence events only for eligible hours. Only force majeure or interruptions agreed by the territorial unions permit recovery, within 30 days and at most one hour per day on working days or nonworking weekdays for rotating shifts, stated as OvertimeEvent with multiplier 1. EUR 9.33 per recovered hour at level I in January 2026. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4. Transformation: normal hourly pay (EUR 1,614.73 / 173); no overtime premium.",
         "capability": "base_salary",
         "provenance": {
           "status": "verified",
@@ -173,7 +173,7 @@
             "section": "Art. 32 cc. 1-3",
             "quote": "È ammesso per tutti i lavoratori il recupero a regime normale delle ore di\nlavoro perdute per causa di forza maggiore o per interruzioni di lavoro con-\ncordate tra le Organizzazioni sindacali periferiche di categoria."
           },
-          "transformation": "Keep base pay for short force-majeure interruptions only for Gruppo 3; pay presence over 60 minutes when held on site for any group. Caller records recovery within 30 days as an ordinary-rate event with multiplier 1; EUR 9.33 per hour at level I.",
+          "transformation": "Keep base pay for short force-majeure interruptions only for Gruppo 3; pay presence over 60 minutes when held on site for any group. Caller records only force majeure or interruptions agreed by the territorial unions, within 30 days and at most one hour daily on working days or nonworking weekdays for rotating shifts, as ordinary-rate recovery events with multiplier 1; EUR 9.33 per hour at level I.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -247,6 +247,22 @@
             "review_id": "2026-12-27-ai-rubber-historic-tfr-figures"
           }
         }
+      },
+      {
+        "kind": "info",
+        "text": "Art. 24 c. 5 applies to eligible small firms before 2022, but no payroll run for those months is available because tax and contribution tables start in 2025; this is not a current pay error."
+      },
+      {
+        "kind": "info",
+        "text": "Every firm applying this contract owes EUR 3.62 once for each employee in force unless it has already paid, whether or not the employee joins the fund. This is a one-off employer cost, not worker pay, deliberately not computed by the enrolment mechanism."
+      },
+      {
+        "kind": "info",
+        "text": "DECLARED READING: Art. 22 Norme transitorie c. 1 says \"sarà riproporzionato senza oneri né vantaggi rispetto alla situazione precedente\" at 1 January 2021 and 2022. Retain the printed c. 2 minimum of 8% of the current level minimum plus EUR 0.52 monthly, the worker-favourable reading; at I the other reading would remove 8% of the EUR 25.57 and EUR 24.77 increases, EUR 4.03 monthly (EUR 129.70 to EUR 125.67 in 2026). Later renewals do not repeat the transitory clause."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 4 par. C, base PDF p. 27: 'Qualifica impiegatizia: area amministrazione: A1-B1-C1-F1', and A1 in every other area: level A belongs to the impiegati. The quadri are level Q alone, with the function allowance of Art. 28 c. 5."
       }
     ]
   },
@@ -904,7 +920,7 @@
         "findings": [
           "Six already configured shift, illness-window, holiday-list and travel-rate variants agree with the signed clauses; five tests compare hand-transcribed amounts and dates.",
           "Six non-fixed or paid-time/historical variants are classified with signed quotations; the 2025 renewal replaces the old two-month domestic-violence extension with three months.",
-          "Corrected the mistaken 22-06 description of the operaio non-shift night band to 02-06 from signed Art. 12, PDF p. 37. The night-work categories row remains open until the correct time windows are demonstrated in calculation."
+          "Art. 12 c. 2 defines the Gruppo 3 night as 22-06, as confirmed by eye on p. 37; the previous 02-06 correction was mistaken. The category-specific 22-06 night window is represented by GP_NOTTURNO_OPERAI."
         ],
         "outcome": "flagged"
       },
@@ -2180,7 +2196,7 @@
         ],
         "sources": [],
         "findings": [
-          "The firm pays EUR 3.62 per employee in force unless already paid, in addition to the worker's EUR 3.62 at enrolment. Contributions start in the month after delivery of the application, not necessarily the month after joining; first employed after 28 April 1993 remit all TFR, whereas earlier workers select 33/50/75/100%. The payroll fee is placed in the joining month."
+          "The firm pays EUR 3.62 per employee in force unless already paid, in addition to the worker's EUR 3.62 at enrolment. Contributions start in the month after delivery of the application, not necessarily the month after joining; first employed after 28 April 1993 remit all TFR, whereas earlier workers select 33/50/75/100%. Only the worker's EUR 3.62 is tied to enrolment; the employer's EUR 3.62 is due once for each employee in force at a firm that has not already paid, whether the employee joins the fund or not. The current pension-fund fee mechanism posts the employer portion only in a member's joining month and cannot yet charge a non-member from EmployerProfile.funds_joined_on."
         ],
         "outcome": "corrected"
       },
@@ -2523,6 +2539,1131 @@
           "Art. 39 c. 16 says 'periodo neutro' and excludes approved unpaid leave from both job retention and the 36-month window. The calendar-day conversion remains a declared model reading, not printed in the clause. No leave interval input can pause the rolling window yet. Conditional D day after the three-month full-pay stage: EUR 55.44 retained if still within the extended limit versus EUR 0 outside it; no automatic award."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-ai-rubber-final-clause-settlement",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T19:25:28+01:00: compared complete Art. 12 cc. 2 and 4 p. 37, Arts. 38-39 pp. 64-67 and corresponding agreement paths; checked the night test against the signed eye reading.",
+        "checked": [
+          "work_rules.time_supplements",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.insured_absence.injury"
+        ],
+        "sources": [],
+        "findings": [
+          "Gruppo 3 night starts at 22, not 02; premiums are unchanged.",
+          "DECLARED READING for industry clerks: without an INPS sickness benefit its time limit cannot expire; two-thirds rather than half in the next months, EUR 55.44 rather than EUR 41.58 for an illustrative D day.",
+          "DPR 1124/1965 arts. 66 and 68 pay 60 percent through day 90 and 75 percent thereafter; the injury post-full-pay zero band still misses a possible day-90 top-up and is unresolved."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-ai-rubber-multweek-health-recovery",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T19:38:37+01:00: compared entire changed agreement and census paths with signed Art. 20 cc. 9-10 pp. 46-47, renewal 2023 Title IV pp. 6-7, and Art. 32 pp. 60-61.",
+        "checked": [
+          "coverage.notes",
+          "work_rules.absence_rules",
+          "parameters.health_funds[fasg_p_company]",
+          "census.base_salary_unpaid_absence",
+          "census.healthcare_contribution_company_scheme",
+          "census.base_salary_work_interruption"
+        ],
+        "sources": [],
+        "findings": [
+          "Art. 20 c. 10 retains a 40-hour reference for multieweek schedules; a hypothetical D eight-hour absence with 184 reference hours deducts EUR 94.00, versus EUR 78.34 if incorrectly divided by 220.8 variable-week hours.",
+          "Title IV C.8 routes EUR 14 to a company scheme only when it operated on 1 January 2023; unknown employer history cannot block an ordinary national-fund run.",
+          "Art. 32 permits ordinary-rate recovery only for force majeure or interruptions agreed by territorial unions, within 30 days and one hour daily on the stated workday types; I one hour is EUR 9.33."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-rubber-tfr-training-apprentice-conditions",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T19:42:01+0100: compared the entire changed census, agreement review and signed base Art. 57 p. 87 and renewal 2025 Arts. 2 p. 19 and 45 p. 35.",
+        "checked": [
+          "census.termination_tfr_included_elements",
+          "census.training_permanent_not_in_probation_12_hours_2026_2028",
+          "census.worker_category_apprentice"
+        ],
+        "sources": [],
+        "findings": [
+          "The Art. 57 closed TFR elements count during Art. 2120 c. 3 absences: a hypothetical EUR 100 listed monthly element preserves EUR 7.41 of annual TFR quota for one month rather than zero.",
+          "Art. 45 excludes basic safety training from the twelve hours and lapses unused hours missed for worker-attributable reasons; D twelve ordinary scheduled hours preserve EUR 149.97, not an extra allowance.",
+          "Art. 2 already encodes H after twelve I months for H/G apprentices; the missing census qualification is now explicit, with I EUR 1,614.73 versus H EUR 1,796.11, conditional EUR 181.38 per month."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-rubber-sickness-eligibility-conditions",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T19:49:19+0100: compared the entire changed census, agreement review and signed Art. 39 cc. 7-9 and clarification 3 pp. 65-67 and renewal 2025 Art. 2 cc. 9-10 pp. 19-20.",
+        "checked": [
+          "census.sickness_apprentice",
+          "census.sickness_impiegati_quadri",
+          "census.sickness_operai"
+        ],
+        "sources": [],
+        "findings": [
+          "Art. 39 excludes probation and CIG from employer sickness treatment, and loss of economic treatment after an unjustified control-duty breach lasts up to ten days in full and then half except hospital or previously verified days; employer-known facts remain conditions, not ordinary-run blocks.",
+          "Clarification 3 includes insurer indemnity integration for the thirteenth month; apprentice Art. 2 c. 10 also excludes CIG, not just probation."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-rubber-second-final-night-cleanup",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T19:55:19+0100: compared changed agreement and census entries with signed Art. 12 cc. 2 and 7 pp. 37-38, Art. 11 cc. 2-4 pp. 36-37 and Art. 10 c. 11 p. 36 and Art. 8 c. 2 p. 29.",
+        "checked": [
+          "coverage.notes",
+          "work_rules.time_supplements.supplement_bands",
+          "census.sickness_operai",
+          "census.paid_leave_rol_profiles"
+        ],
+        "sources": [],
+        "findings": [
+          "Gruppo 3 workers exclusively on the rotating night shift receive the shift premium and fixed night amount in place of the 30% non-shift night rate; role-specific discontinuous bands already put 25% on the 61st hour and 35% after it.",
+          "Art. 10 c. 11 already has a 50% supplementary rate beyond the 30% annual limit; Art. 8 c. 2 absorbs rest and ROL hours in a 39-hour regime. Previously implemented sickness treatment is described as a condition, not an instruction to test."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-rubber-injury-piecework-fund-settlement",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T20:06:14+0100: compared changed injury, fund and piecework rows against signed Arts. 12, 14, 22, 38-40 and fund Arts. 4-5, pp. 12-13, 39-40, 47-50 and 64-68.",
+        "checked": [
+          "work_rules.insured_absence.injury",
+          "parameters.employer_funds",
+          "census.piecework_minimum_8_percent",
+          "census.piecework_paced_by_pieceworkers",
+          "census.shift_work_average_for_leave"
+        ],
+        "sources": [],
+        "findings": [
+          "Injury top-up now selects Gruppi 1-2 category-specific two-thirds and half targets, while Gruppo 3 retains no later employer top-up during INAIL coverage.",
+          "The historical piecework amount is employer-stated; the transitory 2021/2022 clause has a declared worker-favourable reading retaining the printed 8% on the present minimum. The non-member employer fee is a one-off cost entered by the firm by hand, not worker pay."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-rubber-result-commencement",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T20:11:50+0100: compared all ten result substitute allowance starts with Art. 24 cc. 5-6 and the final clarification on base PDF pp. 52 and 99.",
+        "checked": [
+          "levels[*].fixed_allowances[GP_PDR_SOSTITUTIVO]",
+          "census.overtime_time_bank",
+          "census.base_salary_damage_deduction_limit"
+        ],
+        "sources": [],
+        "findings": [
+          "The general three-year substitute begins January 2022, not September 2020. Before then Art. 24 c. 5 still pays eligible small firms; the current allowance cannot distinguish that cohort, and apprentice exclusion is also unresolved.",
+          "The declared readings for expired banked hours and the monthly damage cap now state opposing interpretations and amounts."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-rubber-choice-amounts",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T20:25:41+0100: compared selected declared readings and their alternatives with the signed clauses and conditional arithmetic.",
+        "checked": [
+          "census.base_salary_quadro_allowance",
+          "census.bonus_pdr_substitute",
+          "census.cash_handling_group_1",
+          "census.domestic_violence_leave_extra_two_months",
+          "census.maternity_leave_first_five_months",
+          "census.part_time_supplemental_16_50",
+          "census.safety_day_rlssa_extra_permit_2026_2028",
+          "census.shift_work_average_for_leave",
+          "census.sickness_fixed_term_comporto",
+          "census.sickness_rolling_36_months"
+        ],
+        "sources": [],
+        "findings": [
+          "Recorded worker-favourable election and base readings with the competing interpretation and conditional euro amount; no new payroll event inferred."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-rubber-apprentice-pay-and-level-a",
+        "date": "2026-12-28",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Renewal 2025 Art. 2 p. 19, base text 2020 Art. 3 c. 3 p. 24, Art. 4 par. C p. 27, Art. 12 pp. 37-39, Art. 22 norme transitorie c. 1.",
+        "checked": [
+          "levels[*].category",
+          "levels[*].fixed_allowances[GP_PDR_SOSTITUTIVO]",
+          "levels[*].fixed_allowances[GP_CASH]",
+          "levels[*].fixed_allowances[IND_FUN]",
+          "work_rules.hire_cohorts",
+          "coverage.notes.14",
+          "coverage.notes.15",
+          "coverage.notes.16",
+          "coverage.notes.17",
+          "census.annual_leave_adolescent_under_16",
+          "census.base_salary_probation_termination",
+          "census.bonus_pdr_substitute",
+          "census.maternity_leave_thirteenth_integration",
+          "census.shift_work_cumulation"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "An apprentice received the result substitute (EUR 33 a month at level H); Art. 2 gives the contractual minimum alone.",
+          "Level A was reserved to the quadri; Art. 4 par. C lists A1 among the 'qualifica impiegatizia': a white-collar worker of level A was refused.",
+          "Art. 24 c. 5 before 2022 and the firm's EUR 3.62 for who does not join the fund are stated in the notes and not computed; the piecework minimum stays at the printed 8%."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-conditions-final",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28 21:12:22 +0100; signed 2020 text pp. 12-15, 29-42, 50, 57, 66-67 and 2025 renewal pp. 19-21.",
+        "checked": [
+          "parameters.health_funds[fasg_p_2023]",
+          "coverage.notes.15",
+          "work_rules.hire_cohorts.0.provenance.transformation",
+          "work_rules.time_supplements.overtime_bands",
+          "census.sickness_apprentice",
+          "census.worker_category_apprentice",
+          "census.sickness_fixed_term_comporto",
+          "census.paid_leave_rol_profiles",
+          "census.piecework_pre_2000_cohort",
+          "census.shift_work_average_for_leave",
+          "census.sickness_rolling_36_months",
+          "census.part_time_elastic_10_20",
+          "census.overtime_discontinuous"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "Corrected one-off contributions, qualification-service wording and nine census conditions without changing computed amounts; level A was already correctly classified in coverage.notes.17."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-in-kind-perimeter",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28 21:50:35 +0100; signed base text pp. 73, 78-79, compared with agreement and rubber tests by article and keyword.",
+        "checked": [
+          "verification.reviews[-1]",
+          "scripts/completeness/surveys/gomma-plastica-federazione-gomma-plastica.json#exclusions"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Eight physical equipment and clothing supply clauses have no payroll cash formula; purchase costs remain outside payroll. The unread last OCR word of the protective-equipment sentence was not inferred."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-pension-perimeter",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Signed 2020 text pp. 12-15 and signed 2025 renewal pp. 12, 21; pension shares, one-off charges, superseded health terms, assembly and probation service.",
+        "checked": [
+          "parameters.employer_funds[0]",
+          "parameters.health_funds[0]",
+          "coverage.notes.15",
+          "census.pension_contribution_aderenti",
+          "census.pension_contribution_enrolment_fee",
+          "census.seniority_biennial_levels"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "The worker's 1.56% pension share, chosen TFR transfer and proportional start were present in the fund terms but absent from the survey; the employer states delivery and the worker's cohort and election.",
+          "The EUR 3.62 joining charge was computed, but the EUR 3.62 firm charge for a non-member remains an employer settlement outside the enrolment calculation.",
+          "The EUR 8 health contributions were replaced in January 2024; the EUR 2.50 foundation fee and the 2019-2022 assembly hour are historical. The apprenticeship trial counts toward service; the stated hire date preserves the biennial increment."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-clause-perimeter",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Signed base pp. 22, 29-30, 35, 50-51 and renewal pp. 22-23; eight clause decisions.",
+        "checked": [
+          "census.base_salary_higher_duties_permanent_grade",
+          "census.base_salary_mixed_duties_grade",
+          "census.paid_leave_abolished_holidays_proration",
+          "census.paid_leave_company_reductions_absorption",
+          "census.termination_notice_apprentice_initial_level",
+          "census.working_hours_normal_40_five_days",
+          "census.seniority_biennial_levels",
+          "census.seniority_qualification_transfer",
+          "census.seniority_level_change_keeps_matured",
+          "work_rules.notice.apprentice_resignation_initial_level",
+          "work_rules.leave_rules.permits[0]",
+          "work_rules.leave_rules.permits[1]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "Apprentice resignations use the employer-stated starting level rather than the current H level. Continuous mixed duties and the thirty-day promotion exception require employer-stated grade and replacement status.",
+          "The ordinary 40-hour five-day schedule remains full-time. Substitute-rest accrual excludes employer-reported unpaid and CIG suspension days. An employer-stated 39-hour week absorbs 52 annual hours of existing reductions.",
+          "Apprenticeship service for increments and qualification-transfer service are already described in the existing seniority rows."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-eight-clauses",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed base Art. 11 c. 5 and Art. 12 cc. 3-4 p. 37, Art. 12 clarifications p. 40, Art. 16 cc. 2-3 p. 42 against payroll events and survey for eight clauses; later renewals do not replace these provisions.",
+        "checked": [
+          "census.annual_leave_holiday_interruption",
+          "census.annual_leave_split_week",
+          "census.base_salary_discontinuous_schedule",
+          "census.overtime_festive_sunday",
+          "census.overtime_holiday_threshold_credit",
+          "census.night_work_categories",
+          "census.shift_work_two_day_turns",
+          "census.sunday_holiday_late_rest_notice",
+          "census.sunday_holiday_work",
+          "work_rules.hire_cohorts[0].annual_leave_days_by_week",
+          "work_rules.leave_rules.week_days_annual_days[0]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "Normal discontinuous schedule pay needs employer input for extra-month inclusion; Sunday rest notice and the weekly holiday-hour count likewise require employer-stated events.",
+          "Festive overtime and non-shift night rates were already in the rule bands but had no dedicated festive overtime survey institute; ordinary Sunday with compensatory rest was already surveyed under sunday_holiday.work.",
+          "On a non-concentrated six-day week leave now accrues at 24/30 working days (33 for the legacy cohort) and a 25.95 settlement divisor, rather than five-day counts. A holiday during leave preserves a working day unless it coincides with the five-day-week rest."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-clauses-perimeter",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed base Art. 16 cc. 4, 8, 10 p. 42, Art. 22 cc. 13-14 p. 48, c. 20 and cc. 25-26 p. 49, cc. 27-29 p. 50 and Art. 23 c. 6 p. 51 with existing payroll events. Later renewals leave these provisions in force.",
+        "checked": [
+          "census.annual_leave_certified_illness",
+          "census.annual_leave_justified_cash",
+          "census.travel_allowance_ferie_recall",
+          "census.piecework_delegate_paid_discussion",
+          "census.piecework_transient_tariff_shortfall",
+          "census.piecework_tariff_separation_interruptions",
+          "census.piecework_long_job_and_same_work",
+          "census.seniority_merit_non_absorption"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "Employer certification and actual leave days, justified cash compensation, travel legs on recall, tariff delegates and temporary shortfalls are distinct from sickness treatment, exit leave payout, ordinary missions and settlement floors.",
+          "Tariff separation preserves EUR 29.99 on an under-minimum 40-hour tariff even alongside a EUR 50 tariff. Estimated long-job advances are offset on final settlement. A EUR 20 merit amount and EUR 10.33 seniority increment remain separate.",
+          "The existing one-off amount for justified leave and the delegate paid-time case rely on employer facts; the engine does not automatically infer either qualification or debit a leave balance on a non-termination one-off."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-mission-control",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed base Art. 30 c. 1 p. 59, Art. 31 cc. 2-4 and 6 p. 60, Art. 33 c. 2 p. 61, Art. 38 c. 6 p. 64 and Art. 39 cc. 6-7 p. 65 with the existing payroll events. Later renewals leave these provisions in force.",
+        "checked": [
+          "census.local_conditions_transfer",
+          "census.notice_transfer_refusal",
+          "census.sickness_followup_control",
+          "census.suspension_exit_notice",
+          "census.workplace_rescue_hours",
+          "census.transfer_allowance_family_single",
+          "census.sickness_impiegati_quadri",
+          "census.sickness_operai"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "Analytic expense settlements are distinct from the daily mission allowance and the transfer award, including a move requested by the worker.",
+          "Destination-only local elements, refusal dismissal, requested exit after a qualifying suspension and retained rescue hours require employer-reported facts.",
+          "An unjustified missed medical check removes employer sick pay for the first ten illness days and halves it thereafter while sparing hospital and previously checked days; late sickness notification is reported as an unpaid absence."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-absence-perimeter",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed base Art. 39 cc. 10, 12-13, 15-16 pp. 66-67, Art. 40 cc. 4-5 p. 68 and Art. 41 par. A cc. 13-14 p. 71; later renewals leave these provisions in force.",
+        "checked": [
+          "census.maternity_leave_contractual_accrual",
+          "census.sickness_contractual_accrual",
+          "census.sickness_four_month_restart",
+          "census.sickness_maternity_interruption",
+          "census.sickness_notice_period",
+          "census.sickness_serious_unpaid_leave"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "Sickness restarts after the clean interval and credited sickness and maternity retain contractual leave accrual within their stated limits.",
+          "The employer supplies notice expiry, serious-illness unpaid leave and the maternity-interrupting illness; the exit indemnities and neutral leave were already recorded under other institutes.",
+          "RLSSA training curriculum and duration do not prescribe an additional payroll payment."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-safety-clothing",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed base Art. 41 par. B c. 16 p. 72, Art. 42 lett. d p. 73 and Art. 44 cc. 1-3, 5-6 pp. 78-79; 2023 renewal alters Art. 41 par. A only and 2025 renewal leaves these provisions in force.",
+        "checked": [
+          "census.safety_delegate_paid_discussion"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+            "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "Exposed-group delegates retain actual pay during employer-approved on-shift discussions; employer investigation and registration expenses do not enter payroll.",
+          "Art. 42 protective equipment and Art. 44 work clothing are already listed as in-kind exclusions; none specifies a payroll cash amount."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-property-permits",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed base Art. 44 p. 79, Art. 48 p. 81, Art. 57 p. 87, Art. 63 pp. 92-93 and Art. 69 p. 96; later renewals leave these provisions in force.",
+        "checked": [
+          "census.property_negligent_loss",
+          "census.property_unreturned_tools",
+          "census.termination_tfr_second_advance",
+          "work_rules.tfr_advance"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "Art. 44 c. 9 was already listed as an in-kind exclusion; Art. 48 property recoveries now have separate employer-stated scenarios.",
+          "Art. 57 second TFR advance now declares the 70% share; Art. 63 nomination arithmetic and Art. 69 copy distribution are not separate payroll amounts."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-eight-decisions",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed 2023 renewal pp. 7 and 17 and later 2025 renewal pp. 10, 12 and 19; the earlier assembly period is closed.",
+        "checked": [
+          "census.base_salary_child_illness_extra_day",
+          "census.healthcare_contribution_violence_leave",
+          "census.pension_contribution_aderenti",
+          "census.worker_category_apprentice",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "apprenticeship"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+            "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "The additional assembly hour expired in 2025; the older OCR dates refer to a superseded period.",
+          "Approved unpaid child illness deducts EUR 91.87; enrolled health coverage retains EUR 14 during an employer-stated leave day.",
+          "The worker pension share and both TFR destinations were already listed; the 2027 employer increase computes EUR 40.38 and the 2028 rate is recorded but full 2028 payroll lacks tax tables.",
+          "A destination D apprentice classified two levels below receives the F minimum EUR 2,021.12."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-six-clauses",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Signed renewal pp. 19, 26, 30-31 and signed minimum table p. 1; compared the six specified clauses only.",
+        "checked": [
+          "census.base_salary_levels_2028",
+          "census.classification_new_positions_dates",
+          "census.part_time_elastic_10_20"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
+            "sha256": "8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d"
+          }
+        ],
+        "findings": [
+          "Art. 2 A H after twelve months at I is already represented by the apprenticeship stages and worker_category_apprentice.",
+          "Art. 4 C defers employer-stated new positions to January 2027, or June 2028 for employers with at most thirty workers; the employer records the applicable position and level.",
+          "Art. 10 c. 5, p. 30: the premium of increased hours is 16% from January 2026, 10% before; a first reading took the struck-out 10% for a new 40% and was corrected on the page image. The band now has a code the overtime events can use: four level-I hours pay EUR 44.11, where the run stopped with an error.",
+          "The April and December 2028 F minima are EUR 2141.12 and EUR 2156.12, reflecting the EUR 60 and EUR 15 final instalments, not additional allowances."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-closing-corrections",
+        "date": "2026-12-28",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Corrections after the last reading by claude-sonnet-5-6: signed base pp. 22-23, 35, 37, 42, 66 and 87, renewal of 2023 p. 14, renewal of 2025 pp. 20, 22 and 30, the last three on their images.",
+        "checked": [
+          "census.annual_leave_justified_cash",
+          "census.part_time_elastic_10_20",
+          "census.seniority_biennial_levels",
+          "census.sickness_contractual_accrual",
+          "census.sickness_notice_period",
+          "census.sunday_holiday_late_rest_notice",
+          "census.termination_notice_apprentice_initial_level",
+          "work_rules.leave_rules.permits[1]",
+          "work_rules.notice.apprentice_initial_level_until"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
+            "sha256": "8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d"
+          }
+        ],
+        "findings": [
+          "Art. 9 c. 4: the reduction hours mature on work, so five days of ordinary sickness in January take 0.98 hours, EUR 9.36 at level I; the file credited them whole.",
+          "Art. 2 A c. 13 of 2025 drops 'iniziale': the notice of the first level is for the apprentices hired by 31 December 2025.",
+          "Art. 10 c. 5 of 2025: the premium is 16%, the 10% beside it is struck out.",
+          "Art. 57: the closed list of the TFR has no leave paid in cash, EUR 5.53 for a day at level I."
+        ]
+      },
+      {
+        "id": "2026-12-28-claude-sonnet-rubber",
+        "date": "2026-12-28",
+        "reviewer": "claude-sonnet-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Second reading of the rules, notes, census rows, reviewed values and clauses left out against the signed base text, the renewals of 2023 and 2025 and the minimum table, machine-read, in eight groups on 27 and 28 December 2026. The list is of the names of the statements, fixed before each reading. Entry written at 23:59.",
+        "independence": "separate_model",
+        "checked": [
+          "levels.base_salary",
+          "levels[*].fixed_allowances[GP_PDR_SOSTITUTIVO]",
+          "levels[*].fixed_allowances[GP_CASH]",
+          "levels[*].fixed_allowances[IND_FUN]",
+          "apprenticeship",
+          "parameters.hourly_divisor",
+          "parameters.additional_months",
+          "parameters.seniority_increments",
+          "parameters.accrual_rule",
+          "parameters.employer_funds",
+          "parameters.renewals",
+          "parameters.health_funds",
+          "work_rules.time_supplements.hourly_base_method",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.time_supplements.hourly_base_excluded",
+          "work_rules.time_supplements.role_overtime_bands",
+          "work_rules.time_supplements.supplementary_excess",
+          "work_rules.absence_rules",
+          "work_rules.leave_rules",
+          "work_rules.hire_cohorts",
+          "work_rules.sickness_rules",
+          "work_rules.sunday_holidays",
+          "work_rules.parental_hourly",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.travel_allowance",
+          "work_rules.notice",
+          "work_rules.fine_caps",
+          "work_rules.apprentice_sickness_rules",
+          "work_rules.probation_exit",
+          "work_rules.piecework",
+          "work_rules.regular_shift_premiums",
+          "work_rules.shift_premiums_on_leave",
+          "work_rules.damage_instalments",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.maternity",
+          "coverage.notes.0",
+          "coverage.notes.1",
+          "coverage.notes.2",
+          "coverage.notes.3",
+          "coverage.notes.4",
+          "coverage.notes.5",
+          "coverage.notes.6",
+          "coverage.notes.7",
+          "coverage.notes.8",
+          "coverage.notes.9",
+          "coverage.notes.10",
+          "coverage.notes.11",
+          "coverage.notes.12",
+          "coverage.notes.13",
+          "census.base_salary_production_i_to_h",
+          "census.bonus_pdr_company",
+          "census.bonus_pdr_legacy_cohorts",
+          "census.domestic_violence_leave_extra_three_months",
+          "census.domestic_violence_leave_extra_two_months",
+          "census.hardship_location_group_1",
+          "census.late_pay_interest_employer_delay",
+          "census.marriage_leave_all",
+          "census.military_recall_statutory_treatment",
+          "census.paid_leave_donated_hours",
+          "census.paid_leave_fund_assembly",
+          "census.paid_leave_marrow_donor_extended",
+          "census.paid_leave_safety_representatives_2023",
+          "census.paid_leave_school_exams",
+          "census.paid_leave_study_150_hours",
+          "census.paid_leave_union_assembly",
+          "census.paid_leave_union_officers",
+          "census.paid_leave_union_representatives",
+          "census.paid_leave_university_exam",
+          "census.parental_leave_hourly_groups",
+          "census.sickness_fixed_term_comporto",
+          "census.union_dues_voluntary_percent",
+          "census.worker_category_apprentice",
+          "census.worker_category_group_qualifications",
+          "census.working_hours_shift_17_18_21",
+          "census.working_time_rotating_shift_annual_days",
+          "census.training_permanent_not_in_probation_12_hours_2026_2028",
+          "census.safety_day_rlssa_extra_permit_2026_2028",
+          "census.annual_leave_apprentice_under_16",
+          "census.base_salary_damage_deduction_limit",
+          "census.base_salary_pay_components",
+          "census.base_salary_unpaid_absence",
+          "census.base_salary_work_interruption",
+          "census.classification_level_i_removed_2028",
+          "census.classification_logistics_forklift_h_to_g_2027",
+          "census.healthcare_contribution_employer_2024_14",
+          "census.part_time_supplemental_16_50",
+          "census.pension_contribution_aderenti",
+          "census.piecework_pre_2000_cohort",
+          "census.seniority_level_change_keeps_matured",
+          "census.seniority_qualification_transfer",
+          "census.shift_work_average_for_leave",
+          "census.shift_work_minor_paid_break",
+          "census.sunday_holiday_coincidence",
+          "census.termination_tfr_denominator_and_legacy",
+          "census.termination_tfr_included_elements",
+          "census.termination_tfr_legacy_cohorts",
+          "census.unpaid_public_union_office_service_credit",
+          "coverage.notes",
+          "levels.H.role_transitions.0",
+          "levels.I.role_transitions",
+          "levels.fixed_allowances[GP_CASH]",
+          "levels.fixed_allowances[GP_PDR_SOSTITUTIVO]",
+          "levels.fixed_allowances[IND_FUN]",
+          "parameters.health_funds[fasg_p]",
+          "parameters.health_funds[fasg_p_company]",
+          "parameters.health_funds[fasg_p_plus]",
+          "parameters.renewals.0.minimum_before",
+          "parameters.renewals.0.minimum_before_source",
+          "parameters.seniority_increments.amount_by_level",
+          "parameters.seniority_increments.cadence_months",
+          "parameters.seniority_increments.maximum_count",
+          "parameters.seniority_increments.on_promotion",
+          "renewals",
+          "work_rules.absence_rules.daily_hours",
+          "work_rules.absence_rules.reasons.0",
+          "work_rules.fine_caps.0.hours",
+          "work_rules.hire_cohorts.0.annual_leave_days",
+          "work_rules.hire_cohorts.0.hired_until",
+          "work_rules.hire_cohorts.0.provenance.transformation",
+          "work_rules.leave_rules.banked_overtime",
+          "work_rules.leave_rules.entitlement_tiers",
+          "work_rules.leave_rules.entitlement_tiers.1",
+          "work_rules.leave_rules.entitlement_tiers.2",
+          "work_rules.leave_rules.ferie_accrual",
+          "work_rules.leave_rules.permits",
+          "work_rules.leave_rules.provenance",
+          "work_rules.leave_rules.termination",
+          "work_rules.leave_rules.termination.ferie_divisor",
+          "work_rules.leave_rules.termination.permits_hourly",
+          "work_rules.notice.bands",
+          "work_rules.piecework.base_deduction",
+          "work_rules.piecework.guarantees.settling",
+          "work_rules.piecework.minimum",
+          "work_rules.piecework.provenance",
+          "work_rules.sickness_rules.cumulation",
+          "work_rules.sickness_rules.cumulation.disability",
+          "work_rules.sickness_rules.cumulation.reduced_uncovered_only",
+          "work_rules.sickness_rules.cumulation.therapy_cap_share",
+          "work_rules.sickness_rules_by_category.impiegato",
+          "work_rules.sickness_rules_by_category.impiegato.cumulation.disability",
+          "work_rules.sickness_rules_by_category.quadro",
+          "work_rules.sickness_rules_by_category.quadro.cumulation.disability",
+          "work_rules.sunday_holidays.divisor",
+          "work_rules.sunday_holidays.holidays",
+          "work_rules.sunday_holidays.on_rest_day",
+          "work_rules.sunday_holidays.permit_on_request",
+          "work_rules.time_supplements.hourly_base_provenance",
+          "work_rules.time_supplements.supplement_bands.GP_GUARDIANO_ESCLUSIVAMENTE_NOTTURNO",
+          "work_rules.time_supplements.supplement_bands.GP_TURNO_DIURNO_MINORE",
+          "work_rules.travel_allowance.relocation_months",
+          "census.annual_leave_adolescent_under_16",
+          "census.bonus_pdr_substitute",
+          "census.cash_handling_group_1",
+          "census.overtime_discontinuous",
+          "census.overtime_weekday_41_48",
+          "census.piecework_paced_by_pieceworkers",
+          "census.seniority_biennial_levels",
+          "census.sickness_rolling_36_months",
+          "census.sunday_holiday_holidays",
+          "census.base_salary_quadro_allowance",
+          "census.healthcare_contribution_company_scheme",
+          "census.maternity_leave_first_five_months",
+          "census.overtime_time_bank",
+          "census.paid_leave_rol_profiles",
+          "census.piecework_minimum_8_percent",
+          "census.sickness_apprentice",
+          "census.sickness_impiegati_quadri",
+          "census.sickness_operai",
+          "work_rules.time_supplements",
+          "coverage.notes.15",
+          "census.part_time_elastic_10_20",
+          "parameters.health_funds[fasg_p_2023]",
+          "parameters.additional_months.periods[0].value",
+          "parameters.additional_months.periods[0].provenance",
+          "work_rules.leave_rules.permits.rol.paternity_and_104",
+          "work_rules.sickness_rules.comporto_windows",
+          "census.annual_leave_certified_illness",
+          "census.annual_leave_holiday_interruption",
+          "census.annual_leave_justified_cash",
+          "census.annual_leave_split_week",
+          "census.base_salary_child_illness_extra_day",
+          "census.base_salary_discontinuous_schedule",
+          "census.base_salary_higher_duties_permanent_grade",
+          "census.base_salary_levels_2028",
+          "census.base_salary_mixed_duties_grade",
+          "census.classification_new_positions_dates",
+          "census.healthcare_contribution_violence_leave",
+          "census.local_conditions_transfer",
+          "census.maternity_leave_contractual_accrual",
+          "census.night_work_categories",
+          "census.notice_transfer_refusal",
+          "census.overtime_festive_sunday",
+          "census.overtime_holiday_threshold_credit",
+          "census.paid_leave_abolished_holidays_proration",
+          "census.paid_leave_company_reductions_absorption",
+          "census.pension_contribution_enrolment_fee",
+          "census.piecework_delegate_paid_discussion",
+          "census.piecework_long_job_and_same_work",
+          "census.piecework_tariff_separation_interruptions",
+          "census.piecework_transient_tariff_shortfall",
+          "census.property_negligent_loss",
+          "census.property_unreturned_tools",
+          "census.safety_delegate_paid_discussion",
+          "census.seniority_merit_non_absorption",
+          "census.shift_work_two_day_turns",
+          "census.sickness_contractual_accrual",
+          "census.sickness_followup_control",
+          "census.sickness_four_month_restart",
+          "census.sickness_maternity_interruption",
+          "census.sickness_notice_period",
+          "census.sickness_serious_unpaid_leave",
+          "census.sunday_holiday_late_rest_notice",
+          "census.sunday_holiday_work",
+          "census.suspension_exit_notice",
+          "census.termination_notice_apprentice_initial_level",
+          "census.termination_tfr_second_advance",
+          "census.transfer_allowance_family_single",
+          "census.travel_allowance_ferie_recall",
+          "census.working_hours_normal_40_five_days",
+          "census.workplace_rescue_hours",
+          "parameters.employer_funds[0]",
+          "parameters.health_funds[0]",
+          "work_rules.hire_cohorts[0].annual_leave_days_by_week",
+          "work_rules.leave_rules.permits[0]",
+          "work_rules.leave_rules.permits[1]",
+          "work_rules.leave_rules.week_days_annual_days[0]",
+          "work_rules.notice.apprentice_resignation_initial_level",
+          "work_rules.sickness_rules.owed",
+          "work_rules.sickness_rules_by_category.impiegato.owed",
+          "work_rules.sickness_rules_by_category.quadro.owed",
+          "work_rules.tfr_advance",
+          "scripts/completeness/surveys/gomma-plastica-federazione-gomma-plastica.json#exclusions",
+          "verification.reviews[-1]"
+        ],
+        "rechecks": [
+          "2026-11-15-ai-gomma-plastica-federazione-gomma-plastica-comporto-window",
+          "2026-12-27-ai-rubber-apprenticeship-cohort-service",
+          "2026-12-27-ai-rubber-cash-indemnity-reading",
+          "2026-12-27-ai-rubber-discontinuous-duties-second-reading",
+          "2026-12-27-ai-rubber-tfr-closed-list-second-reading",
+          "2026-12-27-ai-rubber-exfest-cig-second-reading",
+          "2026-12-27-ai-rubber-parental-hourly-renewal",
+          "2026-12-27-ai-rubber-university-exam-leave",
+          "2026-12-27-ai-rubber-late-pay-exit",
+          "2026-12-27-ai-rubber-minimum-hour",
+          "2026-12-27-ai-rubber-christmas",
+          "2026-12-27-ai-rubber-shifts-and-exceptions",
+          "2026-12-27-ai-rubber-seniority-function",
+          "2026-12-27-ai-rubber-fine-and-night",
+          "2026-12-27-ai-rubber-elastic-bank",
+          "2026-12-27-ai-rubber-end-cash-saturday",
+          "2026-12-27-ai-rubber-apprentice-sickness",
+          "2026-12-27-ai-rubber-sick-disability-therapy",
+          "2026-12-27-ai-rubber-pdr-substitute",
+          "2026-12-27-ai-rubber-health",
+          "2026-12-27-ai-rubber-probation-exit",
+          "2026-12-27-ai-rubber-leave-maternity",
+          "2026-12-27-ai-rubber-discontinuous",
+          "2026-12-27-ai-rubber-relocation",
+          "2026-12-27-ai-rubber-exclusive-guard",
+          "2026-12-27-ai-rubber-rol-insured",
+          "2026-12-27-ai-rubber-sickness-thirteenth",
+          "2026-12-27-ai-rubber-leave-divisor",
+          "2026-12-27-ai-rubber-permits-end",
+          "2026-12-27-ai-rubber-legacy-ferie",
+          "2026-12-27-ai-rubber-holiday-rest-day",
+          "2026-12-27-ai-rubber-renewal-baseline",
+          "2026-12-27-ai-rubber-group-three-leave",
+          "2026-12-27-ai-rubber-category-leave",
+          "2026-12-27-ai-rubber-forgotten-fine-cohort",
+          "2026-12-27-ai-rubber-death-notice",
+          "2026-12-27-ai-rubber-piecework-minimum",
+          "2026-12-27-ai-rubber-piecework-settling",
+          "2026-12-27-ai-rubber-piecework-retained",
+          "2026-12-27-ai-rubber-shift-retained",
+          "2026-12-27-ai-rubber-late-interest",
+          "2026-12-27-ai-rubber-paced-piecework",
+          "2026-12-27-ai-rubber-tfr-example-arithmetic",
+          "2026-12-27-ai-rubber-adolescent-leave",
+          "2026-12-27-ai-rubber-shift-average",
+          "2026-12-27-ai-rubber-under-sixteen",
+          "2026-12-27-ai-rubber-pre-2000",
+          "2026-12-27-ai-rubber-tfr-denominator",
+          "2026-12-27-ai-rubber-moved-holiday",
+          "2026-12-27-ai-rubber-pay-elements",
+          "2026-12-27-ai-rubber-qualification",
+          "2026-12-27-ai-rubber-pdr-new-hires",
+          "2026-12-27-ai-rubber-interruption",
+          "2026-12-27-ai-rubber-tfr-components",
+          "2026-12-27-ai-rubber-shift-leave",
+          "2026-12-27-ai-rubber-historic-tfr",
+          "2026-12-27-ai-rubber-unpaid-hours",
+          "2026-12-27-ai-rubber-damage-instalments",
+          "2026-12-27-ai-rubber-default-funds",
+          "2026-12-27-ai-rubber-supplementary-page-image",
+          "2026-12-27-ai-rubber-promotion-scatti",
+          "2026-12-27-ai-rubber-historic-tfr-figures",
+          "2026-12-27-ai-rubber-office-leave",
+          "2026-12-27-ai-rubber-forklift-passage",
+          "2026-12-27-ai-rubber-i-level-closure",
+          "2026-12-27-ai-rubber-minor-paid-break",
+          "2026-12-27-ai-rubber-second-reading-notes",
+          "2026-12-27-ai-rubber-audit-new-clauses",
+          "2026-12-27-ai-rubber-pension-enrolment-settlement",
+          "2026-12-27-ai-rubber-health-2023",
+          "2026-12-27-ai-rubber-night-fixed-tfr",
+          "2026-12-27-ai-rubber-sickness-strict-bounds",
+          "2026-12-27-ai-rubber-injury-recovery",
+          "2026-12-27-ai-rubber-disability-notification",
+          "2026-12-27-ai-rubber-apprentice-renewal-date",
+          "2026-12-27-ai-rubber-impiegati-insurer-limit",
+          "2026-12-27-ai-rubber-maternity-gross-reading",
+          "2026-12-27-ai-rubber-part-time-2025-rates",
+          "2026-12-27-ai-rubber-production-i-probation-scope",
+          "2026-12-27-ai-rubber-future-holidays-open-list",
+          "2026-12-27-ai-rubber-absence-schedule-choice",
+          "2026-12-27-ai-rubber-probation-half-month-choice",
+          "2026-12-27-ai-rubber-hardship-location-conditions",
+          "2026-12-27-ai-rubber-protection-path-leave",
+          "2026-12-27-ai-rubber-union-two-pools",
+          "2026-12-27-ai-rubber-fixed-term-sickness-cap-choice",
+          "2026-12-27-ai-rubber-safety-day-paid-reading",
+          "2026-12-27-ai-rubber-training-schedule-reading",
+          "2026-12-27-ai-rubber-cumulative-protection-leave-reading",
+          "2026-12-27-ai-rubber-neutral-sickness-leave-reading",
+          "2026-12-28-ai-rubber-final-clause-settlement",
+          "2026-12-28-ai-rubber-multweek-health-recovery",
+          "2026-12-28-ai-rubber-tfr-training-apprentice-conditions",
+          "2026-12-28-ai-rubber-sickness-eligibility-conditions",
+          "2026-12-28-ai-rubber-second-final-night-cleanup",
+          "2026-12-28-ai-rubber-injury-piecework-fund-settlement",
+          "2026-12-28-ai-rubber-result-commencement",
+          "2026-12-28-ai-rubber-choice-amounts",
+          "2026-12-28-ai-rubber-conditions-final",
+          "2026-12-28-ai-rubber-in-kind-perimeter",
+          "2026-12-28-ai-rubber-pension-perimeter",
+          "2026-12-28-ai-rubber-clause-perimeter",
+          "2026-12-28-ai-rubber-eight-clauses",
+          "2026-12-28-ai-rubber-clauses-perimeter",
+          "2026-12-28-ai-rubber-mission-control",
+          "2026-12-28-ai-rubber-absence-perimeter",
+          "2026-12-28-ai-rubber-safety-clothing",
+          "2026-12-28-ai-rubber-property-permits",
+          "2026-12-28-ai-rubber-eight-decisions",
+          "2026-12-28-ai-rubber-six-clauses"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
+            "sha256": "8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+            "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "CONTRADICTED, corrected after the reading: the result substitute was written with one amount for every level; the one-off of EUR 3.62 for the pension fund was missing; hourly parental leave was said to be absent from the agreement; the eight-month disability comporto started on the wrong day and for apprentices already in force; two thirds of the pay after the full months were nil for groups 1 and 2; the EUR 2.50 of the health fund was tied to the enrolment.",
+          "POINT RAISED, corrected: apprentices received the result substitute (EUR 33 a month at level H) and white-collar workers of level A were refused.",
+          "INCOMPLETE as read, the condition is of the caller and is not computed: 27.5 days of ferie need 18 counted years, half of the service as operaio counting; the EUR 2.50 one-off is for who was in force on 1 January 2014; a time change asked by the worker removes the 20% too; a company-set substitute is paid in full to hires from 16 April 2000 only after four years; two thirds of the pay at level D are for groups 1 and 2.",
+          "NOT ON THE PAGES: the apprenticeship other than professionalising follows the Accordo of 2016, a text not among the sources.",
+          "CHOICE, the reading stays declared: the comporto of a fixed term and its sick pay (EUR 55.44 or nil a day in the example), the 21.625 days of the shift average, the piecework minimum kept at 8%, the retention of eight months not given to apprentices already in force, the substitute paid when the employer states nothing.",
+          "The percentages lost by the OCR on p. 37 were read by eye on the page image.",
+          "LAST GROUP, 67 statements: 31 supported, 17 incomplete, 14 choices, 3 not on the pages, 2 contradicted. CONTRADICTED: five days of ordinary sickness do not mature the reduction hours (art. 9 c. 4), corrected after the reading and read again by gpt-6-sol; a sum of EUR 202.20 that recomputes to 202.23, left.",
+          "LAST GROUP, corrected after the reading: the notice of an apprentice at the first level is for the hires up to 31 December 2025; the leave paid in cash is outside the TFR.",
+          "LAST GROUP, INCOMPLETE, a condition the statement does not repeat: the levels and months of the apprenticeship of 2025, the move to quadro after six months, the forklift drivers from H to G after twelve months from 2027 (EUR 87.34 a month), the night-only shifts of group 3, the 39-hour week of the day workers alone, the months of full and of two-thirds sick pay, the 90% kept while a piecework tariff settles, the prompt notice of a damage.",
+          "LAST GROUP, NOT READ by this reader: the rates of art. 12 c. 4 nn. 1-5 on p. 37, missing from the machine-read page. claude-opus-5-6, not independent, compared all the rates and the night sums of pp. 37 and 38 with the file on the page images on 28 December 2026: no difference.",
+          "The entry 2026-12-27-ai-rubber-i-level-closure calls art. 4 C c. 17 superseded: on the image of p. 26 it is not struck out and it stays in force, as the census row says.",
+          "CLAUSES LEFT OUT, 24 with their reasons: 17 supported, 6 incomplete, 1 choice, none that changes a computed sum. INCOMPLETE, completed after the reading: the health rate of 2023, the single hour pool of the guaranteed union officers, documented refunds that the employer states. CHOICE: the eight yearly hours of training of the safety delegates are read as normal paid time, at most EUR 74.67 a year at level I.",
+          "Art. 31 c. 5, refund of the indemnity for ending a lease early, was missing from the clauses left out: added after the reading, not read by the second model."
+        ]
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-rubber",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Second reading of the values written by Claude models against the same texts, in four groups on 27 and 28 December 2026. The list is of the names of the statements, fixed before each reading. Entry written at 23:59.",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes",
+          "parameters.accrual_rule",
+          "parameters.employer_funds",
+          "parameters.seniority_increments",
+          "renewals",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.daily_hours",
+          "work_rules.insured_absence.injury",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category.impiegato",
+          "work_rules.sickness_rules_by_category.quadro",
+          "work_rules.time_supplements.overtime_bands",
+          "levels[*].category",
+          "levels[*].fixed_allowances[GP_PDR_SOSTITUTIVO]",
+          "levels[*].fixed_allowances[GP_CASH]",
+          "levels[*].fixed_allowances[IND_FUN]",
+          "work_rules.hire_cohorts",
+          "coverage.notes.14",
+          "coverage.notes.15",
+          "coverage.notes.16",
+          "coverage.notes.17",
+          "census.annual_leave_adolescent_under_16",
+          "census.base_salary_probation_termination",
+          "census.bonus_pdr_substitute",
+          "census.maternity_leave_thirteenth_integration",
+          "census.shift_work_cumulation",
+          "census.annual_leave_justified_cash",
+          "census.part_time_elastic_10_20",
+          "census.seniority_biennial_levels",
+          "census.sickness_contractual_accrual",
+          "census.sickness_notice_period",
+          "census.sunday_holiday_late_rest_notice",
+          "census.termination_notice_apprentice_initial_level",
+          "work_rules.leave_rules.permits[1]",
+          "work_rules.notice.apprentice_initial_level_until"
+        ],
+        "rechecks": [
+          "2026-11-06-ai-gomma-plastica-apprentice-seniority",
+          "2026-11-29-ai-gomma-plastica-ratei",
+          "2026-12-10-ai-gomma-plastica-federazione-gomma-plastica-overtime-weekly-thresholds",
+          "2026-12-22-ai-gomma-plastica-federazione-gomma-plastica-fondo-fund",
+          "2026-12-23-ai-gomma-plastica-federazione-gomma-plastica-month-hours",
+          "2026-12-23-ai-gomma-injury-net-pay",
+          "2026-12-23-ai-gomma-plastica-federazione-gomma-plastica-renewal-increase",
+          "2026-12-23-ai-gomma-plastica-federazione-gomma-plastica-injury-advance",
+          "2026-12-23-ai-gomma-plastica-federazione-gomma-plastica-hours-of-the-month",
+          "2026-12-28-ai-rubber-apprentice-pay-and-level-a",
+          "2026-12-28-ai-rubber-closing-corrections"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.studiobergonzini.it/uploads/3004241047572021-04-12-ccnlpdf.pdf",
+            "sha256": "31758caf2480d3645bf46c30b70c28c921d0eb13e36d52ca49d9d858f960adb8"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1386",
+            "sha256": "443bb2ce38326db5fcef0e00fbf21a227ce9e687774c34405c94915cebd16ef0"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          },
+          {
+            "url": "https://www.fondogommaplastica.it/downloads/nota-informativa-fondo-gomma-plastica-scheda-2-scheda-costi-fondo-gomma-plastica/?wpdmdl=7164",
+            "sha256": "1a5f3268f1525d1f1786e7b58141c8de462bedfdd9b7b4aaa15e418eca04d775"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf",
+            "sha256": "64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
+            "sha256": "8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d"
+          },
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          }
+        ],
+        "findings": [
+          "CONTRADICTED, corrected after the reading: the EUR 3.62 of the fund is for every employee in force and not only for who does not join; supplementary hours above the cap; the seniority thresholds of the sickness table at exactly 36 and 72 months.",
+          "CONTRADICTED on the wording: level A holds position A1, a white-collar qualification in every area the article lists; the function allowance dates from 1 September 2008, the file states it from the first year it covers.",
+          "INCOMPLETE as read: the cash allowance needs normal duties with financial liability, which the role states; the thirteenth in maternity takes the substitute only when the firm owes it; the eligibility for the substitute is a fact of the firm.",
+          "CHOICE, the reading stays declared: the piecework minimum at 8% with EUR 0.52, better by EUR 4.03 a month at level I; the 30 calendar days of who is under 16 turned into working days; the day divisor of 26 for the sick pay.",
+          "NOT ON THE PAGES: the INPS classification and the references outside the agreement.",
+          "LAST GROUP, 9 statements corrected by claude-opus-5-6 after the last reading: none contradicted. INCOMPLETE: the sums printed are of level I with no other element; EUR 74.67 for a day of leave is of the minimum alone, EUR 76.06 with the result substitute of art. 19 c. 2.",
+          "LAST GROUP, CHOICE: from 2026 'livello di inquadramento del rapporto di apprendistato' is read as the level of the run; the hire date stands for 'in forza' on 1 January 2026."
+        ]
       }
     ]
   },
@@ -2882,7 +4023,7 @@
               "section": "Titolo III - Previdenza complementare, Contribuzioni c. 8",
               "quote": "€ 3,62 per ciascun dipendente in forza a carico delle aziende che applichino il presente contratto e che non abbiano già provveduto a tale versamento; € 3,62 a carico di ciascun lavoratore che aderisca al Fondo, da versare al momento dell’iscrizione."
             },
-            "transformation": "EUR 3.62 once on the employer for each employee in force unless already paid; EUR 3.62 once on the joining worker at enrolment. Payroll posts both in the joining month. The existing fund-membership input means the caller must not restate a previously paid enrolment as a new one.",
+            "transformation": "EUR 3.62 once on the employer for each employee in force unless already paid; EUR 3.62 once on the joining worker at enrolment. The worker fee is due only at enrolment. The employer fee is due once for every employee in force when the firm has not already paid, including non-members; the firm adds this one-off employer cost by hand for each non-member; the enrolment mechanism intentionally does not compute it. A member previously enrolled must not be charged a second time.",
             "note": "The signed text does not date the employer's once-only fee to the fund's founding: it says 'che non abbiano già provveduto'. Payroll cannot independently know whether a previous employer has paid it. The joining-month booking follows 'al momento dell’iscrizione'; the first contribution is separately due the month after delivery of the application.",
             "extraction": {
               "method": "ai",
@@ -2996,7 +4137,7 @@
             "section": "Titolo IV, paragrafi A e C cc. 1, 6-8; 2023 renewal p. 7 c. 3",
             "quote": "€ 8,00 mensili a carico del lavoratore aderente; € 8,00 mensili a carico dell'azienda; I contributi ... decorreranno dalla data di adesione dei singoli lavoratori al Fondo costituito ed operante."
           },
-          "transformation": "In 2023 only, membership is voluntary: the employer states fasg_p_2023 in contractual_funds for an eligible member and pays EUR 8, with EUR 8 withheld from the worker. From January 2024 the separate compulsory fasg_p entry pays EUR 14 of the employer alone. The EUR 2.50 one-off per party on first enrolment is not represented by this monthly entry; do not infer a 2023 enrolment for a worker who does not state it.",
+          "transformation": "In 2023 only, membership is voluntary: the employer states fasg_p_2023 in contractual_funds for an eligible member and pays EUR 8, with EUR 8 withheld from the worker. From January 2024 the separate compulsory fasg_p entry pays EUR 14 of the employer alone. The employer's EUR 2.50 one-off is due for each employee in force unless already paid, whereas the worker's EUR 2.50 is due on enrolment; neither is represented by this monthly entry.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -3086,7 +4227,7 @@
             "section": "Title IV, paragraph C c. 8",
             "quote": "Il contributo mensile previsto al precedente comma 6 sarà corrisposto anche ai dipendenti di aziende nelle quali operino, alla data del 1° gennaio 2023, forme di assistenza sanitaria integrativa a livello aziendale. [...] il contributo è da destinarsi esclusivamente a forme di assistenza sanitaria integrativa aziendale."
           },
-          "transformation": "The EUR 14 employer contribution goes to the existing company health scheme, not to the employee in cash. Employer must name fasg_p_company, rather than fasg_p, in contractual_funds if its company scheme applies; when no scheme is stated, pay the national scheme by default. Company scheme allocation follows the company agreement and is not inferred.",
+          "transformation": "The EUR 14 employer contribution goes to a company health scheme only if it was already operating on 1 January 2023; otherwise it goes to the national scheme, not to the employee in cash. Employer must name fasg_p_company, rather than fasg_p, in contractual_funds if that dated condition applies; when no eligible scheme is stated, pay the national scheme by default. Company scheme allocation follows the company agreement and is not inferred.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -3394,7 +4535,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "30.00"
               }
@@ -3430,7 +4571,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
       "provenance": {
@@ -3857,7 +4999,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "33.00"
               }
@@ -3893,7 +5035,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
       "provenance": {
@@ -4197,7 +5340,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "35.00"
               }
@@ -4233,7 +5376,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
       "provenance": {
@@ -4543,7 +5687,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
             }
-          }
+          },
+          "apprentices": false
         },
         {
           "code": "GP_PDR_SOSTITUTIVO",
@@ -4551,7 +5696,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "37.00"
               }
@@ -4587,7 +5732,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
       "provenance": {
@@ -4897,7 +6043,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
             }
-          }
+          },
+          "apprentices": false
         },
         {
           "code": "GP_PDR_SOSTITUTIVO",
@@ -4905,7 +6052,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "39.00"
               }
@@ -4941,7 +6088,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
       "provenance": {
@@ -5251,7 +6399,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
             }
-          }
+          },
+          "apprentices": false
         },
         {
           "code": "GP_PDR_SOSTITUTIVO",
@@ -5259,7 +6408,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "42.00"
               }
@@ -5295,7 +6444,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
       "provenance": {
@@ -5605,7 +6755,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
             }
-          }
+          },
+          "apprentices": false
         },
         {
           "code": "GP_PDR_SOSTITUTIVO",
@@ -5613,7 +6764,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "43.00"
               }
@@ -5649,7 +6800,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
       "provenance": {
@@ -5959,7 +7111,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
             }
-          }
+          },
+          "apprentices": false
         },
         {
           "code": "GP_PDR_SOSTITUTIVO",
@@ -5967,7 +7120,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "44.00"
               }
@@ -6003,7 +7156,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
       "provenance": {
@@ -6037,7 +7191,7 @@
     {
       "code": "A",
       "order": 9,
-      "description": "A — quadro, highly specialised technical or functional expert",
+      "description": "A — white-collar employee of the highest grade (positions A1 of art. 4), highly specialised technical or functional expert",
       "base_salary": {
         "periods": [
           {
@@ -6313,7 +7467,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
             }
-          }
+          },
+          "apprentices": false
         },
         {
           "code": "GP_PDR_SOSTITUTIVO",
@@ -6321,7 +7476,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "47.00"
               }
@@ -6357,10 +7512,11 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
-      "category": "quadro",
+      "category": "impiegato",
       "provenance": {
         "status": "verified",
         "location": {
@@ -6665,7 +7821,8 @@
             "superminimo_individuale",
             "indennita_analoga_aziendale"
           ],
-          "tfr_relevant": true
+          "tfr_relevant": true,
+          "apprentices": false
         },
         {
           "code": "GP_CASH",
@@ -6713,7 +7870,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
             }
-          }
+          },
+          "apprentices": false
         },
         {
           "code": "GP_PDR_SOSTITUTIVO",
@@ -6721,7 +7879,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "51.00"
               }
@@ -6757,7 +7915,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
       "category": "quadro",
@@ -6937,7 +8096,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "72857a8d90e029c5d9f87be8da73ef1617d9b9079639885c944097614c30c1df",
+    "source_hash": "d7b19af26069639b44b134c2936a7db6f8797fc89bf2b66e3b50f84e8e91f14d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7517,7 +8676,7 @@
               "section": "Art. 10 cc. 5-6",
               "quote": "Per le ore prestate in orari diversi da quello iniziale, il lavoratore avrà diritto ad una maggiorazione del 10% sulla retribuzione di cui all’art. 19, comma 2. [...] In caso di preavviso inferiore le maggiorazioni di cui al comma 5 da corrispondere al lavoratore sono pari al 20% per le ore prestate nei giorni compresi tra il preavviso effettivamente dato e quello normale di 7 giorni."
             },
-            "transformation": "10% for relocated hours since the 2020 text; 20% for short notice. Both use Art. 19 c. 2 when due.",
+            "transformation": "10% for relocated hours since the 2020 text; 20% for short notice. Both use Art. 19 c. 2 when due. The caller must omit the 10% event when the worker requests the change for personal need.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -7577,7 +8736,7 @@
           }
         },
         {
-          "code": "GP_ELASTIC_INCREASE",
+          "code": "OT_GP_ELASTIC_INCREASE",
           "description": "Part-time elastic hours elastica_aumento",
           "base_excluded": [
             "GP_CASH"
@@ -7614,7 +8773,7 @@
               "section": "Art. 10 c. 5",
               "quote": "La variazione in aumento della durata della prestazione (clausola ela- stica), è possibile entro un tetto massimo del 30% della durata dell’orario di lavoro a tempo parziale riferita all’anno ed è retribuita con la maggiorazione del 16 40% sulla retribuzione di cui all’art. 19, comma 2, comprensiva dell’incidenza degli isti- tuti retributivi contrattuali e legali, indiretti e differiti."
             },
-            "transformation": "Signed 2020 Art. 10 c. 5 grants 10% for increased hours until the 2025 renewal raises it to 16% from January 2026. Short notice remains 20% under unchanged c. 6; Art. 19 c. 2 includes the result substitute when due.",
+            "transformation": "Art. 10 c. 5, renewal p. 30: \"maggiorazione del 16\" with the old 10% struck out, for increased part-time hours within 30% of agreed annual hours from January 2026, 10% before; relocation stays 10% and short notice stays 20%. Art. 19 c. 2 includes the result substitute.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -7750,7 +8909,7 @@
       "supplement_bands": [
         {
           "code": "GP_NOTTURNO_OPERAI",
-          "description": "Notturno non in turni avvicendati, Gruppo 3 (02-06)",
+          "description": "Gruppo 3 night 22-06 outside rotating shifts; workers assigned exclusively to night in rotating-shift operations receive the shift premium and fixed night amount instead of 30% (Art. 12 c. 7)",
           "work": "night",
           "rate": {
             "periods": [
@@ -9347,7 +10506,7 @@
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-gomma-plastica-federazione-gomma-plastica-month-hours"
         },
-        "transformation": "An unworked hour is the hourly pay of art. 18 (the month over 173) times 173 over the working hours of the month, so the monthly pay over those hours: by_month_hours. Art. 20 c. 9 counts the hours of the whole schedule 'come se non ci fossero state assenze di alcun genere (malattia, ferie, festività, ecc.)', weekday holidays included; art. 20 c. 7 b) applies it to a period shorter than a month too. For the default 40-hour five-day schedule a day is 8 hours (art. 8): July 2026 has 23 weekdays, February 20; use the actual worker's schedule where stated. The renewals of 26 January 2023 and of 10 December 2025 do not amend art. 20. It replaces a daily divisor of 26 no clause stated. The hours of the month are its Mondays to Fridays at 8 hours a day: Art. 20 c. 10 (p. 47), \"la retribuzione normale mensile rimane ragguagliata all'orario di 40 ore settimanali\" An absence of less than a day deducts its hours over them; a stated full-time week takes the place of this one."
+        "transformation": "An unworked hour is the hourly pay of art. 18 (the month over 173) times 173 over the working hours of the month, so the monthly pay over those hours: by_month_hours. Art. 20 c. 9 counts the hours of the whole schedule 'come se non ci fossero state assenze di alcun genere (malattia, ferie, festività, ecc.)', weekday holidays included; art. 20 c. 7 b) applies it to a period shorter than a month too. For the default 40-hour five-day schedule a day is 8 hours (art. 8): July 2026 has 23 weekdays, February 20; use the actual worker's schedule where stated. The renewals of 26 January 2023 and of 10 December 2025 do not amend art. 20. It replaces a daily divisor of 26 no clause stated. For a multieweek schedule under Art. 8 cc. 7 and 17, Art. 20 c. 10 (p. 47) keeps monthly pay and absence deductions referenced to 40 weekly hours, not the actual variable weekly schedule; the usual five-day, eight-hour example applies only to that default schedule. An absence of less than a day deducts its hours over the applicable monthly reference hours, subject to the worker's stated schedule outside that multieweek case."
       },
       "reasons": [
         {
@@ -9562,6 +10721,13 @@
           ],
           "day_hours": "8",
           "month_credit": "calendar_days",
+          "unpaid_days_unserved": true,
+          "week_absorption": [
+            {
+              "weekly_hours": "39",
+              "hours": "32"
+            }
+          ],
           "provenance": {
             "status": "verified",
             "location": {
@@ -9597,6 +10763,12 @@
             }
           ],
           "month_credit": "weekdays_share",
+          "week_absorption": [
+            {
+              "weekly_hours": "39",
+              "hours": "20"
+            }
+          ],
           "raises": [
             {
               "role": "turni_15_16",
@@ -9763,7 +10935,7 @@
               "section": "Art. 9 c. 4; Dichiarazione a verbale",
               "quote": "le assenze per congedo di paternità obbligatorio di cui all'articolo 27-bis del D.Lgs. n. 151/2001; i permessi mensili di cui all'art. 33 della legge n./104/1992;"
             },
-            "transformation": "Art. 9 c. 2 of the base (signed PDF pp. 34-35) sets 52 hours for non-shift workers and higher totals by shift profile; the 2023 renewal leaves it in place ('Omissis') and adds compulsory paternity and monthly L. 104 permits to actual worked days for ROL accrual from 1 February 2023. A full month with these insured leaves keeps its whole 52/12 hours. Other absence cases under Art. 9 c. 4 still need individual verification.",
+            "transformation": "Art. 9 c. 2 of the base (signed PDF pp. 34-35) sets 52 hours for non-shift workers and higher totals by shift profile; the 2023 renewal leaves it in place ('Omissis') and adds compulsory paternity and monthly L. 104 permits to actual worked days for ROL accrual from 1 February 2023. A full month with these insured leaves keeps its whole 52/12 hours. The hours mature \"in proporzione diretta con l'effettiva attività lavorativa prestata\": an ordinary sickness, a day without pay and a parental leave mature none; injuries, maternity, one illness of at least 150 days with a stay in hospital and the days of life-saving therapies do. The weekdays of an illness of five days in January 2026 take 5 of 22 parts of the month, 0.98 of its 4.33 hours, EUR 9.36 at level I. The list names only injuries other than those on the way to work and no other paid leave: the employer states those, whose hours are kept here.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -9773,6 +10945,65 @@
               "verified_at": "2026-12-27T14:35:36+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-rol-insured"
+            }
+          },
+          "worked_days_only": true
+        }
+      ],
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "24",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "24"
+            },
+            {
+              "service_months_min": 217,
+              "annual_days": "30"
+            },
+            {
+              "service_months_min": 0,
+              "annual_days": "25.71428571428571428571428571",
+              "role": "apprendista_sotto_16_anni"
+            },
+            {
+              "service_months_min": 0,
+              "annual_days": "25.71428571428571428571428571",
+              "role": "adolescente_sotto_16_anni"
+            },
+            {
+              "service_months_min": 121,
+              "annual_days": "30",
+              "role": "gruppi_1_2"
+            }
+          ],
+          "ferie_divisor": "25.95",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "42",
+              "section": "Art. 16 cc. 1-3",
+              "quote": "In caso di ferie frazionate, 5 giorni lavorativi fruiti come ferie equivalgono a una settimana, salvo il caso in cui non sia stata effettuata la concentrazione dell'orario settimanale in 5 giorni."
+            },
+            "transformation": "On a non-concentrated six-day week one week of leave is six working days, so the four- and five-week annual entitlements are 24 and 30 days rather than 20 and 25 on five days. A six-day leave day is 40/6 hours: 173 / (40/6) = 25.95 daily divisor, EUR 62.22 at level I on the 1614.73 minimum. Under-16 calendar leave converts 30 * 6 / 7 = 180/7 working days; the legacy group 1/2 cohort gets 5.5 * 6 = 33 working days.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-rubber-eight-clauses"
             }
           }
         }
@@ -9797,7 +11028,7 @@
             "section": "Art. 16, Norma transitoria",
             "quote": "I lavoratori di cui ai Gruppi 1) e 2) dell'art. 4, assunti precedentemente al 31.3.1996, al compimento del 18mo anno di anzianità, hanno diritto a 5 settimane e 2,5 giorni di ferie (pari a 27,5 giorni lavorativi)."
           },
-          "transformation": "Workers hired strictly before 31 March 1996 in groups 1 and 2 have completed 18 years by the start of the signed agreement. Match the hire date through 30 March 1996 inclusive and require the stated group role; replace the ordinary annual entitlement with 27.5 working days. The group must be stated by the caller because the level alone does not distinguish the groups. Groups 1 and 2 instead reach 25 days after 10 years, group 3 after 18 years; the pre-1996 cohort retains 27.5 days at exit. Only the under-16 calendar-day exception remains open.",
+          "transformation": "Workers hired strictly before 31 March 1996 in groups 1 and 2 may not have 18 counted years because Art. 7 c. 3 counts prior service as operaio at 50% after a move to qualifica speciale or impiegato. Match the hire date through 30 March 1996 inclusive and require the stated group role; replace the ordinary annual entitlement with 27.5 working days. The group and counted service after any qualification change must be stated by the caller because hire date and level alone do not establish eligibility. Groups 1 and 2 instead reach 25 days after 10 years, group 3 after 18 years; the pre-1996 cohort retains 27.5 days at exit. The under-16 calendar days are in leave_rules.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -9808,6 +11039,9 @@
             "verification_status": "verified",
             "review_id": "2026-12-27-ai-rubber-legacy-ferie"
           }
+        },
+        "annual_leave_days_by_week": {
+          "6": "33"
         }
       }
     ],
@@ -9815,6 +11049,10 @@
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
       "daily_divisor_method": "by_26",
+      "owed": {
+        "missed_check_days": 10,
+        "missed_check_share": "0.5"
+      },
       "provenance": {
         "status": "verified",
         "location": {
@@ -9995,6 +11233,10 @@
         "carenza_integration_rate": "1",
         "full_pay_integration_rate": "1",
         "daily_divisor_method": "by_26",
+        "owed": {
+          "missed_check_days": 10,
+          "missed_check_share": "0.5"
+        },
         "provenance": {
           "status": "verified",
           "location": {
@@ -10009,7 +11251,7 @@
             "section": "Art. 39 c. 9 (Gruppi 1 e 2)",
             "quote": "Appartenenti ai Gruppi 1) e 2) di cui all’art. 4: – corresponsione della retribuzione calcolata come sopra secondo le seguenti misure: a) intera nei primi 3, 4 o 5 mesi, rispettivamente nell’ipotesi di cui ai punti a), b) e c) del comma 8; b) due terzi nei successivi 3, 5 e 7 mesi, sempreché non risultino superati i limiti temporali delle prestazioni economiche di malattia dell’istituto assicuratore; c) metà quando non risulti applicabile, sempre nei limiti di conservazione del posto sopra indicati, quanto previsto dai precedenti punti a) e b)."
           },
-          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. Art. 39 c. 9 b) conditions two-thirds on the insurer's sickness-pay time limits NOT being exceeded; c) gives half when b) no longer applies, within retention. This insurer-time-limit proviso is not modelled: the contract does not establish that industry impiegati never have an insurer indemnity. The caller must not treat a two-thirds payroll result as definitive without checking the insurer's time-limit facts. At level D in January 2026, a 1/26 daily minimum is EUR 83.16: two-thirds EUR 55.44 versus half EUR 41.58, a EUR 13.86 overpayment if the insurer's time limit is exceeded. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is. Signed 2025 renewal Art. 39 c. 8 (PDF p. 33) extends comporto from 6/9/12 to 8/12/16 months only for disability certified under L. 104/1992 art. 3 or 5 or counted under L. 68/1999 AND communicated to the employer; the caller must use certified_disability only after that communication, or 61/91/122 more days (at 30.5 days/month), and excludes certified lifesaving therapy days up to 100% of the ordinary comporto. DECLARED READING: the half-pay reduced treatment is retained in the additional months; at level I in January 2026, 50% of 1,614.73 / 26 is EUR 31.05 per day before insurer/net adjustments. Exactly 36 months is still \"fino a 3 anni\" and exactly 72 months still \"oltre 3 e fino a 6 anni\"; the higher bands start at 37 and 73 completed months.",
+          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. Art. 39 c. 9 b) conditions two-thirds on the insurer's sickness-pay time limits NOT being exceeded; c) gives half when b) no longer applies, within retention. DECLARED READING: industry impiegati and quadri have no INPS sickness indemnity, so its time limit cannot be exceeded and two-thirds remains due in the following 3, 5 or 7 months; the alternative treats absent insurer pay as an expired limit and pays half. At level D in January 2026, a 1/26 daily minimum is EUR 83.16: two-thirds EUR 55.44 versus half EUR 41.58, a EUR 13.86 difference per day. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is. Signed 2025 renewal Art. 39 c. 8 (PDF p. 33) extends comporto from 6/9/12 to 8/12/16 months only for disability certified under L. 104/1992 art. 3 or 5 or counted under L. 68/1999 AND communicated to the employer; the caller must use certified_disability only after that communication, or 61/91/122 more days (at 30.5 days/month), and excludes certified lifesaving therapy days up to 100% of the ordinary comporto. DECLARED READING: the half-pay reduced treatment is retained in the additional months; at level I in January 2026, 50% of 1,614.73 / 26 is EUR 31.05 per day before insurer/net adjustments. Exactly 36 months is still \"fino a 3 anni\" and exactly 72 months still \"oltre 3 e fino a 6 anni\"; the higher bands start at 37 and 73 completed months.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -10090,6 +11332,10 @@
         "carenza_integration_rate": "1",
         "full_pay_integration_rate": "1",
         "daily_divisor_method": "by_26",
+        "owed": {
+          "missed_check_days": 10,
+          "missed_check_share": "0.5"
+        },
         "provenance": {
           "status": "verified",
           "location": {
@@ -10104,7 +11350,7 @@
             "section": "Art. 39 c. 9 (Gruppi 1 e 2)",
             "quote": "Appartenenti ai Gruppi 1) e 2) di cui all’art. 4: – corresponsione della retribuzione calcolata come sopra secondo le seguenti misure: a) intera nei primi 3, 4 o 5 mesi, rispettivamente nell’ipotesi di cui ai punti a), b) e c) del comma 8; b) due terzi nei successivi 3, 5 e 7 mesi, sempreché non risultino superati i limiti temporali delle prestazioni economiche di malattia dell’istituto assicuratore; c) metà quando non risulti applicabile, sempre nei limiti di conservazione del posto sopra indicati, quanto previsto dai precedenti punti a) e b)."
           },
-          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. Art. 39 c. 9 b) conditions two-thirds on the insurer's sickness-pay time limits NOT being exceeded; c) gives half when b) no longer applies, within retention. This insurer-time-limit proviso is not modelled: the contract does not establish that industry impiegati never have an insurer indemnity. The caller must not treat a two-thirds payroll result as definitive without checking the insurer's time-limit facts. At level D in January 2026, a 1/26 daily minimum is EUR 83.16: two-thirds EUR 55.44 versus half EUR 41.58, a EUR 13.86 overpayment if the insurer's time limit is exceeded. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is. Signed 2025 renewal Art. 39 c. 8 (PDF p. 33) extends comporto from 6/9/12 to 8/12/16 months only for disability certified under L. 104/1992 art. 3 or 5 or counted under L. 68/1999 AND communicated to the employer; the caller must use certified_disability only after that communication, or 61/91/122 more days (at 30.5 days/month), and excludes certified lifesaving therapy days up to 100% of the ordinary comporto. DECLARED READING: the half-pay reduced treatment is retained in the additional months; at level I in January 2026, 50% of 1,614.73 / 26 is EUR 31.05 per day before insurer/net adjustments. Exactly 36 months is still \"fino a 3 anni\" and exactly 72 months still \"oltre 3 e fino a 6 anni\"; the higher bands start at 37 and 73 completed months.",
+          "transformation": "Impiegati and intermedi (Gruppi 1 and 2): full pay for 3, 4 or 5 months, two thirds for the next 3, 5 or 7 months, then half, within the comporto of 6, 9 or 12 months over 36 months; the count starts anew after 4 months without sickness. Art. 39 c. 9 b) conditions two-thirds on the insurer's sickness-pay time limits NOT being exceeded; c) gives half when b) no longer applies, within retention. DECLARED READING: industry impiegati and quadri have no INPS sickness indemnity, so its time limit cannot be exceeded and two-thirds remains due in the following 3, 5 or 7 months; the alternative treats absent insurer pay as an expired limit and pays half. At level D in January 2026, a 1/26 daily minimum is EUR 83.16: two-thirds EUR 55.44 versus half EUR 41.58, a EUR 13.86 difference per day. No clause states the daily quota of a sick or injured day, and the hours of the month of absence_rules are for the hours not worked: the day stays 1/26 of the monthly pay, Mondays to Saturdays (daily_divisor_method, our reading). By the hours of the month level F, sick 2-6 February 2026, would have 2,024.39 instead of 2,026.85. In a month partly employed the day is one of its working days, as its pay is. Signed 2025 renewal Art. 39 c. 8 (PDF p. 33) extends comporto from 6/9/12 to 8/12/16 months only for disability certified under L. 104/1992 art. 3 or 5 or counted under L. 68/1999 AND communicated to the employer; the caller must use certified_disability only after that communication, or 61/91/122 more days (at 30.5 days/month), and excludes certified lifesaving therapy days up to 100% of the ordinary comporto. DECLARED READING: the half-pay reduced treatment is retained in the additional months; at level I in January 2026, 50% of 1,614.73 / 26 is EUR 31.05 per day before insurer/net adjustments. Exactly 36 months is still \"fino a 3 anni\" and exactly 72 months still \"oltre 3 e fino a 6 anni\"; the higher bands start at 37 and 73 completed months.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -10228,6 +11474,7 @@
       }
     },
     "notice": {
+      "apprentice_resignation_initial_level": true,
       "bands": [
         {
           "levels": [
@@ -10582,7 +11829,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
         }
-      }
+      },
+      "apprentice_initial_level_until": "2025-12-31"
     },
     "insured_absence": {
       "injury": {
@@ -10590,6 +11838,9 @@
         "seniority_bands": [
           {
             "seniority_months_from": 0,
+            "categories": [
+              "operaio"
+            ],
             "bands": [
               {
                 "day_from": 1,
@@ -10602,7 +11853,31 @@
             ]
           },
           {
+            "seniority_months_from": 0,
+            "categories": [
+              "impiegato",
+              "quadro"
+            ],
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 3,
+                "rate": "0.6667"
+              },
+              {
+                "month_from": 6,
+                "rate": "0.50"
+              }
+            ]
+          },
+          {
             "seniority_months_from": 37,
+            "categories": [
+              "operaio"
+            ],
             "bands": [
               {
                 "day_from": 1,
@@ -10615,7 +11890,31 @@
             ]
           },
           {
+            "seniority_months_from": 37,
+            "categories": [
+              "impiegato",
+              "quadro"
+            ],
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 4,
+                "rate": "0.6667"
+              },
+              {
+                "month_from": 9,
+                "rate": "0.50"
+              }
+            ]
+          },
+          {
             "seniority_months_from": 73,
+            "categories": [
+              "operaio"
+            ],
             "bands": [
               {
                 "day_from": 1,
@@ -10624,6 +11923,27 @@
               {
                 "month_from": 5,
                 "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 73,
+            "categories": [
+              "impiegato",
+              "quadro"
+            ],
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 5,
+                "rate": "0.6667"
+              },
+              {
+                "month_from": 12,
+                "rate": "0.50"
               }
             ]
           }
@@ -10646,7 +11966,7 @@
             "section": "Art. 38 c. 4; art. 39 cc. 8-9 e chiarimento a verbale n. 1",
             "quote": "Nel caso di malattia o di infortunio professionali, il lavoratore dovrà attenersi alle istruzioni previste dall'art. 39 [...] mentre a lui compete il trattamento dallo stesso articolo stabilito [...] corresponsione di un'integrazione della predetta indennità sino a raggiungere complessivamente l'importo netto dell'intera retribuzione [...] nei primi 3, 4 o 5 mesi [...] L'azienda anticiperà ai lavoratori, anche se in prova, le indennità a carico dell'Inail"
           },
-          "transformation": "Art. 38 c. 4 gives a work injury the treatment of art. 39 c. 9: the INAIL indemnity topped up to the net of the whole pay for the first 3 months through exactly 36 completed months of seniority, 4 through exactly 72 months, 5 after 72 months, a worker in the probation left out. The waiting days are in the 3, 4 or 5 months, so they are paid in full too. Art. 38 c. 5 keeps the job \"fino alla guarigione clinica o stabilizzazione\" independently of the 6/9/12-month sickness comporto. Art. 38 c. 4 imports art. 39 c. 9 pay only within the pay/retention periods stated there. After the first 3/4/5 months Gruppo 3 has half pay only if the insurer ceases to pay exclusively due to its time limit; Gruppi 1 and 2 have two thirds subject to the insurer time-limit proviso, otherwise half where the earlier bands do not apply. This signed contract does not state an INAIL 75% rate or establish that the insurer always pays more than contractual pay; never infer zero employer pay from that assumption. The company advances the INAIL indemnity (chiarimento 1). Each injury is counted alone: the restart after 4 months without sickness (c. 10) is of the sickness. The INAIL advance of chiarimento 1 p. 67 is conditional on no contributions being owed on the advance and on guaranteed reimbursement through offset or similar means; it also covers probation. It does not extend the contractual employer top-up until recovery.",
+          "transformation": "Art. 38 c. 4 gives a work injury the treatment of art. 39 c. 9: the INAIL indemnity topped up to the net of the whole pay for the first 3 months through exactly 36 completed months of seniority, 4 through exactly 72 months, 5 after 72 months, a worker in the probation left out. The waiting days are in the 3, 4 or 5 months, so they are paid in full too. Art. 38 c. 5 keeps the job \"fino alla guarigione clinica o stabilizzazione\" independently of the 6/9/12-month sickness comporto. Art. 38 c. 4 imports art. 39 c. 9 pay only within the pay/retention periods stated there. After the first 3/4/5 months Gruppo 3 has half pay only if the insurer ceases to pay exclusively due to its time limit; Gruppi 1 and 2 have two thirds subject to the insurer time-limit proviso, otherwise half where the earlier bands do not apply. DPR 30 June 1965 no. 1124 arts. 66 and 68 set INAIL temporary indemnity at 60% through day 90 and 75% thereafter until recovery; the latter can exhaust a two-thirds or half-pay contractual target, but does not extinguish the entitlement to a comparison against the actual insurer amount. Category-specific bands now set the Gruppi 1 and 2 two-thirds target through the following 3/5/7 months, then one half; the Gruppo 3 post-full-pay band remains zero while INAIL pays. The engine offsets INAIL against the target: at the day-90 edge a 60% indemnity may leave a balance (level D: EUR 83.16 times 0.0667, about EUR 5.55 before net adjustments), whereas INAIL at 75% from day 91 exceeds both later targets. The company advances the INAIL indemnity (chiarimento 1). Each injury is counted alone: the restart after 4 months without sickness (c. 10) is of the sickness. The INAIL advance of chiarimento 1 p. 67 is conditional on no contributions being owed on the advance and on guaranteed reimbursement through offset or similar means; it also covers probation. It does not extend the contractual employer top-up until recovery.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -10867,7 +12187,7 @@
           "section": "Art. 22 cc. 2-4, 17, 22-24, Norme transitorie c. 2; Art. 57",
           "quote": "un utile di cottimo non inferiore al 8% del minimo contrattuale del proprio livello, con l'aggiunta dell'importo di € 0,52 mensili. Durante il periodo di assestamento sarà concessa al lavoratore una integrazione del guadagno di cottimo realizzato con le tariffe in corso di assestamento, in modo che il guadagno stesso non sia inferiore al 90% di quello medio realizzato nel trimestre precedente alla variazione della lavorazione. Ai lavoratori che abbiano lavorato a cottimo per oltre 15 anni, qualora vengano definitivamente spostati a lavori ad economia, sarà riconosciuto, \"ad personam\", un importo pari all’80% dell’eventuale conseguente perdita di guadagno, calcolata in base al rendimento medio realizzato negli ultimi 3 anni precedenti la decorrenza dell’\"ad personam\". [...] — cottimo o \"ad personam\" di cui al comma 22 dell’art. 22; Il compenso sostitutivo del cottimo e di altri incentivi di cui all'art. 25 del CCNL 30 marzo 1996, viene definitivamente consolidato negli importi in atto precedentemente alla stipula del CCNL 15.4.2000 e continuerà ad essere erogato \"ad personam\" ai soli lavoratori in forza alla data del 30 aprile 2000, Gli importi di cui sopra saranno corrisposti diminuiti di una cifra pari a € 4,13 nel caso in cui il lavoratore interessato usufruisca anche dell'indennità sostitutiva del premio di risultato"
         },
-        "transformation": "The minimum of an entire 173-hour month is 8% of the level minimum plus EUR 0.52; store the fixed addition as a negative base deduction of EUR 6.50 (= 0.52 / 0.08), so it scales with the hours. At level I in 2026: 0.08 x (1,614.73 + 6.50) = EUR 129.70. DECLARED READING: pay the top-up on the worker-stated hours when a tariff falls short for reasons beyond the worker; EUR 129.70 for a full month at I. During settlement, the floor is the greater of the 8% plus EUR 0.52 hourly floor and 90% of the caller-stated average hourly profit of the prior quarter, for at most 40 days (Art. 22 cc. 15, 17). After over 15 years of piecework and six months on time work, the caller states 80% of the lost average earnings of the preceding three years as a non-absorbable, extra-month and TFR-relevant IndividualElement (code ad_personam_cottimo); EUR 100 lost monthly becomes EUR 80 monthly at level I. The amount cannot be stacked with a later piecework profit (Art. 22 c. 24): caller supplies the higher of the two, not both. Art. 22 Norme transitorie c. 2, base PDF p. 50: 'continuerà ad essere erogato “ad personam” ai soli lavoratori in forza alla data del 30 aprile 2000' and 'Gli importi di cui sopra saranno corrisposti diminuiti di una cifra pari a € 4,13 nel caso in cui il lavoratore interessato usufruisca anche dell’indennità sostitutiva del premio di risultato'. The caller states the historically consolidated EUR 30 as an IndividualElement, or EUR 25.87 if also paid the result substitute; only HR can know the legacy sum. Do not infer the amount from the current pay table. Art. 22 c. 30 p. 50 also grants the minimum piecework percentage to a worker paced by other pieceworkers, on top of base salary: caller records paced hours as PieceworkEvent with zero independent earnings. DECLARED READING: c. 30's 'percentuale minima di cottimo' includes c. 2's EUR 0.52 monthly addition (EUR 29.99 for 40 paced hours at I), rather than percentage alone (EUR 29.87); EUR 0.12 difference for those hours. Art. 22 c. 29 separately preserves profit for a transfer to time work on unchanged production conditions.",
+        "transformation": "The minimum of an entire 173-hour month is 8% of the level minimum plus EUR 0.52; store the fixed addition as a negative base deduction of EUR 6.50 (= 0.52 / 0.08), so it scales with the hours. At level I in 2026: 0.08 x (1,614.73 + 6.50) = EUR 129.70. DECLARED READING: the printed 8% continues on the present minimum. Art. 22 Norme transitorie c. 1 says \"sarà riproporzionato senza oneri né vantaggi rispetto alla situazione precedente\" at 1 January 2021 and 2022; an alternative freezes the impact of those increases, 8% of EUR 25.57 plus EUR 24.77 = EUR 4.03 monthly at I, giving EUR 125.67 instead of EUR 129.70 in 2026. Later renewals do not repeat this clause. DECLARED READING: pay the top-up on the worker-stated hours when a tariff falls short for reasons beyond the worker; EUR 129.70 for a full month at I. During settlement, the floor is the greater of the 8% plus EUR 0.52 hourly floor and 90% of the caller-stated average hourly profit of the prior quarter, for at most 40 days (Art. 22 cc. 15, 17). After over 15 years of piecework and six months on time work, the caller states 80% of the lost average earnings of the preceding three years as a non-absorbable, extra-month and TFR-relevant IndividualElement (code ad_personam_cottimo); EUR 100 lost monthly becomes EUR 80 monthly at level I. The amount cannot be stacked with a later piecework profit (Art. 22 c. 24): caller supplies the higher of the two, not both. Art. 22 Norme transitorie c. 2, base PDF p. 50: 'continuerà ad essere erogato “ad personam” ai soli lavoratori in forza alla data del 30 aprile 2000' and 'Gli importi di cui sopra saranno corrisposti diminuiti di una cifra pari a € 4,13 nel caso in cui il lavoratore interessato usufruisca anche dell’indennità sostitutiva del premio di risultato'. The caller states the historically consolidated EUR 30 as an IndividualElement, or EUR 25.87 if also paid the result substitute; only HR can know the legacy sum. Do not infer the amount from the current pay table. Art. 22 c. 30 p. 50 also grants the minimum piecework percentage to a worker paced by other pieceworkers, on top of base salary: caller records paced hours as PieceworkEvent with zero independent earnings. DECLARED READING: c. 30's 'percentuale minima di cottimo' includes c. 2's EUR 0.52 monthly addition (EUR 29.99 for 40 paced hours at I), rather than percentage alone (EUR 29.87); EUR 0.12 difference for those hours. Art. 22 c. 29 separately preserves profit for a transfer to time work on unchanged production conditions.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -10962,6 +12282,35 @@
           "verified_at": "2026-12-27T16:28:47+01:00",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-rubber-damage-instalments"
+        }
+      }
+    },
+    "tfr_advance": {
+      "max_share": "0.70",
+      "once_a_year": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b371-138012",
+            "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          "page": "87",
+          "section": "Art. 57 c. 5",
+          "quote": "Nelle aziende con oltre 50 dipendenti il lavoratore in costanza di rapporto di lavoro può chiedere per una seconda volta un'anticipazione sul TFR maturato per le causali previste dalla legge e fermo restando il limite del 70% di cui all'art. 2120 codice civile della posizione individuale giacente in azienda all'atto della richiesta."
+        },
+        "transformation": "Art. 57 p. 87: a worker in a firm with over 50 employees may request a second advance for statutory reasons, up to 70% of the individual TFR held by the employer. The employer states the firm headcount, statutory reason, earlier payment and fund held in the company; the worker states the amount in TfrAdvanceEvent. A stated EUR 500 second payment against EUR 1,000 accrued stays under EUR 700 and pays EUR 500 instead of EUR 0. The rule checks the 70% share; statutory eligibility and prior advances outside the current year remain employer facts, not inferred from a single run.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T23:05:14+01:00",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T23:05:14+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-28-ai-rubber-property-permits"
         }
       }
     }

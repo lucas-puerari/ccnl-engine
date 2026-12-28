@@ -59,6 +59,7 @@ def _request(
                 subsector=subsector, legacy_section_applicable=None
             ),
             work_province=province,
+            full_time_week_days=None,
             level_code=level_code,
             roles=roles,
             category=category,

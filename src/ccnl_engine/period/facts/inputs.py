@@ -8,7 +8,10 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.collection.validators import items_of_type, tuple_of
 from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
-from ccnl_engine.compensation.presence.inputs import validate_presence_days
+from ccnl_engine.compensation.presence.inputs import (
+    validate_duty_days,
+    validate_presence_days,
+)
 from ccnl_engine.employment.fact.hours.inputs import ContributableHours
 from ccnl_engine.event.facade import WORK_EVENT_TYPES
 from ccnl_engine.family.inputs import FamilyComposition
@@ -138,6 +141,8 @@ class PeriodFacts:
             qualifying days.
         site_presence_days: Those of them at the contractual work site; ``None``
             means not supplied.
+        cash_duty_days: Employer-certified pairs of cash-desk hours and scheduled
+            hours for each qualifying day. ``None`` means unknown; empty means none.
         holidays_as_permit: Day codes (``MM-DD``, ``patron``) of the holidays of
             the month the worker takes as a paid permit, in the place of the
             further day of pay, where the CCNL gives the choice (Cooperative
@@ -193,6 +198,7 @@ class PeriodFacts:
     piecework_hourly_average: Decimal | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
+    cash_duty_days: tuple[tuple[Decimal, Decimal], ...] | None = None
     holidays_as_permit: tuple[str, ...] = ()
     events: tuple[WorkEvent, ...] = ()
     regione: str | None = None
@@ -266,6 +272,7 @@ class PeriodFacts:
         validate_presence_days(
             self.presence_days, self.site_presence_days, owner="PeriodFacts"
         )
+        validate_duty_days(self.cash_duty_days, owner="PeriodFacts")
         most_of = {
             "meal_benefit_days": 31,
             "thirteenth_shift_months": 12,

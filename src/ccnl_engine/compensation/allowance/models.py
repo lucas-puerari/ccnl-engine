@@ -100,6 +100,8 @@ class Allowance(BaseModel):
     ``uncommon_role`` marks a role few workers of the level hold: without the
     roles a run leaves it out with a notice, and is not blocked for the others.
 
+    ``apprentices=False`` leaves the allowance out of an apprenticeship entirely,
+    unlike ``apprenticeship_pct_relevant`` which only controls percentage scaling.
     ``permanent_only`` leaves the allowance out of a fixed-term contract
     (Servizi postali art. 34 c. 3: "ai lavoratori a tempo indeterminato").
     ``part_time_proportionable=False`` marks allowances paid at their full
@@ -188,6 +190,7 @@ class Allowance(BaseModel):
     extra_months_in_tfr: bool = False
     contribution_relevant: bool = True
     apprenticeship_pct_relevant: bool = True
+    apprentices: bool = True
     absence_relevant: bool = True
     owed_without_pay: bool = False
     indemnity_relevant: bool = True

@@ -52,7 +52,10 @@ def _track(ccnl: CCNL, level: Level, apprentice: Apprentice) -> DualTrack:
         for t in ccnl.dual_apprenticeship
         if t.programme is apprentice.programme
         and level.code in t.destination_levels
-        and apprentice.track in {None, t.name}
+        and (
+            apprentice.track == t.name
+            or (apprentice.track is None and not t.named_only)
+        )
     ]
     if len(tracks) == 1:
         return tracks[0]

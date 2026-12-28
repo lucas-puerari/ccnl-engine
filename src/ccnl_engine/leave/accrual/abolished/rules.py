@@ -55,7 +55,10 @@ def festivity_twelfths(served: int) -> Decimal:
 
 
 def festivities_served(
-    month: date, period: EmploymentPeriod | None, suspended: frozenset[date]
+    month: date,
+    period: EmploymentPeriod | None,
+    suspended: frozenset[date],
+    weekday_hours: tuple[Decimal, ...] | None = None,
 ) -> int:
     """Return the abolished festivities of a month the worker was employed on.
 
@@ -63,6 +66,8 @@ def festivities_served(
         month: Any day of the competence month.
         period: The employment, ``None`` when not stated: every day counts.
         suspended: Days of absences that suspend the accrual.
+        weekday_hours: Ordinary hours Monday to Sunday; ``None`` retains the
+            historical rule without a schedule check.
 
     Returns:
         The number of days, zero in a month without one.
@@ -70,6 +75,7 @@ def festivities_served(
     return sum(
         day.month == month.month
         and day not in suspended
+        and (weekday_hours is None or weekday_hours[day.weekday()] > 0)
         and (
             period is None
             or (

@@ -98,11 +98,11 @@ def test_groups_one_two_full_then_two_thirds_then_half() -> None:
         ] * 3
     # Art. 39 c. 9 b-c, p. 66: "sempreché non risultino superati i
     # limiti temporali"; otherwise "metà quando non risulti applicabile".
-    # The current rule cannot yet select half based on insurer time limits.
+    # An industry clerk without INPS sickness pay cannot exceed its time limit.
     for sick in categories.values():
         assert sick.provenance is not None
         assert sick.provenance.transformation is not None
-        assert "insurer-time-limit proviso is not modelled" in (
+        assert "DECLARED READING: industry impiegati and quadri" in (
             sick.provenance.transformation
         )
     d_day = Decimal("2162.08") / 26

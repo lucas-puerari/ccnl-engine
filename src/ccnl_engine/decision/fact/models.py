@@ -106,6 +106,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "ordinary_hours_worked": "PeriodFacts.ordinary_hours_worked",
     "paid_holiday_days": "PeriodFacts.paid_holiday_days",
     "presence_days": "PeriodFacts.presence_days",
+    "cash_duty_days": "PeriodFacts.cash_duty_days",
     "service_percentage_pay": "PeriodFacts.service_percentage_pay",
     "home_work": "PeriodFacts.home_work",
     "measured_hours": "HomeWorkFacts.measured_hours",
@@ -139,6 +140,9 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "has_dependants": "SicknessEpisode.has_dependants",
     "convalescence": "SicknessEpisode.convalescence",
     "serious_illness": "SicknessEpisode.serious_illness",
+    "intensive_support_disability_illness": (
+        "SicknessEpisode.intensive_support_disability_illness"
+    ),
     "daily_contributions": "SicknessEpisode.daily_contributions",
     "inps_base": "SicknessEpisode.inps_base",
     "inps_recognized": "SicknessEpisode.inps_recognized",

@@ -139,7 +139,10 @@ class LeaveRules(BaseModel):
     (``Employment.rota``).  ``flexibility`` sets the permits a flexible week
     earns.  ``banked_overtime`` is the account of the hours of
     ``OvertimeEvent.banked``.  ``period_hours`` pays the days at the hours of
-    the months they matured in.
+    the months they matured in. ``vertical_week_prorated`` scales ferie days
+    by worked weekdays of a stated pattern, never by horizontal hours.
+    ``first_year_disabled_minimum`` holds the first- and second-semester
+    minimum for a worker with the ``disabled_law_68`` role.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -156,6 +159,8 @@ class LeaveRules(BaseModel):
     flexibility: FlexibilityPermits | None = None
     banked_overtime: OvertimeBank | None = None
     period_hours: PeriodHours | None = None
+    vertical_week_prorated: bool = False
+    first_year_disabled_minimum: tuple[Decimal, Decimal] | None = None
 
     @model_validator(mode="after")
     def _distinct_buckets(self) -> Self:
@@ -174,7 +179,12 @@ class LeaveRules(BaseModel):
             msg = f"permit_deadline: no permits of {sorted(deadline.every_bucket)}"
             raise ValueError(msg)
         bank = self.banked_overtime
-        if bank is not None and bank.year_end is None and bank.bucket not in buckets:
+        if (
+            bank is not None
+            and bank.year_end is None
+            and not bank.individual_deadline
+            and bank.bucket not in buckets
+        ):
             msg = f"banked_overtime has no permits: {bank.bucket}"
             raise ValueError(msg)
         accrual = self.ferie_accrual

@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import rule_scope
+from ccnl_engine.apprenticeship.cohort.rules import dual_cohort
 from ccnl_engine.apprenticeship.completion import completed_contract
 from ccnl_engine.apprenticeship.dual.rules import dual_chain
 from ccnl_engine.apprenticeship.rules import _apprentice_chain
@@ -125,6 +126,7 @@ def _resolve_chain(
     Returns:
         :class:`~ccnl_engine.compensation.element.types.MonthlyPayChain` with each
         component rounded, and optional apprenticeship scaling.
+
     """
     rules = ccnl.parameters.seniority_increments
     at_change = months_before_change(rules.cadence_change, seniority)
@@ -134,6 +136,7 @@ def _resolve_chain(
         else seniority_months
     )
     if isinstance(contract_type, Apprentice):
+        contract_type = dual_cohort(ccnl, level, contract_type, hired_on)
         contract_type = completed_contract(ccnl, level, contract_type, as_of, hired_on)
     with rule_scope(ruleset=ccnl.meta.ccnl_id):
         require_preserved_seniority(
@@ -211,6 +214,7 @@ def _resolve_chain(
             chain = replace(chain, seniority=stated)
     chain = chain.for_hire_date(hired_on).for_weekly_hours(weekly_hours)
     chain = chain.for_fixed_term(isinstance(contract_type, FixedTerm))
+    chain = chain.for_apprentice(isinstance(contract_type, Apprentice))
     return _part_time(ccnl, chain, weekly_hours, full_time_weekly_hours), scaling
 
 
@@ -244,7 +248,11 @@ def _contract_chain(
         ccnl, level, increment_months, worker_category, contract_type, months_at_change
     )
     scaling: ApprenticeshipScaling | None = None
-    if isinstance(contract_type, Apprentice) and contract_type.programme in _DUAL:
+    if (
+        isinstance(contract_type, Apprentice)
+        and contract_type.programme in _DUAL
+        and not any(t.name == contract_type.track for t in ccnl.apprenticeship)
+    ):
         chain = dual_chain(
             ccnl,
             level,
@@ -281,7 +289,7 @@ def _contract_chain(
         clause = None if permanent is None else permanent.entry_pay_clause
         chain = _level_chain(
             ccnl,
-            entry_level(ccnl, level, chosen, hired_on, as_of, clause),
+            entry_level(ccnl, level, chosen, hired_on, as_of, clause, roles),
             count,
             roles,
             as_of,

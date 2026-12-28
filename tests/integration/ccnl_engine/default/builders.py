@@ -605,6 +605,31 @@ def _farm_sickness(days: AgriculturalDays | None) -> PeriodInput:
     return _january(employment, events=(episode,))
 
 
+def _certified_studi_sickness(stated: bool | None) -> PeriodInput:
+    """Return a Studi sickness with direct disability attribution stated or unknown.
+
+    Returns:
+        The December run, past the 180 days of the ordinary comporto, with the
+        certified episode fact or its default.
+    """
+    employment = replace(
+        CONCIA_D2, ccnl_id="studi-professionali-confprofessioni", level_code="3"
+    )
+    episode = SicknessEpisode(
+        "SD",
+        date(2026, 6, 1),
+        date(2026, 12, 16),
+        intensive_support_disability_illness=stated,
+    )
+    return regular_run(
+        12,
+        employment=employment,
+        facts=FACTS,
+        events=(episode,),
+        opening_state=PeriodState.zero(),
+    )
+
+
 def _ending(case: NaspiCase | None) -> Employment:
     """Return a dismissal on 31 January 2026, with or without its NASpI case.
 
@@ -1102,6 +1127,32 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
             CONCIA_D2, replace(CONCIA_D2, pension_fund=None), "pension_fund"
         ),
     ),
+    "PeriodFacts.cash_duty_days": (
+        DefaultCase(
+            replace(
+                _january(
+                    replace(
+                        CONCIA_D2,
+                        ccnl_id="bancari-abi",
+                        level_code="3A1",
+                        category=WorkerCategory.IMPIEGATO,
+                        roles=frozenset({"cash_duty_a_busy"}),
+                    )
+                ),
+                facts=replace(FACTS, cash_duty_days=((Decimal(1), Decimal("7.5")),)),
+            ),
+            _january(
+                replace(
+                    CONCIA_D2,
+                    ccnl_id="bancari-abi",
+                    level_code="3A1",
+                    category=WorkerCategory.IMPIEGATO,
+                    roles=frozenset({"cash_duty_a_busy"}),
+                )
+            ),
+            "cash_duty_days",
+        ),
+    ),
     "PeriodFacts.service_percentage_pay": (
         DefaultCase(
             _service_percentage(Decimal(2000)),
@@ -1281,6 +1332,13 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
     ),
     "EmploymentPeriod.naspi_case": (
         _employment_pair(_ending(NaspiCase.ORDINARY), _ending(None), "naspi_case"),
+    ),
+    "SicknessEpisode.intensive_support_disability_illness": (
+        DefaultCase(
+            _certified_studi_sickness(True),
+            _certified_studi_sickness(None),
+            "intensive_support_disability_illness",
+        ),
     ),
     "SicknessEpisode.agricultural_days": (
         DefaultCase(

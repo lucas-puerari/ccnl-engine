@@ -193,7 +193,9 @@ def _opted_in(fund: ContractualFund, ctx: RunContext) -> bool | None:
     if start is None or ctx.contract.tctx.competence < start:
         return True
     chosen = ctx.request.fund_opt_ins
-    return None if chosen is None else fund.code in chosen
+    if chosen is None:
+        return True if fund.default_opt_in else None
+    return fund.code in chosen
 
 
 def with_opt_ins(

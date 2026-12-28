@@ -70,6 +70,7 @@ def _terms(*, permanent: bool, apprentice: bool = False) -> InsuredTerms:
             period=None,
             pay=None,
             employer=None,
+            category=None,
         ),
     )
 

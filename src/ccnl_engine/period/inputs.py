@@ -212,6 +212,7 @@ class PeriodInput:
             paid_into_fund_before=employment.paid_into_fund_before,
             presence_days=facts.presence_days,
             site_presence_days=facts.site_presence_days,
+            cash_duty_days=facts.cash_duty_days,
             holidays_as_permit=facts.holidays_as_permit,
             meal_benefit_days=facts.meal_benefit_days,
             individual_elements=employment.individual_elements,

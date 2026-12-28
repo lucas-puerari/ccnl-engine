@@ -27,6 +27,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.month.services import priced_absence
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.facade import (
     AbsenceEvent,
     OvertimeEvent,
@@ -82,6 +83,7 @@ def _overtime(
     Returns:
         The paid event, the band and hourly rate decisions and the issues.
     """
+    _check_overtime_bank_tier(event, bands)
     rate = resolve_overtime_rate(event, bands)
     check_banked(event, bands.bank_share, rate.hourly_amount)
     paid, decisions = hourly_paid(event, rate, hourly)
@@ -127,6 +129,30 @@ def _overtime(
         issues + notices,
         tfr=tfr_share(hourly.ccnl, event, _standard_event_gross(paid), own),
     )
+
+
+def _check_overtime_bank_tier(event: OvertimeEvent, bands: CCNLOvertimeBands) -> None:
+    """Reject an election inconsistent with a declared yearly bank position.
+
+    Raises:
+        InvalidInputError: When the caller's banking choice or hours cross a tier.
+    """
+    before = event.annual_overtime_hours_before
+    if before is None or bands.flex_hours is None or bands.cash_after_hours is None:
+        return
+    after = before + event.hours
+    if before < bands.flex_hours < after or before < bands.cash_after_hours < after:
+        msg = "Overtime crosses a bank tier; split the event at the boundary"
+        raise InvalidInputError(msg, field="OvertimeEvent.hours", feature="overtime")
+    if after > bands.cash_after_hours + bands.flex_hours:
+        msg = "Yearly overtime exceeds the bank and paid-hour ceiling"
+        raise InvalidInputError(msg, field="OvertimeEvent.hours", feature="overtime")
+    if event.kind.value == "weekday" and before < bands.flex_hours and not event.banked:
+        msg = "First yearly flexibility hours require compensatory rest"
+        raise InvalidInputError(msg, field="OvertimeEvent.banked", feature="overtime")
+    if before >= bands.cash_after_hours and event.banked:
+        msg = "Hours past the optional bank tier are payable only in cash"
+        raise InvalidInputError(msg, field="OvertimeEvent.banked", feature="overtime")
 
 
 def _with_yearly_rules(

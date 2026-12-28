@@ -117,6 +117,8 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
         fund_opt_ins: Funds whose optional worker share the worker pays, or
             it joins; ``Employment`` documents the other ``funds_*`` fields.
         presence_days: Days at work, ``site_presence_days`` on site; ``None`` unknown.
+        cash_duty_days: Certified (desk hours, scheduled day hours) pairs;
+            ``None`` means unknown and empty means no cash-desk assignment.
         meal_benefit_days: Days of electronic meal vouchers; ``None`` is unknown.
         hourly_pay_elements: Additional hourly remuneration elements; ``None`` unknown.
         commission: Averages of commissions; as ``agreed_diaria_*``, ``home_work``,
@@ -213,6 +215,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     paid_into_fund_before: bool | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
+    cash_duty_days: tuple[tuple[Decimal, Decimal], ...] | None = None
     holidays_as_permit: tuple[str, ...] = ()
     meal_benefit_days: int | None = None
     individual_elements: tuple[IndividualElement, ...] = ()

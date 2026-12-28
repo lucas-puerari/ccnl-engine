@@ -1,7 +1,9 @@
 """Overtime bands of ABI, operai agricoli and artisan metalworkers.
 
-Read on the full texts published by the parties: ABI Art. 114-115 (FABI,
-sha256 4d92bc5226736682ddb1eedfaf7940df989fdc3cbbd99d0fa6347fd91979a933),
+ABI coordinated signed text, PDF p. 273 art. 115(3): ordinary rest-day work
+is paid at the hourly rate plus 25%. Art. 117(12), p. 277, gives 30% only
+to the daytime guarding duty; its duty-specific band is tested separately.
+Other texts:
 operai agricoli Art. 43 (FLAI, sha256
 49ae5803f2081985a0e1a10f64e9019e1b999e808da9d3681eaab24c3dee674c), area
 meccanica artigianato Art. 22 (EBNA, sha256
@@ -45,6 +47,7 @@ def _bands(slug: str, subsector: str | None = None) -> dict[str, Decimal]:
         for kind in b.applies_to_kinds
         if b.hour_threshold_per_day is None
         and b.hour_threshold_per_week is None
+        and b.role is None
         and b.rate.periods[-1].value
     }
 

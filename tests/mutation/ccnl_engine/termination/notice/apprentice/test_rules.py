@@ -32,7 +32,9 @@ def _terms(
         "NoticeTerms",
         SimpleNamespace(
             rules=SimpleNamespace(
-                apprentice_end_days=days, apprentice_end_by_level=False
+                apprentice_end_days=days,
+                apprentice_end_months=None,
+                apprentice_end_by_level=False,
             )
             if rules
             else None,

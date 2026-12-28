@@ -1,5 +1,7 @@
 """Contractual allowances paid for counted days of actual presence."""
 
+from __future__ import annotations
+
 from collections.abc import Mapping
 from datetime import date
 from decimal import Decimal
@@ -50,10 +52,23 @@ class DailyPresenceAllowance(BaseModel):
     tabellare_divisors: Mapping[int, int] = Field(default_factory=dict)
     uncommon_role: bool = False
     hired_after: date | None = None
+    duty_floor: Decimal | None = None
+    daily_divisor: int = 1
+    eligible_levels: frozenset[str] | None = None
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
     def _check_divisors(self) -> Self:
+        if self.daily_divisor < 1 or (
+            self.duty_floor is not None and not 0 < self.duty_floor <= 1
+        ):
+            msg = "daily duty divisor and floor must be positive"
+            raise ValueError(msg)
+        if self.duty_floor is not None and (
+            self.ferie_from is not None or self.tabellare_divisors
+        ):
+            msg = "daily duty has no ferie or tabellare divisor"
+            raise ValueError(msg)
         if self.tabellare_divisors and self.ferie_from is not None:
             msg = f"daily allowance {self.code}: a share of the tabellare has no ferie"
             raise ValueError(msg)
@@ -71,7 +86,7 @@ class DailyPresenceAllowance(BaseModel):
             The rate, or its share of ``tabellare`` over the divisor of
             ``week_days`` (the fewest days when not stated).
         """
-        rate = self.rate.value_at(as_of)
+        rate = self.rate.value_at(as_of) / self.daily_divisor
         if not self.tabellare_divisors:
             return rate
         divisor = self.tabellare_divisors.get(
