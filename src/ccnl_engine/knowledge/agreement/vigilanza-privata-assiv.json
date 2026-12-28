@@ -2641,10 +2641,158 @@
           "Prior-2013 protected worker must retain earlier progression rules, not present; ordinary levels 5 and 6 auto-transition even for that cohort. Historical hold remains unresolved."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-assiv-adoption-parental-accrual",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed 2023 p. 41 parental clauses and adoption at 2026-12-28T15:50:27+01:00",
+        "checked": [
+          "parameters.parental_leave_accrual",
+          "census.parental_adoption_fostering"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "DECLARED READING: conflicting consecutive paragraphs (4); preserve ferie and both extra months during parental leave, including adoption. At level 4 one full April month retains EUR 244.81 of extra-month accrual."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-assiv-first-service",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared 2013 art. 68 p. 52 against first actual service payroll at 2026-12-28T15:52:43+01:00",
+        "checked": [
+          "census.seniority_actual_first_service"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "The caller's EmploymentPeriod.started_on denotes first effective service, not the formal contract date. April 16-30 pays EUR 734.44 at level 4, not EUR 1,468.88."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-assiv-contractor-exit",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed 2023 change-of-contractor p. 19 and 2024 one-off p. 1 at 2026-12-28T15:55:29+01:00",
+        "checked": [
+          "census.contractor_transfer_exit",
+          "census.contractor_transfer_one_off"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          },
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "07e58eb1af9394264d6736ee1da2e2e50f8ce7425743a77eec6bb8b6e57f6c83"
+          }
+        ],
+        "findings": [
+          "The caller states a qualifying contractor change and personal EUR 40 kept in April 2026; outgoing employer owes no notice indemnity. The signed one-off has no qualifying exit after September 2025."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-assiv-child-hospital",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed 2013 art. 132 p. 93 and replacement 2023 p. 42 at 2026-12-28T15:56:55+01:00",
+        "checked": [
+          "census.child_hospital_ferie_pause"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          },
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "Hospitalisation interruption appears in 2013 table; 2023 updates child illness treatment but does not expressly withdraw the distinct ferie interruption. Caller cancels booked ferie and states the child-sickness absence; one day preserves a ferie day and deducts EUR 56.50."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-assiv-rsa-rsu-permits",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed 2023 p. 4 union paid permits at 2026-12-28T15:58:20+01:00",
+        "checked": [
+          "census.union_rsa_rsu_permits"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "Caller confirms election and workforce-dependent limit; two paid RSA or RSU hours retain EUR 16.98 of level-4 ordinary salary. The headcount cap is not computed."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
   "parameters": {
+    "parental_leave_accrual": {
+      "kinds": [
+        "thirteenth",
+        "fourteenth"
+      ],
+      "accrues_from": "2023-06-01",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+            "title": "Renewal 30 May 2023, replacement articles, CNEL 229029",
+            "kind": "cnel",
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          },
+          "page": "41",
+          "section": "Articolo ... - Congedo parentale, second paragraph (4)",
+          "quote": "(4) | periodi di congedo parentale sono computati nell'anzianità di servizio e non comportano riduzione di ferie, riposi, mensilità supplementari."
+        },
+        "transformation": "DECLARED READING: the preceding paragraph (4) excludes ferie and extra months, but this second paragraph (4) preserves both, including for adoption and fostering under (1)(d). Choose the worker-favourable second paragraph from 1 June 2023. At level 4, a full April month retains EUR 244.81 of two extra-month ratei (2 x 1468.88 / 12).",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T15:50:27+01:00",
+          "effective_from": "2023-06-01",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T15:50:27+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-28-assiv-adoption-parental-accrual"
+        }
+      }
+    },
     "hourly_divisor": {
       "periods": [
         {
@@ -5423,7 +5571,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "4bcf90a6c843451d07cc0e110d07007038da0af5290b95b204ca54bcaa317045",
+    "source_hash": "2fcebd0e07f26acbdf176565e5765b25506b7c52c07a42e099aa175d1cb8e1fc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

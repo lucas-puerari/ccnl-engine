@@ -369,6 +369,28 @@
       }
     },
     {
+      "id": "child_hospital_ferie_pause",
+      "institute": "annual_leave",
+      "variant": "child_hospital_pause",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 132, Malattia del bimbo table, PDF p. 93"
+      },
+      "discriminant": "child_hospital_pause",
+      "rule": "LeaveTakenEvent excludes the hospital days; AbsenceEvent.reason=child_sickness replaces each day",
+      "calculation": "Caller verifies hospitalization, cancels the booked ferie day and enters unpaid child sickness instead; one April level-4 day saves one ferie but deducts EUR 56.50 pay.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_assiv_child_hospital_ferie_text.py::test_a_child_in_hospital_preserves_the_booked_ferie_day"
+      ],
+      "remediation": "2013 art. 132 p. 93: caller certifies admission; 2023 p. 42 replaces child illness pay and accrual, not the hospital/ferie interruption condition.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
       "id": "child_sickness_leave_unpaid",
       "institute": "child_sickness_leave",
       "variant": "unpaid",
@@ -384,6 +406,48 @@
         "tests/knowledge/ccnl_engine/absence/test_assiv_child_sickness_text.py::test_a_month_caring_for_a_sick_child_excludes_deferred_pay"
       ],
       "remediation": "Recheck the linked test against the cited clause when the text changes",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "contractor_transfer_exit",
+      "institute": "contractor_transfer",
+      "variant": "exit",
+      "source": {
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "section": "2023 Assunzione del personale (1)-(3), PDF p. 19"
+      },
+      "discriminant": "exit",
+      "rule": "src/ccnl_engine/employment/period/causes.py#NaspiCase.CONTRACTOR_CHANGE; Employment.individual_elements",
+      "calculation": "The caller states a contractor change without a notice-indemnity event and passes retained personal EUR 40 monthly to the successor; April level 4 pays EUR 1508.88.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_assiv_contractor_exit_text.py::test_contract_change_has_no_outgoing_notice_and_retains_personal_pay"
+      ],
+      "remediation": "2023 p. 19: caller checks contractor transfer and retained personal pay; no notice event on outgoing exit; inherited steps covered separately.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "contractor_transfer_one_off",
+      "institute": "contractor_transfer",
+      "variant": "one_off",
+      "source": {
+        "document_id": "cnel-219336-one-off-assiv-2024",
+        "section": "2 December 2024 una tantum, (5), PDF p. 1"
+      },
+      "discriminant": "one_off",
+      "rule": "2024 one-off clause (5) ended 30 September 2025; no contractor-transfer instalment falls in 2026",
+      "calculation": "Outgoing employer's pro-rata payment ended with the September 2025 tranche; historical unpaid liabilities require caller-supplied opening balance, not new 2026 pay.",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Clause 5 p. 1: 'tra il 1 ottobre 2024 ed il 30 settembre 2025'; no 2026 exit qualifies for outgoing one-off payment.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1205,6 +1269,28 @@
       }
     },
     {
+      "id": "parental_adoption_fostering",
+      "institute": "parental_leave",
+      "variant": "adoption_fostering",
+      "source": {
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "section": "2023 Congedo parentale, (1)(d) and second (4), PDF p. 41"
+      },
+      "discriminant": "adoption_fostering",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.parental_leave_accrual",
+      "calculation": "The caller supplies the adoptive or fostering parent and the arrival date; parental leave keeps 25/12 ferie days and both extra months per full April 2026 month.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_adoption_accrual_text.py::test_adoptive_parents_keep_leave_and_both_extra_months"
+      ],
+      "remediation": "2023 p. 41 contradictory (4): worker-favourable full ratei EUR 244.81 at level 4 per month; caller validates adoption and legal limits.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
       "id": "parental_leave_hourly",
       "institute": "parental_leave",
       "variant": "hourly",
@@ -1461,6 +1547,28 @@
         "tests/knowledge/ccnl_engine/compensation/test_assiv_risk_text.py::test_ten_days_of_risk[rischio_strada-RISCHIO_STRADA-3.12-31.20]"
       ],
       "remediation": "Verify the actual risk assignment and noncumulation; the caller states the role.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "seniority_actual_first_service",
+      "institute": "seniority",
+      "variant": "actual_first_service",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 68 - Norme e documentazione per l'assunzione, PDF p. 52"
+      },
+      "discriminant": "actual_first_service",
+      "rule": "src/ccnl_engine/employment/period/inputs.py#EmploymentPeriod.started_on",
+      "calculation": "The caller states the first actual day of service in employment_period.started_on, not the formal hire date; 15/30 April days pay EUR 734.44 at level 4.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_first_service_text.py::test_a_guard_waiting_for_a_licence_starts_pay_on_first_service"
+      ],
+      "remediation": "Art. 68 p. 52: the caller verifies the guard's first actual service date; no wages or contractual tenure before that date (EUR 734.44 for 15/30 April days).",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -2304,6 +2412,29 @@
         "tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[safety-representative]"
       ],
       "remediation": "2023 replacement p. 32: \"Ogni componente avrà a disposizione il seguente monte ore di permessi retribuiti\". OCR reads '300re'/'400ore'; 30/40 hours is not treated as a verified limit. Employer validates the elected representative and signed quota before reporting paid hours. Two paid hours at level 4 preserve EUR 16.98.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "union_rsa_rsu_permits",
+      "institute": "union_leave",
+      "variant": "rsa_rsu_permits",
+      "source": {
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "section": "2023 Art. ... - Permessi sindacali retribuiti (2)-(5), PDF p. 4"
+      },
+      "discriminant": "rsa_rsu_permits",
+      "rule": "src/ccnl_engine/inputs.py#PeriodFacts.events; paid authorised hours are not AbsenceEvent",
+      "calculation": "The caller states RSA/RSU membership, workforce size and paid hours within the cap; two paid hours preserve EUR 16.98 of level-4 ordinary pay.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[union-rsa]",
+        "tests/knowledge/ccnl_engine/absence/test_assiv_paid_witness_union_disability_text.py::test_authorised_paid_time_keeps_the_month_whole[union-rsu]"
+      ],
+      "remediation": "2023 p. 4: caller validates headcount and twelve monthly or two hours yearly per employee at <=200; two paid hours preserve EUR 16.98.",
       "origin": "text",
       "links": {
         "limitations": [],
