@@ -2478,6 +2478,17 @@
       "requirement_ids": [
         "workplace_injury_silk_finishing_superspecialists"
       ]
+    },
+    {
+      "id": "sickness",
+      "variant": "probation_no_contractual_pay",
+      "clause": "Art. 62 D",
+      "text": 1,
+      "page": 20,
+      "quote": "trattamento economico di cui sopra non è dovuto durante il periodo di prova",
+      "requirement_ids": [
+        "sickness_probation_no_contractual_pay"
+      ]
     }
   ],
   "exclusions": [

@@ -3328,7 +3328,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "be659a85944aa3533e3462b8ac25a5eebb229b063d70c303a411f1c76242fb13",
+    "source_hash": "9185c22c71b9ed283df7d3415cec74a1a4e4191da05f414358b2eca81b90aa80",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5233,12 +5233,13 @@
           "review_id": "2026-12-24-ai-tessile-smi-sick-pay-quotas",
           "effective_from": "2025-01-01"
         },
-        "note": "Not modelled: the treatment before 1 January 2025 (artt. 94, 101, 111 of the CCNL of 31 January 2022); the fixed-term comporto of a third of the contract (art. 29). The rank of a short event counts every earlier event of the year the caller does not state exempt (SicknessEpisode.short_absence_exempt: the oncological and degenerative illnesses and the certified menstrual syndromes). Renewal 11 November 2024, Art. 62 D, signed PDF p. 21, https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf, sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3: \"Tale integrazione sarà effettuata fino al limite del trattamento economico netto che il dipendente avrebbe percepito dall'INPS per cassa integrazione, se non fosse stato malato.\" When INPS pays CIG instead of sickness benefit: \"il datore di lavoro non erogherà alcun trattamento integrativo di malattia.\" The caller states the net CIG pay; a zero value means no employer sickness pay. For a day with planned work, the caller must state the full net entitlement of that day, not the CIG-only share; mixed-hour allocation remains untested."
+        "note": "Not modelled: the treatment before 1 January 2025 (artt. 94, 101, 111 of the CCNL of 31 January 2022); the fixed-term comporto of a third of the contract (art. 29). The rank of a short event counts every earlier event of the year the caller does not state exempt (SicknessEpisode.short_absence_exempt: the oncological and degenerative illnesses and the certified menstrual syndromes). Renewal 11 November 2024, Art. 62 D, signed PDF p. 21, https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf, sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3: \"Tale integrazione sarà effettuata fino al limite del trattamento economico netto che il dipendente avrebbe percepito dall'INPS per cassa integrazione, se non fosse stato malato.\" When INPS pays CIG instead of sickness benefit: \"il datore di lavoro non erogherà alcun trattamento integrativo di malattia.\" The caller states the net CIG pay; a zero value means no employer sickness pay. For a day with planned work, the caller must state the full net entitlement of that day, not the CIG-only share; mixed-hour allocation remains untested. Renewal 11 November 2024, Art. 62 D, signed PDF p. 20, https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf, sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3: \"trattamento economico di cui sopra non è dovuto durante il periodo di prova\". Contractual waiting pay and integration start after probation, while any statutory INPS indemnity remains payable."
       },
       "counted_indemnity": "monthly_pay",
       "owed": {
         "wage_guarantee": true
-      }
+      },
+      "after_probation": true
     },
     "insured_absence": {
       "maternity": {
@@ -5562,11 +5563,12 @@
             "review_id": "2026-12-19-ai-tessile-sick-pay",
             "effective_from": "2025-01-01"
           },
-          "note": "Not modelled: the treatment before 1 January 2025 (artt. 94, 101, 111 of the CCNL of 31 January 2022); the fixed-term comporto of a third of the contract (art. 29). The rank of a short event counts every earlier event of the year the caller does not state exempt (SicknessEpisode.short_absence_exempt: the oncological and degenerative illnesses and the certified menstrual syndromes). Intermedi have no category in the engine: an intermedio stated as impiegato takes these rules. Renewal 11 November 2024, Art. 62 D, signed PDF p. 21, https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf, sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3: \"Tale integrazione sarà effettuata fino al limite del trattamento economico netto che il dipendente avrebbe percepito dall'INPS per cassa integrazione, se non fosse stato malato.\" When INPS pays CIG instead of sickness benefit: \"il datore di lavoro non erogherà alcun trattamento integrativo di malattia.\" The caller states the net CIG pay; a zero value means no employer sickness pay. For a day with planned work, the caller must state the full net entitlement of that day, not the CIG-only share; mixed-hour allocation remains untested."
+          "note": "Not modelled: the treatment before 1 January 2025 (artt. 94, 101, 111 of the CCNL of 31 January 2022); the fixed-term comporto of a third of the contract (art. 29). The rank of a short event counts every earlier event of the year the caller does not state exempt (SicknessEpisode.short_absence_exempt: the oncological and degenerative illnesses and the certified menstrual syndromes). Intermedi have no category in the engine: an intermedio stated as impiegato takes these rules. Renewal 11 November 2024, Art. 62 D, signed PDF p. 21, https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf, sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3: \"Tale integrazione sarà effettuata fino al limite del trattamento economico netto che il dipendente avrebbe percepito dall'INPS per cassa integrazione, se non fosse stato malato.\" When INPS pays CIG instead of sickness benefit: \"il datore di lavoro non erogherà alcun trattamento integrativo di malattia.\" The caller states the net CIG pay; a zero value means no employer sickness pay. For a day with planned work, the caller must state the full net entitlement of that day, not the CIG-only share; mixed-hour allocation remains untested. Renewal 11 November 2024, Art. 62 D, signed PDF p. 20, https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf, sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3: \"trattamento economico di cui sopra non è dovuto durante il periodo di prova\". Contractual waiting pay and integration start after probation, while any statutory INPS indemnity remains payable."
         },
         "owed": {
           "wage_guarantee": true
-        }
+        },
+        "after_probation": true
       },
       "quadro": {
         "carenza_integration_rate": "1",
@@ -5625,11 +5627,12 @@
             "review_id": "2026-12-19-ai-tessile-sick-pay",
             "effective_from": "2025-01-01"
           },
-          "note": "Not modelled: the treatment before 1 January 2025 (artt. 94, 101, 111 of the CCNL of 31 January 2022); the fixed-term comporto of a third of the contract (art. 29). The rank of a short event counts every earlier event of the year the caller does not state exempt (SicknessEpisode.short_absence_exempt: the oncological and degenerative illnesses and the certified menstrual syndromes). Intermedi have no category in the engine: an intermedio stated as impiegato takes these rules. Renewal 11 November 2024, Art. 62 D, signed PDF p. 21, https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf, sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3: \"Tale integrazione sarà effettuata fino al limite del trattamento economico netto che il dipendente avrebbe percepito dall'INPS per cassa integrazione, se non fosse stato malato.\" When INPS pays CIG instead of sickness benefit: \"il datore di lavoro non erogherà alcun trattamento integrativo di malattia.\" The caller states the net CIG pay; a zero value means no employer sickness pay. For a day with planned work, the caller must state the full net entitlement of that day, not the CIG-only share; mixed-hour allocation remains untested."
+          "note": "Not modelled: the treatment before 1 January 2025 (artt. 94, 101, 111 of the CCNL of 31 January 2022); the fixed-term comporto of a third of the contract (art. 29). The rank of a short event counts every earlier event of the year the caller does not state exempt (SicknessEpisode.short_absence_exempt: the oncological and degenerative illnesses and the certified menstrual syndromes). Intermedi have no category in the engine: an intermedio stated as impiegato takes these rules. Renewal 11 November 2024, Art. 62 D, signed PDF p. 21, https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf, sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3: \"Tale integrazione sarà effettuata fino al limite del trattamento economico netto che il dipendente avrebbe percepito dall'INPS per cassa integrazione, se non fosse stato malato.\" When INPS pays CIG instead of sickness benefit: \"il datore di lavoro non erogherà alcun trattamento integrativo di malattia.\" The caller states the net CIG pay; a zero value means no employer sickness pay. For a day with planned work, the caller must state the full net entitlement of that day, not the CIG-only share; mixed-hour allocation remains untested. Renewal 11 November 2024, Art. 62 D, signed PDF p. 20, https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf, sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3: \"trattamento economico di cui sopra non è dovuto durante il periodo di prova\". Contractual waiting pay and integration start after probation, while any statutory INPS indemnity remains payable."
         },
         "owed": {
           "wage_guarantee": true
-        }
+        },
+        "after_probation": true
       }
     },
     "notice": {
@@ -8533,6 +8536,27 @@
           "The signed renewal grants employer integration during probation only for workplace injury or occupational disease; first three injury days at level 3 pay EUR 213.83, and a later insurer day has a positive employer top-up. Indirect accrual not checked."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-sickness-probation",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T18:40:46.661855+01:00 Art. 62 D, renewal signed PDF p. 20: contractual sickness pay in probation.",
+        "independence": "same_process",
+        "checked": [
+          "census.sickness_probation_no_contractual_pay"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "The signed renewal excludes contractual sickness pay in probation. Three waiting days at level 3 now cost the employer EUR 0, not EUR 213.83; any statutory INPS indemnity remains payable."
+        ],
+        "outcome": "corrected"
       }
     ]
   }

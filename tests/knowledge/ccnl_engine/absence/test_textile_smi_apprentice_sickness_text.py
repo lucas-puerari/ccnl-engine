@@ -13,7 +13,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import Apprentice, SeniorityFact, SenioritySource
+from ccnl_engine.inputs import (
+    Apprentice,
+    EmploymentPeriod,
+    SeniorityFact,
+    SenioritySource,
+)
 from tests.integration.ccnl_engine.sickness.builders import sickness_episode
 from tests.knowledge.ccnl_engine.employment.builders import commercio_run
 
@@ -36,3 +41,19 @@ def test_first_apprentice_illness_gets_the_workers_employer_waiting_pay() -> Non
     )
     paid = [i.amount for i in result.pay_items if i.item_id.endswith("_crnz")]
     assert paid == [Decimal("128.30")]
+
+
+def test_sickness_in_probation_has_no_employer_waiting_pay() -> None:
+    """Art. 62 D, renewal p. 20: no contractual treatment during probation."""
+    result = commercio_run(
+        sickness_episode("s", date(2026, 3, 9), date(2026, 3, 11)),
+        month=3,
+        ccnl_id="tessile-smi",
+        level_code="3",
+        employment_period=EmploymentPeriod(
+            date(2026, 3, 1), probation_until=date(2026, 3, 31)
+        ),
+    )
+    assert not [
+        i for i in result.pay_items if i.item_id.endswith(("_crnz", "_intg"))
+    ]

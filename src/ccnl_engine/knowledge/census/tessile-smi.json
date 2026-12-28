@@ -3634,6 +3634,23 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement silk finishing specialised injury 100% net for 180 days; collect variant-specific test."
+    },
+    {
+      "id": "sickness_probation_no_contractual_pay",
+      "institute": "sickness",
+      "variant": "probation_no_contractual_pay",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 62 D"
+      },
+      "discriminant": "probation",
+      "rule": "ccnl/tessile-smi:sickness",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_apprentice_sickness_text.py::test_sickness_in_probation_has_no_employer_waiting_pay"
+      ],
+      "remediation": "Art. 62 D, renewal p. 20: EUR 0 contractual sickness pay in probation; test covers three waiting days, not later INPS indemnified days."
     }
   ]
 }
