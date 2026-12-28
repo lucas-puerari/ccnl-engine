@@ -56,7 +56,7 @@
       },
       {
         "kind": "info",
-        "text": "TRANCHES: four tranches, 01/03/2024, 01/10/2024, 01/10/2025, 01/12/2026 (Art. 140 CCNL 16/02/2024, tables pp. 71-73 of the integrale; the April 2026 testo ufficiale reproduces them). The CCNL runs from 16/02/2024 to 15/02/2027 (text of April 2026, PDF p. 19)."
+        "text": "TRANCHES: four tranches, 01/03/2024, 01/10/2024, 01/10/2025, 01/12/2026 (Art. 140 CCNL 16/02/2024, tables pp. 71-73 of the integrale; the April 2026 testo ufficiale reproduces them). The earlier CCNL term ran from 16/02/2024 to 15/02/2027; the signed renewal sets 31/12/2026 to 31/12/2029 (transitional paragraph 3, renewal p. 21) (text of April 2026, PDF p. 19)."
       },
       {
         "kind": "info",
@@ -72,7 +72,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP (Artt. 28-31 and Allegato B CCNL 2024, read in the April 2026 testo ufficiale, PDF pp. 143-144): professionalizzante 70% months 1-12, 85% months 13-24, 93% after, of the minimo of the destination level, one table for every profile; 30 months for Q, 1, 2 (track professionalizzante_30) and 36 months for 3S, 3, 4S, 4 (professionalizzante_36); level 5 excluded (Art. 30 B). Primo livello (qualifica_diploma, every level): 45%, 55%, 65%. Alta formazione e ricerca (alta_formazione_ricerca, Q, 1, 2, 3S): 40%, 50%, 60%. The last band of each track is open-ended: the apprenticeship is prolonged by absences over 30 days (Art. 28 I). A level covered by several tracks needs Apprentice.track."
+        "text": "PRE-RENEWAL FIRST/THIRD LEVEL APPRENTICES ONLY (Art. 28-31 and Annex B of April 2026): professionalizzante 70% months 1-12, 85% months 13-24, 93% after, of the minimo of the destination level, one table for every profile; 30 months for Q, 1, 2 (track professionalizzante_30) and 36 months for 3S, 3, 4S, 4 (professionalizzante_36); level 5 excluded (Art. 30 B). Primo livello (qualifica_diploma, every level): 45%, 55%, 65%. Alta formazione e ricerca (alta_formazione_ricerca, Q, 1, 2, 3S): 40%, 50%, 60%. The last band of each track is open-ended: the apprenticeship is prolonged by absences over 30 days (Art. 28 I). A level covered by several tracks needs Apprentice.track. The 4 December 2026 agreement changes first and third level apprentices signed from that date; this old track does not apply to newly signed contracts."
       },
       {
         "kind": "info",
@@ -84,7 +84,7 @@
       },
       {
         "kind": "info",
-        "text": "BILATERAL CONTRIBUTION: EBIPRO and CADIPROF are paid with a unified contribution of EUR 29 a month for 12 months, EUR 2 of it by the worker (Art. 13), modelled as the contractual funds cadiprof (20 EUR, health fund) and ebipro (7 + 2 EUR); an employer outside the bilateral system owes the worker 43 EUR for 14 months, in the TFR too, and 'oltre al suddetto importo' refunds the cost of the benefits the worker would have had, which the caller states. The CADIPROF enrolment of EUR 24 (Art. 16) is 'una tantum' for each beneficiary: posted once, in the month of the hiring, for a worker no earlier studio enrolled, a reading."
+        "text": "BILATERAL CONTRIBUTION: EBIPRO and CADIPROF were paid through December 2026 with a unified contribution of EUR 29 a month for 12 months, EUR 2 of it by the worker (Art. 13), modelled as the contractual funds cadiprof (20 EUR, health fund) and ebipro (7 + 2 EUR); through December 2026 an employer outside the bilateral system owed the worker 43 EUR for 14 months, in the TFR too, and 'oltre al suddetto importo' refunds the cost of the benefits the worker would have had, which the caller states. The CADIPROF enrolment of EUR 24 (Art. 16) is 'una tantum' for each beneficiary: posted once, in the month of the hiring, for a worker no earlier studio enrolled, a reading."
       },
       {
         "kind": "info",
@@ -133,7 +133,7 @@
       },
       {
         "kind": "info",
-        "text": "HOURLY RATE AND SUPPLEMENTS (artt. 93-97, 135, 137): without a caller value the engine derives the hourly base, the normale retribuzione of art. 135 over 170. The hours worked on a holiday are paid with the 30% of the straordinario festivo (art. 97 lett. E with art. 95). Those on the weekly rest day take 'la relativa sola maggiorazione' (art. 97 lett. F), which names no percentage: the 30% of the holiday overtime is a declared reading, the more favourable to the worker. Ordinary night work is not derived: art. 93 leaves it to the Area Professionale or the second-level bargaining (the 30% of art. 95 is a rate of night overtime), and the caller states the amount."
+        "text": "HOURLY RATE AND SUPPLEMENTS (artt. 93-97, 135, 137): without a caller value the engine derives the hourly base, the normale retribuzione of art. 135 over 170. The hours worked on a holiday are paid with the 30% of the straordinario festivo (art. 97 lett. E with art. 95). Those on the weekly rest day take 'la relativa sola maggiorazione' (art. 97 lett. F), which names no percentage: the 30% of the holiday overtime is a declared reading, the more favourable to the worker. Before 4 December 2026 ordinary night work was not derived: art. 93 leaves it to the Area Professionale or the second-level bargaining (the 30% of art. 95 is a rate of night overtime), and the caller states the amount."
       },
       {
         "kind": "simplification",
@@ -233,6 +233,280 @@
             "verified_by": "gpt-6-sol",
             "verified_at": "2026-12-28T18:33:44+01:00",
             "review_id": "2026-12-28-ai-studi-ipca"
+          }
+        }
+      },
+      {
+        "kind": "info",
+        "text": "DECLARED READING: the text gives signature-day effects without a reserve (transition p. 20), whereas a union press release reportedly says 31 December 2026 after worker consultation; outcome unknown. In favour of workers, apply 4 December provisionally. At level 3, two weekday overtime hours pay 24.99 instead of 23.95, a EUR 1.04 difference; a whole 30-day compulsory leave with monthly pay 1,770.37 and INPS 1,652.35 adds EUR 118.02 under the 100% target, but none under 90%. The press release itself is not a source of numeric rules. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "studi-professionali-renewal-2026-12-04",
+              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+            },
+            "page": "20",
+            "section": "Transitional paragraph 1",
+            "quote": "Le modifiche al CCNL di cui al presente documento entrano in vigore a decorrere dalla data di sottoscrizione del presente accordo."
+          },
+          "transformation": "4 December 2026 signing date supplied externally; the scan has no printed signing day. The signed text has no reserve. Compare 5% of two overtime hours at 1770.37/170 and monthly maternity target less full INPS indemnity.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T18:34:59+01:00",
+            "verification_status": "verified",
+            "effective_from": "2026-12-04",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:34:59+01:00",
+            "review_id": "2026-12-28-ai-studi-open-clauses"
+          }
+        }
+      },
+      {
+        "kind": "simplification",
+        "text": "Annual welfare EUR 120 first due August 2027, eligibility at 31 July including probation, three months for fixed-term, prorated for part time, no TFR. Existing welfare_credit checks service at 1 January or year end, not 31 July: amount must not silently be omitted. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "studi-professionali-renewal-2026-12-04",
+              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+            },
+            "page": "5-6",
+            "section": "Art. 13 ter",
+            "quote": "una quota pari a euro 120 annui per ciascun lavoratore a decorrere dall’anno 2027"
+          },
+          "transformation": "Implement the exact 31 July eligibility and August platform contribution including fixed-term and part-time rules.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T18:34:59+01:00",
+            "verification_status": "verified",
+            "effective_from": "2026-12-04",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:34:59+01:00",
+            "review_id": "2026-12-28-ai-studi-open-clauses"
+          }
+        },
+        "capability": "base_salary",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "studi_welfare_august_2027",
+          "status": "open",
+          "applies_when": {
+            "trigger": "owed",
+            "effective_from": "2027-08-01"
+          },
+          "remediation": "Implement the exact 31 July eligibility and August platform contribution including fixed-term and part-time rules."
+        }
+      },
+      {
+        "kind": "simplification",
+        "text": "EEG of EUR 100 Q/1/2, EUR 90 3S/3, EUR 80 4S/4/5, first paid June 2029 for 1 June 2028 to 31 May 2029, with offset only by economic second-level treatment. Existing equalisation model uses calendar years and cannot represent that reference interval. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "studi-professionali-renewal-2026-12-04",
+              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+            },
+            "page": "1-2",
+            "section": "Art. 3 bis",
+            "quote": "L’EEG è riconosciuto con la retribuzione del mese di giugno di ciascun anno, a decorrere dal mese di giugno 2029"
+          },
+          "transformation": "Implement EEG June-May reference period, level bands, prorating and second-level-pay shortfall.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T18:34:59+01:00",
+            "verification_status": "verified",
+            "effective_from": "2026-12-04",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:34:59+01:00",
+            "review_id": "2026-12-28-ai-studi-open-clauses"
+          }
+        },
+        "capability": "base_salary",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "studi_eeg_june_2029",
+          "status": "open",
+          "applies_when": {
+            "trigger": "owed",
+            "effective_from": "2029-06-01",
+            "run_kinds": [
+              "regular"
+            ]
+          },
+          "remediation": "Implement EEG June-May reference period, level bands, prorating and second-level-pay shortfall."
+        }
+      },
+      {
+        "kind": "simplification",
+        "text": "For certified serious disability-related illness, protection extends to 360 days but employer sick-pay integration only to 300. The current model protects at most 270; assigning 360 to the same sickness ceiling would improperly pay days 301-360. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "studi-professionali-renewal-2026-12-04",
+              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+            },
+            "page": "15",
+            "section": "Arts. 120-121",
+            "quote": "L’integrazione a carico del datore di lavoro con le modalità suddette è prevista esclusivamente per un periodo massimo di 270 giorni e di 300 giorni per i casi di cui all’art. 120, comma 3."
+          },
+          "transformation": "Implement a distinct certified disability protection limit of 360 and sick-pay integration limit of 300, without paying days 301-360.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T18:34:59+01:00",
+            "verification_status": "verified",
+            "effective_from": "2026-12-04",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:34:59+01:00",
+            "review_id": "2026-12-28-ai-studi-open-clauses"
+          }
+        },
+        "capability": "sick_pay",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "studi_disability_comporto_360",
+          "status": "open",
+          "applies_when": {
+            "trigger": "outside_input",
+            "effective_from": "2026-12-04"
+          },
+          "remediation": "Implement a distinct certified disability protection limit of 360 and sick-pay integration limit of 300, without paying days 301-360."
+        }
+      },
+      {
+        "kind": "simplification",
+        "text": "First- and third-level apprenticeship contracts started from 4 December 2026 require new work percentages, 15% for employer-led training and zero for school hours, while older contracts retain older percentages. Current apprenticeship tracks lack contract-cohort selection and hours distinction for these contracts. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "studi-professionali-renewal-2026-12-04",
+              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+            },
+            "page": "18",
+            "section": "Annex B, Table 1",
+            "quote": "Per i primi 12 mesi 65%"
+          },
+          "transformation": "Implement dated apprentice cohorts and dual hour-weighted pay, retaining earlier contracts until expiry.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T18:34:59+01:00",
+            "verification_status": "verified",
+            "effective_from": "2026-12-04",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:34:59+01:00",
+            "review_id": "2026-12-28-ai-studi-open-clauses"
+          }
+        },
+        "capability": "base_salary",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "studi_apprentice_dual_2026",
+          "status": "open",
+          "applies_when": {
+            "trigger": "run",
+            "effective_from": "2026-12-04",
+            "contract_types": [
+              "apprentice"
+            ]
+          },
+          "remediation": "Implement dated apprentice cohorts and dual hour-weighted pay, retaining earlier contracts until expiry."
+        }
+      },
+      {
+        "kind": "simplification",
+        "text": "TFR late-payment interest remains reference rate plus two points, but the 30-day deadline now runs from publication of the ISTAT index for the termination month, not termination day. The current field still measures the old 30 days from termination. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "studi-professionali-renewal-2026-12-04",
+              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+            },
+            "page": "18",
+            "section": "Art. 149",
+            "quote": "comunque non oltre 30 giorni dalla pubblicazione, da parte dell’ISTAT, dell’indice dei prezzi al consumo per le famiglie di operai e impiegati relativo al mese di cessazione del rapporto di lavoro."
+          },
+          "transformation": "Implement the ISTAT publication-day input and compute the 30-day late-payment deadline from it, while preserving the previous deadline before signature.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T18:34:59+01:00",
+            "verification_status": "verified",
+            "effective_from": "2026-12-04",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:34:59+01:00",
+            "review_id": "2026-12-28-ai-studi-open-clauses"
+          }
+        },
+        "capability": "tfr",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "studi_tfr_istat_deadline",
+          "status": "open",
+          "applies_when": {
+            "trigger": "run",
+            "effective_from": "2026-12-04",
+            "run_kinds": [
+              "termination"
+            ]
+          },
+          "remediation": "Implement the ISTAT publication-day input and compute the 30-day late-payment deadline from it, while preserving the previous deadline before signature."
+        }
+      },
+      {
+        "kind": "info",
+        "text": "Paid leave from signing: three working days for bereavement through the third degree of kinship or affinity, within seven days and for up to two events per calendar year. Art. 109 confirms the two paid working days before an exam; paid assemblies gain one annual hour for prevention and Annex C has 12 annual paid hours. These paid days/hours leave the monthly salary whole; the run does not enforce their caps. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "studi-professionali-renewal-2026-12-04",
+              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+            },
+            "page": "13",
+            "section": "Arts. 102 and 109",
+            "quote": "Giorni 3 lavorativi per lutti famigliari fino al terzo grado di parentela e di affinità. In tali casi la fruizione dovrà avvenire entro 7 (sette) giorni dall’evento."
+          },
+          "transformation": "No additional cash in a whole paid monthly salary; caller is responsible for entitlement and caps.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T18:34:59+01:00",
+            "verification_status": "verified",
+            "effective_from": "2026-12-04",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:34:59+01:00",
+            "review_id": "2026-12-28-ai-studi-open-clauses"
           }
         }
       }
@@ -3903,7 +4177,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "dfc5f9bb52f699e607d716fe40aa967245611393f7fe08990d9e0c80fe04f4ac",
+    "source_hash": "e1b629b9d16906cf26da53aeff8d53747a6763a7b34e71d4a449e546d3e2adf2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7855,6 +8129,34 @@
         ],
         "findings": [
           "No IPCA-NEI increase amount is printed; July 2027 and later runs are explicitly limited."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-open-clauses",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Signature-day reading and remaining material provisions in the signed scan; unsupported pay mechanisms explicitly scoped and blocked.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.28",
+          "coverage.notes.29",
+          "coverage.notes.30",
+          "coverage.notes.31",
+          "coverage.notes.32",
+          "coverage.notes.33",
+          "coverage.notes.34"
+        ],
+        "rechecks": [],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "Worker-favourable provisional 4 December reading while the consultation result remains unknown; six monetary clauses stay open rather than silently miscomputed."
         ]
       }
     ],
