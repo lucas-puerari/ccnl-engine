@@ -665,9 +665,11 @@
       "discriminant": "home_worker_two_percent",
       "rule": "ccnl/tessile-smi:expense_reimbursement",
       "calculation": "expense_reimbursement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home-worker 2% machine, premises, power and accessories reimbursement; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_home_work_text.py::test_the_tariff_percentages[expenses-2]"
+      ],
+      "remediation": "Allegato A point 5: EUR 20 of EUR 1,000; no actual equipment invoice or negotiated offsets tested."
     },
     {
       "id": "expense_reimbursement_sales_reps_car_damage",
@@ -1286,9 +1288,11 @@
       "discriminant": "home_worker_22_percent",
       "rule": "ccnl/tessile-smi:piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home-worker 22% vacation, holiday, Christmas premium; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_home_work_text.py::test_the_tariff_percentages[indirect-22]"
+      ],
+      "remediation": "Allegato A point 5: EUR 220 of EUR 1,000; local tariff formation and the separate incapacity allowance remain untested."
     },
     {
       "id": "piecework_home_worker_expense_divisor_480",
@@ -2479,9 +2483,11 @@
       "discriminant": "home_worker_seven_point_four",
       "rule": "ccnl/tessile-smi:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home-worker 7.4% TFR substitute; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_home_work_text.py::test_the_tariff_percentages[tfr-7-4-net-deduction]"
+      ],
+      "remediation": "Allegato A point 5: EUR 74 reserved before EUR 6.20 deduction; earlier 5% rate ended 31 December 1988, untested."
     },
     {
       "id": "termination_tfr_pre_1989_worker_tranches",

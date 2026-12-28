@@ -593,7 +593,39 @@
           }
         }
       }
-    ]
+    ],
+    "home_work": {
+      "role": "lavorante_a_domicilio",
+      "minimum_gain": null,
+      "indirect_share": "0.22",
+      "tfr_share": "0.074",
+      "expenses_share": "0.02",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          "page": "200",
+          "section": "Allegato A, 5. MAGGIORAZIONE DELLA RETRIBUZIONE",
+          "quote": "a) Ad ogni periodo di paga, oppure in coincidenza con le ferie o con le festività natalizie, sarà corrisposta al lavoratore a domicilio - a titolo di indennità sostitutiva della gratifica natalizia, delle ferie annuali, delle festività nazionali e infrasettimanali - una maggiorazione del 22% da computarsi sull’ammontare complessivo della retribuzione globale percepita dal lavoratore stesso nel corso del periodo considerato. b) Con le stesse modalità sarà corrisposta al lavoratore a domicilio, in conformità con la legge, un’indennità sostitutiva del trattamento di fine rapporto nella misura del 7,4% dell’ammontare complessivo della retribuzione globale percepita. c) La percentuale dovuta a titolo di rimborso spese per l’uso di macchine, locali, energia e accessori, viene stabilita nella misura del 2% dell’ammontare complessivo della retribuzione globale percepita."
+        },
+        "transformation": "The worker states the signed local piecework tariff yield as HomeWorkFacts.tariff_pay; there is no national 7% floor. Pay 22% in lieu of extra month, ferie and holidays, 2% for equipment expenses, and set aside 7.4% on the tariff earnings as a TFR substitute. On EUR 1,000: EUR 220, EUR 20, and EUR 74 before the usual 0.5% TFR deduction. The separate 0.50% incapacity sum is not represented by this field and remains open.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T19:21:17.400212+01:00",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T19:21:17.400212+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-28-ai-tessile-home-work-percentages"
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -3515,7 +3547,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "3985540cec37bdc7b37a16b0732f16e1cb58790765da0031ff7aa464176adb53",
+    "source_hash": "03d8b4eb0698a40d27a4d31a69a2df70876373694d98deffee2f3cf2b1b440ff",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8895,6 +8927,30 @@
         ],
         "findings": [
           "An invoice or insurer pays for vehicle repair after authorization and validation; this is not a payroll entitlement. 80% of EUR 1,000 is EUR 800 of costs outside earnings."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-home-work-percentages",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T19:20:37.293760+01:00 Allegato A point 5, signed 2022 PDF p. 200, home-work percentages; no local tariff invented.",
+        "checked": [
+          "parameters.home_work",
+          "census.piecework_home_worker_22_percent",
+          "census.expense_reimbursement_home_worker_two_percent",
+          "census.termination_tfr_home_worker_seven_point_four"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Point 5 expressly sets 22% indirect pay, 2% equipment reimbursement and 7.4% TFR substitute on EUR 1,000 tariff earnings: EUR 220, EUR 20, EUR 74 before the usual TFR deduction. The distinct 0.50% incapacity allowance stays open."
         ],
         "outcome": "confirmed"
       }
