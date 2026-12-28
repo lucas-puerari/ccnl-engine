@@ -685,11 +685,14 @@
         "section": "Art. 80 LTC"
       },
       "discriminant": "ltc",
-      "rule": "ccnl/tessile-smi:health_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 2 LTC monthly employer contribution and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_health_funds_text.py::test_ordinary_month_pays_both_employer_shares",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_health_funds_text.py::test_fund_share_is_not_reduced_for_half_time"
+      ],
+      "remediation": "Art. 80 LTC pays EUR 2 per month; fixed-term nine-month boundary and employer alternative coverage are not tested."
     },
     {
       "id": "health_fund_sanimoda_2026",
@@ -700,11 +703,15 @@
         "section": "Art. 80"
       },
       "discriminant": "sanimoda_2026",
-      "rule": "ccnl/tessile-smi:health_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Sanimoda EUR 18 for 12 months and fixed-term 9-month eligibility and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_health_funds_text.py::test_ordinary_month_pays_both_employer_shares",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_health_funds_text.py::test_health_increase_starts_on_january_first_2026",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_health_funds_text.py::test_fund_share_is_not_reduced_for_half_time"
+      ],
+      "remediation": "Art. 80 pays EUR 18 from January 2026 after EUR 15; probation, fixed terms under nine months and alternate cover are not tested."
     },
     {
       "id": "late_payment_interest",

@@ -472,7 +472,108 @@
           "review_id": "2026-12-28-ai-tessile-egr"
         }
       }
-    }
+    },
+    "health_funds": [
+      {
+        "code": "sanimoda",
+        "description": "Industry supplementary health scheme, mandatory employer contribution",
+        "minimum_fixed_term_months": 9,
+        "apprentices_permanent": true,
+        "excludes_probation": true,
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2018-01-01",
+                "valid_until": "2020-01-01",
+                "value": "12.00"
+              },
+              {
+                "valid_from": "2020-01-01",
+                "valid_until": "2026-01-01",
+                "value": "15.00"
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "18.00"
+              }
+            ]
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "filctem-tessile-rinnovo-2024-11-11",
+              "title": "Renewal of the CCNL Tessile Abbigliamento Moda, signed 11 November 2024",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+              "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+            },
+            "page": "24",
+            "section": "Art. 80 - Sanimoda, assistenza sanitaria e LTC",
+            "quote": "Con decorrenza 1° gennaio 2026 il suddetto contributo è elevato a 18,00 euro mensili per\n\naddetto per 12 mensilità. Tale aumento dovrà servire per il miglioramento delle prestazioni a\nbeneficio dei lavoratori secondo intese tra le parti istitutive e il CAA del Fondo.\n\nSaranno iscritti al Fondo tutti i lavoratori in forza non in prova, con contratto di lavoro a tempo\ni indeterminato (apprendisti compresi) e a tempo determinato di durata non inferiore a 9 mesi."
+          },
+          "transformation": "Employer pays EUR 12 from January 2018, EUR 15 from January 2020, and EUR 18 from January 2026, twelve months yearly. Mandatory for permanent workers including apprentices and fixed-term contracts of at least nine months, excluding probation. An employer that already provides qualifying equivalent cover must supply its arrangement; no worker share is stated.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T16:20:15+01:00",
+            "effective_from": "2024-11-11",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T16:20:15+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-28-ai-tessile-art80-funds"
+          },
+          "note": "Signed 2022 art. 80 PDF p. 88 (CNEL URL and sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1): \"sarà finanziato con un contributo base a carico delle aziende pari a 12 euro mensili per addetto, per 12 mensilità. Tale contribuzione avrà decorrenza dal 1° gennaio 2018\"; \"Con decorrenza dal 1° gennaio 2020 il suddetto contributo è elevato a 15 euro mensili per addetto per 12 mensilità.\" The OCR renewal p. 24 shows the old 15 and the new 18; the 2022 wording identifies the old one."
+        }
+      },
+      {
+        "code": "sanimoda_ltc",
+        "description": "Long-term care insurance paid alongside Sanimoda",
+        "minimum_fixed_term_months": 9,
+        "apprentices_permanent": true,
+        "excludes_probation": true,
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-11-11",
+                "valid_until": null,
+                "value": "2.00"
+              }
+            ]
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "filctem-tessile-rinnovo-2024-11-11",
+              "title": "Renewal of the CCNL Tessile Abbigliamento Moda, signed 11 November 2024",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+              "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+            },
+            "page": "25",
+            "section": "Art. 80 - Sanimoda, assistenza sanitaria e LTC",
+            "quote": "Tale assicurazione sarà è finanziata con un contributo a carico delle aziende pari a 2,00 euro mensili\nper addetto, per 12 mensilità, che sarà è corrisposto a Sanimoda unitamente e nei medesimi tempi e\nmodalità del contributo sanitario di cui all’art.80."
+          },
+          "transformation": "The renewed and prior words both specify EUR 2 monthly for twelve months, paid by the employer with the same eligibility as the Sanimoda health fund. No worker contribution or separate opt-in is stated.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T16:20:15+01:00",
+            "effective_from": "2024-11-11",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T16:20:15+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-28-ai-tessile-art80-funds"
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -2708,7 +2809,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "27ac20b1b7b09e5739ca9cf4864b972491fb77146afc6a46e0d00e8f25c86e73",
+    "source_hash": "6a5a674ed020c4baffb2ef594a9c62f8e4ba7abb3d26738ddaaf7ee82a244bb0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5985,6 +6086,33 @@
         ],
         "findings": [
           "Four excess travel hours earn EUR 42.85 at level 3 and EUR 56.83 at level 8 with only ERN in the hourly base. At level 3 a transfer pays EUR 926.59 alone or EUR 1,853.17 for qualifying family. Company-agreed offsets and proof that dependants follow are caller obligations; no repeated salary benefit is added to TFR."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-art80-funds",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T16:22:13+01:00: 2022 signed art. 80 PDF p. 88 and renewal PDF pp. 24-25, employer shares of Sanimoda and LTC and compulsory eligibility.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds",
+          "census.health_fund_sanimoda_2026",
+          "census.health_fund_ltc"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "Sanimoda employer share is EUR 12 from January 2018, EUR 15 from January 2020 and EUR 18 from January 2026; LTC adds EUR 2 monthly. Both run for twelve months, including part-time with no proportional reduction and without a worker enrolment statement. Eligibility excludes probation and fixed-term contracts shorter than nine months; employer equivalent alternative cover requires separate evidence."
         ]
       }
     ]

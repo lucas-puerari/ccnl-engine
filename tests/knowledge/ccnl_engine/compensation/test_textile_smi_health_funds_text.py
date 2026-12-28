@@ -1,0 +1,66 @@
+"""SMI art. 80, signed 2022 PDF p. 88 and renewal PDF pp. 24-25.
+
+From January 2026 the employer pays EUR 18 a month to Sanimoda,
+up from EUR 15, and EUR 2 separately for LTC, each for 12 months.
+An eligible worker need not state an elective fund enrolment.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine import Employment
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.inputs import NoPensionFund, Permanent, WeeklyHours
+from tests.knowledge.ccnl_engine.seniority.builders import new_hire
+from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
+from tests.knowledge.ccnl_engine.support import regular_period
+
+pytestmark = pytest.mark.census("tessile-smi")
+
+
+def test_ordinary_month_pays_both_employer_shares() -> None:
+    """The January 2026 health share is EUR 18; LTC stays EUR 2."""
+    result = regular_period(ccnl_id="tessile-smi", level_code="3", year=2026, month=3)
+    assert [
+        i.amount for i in result.pay_items if i.item_id == "sanimoda_2026-03-regular_er"
+    ] == [Decimal("18.00")]
+    assert [
+        i.amount
+        for i in result.pay_items
+        if i.item_id == "sanimoda_ltc_2026-03-regular_er"
+    ] == [Decimal("2.00")]
+
+
+def test_health_increase_starts_on_january_first_2026() -> None:
+    """The signed 2022 EUR 15 ceases as the renewal's EUR 18 starts."""
+    funds = load_ccnl("tessile-smi").parameters.health_funds
+    fund = next(f for f in funds if f.code == "sanimoda")
+    assert fund.employer is not None
+    assert fund.employer.monthly is not None
+    assert fund.employer.monthly.value_at(date(2025, 12, 31)) == Decimal("15.00")
+    assert fund.employer.monthly.value_at(date(2026, 1, 1)) == Decimal("18.00")
+
+
+def test_fund_share_is_not_reduced_for_half_time() -> None:
+    """The text fixes EUR 18 and EUR 2 per addetto, not a percent of ERN."""
+    worker = Employment(
+        ccnl_id="tessile-smi",
+        level_code="3",
+        seniority=new_hire(2026),
+        roles=frozenset(),
+        tfr_fund=no_tfr_fund(2026),
+        tfr_treasury_fund=False,
+        contract_type=Permanent(),
+        pension_fund=NoPensionFund(),
+        weekly_hours=WeeklyHours(Decimal(20)),
+    )
+    result = regular_period(employment=worker, year=2026, month=3)
+    assert [
+        i.amount
+        for i in result.pay_items
+        if i.item_id.endswith("regular_er") and "sanimoda" in i.item_id
+    ] == [Decimal("18.00"), Decimal("2.00")]
