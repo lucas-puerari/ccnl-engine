@@ -12,7 +12,10 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.weather.validators import weather_stop_errors
-from ccnl_engine.compensation.presence.inputs import validate_presence_days
+from ccnl_engine.compensation.presence.inputs import (
+    validate_duty_days,
+    validate_presence_days,
+)
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.extra_month.balance.validators import imported_window_errors
 from ccnl_engine.period.request.events.validators import event_errors, settled_errors
@@ -127,6 +130,7 @@ def check_day_counts(request: PeriodCalculationRequest) -> None:
         request.site_presence_days,
         owner="PeriodCalculationRequest",
     )
+    validate_duty_days(request.cash_duty_days, owner="PeriodCalculationRequest")
     validate_meal_days(
         request.meal_benefit_days, request.period_id.year, request.period_id.month
     )

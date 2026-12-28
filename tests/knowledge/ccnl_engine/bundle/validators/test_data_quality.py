@@ -304,7 +304,12 @@ _SECTOR_REVIEWED = {
 _CIRCULAR_6_REVIEWED = frozenset({"inps.employee_additional", "inps.minimum_base"})
 #: Files of which only some blocks are reviewed tables.
 _REVIEWED_PATHS = {
-    "contribution/2026/artigianato.json": {"inps.cigs_indotto", *_CIRCULAR_6_REVIEWED},
+    # The building cut was checked on INPS circ. 131/2026 by a second model.
+    "contribution/2026/artigianato.json": {
+        "inps.cigs_indotto",
+        "inps.building_reduction",
+        *_CIRCULAR_6_REVIEWED,
+    },
     "contribution/2026/credito.json": _CIRCULAR_6_REVIEWED,
     # Bonifica's FPLD rates and apprenticeship were checked in the
     # bonifica-sector-2026-12-10 review of the consorzi agreement.

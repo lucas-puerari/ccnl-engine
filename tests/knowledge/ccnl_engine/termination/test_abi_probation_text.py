@@ -14,7 +14,8 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.period.inputs import DismissalGround
-from ccnl_engine.inputs import TerminationCause, WorkerCategory
+from ccnl_engine.inputs import EmploymentPeriod, TerminationCause, WorkerCategory
+from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 from tests.knowledge.ccnl_engine.termination.builders import Leaver, decision, terminate
 
 pytestmark = pytest.mark.census("bancari-abi")
@@ -79,6 +80,25 @@ def test_no_notice_on_end_during_probation(cause: TerminationCause) -> None:
         probation_until=date(2026, 5, 31),
     )
     assert decision(result, "notice_not_owed_in_probation").amount == 0
+
+
+def test_employer_probation_exit_pays_the_whole_month() -> None:
+    """Art. 41 c. 4, signed p. 112: 3A1 March 2026 is EUR 2,742.34.
+
+    Twenty-two payable weekdays at EUR 99.03 give only EUR 2,178.67;
+    the employer owes the monthly wage through March 31, not 22/27.692 days.
+    """
+    result = commercio_run(
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        employment_period=EmploymentPeriod(
+            date(2026, 3, 1),
+            date(2026, 3, 10),
+            TerminationCause.DISMISSAL,
+            probation_until=date(2026, 5, 31),
+        ),
+    )
+    assert amounts(result, "base_salary") == [Decimal("2742.34")]
 
 
 def test_employer_ending_resignation_notice_pays_the_remainder() -> None:

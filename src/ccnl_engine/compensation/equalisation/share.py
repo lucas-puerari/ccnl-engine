@@ -14,7 +14,9 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.equalisation.reference.rules import reference_window
 from ccnl_engine.compensation.una_tantum.rules import _months
+from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
     from ccnl_engine.compensation.equalisation.models import EqualisationElement
@@ -27,7 +29,11 @@ _MONTHS = Decimal(12)
 _ZERO = Decimal(0)
 
 
-def served(element: EqualisationElement, request: PeriodCalculationRequest) -> Decimal:
+def served(
+    element: EqualisationElement,
+    request: PeriodCalculationRequest,
+    kind: RunKind = RunKind.REGULAR,
+) -> Decimal:
     """Return the share of the reference year served, nought when not owed.
 
     Returns:
@@ -42,12 +48,18 @@ def served(element: EqualisationElement, request: PeriodCalculationRequest) -> D
     january = date(year, 1, 1)
     if period is None or not _eligible(element, period, request, january):
         return _ZERO
-    if period.ended_on is not None and period.ended_on < january:
+    if (
+        element.reference_from_month is None
+        and period.ended_on is not None
+        and period.ended_on < january
+    ):
         return _ZERO
-    reference = year - element.reference_year_before
-    first = max(period.started_on, date(reference, 1, 1))
-    last = date(reference, 12, 31)
-    if not element.reference_year_before and period.ended_on is not None:
+    reference_first, last, _ = reference_window(element, request, kind)
+    reference = reference_first.year
+    first = max(period.started_on, reference_first)
+    if (
+        not element.reference_year_before or element.reference_from_month is not None
+    ) and period.ended_on is not None:
         last = min(last, period.ended_on)
     if last < first:
         return _ZERO
@@ -74,6 +86,10 @@ def _eligible(
         before the month that pays it. An element requiring service in the
         month of payment instead checks that the period overlaps that month.
     """
+    if element.reference_from_month is not None:
+        return period.started_on <= date(
+            request.period_id.year, request.period_id.month, 1
+        )
     if element.in_service_payment_month:
         year, month = request.period_id.year, request.period_id.month
         first = date(year, month, 1)

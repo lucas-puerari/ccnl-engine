@@ -110,10 +110,10 @@ def test_the_weeks_credit_their_programme_year() -> None:
 
 @pytest.mark.census("studi-professionali-confprofessioni")
 def test_the_hours_left_are_paid_in_the_sixth_month_after() -> None:
-    """Nothing in May 2027; 16.38 with the June 2027 pay, then settled."""
+    """Nothing in May 2027; with June 1.5 x 1,679.90 x 1.20 / 170 = 17.79."""
     assert _paid(_run(PeriodId(2027, 5), (), _OWED)) == {}
     june = _run(PeriodId(2027, 6), (), _OWED)
-    assert _paid(june) == {"leave_flessibilita_2027-06-regular": Decimal("16.38")}
+    assert _paid(june) == {"leave_flessibilita_2027-06-regular": Decimal("17.79")}
     assert all(b.settled for b in _flex(june))
 
 

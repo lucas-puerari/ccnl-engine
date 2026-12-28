@@ -18,7 +18,7 @@ other public name lives in one of the four namespaces: see
 
 ## Requests and plans
 
-Start with `calculate_period(PeriodInput(...))` for one run. For a competence year use `calculate_competence_year(CompetenceYearPlan(...))`; for payments in one tax year use `calculate_tax_year(TaxYearPlan(...))`. Import balances from a previous payroll provider with `import_opening_balances(OpeningBalances(...))`. Follow [Get started](../getting-started/index.md#calculate-one-month) for a complete period request.
+Start with `calculate_period(PeriodInput(...))` for one run. For a competence year use `calculate_competence_year(CompetenceYearPlan(...))`; for payments in one tax year use `calculate_tax_year(TaxYearPlan(...))`. Import balances from a previous payroll provider with `import_opening_balances(OpeningBalances(...))`. Follow [Get started](../getting-started/index.md) for a complete period and a complete year.
 
 The request models group facts by owner:
 

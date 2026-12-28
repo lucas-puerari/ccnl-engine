@@ -54,6 +54,7 @@ def top_up_of_category(
     law = rules.model_copy(
         update={
             "integration_rate": None,
+            "integration_rate_changes": (),
             "integration_days": None,
             "integration_months": None,
             "integration_whole_leave": False,

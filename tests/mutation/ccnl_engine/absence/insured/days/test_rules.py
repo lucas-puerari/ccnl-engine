@@ -17,7 +17,7 @@ from ccnl_engine.absence.insured.injury_integration import tops_up
 from ccnl_engine.absence.insured.injury_pay import injury_pay
 from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
 from ccnl_engine.absence.insured.models import InjuryIntegrationBand, InjuryRules
-from ccnl_engine.absence.insured.rules import MonthPay
+from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.catalog.loaders import load_ccnl
@@ -94,6 +94,58 @@ _THREE_THOUSAND = MonthPay(
     extra_months=1,
     employee_rate=Decimal("0.0919"),
 )
+
+
+def _statutory(
+    first: date, last: date, injury_on: date, rules: InjuryRules | None = None
+) -> InsuredPay:
+    """Return statutory injury pay with optional integration rules.
+
+    Returns:
+        The insured pay for the given dates.
+    """
+    return injury_pay(
+        first,
+        last,
+        injury_on,
+        _THREE_THOUSAND,
+        Decimal(173),
+        Decimal(40),
+        load_insured_absence_rates().injury,
+        rules,
+    )
+
+
+def test_an_injury_without_a_clause_is_paid_by_the_law() -> None:
+    """Injured 2 March to 13 March, pay in 30ths of 3,000.
+
+    The employer pays 60% of 3-5 March, 180.00; INAIL 60% of 3000 / 173 x 40 /
+    6 = 115.61, with a twelfth for the 13th 125.24, for the 8 days from the
+    6th, 601.16.
+    """
+    day = date(2026, 3, 2)
+
+    assert _statutory(day, date(2026, 3, 13), day) == InsuredPay(
+        units=Decimal(11),
+        deduction=Decimal("1100.00"),
+        indemnity=Decimal("601.16"),
+        days=8,
+        integration=Decimal(0),
+        carenza=Decimal("180.00"),
+        carenza_units=Decimal(3),
+    )
+
+
+def test_the_ninetieth_day_is_the_last_at_60_percent() -> None:
+    """Injured on 1 December: 1 March is day 90, then 30 days at 75%.
+
+    (0.60 + 30 x 0.75) x 125.240848 = 2893.06; no waiting day in March.
+    """
+    paid = _statutory(date(2026, 3, 1), date(2026, 3, 31), date(2025, 12, 1))
+
+    assert (paid.indemnity, paid.days) == (Decimal("2893.06"), 31)
+    assert (paid.carenza, paid.carenza_units) == (Decimal(0), Decimal(0))
+    assert (paid.units, paid.deduction) == (Decimal(30), Decimal("3000.00"))
 
 
 def test_an_injury_with_a_ccnl_carenza_and_top_up() -> None:

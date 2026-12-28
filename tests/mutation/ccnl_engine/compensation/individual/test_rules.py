@@ -470,3 +470,25 @@ def test_missing_tfr_policy_keeps_individual_tfr_entitlement() -> None:
     assert line == _allowance(
         "merit", "80", individual=True, apprenticeship_pct_relevant=False
     )
+
+
+@pytest.mark.parametrize(
+    ("not_absorbed_from", "paid"),
+    [
+        pytest.param(None, "30.00", id="every-increase-absorbs"),
+        pytest.param(date(2025, 11, 1), "100.00", id="none-absorbs"),
+        pytest.param(date(2025, 11, 2), "65.00", id="the-first-one-absorbs"),
+        pytest.param(date(2025, 6, 1), "100.00", id="before-the-stated-day"),
+        pytest.param(date(2026, 11, 1), "65.00", id="the-last-one-adds"),
+    ],
+)
+def test_the_increases_from_a_day_on_add_to_the_element(
+    not_absorbed_from: date | None, paid: str
+) -> None:
+    """Two increases of EUR 35.00: 1 November 2025 and 1 November 2026."""
+    element = IndividualElement(
+        "superminimo", Decimal(100), absorbable=True, as_of=date(2025, 10, 1)
+    )
+    level = load_ccnl(_CCNL).level_by_code("4")
+    amount = monthly_on(element, level, date(2026, 11, 1), not_absorbed_from)
+    assert amount == Decimal(paid)

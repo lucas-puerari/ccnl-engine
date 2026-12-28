@@ -47,6 +47,8 @@ class PermitDeadline(BaseModel):
             ``carry_until_month`` ends the carry (Federmeccanica Sez. IV Tit.
             III art. 5: "un ulteriore periodo di 24 mesi", 2); 0 pays them
             with the pay of that month of their own year (Logistica art. 9).
+        year_end_pay: Price carried permits at the December salary of their
+            competence year (ABI art. 61 c. 3), not at the settlement salary.
         apart: The deadline of other buckets, in another month (Pulizia
             artigianato art. 21: the 16 hours "in tutto o in parte
             inutilizzati saranno direttamente retribuiti" within their year,
@@ -63,6 +65,7 @@ class PermitDeadline(BaseModel):
 
     carry_until_month: int = Field(ge=1, le=12)
     carry_years: int = Field(default=1, ge=0, le=3)
+    year_end_pay: bool = False
     permits_hourly: bool = False
     hourly_elements: bool = False
     buckets: tuple[LeaveBucket, ...] = Field(min_length=1)

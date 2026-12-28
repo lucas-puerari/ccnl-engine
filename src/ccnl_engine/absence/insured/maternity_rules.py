@@ -28,12 +28,25 @@ def _last_day(first: date, months: int) -> date:
     return after if after.day < first.day else after - timedelta(days=1)
 
 
+class MaternityRateChange(BaseModel):
+    """New employer top-up target from the first covered day, not the event day."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    valid_from: date
+    rate: Share
+    provenance: RuleProvenance
+
+
 class MaternityRules(BaseModel):
     """What a CCNL adds to the INPS maternity indemnity.
 
     Attributes:
         integration_rate: Share of the pay the employer tops the indemnity
             up to; ``None`` for a CCNL that tops up the holidays only.
+        integration_rate_changes: Subsequent targets applied to the days of
+            leave actually taken from their start date, including a leave
+            begun before the change.
         integration_days: Days of the leave, from its first day, the
             top-up is due for (five months: 150).
         integration_months: The same length in calendar months, in place of
@@ -84,6 +97,7 @@ class MaternityRules(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     integration_rate: Share | None = None
+    integration_rate_changes: tuple[MaternityRateChange, ...] = ()
     integration_days: int | None = Field(default=None, ge=1)
     integration_months: int | None = Field(default=None, ge=1)
     integration_whole_leave: bool = False
@@ -101,6 +115,21 @@ class MaternityRules(BaseModel):
     extra_month_share: Share | None = None
     included_variable_kinds: frozenset[MaternityVariableKind] = frozenset()
     provenance: RuleProvenance
+
+    def rate_on(self, day: date) -> Share | None:
+        """Return the dated top-up target on a day of leave.
+
+        Returns:
+            The rate applicable to the day, or no top-up rate.
+        """
+        return next(
+            (
+                change.rate
+                for change in reversed(self.integration_rate_changes)
+                if change.valid_from <= day
+            ),
+            self.integration_rate,
+        )
 
     def integration_end(self, started_on: date) -> date | None:
         """Return the last day the top-up of a leave is due for.

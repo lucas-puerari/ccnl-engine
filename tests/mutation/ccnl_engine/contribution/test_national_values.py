@@ -160,6 +160,8 @@ def test_provisional_year_repeats_the_published_rates(sector: str) -> None:
     The 2027 file claims to be a copy of 2026: a value left from an older
     copy (an earlier rate table, a missing apprentice share) would make the
     provisional year compute other contributions than the year it repeats.
+    The cut of the building firms is not carried: a decree sets it for one
+    year (D.L. 244/1995 art. 29 c. 2).
     """
     published = _load(_CONTRIBUTION / "2026" / f"{sector}.json")
     provisional = _load(_CONTRIBUTION / "2027" / f"{sector}.json")
@@ -167,4 +169,6 @@ def test_provisional_year_repeats_the_published_rates(sector: str) -> None:
     def payload(data: dict[str, Any]) -> object:
         return _values({k: v for k, v in data.items() if k not in {"year", "ruleset"}})
 
+    assert "building_reduction" not in (provisional.get("inps") or {})
+    (published.get("inps") or {}).pop("building_reduction", None)
     assert payload(provisional) == payload(published)

@@ -94,12 +94,16 @@ def test_only_a_special_statute_goes_below_the_base(year: str) -> None:
 
 
 def test_the_provisional_year_repeats_the_published_one() -> None:
-    """2027 carries the 2026 tables until the regions publish theirs."""
+    """2027 carries the 2026 tables, but for the laws that already set 2027."""
 
     def values(table: dict[str, Any]) -> dict[str, Any]:
         return {key: value for key, value in table.items() if key != "provenance"}
 
     published, provisional = _rates("2026"), _rates("2027")
-    assert {region: values(t) for region, t in provisional.items()} == {
-        region: values(t) for region, t in published.items()
+    changed = {
+        region
+        for region, table in provisional.items()
+        if values(table) != values(published[region])
     }
+    assert provisional.keys() == published.keys()
+    assert changed == {"Emilia-Romagna", "Lazio"}

@@ -213,7 +213,11 @@ class SickPayRules:
 
         def on_holiday(index: int, day: date) -> CcnlDay:
             ccnl_day = treatment(index, day)
-            if day not in self.holidays or ccnl_day.beyond_comporto:
+            if (
+                day not in self.holidays
+                or ccnl_day.beyond_comporto
+                or ccnl_day.employer_unpaid
+            ):
                 return ccnl_day
             return replace(
                 ccnl_day,

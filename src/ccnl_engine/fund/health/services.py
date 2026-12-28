@@ -180,7 +180,7 @@ def _covers(ctx: RunContext, fund: ContractualFund) -> bool:
     extra = ctx.run_kind in _EXTRA_KINDS
     share = yearly_share(fund, ctx)
     if share is not None:
-        return not extra and share > 0
+        return share > 0 and (not extra or fund.charged_on_thirteenth)
     return not extra or fund.extra_months or fund.alternative_extra_months
 
 

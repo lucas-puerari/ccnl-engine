@@ -340,11 +340,14 @@ class TestLoadBancariAbi:
         assert divisor.periods[0].value == Decimal("207.69")
         assert divisor.periods[1].value == Decimal("204.92")
 
-    def test_bancari_abi_no_fixed_allowances(self) -> None:
-        """Conglobated model: all levels must have no fixed allowances."""
+    def test_bancari_abi_allowances_need_a_role(self) -> None:
+        """An allowance needs a stated duty, the guarantee a firm without premium."""
         ccnl = load_ccnl("bancari-abi")
         for lv in ccnl.levels:
-            assert lv.fixed_allowances == (), f"level {lv.code} has allowances"
+            without = [a for a in lv.fixed_allowances if a.role is None]
+            assert {a.code for a in without} <= {"ABI_GUARANTEE"}
+            assert all(a.replaced_by == "second_level_premium" for a in without)
+            assert not any(a.paid_when_unstated for a in without)
 
     def test_bancari_abi_tax_sector(self) -> None:
         """CCNL must declare tax_sector CREDITO (ABI banking sector)."""

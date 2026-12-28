@@ -24,6 +24,10 @@ from ccnl_engine.compensation.season_end.services import season_end_bonus
 from ccnl_engine.compensation.second_level.rules import second_level_decisions
 from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
 from ccnl_engine.compensation.una_tantum.decisions import una_tantum_decisions
+from ccnl_engine.contribution.building.services import (
+    building_decisions,
+    building_reduced,
+)
 from ccnl_engine.contribution.ceiling.services import (
     IvsCeiling,
     ivs_ceiling_decision,
@@ -51,7 +55,10 @@ from ccnl_engine.pension_fund.decision.services import (
 )
 from ccnl_engine.period.amount.services import _compute_amounts
 from ccnl_engine.period.context.request.window_terms import window_chains
-from ccnl_engine.period.context.year_end.services import bank_pay_change
+from ccnl_engine.period.context.year_end.services import (
+    bank_pay_change,
+    year_end_pay_change,
+)
 from ccnl_engine.period.decision.override.services import caller_supplied_decisions
 from ccnl_engine.period.decision.services import base_stage_decisions
 from ccnl_engine.period.payslip.services import check_absences_within_pay
@@ -139,7 +146,9 @@ def run_events(ctx: RunContext) -> RunEvents:
         with_sickness=any(i.code == WITH_UNPAID_ABSENCE for i in events.totals.issues),
     )
     paid = (*legacy_holiday_payment(ctx), monetised_permit_payment(ctx))
-    leave = run_leave(ctx, bank_pay_change(ctx))
+    leave = run_leave(
+        ctx, bank_pay_change(ctx), lambda year: year_end_pay_change(ctx, year)
+    )
     ratei = withheld_ratei(ctx, events.totals)
     ferie = withheld_ferie(ctx, events.totals.insurer_ferie, leave.account)
     parts = (  # noqa: RUF005
@@ -226,6 +235,7 @@ def _amounts_on(
     computed = _compute_amounts(inp)
     amounts, breakdown, tax, plan = computed
     amounts, breakdown = exempted(ctx, amounts, breakdown)
+    amounts, breakdown = building_reduced(ctx, amounts, breakdown)
     return RunAmounts(
         amounts, breakdown, tax, plan, ivs, minimum, whole_euro=whole_euro
     )
@@ -267,6 +277,7 @@ def run_decisions(
         + meal_benefit_decisions(ctx)
         + una_tantum_decisions(ctx)
         + exemption_decisions(ctx, run.contribution_breakdown)
+        + building_decisions(ctx, run.contribution_breakdown)
         + amounts.decisions
         + caller_supplied_decisions(
             request.events,
