@@ -903,9 +903,11 @@
       "discriminant": "night_holiday",
       "rule": "ccnl/tessile-smi:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 56/61/66 percent holiday/night bands and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_premiums_text.py::test_the_premium_has_its_own_tier[overtime-night-holiday-66]"
+      ],
+      "remediation": "Art. 36: this covers 2 night-holiday overtime hours at 66%; turnist 72% for a continuous half hour remains untested."
     },
     {
       "id": "overtime_six_by_six_37_to_40",
@@ -1459,9 +1461,11 @@
       "discriminant": "premium_1_38",
       "rule": "ccnl/tessile-smi:shift_work",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 1.38 percent shift premium and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_premiums_text.py::test_the_premium_has_its_own_tier[ordinary-shift-1-point-38]"
+      ],
+      "remediation": "Art. 38: covers 8 ordinary day-shift hours at 1.38%; reductions of the 2- and 3-shift schedules remain untested."
     },
     {
       "id": "shift_work_staggered_1_64",
@@ -1869,9 +1873,11 @@
       "discriminant": "day_38",
       "rule": "ccnl/tessile-smi:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 38 percent Sunday/holiday daytime and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_premiums_text.py::test_the_premium_has_its_own_tier[ordinary-sunday-38]"
+      ],
+      "remediation": "Art. 39: covers 2 ordinary Sunday hours at 38% with another rest day; working a weekday holiday is not tested here."
     },
     {
       "id": "sunday_holiday_holiday_transfer_15_aug",
@@ -1946,9 +1952,11 @@
       "discriminant": "night_54",
       "rule": "ccnl/tessile-smi:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 54 percent Sunday/holiday nighttime and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_premiums_text.py::test_the_premium_has_its_own_tier[ordinary-night-holiday-54]"
+      ],
+      "remediation": "Art. 39: covers 2 night-holiday hours at 54%; other holiday dates and the night-Sunday rest-day combination remain untested."
     },
     {
       "id": "sunday_holiday_operai_cig",
@@ -3339,9 +3347,11 @@
       "discriminant": "inail_topup",
       "rule": "ccnl/tessile-smi:workplace_injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement INAIL top-up to full net until clinical recovery and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_injury_text.py::test_first_day_through_recovery_is_covered"
+      ],
+      "remediation": "Art. 61: covers 3 waiting days, INAIL and positive net top-up in March 2026; the exact top-up and recognition by INAIL remain untested."
     },
     {
       "id": "workplace_injury_probation",

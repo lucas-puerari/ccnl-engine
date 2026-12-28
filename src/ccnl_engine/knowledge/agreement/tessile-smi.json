@@ -2121,7 +2121,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "33ab409173f0abd7f942e96e6d4e2283fc16bc95cf68042ed03263e521ffa8bc",
+    "source_hash": "d299805844d8ca78e3f479124326d671ed51468c1d26b26c24506203645d8a0a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4475,6 +4475,61 @@
         ],
         "findings": [
           "Art. 100: \"In occasione della ricorrenza natalizia verrà corrisposta all’intermedio una mensilità di retribuzione.\" Role-specific full-year extra month is EUR 1853.17 at level 3. No separate legal intermedio category exists in engine; other category-specific effects not asserted."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-premium-rows",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "15:01 CET. Compared signed 2022 arts. 36, 38 and 39, pp. 56, 58-59 with four March 2026 premium runs and the renewal level 3 minimum on p. 37.",
+        "independence": "same_process",
+        "checked": [
+          "census.overtime_night_holiday",
+          "census.sunday_holiday_night_54",
+          "census.sunday_holiday_day_38",
+          "census.shift_work_premium_1_38"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "Art. 36: \"lavoro straordinario festivo notturno\" is 66%; two hours cost EUR 35.56 at level 3.",
+          "Art. 39: \"lavoro domenicale e festivo notturno\" is 54%; two hours cost EUR 32.99. Daytime Sunday at 38% costs EUR 8.14 for two hours.",
+          "Art. 38: \"maggiorazione pari all’1,38%\" gives EUR 1.18 for eight hours."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-injury-row",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "15:01 CET. Compared signed 2022 art. 61, p. 77 with first-day waiting pay, INAIL indemnity and positive net top-up in March 2026.",
+        "independence": "same_process",
+        "checked": [
+          "census.workplace_injury_inail_topup"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "Art. 61: \"a partire dal primo giorno di assenza e fino a guarigione clinica ... fino a raggiungere il 100% della retribuzione netta\"; three days pay EUR 213.83; INAIL pays EUR 278.51 and employer makes a positive net top-up."
         ]
       }
     ]
