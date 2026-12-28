@@ -7,7 +7,7 @@
 | **Family** | `agricoltura` |
 | **Tax sector** | `agricoltura` |
 | **Last renewal** | 2026-05-28 |
-| **Workers (est.)** | ~600k |
+| **Workers** | ~600,000 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🏁 Production |
 

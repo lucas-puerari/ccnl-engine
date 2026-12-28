@@ -59,7 +59,7 @@
       "verification_status": "unverified",
       "effective_from": "2022-01-01"
     },
-    "workers_estimate": "~37k",
+    "workers_estimate": "133021",
     "public_pension_fund": "cpdel"
   },
   "parameters": {
@@ -637,7 +637,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
     "verification_status": "unverified",
-    "source_hash": "e2465d48da7a504a9c7c5bad0c67989a96d4023e918e8fc4549ef3765b0dbac9",
+    "source_hash": "e684852a00b49a8f7d1c6875e5afe93218dc759643c478e869824782f05e1f8a",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

@@ -37,7 +37,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~60k"
+    "workers_estimate": "~60000"
   },
   "coverage": {
     "notes": [
@@ -2072,7 +2072,7 @@
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "01a4f9b5449cd8ba811b36b545fb23495cf4bb335a3b39accf4682620612ce99",
+    "source_hash": "281905e38c85c3a2ca68bc13255b11d7c7e11e6ccf6d2a539214aa6ad4ab3333",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

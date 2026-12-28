@@ -34,7 +34,7 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": "~15k"
+    "workers_estimate": "26670"
   },
   "coverage": {
     "notes": [
@@ -2989,7 +2989,7 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
     "verification_status": "verified",
-    "source_hash": "8f1d0cfb0d7f26094e4f97fb4d765dac6bfcc49f8d28208852e6de25920c9c5e",
+    "source_hash": "62b5af718921b96aaf0a355d5c222906c38f7647e45ba927ef8a37f6aac39c12",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

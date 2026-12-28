@@ -7,7 +7,7 @@
 | **Family** | `edilizia` |
 | **Tax sector** | `artigianato` |
 | **Last renewal** | 2025-05-20 |
-| **Workers (est.)** | ~350k |
+| **Workers** | 178,173 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🏁 Production |
 

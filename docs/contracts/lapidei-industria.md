@@ -7,7 +7,7 @@
 | **Family** | `materiali-estrattive` |
 | **Tax sector** | `industria` |
 | **Last renewal** | 2022-11-24 |
-| **Workers (est.)** | ~18k |
+| **Workers** | 22,667 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

@@ -68,7 +68,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~210k"
+    "workers_estimate": "215950"
   },
   "coverage": {
     "notes": [
@@ -15994,7 +15994,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
     "verification_status": "unverified",
-    "source_hash": "f662c49626bab8aa6120f164551dc6e82e9d1d10de5d2965114fdd796fe58bac",
+    "source_hash": "01739b8fe13d2d92c9e6fdfdf6d95ed4e93f6c366ea3e8c7866e1987da063335",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

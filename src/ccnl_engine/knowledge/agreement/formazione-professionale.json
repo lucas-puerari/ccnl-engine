@@ -39,7 +39,7 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": "~19.8k"
+    "workers_estimate": "18203"
   },
   "coverage": {
     "notes": [
@@ -1151,7 +1151,7 @@
     "effective_until": null,
     "source": "https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/",
     "verification_status": "verified",
-    "source_hash": "9874a062a6dd06fe7426640fcc9227db791bf90729a36155bc0eba39769a1941",
+    "source_hash": "8efcf113a2e5bfc7f7b48f6972dd7fd35477f2a6471ceca1fd7cd117702baee3",
     "published_at": "2026-09-11",
     "source_type": "contracting_party"
   },

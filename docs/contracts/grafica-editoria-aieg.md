@@ -7,7 +7,7 @@
 | **Family** | `carta-grafica` |
 | **Tax sector** | `industria` |
 | **Last renewal** | 2024-01-01 |
-| **Workers (est.)** | ~70k |
+| **Workers** | 65,528 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

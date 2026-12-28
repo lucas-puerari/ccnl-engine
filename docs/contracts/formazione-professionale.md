@@ -7,7 +7,7 @@
 | **Family** | `istruzione-formazione` |
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2024-03-01 |
-| **Workers (est.)** | ~19.8k |
+| **Workers** | 18,203 |
 | **Ruleset version** | `2026.1` |
 | **Readiness** | 🧪 Exploratory |
 

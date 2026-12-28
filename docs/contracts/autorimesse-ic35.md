@@ -7,7 +7,7 @@
 | **Family** | `servizi-automobilistici` |
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2025-12-09 |
-| **Workers (est.)** | ~41k |
+| **Workers** | 33,077 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

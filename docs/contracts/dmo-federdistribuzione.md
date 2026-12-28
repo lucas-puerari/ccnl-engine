@@ -7,7 +7,7 @@
 | **Family** | `commercio` |
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2025-09-29 |
-| **Workers (est.)** | ~460k |
+| **Workers** | 195,873 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🏁 Production |
 

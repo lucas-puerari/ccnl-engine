@@ -7,7 +7,7 @@
 | **Family** | `chimica` |
 | **Tax sector** | `industria` |
 | **Last renewal** | 2025-04-15 |
-| **Workers (est.)** | ~210k |
+| **Workers** | 215,950 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🏁 Production |
 

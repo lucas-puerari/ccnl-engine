@@ -34,7 +34,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~460k"
+    "workers_estimate": "195873"
   },
   "coverage": {
     "notes": [
@@ -5338,7 +5338,7 @@
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
     "verification_status": "unverified",
-    "source_hash": "377634348e0a2b68d67d8fc0af655d87fd5377fe8312f9ae737ce7c6e20efa7f",
+    "source_hash": "662fa215123f5d0e7123cb5d1f75c663063cec163f8a25f91359dcf312d5e875",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

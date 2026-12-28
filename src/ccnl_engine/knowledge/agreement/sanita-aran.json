@@ -54,7 +54,7 @@
       "verification_status": "unverified",
       "effective_from": "2022-01-01"
     },
-    "workers_estimate": "~580k",
+    "workers_estimate": "537450",
     "public_pension_fund": "cpdel"
   },
   "parameters": {
@@ -5086,7 +5086,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
     "verification_status": "unverified",
-    "source_hash": "6ccd7c216ac304bc0ab52f74d6d745c869ca81bcbb53c32eb28a012eb764333f",
+    "source_hash": "11c739fa12f1e21eed6c793c39f1283bfecf2d61588f476e861b5e4010482b8d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

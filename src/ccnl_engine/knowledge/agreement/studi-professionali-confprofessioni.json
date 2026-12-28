@@ -42,7 +42,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~350k"
+    "workers_estimate": "317554"
   },
   "coverage": {
     "notes": [
@@ -2744,7 +2744,7 @@
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
     "verification_status": "unverified",
-    "source_hash": "e839d9bf949150e0d0fb9c927010f95cdfd36cd6ca237f2b18639478c1bced6e",
+    "source_hash": "b4056aea4f0995a604e6c956f1c6c3eadd9f094320614b9a3bfb7c9722f95d8f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -51,7 +51,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~60k",
+    "workers_estimate": "28659",
     "inps_sectors": [
       "artigianato",
       "industria",
@@ -5447,7 +5447,7 @@
     "effective_until": null,
     "source": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
     "verification_status": "unverified",
-    "source_hash": "4d43922de2e60af94f94037c941e4e5dfd82c5d10b5c51f473511ed04e88f3ae",
+    "source_hash": "cffa0c1bed9b7d8031ead007cdc416546bfa19f2b4b70c52bf9cc2dc8bb4c13d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

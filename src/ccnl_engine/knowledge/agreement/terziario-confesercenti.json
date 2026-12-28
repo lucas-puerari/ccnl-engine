@@ -71,7 +71,7 @@
       "verification_status": "unverified",
       "effective_from": "2023-04-01"
     },
-    "workers_estimate": "~230k"
+    "workers_estimate": "65227"
   },
   "parameters": {
     "hourly_divisor": {
@@ -5911,7 +5911,7 @@
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
     "verification_status": "unverified",
-    "source_hash": "9c07194817a7038d5095d8d6043220a21dfb152dea3f8b9190fa89d94225b930",
+    "source_hash": "c8df87df5ad0f719d331b012f449e7af89f7703b2f97b684a43a39ac054eedee",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

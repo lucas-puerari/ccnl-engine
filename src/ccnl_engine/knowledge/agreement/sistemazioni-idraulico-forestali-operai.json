@@ -54,7 +54,7 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": "~430 (operai OTI subset)"
+    "workers_estimate": "~860"
   },
   "coverage": {
     "notes": [
@@ -1355,7 +1355,7 @@
     "source": "https://redigo.info/",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "54b18be7e32120a3bbbb5448755940503357e9fe449718cc1762ad537b10dc6e",
+    "source_hash": "b41d7af322edfb16f758c16c12be26883e6b2cd9385b701708ee1b62c4870232",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

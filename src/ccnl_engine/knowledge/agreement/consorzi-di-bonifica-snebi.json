@@ -51,7 +51,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~4k"
+    "workers_estimate": "~4000"
   },
   "coverage": {
     "notes": [
@@ -5289,7 +5289,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2026/03/06/ccnl-consorzi-di-bonifica-le-tabelle-retributive-aggiornate/",
     "verification_status": "unverified",
-    "source_hash": "773d401b9b799e706f756cb03eef15062bc5ddf68a6c1261767c5ae36cf61674",
+    "source_hash": "7a0ff405e17c40ba386ca7cf9b8d43a85fa536fc19f43aa72808004c0df3f60a",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

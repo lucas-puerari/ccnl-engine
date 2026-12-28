@@ -64,7 +64,7 @@
       "verification_status": "unverified",
       "effective_from": "2022-01-01"
     },
-    "workers_estimate": "~130k",
+    "workers_estimate": "133775",
     "public_pension_fund": "ctps",
     "public_life_insurance": false
   },
@@ -7035,7 +7035,7 @@
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
     "verification_status": "unverified",
-    "source_hash": "070697c46b34d8cdda6da8230847476f36e8bd2682bb14c37d57df9c0398cccb",
+    "source_hash": "e67bab05a0cd1f764ae9757a0316082b603708737fdae41d6e3cfa1bf0882cd9",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

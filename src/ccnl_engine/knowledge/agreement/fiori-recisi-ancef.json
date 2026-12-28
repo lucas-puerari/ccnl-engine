@@ -53,7 +53,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~1.3k"
+    "workers_estimate": "1341"
   },
   "coverage": {
     "notes": [
@@ -2064,7 +2064,7 @@
     "effective_until": null,
     "source": "https://www.ccnlportatili.it/ccnl/fiori-recisi/",
     "verification_status": "unverified",
-    "source_hash": "25ca2110f0248f80ef1b4cefd47699a949052fa34165527971ab83ee0cbe8be9",
+    "source_hash": "d339d4f5a85b3ec804d08f3600ef48a56446056acaf69c27a1fc39cd0ed3f9e8",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

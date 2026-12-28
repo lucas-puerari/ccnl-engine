@@ -120,7 +120,7 @@ it drifts):
 <!-- /trust:readiness-table -->
 
 The <!-- trust:readiness-reviewed -->5<!-- /trust:readiness-reviewed -->
-`reviewed` rulesets: <!-- trust:readiness-reviewed-list -->`alimentari-federalimentare`, `concia-unic`, `funzioni-centrali-aran`, `funzioni-locali-aran`, `sanita-aran`<!-- /trust:readiness-reviewed-list -->.
+`reviewed` rulesets: <!-- trust:readiness-reviewed-list -->`sanita-aran`, `funzioni-locali-aran`, `alimentari-federalimentare`, `funzioni-centrali-aran`, `concia-unic`<!-- /trust:readiness-reviewed-list -->.
 Each [contract page](../contracts/index.md) shows its own tier.
 
 In October 2026 fifteen rulesets `reviewed` on a file-level review were

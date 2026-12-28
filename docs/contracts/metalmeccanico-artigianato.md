@@ -7,7 +7,7 @@
 | **Family** | `metalmeccanica` |
 | **Tax sector** | `artigianato` |
 | **Last renewal** | 2024-11-19 |
-| **Workers (est.)** | ~350k |
+| **Workers** | 513,858 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🏁 Production |
 

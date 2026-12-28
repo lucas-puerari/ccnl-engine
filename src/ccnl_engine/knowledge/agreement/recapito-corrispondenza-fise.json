@@ -45,7 +45,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~1k"
+    "workers_estimate": "3105"
   },
   "coverage": {
     "notes": [
@@ -1797,7 +1797,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2023/11/20/ccnl-recapito-corrispondenza-fise-nuove-tabelle-dal-rinnovo-di-novembre-2023/",
     "verification_status": "unverified",
-    "source_hash": "975b18affa956e5206cc8fb3447b8120ac88bfe977e0271cab42ba55004e0206",
+    "source_hash": "4be66c9ab34ce6a645b8e0db3eb7ab20247c99d297c9be012509957e417bb464",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

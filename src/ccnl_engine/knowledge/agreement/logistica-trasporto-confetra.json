@@ -48,7 +48,7 @@
       "verification_status": "unverified",
       "effective_from": "2025-01-01"
     },
-    "workers_estimate": "~430k",
+    "workers_estimate": "531762",
     "validity": {
       "valid_from": "2025-01-01",
       "valid_until": "2027-12-31"
@@ -9745,7 +9745,7 @@
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
     "verification_status": "unverified",
-    "source_hash": "2e9b80ff5f43a25c84a0e827a914d06225b545383098168c687b1b21d8e95f15",
+    "source_hash": "e2f5f4cfd4f508515acbbb345232d66e85d47eb98a6d3eee6820a31730070f7b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

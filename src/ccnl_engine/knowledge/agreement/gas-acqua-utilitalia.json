@@ -54,7 +54,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~65k"
+    "workers_estimate": "55914"
   },
   "coverage": {
     "notes": [
@@ -2392,7 +2392,7 @@
     "effective_until": null,
     "source": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf",
     "verification_status": "unverified",
-    "source_hash": "fb4e483d4083e81be892d4c97e1018192754b11e7ebe67436d462d07e07606f5",
+    "source_hash": "4be766d3c27973ca393532855e8dce90d1cd4954742cf856c9085081576c74fd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

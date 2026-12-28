@@ -7,7 +7,7 @@
 | **Family** | `bonifica-forestazione` |
 | **Tax sector** | `agricoltura` |
 | **Last renewal** | 2025-12-04 |
-| **Workers (est.)** | ~430 (operai OTI subset) |
+| **Workers** | ~860 |
 | **Ruleset version** | `2026.1` |
 | **Readiness** | 🧪 Exploratory |
 

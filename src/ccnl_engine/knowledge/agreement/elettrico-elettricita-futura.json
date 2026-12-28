@@ -47,7 +47,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~60k"
+    "workers_estimate": "60735"
   },
   "coverage": {
     "notes": [
@@ -3607,7 +3607,7 @@
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216334",
     "verification_status": "unverified",
-    "source_hash": "5c915b1a5b797adc8142230c809215b698bb79ac4b581edfc63286a6dfb202af",
+    "source_hash": "dbc7c7bc5dfbca07bdba7d8f791315442f2cffe04f26fd3ac90da8b6653d51b2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

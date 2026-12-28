@@ -48,7 +48,7 @@
       "valid_from": "2016-01-01",
       "valid_until": "2018-12-31"
     },
-    "workers_estimate": "~150k"
+    "workers_estimate": "146397"
   },
   "parameters": {
     "daily_presence_allowances": [
@@ -3376,7 +3376,7 @@
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
     "verification_status": "unverified",
-    "source_hash": "e629c25a7b67127eed486af8f9aea095ca16c11b3c7a9f6cbd7af0c58180d53a",
+    "source_hash": "746e15ca30b5a6e886435b514e85f8eec55ab3edf311c826aee691438f1e71d8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

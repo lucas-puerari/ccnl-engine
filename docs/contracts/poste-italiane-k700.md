@@ -7,7 +7,7 @@
 | **Family** | `servizi-postali` |
 | **Tax sector** | `industria` |
 | **Last renewal** | 2024-07-23 |
-| **Workers (est.)** | ~117k |
+| **Workers** | 109,180 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

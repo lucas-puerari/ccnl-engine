@@ -45,7 +45,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~90k",
+    "workers_estimate": "116360",
     "territorial_family": "panificazione-artigianato",
     "territorial_coverage": "listed_provinces"
   },
@@ -2152,7 +2152,7 @@
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "5b482c32c735928addf4008c947b4ef69271901d37d8c44bd5f54bd6432387ae",
+    "source_hash": "348f8a400178c6c1cb10768fc10487b7203516b06d570b4dcebd3f1a1e4c5f99",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

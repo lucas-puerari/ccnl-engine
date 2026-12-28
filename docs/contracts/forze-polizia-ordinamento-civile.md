@@ -7,7 +7,7 @@
 | **Family** | `forze-polizia` |
 | **Tax sector** | `pubblica-amministrazione` |
 | **Last renewal** | 2025-03-24 |
-| **Workers (est.)** | ~130k |
+| **Workers** | 133,775 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

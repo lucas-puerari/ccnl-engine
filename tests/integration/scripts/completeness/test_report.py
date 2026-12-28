@@ -351,7 +351,7 @@ _COMPLETE_CCNLS = [
 
 def test_the_complete_ccnls(built: report.Report) -> None:
     """127 CCNLs have a survey; the census of thirty-six files is closed."""
-    assert [row.ccnl_id for row in built.complete] == [
+    assert sorted(row.ccnl_id for row in built.complete) == [
         "acconciatura-estetica-confartigianato",
         "autoscuole-unasca",
         "aziende-termali-federterme",
@@ -390,7 +390,9 @@ def test_the_complete_ccnls(built: report.Report) -> None:
         "uneba-uneba",
     ]
     assert len([row for row in built.rows if "survey missing" in row.gaps]) == 9
-    assert [row.ccnl_id for row in built.rows if "survey missing" not in row.gaps] == [
+    assert sorted(
+        row.ccnl_id for row in built.rows if "survey missing" not in row.gaps
+    ) == [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
         "agenti-immobiliari-fiaip",

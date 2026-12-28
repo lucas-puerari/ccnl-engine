@@ -7,7 +7,7 @@
 | **Family** | `credito` |
 | **Tax sector** | `credito` |
 | **Last renewal** | 2023-11-23 |
-| **Workers (est.)** | ~270k |
+| **Workers** | 291,295 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

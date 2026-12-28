@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import pytest
-
 from scripts.documentation.review_plan.generate import (
     FIRST_ROUND,
     PAGE,
@@ -11,17 +9,7 @@ from scripts.documentation.review_plan.generate import (
     agreements,
     build_page,
     main,
-    workers,
 )
-
-
-@pytest.mark.parametrize(
-    ("text", "expected"),
-    [("~120k", 120_000), ("35533", 35_533), ("~1.2M", 1_200_000), ("", 0), (None, 0)],
-)
-def test_workers_reads_the_estimate(text: object, expected: int) -> None:
-    """Thousands, millions, plain numbers, nothing."""
-    assert workers(text) == expected
 
 
 def _agreement(slug: str, sector: str, workers_: int, weak: int) -> Agreement:

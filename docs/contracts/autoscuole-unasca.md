@@ -7,7 +7,7 @@
 | **Family** | `servizi-automobilistici` |
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2026-11-18 |
-| **Workers (est.)** | — |
+| **Workers** | 8,548 |
 | **Ruleset version** | `2026.13` |
 | **Readiness** | 🏁 Production |
 

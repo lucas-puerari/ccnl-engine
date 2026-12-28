@@ -162,9 +162,9 @@ class CCNLMeta(BaseModel):
             that created its category (the sequenza of the university
             tecnologi, 25 February 2026); ``None`` for a CCNL older than the
             supported years.  No pay table is owed before it.
-        workers_estimate: Approximate number of workers covered by this agreement,
-            as a human-readable string (e.g. ``"~800k"``). Based on CNEL and INPS
-            estimates. Empty string when unknown.
+        workers_estimate: Employees the CNEL prints for the CNEL code
+            (``"1584560"``), the same total in every file of one code; an
+            estimate starts with ``~``. Empty string when unknown.
         public_pension_fund: Pension fund of INPS Gestione Dipendenti
             Pubblici the workers enrol in, which sets their INPS rates;
             ``None`` outside the public administrations.

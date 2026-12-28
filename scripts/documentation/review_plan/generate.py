@@ -20,7 +20,6 @@ Check for drift without writing (for CI)::
 from __future__ import annotations
 
 import json
-import re
 import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass
@@ -30,6 +29,7 @@ from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
+from scripts.documentation.workers.rules import workers
 from scripts.provenance.rules import KNOWLEDGE_DIR, inventory
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -63,7 +63,6 @@ AGGREGATORS = frozenset({
     "mysolution.it",
     "wolterskluwer.it",
 })
-_WORKERS = re.compile(r"(\d+(?:[.,]\d+)?)\s*([kKmM]?)")
 
 
 @dataclass(frozen=True)
@@ -93,20 +92,6 @@ class Agreement:
     weak: int
     derived: int
     verified: int
-
-
-def workers(text: object) -> int:
-    """Return the number of workers of an estimate such as ``~120k``.
-
-    Returns:
-        The estimate as an integer, 0 when it cannot be read.
-    """
-    match = _WORKERS.search(str(text or "").replace(" ", ""))
-    if match is None:
-        return 0
-    value = float(match.group(1).replace(",", "."))
-    unit = {"k": 1_000, "m": 1_000_000}.get(match.group(2).lower(), 1)
-    return int(value * unit)
 
 
 def _host(data: dict[str, Any]) -> str:
@@ -202,8 +187,9 @@ def build_page(items: list[Agreement]) -> str:
             "(`assumed` or `missing`) rules; the CCNLs within a group follow the "
             "same order. *Aggregator* marks a CCNL whose main source is a table "
             "service rather than a contracting party or an official body: its "
-            "rules are the first to re-source. Workers is the estimate each CCNL "
-            "file declares: the CCNLs of one comparto (such as the four "
+            "rules are the first to re-source. Workers is the number the CNEL prints "
+            "for the code of the CCNL, or an estimate where it prints none: the "
+            "CCNLs of one comparto (such as the four "
             "Istruzione e Ricerca sections) repeat its figure, so a group total "
             "overstates the workers and serves only to rank the groups."
         ),

@@ -42,7 +42,7 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": "~20k"
+    "workers_estimate": "20640"
   },
   "coverage": {
     "notes": [
@@ -3689,7 +3689,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf",
     "verification_status": "verified",
-    "source_hash": "add737724deab8f1741857f7c513b15fa3f25b948a428f462f3d5ab08f1d658a",
+    "source_hash": "1c117295a2a832b06da41935a89a6a0580138d83a2466c54af10296ab0cbb00b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

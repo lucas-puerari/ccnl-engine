@@ -61,6 +61,7 @@ from ccnl_engine.sector.raw.loaders import supported_tax_years
 from scripts.completeness import scenarios
 from scripts.completeness.accepted import BY_DESIGN, RULE_BACKED, accepted
 from scripts.completeness.survey import load_survey, survey_gaps
+from scripts.documentation.workers.rules import by_workers
 from scripts.provenance.rules import PayableRule, inventory
 
 if TYPE_CHECKING:
@@ -634,7 +635,7 @@ class Report:
     """The completeness of every CCNL and the totals of the bundle.
 
     Attributes:
-        rows: One per CCNL, sorted by slug.
+        rows: One per CCNL, most workers first.
         weak_rules: Weak payable rules of the bundle, those of the pending
             resources left out.
         open_limitations: Open limitations, each counted once.
@@ -697,7 +698,8 @@ def build_report(today: date | None = None) -> Report:
     day = today or _today()
     rules = inventory()
     pending = pending_data()
-    ccnls = [load_ccnl(summary.ccnl_id) for summary in list_contracts()]
+    ids = sorted((c.ccnl_id for c in list_contracts()), key=by_workers)
+    ccnls = [load_ccnl(ccnl_id) for ccnl_id in ids]
     named = (
         s
         for ccnl in ccnls

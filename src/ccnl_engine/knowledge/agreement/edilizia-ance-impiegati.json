@@ -61,7 +61,8 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "territorial_family": "edilizia-industria"
+    "territorial_family": "edilizia-industria",
+    "workers_estimate": "366342"
   },
   "coverage": {
     "notes": [
@@ -5647,7 +5648,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "1e7f57cc8df752e28beeaccf35113490c3f21996ec2f4eac308ff2d188563277",
+    "source_hash": "ca93b5bdf71d64916213321e9f3d6f2377cfbb92679e5491eda493447106a515",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

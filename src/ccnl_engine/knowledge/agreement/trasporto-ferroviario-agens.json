@@ -74,7 +74,7 @@
       "valid_from": "2024-01-01",
       "valid_until": "2026-12-31"
     },
-    "workers_estimate": "~75k"
+    "workers_estimate": "71518"
   },
   "coverage": {
     "notes": [
@@ -3279,7 +3279,7 @@
     "effective_until": "2026-12-31",
     "source": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "4a9d8bc248a569f7b7f0e638d6e814f9e3092d6e163ad990d2a4538dce901839",
+    "source_hash": "bb6ea2969fee9936db4cd52fd9ed872a685d0e3f026e73ccc6bf3e5d27e40671",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

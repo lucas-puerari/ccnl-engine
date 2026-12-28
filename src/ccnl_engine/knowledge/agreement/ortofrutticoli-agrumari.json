@@ -92,7 +92,7 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": "~60000"
+    "workers_estimate": "9160"
   },
   "coverage": {
     "notes": [
@@ -3316,7 +3316,7 @@
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "d867c5d28f2713375adf09547a57c5020e6987741f1f30ea5caf28f53ced9203",
+    "source_hash": "17d082e05fe1f4c9cc671d111d7befb8c300a2f0c347996ede134c77d74c69b1",
     "source_type": "contracting_party"
   },
   "work_rules": {

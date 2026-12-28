@@ -56,7 +56,7 @@
       "verification_status": "unverified",
       "effective_from": "2022-01-01"
     },
-    "workers_estimate": "~400k",
+    "workers_estimate": "382820",
     "public_pension_fund": "cpdel"
   },
   "parameters": {
@@ -1359,7 +1359,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
     "verification_status": "unverified",
-    "source_hash": "a69fbf21ae209d8795448cf33459280ed38cd81ae40b72ed973b7b31a5775ba2",
+    "source_hash": "743fc1d2c6b77c3269539286bf8e0695847d465370d191434c9c6e2a9342ac13",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

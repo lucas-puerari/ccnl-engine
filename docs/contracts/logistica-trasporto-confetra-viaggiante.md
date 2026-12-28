@@ -7,7 +7,7 @@
 | **Family** | `trasporti-logistica` |
 | **Tax sector** | `industria` |
 | **Last renewal** | 2024-12-06 |
-| **Workers (est.)** | ~430k |
+| **Workers** | 531,762 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🏁 Production |
 

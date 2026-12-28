@@ -7,7 +7,7 @@
 | **Family** | `spettacolo-media` |
 | **Tax sector** | `spettacolo` |
 | **Last renewal** | 2026-01-08 |
-| **Workers (est.)** |  |
+| **Workers** | 12,941 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

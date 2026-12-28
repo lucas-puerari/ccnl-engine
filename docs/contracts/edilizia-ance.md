@@ -7,7 +7,7 @@
 | **Family** | `edilizia` |
 | **Tax sector** | `edilizia` |
 | **Last renewal** | 2025-02-21 |
-| **Workers (est.)** | ~550k |
+| **Workers** | 366,342 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🏁 Production |
 

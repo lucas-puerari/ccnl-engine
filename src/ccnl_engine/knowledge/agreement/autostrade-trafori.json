@@ -35,7 +35,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~15k"
+    "workers_estimate": "13687"
   },
   "coverage": {
     "notes": [
@@ -5686,7 +5686,7 @@
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
     "verification_status": "unverified",
-    "source_hash": "7d4f595abeb835e0b35b16da0c1e48064eb94eae1bda1d570acab8a24040573a",
+    "source_hash": "9ace0962bd69712456184469b1a4103b48e0d791ef9263b29fdf8940dc2a06e3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

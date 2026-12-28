@@ -50,7 +50,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~75k"
+    "workers_estimate": "42620"
   },
   "coverage": {
     "notes": [
@@ -2063,7 +2063,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
     "verification_status": "unverified",
-    "source_hash": "544b8a6e90f6d4f5e155ebe8686ef6af636aa4669a0cfeaeda8bdbeb69d74552",
+    "source_hash": "e3b217b52806ed5d5f85be4ce635b783aa735ce360bea5aea9da30961fbde8df",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

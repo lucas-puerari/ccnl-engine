@@ -70,7 +70,7 @@
       "verification_status": "unverified",
       "effective_from": "2025-01-01"
     },
-    "workers_estimate": "~250k",
+    "workers_estimate": "192966",
     "public_pension_fund": "ctps"
   },
   "parameters": {
@@ -1835,7 +1835,7 @@
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "275bef93f38797b9f0f8f5c02d1a926bcfb4f8642c676f936ba1db5284537567",
+    "source_hash": "9a8c163c8fe245c8bf521388ee9e00873658898cec8d165ea3692f06138ab78e",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

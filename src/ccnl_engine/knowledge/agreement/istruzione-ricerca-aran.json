@@ -68,7 +68,7 @@
       "verification_status": "unverified",
       "effective_from": "2022-01-01"
     },
-    "workers_estimate": "~1,2M",
+    "workers_estimate": "1254737",
     "public_pension_fund": "ctps",
     "public_life_insurance": false
   },
@@ -12831,7 +12831,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
     "verification_status": "unverified",
-    "source_hash": "e64ddd67e9e80b2e770e578a0ccb037d75c694c7796d668a93a8056f4ece4b91",
+    "source_hash": "15d1ccfbac152bfc9d04d32063fcb04ec3bf949536db6f087385a9aed54d61e1",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

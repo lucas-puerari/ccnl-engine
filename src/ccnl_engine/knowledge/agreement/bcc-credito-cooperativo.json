@@ -52,7 +52,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~33k"
+    "workers_estimate": "36344"
   },
   "coverage": {
     "notes": [
@@ -1798,7 +1798,7 @@
     "effective_until": null,
     "source": "https://www.fabi.it/wp-content/uploads/2025/01/CCNL-BCC-testo-coordinato-19-dicembre-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "106d1184c084bcf331a2653a7796454fa29688afe1d17f9d296e76e30c399a78",
+    "source_hash": "7c8f6b3f35a33c9e99e9c56f768aeb57ed3724efda54f278711a4b659897e015",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

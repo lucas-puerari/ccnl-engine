@@ -7,7 +7,7 @@
 | **Family** | `energia-utilities` |
 | **Tax sector** | `industria` |
 | **Last renewal** | 2025-05-08 |
-| **Workers (est.)** | ~65k |
+| **Workers** | 55,914 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 
