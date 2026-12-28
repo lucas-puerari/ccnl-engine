@@ -32,7 +32,9 @@ pytestmark = pytest.mark.census("tessile-smi")
     ],
     ids=["day-40", "night-61", "holiday-67", "night-holiday-72"],
 )
-def test_a_continuous_half_hour_after_a_shift(kind: OvertimeKind, expected: str) -> None:
+def test_a_continuous_half_hour_after_a_shift(
+    kind: OvertimeKind, expected: str
+) -> None:
     """The caller certifies both rotating duty and continuous extension."""
     worker = Employment(
         ccnl_id="tessile-smi",

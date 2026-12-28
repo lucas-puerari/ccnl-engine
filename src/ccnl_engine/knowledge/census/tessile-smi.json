@@ -1986,6 +1986,23 @@
       "remediation": "Art. 39: covers 2 ordinary Sunday hours at 38% with another rest day; working a weekday holiday is not tested here."
     },
     {
+      "id": "sunday_holiday_discontinuous_no_lodging_38",
+      "institute": "sunday_holiday",
+      "variant": "discontinuous_no_lodging_38",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 84"
+      },
+      "discriminant": "discontinuous_no_lodging_38",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_discontinuous_sunday_text.py::test_a_discontinuous_worker_without_lodging_works_sunday"
+      ],
+      "remediation": "Art. 84 p. 91: 8 Sunday hours without lodging earn EUR 32.56; the test does not enforce the 48-hour average or housing eligibility."
+    },
+    {
       "id": "sunday_holiday_holiday_transfer_15_aug",
       "institute": "sunday_holiday",
       "variant": "holiday_transfer_15_aug",

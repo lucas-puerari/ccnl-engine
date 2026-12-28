@@ -1359,6 +1359,17 @@
     },
     {
       "id": "sunday_holiday",
+      "variant": "discontinuous_no_lodging_38",
+      "clause": "Art. 84",
+      "text": 0,
+      "page": 91,
+      "quote": "Agli addetti a lavori discontinui o di semplice attesa o custodia non fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, chiamati a prestare servizio in giorni di domenica con riposo compensativo, verrà corrisposta la percentuale di maggiorazione del 38%.",
+      "requirement_ids": [
+        "sunday_holiday_discontinuous_no_lodging_38"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
       "variant": "holiday_transfer_15_aug",
       "clause": "Art. 33",
       "text": 0,

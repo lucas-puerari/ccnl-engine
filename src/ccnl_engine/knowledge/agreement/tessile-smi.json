@@ -109,6 +109,11 @@
         "kind": "info",
         "capability": "working_time_impiegati_interruption_full",
         "text": "Art. 106, signed 2022 PDF p. 105: \"Fatte salve le disposizioni vigenti in materia di cassa integrazione guadagni, in caso di diversa sospensione di lavoro o di riduzione della durata dell’orario di lavoro disposte dall’azienda, la retribuzione mensile non subirà riduzioni.\" Transformation: an impiegato kept from working by the employer without CIG retains EUR 1,853.17 monthly ERN at level 3 in March 2026; no unpaid absence event. Art. 97, p. 100 repeats this for intermedi, but the engine has no intermediate category and that row stays open. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1."
+      },
+      {
+        "kind": "info",
+        "capability": "sunday_holiday_discontinuous_no_lodging_38",
+        "text": "Art. 84, signed 2022 PDF p. 91: \"Agli addetti a lavori discontinui o di semplice attesa o custodia non fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, chiamati a prestare servizio in giorni di domenica con riposo compensativo, verrà corrisposta la percentuale di maggiorazione del 38%.\" Transformation: use the existing 38% ordinary Sunday band for eight hours of a caller-identified discontinuous worker without lodging with weekday rest: EUR 32.56 at level 3 (March 2026). This does not model the 50/72-hour ordinary week. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1."
       }
     ]
   },
@@ -3259,7 +3264,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "6fe29fffcdb7622b70ce60f9ded589daa4626d986de86e791bc4bddc95f14451",
+    "source_hash": "c0ad294cb6018dc541ea1291a46e681dfb2c32fd6b6dfd675e108f15982ad97f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7422,6 +7427,28 @@
         ],
         "findings": [
           "A half-hour at level 3 earns EUR 7.50 daytime, EUR 8.62 night, EUR 8.94 holiday, EUR 9.21 night holiday. Eligibility for continuity must be stated by the caller."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-discontinuous-sunday",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T17:18:05.928371+01:00: art. 84 discontinuous duty without housing and Sunday work with another rest day.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.13",
+          "census.sunday_holiday_discontinuous_no_lodging_38"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Eight Sunday hours earn EUR 32.56 at level 3 via the 38% band; 50/72-hour ordinary week and lodging condition are not engine-enforced."
         ]
       }
     ]
