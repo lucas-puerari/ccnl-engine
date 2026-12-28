@@ -57,7 +57,7 @@ def test_a_discontinuous_hour_uses_its_own_week(
     role: bool, before: str, hours: str, expected: str
 ) -> None:
     """The exceptional ordinary hours do not leak to other workers."""
-    worker = _worker(role)
+    worker = _worker(role, week=50 if role and before != "40" else 40)
     result = regular_period(
         employment=worker,
         year=2026,
